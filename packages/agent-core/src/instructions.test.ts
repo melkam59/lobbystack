@@ -89,7 +89,7 @@ describe("buildLiveInstructions", () => {
   });
 
   it("names each caller language for GPT-Live", () => {
-    expect(runtimeLocales.map((defaultLocale) => liveLanguage({ ...demoSnapshot, defaultLocale }))).toEqual(["English", "French", "Spanish", "Serbian (Latin script)", "German", "Brazilian Portuguese", "Italian", "Dutch", "Polish", "Turkish", "Vietnamese", "Tagalog (Filipino)", "Swedish", "Russian", "Ukrainian"]);
+    expect(runtimeLocales.map((defaultLocale) => liveLanguage({ ...demoSnapshot, defaultLocale }))).toEqual(["English", "French", "Spanish", "Serbian (Latin script)", "German", "Brazilian Portuguese", "Italian", "Dutch", "Polish", "Turkish", "Vietnamese", "Tagalog (Filipino)", "Swedish", "Russian", "Ukrainian", "Amharic"]);
     expect(live({ ...demoSnapshot, defaultLocale: "pt" })).toContain("Speak Brazilian Portuguese unless the caller asks to switch or clearly speaks another language.");
     expect(live({ ...demoSnapshot, defaultLocale: "sr" })).toContain("Speak Serbian (Latin script) unless the caller asks to switch");
   });

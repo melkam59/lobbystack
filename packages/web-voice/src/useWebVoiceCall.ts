@@ -729,7 +729,7 @@ export function useWebVoiceCall({
       sessionRef.current = session;
       // An agent with no greeting waits for the caller, so nothing is coming to wait for.
       if (payload.agentGreets === false) agentSpeaking = true;
-      if (payload.socketUrl) {
+      if (payload.socketUrl !== undefined) {
         // The server runs this call on Gemini, so the offer goes unused.
         connection.onconnectionstatechange = null;
         connection.close();
