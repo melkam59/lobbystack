@@ -14,6 +14,9 @@ const FRAME_MS = 20;
 // Asterisk plays what it's given as it arrives, so audio goes out this far ahead of the clock at most.
 const LEAD_MS = 60;
 const MAX_QUEUED_BYTES = 8_000 * 2 * 30;
+// A line that stops sending while the caller is quiet gets silence in its place after this long, so the session hears a steady stream.
+const QUIET_LINE_MS = 100;
+const SILENCE = Buffer.alloc(16_000 * 2 * FRAME_MS / 1_000);
 const OPEN = 1;
 const CLOSED = 3;
 
@@ -29,6 +32,7 @@ export class PhoneLine extends EventEmitter {
   private queued: Buffer = Buffer.alloc(0);
   private sentUntil = 0;
   private id: string | undefined;
+  private heardAt = 0;
   private readonly timer: ReturnType<typeof setInterval>;
 
   constructor(private readonly socket: Socket) {
@@ -37,7 +41,10 @@ export class PhoneLine extends EventEmitter {
     socket.on("data", (data: Buffer) => this.read(data));
     socket.on("error", () => this.ended());
     socket.on("close", () => this.ended());
-    this.timer = setInterval(() => this.pace(), FRAME_MS);
+    this.timer = setInterval(() => {
+      this.pace();
+      if (this.id && this.readyState === OPEN && performance.now() - this.heardAt > QUIET_LINE_MS) this.emit("message", SILENCE, true);
+    }, FRAME_MS);
     this.timer.unref();
   }
 
@@ -78,7 +85,9 @@ export class PhoneLine extends EventEmitter {
         this.id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
         this.emit("id", this.id);
       } else if (kind === AUDIO && this.id) {
-        if (length >= 2 && length % 2 === 0) this.emit("message", upsample8To16(payload), true);
+        if (length < 2 || length % 2) continue;
+        this.heardAt = performance.now();
+        this.emit("message", upsample8To16(payload), true);
       } else if (kind === HANGUP) {
         this.socket.destroy();
         return;

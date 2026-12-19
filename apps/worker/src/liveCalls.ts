@@ -579,7 +579,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
         model: geminiLiveModel(),
         config: snapshotLoad.then((loaded) => {
           if (!loaded) throw new Error("The business has no published snapshot.");
-          return buildGeminiSessionConfig(withCallLanguage(loaded, request.language));
+          return buildGeminiSessionConfig(withCallLanguage(loaded, request.language), request.channel);
         }),
       });
       awaitingBrowser.set(request.sessionId, { token: request.socketToken!, sideband });

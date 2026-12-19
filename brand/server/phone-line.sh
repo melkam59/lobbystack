@@ -19,6 +19,9 @@ write_settings() {
   number="$(get SIP_NUMBER)"; host="$(get SIP_HOST)"; user="$(get SIP_USER)"; password="$(get SIP_PASSWORD)"
   test_password="$(get SIP_TEST_PASSWORD)"; token="$(get SIP_GATEWAY_TOKEN)"
   ip="$(ip -4 route get 1.1.1.1 | awk '{for (i = 1; i < NF; i++) if ($i == "src") print $(i + 1)}')"
+  # Asterisk reads ; as the start of a comment.
+  password="${password//;/\\;}"
+  local address="${host%%:*}"
   mkdir -p sip
   printf '[modules]\nautoload=yes\nnoload=chan_iax2.so\nnoload=res_hep.so\nnoload=res_hep_pjsip.so\nnoload=res_hep_rtcp.so\n' > sip/modules.conf
   printf '[general]\n[logfiles]\nconsole => notice,warning,error\n' > sip/logger.conf
@@ -51,7 +54,7 @@ force_rport=yes
 rewrite_contact=yes
 ${user:+outbound_auth=line-auth}
 ${user:+from_user=$user}
-from_domain=$host
+from_domain=$address
 
 [line-aor]
 type=aor
@@ -61,7 +64,7 @@ qualify_frequency=30
 [line-identify]
 type=identify
 endpoint=line
-match=$host
+match=$address
 X
       [[ -z "$user" ]] || cat <<X
 
