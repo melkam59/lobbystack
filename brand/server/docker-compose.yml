@@ -257,8 +257,12 @@ services:
           now=$$(cat /etc/asterisk/*.conf | cksum)
           if [ "$$now" != "$$last" ]; then last=$$now; /usr/sbin/asterisk -rx 'core reload' >/dev/null 2>&1; fi
         done
+    # The worker owns the settings folder and fills it, so it starts first and the image's own files stay out.
+    depends_on:
+      worker:
+        condition: service_healthy
     volumes:
-      - sip_config:/etc/asterisk:ro
+      - sip_config:/etc/asterisk:ro,nocopy
 
 volumes:
   postgres_data:
