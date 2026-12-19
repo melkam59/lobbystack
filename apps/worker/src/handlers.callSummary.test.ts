@@ -2,12 +2,12 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { CallSummarizer } from "@lobbystack/agent-core";
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { finalizeConversationSession, loadCallSummaryInput, recordAiGenerationEvent, type CallSummaryInput } from "@lobbystack/domain";
+import type { CallSummarizer } from "@callcenter/agent-core";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { finalizeConversationSession, loadCallSummaryInput, recordAiGenerationEvent, type CallSummaryInput } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     ...actual,
     finalizeConversationSession: vi.fn(),

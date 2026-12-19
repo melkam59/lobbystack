@@ -3,28 +3,28 @@
 //
 //   pnpm knowledge:benchmark                    keyword search only, as CI runs it
 //   pnpm knowledge:benchmark --hybrid           with real embeddings (AI_EMBEDDING_* or OPENAI_API_KEY)
-//   pnpm knowledge:benchmark --stored           pages as the LobbyStack business's index stored them, before page text was cleaned
+//   pnpm knowledge:benchmark --stored           pages as the Digital Construct Call Center business's index stored them, before page text was cleaned
 //   pnpm knowledge:benchmark --cases            each case's place and top results
 //   pnpm knowledge:benchmark --hybrid --phrasings <file>
 //                                               with the restatements the agent's delegation model passes to
 //                                               searchKnowledge for each question, kept in <file> between runs
 //
-// LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL names the database, which must be a
+// CALLCENTER_RELIABILITY_TEST_DATABASE_URL names the database, which must be a
 // local one named for tests. --cache <dir> keeps the corpus's embeddings
 // between runs, keyed by text and model, so a rerun pays only for new chunks.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { agentModelId, liveDelegationEnvironment } from "@lobbystack/agent-core";
-import { createDatabaseClient } from "@lobbystack/db";
+import { agentModelId, liveDelegationEnvironment } from "@callcenter/agent-core";
+import { createDatabaseClient } from "@callcenter/db";
 import OpenAI from "openai";
 import { z } from "zod";
 
 import { SEARCH_KNOWLEDGE_DESCRIPTION, searchKnowledgeInput } from "../packages/agent-core/src/tools";
-import { createEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
-import { createKnowledgeReranker } from "@lobbystack/providers/ai/knowledgeReranker";
-import { firecrawlDropsHiddenContent } from "@lobbystack/providers/crawling/firecrawl";
+import { createEmbeddingProvider } from "@callcenter/providers/ai/embeddingProvider";
+import { createKnowledgeReranker } from "@callcenter/providers/ai/knowledgeReranker";
+import { firecrawlDropsHiddenContent } from "@callcenter/providers/crawling/firecrawl";
 
 import { deleteBenchmarkBusinesses, indexBenchmarkCorpus, REPORT_HEADER, reportRow, runKnowledgeSearchCases, type CorpusEmbedder } from "../packages/domain/src/evals/knowledgeSearch/benchmark";
 import { knowledgeSearchCases } from "../packages/domain/src/evals/knowledgeSearch/cases.v1";
@@ -34,15 +34,15 @@ const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const option = (name: string) => { const index = args.indexOf(name); return index === -1 ? undefined : args[index + 1]; };
 
-const url = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
-if (!url) throw new Error("Set LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL to a dedicated local test database.");
+const url = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
+if (!url) throw new Error("Set CALLCENTER_RELIABILITY_TEST_DATABASE_URL to a dedicated local test database.");
 const parsed = new URL(url);
 if (!["localhost", "127.0.0.1", "::1", "[::1]"].includes(parsed.hostname) || !/test/i.test(parsed.pathname)) throw new Error("The benchmark writes a business and its knowledge: point it at a local test database.");
 
-const owner = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: url });
+const owner = createDatabaseClient("callcenter_migrator", { DATABASE_URL: url });
 // Searches run as the worker role under RLS, as on a call.
-const worker = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: url });
-worker.pool.on("connect", (client) => { void client.query("set session authorization lobbystack_worker"); });
+const worker = createDatabaseClient("callcenter_migrator", { DATABASE_URL: url });
+worker.pool.on("connect", (client) => { void client.query("set session authorization callcenter_worker"); });
 
 const provider = flag("--hybrid") ? createEmbeddingProvider(process.env) : undefined;
 if (flag("--hybrid") && !provider) throw new Error("--hybrid needs an embedding provider: set OPENAI_API_KEY or AI_EMBEDDING_API_KEY.");
@@ -83,12 +83,12 @@ async function modelRestatements(file: string): Promise<Map<string, string[]>> {
     const environment = liveDelegationEnvironment(process.env);
     const { model } = agentModelId(environment);
     const client = new OpenAI({ apiKey: environment.AI_CHAT_API_KEY ?? process.env.OPENAI_API_KEY });
-    const about = corpus.pages.find((page) => page.url === "https://lobbystack.com/about")!.markdown.split("\n\n").slice(0, 2).join(" ");
+    const about = corpus.pages.find((page) => page.url === "https://callcenter.srv1912542.hstgr.cloud/about")!.markdown.split("\n\n").slice(0, 2).join(" ");
     for (const testCase of missing) {
       const response = await client.responses.create({
         model,
         reasoning: { effort: (environment.AI_CHAT_REASONING_EFFORT as "low" | undefined) ?? "low" },
-        instructions: `You answer calls for LobbyStack. ${about}\nSpeak English unless the caller asks to switch or clearly speaks another language.\nLook up the caller's question with searchKnowledge.`,
+        instructions: `You answer calls for Digital Construct Call Center. ${about}\nSpeak English unless the caller asks to switch or clearly speaks another language.\nLook up the caller's question with searchKnowledge.`,
         input: testCase.question,
         tools: [{ type: "function", name: "searchKnowledge", description: SEARCH_KNOWLEDGE_DESCRIPTION, parameters: z.toJSONSchema(searchKnowledgeInput) as Record<string, unknown>, strict: false }],
         tool_choice: { type: "function", name: "searchKnowledge" },

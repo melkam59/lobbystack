@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { createObjectDownload, createUpload, finalizeUpload } from "@lobbystack/domain";
-import { uploadCreateRequestSchema, uploadDownloadRequestSchema, uploadFinalizeRequestSchema } from "@lobbystack/contracts";
+import { createObjectDownload, createUpload, finalizeUpload } from "@callcenter/domain";
+import { uploadCreateRequestSchema, uploadDownloadRequestSchema, uploadFinalizeRequestSchema } from "@callcenter/contracts";
 import { operatorRoute } from "@/lib/operator-request";
 import { partnerRequestOrigin } from "@/lib/request-brand";
 import { getStorageProvider } from "@/lib/storage";

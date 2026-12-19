@@ -1,10 +1,10 @@
-import { planCards } from "@lobbystack/shared/plan-cards"
+import { planCards } from "@callcenter/shared/plan-cards"
 
 import type { PlanCard } from "@/marketing/components/system/PlanCards"
 import type { Locale } from "@/marketing/i18n"
 import { appSignupUrl } from "@/marketing/lib/app-links"
 
-const enterpriseContactHref = "mailto:support@lobbystack.com?subject=LobbyStack%20enterprise%20inquiry"
+const enterpriseContactHref = "mailto:support@callcenter.srv1912542.hstgr.cloud?subject=Digital Construct%20enterprise%20inquiry"
 
 /**
  * The direct plans as plan cards, for the pricing page and the homepage

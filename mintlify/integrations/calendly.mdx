@@ -16,20 +16,20 @@ Connect Calendly when your team already takes bookings there. Your AI agent book
 Calendly sets these limits on bookings from other apps:
 
 - **Booking cap**: below Enterprise, each Calendly user gets 10 bookings a minute, 50 an hour and 100 a day. A trial gets 5 a day.
-- **Moves**: Calendly has no way for an app to reschedule. LobbyStack books the new time, then cancels the old one, so a move counts as one booking.
+- **Moves**: Calendly has no way for an app to reschedule. Digital Construct Call Center books the new time, then cancels the old one, so a move counts as one booking.
 - **Length**: every booking takes the event type's default length.
 
-If you reach the cap, your AI agent still takes the appointment. LobbyStack adds it to Calendly once the limit resets, and alerts you if that takes more than a few minutes.
+If you reach the cap, your AI agent still takes the appointment. Digital Construct Call Center adds it to Calendly once the limit resets, and alerts you if that takes more than a few minutes.
 
 ## What Calendly receives
 
 For each appointment, Calendly receives:
 
 - **Invitee name and phone number**: the caller's, so you see who booked
-- **Invitee email**: the caller's email when they gave one, so Calendly emails them its confirmation, the invite and the meeting link. Your AI agent asks for it, has the caller spell it and reads it back. Without one, LobbyStack sends a stand-in address unique to the appointment, so Calendly doesn't email the caller
+- **Invitee email**: the caller's email when they gave one, so Calendly emails them its confirmation, the invite and the meeting link. Your AI agent asks for it, has the caller spell it and reads it back. Without one, Digital Construct Call Center sends a stand-in address unique to the appointment, so Calendly doesn't email the caller
 - **Answers to the event type's questions**: the caller's name and phone number, so you can reach them
 
-Callers who agree to texts also get LobbyStack's confirmation and reminders. Calendly still sends your team its host notifications.
+Callers who agree to texts also get Digital Construct Call Center's confirmation and reminders. Calendly still sends your team its host notifications.
 
 ## Your event types become services
 
@@ -37,11 +37,11 @@ Once you connect Calendly, each of its event types becomes a service in **Busine
 
 Calendly decides everything about these services:
 
-- **Name, length and description**: they follow the event type, and LobbyStack updates them within 15 minutes of a change. You can still set the price and turn the service on or off.
+- **Name, length and description**: they follow the event type, and Digital Construct Call Center updates them within 15 minutes of a change. You can still set the price and turn the service on or off.
 - **Times**: your AI agent offers only the slots the event type offers, so its schedule, buffers, minimum notice and booking limits apply. Your opening hours don't.
 - **Who takes the meeting**: the event type's hosts. Your AI agent doesn't ask callers which employee they want.
 
-When you delete an event type, LobbyStack turns its service off. When you disconnect Calendly, its services stay on and go back to your opening hours and employees.
+When you delete an event type, Digital Construct Call Center turns its service off. When you disconnect Calendly, its services stay on and go back to your opening hours and employees.
 
 ## Connect Calendly
 
@@ -52,15 +52,15 @@ When you delete an event type, LobbyStack turns its service off. When you discon
   <Step title="Start the Calendly connection">
     Find **Calendly** and click **Connect**.
   </Step>
-  <Step title="Authorize LobbyStack">
+  <Step title="Authorize Digital Construct Call Center">
     Sign in to Calendly and approve the requested permissions.
   </Step>
   <Step title="Pick an event type">
-    Back in the dashboard, choose an event type under **Event type**. LobbyStack saves your choice right away.
+    Back in the dashboard, choose an event type under **Event type**. Digital Construct Call Center saves your choice right away.
   </Step>
 </Steps>
 
-LobbyStack starts reading your Calendly events, and the calendars Calendly checks for conflicts, within a few seconds.
+Digital Construct Call Center starts reading your Calendly events, and the calendars Calendly checks for conflicts, within a few seconds.
 
 <Note>
   A link from `POST /calendars/calendly/connect` works only for an owner or admin of the business. For a business with neither, the API answers `409`, so invite one with `POST /team/invitations` first.
@@ -75,7 +75,7 @@ After you pick an event type, the dialog lists anything to fix in Calendly:
 - **Duration**: set the event type to the length of your services. Calendly books every appointment at that length.
 - **Location**: add a phone or in-person location. Otherwise bookings carry a video link.
 
-The event type's availability must also cover your opening hours. Calendly only books open slots on its schedule. If it refuses a booking, the appointment shows a calendar sync issue and LobbyStack alerts you.
+The event type's availability must also cover your opening hours. Calendly only books open slots on its schedule. If it refuses a booking, the appointment shows a calendar sync issue and Digital Construct Call Center alerts you.
 
 ## Use Calendly with Google Calendar or Cal.com
 
@@ -91,14 +91,14 @@ New appointments use the new event type. Upcoming appointments move to it at the
 
 ## When a booking changes in Calendly
 
-If you cancel a booking in Calendly, LobbyStack cancels the appointment and alerts you. Callers who agreed to texts get a cancellation text.
+If you cancel a booking in Calendly, Digital Construct Call Center cancels the appointment and alerts you. Callers who agreed to texts get a cancellation text.
 
-If you move a booking in Calendly and then cancel the new booking, LobbyStack cancels the appointment.
+If you move a booking in Calendly and then cancel the new booking, Digital Construct Call Center cancels the appointment.
 
-If you move a booking in Calendly, LobbyStack moves the appointment and its reminder, then alerts you so you can tell the caller the new time. LobbyStack doesn't text callers about the change. If the staff member already has an appointment at the new time, LobbyStack keeps the original time and alerts you to sort it out.
+If you move a booking in Calendly, Digital Construct Call Center moves the appointment and its reminder, then alerts you so you can tell the caller the new time. Digital Construct Call Center doesn't text callers about the change. If the staff member already has an appointment at the new time, Digital Construct Call Center keeps the original time and alerts you to sort it out.
 
 ## Reconnect or disconnect
 
 If Calendly stops accepting the connection, the card shows that reconnect is required. Open the Calendly card and click **Reconnect**.
 
-To remove the integration, open the Calendly card and click **Disconnect**. LobbyStack cancels the upcoming bookings your AI agent made in Calendly, so your booking page shows those times as open again. If Google Calendar is connected too, those appointments move to it. Past bookings stay in Calendly.
+To remove the integration, open the Calendly card and click **Disconnect**. Digital Construct Call Center cancels the upcoming bookings your AI agent made in Calendly, so your booking page shows those times as open again. If Google Calendar is connected too, those appointments move to it. Past bookings stay in Calendly.

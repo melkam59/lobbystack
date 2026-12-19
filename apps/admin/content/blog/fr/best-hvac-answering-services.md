@@ -4,7 +4,7 @@ seoTitle: "Permanence téléphonique chauffage et climatisation 2026"
 description: "Permanence téléphonique en chauffage et climatisation : comparez services humains et IA sur le prix, les frais, la garde de nuit et ServiceTitan. Prix d'octobre 2026."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/best-hvac-answering-services-hero.webp"
@@ -15,9 +15,9 @@ canonicalSlug: "best-hvac-answering-services"
 
 En octobre 2026, le meilleur **service de réponse téléphonique** pour une entreprise de chauffage et climatisation (CVC) dépend de qui décroche : un agent humain ou une IA. Côté **permanence téléphonique** humaine, A Message Center, AnswerForce et PATLive joignent le technicien de garde et citent ServiceTitan, Housecall Pro et Jobber. Parmi ces services humains, MAP Communications et Specialty Answering Service facturent le moins cher la minute supplémentaire. Les entreprises sur Jobber ou Housecall Pro peuvent ajouter le réceptionniste IA de leur logiciel.
 
-LobbyStack publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, avec ses limites détaillées.
+Digital Construct publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, avec ses limites détaillées.
 
-**Prix vérifiés le 9 octobre 2026.** Ce jour-là, nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes. LobbyStack fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. En France, demandez des tarifs en euros à un secrétariat téléphonique local, puis comparez-les avec les modes de facturation décrits ici. Pour les autres métiers, consultez notre comparatif de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/).
+**Prix vérifiés le 9 octobre 2026.** Ce jour-là, nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes. Digital Construct fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. En France, demandez des tarifs en euros à un secrétariat téléphonique local, puis comparez-les avec les modes de facturation décrits ici. Pour les autres métiers, consultez notre comparatif de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/).
 
 ## Quel est le meilleur service de réponse téléphonique pour une entreprise de chauffage et climatisation ?
 
@@ -30,7 +30,7 @@ Choisissez selon qui doit prendre l'appel pour une panne de chauffage à 2 h du 
 - **Jobber Receptionist, le meilleur pour les entreprises sur Jobber :** une option à 29 $ avec 30 conversations par mois.
 - **Smith.ai, la meilleure IA avec des réceptionnistes humains en renfort :** 25 appels IA gratuits par mois, et des guides de configuration pour ServiceTitan, Housecall Pro et Jobber.
 - **Sameday AI, le meilleur pour les entreprises sur ServiceTitan qui ont le budget :** une application ServiceTitan certifiée dès 449 $ par mois.
-- **LobbyStack (le nôtre), le meilleur pour les entreprises sur Google Calendar, Cal.com ou Calendly dont les clients parlent plusieurs langues :** 30 $ par mois pour 150 minutes, sans frais de mise en service, et une réponse dans la langue de l'appelant, parmi plus de 70 langues.
+- **Digital Construct (le nôtre), le meilleur pour les entreprises sur Google Calendar, Cal.com ou Calendly dont les clients parlent plusieurs langues :** 30 $ par mois pour 150 minutes, sans frais de mise en service, et une réponse dans la langue de l'appelant, parmi plus de 70 langues.
 
 ## Comment ces services de réponse téléphonique se comparent-ils ?
 
@@ -54,7 +54,7 @@ Le tableau couvre sept services humains et sept services IA ou hybrides. Ils fac
 | [Sameday AI](https://sameday.ai/pricing) | IA pour les services à domicile | Dès 449 $/mois pour 500 min | Non précisée | Non précisés | Dès 449 $ | Dès 449 $ |
 | [Goodcall](https://www.goodcall.com/pricing) | IA | 79 $/mois pour 100 appelants uniques | À l'appelant unique | Non précisés | 79 $ | 79 $ |
 | [Rosie](https://heyrosie.com/pricing) | IA | 49 $/mois pour 250 min | 60 secondes, arrondi au supérieur | Non indiqués | 49 $, ou 149 $ avec réservation et transferts | 149 $ |
-| [LobbyStack](/fr/pricing/) (le nôtre) | IA | 30 $/mois pour 150 min | À la seconde | Aucuns, quel que soit le forfait | 30 $ | 60 $ |
+| [Digital Construct](/fr/pricing/) (le nôtre) | IA | 30 $/mois pour 150 min | À la seconde | Aucuns, quel que soit le forfait | 30 $ | 60 $ |
 
 La section sur les coûts, plus bas, donne le forfait retenu et le calcul de chaque case.
 
@@ -92,7 +92,7 @@ Nexa vend des forfaits de 100, 300 et 500 minutes et donne ses prix sur demande 
 
 ## Existe-t-il un service de réponse téléphonique IA pour les techniciens en chauffage et climatisation ?
 
-Oui. Jobber et Housecall Pro vendent des réceptionnistes IA intégrés à leur propre logiciel. Sameday AI et Avoca se connectent à ServiceTitan en tant qu'applications certifiées. Smith.ai place des réceptionnistes humains derrière son IA. Goodcall, Rosie et LobbyStack réservent dans un agenda et transfèrent les appels urgents aux personnes que vous désignez, Rosie à partir de son forfait à 149 $.
+Oui. Jobber et Housecall Pro vendent des réceptionnistes IA intégrés à leur propre logiciel. Sameday AI et Avoca se connectent à ServiceTitan en tant qu'applications certifiées. Smith.ai place des réceptionnistes humains derrière son IA. Goodcall, Rosie et Digital Construct réservent dans un agenda et transfèrent les appels urgents aux personnes que vous désignez, Rosie à partir de son forfait à 149 $.
 
 Les fournisseurs vendent ces outils sous le nom de réceptionniste IA, de réceptionniste virtuelle pour le chauffage et la climatisation ou d'agent de service client IA (AI CSR). [Avoca](https://www.avoca.ai/) donne ses prix sur demande et vise les entreprises de plus grande taille. Il oriente les urgences 24 h/24 et peut passer les appels à l'équipe humaine de service client d'Avoca.
 
@@ -120,13 +120,13 @@ Goodcall facture à l'appelant unique et ne compte pas les minutes : 79 $ par mo
 
 Le forfait à 49 $ de Rosie ne réserve que par un lien envoyé par SMS et n'offre aucun transfert. Le forfait à 149 $ ajoute la réservation dans l'agenda et les transferts en direct, et celui à 299 $ ajoute les transferts en cascade, qui essaient plusieurs numéros ([page tarifaire](https://heyrosie.com/pricing)). Si vous dépassez vos minutes, Rosie vous fait passer au forfait supérieur. Rosie parle anglais et espagnol, et sa [page sectorielle](https://heyrosie.com/industries/hvac) précise qu'elle ne peut pas envoyer elle-même un technicien en intervention. Voyez [comment se comparent les forfaits de Rosie](/fr/blog/rosie-ai-alternative/).
 
-### LobbyStack (le nôtre) : le meilleur pour les entreprises sur Google Calendar, Cal.com ou Calendly dont les clients parlent plusieurs langues
+### Digital Construct (le nôtre) : le meilleur pour les entreprises sur Google Calendar, Cal.com ou Calendly dont les clients parlent plusieurs langues
 
-Le forfait Starter de LobbyStack coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. LobbyStack compte l'utilisation à la seconde, et les appels de moins de 10 secondes ou ceux qu'il termine comme spam ne comptent pas. Starter répond à 10 appels en même temps et Pro n'a pas de limite ; les appels simultanés puisent dans les mêmes minutes.
+Le forfait Starter de Digital Construct coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. Digital Construct compte l'utilisation à la seconde, et les appels de moins de 10 secondes ou ceux qu'il termine comme spam ne comptent pas. Starter répond à 10 appels en même temps et Pro n'a pas de limite ; les appels simultanés puisent dans les mêmes minutes.
 
-LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. Vous décidez en langage courant quels appels sont urgents, et il peut les transférer vers votre numéro de transfert. Si le transfert échoue, il propose de prendre un message, et votre équipe peut recevoir une alerte « Transfert d'appel échoué ». Il réserve dans Google Calendar, Cal.com ou Calendly et, si l'appelant accepte, envoie par SMS une confirmation et un rappel 24 heures avant aux numéros des États-Unis, du Canada et de Porto Rico.
+Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. Vous décidez en langage courant quels appels sont urgents, et il peut les transférer vers votre numéro de transfert. Si le transfert échoue, il propose de prendre un message, et votre équipe peut recevoir une alerte « Transfert d'appel échoué ». Il réserve dans Google Calendar, Cal.com ou Calendly et, si l'appelant accepte, envoie par SMS une confirmation et un rappel 24 heures avant aux numéros des États-Unis, du Canada et de Porto Rico.
 
-LobbyStack ne se synchronise ni avec ServiceTitan, ni avec Housecall Pro, ni avec Jobber, et il ne réserve que dans Google Calendar, Cal.com ou Calendly. Les appels urgents vont vers votre numéro de transfert, sans présenter l'appelant au technicien, et vous n'avez pas de rotation de garde. Aucun agent humain ne prend le relais, et l'IA ne répond pas aux SMS. Le forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Voyez comment il traite les appels urgents sur la page [réceptionniste IA en chauffage et climatisation](/fr/solutions/ai-receptionist-for-hvac/).
+Digital Construct ne se synchronise ni avec ServiceTitan, ni avec Housecall Pro, ni avec Jobber, et il ne réserve que dans Google Calendar, Cal.com ou Calendly. Les appels urgents vont vers votre numéro de transfert, sans présenter l'appelant au technicien, et vous n'avez pas de rotation de garde. Aucun agent humain ne prend le relais, et l'IA ne répond pas aux SMS. Le forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Voyez comment il traite les appels urgents sur la page [réceptionniste IA en chauffage et climatisation](/fr/solutions/ai-receptionist-for-hvac/).
 
 ## Combien coûte une permanence téléphonique en chauffage et climatisation ?
 
@@ -150,17 +150,17 @@ Chaque ligne donne l'option la moins chère pour 40 appels (120 minutes), puis p
 - **Rosie :** 49 $, ou 149 $ avec réservation et transferts ; 149 $, car 300 minutes dépassent les 250 du forfait à 49 $
 - **Goodcall :** 79 $ aux deux volumes
 - **Sameday AI :** à partir de 449 $ aux deux volumes
-- **LobbyStack (le nôtre) :** 30 $ ; 30 $ + 150 x 0,20 $ = 60 $
+- **Digital Construct (le nôtre) :** 30 $ ; 30 $ + 150 x 0,20 $ = 60 $
 
 ### Les frais qui changent la facture
 
 AnswerForce facture 75 $ de mise en service sur Intro, et Nexa des frais de mise en service dont il ne publie pas le montant. A Message Center peut facturer les jours fériés, les appels sortants et la mise en relation. MAP ajoute des frais de télécommunication et de jours fériés, SAS facture 0,10 $ la minute pour vous passer un appel, et la prise de rendez-vous par les réceptionnistes humains de Smith.ai coûte 1,50 $ par appel. Jobber Receptionist exige aussi un forfait Jobber, et Rosie vous fait passer au forfait supérieur quand vous dépassez vos minutes.
 
-LobbyStack ne facture de frais de mise en service sur aucun forfait. Sur Starter et Pro, les propriétaires et les administrateurs peuvent fixer un plafond mensuel de dépassement, et LobbyStack n'en fixe aucun par défaut. Une fois le plafond atteint, les nouveaux appelants tombent sur une tonalité occupée.
+Digital Construct ne facture de frais de mise en service sur aucun forfait. Sur Starter et Pro, les propriétaires et les administrateurs peuvent fixer un plafond mensuel de dépassement, et Digital Construct n'en fixe aucun par défaut. Une fois le plafond atteint, les nouveaux appelants tombent sur une tonalité occupée.
 
 ## Un service de réponse téléphonique peut-il joindre votre technicien de garde ?
 
-Oui, s'il travaille à partir de votre calendrier de garde. A Message Center, MAP et SAS disent en suivre un, et peuvent donc joindre la personne de garde cette nuit-là. La plupart des services IA envoient les appels urgents vers un numéro d'escalade, essaient tour à tour une courte liste de contacts ou font sonner une file d'équipe. LobbyStack les envoie vers votre numéro de transfert. Pour couvrir les nuits et les week-ends sans plus, voyez notre page [réponse hors horaires pour entrepreneurs](/fr/solutions/after-hours-answering-service-for-contractors/).
+Oui, s'il travaille à partir de votre calendrier de garde. A Message Center, MAP et SAS disent en suivre un, et peuvent donc joindre la personne de garde cette nuit-là. La plupart des services IA envoient les appels urgents vers un numéro d'escalade, essaient tour à tour une courte liste de contacts ou font sonner une file d'équipe. Digital Construct les envoie vers votre numéro de transfert. Pour couvrir les nuits et les week-ends sans plus, voyez notre page [réponse hors horaires pour entrepreneurs](/fr/solutions/after-hours-answering-service-for-contractors/).
 
 | Service | Appels urgents | Calendrier de garde | Langues |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Oui, s'il travaille à partir de votre calendrier de garde. A Message Center, MA
 | Sameday AI | L'Emergency line fait sonner tous les membres les nuits et les week-ends | Files à tour de rôle | Multilingue sur Enterprise |
 | Goodcall | Flux d'orientation et de répartition ; transfert vers un contact d'escalade, jusqu'à trois essais | Non décrit | Non publiées |
 | Rosie | Transferts dès 149 $ ; en cascade sur 299 $ | La cascade essaie plusieurs numéros | Anglais, espagnol |
-| LobbyStack (le nôtre) | Vos règles décident de l'urgence ; transfert vers votre numéro de transfert ; message et alerte si le transfert échoue | Pas de planning ; vous changez le numéro de transfert dans les réglages | Parle plus de 70 langues |
+| Digital Construct (le nôtre) | Vos règles décident de l'urgence ; transfert vers votre numéro de transfert ; message et alerte si le transfert échoue | Pas de planning ; vous changez le numéro de transfert dans les réglages | Parle plus de 70 langues |
 
 ### Les services qui suivent un calendrier de garde
 
@@ -185,11 +185,11 @@ A Message Center, MAP et SAS indiquent sur leur site qu'ils travaillent à parti
 
 ### Les services qui envoient les appels urgents vers un seul numéro
 
-Jobber Receptionist, Housecall Pro CSR AI et LobbyStack envoient les appels urgents vers un contact ou un numéro de votre choix. Cette méthode marche quand un même téléphone joint toujours la personne de garde. Avec LobbyStack, vous changez ce numéro dans les réglages du réceptionniste quand le technicien de garde change. Le technicien ne reçoit aucune présentation pendant le transfert, et il peut lire le résumé de l'appel dans le tableau de bord ensuite.
+Jobber Receptionist, Housecall Pro CSR AI et Digital Construct envoient les appels urgents vers un contact ou un numéro de votre choix. Cette méthode marche quand un même téléphone joint toujours la personne de garde. Avec Digital Construct, vous changez ce numéro dans les réglages du réceptionniste quand le technicien de garde change. Le technicien ne reçoit aucune présentation pendant le transfert, et il peut lire le résumé de l'appel dans le tableau de bord ensuite.
 
 ## Quels services de réponse téléphonique fonctionnent avec ServiceTitan, Housecall Pro et Jobber ?
 
-A Message Center, AnswerForce et PATLive citent les trois sur leur page sectorielle, et Smith.ai propose des guides de configuration pour les trois. Sameday AI et Avoca sont des applications ServiceTitan certifiées qui se connectent aussi à Housecall Pro. Jobber et Housecall Pro conçoivent leurs propres réceptionnistes IA. LobbyStack ne se connecte à aucun des trois.
+A Message Center, AnswerForce et PATLive citent les trois sur leur page sectorielle, et Smith.ai propose des guides de configuration pour les trois. Sameday AI et Avoca sont des applications ServiceTitan certifiées qui se connectent aussi à Housecall Pro. Jobber et Housecall Pro conçoivent leurs propres réceptionnistes IA. Digital Construct ne se connecte à aucun des trois.
 
 | Service | ServiceTitan | Housecall Pro | Jobber | Comment |
 |---|---|---|---|---|
@@ -206,9 +206,9 @@ A Message Center, AnswerForce et PATLive citent les trois sur leur page sectorie
 | Ruby | Non cité | Non cité | Non cité | Zapier |
 | Nexa | Non cité | Non cité | Non cité | Intégration CRM sur Nexa 500 |
 | MAP Communications, SAS | Non cité | Non cité | Non cité | Aucune intégration citée |
-| LobbyStack (le nôtre) | Non | Non | Non | Google Calendar, Cal.com, Calendly ; webhooks signés ; API REST ; Zapier par les webhooks et l'API ; un serveur MCP |
+| Digital Construct (le nôtre) | Non | Non | Non | Google Calendar, Cal.com, Calendly ; webhooks signés ; API REST ; Zapier par les webhooks et l'API ; un serveur MCP |
 
-Si vos répartiteurs travaillent dans ServiceTitan et que l'intervention doit y figurer dès l'appel, choisissez Sameday AI, Avoca, Smith.ai ou un service humain qui cite ServiceTitan, et demandez à chacun de créer une intervention test dans ServiceTitan avant de signer. LobbyStack convient aux entreprises qui réservent dans Google Calendar, Cal.com ou Calendly, ou qui recopient les rendez-vous à la main dans leur logiciel ou les y envoient avec les webhooks de LobbyStack.
+Si vos répartiteurs travaillent dans ServiceTitan et que l'intervention doit y figurer dès l'appel, choisissez Sameday AI, Avoca, Smith.ai ou un service humain qui cite ServiceTitan, et demandez à chacun de créer une intervention test dans ServiceTitan avant de signer. Digital Construct convient aux entreprises qui réservent dans Google Calendar, Cal.com ou Calendly, ou qui recopient les rendez-vous à la main dans leur logiciel ou les y envoient avec les webhooks de Digital Construct.
 
 ## Un service de réponse téléphonique en chauffage et climatisation est-il rentable ?
 
@@ -216,7 +216,7 @@ Il est rentable quand les interventions que vous récupérez couvrent la facture
 
 Prenons un exemple avec des données fictives : 20 appels manqués, dont 1 sur 4 aurait réservé, et 300 $ de marge par intervention donnent 1 500 $. Un mois à 100 appels coûte de 60 $ à 1 160 $ chez les services aux prix complets ci-dessus. Essayez vos propres chiffres dans le [calculateur de revenus des appels manqués](/fr/missed-call-revenue-calculator/).
 
-En avril, vous laissez inutilisée la plus grande partie d'un forfait taillé pour juillet. Avec les forfaits à l'usage d'A Message Center, SAS, MAP et PATLive, vous payez peu pendant les mois creux. SAS et PATLive vous laissent changer de forfait pour le mois suivant, et LobbyStack vous permet de monter ou de descendre en gamme depuis les réglages de facturation.
+En avril, vous laissez inutilisée la plus grande partie d'un forfait taillé pour juillet. Avec les forfaits à l'usage d'A Message Center, SAS, MAP et PATLive, vous payez peu pendant les mois creux. SAS et PATLive vous laissent changer de forfait pour le mois suivant, et Digital Construct vous permet de monter ou de descendre en gamme depuis les réglages de facturation.
 
 ## Comment choisir votre service de réponse téléphonique ?
 
@@ -226,37 +226,37 @@ Relevez sur votre facture de téléphone le nombre d'appels et leur durée moyen
 
 ### 2. Passez trois appels tests avant de signer
 
-Appelez chaque finaliste trois fois : une panne de chauffage à 2 h du matin avec un bébé à la maison, une demande d'entretien saisonnier et un appelant hispanophone. Vérifiez qui a répondu, ce que disait le résumé et si le technicien de garde a reçu l'appel. Essais : PATLive 14 jours, SAS 14 jours ou 200 minutes, essais gratuits chez MAP et Housecall Pro, Rosie 7 jours, forfait IA Free de Smith.ai, et LobbyStack Gratuit, avec 30 minutes par mois et un numéro de téléphone gratuit pendant 14 jours.
+Appelez chaque finaliste trois fois : une panne de chauffage à 2 h du matin avec un bébé à la maison, une demande d'entretien saisonnier et un appelant hispanophone. Vérifiez qui a répondu, ce que disait le résumé et si le technicien de garde a reçu l'appel. Essais : PATLive 14 jours, SAS 14 jours ou 200 minutes, essais gratuits chez MAP et Housecall Pro, Rosie 7 jours, forfait IA Free de Smith.ai, et Digital Construct Gratuit, avec 30 minutes par mois et un numéro de téléphone gratuit pendant 14 jours.
 
 ### 3. Lisez les conditions de facturation et les frais
 
-Un faux numéro de 20 secondes vous coûte une minute entière chez MAP, PATLive, Ruby et Rosie, et chez AnswerForce après ses 30 premiers appels courts de chaque cycle. SAS le facture à la seconde, et LobbyStack compte 20 secondes. Vérifiez ensuite les frais de jours fériés, de télécommunication et de mise en service, ainsi que les préavis : MAP demande un préavis écrit un mois avant votre prochaine facture.
+Un faux numéro de 20 secondes vous coûte une minute entière chez MAP, PATLive, Ruby et Rosie, et chez AnswerForce après ses 30 premiers appels courts de chaque cycle. SAS le facture à la seconde, et Digital Construct compte 20 secondes. Vérifiez ensuite les frais de jours fériés, de télécommunication et de mise en service, ainsi que les préavis : MAP demande un préavis écrit un mois avant votre prochaine facture.
 
 ### 4. Gardez votre numéro grâce au renvoi d'appel
 
-Renvoyez votre numéro actuel depuis votre opérateur pour le débordement, les appels hors horaires ou tous les appels : le numéro peint sur vos camions ne change pas. Jobber Receptionist exige un numéro de téléphone Jobber. Avec LobbyStack, vous choisissez les appels qu'il prend en réglant le renvoi chez votre opérateur, et vous pouvez aussi demander à l'équipe la portabilité de votre numéro.
+Renvoyez votre numéro actuel depuis votre opérateur pour le débordement, les appels hors horaires ou tous les appels : le numéro peint sur vos camions ne change pas. Jobber Receptionist exige un numéro de téléphone Jobber. Avec Digital Construct, vous choisissez les appels qu'il prend en réglant le renvoi chez votre opérateur, et vous pouvez aussi demander à l'équipe la portabilité de votre numéro.
 
 ## Questions fréquentes sur la réponse téléphonique en chauffage et climatisation
 
 ### Existe-t-il un service de réponse téléphonique gratuit pour les chauffagistes ?
 
-Aucun service humain de ce comparatif n'est gratuit ; les essais s'en approchent le plus. Le forfait IA Free de Smith.ai couvre 25 vrais appels par mois. LobbyStack Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : si vous y renvoyez votre ligne professionnelle, il y répond pendant deux semaines.
+Aucun service humain de ce comparatif n'est gratuit ; les essais s'en approchent le plus. Le forfait IA Free de Smith.ai couvre 25 vrais appels par mois. Digital Construct Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : si vous y renvoyez votre ligne professionnelle, il y répond pendant deux semaines.
 
 ### Un service de réponse téléphonique peut-il ne prendre que les appels hors horaires ?
 
-Oui. Demandez à votre opérateur de renvoyer les appels à la fermeture. PATLive, Ruby et Smith.ai disent appliquer le même tarif hors horaires. LobbyStack répond aux appels que votre opérateur lui renvoie : votre règle de renvoi fixe donc ses heures.
+Oui. Demandez à votre opérateur de renvoyer les appels à la fermeture. PATLive, Ruby et Smith.ai disent appliquer le même tarif hors horaires. Digital Construct répond aux appels que votre opérateur lui renvoie : votre règle de renvoi fixe donc ses heures.
 
 ### Un service de réponse téléphonique peut-il répondre en espagnol ?
 
-Oui. AnswerForce, PATLive, MAP, Ruby, Nexa, Rosie et les forfaits IA de Smith.ai annoncent l'anglais et l'espagnol, et les forfaits humains de Smith.ai facturent 1,00 $ par appel pour une ligne espagnole dédiée. SAS propose l'espagnol, mais cite deux prix. LobbyStack parle plus de 70 langues, dont l'espagnol.
+Oui. AnswerForce, PATLive, MAP, Ruby, Nexa, Rosie et les forfaits IA de Smith.ai annoncent l'anglais et l'espagnol, et les forfaits humains de Smith.ai facturent 1,00 $ par appel pour une ligne espagnole dédiée. SAS propose l'espagnol, mais cite deux prix. Digital Construct parle plus de 70 langues, dont l'espagnol.
 
 ### Que se passe-t-il si le technicien de garde ne répond pas ?
 
-Goodcall peut essayer jusqu'à trois contacts d'escalade, le forfait à 299 $ de Rosie essaie plusieurs numéros, l'Emergency line de Sameday AI fait sonner tous les membres, et les agents de MAP suivent le calendrier que vous leur fournissez. Chez LobbyStack, le réceptionniste quitte l'appel dès que le téléphone du technicien sonne : sans réponse, l'appelant tombe sur sa messagerie vocale, s'il en a une. Si le transfert échoue, LobbyStack prévient l'appelant, propose de prendre un message et peut envoyer à votre équipe une alerte « Transfert d'appel échoué ». Nous n'avons pas trouvé de réponse sur les pages des autres fournisseurs : posez la question pendant l'essai.
+Goodcall peut essayer jusqu'à trois contacts d'escalade, le forfait à 299 $ de Rosie essaie plusieurs numéros, l'Emergency line de Sameday AI fait sonner tous les membres, et les agents de MAP suivent le calendrier que vous leur fournissez. Chez Digital Construct, le réceptionniste quitte l'appel dès que le téléphone du technicien sonne : sans réponse, l'appelant tombe sur sa messagerie vocale, s'il en a une. Si le transfert échoue, Digital Construct prévient l'appelant, propose de prendre un message et peut envoyer à votre équipe une alerte « Transfert d'appel échoué ». Nous n'avons pas trouvé de réponse sur les pages des autres fournisseurs : posez la question pendant l'essai.
 
 ## Notre méthode de vérification
 
-Mis à jour le 9 octobre 2026. Ce jour-là, nous avons lu chaque prix, unité de facturation et frais de mise en service sur la page tarifaire, le centre d'aide ou les conditions du fournisseur. Pour les services sur devis, nous indiquons « prix sur demande », et nous ne comparons des unités de facturation différentes qu'avec le profil d'appels ci-dessus. Nous avons relevé les tarifs de dépassement de Ruby dans son centre d'aide le 10 octobre 2026. Les chiffres de LobbyStack viennent de sa [page tarifaire](/fr/pricing/). Certains comparatifs plus anciens citent des prix qui ont changé depuis : le forfait de 50 minutes de Ruby coûte 250 $ aujourd'hui. Notre prochain relevé des prix aura lieu en janvier 2027.
+Mis à jour le 9 octobre 2026. Ce jour-là, nous avons lu chaque prix, unité de facturation et frais de mise en service sur la page tarifaire, le centre d'aide ou les conditions du fournisseur. Pour les services sur devis, nous indiquons « prix sur demande », et nous ne comparons des unités de facturation différentes qu'avec le profil d'appels ci-dessus. Nous avons relevé les tarifs de dépassement de Ruby dans son centre d'aide le 10 octobre 2026. Les chiffres de Digital Construct viennent de sa [page tarifaire](/fr/pricing/). Certains comparatifs plus anciens citent des prix qui ont changé depuis : le forfait de 50 minutes de Ruby coûte 250 $ aujourd'hui. Notre prochain relevé des prix aura lieu en janvier 2027.
 
 Sources, toutes consultées le 9 octobre 2026 :
 
@@ -280,6 +280,6 @@ Sources, toutes consultées le 9 octobre 2026 :
 - **Des personnes à chaque appel et un calendrier de garde :** A Message Center, MAP Communications ou Specialty Answering Service.
 - **ServiceTitan, avec l'intervention créée dans le logiciel :** AnswerForce ou PATLive pour des agents humains, Sameday AI ou Smith.ai pour l'IA.
 - **Jobber ou Housecall Pro :** essayez d'abord le réceptionniste intégré.
-- **La réservation dans Google Calendar, Cal.com ou Calendly, le débordement et les appels hors horaires pour 30 $ à 100 $ par mois, avec des appelants qui parlent d'autres langues :** LobbyStack.
+- **La réservation dans Google Calendar, Cal.com ou Calendly, le débordement et les appels hors horaires pour 30 $ à 100 $ par mois, avec des appelants qui parlent d'autres langues :** Digital Construct.
 
-Vous voulez entendre LobbyStack prendre un appel pour une panne de chauffage avant de payer ? [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Les forfaits payants n'ont aucuns frais de mise en service, et vous pouvez résilier depuis les réglages de facturation, sans frais de résiliation. Voyez ensuite comment fonctionnent les appels urgents, les réservations et les transferts sur la page [réceptionniste IA en chauffage et climatisation](/fr/solutions/ai-receptionist-for-hvac/).
+Vous voulez entendre Digital Construct prendre un appel pour une panne de chauffage avant de payer ? [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Les forfaits payants n'ont aucuns frais de mise en service, et vous pouvez résilier depuis les réglages de facturation, sans frais de résiliation. Voyez ensuite comment fonctionnent les appels urgents, les réservations et les transferts sur la page [réceptionniste IA en chauffage et climatisation](/fr/solutions/ai-receptionist-for-hvac/).

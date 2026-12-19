@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { agentRules, agents, businessMemberships, businessNotifications, businesses, createDatabaseClient, withBusinessTransaction, knowledgeDocuments, knowledgeSnippets, users, websiteIngestionJobs, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { agentRules, agents, businessMemberships, businessNotifications, businesses, createDatabaseClient, withBusinessTransaction, knowledgeDocuments, knowledgeSnippets, users, websiteIngestionJobs, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { createAgentRule } from "./rules";
 import { deleteKnowledgeDocument, deleteKnowledgeDocumentInTransaction, deleteKnowledgeSnippet, deleteWebsiteKnowledge, updateKnowledgeSnippet, markKnowledgeDocumentFailed, postWebsiteImportFinishedInTransaction, postWebsiteRefreshedInTransaction } from "./knowledge";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Knowledge integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -102,7 +102,7 @@ describe.skipIf(!client)("website imports in the bell", () => {
     return { businessId, userId, doc, bell };
   }
   async function asWorker<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-    await tx.execute(sql`set local session authorization lobbystack_worker`);
+    await tx.execute(sql`set local session authorization callcenter_worker`);
     try { return await run(tx as unknown as Database); } finally { await tx.execute(sql`reset session authorization`); }
   }
 
@@ -170,7 +170,7 @@ describe.skipIf(!client)("website imports in the bell", () => {
       const two = await doc("website", "https://shop.example.net/");
       for (const [id, url] of [[one, "https://example.com/"], [two, "https://shop.example.net/"]] as const) await asWorker(tx, (db) => markKnowledgeDocumentFailed({ db }, { businessId, documentId: id, websiteImport: { url } }));
       await asWorker(tx, (db) => withBusinessTransaction(db, { businessId, actorType: "worker" }, (inner) => deleteKnowledgeDocumentInTransaction(inner, { businessId, documentId: one })));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       await deleteWebsiteKnowledge({ db: tx as unknown as Database }, { userId, businessId, documentId: two });
       await tx.execute(sql`reset role`);
       expect((await bell()).map((row) => row.resolvedAt)).toEqual([expect.any(Date), expect.any(Date)]);

@@ -1,6 +1,6 @@
-# LobbyStack Mintlify docs
+# Digital Construct Call Center Mintlify docs
 
-This directory contains the source for [docs.lobbystack.com](https://docs.lobbystack.com/).
+This directory contains the source for [docs.callcenter.srv1912542.hstgr.cloud](https://docs.callcenter.srv1912542.hstgr.cloud/).
 
 Mintlify is configured in the dashboard to read this repository with **Docs are in a subdirectory** enabled and the docs path set to:
 

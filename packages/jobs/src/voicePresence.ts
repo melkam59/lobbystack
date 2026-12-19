@@ -35,21 +35,21 @@ function store(): Redis {
     lazyConnect: true,
     maxRetriesPerRequest: 1,
     enableReadyCheck: true,
-    connectionName: "lobbystack:voice-presence",
-  }), "lobbystack:voice-presence");
+    connectionName: "callcenter:voice-presence",
+  }), "callcenter:voice-presence");
   return redis;
 }
 
 function key(businessId: string): string {
-  return `${process.env.REDIS_PREFIX ?? "lobbystack"}:voice-presence:${businessId}`;
+  return `${process.env.REDIS_PREFIX ?? "callcenter"}:voice-presence:${businessId}`;
 }
 
 function realtimeChannel(businessId: string): string {
-  return `${process.env.REDIS_PREFIX ?? "lobbystack"}:realtime:${businessId}`;
+  return `${process.env.REDIS_PREFIX ?? "callcenter"}:realtime:${businessId}`;
 }
 
 function gatewayKey(): string {
-  return `${process.env.REDIS_PREFIX ?? "lobbystack"}:voice-presence:gateways`;
+  return `${process.env.REDIS_PREFIX ?? "callcenter"}:voice-presence:gateways`;
 }
 
 export async function renewVoicePresenceGateway(gatewayId: string): Promise<void> {

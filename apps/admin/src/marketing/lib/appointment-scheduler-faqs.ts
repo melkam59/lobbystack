@@ -4,17 +4,17 @@ export const appointmentSchedulerFaqs: FaqItem[] = [
   {
     question: "What is an AI appointment setter?",
     answer:
-      "An AI appointment setter is a voice AI that books appointments over the phone. LobbyStack answers your inbound calls, asks what the caller needs, offers open times from your Google Calendar, Cal.com or Calendly and books the one they choose. It doesn't make outbound sales calls.",
+      "An AI appointment setter is a voice AI that books appointments over the phone. Digital Construct answers your inbound calls, asks what the caller needs, offers open times from your Google Calendar, Cal.com or Calendly and books the one they choose. It doesn't make outbound sales calls.",
   },
   {
     question: "What's the difference between an AI appointment setter and an AI appointment scheduler?",
     answer:
-      "An AI appointment setter often means outbound calls that book sales meetings, while an AI appointment scheduler books the calls that come to you. People use both names. LobbyStack is the second kind: it books, moves and cancels appointments while the caller is on the line.",
+      "An AI appointment setter often means outbound calls that book sales meetings, while an AI appointment scheduler books the calls that come to you. People use both names. Digital Construct is the second kind: it books, moves and cancels appointments while the caller is on the line.",
   },
   {
     question: "Which calendar does it book into?",
     answer:
-      "Google Calendar, Cal.com or Calendly. You connect your account and pick the calendar or event type that receives bookings. LobbyStack reads busy time from it, so it won't offer a slot that's already taken. Calendly needs a paid Calendly plan.",
+      "Google Calendar, Cal.com or Calendly. You connect your account and pick the calendar or event type that receives bookings. Digital Construct reads busy time from it, so it won't offer a slot that's already taken. Calendly needs a paid Calendly plan.",
   },
   {
     question: "Can I choose which questions it asks before booking?",
@@ -29,7 +29,7 @@ export const appointmentSchedulerFaqs: FaqItem[] = [
   {
     question: "Does it send confirmations and reminders?",
     answer:
-      "Yes, when the caller agrees on the call. LobbyStack texts a booking confirmation, a reminder 24 hours before the appointment and a cancellation confirmation. On LobbyStack Cloud, texts reach US and Canadian numbers.",
+      "Yes, when the caller agrees on the call. Digital Construct texts a booking confirmation, a reminder 24 hours before the appointment and a cancellation confirmation. On Digital Construct Cloud, texts reach US and Canadian numbers.",
   },
   {
     question: "Can it book appointments after hours?",

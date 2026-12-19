@@ -4,7 +4,7 @@ import { DateTime } from "luxon";
 export type CalcomEventTypeWarning =
   /** Services last a length the event type doesn't offer, so Cal.com books them at its default length. */
   | { code: "missing_lengths"; lengths: number[] }
-  /** An SMS workflow is attached, so Cal.com texts callers on top of LobbyStack's messages. */
+  /** An SMS workflow is attached, so Cal.com texts callers on top of Digital Construct Call Center's messages. */
   | { code: "sms_reminders" }
   /** Every location is a video call or a link, so bookings carry a meeting link instead of the caller's phone. */
   | { code: "video_location" }

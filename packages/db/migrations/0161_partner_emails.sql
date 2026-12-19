@@ -33,7 +33,7 @@ AS $$
   WHERE partner.id = p_partner_id
 $$;
 REVOKE ALL ON FUNCTION app.partner_brand(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO callcenter_app, callcenter_worker;
 
 -- The addresses of a partner's business's owners, for the email that tells
 -- them their partner released or deleted it. People see only their own row in
@@ -64,7 +64,7 @@ AS $$
     )
 $$;
 REVOKE ALL ON FUNCTION app.partner_business_owner_emails(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_business_owner_emails(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_business_owner_emails(uuid) TO callcenter_app, callcenter_worker;
 
 -- Whether the partner released a business the signed-in person still owns,
 -- so the partner's domain can send them to the host's dashboard, where it
@@ -92,4 +92,4 @@ AS $$
   )
 $$;
 REVOKE ALL ON FUNCTION app.partner_released_business_to_me(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_released_business_to_me(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.partner_released_business_to_me(uuid) TO callcenter_app;

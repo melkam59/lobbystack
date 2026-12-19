@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ recordProductEvent: vi.fn(), withBusinessTransaction: vi.fn(), bookAppointment: vi.fn() }));
 
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.withBusinessTransaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.withBusinessTransaction }));
 vi.mock("./productEvents", () => ({ recordProductEvent: mocks.recordProductEvent, recordProductEventBestEffort: mocks.recordProductEvent }));
 vi.mock("./booking", () => ({ bookAppointment: mocks.bookAppointment, findOpeningsInTransaction: vi.fn(), cancelAppointmentForCaller: vi.fn(), rescheduleAppointmentForCaller: vi.fn() }));
 

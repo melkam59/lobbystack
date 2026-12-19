@@ -6,7 +6,7 @@ const fixture = vi.hoisted(() => {
   return { resolve: vi.fn(), read: vi.fn(), save: vi.fn() };
 });
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerBrandSettings: fixture.read, savePartnerBrand: fixture.save }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerBrandSettings: fixture.read, savePartnerBrand: fixture.save }));
 
 // The real revalidatePath, inside the store Next.js gives a route handler, and the
 // tags Next.js puts on each cached page, so the test sees what a save expires.
@@ -58,7 +58,7 @@ it("reads the brand as the signed-in person on the partner the request names", a
 
 it("acts only on the host's partner on a partner's host, whatever partner the person is also on", async () => {
   // The headers the proxy sets on another partner's host.
-  const headers = { "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "https://other.portal.example.test" };
+  const headers = { "x-callcenter-brand": `partner:${otherPartnerId}`, "x-callcenter-brand-origin": "https://other.portal.example.test" };
   const elsewhere = await GET(new Request(`http://localhost:3000/api/partner/branding?partnerId=${partnerId}`, { headers }));
   expect(elsewhere.status).toBe(404);
   expect(await elsewhere.json()).toMatchObject({ code: "partner_not_found" });

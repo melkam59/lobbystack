@@ -51,7 +51,7 @@ describe("replacement Turnstile verification", () => {
     vi.stubEnv("APP_BASE_URL", "https://app.example.com");
     vi.stubEnv("TURNSTILE_SECRET_KEY", "secret");
     const solvedOn = (hostname: string) => vi.fn().mockResolvedValue(new Response(JSON.stringify({ success: true, hostname }), { status: 200 }));
-    request.headers = new Headers({ "x-lobbystack-brand": "partner:5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11", "x-lobbystack-brand-origin": "https://bright.portal.example.com" });
+    request.headers = new Headers({ "x-callcenter-brand": "partner:5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11", "x-callcenter-brand-origin": "https://bright.portal.example.com" });
     vi.stubGlobal("fetch", solvedOn("bright.portal.example.com"));
     await expect(verifyTurnstile({ token: "token" })).resolves.toBeUndefined();
     for (const hostname of ["other.portal.example.com", "app.example.com"]) {
@@ -62,7 +62,7 @@ describe("replacement Turnstile verification", () => {
     await expect(verifyTurnstile({ token: "token" })).rejects.toThrow("Turnstile verification failed.");
 
     // The host's own domain checks what it always has.
-    request.headers = new Headers({ "x-lobbystack-brand": "host" });
+    request.headers = new Headers({ "x-callcenter-brand": "host" });
     vi.stubGlobal("fetch", solvedOn("app.example.com"));
     await expect(verifyTurnstile({ token: "token" })).resolves.toBeUndefined();
   });

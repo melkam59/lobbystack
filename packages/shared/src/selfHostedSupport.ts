@@ -1,7 +1,7 @@
 /**
- * Paid support for people who run LobbyStack on their own servers. The
+ * Paid support for people who run Digital Construct Call Center on their own servers. The
  * software is the same MIT-licensed release either way; these plans sell help.
- * Buyers pay through Polar checkout links, with no LobbyStack account. A hosted
+ * Buyers pay through Polar checkout links, with no Digital Construct Call Center account. A hosted
  * customer can buy one too, so a support subscription may share a Polar
  * customer with a hosted plan or a partner tier, but it never sells either.
  */

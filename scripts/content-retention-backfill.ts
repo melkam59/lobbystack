@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
 import { and, asc, eq, gt, isNull, lt, ne, or, sql } from "drizzle-orm";
-import { createDatabaseClient, messages, storageObjects, transcripts, withBusinessTransaction, type Database } from "@lobbystack/db";
+import { createDatabaseClient, messages, storageObjects, transcripts, withBusinessTransaction, type Database } from "@callcenter/db";
 import { z } from "zod";
 import { contentExpiryForPlan, contentRetentionDays, isContentRetentionEnabled, resolveBusinessBillingPlan } from "../packages/domain/src/server/contentRetentionPolicy";
 
@@ -113,10 +113,10 @@ export async function backfillContentRetention(db: Database, raw: z.input<typeof
 async function main() {
   const input = parseContentRetentionArgs(process.argv.slice(2));
   if (!process.env.CONTENT_RETENTION_DATABASE_URL) throw new Error("CONTENT_RETENTION_DATABASE_URL is required.");
-  const client = createDatabaseClient("lobbystack_worker", { DATABASE_URL: process.env.CONTENT_RETENTION_DATABASE_URL });
+  const client = createDatabaseClient("callcenter_worker", { DATABASE_URL: process.env.CONTENT_RETENTION_DATABASE_URL });
   try {
     const role = await client.pool.query<{ current_user: string }>("select current_user");
-    if (role.rows[0]?.current_user !== "lobbystack_worker") throw new Error("Backfill requires the worker database role.");
+    if (role.rows[0]?.current_user !== "callcenter_worker") throw new Error("Backfill requires the worker database role.");
     console.log(JSON.stringify(await backfillContentRetention(client.db, { ...input, before: input.before.toISOString() })));
   } finally {
     await client.pool.end();

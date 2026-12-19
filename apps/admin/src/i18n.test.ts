@@ -123,7 +123,7 @@ it("treats a load as a network failure when both languages lose their connection
 
 it("names the deployment in every string and tells components when the name changes", () => {
   const resources = { onboarding: { title: "How did you hear about {{appName}}?" } };
-  expect(createI18nInstance({ locale: "en", resources }).t("onboarding:title")).toBe("How did you hear about LobbyStack?");
+  expect(createI18nInstance({ locale: "en", resources }).t("onboarding:title")).toBe("How did you hear about Digital Construct Call Center?");
   const instance = createI18nInstance({ locale: "en", resources, appName: "Acme Desk" });
   expect(instance.t("onboarding:title")).toBe("How did you hear about Acme Desk?");
   const listener = vi.fn();

@@ -1,5 +1,5 @@
-import { resolvePartnerActor, type PartnerMemberActor } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { resolvePartnerActor, type PartnerMemberActor } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 
 import { jsonError } from "./api-helpers";
 import { signedInRoute, type RouteOptions, type SignedInRequest } from "./operator-request";

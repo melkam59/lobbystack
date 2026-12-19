@@ -118,12 +118,12 @@ CREATE POLICY partner_packages_manager_update ON public.partner_packages FOR UPD
   USING (app.current_actor_type() = 'system' OR (app.current_actor_type() = 'operator' AND app.partner_role(partner_id) IN ('owner', 'admin')))
   WITH CHECK (app.current_actor_type() = 'system' OR (app.current_actor_type() = 'operator' AND app.partner_role(partner_id) IN ('owner', 'admin')));
 
-GRANT SELECT, INSERT ON public.partner_stripe_accounts, public.partner_packages TO lobbystack_app;
+GRANT SELECT, INSERT ON public.partner_stripe_accounts, public.partner_packages TO callcenter_app;
 -- An account row never moves to another partner. Reconnecting after a
 -- disconnection points it at the new account.
-GRANT UPDATE (stripe_account_id, country, currency, details_submitted, charges_enabled, payouts_enabled, disabled_reason, disconnected_at, synced_at, connected_by_user_id, updated_at) ON public.partner_stripe_accounts TO lobbystack_app;
+GRANT UPDATE (stripe_account_id, country, currency, details_submitted, charges_enabled, payouts_enabled, disabled_reason, disconnected_at, synced_at, connected_by_user_id, updated_at) ON public.partner_stripe_accounts TO callcenter_app;
 -- A package's price, allowance, currency and Stripe objects are fixed once
 -- it's made, since businesses may already pay them. It can be renamed, and
 -- archived to stop selling it.
-GRANT UPDATE (name, archived_at, updated_at) ON public.partner_packages TO lobbystack_app;
-GRANT SELECT ON public.partner_stripe_accounts, public.partner_packages TO lobbystack_readonly;
+GRANT UPDATE (name, archived_at, updated_at) ON public.partner_packages TO callcenter_app;
+GRANT SELECT ON public.partner_stripe_accounts, public.partner_packages TO callcenter_readonly;

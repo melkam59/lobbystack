@@ -1,7 +1,7 @@
 import { and, desc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
-import { agents, auditLogs, contacts, conversations, conversationSessions, defaultAgentIdOf, enqueueOutbox, instagramAccounts, messages, providerEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, auditLogs, contacts, conversations, conversationSessions, defaultAgentIdOf, enqueueOutbox, instagramAccounts, messages, providerEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { moveChannelInTransaction } from "./agents";

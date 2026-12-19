@@ -12,8 +12,8 @@ import { mkdir, readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { buildPhoneSessionConfig } from "@lobbystack/agent-core";
-import { demoSnapshot, isAgentVoice, isRuntimeLocale, agentVoices, runtimeLocales, type AgentVoice, type RuntimeLocale } from "@lobbystack/shared";
+import { buildPhoneSessionConfig } from "@callcenter/agent-core";
+import { demoSnapshot, isAgentVoice, isRuntimeLocale, agentVoices, runtimeLocales, type AgentVoice, type RuntimeLocale } from "@callcenter/shared";
 import OpenAI from "openai";
 import { LiveWS } from "openai/resources/live/ws";
 

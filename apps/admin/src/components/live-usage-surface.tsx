@@ -2,9 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { billingPlanCatalog } from "@lobbystack/shared";
+import { billingPlanCatalog } from "@callcenter/shared";
 
-import type { AllowanceUsage } from "@lobbystack/domain";
+import type { AllowanceUsage } from "@callcenter/domain";
 import { useBusinessCan } from "@/components/business-capabilities-provider";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import type { BillingUsageViewModel } from "@/lib/page-view-models";

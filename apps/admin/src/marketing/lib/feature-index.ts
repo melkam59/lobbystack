@@ -27,7 +27,7 @@ export type FeatureGroupId = "receptionist" | "training" | "afterCall" | "platfo
 
 const targets: Record<FeatureId, FeatureTarget> = {
   calls: { page: "/solutions/ai-phone-answering/" },
-  chat: { url: "https://docs.lobbystack.com/agent/widget" },
+  chat: { url: "https://docs.callcenter.srv1912542.hstgr.cloud/agent/widget" },
   booking: { page: "/solutions/ai-appointment-scheduler/" },
   rules: { page: "/features/rules/" },
   transfers: { page: "/features/call-transfers/" },
@@ -41,7 +41,7 @@ const targets: Record<FeatureId, FeatureTarget> = {
   api: { page: "/docs/api/" },
   selfHosting: { page: "/solutions/self-hosted-ai-receptionist/" },
   whiteLabel: { page: "/white-label/" },
-  source: { url: "https://github.com/lobbystack/lobbystack" },
+  source: { url: "https://github.com/melkam59/callcenter" },
 }
 
 export const featureGroups: { id: FeatureGroupId; features: FeatureId[] }[] = [
@@ -82,7 +82,7 @@ export const featureIndexCopy = {
       calls: {
         title: "Call answering",
         tagline: "Every call answered, day or night",
-        body: "LobbyStack picks up every call, day or night, speaks 70+ languages and takes several calls at once.",
+        body: "Digital Construct picks up every call, day or night, speaks 70+ languages and takes several calls at once.",
       },
       chat: {
         title: "Website chat",
@@ -102,7 +102,7 @@ export const featureIndexCopy = {
       transfers: {
         title: "Call transfers",
         tagline: "Urgent callers reach your phone",
-        body: "Urgent callers reach your phone. LobbyStack handles the routine calls and takes a message when nobody picks up.",
+        body: "Urgent callers reach your phone. Digital Construct handles the routine calls and takes a message when nobody picks up.",
       },
       inbox: {
         title: "Inbox",
@@ -142,12 +142,12 @@ export const featureIndexCopy = {
       api: {
         title: "API and CLI",
         tagline: "Build on calls and bookings",
-        body: "Read calls, contacts and messages, book appointments, and set up a business from your own code or the lobbystack command.",
+        body: "Read calls, contacts and messages, book appointments, and set up a business from your own code or the callcenter command.",
       },
       selfHosting: {
         title: "Self-hosting",
         tagline: "Run it on your servers",
-        body: "Run LobbyStack on your own servers with Docker Compose and keep call data in your infrastructure.",
+        body: "Run Digital Construct on your own servers with Docker Compose and keep call data in your infrastructure.",
       },
       whiteLabel: {
         title: "White-label",
@@ -174,7 +174,7 @@ export const featureIndexCopy = {
       calls: {
         title: "Réponse aux appels",
         tagline: "Chaque appel décroché, jour et nuit",
-        body: "LobbyStack décroche chaque appel, jour et nuit, parle plus de 70 langues et prend plusieurs appels à la fois.",
+        body: "Digital Construct décroche chaque appel, jour et nuit, parle plus de 70 langues et prend plusieurs appels à la fois.",
       },
       chat: {
         title: "Clavardage sur votre site",
@@ -194,7 +194,7 @@ export const featureIndexCopy = {
       transfers: {
         title: "Transferts d’appels",
         tagline: "Les urgences sonnent chez vous",
-        body: "Les appels urgents sonnent sur votre téléphone. LobbyStack traite les appels courants et prend un message si personne ne décroche.",
+        body: "Les appels urgents sonnent sur votre téléphone. Digital Construct traite les appels courants et prend un message si personne ne décroche.",
       },
       inbox: {
         title: "Boîte de réception",
@@ -234,12 +234,12 @@ export const featureIndexCopy = {
       api: {
         title: "API et CLI",
         tagline: "Construisez sur vos appels",
-        body: "Lisez les appels, les contacts et les messages, prenez des rendez‑vous et configurez une entreprise depuis votre code ou la commande lobbystack.",
+        body: "Lisez les appels, les contacts et les messages, prenez des rendez‑vous et configurez une entreprise depuis votre code ou la commande callcenter.",
       },
       selfHosting: {
         title: "Auto-hébergement",
         tagline: "Sur vos propres serveurs",
-        body: "Faites tourner LobbyStack sur vos serveurs avec Docker Compose et gardez les données d’appels dans votre infrastructure.",
+        body: "Faites tourner Digital Construct sur vos serveurs avec Docker Compose et gardez les données d’appels dans votre infrastructure.",
       },
       whiteLabel: {
         title: "Marque blanche",
@@ -266,7 +266,7 @@ export const featureIndexCopy = {
       calls: {
         title: "Atención de llamadas",
         tagline: "Cada llamada atendida, día y noche",
-        body: "LobbyStack contesta cada llamada, de día o de noche, habla más de 70 idiomas y atiende varias llamadas a la vez.",
+        body: "Digital Construct contesta cada llamada, de día o de noche, habla más de 70 idiomas y atiende varias llamadas a la vez.",
       },
       chat: {
         title: "Chat web",
@@ -286,7 +286,7 @@ export const featureIndexCopy = {
       transfers: {
         title: "Transferencia de llamadas",
         tagline: "Las urgencias suenan en su teléfono",
-        body: "Las llamadas urgentes suenan en su teléfono. LobbyStack resuelve las de rutina y toma un mensaje si nadie contesta.",
+        body: "Las llamadas urgentes suenan en su teléfono. Digital Construct resuelve las de rutina y toma un mensaje si nadie contesta.",
       },
       inbox: {
         title: "Bandeja de entrada",
@@ -326,12 +326,12 @@ export const featureIndexCopy = {
       api: {
         title: "API y CLI",
         tagline: "Construya sobre llamadas y citas",
-        body: "Lea llamadas, contactos y mensajes, reserve citas y configure un negocio desde su código o el comando lobbystack.",
+        body: "Lea llamadas, contactos y mensajes, reserve citas y configure un negocio desde su código o el comando callcenter.",
       },
       selfHosting: {
         title: "Autoalojamiento",
         tagline: "En sus propios servidores",
-        body: "Ejecute LobbyStack en sus propios servidores con Docker Compose y mantenga los datos de las llamadas en su infraestructura.",
+        body: "Ejecute Digital Construct en sus propios servidores con Docker Compose y mantenga los datos de las llamadas en su infraestructura.",
       },
       whiteLabel: {
         title: "Marca blanca",
@@ -358,7 +358,7 @@ export const featureIndexCopy = {
       calls: {
         title: "Javljanje na pozive",
         tagline: "Svaki poziv primljen, danju i noću",
-        body: "LobbyStack se javlja na svaki poziv, danju i noću, govori više od 70 jezika i vodi više poziva istovremeno.",
+        body: "Digital Construct se javlja na svaki poziv, danju i noću, govori više od 70 jezika i vodi više poziva istovremeno.",
       },
       chat: {
         title: "Čet na sajtu",
@@ -378,7 +378,7 @@ export const featureIndexCopy = {
       transfers: {
         title: "Preusmeravanje poziva",
         tagline: "Hitni pozivi zvone kod Vas",
-        body: "Hitni pozivi zvone na Vašem telefonu. LobbyStack rešava rutinske pozive i prima poruku ako se niko ne javi.",
+        body: "Hitni pozivi zvone na Vašem telefonu. Digital Construct rešava rutinske pozive i prima poruku ako se niko ne javi.",
       },
       inbox: {
         title: "Prijemno sanduče",
@@ -418,12 +418,12 @@ export const featureIndexCopy = {
       api: {
         title: "API i CLI",
         tagline: "Gradite na pozivima i terminima",
-        body: "Čitajte pozive, kontakte i poruke, zakazujte termine i podesite firmu iz svog koda ili komandom lobbystack.",
+        body: "Čitajte pozive, kontakte i poruke, zakazujte termine i podesite firmu iz svog koda ili komandom callcenter.",
       },
       selfHosting: {
         title: "Samostalno hostovanje",
         tagline: "Na Vašim serverima",
-        body: "Pokrenite LobbyStack na svojim serverima uz Docker Compose i zadržite podatke o pozivima u svojoj infrastrukturi.",
+        body: "Pokrenite Digital Construct na svojim serverima uz Docker Compose i zadržite podatke o pozivima u svojoj infrastrukturi.",
       },
       whiteLabel: {
         title: "White-label",

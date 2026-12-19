@@ -4,7 +4,7 @@ seoTitle: "Precios de Ruby Receptionists 2026 y alternativa con IA"
 description: "Los precios de Ruby Receptionists van de $250 por 50 minutos a $1,725 por 500 en octubre de 2026. Vea excedentes, redondeo, contrato y una alternativa de $30."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/ruby-receptionists-alternative-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ruby-receptionists-alternative"
 
 Los **precios de Ruby Receptionists** empiezan en $250 al mes por 50 minutos, luego $395 por 100, $720 por 200 y $1,725 por 500, al 10 de octubre de 2026. El centro de ayuda de Ruby cobra los minutos extra de $5.40 a $4.00 en esos planes. Ruby redondea cada llamada al minuto siguiente y cuenta el tiempo en espera.
 
-LobbyStack escribió esta página, y vendemos una recepcionista con IA que compite con Ruby. Las dos contestan su teléfono de forma distinta: en Ruby atiende una recepcionista virtual capacitada, y en LobbyStack atiende una IA. Nuestro [plan Starter](/es/pricing/) cuesta $30 al mes por 150 minutos, con reservas y transferencias. Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Ningún plan de LobbyStack tiene tarifa de configuración. Leímos la página de precios, las preguntas frecuentes, las condiciones y el centro de ayuda de Ruby el 10 de octubre de 2026, y los enlazamos en Fuentes.
+Digital Construct escribió esta página, y vendemos una recepcionista con IA que compite con Ruby. Las dos contestan su teléfono de forma distinta: en Ruby atiende una recepcionista virtual capacitada, y en Digital Construct atiende una IA. Nuestro [plan Starter](/es/pricing/) cuesta $30 al mes por 150 minutos, con reservas y transferencias. Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Ningún plan de Digital Construct tiene tarifa de configuración. Leímos la página de precios, las preguntas frecuentes, las condiciones y el centro de ayuda de Ruby el 10 de octubre de 2026, y los enlazamos en Fuentes.
 
 ## ¿Qué es Ruby, la recepcionista virtual?
 
@@ -83,9 +83,9 @@ La página del servicio de contestación de Ruby todavía decía el 10 de octubr
 
 Para las tarifas de otros servicios en vivo, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
-## Ruby Receptionists frente a LobbyStack de un vistazo
+## Ruby Receptionists frente a Digital Construct de un vistazo
 
-| | Ruby | LobbyStack (nosotros) |
+| | Ruby | Digital Construct (nosotros) |
 | --- | --- | --- |
 | Quién contesta | Recepcionistas capacitadas con sede en Estados Unidos, apoyadas por herramientas de IA | Una recepcionista con IA que funciona con OpenAI GPT-Live |
 | Primer plan de pago | $250 por 50 minutos | $30 por 150 minutos (Starter) |
@@ -111,11 +111,11 @@ Precios y funciones revisados el 10 de octubre de 2026. Para comparar con más d
 
 ## ¿Cuánto le costará Ruby según su volumen de llamadas?
 
-Con 120 minutos al mes, unas 40 llamadas de 3 minutos, Ruby cuesta $485 y LobbyStack Starter cuesta $30. LobbyStack cuesta menos en cada volumen de la tabla, con una diferencia de $220 a $3,160 al mes. Esa diferencia paga a una persona capacitada en cada llamada, algo que LobbyStack no ofrece.
+Con 120 minutos al mes, unas 40 llamadas de 3 minutos, Ruby cuesta $485 y Digital Construct Starter cuesta $30. Digital Construct cuesta menos en cada volumen de la tabla, con una diferencia de $220 a $3,160 al mes. Esa diferencia paga a una persona capacitada en cada llamada, algo que Digital Construct no ofrece.
 
-La tabla supone facturación mensual en dólares estadounidenses antes de impuestos, el mismo volumen cada mes y las tarifas de excedente del centro de ayuda de Ruby. El precio de Ruby es su plan más barato para ese volumen, con excedente incluido. El de LobbyStack es el más barato entre Starter y Pro con excedente por minuto. No incluye los SMS de alerta ni los intentos de transferencia por encima de los incluidos, que cuestan $0.02 cada uno.
+La tabla supone facturación mensual en dólares estadounidenses antes de impuestos, el mismo volumen cada mes y las tarifas de excedente del centro de ayuda de Ruby. El precio de Ruby es su plan más barato para ese volumen, con excedente incluido. El de Digital Construct es el más barato entre Starter y Pro con excedente por minuto. No incluye los SMS de alerta ni los intentos de transferencia por encima de los incluidos, que cuestan $0.02 cada uno.
 
-| Minutos al mes | Ruby | LobbyStack (nosotros) |
+| Minutos al mes | Ruby | Digital Construct (nosotros) |
 | --- | --- | --- |
 | 50 | $250 (Call Ruby 50) | $30 (Starter) |
 | 100 | $395 (Call Ruby 100) | $30 (Starter) |
@@ -125,61 +125,61 @@ La tabla supone facturación mensual en dólares estadounidenses antes de impues
 | 500 | $1,725 (Call Ruby 500) | $100 (Starter + 350 × $0.20, o Pro) |
 | 1,000 | $3,350 (Call Ruby 1,000) | $190 (Pro + 500 × $0.18) |
 
-Con facturación anual, LobbyStack Starter cuesta $24 al mes y Pro $80, más el mismo excedente. Las páginas de Ruby que leímos solo muestran precios mensuales.
+Con facturación anual, Digital Construct Starter cuesta $24 al mes y Pro $80, más el mismo excedente. Las páginas de Ruby que leímos solo muestran precios mensuales.
 
 ### Un plomero con 100 llamadas al mes
 
 Suponga que una empresa de plomería recibe 100 llamadas al mes. La mitad son preguntas rápidas sobre horarios, zonas de servicio o "¿pueden venir hoy?", de 1 minuto 30 segundos cada una. La otra mitad son reservas y emergencias de 4 minutos 30 segundos.
 
 - **Ruby** redondea las llamadas cortas a 2 minutos y las largas a 5, lo que suma 350 minutos antes de la espera o el trabajo posterior. Call Ruby 350, un plan del centro de ayuda, cuesta $1,210. Call Ruby 200 más 150 minutos a $4.40 cuesta $1,380.
-- **LobbyStack** cuenta 300 minutos (75 + 225). Starter cuesta $60: $30 más 150 minutos extra a $0.20.
+- **Digital Construct** cuenta 300 minutos (75 + 225). Starter cuesta $60: $30 más 150 minutos extra a $0.20.
 
-Los dos productos manejan las emergencias de forma distinta. Una recepcionista de Ruby habla con la persona y luego transfiere la llamada o toma un mensaje. LobbyStack sigue sus reglas escritas y hace una transferencia ciega a su número de guardia. Si la transferencia no se conecta, avisa a quien llama, ofrece tomar un mensaje, y su equipo puede recibir una alerta "Live call transfer failed".
+Los dos productos manejan las emergencias de forma distinta. Una recepcionista de Ruby habla con la persona y luego transfiere la llamada o toma un mensaje. Digital Construct sigue sus reglas escritas y hace una transferencia ciega a su número de guardia. Si la transferencia no se conecta, avisa a quien llama, ofrece tomar un mensaje, y su equipo puede recibir una alerta "Live call transfer failed".
 
 ## Cuándo Ruby es la mejor opción
 
-Ruby pone a una persona capacitada en cada llamada que contesta, y LobbyStack no puede igualar eso. Una persona puede calmar a un cliente molesto, juzgar una petición fuera de lo común y llevar una conversación que sus reglas escritas no previeron. La admisión de clientes de un despacho de abogados, una disputa de facturación o una llamada delicada justifican el precio de Ruby. Ruby también ofrece:
+Ruby pone a una persona capacitada en cada llamada que contesta, y Digital Construct no puede igualar eso. Una persona puede calmar a un cliente molesto, juzgar una petición fuera de lo común y llevar una conversación que sus reglas escritas no previeron. La admisión de clientes de un despacho de abogados, una disputa de facturación o una llamada delicada justifican el precio de Ruby. Ruby también ofrece:
 
 - Recepcionistas que hablan español en cada plan, sin costo extra. Una respuesta de sus preguntas frecuentes habla de servicio 24/7; otra limita el servicio bilingüe de lunes a viernes, de 8 a. m. a 9 p. m., hora del Este, así que pregunte cuál aplica.
 - Cobro de pagos, formularios de admisión y llamadas salientes.
-- Transferencias al número que usted elija. LobbyStack hace una transferencia ciega a su número, o a un empleado que quien llama nombra.
+- Transferencias al número que usted elija. Digital Construct hace una transferencia ciega a su número, o a un empleado que quien llama nombra.
 - Chat web en la misma cuenta, y llamadas y SMS desde el número de su negocio.
 - Alojamiento de su número, que puede sustituir su servicio telefónico.
-- Servicios conformes con HIPAA, según su página de precios. LobbyStack no afirma cumplir con HIPAA.
+- Servicios conformes con HIPAA, según su página de precios. Digital Construct no afirma cumplir con HIPAA.
 - Más de 20 años al servicio de pequeñas empresas, según la página de inicio de Ruby.
 
-LobbyStack tiene carencias que podrían descartarlo. Ninguna persona contesta. Su IA no responde mensajes de texto, así que su equipo los contesta a mano desde el panel. Reserva solo en Google Calendar, Cal.com o Calendly, solo transfiere a su número o a un empleado nombrado, no ofrece chat web y se conecta con CRM y software del sector a través de webhooks y la API, sin integración nativa.
+Digital Construct tiene carencias que podrían descartarlo. Ninguna persona contesta. Su IA no responde mensajes de texto, así que su equipo los contesta a mano desde el panel. Reserva solo en Google Calendar, Cal.com o Calendly, solo transfiere a su número o a un empleado nombrado, no ofrece chat web y se conecta con CRM y software del sector a través de webhooks y la API, sin integración nativa.
 
-## Cuándo LobbyStack es la mejor opción
+## Cuándo Digital Construct es la mejor opción
 
-LobbyStack cuesta menos en cada volumen que calculamos, y sus minutos extra cuestan de $0.18 a $0.20, contra $3.30 a $5.40 en Ruby. Contesta las llamadas de rutina sobre horarios, precios, zonas de servicio y citas, y pasa las urgentes a su equipo. Vea cómo funciona la [atención telefónica con IA](/es/solutions/ai-phone-answering/).
+Digital Construct cuesta menos en cada volumen que calculamos, y sus minutos extra cuestan de $0.18 a $0.20, contra $3.30 a $5.40 en Ruby. Contesta las llamadas de rutina sobre horarios, precios, zonas de servicio y citas, y pasa las urgentes a su equipo. Vea cómo funciona la [atención telefónica con IA](/es/solutions/ai-phone-answering/).
 
-- **Reservas durante la llamada.** Con Google Calendar, Cal.com o Calendly conectado y su horario de atención definido, LobbyStack reserva en los espacios libres. Con el permiso de quien llama, envía por SMS una confirmación y un recordatorio 24 horas antes de la cita.
+- **Reservas durante la llamada.** Con Google Calendar, Cal.com o Calendly conectado y su horario de atención definido, Digital Construct reserva en los espacios libres. Con el permiso de quien llama, envía por SMS una confirmación y un recordatorio 24 horas antes de la cita.
 - **Cobro por segundo.** Las llamadas de menos de 10 segundos y las que la recepcionista corta como spam no cuentan.
 - **10 llamadas simultáneas en Starter, sin límite en Pro.** Si usted fija un tope de gasto en excedente y lo alcanza, quien llame oirá tono de ocupado hasta el mes siguiente o hasta que usted suba el tope.
 - **Un registro de cada llamada.** El panel guarda la grabación, la transcripción y el resumen, y su equipo recibe una alerta por correo cuando la recepcionista toma un mensaje.
-- **Más idiomas para quien llama.** LobbyStack habla más de 70 idiomas.
+- **Más idiomas para quien llama.** Digital Construct habla más de 70 idiomas.
 - **La cobertura que usted elija.** Puede contestar todas las llamadas, o solo las que su equipo no alcanza o las de fuera de horario, según la regla de desvío de su operador. Nuestra guía para [desviar las llamadas de su negocio](/es/blog/how-to-forward-business-calls/) explica cómo hacerlo.
-- **Código abierto.** LobbyStack tiene licencia MIT. Puede alojarlo usted mismo y conectar otras herramientas con la API REST y webhooks firmados.
+- **Código abierto.** Digital Construct tiene licencia MIT. Puede alojarlo usted mismo y conectar otras herramientas con la API REST y webhooks firmados.
 
-## ¿Cómo probar LobbyStack como alternativa a Ruby Receptionists?
+## ¿Cómo probar Digital Construct como alternativa a Ruby Receptionists?
 
-1. Regístrese en [app.lobbystack.com](https://app.lobbystack.com/es/signup). Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
+1. Regístrese en [app.callcenter.srv1912542.hstgr.cloud](https://app.callcenter.srv1912542.hstgr.cloud/es/signup). Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
 2. La configuración lo guía por los datos de su negocio, la importación de su sitio web, su información, el saludo y un plan.
 3. Escriba sus reglas de llamada en lenguaje sencillo y elija un modo de reserva: reservar la cita, tomar una solicitud para que su equipo la confirme o tomar un mensaje. Conecte Google Calendar, Cal.com o Calendly y defina su horario de atención, porque las reservas lo necesitan.
 4. Desde su navegador, haga las cinco llamadas que Ruby más atiende por usted: una pregunta de precio, una reserva, una urgencia, alguien que pide hablar con una persona y un número equivocado. Lea cada transcripción con quien se encarga del seguimiento.
-5. En Starter o Pro, elija un número, o desvíe el número actual de su negocio a LobbyStack cuando esté ocupado, cuando esté cerrado o siempre. Agregue un número de transferencia y elija cuándo transferir.
-6. Mantenga Ruby en su línea hasta que LobbyStack pase sus llamadas de prueba. Una cancelación en Ruby entra en vigor al final del periodo de 30 días en curso. Si Ruby aloja el número de su negocio, pregunte a Ruby cómo sacarlo antes de cancelar, y escriba al equipo de LobbyStack para portarlo.
+5. En Starter o Pro, elija un número, o desvíe el número actual de su negocio a Digital Construct cuando esté ocupado, cuando esté cerrado o siempre. Agregue un número de transferencia y elija cuándo transferir.
+6. Mantenga Ruby en su línea hasta que Digital Construct pase sus llamadas de prueba. Una cancelación en Ruby entra en vigor al final del periodo de 30 días en curso. Si Ruby aloja el número de su negocio, pregunte a Ruby cómo sacarlo antes de cancelar, y escriba al equipo de Digital Construct para portarlo.
 
 ## Preguntas sobre los precios de Ruby Receptionists
 
 ### ¿Ruby ofrece una prueba gratuita?
 
-Las páginas de Ruby que leímos no mencionan una prueba gratuita. Quien usa Ruby por primera vez tiene una garantía de devolución: cancele dentro de los 21 días siguientes a la compra, o antes de pasar de 500 minutos de recepcionista, lo que ocurra primero, y Ruby le reembolsa el servicio cancelado. El plan Free de LobbyStack no caduca. Le da 30 minutos de voz al mes sin tarjeta, y un número de teléfono gratis durante 14 días.
+Las páginas de Ruby que leímos no mencionan una prueba gratuita. Quien usa Ruby por primera vez tiene una garantía de devolución: cancele dentro de los 21 días siguientes a la compra, o antes de pasar de 500 minutos de recepcionista, lo que ocurra primero, y Ruby le reembolsa el servicio cancelado. El plan Free de Digital Construct no caduca. Le da 30 minutos de voz al mes sin tarjeta, y un número de teléfono gratis durante 14 días.
 
 ### ¿Ruby cobra las llamadas de spam?
 
-Ruby manda a su buzón de voz las llamadas automáticas que detecta su filtro y dice que no las contesta ni las cobra. Sus páginas no dicen cómo cobra un número equivocado o el spam que llega a una recepcionista, y sus condiciones cobran por lo menos un minuto por cada llamada atendida. LobbyStack no cuenta las llamadas de menos de 10 segundos ni las que su recepcionista corta como spam.
+Ruby manda a su buzón de voz las llamadas automáticas que detecta su filtro y dice que no las contesta ni las cobra. Sus páginas no dicen cómo cobra un número equivocado o el spam que llega a una recepcionista, y sus condiciones cobran por lo menos un minuto por cada llamada atendida. Digital Construct no cuenta las llamadas de menos de 10 segundos ni las que su recepcionista corta como spam.
 
 ### ¿Ruby cuesta menos que contratar a una recepcionista?
 
@@ -187,7 +187,7 @@ Sí, cuando recibe pocas llamadas. La [Oficina de Estadísticas Laborales de Est
 
 ### ¿Cuál es el servicio de contestación con IA más barato?
 
-El plan de pago más barato que encontramos en octubre de 2026 fue el de [AI-Receptionist.com](https://ai-receptionist.com/pricing), a $14 al mes por 75 minutos. La [recepcionista con IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) tiene un plan de $0 por 25 llamadas al mes, y luego $3 por llamada. LobbyStack Starter cuesta $30 por 150 minutos, y nuestro plan Free incluye un número de teléfono durante 14 días. Nuestra [guía de recepcionistas con IA gratis](/es/blog/free-ai-receptionist/) compara las opciones gratuitas.
+El plan de pago más barato que encontramos en octubre de 2026 fue el de [AI-Receptionist.com](https://ai-receptionist.com/pricing), a $14 al mes por 75 minutos. La [recepcionista con IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) tiene un plan de $0 por 25 llamadas al mes, y luego $3 por llamada. Digital Construct Starter cuesta $30 por 150 minutos, y nuestro plan Free incluye un número de teléfono durante 14 días. Nuestra [guía de recepcionistas con IA gratis](/es/blog/free-ai-receptionist/) compara las opciones gratuitas.
 
 ### ¿Ruby usa IA para contestar llamadas?
 
@@ -195,7 +195,7 @@ No. Las recepcionistas de Ruby contestan, y la IA trabaja tras bambalinas. Una h
 
 ### ¿Puedo conservar mi número si dejo Ruby?
 
-Si su operador tiene el número y desvía las llamadas a Ruby, cambie la regla de desvío para que apunte a LobbyStack. Si Ruby aloja el número, pregunte a Ruby cómo transferirlo antes de cancelar, y escriba al equipo de LobbyStack para portarlo. LobbyStack ofrece números en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda.
+Si su operador tiene el número y desvía las llamadas a Ruby, cambie la regla de desvío para que apunte a Digital Construct. Si Ruby aloja el número, pregunte a Ruby cómo transferirlo antes de cancelar, y escriba al equipo de Digital Construct para portarlo. Digital Construct ofrece números en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda.
 
 ## Elija Ruby si
 
@@ -206,7 +206,7 @@ Si su operador tiene el número y desvía las llamadas a Ruby, cambie la regla d
 - Necesita un proveedor que anuncie servicios conformes con HIPAA.
 - Su volumen de llamadas es tan bajo que los minutos de Ruby caben en su presupuesto.
 
-## Elija LobbyStack si
+## Elija Digital Construct si
 
 - La mayoría de sus llamadas son de rutina: horarios, precios, zonas de servicio y citas.
 - Quiere citas reservadas en Google Calendar, Cal.com o Calendly durante la llamada, con SMS de confirmación.
@@ -229,10 +229,10 @@ Revisadas el 10 de octubre de 2026, salvo que se indique otra fecha:
 - [Página de inicio de Ruby](https://www.ruby.com/)
 - [Bureau of Labor Statistics: Receptionists](https://www.bls.gov/ooh/office-and-administrative-support/receptionists.htm)
 - [Precios de AI-Receptionist.com](https://ai-receptionist.com/pricing) y [precios de la recepcionista con IA de Smith.ai](https://smith.ai/pricing/ai-receptionist), revisados el 9 de octubre de 2026
-- [Precios de LobbyStack](/es/pricing/)
+- [Precios de Digital Construct](/es/pricing/)
 
 ## Veredicto
 
-Ruby es la mejor opción cuando una persona capacitada tiene que atender la llamada: una admisión que pide criterio, un pago, personal que hable español o un cliente molesto. Usted paga de $3.15 a $5.00 por minuto incluido por esa persona, según el tamaño del plan. LobbyStack es la mejor opción cuando la mayoría de sus llamadas son preguntas de rutina y citas. Contesta 150 minutos por $30, reserva en Google Calendar, Cal.com o Calendly y transfiere las urgencias a su equipo.
+Ruby es la mejor opción cuando una persona capacitada tiene que atender la llamada: una admisión que pide criterio, un pago, personal que hable español o un cliente molesto. Usted paga de $3.15 a $5.00 por minuto incluido por esa persona, según el tamaño del plan. Digital Construct es la mejor opción cuando la mayoría de sus llamadas son preguntas de rutina y citas. Contesta 150 minutos por $30, reserva en Google Calendar, Cal.com o Calendly y transfiere las urgencias a su equipo.
 
-Para escuchar cómo responde LobbyStack a las preguntas de sus clientes, [empiece en el plan gratuito](https://app.lobbystack.com/es/signup). Tiene 30 minutos de voz al mes, con su propio saludo y sus reglas, y no necesita tarjeta.
+Para escuchar cómo responde Digital Construct a las preguntas de sus clientes, [empiece en el plan gratuito](https://app.callcenter.srv1912542.hstgr.cloud/es/signup). Tiene 30 minutos de voz al mes, con su propio saludo y sus reglas, y no necesita tarjeta.

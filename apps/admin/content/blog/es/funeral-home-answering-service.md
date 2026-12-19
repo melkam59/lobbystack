@@ -4,7 +4,7 @@ seoTitle: "Atención telefónica para funerarias: precios 2026"
 description: "Atención telefónica para funerarias 24 horas: compare servicios con personas y con IA en diciembre de 2026: precio, avisos de defunción y transferencias al director."
 pubDate: 2026-12-07T09:00:00-05:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/funeral-home-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "funeral-home-answering-service"
 
 Un servicio de **atención telefónica para funerarias** contesta cuando nadie en la funeraria puede hacerlo: un aviso de defunción a las 3 a. m., una enfermera de cuidados paliativos con los datos para el traslado, una familia que pregunta cuánto cuesta una cremación directa. Es lo que convierte a una casa en una **funeraria 24 horas** sin que alguien duerma junto al teléfono. En diciembre de 2026, en Estados Unidos, los servicios con personas de esta comparativa que publican precios cuestan de $107.50 a $187.80 por 30 llamadas al mes. Las tres recepcionistas con IA, Upfirst, Rosie y la nuestra, cuestan de $24.95 a $149 por las mismas llamadas.
 
-LobbyStack publica esta lista y vende una recepcionista con IA, así que la encontrará en la sección de IA, con sus límites por escrito. No tiene integración con software funerario ni calendario de guardias, y ninguna persona la respalda.
+Digital Construct publica esta lista y vende una recepcionista con IA, así que la encontrará en la sección de IA, con sus límites por escrito. No tiene integración con software funerario ni calendario de guardias, y ninguna persona la respalda.
 
 **Precios revisados el 7 de diciembre de 2026.** Leímos cada precio en el sitio del propio proveedor ese día, en dólares estadounidenses antes de impuestos. Para precios de atención telefónica fuera del sector funerario, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
@@ -28,7 +28,7 @@ Decida dos cosas primero. ¿Debe una persona hablar con cada familia en duelo, o
 - **Specialty Answering Service, el mejor para pagar por minuto con prueba gratis:** una página para funerarias que cubre los primeros avisos de defunción y las transferencias a sus directores, desde $44 al mes más $1.54 por minuto.
 - **Upfirst, la mejor IA económica con transferencias presentadas:** transferencias presentadas y en cascada en todos los planes, desde $24.95 al mes por 30 llamadas.
 - **Rosie, la mejor IA para meses con muchos minutos:** $149 al mes por 1,000 minutos en el plan que transfiere llamadas.
-- **LobbyStack (la nuestra), la mejor para localizar a cada director por su nombre:** $30 al mes por 150 minutos sin cargo de configuración, si puede prescindir de un calendario de guardias o de la sincronización con su software funerario.
+- **Digital Construct (la nuestra), la mejor para localizar a cada director por su nombre:** $30 al mes por 150 minutos sin cargo de configuración, si puede prescindir de un calendario de guardias o de la sincronización con su software funerario.
 
 ## ¿Cómo se comparan los servicios de atención telefónica para funerarias?
 
@@ -43,7 +43,7 @@ La tabla cubre tres servicios con personas y tres con IA. Cobran por llamada o p
 | [Specialty Answering Service](https://www.specialtyansweringservice.net/pricing/) | Personas | No | $44/mes + $1.54/min | Por minuto | Sí | $187.80 | $528.20 |
 | [Upfirst](https://upfirst.ai/pricing) | IA | No | $24.95/mes por 30 llamadas | Por llamada | Transferencias presentadas | $24.95 | $69.95 |
 | [Rosie](https://heyrosie.com/pricing) | IA | No | $49/mes por 250 min | Minutos | Desde $149 | $149 | $149 |
-| [LobbyStack](/es/pricing/) (la nuestra) | IA | No | $30/mes por 150 min | Por segundo | Sí, a un número o a un director por su nombre | $30 | $80 |
+| [Digital Construct](/es/pricing/) (la nuestra) | IA | No | $30/mes por 150 min | Por segundo | Sí, a un número o a un director por su nombre | $30 | $80 |
 
 La sección de costos más abajo muestra el plan y el cálculo detrás de cada celda.
 
@@ -69,7 +69,7 @@ La [página para funerarias](https://www.specialtyansweringservice.net/landing/f
 
 ## ¿Puede una IA contestar el teléfono de una funeraria?
 
-Sí, en las llamadas que usted le deje. Upfirst y Rosie venden recepcionistas con IA con páginas para funerarias, y LobbyStack también sirve. La configuración habitual envía cada aviso de defunción directo al director de guardia y deja a la IA el resto: horarios de servicios, cómo llegar, preguntas sobre esquelas y solicitudes de previsión funeraria. Algunas familias quizá quieran a una persona en cuanto oigan una IA, así que agregue una regla que transfiera a quien lo pida.
+Sí, en las llamadas que usted le deje. Upfirst y Rosie venden recepcionistas con IA con páginas para funerarias, y Digital Construct también sirve. La configuración habitual envía cada aviso de defunción directo al director de guardia y deja a la IA el resto: horarios de servicios, cómo llegar, preguntas sobre esquelas y solicitudes de previsión funeraria. Algunas familias quizá quieran a una persona en cuanto oigan una IA, así que agregue una regla que transfiera a quien lo pida.
 
 ### Upfirst: la mejor IA económica con transferencias presentadas
 
@@ -79,13 +79,13 @@ La [página de precios](https://upfirst.ai/pricing) de Upfirst cobra por llamada
 
 La [página de precios](https://heyrosie.com/pricing) de Rosie empieza en $49 al mes por 250 minutos. Ese plan toma mensajes y envía por texto un enlace para agendar, pero no transfiere llamadas. Scale, a $149 por 1,000 minutos, agrega transferencias presentadas, en las que Rosie informa a su director antes de conectar, y transferencias en vivo. Growth, a $299 por 2,000 minutos, prueba varios números hasta que alguien contesta. Todos los planes contestan en inglés y español, y cada uno empieza con una prueba gratis de 7 días. La [página para funerarias](https://heyrosie.com/industries/funeral-homes) de Rosie dice que le avisa de inmediato de un fallecimiento reciente.
 
-### LobbyStack (la nuestra): la mejor para localizar a cada director por su nombre
+### Digital Construct (la nuestra): la mejor para localizar a cada director por su nombre
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, luego $0.18. Con pago anual, salen a $24 y $80 al mes, y ningún plan tiene cargo de configuración. LobbyStack mide el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, luego $0.18. Con pago anual, salen a $24 y $80 al mes, y ningún plan tiene cargo de configuración. Digital Construct mide el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos.
 
-Contesta todas las llamadas o solo las que su operador telefónico le desvía, como las de fuera de horario y las que su equipo no puede tomar durante un servicio. Escriba una regla en lenguaje común, por ejemplo "Si quien llama avisa de un fallecimiento, anota el nombre de la persona fallecida, el lugar y el número de quien llama, y transfiere la llamada", y el agente la envía a su número de transferencia predeterminado. Agregue a cada director como empleado con su número de teléfono, y quien pida a un director por su nombre llegará al teléfono de ese director. Suba su lista general de precios en PDF y responderá preguntas de precios con ella. Si una transferencia falla, LobbyStack puede avisarle por mensaje de texto o por correo, y le envía por correo el resumen de cada llamada que contesta. La recepcionista habla más de 70 idiomas con OpenAI GPT-Live.
+Contesta todas las llamadas o solo las que su operador telefónico le desvía, como las de fuera de horario y las que su equipo no puede tomar durante un servicio. Escriba una regla en lenguaje común, por ejemplo "Si quien llama avisa de un fallecimiento, anota el nombre de la persona fallecida, el lugar y el número de quien llama, y transfiere la llamada", y el agente la envía a su número de transferencia predeterminado. Agregue a cada director como empleado con su número de teléfono, y quien pida a un director por su nombre llegará al teléfono de ese director. Suba su lista general de precios en PDF y responderá preguntas de precios con ella. Si una transferencia falla, Digital Construct puede avisarle por mensaje de texto o por correo, y le envía por correo el resumen de cada llamada que contesta. La recepcionista habla más de 70 idiomas con OpenAI GPT-Live.
 
-Los límites importan en una funeraria. LobbyStack no tiene calendario de guardias, así que dirija el número de transferencia predeterminado al teléfono de quien esté de guardia. No tiene integración con software funerario; envía llamadas y contactos a sus propias herramientas por webhooks, una API REST y Zapier. No informa al director antes de una transferencia, y ninguna recepcionista humana la respalda. Starter incluye 20 intentos de transferencia al mes, luego $0.02 cada uno, y atiende 10 llamadas a la vez; Pro incluye 100 intentos y no tiene límite de llamadas simultáneas. Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
+Los límites importan en una funeraria. Digital Construct no tiene calendario de guardias, así que dirija el número de transferencia predeterminado al teléfono de quien esté de guardia. No tiene integración con software funerario; envía llamadas y contactos a sus propias herramientas por webhooks, una API REST y Zapier. No informa al director antes de una transferencia, y ninguna recepcionista humana la respalda. Starter incluye 20 intentos de transferencia al mes, luego $0.02 cada uno, y atiende 10 llamadas a la vez; Pro incluye 100 intentos y no tiene límite de llamadas simultáneas. Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
 
 ## ¿Cuánto cuesta la atención telefónica para funerarias?
 
@@ -99,13 +99,13 @@ Cada línea muestra la opción más barata para 30 llamadas (120 minutos) y lueg
 - **Specialty Answering Service:** $159 + 20 x $1.44 = $187.80; $269 + 180 x $1.44 = $528.20
 - **Upfirst:** $24.95; $59.95 + 10 x $1 = $69.95
 - **Rosie:** $149 en ambos volúmenes, en Scale, el plan que transfiere llamadas
-- **LobbyStack (la nuestra):** $30; $30 + 250 x $0.20 = $80
+- **Digital Construct (la nuestra):** $30; $30 + 250 x $0.20 = $80
 
 ### Cargos que cambian la factura
 
 Los planes por minuto cobran cada minuto que un operador pasa con una familia en duelo, y los primeros avisos duran. Los planes por llamada cobran lo mismo por un "¿a qué hora es el velorio?" de 30 segundos que por un primer aviso de 10 minutos. TCB cobra $0.10 por cada mensaje de texto que le envía, y el plan de $49 de Rosie no transfiere llamadas, así que la comparativa usa Scale.
 
-LobbyStack no tiene cargo de configuración en ningún plan. En Starter y Pro, el dueño puede fijar un tope mensual de gasto en excedentes, y LobbyStack no fija ninguno por defecto. Al llegar al tope, las llamadas se desvían a su número de transferencia predeterminado.
+Digital Construct no tiene cargo de configuración en ningún plan. En Starter y Pro, el dueño puede fijar un tope mensual de gasto en excedentes, y Digital Construct no fija ninguno por defecto. Al llegar al tope, las llamadas se desvían a su número de transferencia predeterminado.
 
 ## ¿Qué debe hacer un servicio de atención telefónica funeraria en cada llamada?
 
@@ -122,7 +122,7 @@ Escriba sus instrucciones antes de la prueba, tipo de llamada por tipo de llamad
 | Florería u otra funeraria | Dar la hora y la dirección del servicio, o tomar un mensaje para el director |
 | Una persona en crisis | Transferir de inmediato a una persona; si quien llama habla de hacerse daño, darle el 988, la línea de prevención del suicidio y crisis de Estados Unidos |
 
-En LobbyStack, cada fila se vuelve una regla en lenguaje común en su agente, sin diagramas que construir. Nuestros [guiones de atención telefónica](/es/blog/phone-answering-script/) ofrecen frases que puede adaptar para el saludo y la toma de mensajes.
+En Digital Construct, cada fila se vuelve una regla en lenguaje común en su agente, sin diagramas que construir. Nuestros [guiones de atención telefónica](/es/blog/phone-answering-script/) ofrecen frases que puede adaptar para el saludo y la toma de mensajes.
 
 ## ¿Un servicio de atención telefónica debe dar precios según la Funeral Rule?
 
@@ -138,7 +138,7 @@ Saque un mes de registros de llamadas de su teléfono u operador y cuente las qu
 
 ### 2. Decida quién contesta primero
 
-Puede seguir contestando usted y enviar al servicio solo las llamadas sin respuesta, o enviarle todas las llamadas fuera de horario. El ajuste Staff answers first de LobbyStack hace sonar el teléfono de guardia antes de que conteste la recepcionista, y usted pulsa 1 para tomar la llamada. Requiere un plan de pago.
+Puede seguir contestando usted y enviar al servicio solo las llamadas sin respuesta, o enviarle todas las llamadas fuera de horario. El ajuste Staff answers first de Digital Construct hace sonar el teléfono de guardia antes de que conteste la recepcionista, y usted pulsa 1 para tomar la llamada. Requiere un plan de pago.
 
 ### 3. Conserve su número
 
@@ -146,7 +146,7 @@ Desvíe su número actual desde su operador, para que las familias sigan llamand
 
 ### 4. Haga tres llamadas de prueba
 
-Llame tres veces a cada finalista: una familia que avisa de un fallecimiento en casa a las 2 a. m., una enfermera de cuidados paliativos que llama para un traslado, y alguien que pregunta cuánto cuesta una cremación directa. Haga una en español si las familias que atiende lo hablan. Revise el resumen, qué tan rápido sonó el teléfono correcto y si el precio coincidió con su lista. Pruebas: ASD al menos 30 días, Specialty Answering Service 14 días, Upfirst 14 días o 100 llamadas, Rosie 7 días, y LobbyStack Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
+Llame tres veces a cada finalista: una familia que avisa de un fallecimiento en casa a las 2 a. m., una enfermera de cuidados paliativos que llama para un traslado, y alguien que pregunta cuánto cuesta una cremación directa. Haga una en español si las familias que atiende lo hablan. Revise el resumen, qué tan rápido sonó el teléfono correcto y si el precio coincidió con su lista. Pruebas: ASD al menos 30 días, Specialty Answering Service 14 días, Upfirst 14 días o 100 llamadas, Rosie 7 días, y Digital Construct Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
 
 ## Preguntas sobre la atención telefónica para funerarias
 
@@ -160,19 +160,19 @@ La primera llamada es la que avisa de un fallecimiento y pone en marcha el traba
 
 ### ¿Puede un servicio de atención telefónica localizar al director de guardia?
 
-Sí. ASD permite a los directores entrar a las llamadas y unirse a los avisos de defunción desde su app. TCB y Specialty Answering Service transfieren las llamadas a sus directores, Upfirst ofrece transferencias presentadas y en cascada en todos los planes, y Rosie transfiere desde su plan de $149. LobbyStack transfiere a un número predeterminado o al director que nombre quien llama, sin calendario de guardias.
+Sí. ASD permite a los directores entrar a las llamadas y unirse a los avisos de defunción desde su app. TCB y Specialty Answering Service transfieren las llamadas a sus directores, Upfirst ofrece transferencias presentadas y en cascada en todos los planes, y Rosie transfiere desde su plan de $149. Digital Construct transfiere a un número predeterminado o al director que nombre quien llama, sin calendario de guardias.
 
 ### ¿Puedo conservar el número de mi funeraria?
 
-Sí. Configure su operador para desviar las llamadas sin respuesta de día y todas las llamadas fuera de horario. LobbyStack contesta lo que su operador le desvía, así que su regla de desvío fija su horario.
+Sí. Configure su operador para desviar las llamadas sin respuesta de día y todas las llamadas fuera de horario. Digital Construct contesta lo que su operador le desvía, así que su regla de desvío fija su horario.
 
 ### ¿Puede un servicio de atención telefónica para funerarias contestar en español?
 
-Sí. Rosie contesta en inglés y español en todos los planes, Upfirst anuncia más de 35 idiomas y LobbyStack más de 70. Para los horarios y cargos en español de los servicios con personas, vea nuestra guía de [servicios de atención telefónica bilingüe](/es/blog/bilingual-answering-service/).
+Sí. Rosie contesta en inglés y español en todos los planes, Upfirst anuncia más de 35 idiomas y Digital Construct más de 70. Para los horarios y cargos en español de los servicios con personas, vea nuestra guía de [servicios de atención telefónica bilingüe](/es/blog/bilingual-answering-service/).
 
 ## Cómo revisamos estos servicios
 
-Leímos cada precio y cada afirmación el 7 de diciembre de 2026, en el sitio del proveedor. Comparamos unidades de cobro distintas solo con el patrón de llamadas de arriba y no probamos la calidad de las llamadas. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en marzo de 2027.
+Leímos cada precio y cada afirmación el 7 de diciembre de 2026, en el sitio del proveedor. Comparamos unidades de cobro distintas solo con el patrón de llamadas de arriba y no probamos la calidad de las llamadas. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en marzo de 2027.
 
 Fuentes:
 
@@ -190,6 +190,6 @@ Fuentes:
 - **Operadores con cobro por minuto y prueba gratis de 14 días:** Specialty Answering Service.
 - **IA con transferencias presentadas y mensajes de ida y vuelta por menos de $70 al mes:** Upfirst.
 - **IA que informa a su director antes de una transferencia:** Rosie en Scale.
-- **Llamadas de noche y de desborde contestadas, avisos de defunción transferidos al director de guardia y preguntas de precio respondidas con su lista general de precios por $30 a $100 al mes:** LobbyStack.
+- **Llamadas de noche y de desborde contestadas, avisos de defunción transferidos al director de guardia y preguntas de precio respondidas con su lista general de precios por $30 a $100 al mes:** Digital Construct.
 
-¿Quiere oír a LobbyStack atender un aviso de defunción antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare planes en la [página de precios de LobbyStack](/es/pricing/), o vea cómo atiende las llamadas de noche en la página de [atención fuera de horario](/es/solutions/after-hours-answering-service/).
+¿Quiere oír a Digital Construct atender un aviso de defunción antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare planes en la [página de precios de Digital Construct](/es/pricing/), o vea cómo atiende las llamadas de noche en la página de [atención fuera de horario](/es/solutions/after-hours-answering-service/).

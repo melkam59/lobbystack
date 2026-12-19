@@ -4,7 +4,7 @@ set -euo pipefail
 psql_args=(
   --set=ON_ERROR_STOP=1
   --username "${POSTGRES_USER:-postgres}"
-  --dbname "${POSTGRES_DB:-lobbystack}"
+  --dbname "${POSTGRES_DB:-callcenter}"
 )
 
 if [[ -n "${PGHOST:-}" ]]; then
@@ -29,9 +29,9 @@ SELECT format('ALTER ROLE %I LOGIN PASSWORD %L NOBYPASSRLS', :'role_name', :'rol
 SQL
 }
 
-ensure_role lobbystack_migrator "${LOBBYSTACK_MIGRATOR_PASSWORD:-migrator}"
-ensure_role lobbystack_auth "${LOBBYSTACK_AUTH_PASSWORD:-auth}"
-ensure_role lobbystack_app "${LOBBYSTACK_APP_PASSWORD:-app}"
-ensure_role lobbystack_worker "${LOBBYSTACK_WORKER_PASSWORD:-worker}"
-ensure_role lobbystack_dispatcher "${LOBBYSTACK_DISPATCHER_PASSWORD:-dispatcher}"
-ensure_role lobbystack_readonly "${LOBBYSTACK_READONLY_PASSWORD:-readonly}"
+ensure_role callcenter_migrator "${CALLCENTER_MIGRATOR_PASSWORD:-migrator}"
+ensure_role callcenter_auth "${CALLCENTER_AUTH_PASSWORD:-auth}"
+ensure_role callcenter_app "${CALLCENTER_APP_PASSWORD:-app}"
+ensure_role callcenter_worker "${CALLCENTER_WORKER_PASSWORD:-worker}"
+ensure_role callcenter_dispatcher "${CALLCENTER_DISPATCHER_PASSWORD:-dispatcher}"
+ensure_role callcenter_readonly "${CALLCENTER_READONLY_PASSWORD:-readonly}"

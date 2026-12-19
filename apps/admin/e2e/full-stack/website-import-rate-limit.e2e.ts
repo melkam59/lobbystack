@@ -2,7 +2,7 @@ import { expect, test, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 
-import { knowledgeDocuments, websiteIngestionJobs } from "@lobbystack/db";
+import { knowledgeDocuments, websiteIngestionJobs } from "@callcenter/db";
 import onboarding from "../../public/locales/en/onboarding.json" with { type: "json" };
 
 import { migrator, removeFixtures, signUp, type Migrator } from "../fixtures/full-stack";

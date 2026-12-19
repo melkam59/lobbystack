@@ -1,5 +1,5 @@
-import type { SmsCodeCounter } from "@lobbystack/domain";
-import { countFixedWindows, fixedWindowCounter } from "@lobbystack/jobs";
+import type { SmsCodeCounter } from "@callcenter/domain";
+import { countFixedWindows, fixedWindowCounter } from "@callcenter/jobs";
 
 import { readyRedis } from "./redis";
 

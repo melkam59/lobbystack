@@ -1,6 +1,6 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 
-import { appointments, inboxItems, withBusinessTransaction } from "@lobbystack/db";
+import { appointments, inboxItems, withBusinessTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 import { APPOINTMENT_REQUESTS } from "./voice";

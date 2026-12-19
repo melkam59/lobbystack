@@ -5,7 +5,7 @@ const domain = vi.hoisted(() => ({
   listBusinessNotifications: vi.fn(async () => [{ id: "n1", kind: "payment_failed", category: "action", params: {}, href: "/workspace/billing", occurredAt: "2026-11-10T00:00:00.000Z", read: false }]),
   markBusinessNotificationsRead: vi.fn(async () => 1),
 }));
-vi.mock("@lobbystack/domain", () => domain);
+vi.mock("@callcenter/domain", () => domain);
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./read/route";

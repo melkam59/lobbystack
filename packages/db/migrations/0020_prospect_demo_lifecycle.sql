@@ -25,4 +25,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_prospect_demo_by_token(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_prospect_demo_by_token(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_prospect_demo_by_token(text) TO callcenter_app, callcenter_worker;

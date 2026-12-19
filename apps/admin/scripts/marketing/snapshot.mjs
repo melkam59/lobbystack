@@ -53,7 +53,7 @@ for (const file of walk(source)) {
 }
 
 // Static files the pages reference, so links and images resolve.
-for (const entry of ["illustrations", "screenshots", "og", "favicon.svg", "logo-icon.svg", "logo-icon.png", "lobbystack-logo.svg", "lobbystack-logo-long.webp", "webmcp.js"]) {
+for (const entry of ["illustrations", "screenshots", "og", "favicon.svg", "logo-icon.svg", "logo-icon.png", "callcenter-logo.svg", "callcenter-logo-long.webp", "webmcp.js"]) {
   const path = join(adminRoot, "public", entry)
   if (existsSync(path)) cpSync(path, join(output, entry), { recursive: true })
 }

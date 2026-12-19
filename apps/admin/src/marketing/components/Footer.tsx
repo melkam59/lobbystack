@@ -127,7 +127,7 @@ const footerSections = (locale: Locale) => {
       links: [
         {
           label: copy.helpCenter,
-          href: "https://docs.lobbystack.com/introduction",
+          href: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
         },
         { label: copy.blog, href: "/blog/" },
         {
@@ -138,7 +138,7 @@ const footerSections = (locale: Locale) => {
           label: copy.affiliateProgram,
           href: "/affiliate-program/",
         },
-        { label: "GitHub", href: "https://github.com/lobbystack/lobbystack" },
+        { label: "GitHub", href: "https://github.com/melkam59/callcenter" },
         { label: "Discord", href: "https://discord.gg/WKX4wCTTpJ" },
       ],
     },
@@ -146,7 +146,7 @@ const footerSections = (locale: Locale) => {
       title: copy.company,
       links: [
         { label: copy.about, href: "/about/" },
-        { label: copy.contact, href: "mailto:support@lobbystack.com" },
+        { label: copy.contact, href: "mailto:support@callcenter.srv1912542.hstgr.cloud" },
         { label: copy.privacy, href: "/privacy/" },
         { label: copy.cookiePolicy, href: "/cookie-policy/" },
         { label: copy.terms, href: "/terms/" },
@@ -181,8 +181,8 @@ export function Footer({ locale = "en", path }: FooterProps) {
             className="flex items-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           >
             <img
-              src="/lobbystack-logo.svg"
-              alt="LobbyStack"
+              src="/callcenter-logo.svg"
+              alt="Digital Construct"
               width={155}
               height={43}
               decoding="async"
@@ -192,12 +192,12 @@ export function Footer({ locale = "en", path }: FooterProps) {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/lobbystack/lobbystack"
+              href="https://github.com/melkam59/callcenter"
               className="text-muted-foreground transition-colors hover:text-foreground"
               aria-label="GitHub"
               data-ph-capture-attribute-section="footer_social"
               data-ph-capture-attribute-action="view_github"
-              data-ph-capture-attribute-destination="https://github.com/lobbystack/lobbystack"
+              data-ph-capture-attribute-destination="https://github.com/melkam59/callcenter"
             >
               <GithubIcon className="size-5" />
             </a>
@@ -246,7 +246,7 @@ export function Footer({ locale = "en", path }: FooterProps) {
       <div className="mx-auto max-w-site px-6 pb-8">
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <p>
-            © {new Date().getFullYear()} LobbyStack. {copy.rights}
+            © {new Date().getFullYear()} Digital Construct. {copy.rights}
           </p>
           <nav
             aria-label={languageLabels[locale]}

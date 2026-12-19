@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ advance: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ advanceOnboardingStage: fixture.advance, isOnboardingStage: (value: unknown) => ["create_business", "website", "verify_phone", "phone_number", "attribution", "complete"].includes(String(value)) }));
+vi.mock("@callcenter/domain", () => ({ advanceOnboardingStage: fixture.advance, isOnboardingStage: (value: unknown) => ["create_business", "website", "verify_phone", "phone_number", "attribution", "complete"].includes(String(value)) }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

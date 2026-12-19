@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
-import { HOST_EMAIL_BRAND, normalizeInterfaceLocale } from "@lobbystack/shared";
+import { HOST_EMAIL_BRAND, normalizeInterfaceLocale } from "@callcenter/shared";
 
-import { businesses, enqueueOutbox, numberTrials, phoneNumbers, platformKeyBusinesses, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, enqueueOutbox, numberTrials, phoneNumbers, platformKeyBusinesses, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { appBaseUrl } from "./appBaseUrl";
 import type { DomainContext } from "./context";

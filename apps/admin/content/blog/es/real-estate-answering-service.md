@@ -4,7 +4,7 @@ seoTitle: "Call center inmobiliario: precios 2026 con personas e IA"
 description: "Call center inmobiliario o atención telefónica con IA: compare precios de diciembre de 2026, solicitudes de visita, transferencias al agente y llamadas de noche."
 pubDate: 2026-12-03T09:00:00-05:00
 updatedDate: 2026-12-03T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/real-estate-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "real-estate-answering-service"
 
 Un servicio de atención telefónica para inmobiliarias, o **call center inmobiliario**, contesta cuando usted no puede: durante una visita, en la firma de una escritura o a las 9 p. m., cuando alguien llama desde su letrero de "Se vende". En diciembre de 2026, en Estados Unidos, servicios con personas como PATLive, Posh y Smith.ai cuestan de $230.80 a $415 por 40 llamadas al mes. Las cuatro recepcionistas con IA de esta comparativa, Upfirst, Rosie, la de Smith.ai y la nuestra, cuestan de $30 a $150 por las mismas llamadas.
 
-LobbyStack publica esta comparativa y vende una recepcionista con IA, así que la encontrará en la sección de IA con sus límites. No se conecta a Follow Up Boss, kvCORE ni al MLS, y ninguna persona la respalda.
+Digital Construct publica esta comparativa y vende una recepcionista con IA, así que la encontrará en la sección de IA con sus límites. No se conecta a Follow Up Boss, kvCORE ni al MLS, y ninguna persona la respalda.
 
 **Precios revisados el 3 de diciembre de 2026.** Ese día leímos cada precio en el sitio del propio proveedor, en dólares estadounidenses y sin impuestos. Estos servicios apuntan a agentes inmobiliarios de Estados Unidos. En México o España, pida precios locales y compárelos con los modelos de cobro de esta guía. Para precios fuera del sector inmobiliario, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Decida dos cosas primero: ¿debe contestar una persona a sus compradores y vende
 - **Upfirst, la mejor IA económica con transferencias presentadas:** mensajes de texto de ida y vuelta, transferencias presentadas y agenda en todos los planes, desde $24.95 al mes por 30 llamadas.
 - **Rosie, la mejor IA para meses con muchos minutos:** $149 al mes por 1,000 minutos en el plan que agenda y transfiere.
 - **Smith.ai AI Receptionist, la mejor IA con respaldo humano:** 25 llamadas al mes gratis, $150 por 75 llamadas y paso a las recepcionistas de Smith.ai en llamadas difíciles.
-- **LobbyStack (la nuestra), la mejor para equipos que quieren enviar a cada cliente con su agente:** $30 al mes por 150 minutos sin cargo de configuración, si puede prescindir de una integración con su CRM.
+- **Digital Construct (la nuestra), la mejor para equipos que quieren enviar a cada cliente con su agente:** $30 al mes por 150 minutos sin cargo de configuración, si puede prescindir de una integración con su CRM.
 
 ## ¿Cómo se comparan los servicios de atención telefónica inmobiliaria?
 
@@ -45,7 +45,7 @@ La tabla cubre tres servicios con personas y cuatro con IA. Cobran por minuto o 
 | [Upfirst](https://upfirst.ai/pricing) | IA | $24.95/mes por 30 llamadas | Por llamada | Sí | Transferencias presentadas | $39.95 | $69.95 |
 | [Rosie](https://heyrosie.com/pricing) | IA | $49/mes por 250 min | Minutos | Desde $149 | Desde $149 | $149 | $149 |
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA | Gratis por 25 llamadas | Por llamada | No aparece en su página de precios | Al personal de Smith.ai | $150 | $212.50 |
-| [LobbyStack](/es/pricing/) (la nuestra) | IA | $30/mes por 150 min | Por segundo | Sí, o como solicitud | Sí, al número de cada agente | $30 | $60 |
+| [Digital Construct](/es/pricing/) (la nuestra) | IA | $30/mes por 150 min | Por segundo | Sí, o como solicitud | Sí, al número de cada agente | $30 | $60 |
 
 La sección de costos más abajo muestra el plan y la cuenta detrás de cada celda.
 
@@ -87,13 +87,13 @@ La [página de precios](https://heyrosie.com/pricing) de Rosie empieza en $49 al
 
 La [AI Receptionist](https://smith.ai/pricing/ai-receptionist) de Smith.ai contesta 25 llamadas al mes gratis. Pro cuesta $150 por 75 llamadas, con llamadas extra a $2.50, y los planes mayores cuestan $270 por 150 llamadas y $500 por 300. Cada plan incluye grabaciones, transcripciones y resúmenes de llamadas, calificación de prospectos y enrutamiento de llamadas. Cuando una llamada se complica, la IA puede transferirla a una recepcionista de Smith.ai en Norteamérica, de día o de noche.
 
-### LobbyStack (la nuestra): la mejor para equipos que quieren enviar a cada cliente con su agente
+### Digital Construct (la nuestra): la mejor para equipos que quieren enviar a cada cliente con su agente
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos, y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, y luego $0.18. Con pago anual, cuestan $24 y $80 al mes, y ningún plan tiene cargo de configuración. LobbyStack cuenta el uso por segundo y no cobra el spam ni las llamadas de menos de 10 segundos.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos, y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, y luego $0.18. Con pago anual, cuestan $24 y $80 al mes, y ningún plan tiene cargo de configuración. Digital Construct cuenta el uso por segundo y no cobra el spam ni las llamadas de menos de 10 segundos.
 
 Contesta todas las llamadas o solo las que su operador le desvía, como las que usted no alcanza a tomar durante las visitas y las de la noche. Agregue a cada agente como empleado con su número: un cliente que pide hablar con María llega al teléfono de María, y las demás llamadas van a su número de transferencia predeterminado. Suba las fichas de sus propiedades en PDF o importe páginas de su sitio web, y contesta preguntas de precio, recámaras y casas abiertas con esa información. Agenda visitas en Google Calendar, Cal.com o Calendly, o guarda cada una como una solicitud que su equipo confirma después de revisar el acceso con el agente del vendedor. Cuando el cliente acepta, envía por SMS una confirmación y un recordatorio 24 horas antes a números de Estados Unidos, Canadá y Puerto Rico. La recepcionista habla más de 70 idiomas con OpenAI GPT-Live.
 
-Sus límites pesan en el sector inmobiliario. LobbyStack no tiene integración con Follow Up Boss, kvCORE, BoomTown ni el MLS; envía llamadas, citas y contactos nuevos a sus propias herramientas por webhooks y una API REST. Sus respuestas solo están tan al día como las fichas que usted carga, así que quite una propiedad en cuanto pase a estar bajo contrato. No le presenta la llamada al agente antes de transferirla, no responde mensajes de texto y ninguna recepcionista humana la respalda. Starter atiende 10 llamadas a la vez, lo que puede importar en un fin de semana de casas abiertas; Pro no tiene límite. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
+Sus límites pesan en el sector inmobiliario. Digital Construct no tiene integración con Follow Up Boss, kvCORE, BoomTown ni el MLS; envía llamadas, citas y contactos nuevos a sus propias herramientas por webhooks y una API REST. Sus respuestas solo están tan al día como las fichas que usted carga, así que quite una propiedad en cuanto pase a estar bajo contrato. No le presenta la llamada al agente antes de transferirla, no responde mensajes de texto y ninguna recepcionista humana la respalda. Starter atiende 10 llamadas a la vez, lo que puede importar en un fin de semana de casas abiertas; Pro no tiene límite. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
 
 ## ¿Cuánto cuesta un call center inmobiliario?
 
@@ -109,13 +109,13 @@ Cada línea muestra la opción más barata para 40 llamadas (120 minutos) y lueg
 - **Upfirst:** $24.95 + 10 x $1.50 = $39.95; $59.95 + 10 x $1 = $69.95
 - **Rosie:** $149 en ambos volúmenes, en Scale, el plan que agenda y transfiere
 - **Smith.ai AI Receptionist:** $150 en Pro; $150 + 25 x $2.50 = $212.50. Su plan gratis cubre 25 llamadas al mes.
-- **LobbyStack (la nuestra):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (la nuestra):** $30; $30 + 150 x $0.20 = $60
 
 ### Cargos que cambian la factura
 
 Una propiedad nueva puede duplicar sus llamadas en una semana. Los planes por minuto cobran las llamadas largas de vendedores, y los planes por llamada cobran lo mismo por un "¿sigue disponible?" de 40 segundos que por una consulta de 10 minutos con un vendedor. En los planes con personas de Smith.ai, 20 visitas agendadas suman $30 y una línea en español suma $1.00 por llamada. El plan de $49 de Rosie no agenda ni transfiere, así que la comparativa usa Scale.
 
-LobbyStack no tiene cargo de configuración en ningún plan. En Starter y Pro, los propietarios pueden fijar un límite mensual de gasto en excedentes, y LobbyStack no fija ninguno de forma predeterminada. Al llegar al límite, las llamadas se desvían a su número de transferencia predeterminado.
+Digital Construct no tiene cargo de configuración en ningún plan. En Starter y Pro, los propietarios pueden fijar un límite mensual de gasto en excedentes, y Digital Construct no fija ninguno de forma predeterminada. Al llegar al límite, las llamadas se desvían a su número de transferencia predeterminado.
 
 ## ¿Qué debe hacer el servicio en cada tipo de llamada?
 
@@ -134,7 +134,7 @@ Escriba sus instrucciones antes de la prueba, tipo de llamada por tipo de llamad
 
 La regla sobre la colonia viene de la [Fair Housing Act](https://www.hud.gov/helping-americans/fair-housing-act-overview), la ley estadounidense que prohíbe tratar distinto a los compradores por raza, color, religión, sexo, origen nacional, situación familiar o discapacidad. Pida a su corredor que revise su guion. Este artículo no es asesoría legal.
 
-En LobbyStack, cada fila se convierte en una regla en lenguaje sencillo para su agente de IA, sin diagramas de flujo. Nuestros [guiones de atención telefónica](/es/blog/phone-answering-script/) traen frases que puede adaptar para el saludo y la toma de mensajes.
+En Digital Construct, cada fila se convierte en una regla en lenguaje sencillo para su agente de IA, sin diagramas de flujo. Nuestros [guiones de atención telefónica](/es/blog/phone-answering-script/) traen frases que puede adaptar para el saludo y la toma de mensajes.
 
 ## ¿Cómo configurar la atención telefónica de su inmobiliaria?
 
@@ -144,7 +144,7 @@ Saque un mes de registros de llamadas de su teléfono o de su operador y cuente 
 
 ### 2. Decida quién contesta primero
 
-Puede seguir contestando usted y enviar al servicio solo las llamadas que no tome, o enviarle todas. La opción "Staff answers first" de LobbyStack hace sonar su teléfono antes de que conteste la recepcionista, y usted marca 1 para tomar la llamada. Requiere un plan de pago.
+Puede seguir contestando usted y enviar al servicio solo las llamadas que no tome, o enviarle todas. La opción "Staff answers first" de Digital Construct hace sonar su teléfono antes de que conteste la recepcionista, y usted marca 1 para tomar la llamada. Requiere un plan de pago.
 
 ### 3. Conserve su número
 
@@ -152,7 +152,7 @@ Desvíe su número actual desde su operador, para que los compradores sigan marc
 
 ### 4. Haga tres llamadas de prueba
 
-Llame tres veces a cada finalista: un comprador que pregunta por una propiedad, un vendedor que pregunta cuánto vale su casa y un cliente con contrato en curso que pide a su agente a las 8 p. m. Haga una en español y otra en inglés si atiende clientes en ambos idiomas. Revise el resumen, dónde quedó la visita y si sonó el teléfono correcto. Pruebas: PATLive 14 días, Upfirst 14 días o 100 llamadas, Rosie 7 días, Smith.ai AI 25 llamadas gratis al mes, y LobbyStack Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
+Llame tres veces a cada finalista: un comprador que pregunta por una propiedad, un vendedor que pregunta cuánto vale su casa y un cliente con contrato en curso que pide a su agente a las 8 p. m. Haga una en español y otra en inglés si atiende clientes en ambos idiomas. Revise el resumen, dónde quedó la visita y si sonó el teléfono correcto. Pruebas: PATLive 14 días, Upfirst 14 días o 100 llamadas, Rosie 7 días, Smith.ai AI 25 llamadas gratis al mes, y Digital Construct Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
 
 ## Preguntas sobre la atención telefónica para inmobiliarias
 
@@ -162,7 +162,7 @@ Con 40 llamadas de tres minutos, los servicios con personas de esta lista cuesta
 
 ### ¿Un call center inmobiliario puede agendar visitas?
 
-Sí. PATLive y Posh agendan en su calendario, y Smith.ai cobra $1.50 por cita. Upfirst agenda en todos los planes, y Rosie desde su plan de $149. LobbyStack agenda en Google Calendar, Cal.com o Calendly, o guarda una solicitud que su equipo confirma.
+Sí. PATLive y Posh agendan en su calendario, y Smith.ai cobra $1.50 por cita. Upfirst agenda en todos los planes, y Rosie desde su plan de $149. Digital Construct agenda en Google Calendar, Cal.com o Calendly, o guarda una solicitud que su equipo confirma.
 
 ### ¿Una recepcionista con IA puede contestar preguntas sobre mis propiedades?
 
@@ -170,19 +170,19 @@ Sí, con los datos que usted le da. Cargue precio, estado, habitaciones y horari
 
 ### ¿Un servicio de atención telefónica inmobiliaria funciona con mi CRM?
 
-Smith.ai envía los datos de cada llamada gratis a un CRM, y a cada CRM adicional por $0.50 por llamada. PATLive nombra integraciones nativas como AppFolio, además de Zapier, y Upfirst envía los datos del cliente a su CRM con Zapier. LobbyStack se conecta por webhooks y su API REST, sin integración con Follow Up Boss ni kvCORE.
+Smith.ai envía los datos de cada llamada gratis a un CRM, y a cada CRM adicional por $0.50 por llamada. PATLive nombra integraciones nativas como AppFolio, además de Zapier, y Upfirst envía los datos del cliente a su CRM con Zapier. Digital Construct se conecta por webhooks y su API REST, sin integración con Follow Up Boss ni kvCORE.
 
 ### ¿Puedo usar el servicio solo durante las visitas y de noche?
 
-Sí. Configure su operador para desviar las llamadas sin respuesta durante el día y todas las llamadas de noche. PATLive y Upfirst describen atención de desborde y fuera de horario, y LobbyStack contesta lo que su operador le desvíe, así que su regla de desvío fija su horario.
+Sí. Configure su operador para desviar las llamadas sin respuesta durante el día y todas las llamadas de noche. PATLive y Upfirst describen atención de desborde y fuera de horario, y Digital Construct contesta lo que su operador le desvíe, así que su regla de desvío fija su horario.
 
 ### ¿Un servicio de atención telefónica inmobiliaria puede contestar en español?
 
-Sí. Las recepcionistas de PATLive que hablan español contestan de 8 a. m. a 10 p. m. (hora del Este) sin costo extra, y Smith.ai ofrece una línea dedicada en español por $1.00 por llamada. Upfirst anuncia más de 35 idiomas, y LobbyStack más de 70. Para horarios y cargos en español de más servicios, vea nuestra guía de [servicios de atención telefónica bilingües](/es/blog/bilingual-answering-service/).
+Sí. Las recepcionistas de PATLive que hablan español contestan de 8 a. m. a 10 p. m. (hora del Este) sin costo extra, y Smith.ai ofrece una línea dedicada en español por $1.00 por llamada. Upfirst anuncia más de 35 idiomas, y Digital Construct más de 70. Para horarios y cargos en español de más servicios, vea nuestra guía de [servicios de atención telefónica bilingües](/es/blog/bilingual-answering-service/).
 
 ## Cómo revisamos estos servicios
 
-Leímos cada precio y cada afirmación el 3 de diciembre de 2026, en el sitio del propio proveedor. Comparamos unidades de cobro distintas solo con el patrón de llamadas de arriba y no probamos la calidad de las llamadas. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en marzo de 2027.
+Leímos cada precio y cada afirmación el 3 de diciembre de 2026, en el sitio del propio proveedor. Comparamos unidades de cobro distintas solo con el patrón de llamadas de arriba y no probamos la calidad de las llamadas. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en marzo de 2027.
 
 Fuentes:
 
@@ -199,6 +199,6 @@ Fuentes:
 - **Datos de llamada capturados en su CRM por personal humano:** Smith.ai.
 - **IA con transferencias presentadas y mensajes de texto de ida y vuelta por menos de $70 al mes:** Upfirst.
 - **IA primero, con el personal de Smith.ai para llamadas difíciles:** Smith.ai AI Receptionist.
-- **Llamadas de desborde y de noche enviadas a cada agente por su nombre, y visitas agendadas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes:** LobbyStack.
+- **Llamadas de desborde y de noche enviadas a cada agente por su nombre, y visitas agendadas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes:** Digital Construct.
 
-¿Quiere oír a LobbyStack tomar una solicitud de visita antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare planes en la [página de precios de LobbyStack](/es/pricing/), o vea cómo atiende una llamada en la página de [atención telefónica con IA](/es/solutions/ai-phone-answering/).
+¿Quiere oír a Digital Construct tomar una solicitud de visita antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare planes en la [página de precios de Digital Construct](/es/pricing/), o vea cómo atiende una llamada en la página de [atención telefónica con IA](/es/solutions/ai-phone-answering/).

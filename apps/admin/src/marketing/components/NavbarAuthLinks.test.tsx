@@ -35,7 +35,7 @@ describe("navbar auth links", () => {
     const { mobile } = await renderNavbar()
 
     expect(fetch).toHaveBeenCalledTimes(1)
-    expect(fetch).toHaveBeenCalledWith("https://app.lobbystack.com/api/marketing/session", { credentials: "include", cache: "no-store" })
+    expect(fetch).toHaveBeenCalledWith("https://app.callcenter.srv1912542.hstgr.cloud/api/marketing/session", { credentials: "include", cache: "no-store" })
     expect(screen.queryByRole("link", { name: "Dashboard" })).toBeNull()
     expect(screen.getAllByRole("link", { name: "Log in" })).toHaveLength(2)
     expect(screen.getAllByRole("link", { name: "Try for free" })).toHaveLength(2)
@@ -55,7 +55,7 @@ describe("navbar auth links", () => {
 
     const dashboards = screen.getAllByRole("link", { name: "Tableau de bord" })
     expect(dashboards).toHaveLength(2)
-    for (const link of dashboards) expect(link.getAttribute("href")).toBe("https://app.lobbystack.com/?lng=fr")
+    for (const link of dashboards) expect(link.getAttribute("href")).toBe("https://app.callcenter.srv1912542.hstgr.cloud/?lng=fr")
     expect(visibleLinks(mobile)).not.toContain("Connexion")
     expect(visibleLinks(mobile)).not.toContain("Essayer gratuitement")
     // The desktop bar keeps the signed-out links' room, hidden and left of the
@@ -65,7 +65,7 @@ describe("navbar auth links", () => {
     const hidden = desktop.querySelector('[aria-hidden="true"][inert]')
     expect(hidden?.className).toContain("invisible")
     expect(hidden?.textContent).toContain("Connexion")
-    const github = within(desktop).getAllByRole("link", { name: "LobbyStack sur GitHub" })[0]!
+    const github = within(desktop).getAllByRole("link", { name: "Digital Construct sur GitHub" })[0]!
     expect(github.nextElementSibling).toBe(dashboards[0])
   })
 })

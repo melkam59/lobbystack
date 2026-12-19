@@ -60,21 +60,21 @@ const packageOverage = z.object({
 
 export const apiPartnerBusinessBillingSchema = z.object({
   business_id: id,
-  kind: z.enum(["outside", "package"]).describe("outside: billed outside LobbyStack. package: sold one of the partner's packages through its Stripe account."),
+  kind: z.enum(["outside", "package"]).describe("outside: billed outside Digital Construct Call Center. package: sold one of the partner's packages through its Stripe account."),
   package_id: id.nullable(),
   package_name: z.string().nullable(),
-  status: z.string().nullable().describe("The package subscription's status, such as awaiting_payment or active. Null outside LobbyStack."),
+  status: z.string().nullable().describe("The package subscription's status, such as awaiting_payment or active. Null outside Digital Construct Call Center."),
   overage: packageOverage.nullable(),
 });
 
 export const apiPartnerBusinessBillingUpdateSchema = z.strictObject({
-  package_id: id.nullable().optional().describe("The package to sell the business, or null to bill it outside LobbyStack. A business whose package subscription is live is a 409: cancel it in Stripe first."),
+  package_id: id.nullable().optional().describe("The package to sell the business, or null to bill it outside Digital Construct Call Center. A business whose package subscription is live is a 409: cancel it in Stripe first."),
   overage: z.strictObject({
     enabled: z.boolean(),
     voice_minute_rate_minor: z.number().int().min(0),
     chat_rate_minor: z.number().int().min(0),
     cap_minor: z.number().int().min(0).nullable(),
-  }).optional().describe("The business's overage on its package. Applied after package_id. A business billed outside LobbyStack has none, so sending it is a 409."),
+  }).optional().describe("The business's overage on its package. Applied after package_id. A business billed outside Digital Construct Call Center has none, so sending it is a 409."),
 }).refine((body) => body.package_id !== undefined || body.overage !== undefined, { message: "Send package_id, overage or both." });
 
 /** One of the partner's businesses as its console's Businesses page lists it. The MCP server's list_businesses answers with it. */
@@ -209,7 +209,7 @@ export const apiPartnerDomainsSchema = z.object({
     status: z.enum(["pending", "active", "failed"]),
     records: z.array(z.object({ type: z.enum(["CNAME", "TXT"]), name: z.string(), value: z.string(), verified: z.boolean() })).describe("The records to add at the domain's DNS provider. Empty until the provider first answers."),
     errors: z.array(z.string()),
-    checked_at: nullableTimestamp.describe("When LobbyStack last checked the records. It checks a waiting domain every minute in its first hour, every 5 minutes in its first day, then hourly."),
+    checked_at: nullableTimestamp.describe("When Digital Construct Call Center last checked the records. It checks a waiting domain every minute in its first hour, every 5 minutes in its first day, then hourly."),
     url: z.string().nullable(),
     taken: z.boolean().describe("Another partner proved it controls this domain first."),
   }).nullable(),
@@ -223,7 +223,7 @@ export const apiPartnerTemplateSchema = z.object({
   id,
   name: z.string(),
   created_at: timestamp,
-  manifest: z.record(z.string(), z.unknown()).describe("The setup the template copies, in the format of lobbystack onboard's manifest."),
+  manifest: z.record(z.string(), z.unknown()).describe("The setup the template copies, in the format of callcenter onboard's manifest."),
 });
 
 export const apiPartnerTemplateCreateSchema = z.strictObject({
@@ -254,7 +254,7 @@ export const apiPartnerTeamSchema = z.object({
 });
 
 export const apiPartnerTeamInvitationCreateSchema = z.strictObject({
-  email: email.describe("Only a LobbyStack account with this verified email can accept."),
+  email: email.describe("Only a Digital Construct Call Center account with this verified email can accept."),
   role: z.enum(keyAssignableRoles).describe("Only an owner, in the console, invites an owner."),
 });
 

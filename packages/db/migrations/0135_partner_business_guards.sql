@@ -16,7 +16,7 @@ SECURITY INVOKER
 SET search_path = public, pg_catalog
 AS $$
 BEGIN
-  IF current_user IN ('lobbystack_app', 'lobbystack_worker') AND app.current_actor_type() <> 'system' THEN
+  IF current_user IN ('callcenter_app', 'callcenter_worker') AND app.current_actor_type() <> 'system' THEN
     RAISE EXCEPTION 'business_partner_locked' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;

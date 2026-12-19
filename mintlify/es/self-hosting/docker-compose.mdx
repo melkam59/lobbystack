@@ -1,6 +1,6 @@
 ---
 title: "Implemente con Docker Compose"
-description: "Ejecute LobbyStack en un solo servidor con Docker Compose. Configurará PostgreSQL, Redis, el almacenamiento de archivos y HTTPS, y luego verificará la implementación antes de ponerla en producción."
+description: "Ejecute Digital Construct Call Center en un solo servidor con Docker Compose. Configurará PostgreSQL, Redis, el almacenamiento de archivos y HTTPS, y luego verificará la implementación antes de ponerla en producción."
 sidebarTitle: "Docker Compose"
 contentType: "Tutorial"
 ---
@@ -16,8 +16,8 @@ contentType: "Tutorial"
 ## Configure el entorno
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/melkam59/callcenter.git
+cd callcenter
 node scripts/generate-env.mjs
 ```
 
@@ -25,13 +25,13 @@ El script copia `.env.example` en `.env` y rellena cada contraseña de rol de Po
 
 Luego abra `.env` y configure `APP_BASE_URL`, `OPENAI_API_KEY` y sus credenciales de Twilio. Los servicios construyen sus cadenas de conexión a la base de datos a partir de las contraseñas de los roles, así que no necesita escribir ninguna URL de base de datos.
 
-Compose configura `STORAGE_PROVIDER=local` por defecto. El servicio de administración y el worker montan el mismo volumen persistente `storage_data` en `/var/lib/lobbystack/storage`.
+Compose configura `STORAGE_PROVIDER=local` por defecto. El servicio de administración y el worker montan el mismo volumen persistente `storage_data` en `/var/lib/callcenter/storage`.
 
 <Warning>
   No exponga una pila que todavía use las contraseñas de ejemplo o los secretos `change-me`.
 </Warning>
 
-## Inicie LobbyStack
+## Inicie Digital Construct Call Center
 
 ```bash
 docker compose --env-file .env up -d --build
@@ -42,7 +42,7 @@ El migrador aplica las migraciones de PostgreSQL antes de que se inicien los ser
 
 La respuesta de disponibilidad del servicio de administración incluye comprobaciones de PostgreSQL, Redis y el almacenamiento. La respuesta de disponibilidad del worker incluye el estado de PostgreSQL, Redis y el almacenamiento.
 
-LobbyStack no ejecuta contenedores de monitoreo. Los registros de la aplicación siguen disponibles mediante `docker compose logs`, y los endpoints de estado siguen funcionando.
+Digital Construct Call Center no ejecuta contenedores de monitoreo. Los registros de la aplicación siguen disponibles mediante `docker compose logs`, y los endpoints de estado siguen funcionando.
 
 ## Sirva HTTPS desde Caddy
 
@@ -84,7 +84,7 @@ Use S3 cuando el servicio de administración y el worker se ejecuten en hosts di
 
 ```dotenv
 STORAGE_PROVIDER=s3
-S3_BUCKET=lobbystack
+S3_BUCKET=callcenter
 S3_REGION=us-east-1
 S3_ENDPOINT=
 S3_ACCESS_KEY_ID=replace-with-access-key
@@ -99,7 +99,7 @@ MinIO sigue disponible mediante un perfil de Compose. Configure las variables de
 ```dotenv
 STORAGE_PROVIDER=s3
 S3_ENDPOINT=http://minio:9000
-S3_BUCKET=lobbystack
+S3_BUCKET=callcenter
 S3_ACCESS_KEY_ID=minioadmin
 S3_SECRET_ACCESS_KEY=replace-with-a-long-minio-password
 S3_FORCE_PATH_STYLE=true
@@ -124,7 +124,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=https://us.i.posthog.com/i
 OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer your_posthog_project_token_here
 ```
 
-Use el host regional de PostHog y el token de su proyecto. LobbyStack agrega `/v1/traces`, `/v1/metrics` y `/v1/logs` a la URL base. Puede usar las mismas variables con otro backend compatible con OTLP.
+Use el host regional de PostHog y el token de su proyecto. Digital Construct Call Center agrega `/v1/traces`, `/v1/metrics` y `/v1/logs` a la URL base. Puede usar las mismas variables con otro backend compatible con OTLP.
 
 Reinicie los contenedores de la aplicación después de cambiar los valores:
 

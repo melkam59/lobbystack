@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ enqueueOutbox: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), enqueueOutbox: mocks.enqueueOutbox }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), enqueueOutbox: mocks.enqueueOutbox }));
 
 import { recordUnitEconomicsEventInTransaction } from "./unitEconomics";
 

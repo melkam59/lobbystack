@@ -4,7 +4,7 @@ seoTitle: "Kako se javiti na poslovni telefon: 30+ gotovih skripti"
 description: "Skripta za javljanje na telefon u firmi: pozdrav, poruke, zakazivanje, cene, pozivi van radnog vremena, hitni slučajevi, nezadovoljni klijenti i primeri po delatnosti."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/phone-answering-script-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-script"
 
 Dobra **skripta za javljanje na telefon** ima četiri dela: pozdrav, naziv firme, Vaše ime i ponudu pomoći. „Dobar dan, [naziv firme], izvolite, [Vaše ime] je na vezi. Kako mogu da pomognem?“ Šabloni ispod polaze od toga, a zatim pokrivaju poruke, zakazivanje, cene, pozive van radnog vremena, hitne slučajeve, preusmeravanje, nezadovoljne klijente, prodajne pozive i pogrešne brojeve.
 
-Zamenite [uglaste zagrade] svojim podacima, pročitajte svaku skriptu jednom naglas i promenite svaku rečenicu koja ne zvuči kao Vi. Deo po delatnostima dodaje rečenice za majstore, ordinacije, salone i advokatske kancelarije. Na kraju ćete iste skripte pretvoriti u pravila običnim jezikom za AI recepcionera. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera, ali svaka skripta odgovara i osobi koja se javlja na Vaš telefon.
+Zamenite [uglaste zagrade] svojim podacima, pročitajte svaku skriptu jednom naglas i promenite svaku rečenicu koja ne zvuči kao Vi. Deo po delatnostima dodaje rečenice za majstore, ordinacije, salone i advokatske kancelarije. Na kraju ćete iste skripte pretvoriti u pravila običnim jezikom za AI recepcionera. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera, ali svaka skripta odgovara i osobi koja se javlja na Vaš telefon.
 
 ## Šta treba da sadrži skripta za javljanje na telefon?
 
@@ -59,7 +59,7 @@ Recite naziv firme, zatim svoje ime, pa ponudite pomoć: „[Naziv firme], dobar
 
 > „Dobar dan, [naziv firme]. Ovaj razgovor se može snimati da bismo tačno zabeležili Vaše podatke. Kako mogu da pomognem?“
 
-Pravila o snimanju razgovora razlikuju se od zemlje do zemlje, a negde treba obavestiti pozivaoca ili dobiti saglasnost svih učesnika u razgovoru. Proverite pravilo koje važi za Vas i Vaše pozivaoce pre nego što počnete da snimate. LobbyStack snima svaki poziv, pa dodajte obaveštenje u njegov pozdrav tamo gde to Vaš zakon traži.
+Pravila o snimanju razgovora razlikuju se od zemlje do zemlje, a negde treba obavestiti pozivaoca ili dobiti saglasnost svih učesnika u razgovoru. Proverite pravilo koje važi za Vas i Vaše pozivaoce pre nego što počnete da snimate. Digital Construct snima svaki poziv, pa dodajte obaveštenje u njegov pozdrav tamo gde to Vaš zakon traži.
 
 ### Pozdrav za AI recepcionera
 
@@ -253,9 +253,9 @@ Za pravila prijema novih klijenata, pokrivenost i troškove pogledajte naš vodi
 
 Podelite svaku skriptu na tri dela. Uvodna rečenica postaje pozdrav. Činjenice kao što su radno vreme, cene i područje rada idu u bazu znanja. Uputstva, odnosno šta da pita, kada da preusmeri i šta nikad ne sme da kaže, postaju kratka pravila običnim jezikom. AI zatim sastavlja odgovore oko tih pravila umesto da čita rečenice.
 
-U LobbyStack-u svaki deo skripte ima svoje mesto:
+U CallCenter-u svaki deo skripte ima svoje mesto:
 
-| Deo skripte | Gde ide u LobbyStack-u | Primer |
+| Deo skripte | Gde ide u CallCenter-u | Primer |
 | --- | --- | --- |
 | Uvodna rečenica | Pozdrav | „Dobar dan, [naziv firme]. Kako mogu da pomognem?“ |
 | Radno vreme, cene, područje rada, uslovi | Baza znanja: upišite tekst, otpremite PDF, Word, tekstualni ili Markdown fajl, ili uvezite svoj sajt | „Dijagnostički izlazak košta [cena] i odbija se od popravke.“ |
@@ -263,11 +263,11 @@ U LobbyStack-u svaki deo skripte ima svoje mesto:
 | Šta pitati, kada preusmeriti, šta ne govoriti | Pravila, po prioritetu | „Ako pozivalac javi da voda curi sa plafona, tretiraj poziv kao hitan i preusmeri ga.“ |
 | Ko prima preusmerene pozive | Broj za preusmeravanje, jedan po firmi | Vaš dežurni mobilni |
 
-LobbyStack čita bazu znanja kao izvor informacija i iz nje ne uzima uputstva. Rečenica tipa „ako se desi ovo, uradi ono“ u dokumentu sa čestim pitanjima ne menja ono što recepcioner radi, pa takve rečenice stavite u Pravila.
+Digital Construct čita bazu znanja kao izvor informacija i iz nje ne uzima uputstva. Rečenica tipa „ako se desi ovo, uradi ono“ u dokumentu sa čestim pitanjima ne menja ono što recepcioner radi, pa takve rečenice stavite u Pravila.
 
 ### Skripte iznad, prepisane kao pravila
 
-Najvažnije pravilo stavite na prvo mesto, jer LobbyStack primenjuje pravila redom koji Vi odredite.
+Najvažnije pravilo stavite na prvo mesto, jer Digital Construct primenjuje pravila redom koji Vi odredite.
 
 ```text
 Hitni pozivi: Ako pozivalac javi da nema grejanja, da je pukla cev, da se
@@ -299,19 +299,19 @@ Pogrešan broj: Ako je pozivalac tražio drugu firmu, reci da je dobio
 
 ### Šta se menja kada se javlja AI
 
-Sa LobbyStack-om kao primerom (više na stranici [AI odgovaranje na pozive](/sr/solutions/ai-phone-answering/)):
+Sa CallCenter-om kao primerom (više na stranici [AI odgovaranje na pozive](/sr/solutions/ai-phone-answering/)):
 
-- **Pozdrav i jezik.** Svaki poziv počinje Vašim pozdravom. LobbyStack govori više od 70 jezika preko OpenAI GPT-Live, uključujući srpski i španski, a recepcioner odgovara na jeziku pozivaoca.
+- **Pozdrav i jezik.** Svaki poziv počinje Vašim pozdravom. Digital Construct govori više od 70 jezika preko OpenAI GPT-Live, uključujući srpski i španski, a recepcioner odgovara na jeziku pozivaoca.
 - **Zakazivanje.** Zakazuje u Google Calendar, Cal.com ili Calendly, jedine kalendare koje povezuje. Uz saglasnost pozivaoca šalje SMS potvrdu i podsetnik 24 sata pre termina na brojeve iz SAD, Kanade i Portorika.
 - **Preusmeravanje.** Preusmeravanja su direktna i idu na Vaš broj za preusmeravanje, ili na zaposlenog koga pozivalac traži po imenu, pa recepcioner ne najavljuje poziv osobi koja se javi. Na preusmerene pozive javljajte se nazivom firme i pitajte o čemu se radi. Ako preusmeravanje ne uspe, recepcioner to kaže pozivaocu i ponudi da primi poruku, a Vaš tim može da dobije upozorenje „Live call transfer failed“.
-- **Poruke.** Kada primi poruku, dobijate obaveštenje mejlom, a SMS obaveštenja su opcija. LobbyStack čuva sažetak, transkript i snimak svakog poziva na kontrolnoj tabli.
-- **Neželjeni pozivi.** LobbyStack ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
+- **Poruke.** Kada primi poruku, dobijate obaveštenje mejlom, a SMS obaveštenja su opcija. Digital Construct čuva sažetak, transkript i snimak svakog poziva na kontrolnoj tabli.
+- **Neželjeni pozivi.** Digital Construct ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
 - **SMS.** AI ne odgovara na SMS poruke, pa neka osoba vodi računa o svakom broju za poruke koji objavljujete.
-- **Brojevi.** LobbyStack ima brojeve telefona u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji i na Novom Zelandu, a postojeći poslovni broj možete da prosledite na njega.
+- **Brojevi.** Digital Construct ima brojeve telefona u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji i na Novom Zelandu, a postojeći poslovni broj možete da prosledite na njega.
 
 ### Testirajte pravila pre nego što ih čuju klijenti
 
-Pozovite svog recepcionera i odglumite svakog pozivaoca: hitan slučaj, zakazivanje, pitanje o ceni, nezadovoljnog klijenta i pogrešan broj. Paket Free u LobbyStack-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice, što je dovoljno da svaki scenario probate više puta. Tokom probnog perioda preusmeravanja idu samo na mobilni broj koji ste potvrdili, pa preusmeravanje na svoj tim proverite na plaćenom paketu pre nego što se oslonite na njega.
+Pozovite svog recepcionera i odglumite svakog pozivaoca: hitan slučaj, zakazivanje, pitanje o ceni, nezadovoljnog klijenta i pogrešan broj. Paket Free u CallCenter-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice, što je dovoljno da svaki scenario probate više puta. Tokom probnog perioda preusmeravanja idu samo na mobilni broj koji ste potvrdili, pa preusmeravanje na svoj tim proverite na plaćenom paketu pre nego što se oslonite na njega.
 
 Ispravite pravilo iza svakog odgovora koji Vam se ne dopada. Zatim [prosledite poslovni broj](/sr/blog/how-to-forward-business-calls/) za sve pozive, samo za propuštene ili za pozive van radnog vremena. Za više primera pravila pogledajte [pravila za pozive običnim jezikom](/sr/blog/ai-receptionist-workflows/).
 
@@ -339,4 +339,4 @@ Prosledite poslovni broj na uslugu odgovaranja na pozive ili AI recepcionera pre
 
 ## Isprobajte svoje skripte na AI recepcioneru
 
-Napišite pravila za jedno veče i testirajte ih iste večeri. Paket Free u LobbyStack-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kada pozivi zvuče kako treba, Starter košta $30 mesečno za 150 minuta i poslovni broj (SAD, Kanada, Portoriko, Velika Britanija, Australija ili Novi Zeland), zatim $0.20 po minutu, bez naknade za aktivaciju. [Počnite besplatno](https://app.lobbystack.com/sr/signup) i isprobajte prvu skriptu u pregledaču.
+Napišite pravila za jedno veče i testirajte ih iste večeri. Paket Free u CallCenter-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kada pozivi zvuče kako treba, Starter košta $30 mesečno za 150 minuta i poslovni broj (SAD, Kanada, Portoriko, Velika Britanija, Australija ili Novi Zeland), zatim $0.20 po minutu, bez naknade za aktivaciju. [Počnite besplatno](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte prvu skriptu u pregledaču.

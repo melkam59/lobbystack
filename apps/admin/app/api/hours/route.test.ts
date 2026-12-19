@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { agents, businesses, businessHours, closures } from "@lobbystack/db";
+import { agents, businesses, businessHours, closures } from "@callcenter/db";
 
 const fixture = vi.hoisted(() => ({ replace: vi.fn(), failure: undefined as Error | undefined, hours: [] as unknown[], closures: [] as unknown[], hoursSource: "generated" }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   replaceBusinessHoursInTransaction: async (_tx: unknown, input: { hours: unknown[] }) => {
     fixture.replace(input);
     if (fixture.failure) throw fixture.failure;

@@ -1,6 +1,6 @@
-# Deploy LobbyStack on Dokploy
+# Deploy Digital Construct Call Center on Dokploy
 
-LobbyStack's production and staging run on Dokploy at `deploy.lobbystack.com`, on one OVH VPS in Virginia with 4 vCores and 8 GB of RAM. Cloudflare proxies every hostname, and the server accepts web traffic from Cloudflare only. Production moved here from Railway on 2026-10-21; the [Dokploy cutover record](../operations/dokploy-cutover-record.md) lists what changed.
+Digital Construct Call Center's production and staging run on Dokploy at `deploy.callcenter.srv1912542.hstgr.cloud`, on one OVH VPS in Virginia with 4 vCores and 8 GB of RAM. Cloudflare proxies every hostname, and the server accepts web traffic from Cloudflare only. Production moved here from Railway on 2026-10-21; the [Dokploy cutover record](../operations/dokploy-cutover-record.md) lists what changed.
 
 ## Hostnames
 
@@ -8,28 +8,28 @@ All four hostnames are proxied A records for `40.160.96.129`:
 
 | Hostname | Serves |
 | --- | --- |
-| `app.lobbystack.com` | Production admin |
-| `staging.lobbystack.com` | Staging admin |
-| `deploy.lobbystack.com` | Dokploy panel and API |
-| `seo.lobbystack.com` | `openseo`, stopped unless you start it |
+| `app.callcenter.srv1912542.hstgr.cloud` | Production admin |
+| `staging.callcenter.srv1912542.hstgr.cloud` | Staging admin |
+| `deploy.callcenter.srv1912542.hstgr.cloud` | Dokploy panel and API |
+| `seo.callcenter.srv1912542.hstgr.cloud` | `openseo`, stopped unless you start it |
 
-Traefik on the server holds a Let's Encrypt certificate for each hostname, and the zone's SSL mode is Full. Let's Encrypt renews through Cloudflare with an HTTP challenge, so keep **Always Use HTTPS** off for the `lobbystack.com` zone. Turning it on stops the renewals.
+Traefik on the server holds a Let's Encrypt certificate for each hostname, and the zone's SSL mode is Full. Let's Encrypt renews through Cloudflare with an HTTP challenge, so keep **Always Use HTTPS** off for the `callcenter.srv1912542.hstgr.cloud` zone. Turning it on stops the renewals.
 
 Partners' hostnames reach the same server through the `receptionistportal.com` zone and Cloudflare for SaaS, and a catch-all Traefik route sends them to the production admin. [Serve partners' domains](partner-domains.md) covers that setup.
 
 ## Services
 
-The `LobbyStack` Dokploy project has a `production` and a `staging` environment with the same five services. Dokploy adds a random suffix to each app name. Staging and production share one Docker network, so use the full app name in every connection string; a bare `postgres` could reach the other environment's database.
+The `Digital Construct Call Center` Dokploy project has a `production` and a `staging` environment with the same five services. Dokploy adds a random suffix to each app name. Staging and production share one Docker network, so use the full app name in every connection string; a bare `postgres` could reach the other environment's database.
 
 | Service | Production app name | Staging app name | Staging memory cap |
 | --- | --- | --- | --- |
-| Postgres (`pgvector/pgvector:pg16`) | `lobbystack-postgres-cxrhzf` | `lobbystack-staging-postgres-gkd1k6` | 256 MB |
-| Redis (`redis:7-alpine`, append-only file, `noeviction`) | `lobbystack-redis-k1kp1n` | `lobbystack-staging-redis-ho5nys` | 128 MB |
-| `migrator` | `lobbystack-migrator-algwj6` | `lobbystack-staging-migrator-xf7rgn` | 256 MB |
-| `worker` | `lobbystack-worker-rbcwtj` | `lobbystack-staging-worker-fx5fgq` | 384 MB |
-| `admin` | `lobbystack-admin-8oaiya` | `lobbystack-staging-admin-indrit` | 640 MB |
+| Postgres (`pgvector/pgvector:pg16`) | `callcenter-postgres-cxrhzf` | `callcenter-staging-postgres-gkd1k6` | 256 MB |
+| Redis (`redis:7-alpine`, append-only file, `noeviction`) | `callcenter-redis-k1kp1n` | `callcenter-staging-redis-ho5nys` | 128 MB |
+| `migrator` | `callcenter-migrator-algwj6` | `callcenter-staging-migrator-xf7rgn` | 256 MB |
+| `worker` | `callcenter-worker-rbcwtj` | `callcenter-staging-worker-fx5fgq` | 384 MB |
+| `admin` | `callcenter-admin-8oaiya` | `callcenter-staging-admin-indrit` | 640 MB |
 
-Production runs without memory caps. Uploaded files live in the Cloudflare R2 bucket `lobbystack-production`, whose CORS rule lets `https://app.lobbystack.com` send `PUT` requests.
+Production runs without memory caps. Uploaded files live in the Cloudflare R2 bucket `callcenter-production`, whose CORS rule lets `https://app.callcenter.srv1912542.hstgr.cloud` send `PUT` requests.
 
 The migrator container runs `sleep infinity`. Each environment's migrator has a disabled schedule named `migrate` that runs `migrate`, `bootstrap`, `check` and `verify-rls`. Run it from the schedule's **Run manually** button or the `schedule.runManually` API call, which waits for the command and returns `status: "error"` when a step fails.
 
@@ -59,14 +59,14 @@ A `startup.config_warning` line follows when a setting is missing, a country goe
 
 GitHub Actions builds the images on GitHub's runners and pushes them to public packages on ghcr.io, tagged with the commit's first 8 characters:
 
-- `ghcr.io/lobbystack/lobbystack/migrator:<tag>` and `worker:<tag>`, shared by both environments
-- `ghcr.io/lobbystack/lobbystack/admin:<tag>` for production and `admin:<tag>-staging` for staging
+- `localhost/callcenter/migrator:<tag>` and `worker:<tag>`, shared by both environments
+- `localhost/callcenter/admin:<tag>` for production and `admin:<tag>-staging` for staging
 
 Each environment gets its own admin image because Next.js writes some settings into it at build time: the Turnstile and PostHog settings, `DEPLOYMENT_MODE`, the brand and link settings, and the `S3_*` settings, since the content security policy names the storage origin. The release reads these build arguments from the admin's environment in Dokploy, so change them there and release again.
 
 [Release a commit to Dokploy](dokploy-release.md) covers the `release-production` and `release-staging` CI jobs and `pnpm release:dokploy`. Don't build images on the server: a Next.js build would compete with live calls for its memory.
 
-The server also runs a registry at `127.0.0.1:5000`, in the `lobbystack-registry` container, which only the server can reach. It holds the images from before CI. Production runs admin `911ca1f9-r2` and worker and migrator `55379a5f` from it until its first `release-production` run, so keep the registry as a rollback until then.
+The server also runs a registry at `127.0.0.1:5000`, in the `callcenter-registry` container, which only the server can reach. It holds the images from before CI. Production runs admin `911ca1f9-r2` and worker and migrator `55379a5f` from it until its first `release-production` run, so keep the registry as a rollback until then.
 
 ## Staging
 
@@ -80,39 +80,39 @@ DOKPLOY_API_KEY=<key> scripts/staging-start.sh
 DOKPLOY_API_KEY=<key> scripts/staging-stop.sh
 ```
 
-`staging-start.sh` starts Postgres and Redis, runs the `migrate` schedule, then starts the worker and admin and waits for `https://staging.lobbystack.com/api/health/ready`.
+`staging-start.sh` starts Postgres and Redis, runs the `migrate` schedule, then starts the worker and admin and waits for `https://staging.callcenter.srv1912542.hstgr.cloud/api/health/ready`.
 
-These staging provider settings point at `staging.lobbystack.com`:
+These staging provider settings point at `staging.callcenter.srv1912542.hstgr.cloud`:
 
 - the SMS and status webhooks of the three numbers on the staging Twilio account
-- the allowed hostnames of the `lobbystack-signup` Turnstile widget
+- the allowed hostnames of the `callcenter-signup` Turnstile widget
 - `APP_BASE_URL`, `AUTH_TRUSTED_ORIGINS`, `SITE_URL`, `GOOGLE_REDIRECT_URI` and the Twilio callback variables
 
-Staging's files stay in the Railway bucket `parity-certification-ec5lxi` until it gets an R2 bucket key. The R2 bucket `lobbystack-staging` already exists, with a CORS rule for `https://staging.lobbystack.com`.
+Staging's files stay in the Railway bucket `parity-certification-ec5lxi` until it gets an R2 bucket key. The R2 bucket `callcenter-staging` already exists, with a CORS rule for `https://staging.callcenter.srv1912542.hstgr.cloud`.
 
 ## Firewall
 
 Cloudflare proxies every hostname, and the server admits ports 80 and 443 from Cloudflare's published ranges only:
 
-- **IPv4:** Docker publishes Traefik's ports through its own iptables rules, which bypass `ufw`. The `lobbystack-cf-firewall.service` unit runs `/usr/local/sbin/lobbystack-cf-firewall.sh` after Docker starts. The script sends new connections on ports 80 and 443 from `ens3` through the `LS-CF-ORIGIN` chain, which drops any source outside Cloudflare.
+- **IPv4:** Docker publishes Traefik's ports through its own iptables rules, which bypass `ufw`. The `callcenter-cf-firewall.service` unit runs `/usr/local/sbin/callcenter-cf-firewall.sh` after Docker starts. The script sends new connections on ports 80 and 443 from `ens3` through the `LS-CF-ORIGIN` chain, which drops any source outside Cloudflare.
 - **IPv6:** traffic reaches Traefik through `docker-proxy`, which `ufw` filters. For each Cloudflare range, IPv4 and IPv6, `ufw` allows TCP 80 and 443 and UDP 443, in rules commented `cloudflare`.
 - **SSH** stays open on port 22.
 
-When Cloudflare changes its ranges, which the [Cloudflare IP ranges API](https://api.cloudflare.com/client/v4/ips) lists, update both the script and the `ufw` rules, then run `sudo systemctl restart lobbystack-cf-firewall`.
+When Cloudflare changes its ranges, which the [Cloudflare IP ranges API](https://api.cloudflare.com/client/v4/ips) lists, update both the script and the `ufw` rules, then run `sudo systemctl restart callcenter-cf-firewall`.
 
 ## Cloudflare WAF rules
 
-Cloudflare's web application firewall (WAF) blocks some requests to `app.lobbystack.com` before they reach the server. Three custom rules in the `lobbystack.com` zone, in the `http_request_firewall_custom` phase, do it. Keep all three:
+Cloudflare's web application firewall (WAF) blocks some requests to `app.callcenter.srv1912542.hstgr.cloud` before they reach the server. Three custom rules in the `callcenter.srv1912542.hstgr.cloud` zone, in the `http_request_firewall_custom` phase, do it. Keep all three:
 
 | Rule | Blocks | Exceptions |
 | --- | --- | --- |
-| Block bots on app.lobbystack.com | Cloudflare's known bots, and user agents containing `bot`, `crawler`, `spider` or `scrape` | `/api/`, `/.well-known/`, and the signup page in each language |
-| Block sanctioned countries on app.lobbystack.com (CU, IR, KP, SY) | Cuba, Iran, North Korea and Syria | None |
-| Block abuse-source countries on app.lobbystack.com (BD PK EG TN MA KE NP IN SG); widget, embed and webhooks stay open | Bangladesh, Pakistan, Egypt, Tunisia, Morocco, Kenya, Nepal, India and Singapore | `/api/widget/`, `/embed` and `/api/webhooks/` |
+| Block bots on app.callcenter.srv1912542.hstgr.cloud | Cloudflare's known bots, and user agents containing `bot`, `crawler`, `spider` or `scrape` | `/api/`, `/.well-known/`, and the signup page in each language |
+| Block sanctioned countries on app.callcenter.srv1912542.hstgr.cloud (CU, IR, KP, SY) | Cuba, Iran, North Korea and Syria | None |
+| Block abuse-source countries on app.callcenter.srv1912542.hstgr.cloud (BD PK EG TN MA KE NP IN SG); widget, embed and webhooks stay open | Bangladesh, Pakistan, Egypt, Tunisia, Morocco, Kenya, Nepal, India and Singapore | `/api/widget/`, `/embed` and `/api/webhooks/` |
 
 A block on those paths would break a business's widget for its website visitors in those countries, or a carrier's calls and texts, so the third rule leaves them open. When you add a path that a third party or a customer's website calls, such as a carrier webhook or a widget endpoint, put it under one of those prefixes or add it to the third rule's exceptions.
 
-Before you change a rule, check that you're in the right zone: the Cloudflare account holds other zones, including `receptionistportal.com`. Fetch the zone by its ID and confirm its `name` is `lobbystack.com`, then change the ruleset of that zone.
+Before you change a rule, check that you're in the right zone: the Cloudflare account holds other zones, including `receptionistportal.com`. Fetch the zone by its ID and confirm its `name` is `callcenter.srv1912542.hstgr.cloud`, then change the ruleset of that zone.
 
 ## Backups
 
@@ -139,7 +139,7 @@ Upgrade the VPS once the memory alert fires or swap stays in use.
 
 The Railway project stays frozen until 2026-11-04. Production's admin there runs in maintenance mode, its worker deployment is stopped, and its databases hold the data from the cutover at 03:51 UTC on 2026-10-21. To roll back:
 
-1. Set `LOBBYSTACK_MAINTENANCE_MODE=true` on the Dokploy production admin and worker and redeploy both.
+1. Set `CALLCENTER_MAINTENANCE_MODE=true` on the Dokploy production admin and worker and redeploy both.
 2. Copy Postgres and Redis back to Railway the way the cutover copied them over, and sync R2 back to the Railway bucket with `rclone`.
-3. Set `LOBBYSTACK_MAINTENANCE_MODE=false` on Railway's admin and worker, then redeploy both with `railway service redeploy`.
-4. Point `app.lobbystack.com` back to a proxied CNAME for `pdpg2pbh.up.railway.app`.
+3. Set `CALLCENTER_MAINTENANCE_MODE=false` on Railway's admin and worker, then redeploy both with `railway service redeploy`.
+4. Point `app.callcenter.srv1912542.hstgr.cloud` back to a proxied CNAME for `pdpg2pbh.up.railway.app`.

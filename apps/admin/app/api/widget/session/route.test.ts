@@ -8,7 +8,7 @@ vi.mock("@/lib/widget-keys", () => ({ createWidgetSessionToken: mocks.mint, veri
 vi.mock("@/lib/trusted-client-ip", () => ({ trustedClientIp: mocks.clientIp }));
 vi.mock("@/lib/turnstile", () => ({ verifyTurnstile: mocks.turnstile }));
 vi.mock("@/lib/widget-policy", () => ({ enforceWidgetRateLimits: mocks.limit }));
-vi.mock("@lobbystack/domain", () => ({ registerWidgetVisitor: mocks.register, loadWidgetChatLimits: mocks.limits }));
+vi.mock("@callcenter/domain", () => ({ registerWidgetVisitor: mocks.register, loadWidgetChatLimits: mocks.limits }));
 import { POST } from "./route";
 
 const visitorId = "5ef3b4ef-720d-47a7-8320-e6f4707a64e2";

@@ -1,4 +1,4 @@
-import { setupPrompts } from "@lobbystack/shared"
+import { setupPrompts } from "@callcenter/shared"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
@@ -62,7 +62,7 @@ describe("MCP server page", () => {
   })
 
   it.each(SUPPORTED_LOCALES)("sends the %s hero and closing sign-ups to that language's dashboard", (locale) => {
-    const signup = `https://app.lobbystack.com/${locale}/signup`
+    const signup = `https://app.callcenter.srv1912542.hstgr.cloud/${locale}/signup`
     const main = render(locale).match(/<main[^>]*>.*<\/main>/s)?.[0] ?? ""
     const hrefs = [...main.matchAll(/href="([^"]+)"/g)].map(([, href]) => href)
     expect(hrefs.filter((href) => href === signup)).toHaveLength(2)
@@ -86,7 +86,7 @@ describe("MCP server page", () => {
   it.each(SUPPORTED_LOCALES)("publishes %s metadata with its FAQ and breadcrumb as structured data", (locale) => {
     const seo = mcpPageSeo(locale)
     expect(seo.canonicalPath).toBe(locale === "en" ? "/features/mcp/" : `/${locale}/features/mcp/`)
-    expect(seo.title).toContain("LobbyStack")
+    expect(seo.title).toContain("Digital Construct")
     expect(seo.title).toMatch(/MCP/)
     expect(seo.description?.length).toBeLessThanOrEqual(160)
     expect(seo.jsonLd?.find((item) => item["@type"] === "FAQPage")?.mainEntity).toHaveLength(getMcpFaqs(locale).length)

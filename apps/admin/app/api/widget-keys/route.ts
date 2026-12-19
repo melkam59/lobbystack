@@ -1,9 +1,9 @@
 import { and, desc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { widgetKeys } from "@lobbystack/db";
-import { insertWidgetKeyInTransaction, requireActiveAgentInTransaction } from "@lobbystack/domain";
-import { isUuid, widgetConfigSchema } from "@lobbystack/shared";
+import { widgetKeys } from "@callcenter/db";
+import { insertWidgetKeyInTransaction, requireActiveAgentInTransaction } from "@callcenter/domain";
+import { isUuid, widgetConfigSchema } from "@callcenter/shared";
 
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";

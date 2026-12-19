@@ -38,7 +38,7 @@ async function openSwitcher(branding: BrandingSnapshot) {
 
 it("ends a long partner name in the switcher with an ellipsis instead of cutting it off", () => {
   render(
-    <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "LobbyStack", logoUrl: null, final: true }}>
+    <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "Digital Construct Call Center", logoUrl: null, final: true }}>
       <PartnerShell partner={bright} partners={[bright]} sidebarOpen user={{ email: "owner@example.test" }}><div /></PartnerShell>
     </BrandingProvider>,
   );
@@ -49,13 +49,13 @@ it("ends a long partner name in the switcher with an ellipsis instead of cutting
 });
 
 it("masks partner names in the switcher for session replay", async () => {
-  await openSwitcher({ appName: "LobbyStack", logoUrl: null, final: true });
+  await openSwitcher({ appName: "Digital Construct Call Center", logoUrl: null, final: true });
   expect(screen.getByRole("menuitem", { name: /Bright Desk/ }).querySelector("span.truncate")?.className).toContain("ph-mask");
   expect(screen.getAllByText("Bright Desk").every((node) => node.closest(".ph-mask"))).toBe(true);
 });
 
 it("offers partner signup on the host's domain", async () => {
-  await openSwitcher({ appName: "LobbyStack", logoUrl: null, final: true });
+  await openSwitcher({ appName: "Digital Construct Call Center", logoUrl: null, final: true });
   expect(screen.getByRole("menuitem", { name: "shell.signUpAnother" }).getAttribute("href")).toBe("/partner/signup");
 });
 
@@ -69,7 +69,7 @@ it("signs out to White Label's sign-in on the host's domain, and to the dashboar
     await userEvent.click(screen.getByRole("button", { name: "partner:shell.userMenu" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "nav:sidebar.signOut" }));
   };
-  renderShell({ appName: "LobbyStack", logoUrl: null, final: true });
+  renderShell({ appName: "Digital Construct Call Center", logoUrl: null, final: true });
   await signOutFrom();
   expect(signOut).toHaveBeenLastCalledWith("/partner/login?returnTo=%2Fpartner");
   cleanup();
@@ -88,7 +88,7 @@ it("shows Templates, Demos and Settings to the whole team, Packages to owners an
   const pages = (role: "owner" | "admin" | "member", options: { billingPage?: boolean; payments?: boolean } = {}) => {
     const partner = { ...bright, role };
     render(
-      <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "LobbyStack", logoUrl: null, final: true }}>
+      <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "Digital Construct Call Center", logoUrl: null, final: true }}>
         <PartnerShell billingPage={options.billingPage ?? false} partner={partner} partners={[partner]} payments={options.payments ?? true} sidebarOpen user={{ email: "owner@example.test" }}><div /></PartnerShell>
       </BrandingProvider>,
     );
@@ -108,7 +108,7 @@ it("shows Templates, Demos and Settings to the whole team, Packages to owners an
 it("gives owners a Billing page when the deployment sells tiers or the host set the partner's pool, and no one else", () => {
   const navigation = (partner: ConsolePartner, billingPage: boolean) => {
     render(
-      <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "LobbyStack", logoUrl: null, final: true }}>
+      <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "Digital Construct Call Center", logoUrl: null, final: true }}>
         <PartnerShell partner={partner} partners={[partner]} sidebarOpen billingPage={billingPage} user={{ email: "owner@example.test" }}><div /></PartnerShell>
       </BrandingProvider>,
     );
@@ -124,7 +124,7 @@ it("gives owners a Billing page when the deployment sells tiers or the host set 
 
 it("links back to the business dashboard in one click, only when the person has a business there", async () => {
   const renderShell = (businessDashboard: boolean) => render(
-    <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "LobbyStack", logoUrl: null, final: true }}>
+    <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "Digital Construct Call Center", logoUrl: null, final: true }}>
       <PartnerShell businessDashboard={businessDashboard} partner={bright} partners={[bright]} sidebarOpen user={{ email: "owner@example.test" }}><div /></PartnerShell>
     </BrandingProvider>,
   );
@@ -145,7 +145,7 @@ it("gives a phone the dashboard's tab bar and menu sheet in place of the sidebar
   window.innerWidth = 390;
   const owner = { ...bright, role: "owner" as const };
   render(
-    <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "LobbyStack", logoUrl: null, final: true }}>
+    <BrandingProvider i18n={{ options: {} } as unknown as I18nextInstance} initial={{ appName: "Digital Construct Call Center", logoUrl: null, final: true }}>
       <PartnerShell billingPage businessDashboard partner={owner} partners={[owner]} sidebarOpen user={{ email: "owner@example.test" }}><div /></PartnerShell>
     </BrandingProvider>,
   );

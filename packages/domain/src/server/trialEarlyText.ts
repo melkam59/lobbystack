@@ -1,7 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 
-import { numberTrials, phoneNumbers, type DatabaseTransaction } from "@lobbystack/db";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { numberTrials, phoneNumbers, type DatabaseTransaction } from "@callcenter/db";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { recordProductEventInTransaction } from "./productEvents";
 

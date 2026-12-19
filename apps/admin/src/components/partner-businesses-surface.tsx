@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { formatPriceAmount, type PackageOverage, type PackageSubscriptionStatus, type PartnerAccessLevel } from "@lobbystack/shared";
+import { formatPriceAmount, type PackageOverage, type PackageSubscriptionStatus, type PartnerAccessLevel } from "@callcenter/shared";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
 import { AccessLevelOptions } from "@/components/partner-access-level-options";
 import { PageHeader } from "@/components/page-header";
@@ -60,7 +60,7 @@ type Packages = { stripe: { configured: boolean }; packages: SellablePackage[] }
 /** The template picker's value for a business that starts with nothing set up. */
 const NO_TEMPLATE = "none";
 
-/** The billing choice in the console: a package's id, or this for billed outside LobbyStack. */
+/** The billing choice in the console: a package's id, or this for billed outside Digital Construct Call Center. */
 const BILLED_OUTSIDE = "outside";
 
 const BILLING_ERRORS: Record<string, string> = {
@@ -82,7 +82,7 @@ function browserTimeZone(): string {
   }
 }
 
-/** Billed outside LobbyStack, or one of the partner's packages on its connected account. */
+/** Billed outside Digital Construct Call Center, or one of the partner's packages on its connected account. */
 function BillingSelect({ id, value, onChange, packages, current, disabled }: { id: string; value: string; onChange: (value: string) => void; packages: SellablePackage[]; current?: BusinessBilling | null; disabled?: boolean }) {
   const { t, i18n } = useTranslation("partner");
   const locale = intlLocale(i18n.language);
@@ -209,7 +209,7 @@ function OverageDialog({ partnerId, business, billing, onClose }: { partnerId: s
  * opens any of them to work inside it on the partner's domain; the business's
  * audit log records each open. Owners and admins create one, pick the access
  * level its own operators get and the package it pays for, or bill it
- * outside LobbyStack, and invite its owner, who pays and signs in on the
+ * outside Digital Construct Call Center, and invite its owner, who pays and signs in on the
  * partner's domain. They can start it from one of the partner's templates.
  * They also see and change each business's package and its overage, save a
  * business's setup as a template, release a business to an owner who
@@ -226,7 +226,7 @@ export function PartnerBusinessesSurface() {
   const queryKey = ["partner-businesses", partner.partnerId];
   const businesses = useQuery({ queryKey, queryFn: () => requestJson<{ businesses: PartnerBusiness[] }>(`/api/partner/businesses?partnerId=${encodeURIComponent(partner.partnerId)}`) });
   const canCreate = partner.role === "owner" || partner.role === "admin";
-  // Owners and admins pick each business's package. Without Stripe Connect, every business is billed outside LobbyStack.
+  // Owners and admins pick each business's package. Without Stripe Connect, every business is billed outside Digital Construct Call Center.
   const packages = useQuery({ queryKey: ["partner-packages", partner.partnerId], queryFn: () => requestJson<Packages>(`/api/partner/packages?partnerId=${encodeURIComponent(partner.partnerId)}`), enabled: canCreate });
   const sellsPackages = canCreate && packages.data?.stripe.configured === true;
   const sellable = packages.data?.packages ?? [];

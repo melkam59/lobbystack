@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 
-import { billingAccounts, businessNumberCharges, enqueueOutbox, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { hasLiveEntitlement } from "@lobbystack/shared";
+import { billingAccounts, businessNumberCharges, enqueueOutbox, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { hasLiveEntitlement } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 import { NUMBER_RELEASE_GRACE_DAYS } from "./numberTrials";

@@ -2,11 +2,11 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import { and, eq, gt, isNull, ne, or, sql } from "drizzle-orm";
 
-import { enqueueOutbox, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { agentRules, agents, apiKeys, businesses, businessInvitations, businessMemberships, closures, defaultAgentOf, partnerMembers, services, staff, userActiveBusinesses, users } from "@lobbystack/db";
-import { channelRuleTitle, currencyFractionDigits, defaultAgentName, defaultAgentVoice, defaultAppointmentChangePolicy, defaultCurrencyForTimezone, defaultGreeting, isCurrencyCode, isDefaultAgentName, isDefaultGreeting, normalizeAuthEmail, normalizeRuntimeLocale, parseDeploymentMode, refusesReservedEmail, type EmailBrandReference, type PartnerAccessLevel } from "@lobbystack/shared";
+import { enqueueOutbox, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { agentRules, agents, apiKeys, businesses, businessInvitations, businessMemberships, closures, defaultAgentOf, partnerMembers, services, staff, userActiveBusinesses, users } from "@callcenter/db";
+import { channelRuleTitle, currencyFractionDigits, defaultAgentName, defaultAgentVoice, defaultAppointmentChangePolicy, defaultCurrencyForTimezone, defaultGreeting, isCurrencyCode, isDefaultAgentName, isDefaultGreeting, normalizeAuthEmail, normalizeRuntimeLocale, parseDeploymentMode, refusesReservedEmail, type EmailBrandReference, type PartnerAccessLevel } from "@callcenter/shared";
 
-import type { RuntimeLocale } from "@lobbystack/shared";
+import type { RuntimeLocale } from "@callcenter/shared";
 
 import { requireBusinessAdmin } from "../authz";
 import { accessCapabilities, brandPartnerId, businessShowsOnBrand, capabilityNames, readBusinessAccess, requireBusinessAccess, type BrandScope, type BusinessAccessVia, type Capability } from "./businessAccess";
@@ -15,7 +15,7 @@ import { postBusinessNotificationInTransaction } from "./businessNotifications";
 import type { DomainContext } from "./context";
 import { recordBusinessNumberCountryInTransaction, recordNumberCountrySightingInTransaction, recordUserNumberCountryInTransaction } from "./numberCountrySighting";
 import { browserNumberCountry } from "./trialEligibility";
-import { normalizeOnboardingStage } from "@lobbystack/shared";
+import { normalizeOnboardingStage } from "@callcenter/shared";
 import type { OnboardingStage } from "./onboarding";
 import { invitationOfferInTransaction, type InvitationPayment } from "./packageBilling";
 import { disableWebhookEndpointsInTransaction } from "./publicApi/webhooks";
@@ -219,7 +219,7 @@ async function insertBusinessRowsInTransaction(tx: DatabaseTransaction, input: N
       slug: attempt === 0 ? baseSlug : `${baseSlug}-${randomBytes(6).toString("hex")}`,
       timezone,
       currency: defaultCurrencyForTimezone(timezone),
-      summary: `${name} uses LobbyStack to answer calls.`,
+      summary: `${name} uses Digital Construct Call Center to answer calls.`,
       businessType: input.businessType,
       // A self-hosted server's businesses get its unlimited plan, not the cloud's free one. Any other mode, development included, keeps them cloud, as before:
       // every mode but cloud skips billing and the paid-plan check on numbers.

@@ -32,7 +32,7 @@ function setup(profile: Record<string, unknown> | null = {}) {
   clients.push(client);
   const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
     if (init?.method === "PATCH") return Response.json({ ok: true });
-    return Response.json({ business: { defaultLocale: "en", timezone: "America/Toronto" }, profile: profile && { id: "agent-1", greeting: "Hi there", summary: "Clinic uses LobbyStack to answer calls.", summarySource: "placeholder", transferNumber: null, transferMode: "none", appointmentChangePolicy: null, ...profile } });
+    return Response.json({ business: { defaultLocale: "en", timezone: "America/Toronto" }, profile: profile && { id: "agent-1", greeting: "Hi there", summary: "Clinic uses Digital Construct Call Center to answer calls.", summarySource: "placeholder", transferNumber: null, transferMode: "none", appointmentChangePolicy: null, ...profile } });
   });
   vi.stubGlobal("fetch", fetchMock);
   render(<QueryClientProvider client={client}><AgentSettingsSections businessId="business" canManageTenant /></QueryClientProvider>);

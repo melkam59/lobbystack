@@ -27,7 +27,7 @@ CREATE OR REPLACE FUNCTION app.reserve_phone_verification_attempt(target_busines
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE attempt_id uuid;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR NULLIF(current_setting('app.actor_type', true), '') <> 'operator' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR NULLIF(current_setting('app.actor_type', true), '') <> 'operator' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   IF (SELECT count(*) FROM public.onboarding_phone_verifications WHERE user_id = target_user_id AND started_at >= now() - interval '1 hour') >= 5 THEN RAISE EXCEPTION 'verification_user_rate_limited' USING ERRCODE = 'P0001'; END IF;
   IF (SELECT count(*) FROM public.onboarding_phone_verifications WHERE phone_e164 = target_phone AND started_at >= now() - interval '1 hour') >= 3 THEN RAISE EXCEPTION 'verification_phone_rate_limited' USING ERRCODE = 'P0001'; END IF;
   IF EXISTS (SELECT 1 FROM public.onboarding_phone_verifications WHERE user_id = target_user_id AND phone_e164 = target_phone AND started_at >= now() - interval '30 seconds') THEN RAISE EXCEPTION 'verification_cooldown' USING ERRCODE = 'P0001'; END IF;
@@ -35,7 +35,7 @@ BEGIN
   RETURN attempt_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,text,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,text,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,text,text,text) TO callcenter_app;
 
 -- The same for finishing a verification. Onboarding is the owner's, and a
 -- partner's business forwards calls to its owner's verified phone, so only
@@ -44,7 +44,7 @@ GRANT EXECUTE ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,
 CREATE OR REPLACE FUNCTION app.complete_phone_verification(target_business_id uuid, target_user_id uuid, target_attempt_id uuid, provider_status text)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   UPDATE public.onboarding_phone_verifications SET status = 'approved', approved_at = now(), updated_at = now(), last_error = NULL WHERE id = target_attempt_id AND business_id = target_business_id AND user_id = target_user_id AND status = 'pending';
   IF NOT FOUND THEN RETURN false; END IF;
   UPDATE public.users SET phone = (SELECT phone_e164 FROM public.onboarding_phone_verifications WHERE id = target_attempt_id), phone_verified_at = now(), updated_at = now() WHERE id = target_user_id;
@@ -54,7 +54,7 @@ BEGIN
   RETURN provider_status = 'approved';
 END $$;
 REVOKE ALL ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) TO callcenter_app;
 
 -- The dashboard's claims. has_business_membership lets a partner open in,
 -- and someone not on the team got in through one, so the per-user cap skips
@@ -65,7 +65,7 @@ CREATE OR REPLACE FUNCTION app.reserve_onboarding_number_claim(target_business_i
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE claim_id uuid; business_row public.businesses%ROWTYPE; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   SELECT id INTO claim_id FROM public.onboarding_number_claim_events WHERE business_id = target_business_id AND idempotency_key = request_key;
@@ -88,13 +88,13 @@ BEGIN
   RETURN claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_onboarding_number_claim(uuid,uuid,text,jsonb,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_onboarding_number_claim(uuid,uuid,text,jsonb,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_onboarding_number_claim(uuid,uuid,text,jsonb,text,text) TO callcenter_app;
 
 CREATE OR REPLACE FUNCTION app.reserve_replacement_number_claim(target_business_id uuid, target_user_id uuid, target_e164 text, selection jsonb, token_hash text, request_key text)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE claim_id uuid; claim_reserved_at timestamptz; old_number_id uuid; old_number_e164 text; business_row public.businesses%ROWTYPE; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   SELECT id INTO claim_id FROM public.onboarding_number_claim_events WHERE business_id = target_business_id AND idempotency_key = request_key;
@@ -118,7 +118,7 @@ BEGIN
   RETURN claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_replacement_number_claim(uuid,uuid,text,jsonb,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_replacement_number_claim(uuid,uuid,text,jsonb,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_replacement_number_claim(uuid,uuid,text,jsonb,text,text) TO callcenter_app;
 
 -- The trial claim keeps the host's trial rules for everyone who claims: the
 -- claimer's own verified mobile, and once per person, phone and network.
@@ -126,7 +126,7 @@ CREATE OR REPLACE FUNCTION app.reserve_trial_number_claim(target_business_id uui
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; user_phone text; user_phone_verified_at timestamptz; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   -- The once-per-user, per-phone and per-network checks below read other businesses' trials,
@@ -158,7 +158,7 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) TO callcenter_app;
 
 -- The v1 API's claim, whose per-user cap (an API key acts for its creator)
 -- no longer counts the claims a person made as a partner member. A
@@ -169,7 +169,7 @@ RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg
 DECLARE new_claim_id uuid; claim_reserved_at timestamptz; old_number_e164 text; business_row public.businesses%ROWTYPE; is_paid boolean; is_trial boolean; user_phone text; user_phone_verified_at timestamptz;
 BEGIN
   -- Inside SECURITY DEFINER current_user is the owner, so read the caller's
-  -- settings. Only lobbystack_worker, which serves /api/v1, may execute this.
+  -- settings. Only callcenter_worker, which serves /api/v1, may execute this.
   IF NULLIF(current_setting('app.actor_type', true), '') IS DISTINCT FROM 'worker'
     OR target_business_id IS DISTINCT FROM NULLIF(current_setting('app.business_id', true), '')::uuid
     OR target_user_id IS NULL
@@ -241,4 +241,4 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean) TO callcenter_worker;

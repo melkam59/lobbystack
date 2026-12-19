@@ -6,7 +6,7 @@ import { dirname, isAbsolute, relative, resolve } from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
-import { withSpan } from "@lobbystack/telemetry/node";
+import { withSpan } from "@callcenter/telemetry/node";
 
 import { byteRange, type OpenedObject } from "./range";
 
@@ -149,7 +149,7 @@ export class LocalStorageProvider {
       headers: {
         "content-type": input.contentType,
         "content-length": String(input.length),
-        ...(input.checksum ? { "x-lobbystack-checksum-sha256": input.checksum } : {}),
+        ...(input.checksum ? { "x-callcenter-checksum-sha256": input.checksum } : {}),
       },
     };
   }

@@ -3,8 +3,8 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from "node:crypt
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 
-import { businesses, platformKeyBusinesses, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { PARTNER_NUMBER_PURCHASE_SCOPES, PLATFORM_API_KEY_PREFIX, apiKeyScopes, businessApiKeyScopes, isApiKeyScope, isPartnerScope, keyHasScope, type ApiKeyScope, type PlatformOnlyScope } from "@lobbystack/shared";
+import { businesses, platformKeyBusinesses, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { PARTNER_NUMBER_PURCHASE_SCOPES, PLATFORM_API_KEY_PREFIX, apiKeyScopes, businessApiKeyScopes, isApiKeyScope, isPartnerScope, keyHasScope, type ApiKeyScope, type PlatformOnlyScope } from "@callcenter/shared";
 
 import type { DomainContext } from "../context";
 import { notFound, PublicApiError } from "./errors";
@@ -65,7 +65,7 @@ type PlatformKeyFields = {
   createdAt: string;
 };
 
-/** A host's key from PLATFORM_API_KEYS. It acts as the LobbyStack account its owner_email names. */
+/** A host's key from PLATFORM_API_KEYS. It acts as the Digital Construct Call Center account its owner_email names. */
 export type HostPlatformKey = PlatformKeyFields & { ownerEmail: string; access: PlatformKeyAccess; partnerId?: undefined };
 
 /** A key a partner made in its console. It acts as the partner, has no account, and reaches only the partner's businesses. */
@@ -302,7 +302,7 @@ export function rootCredentialWarning(entry: { access?: string | undefined; owne
   ].join("\n");
 }
 
-/** The user id of a platform key's owner_email, or null when no LobbyStack account has verified that email. */
+/** The user id of a platform key's owner_email, or null when no Digital Construct Call Center account has verified that email. */
 export async function resolvePlatformKeyOwner(context: DomainContext, ownerEmail: string): Promise<string | null> {
   const result = await context.db.execute<{ user_id: string | null }>(sql`select app.resolve_platform_key_owner(${ownerEmail}) as user_id`);
   return result.rows[0]?.user_id ?? null;

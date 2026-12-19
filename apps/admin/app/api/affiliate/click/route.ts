@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { normalizeIP } from "@better-auth/core/utils/ip";
 
-import { normalizeAffiliateReferralCode, recordAffiliateClick } from "@lobbystack/domain";
+import { normalizeAffiliateReferralCode, recordAffiliateClick } from "@callcenter/domain";
 import { asApiResponse, jsonError, readJson } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";

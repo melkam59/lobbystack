@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 
-import type { DatabaseTransaction } from "@lobbystack/db";
-import { MAX_PHONE_CALL_MS, PARTNER_MAX_SIMULTANEOUS_CALLS_DEFAULT, partnerFeatures, partnerTierCatalog, partnerTierInForce, type PartnerTierSlug } from "@lobbystack/shared";
+import type { DatabaseTransaction } from "@callcenter/db";
+import { MAX_PHONE_CALL_MS, PARTNER_MAX_SIMULTANEOUS_CALLS_DEFAULT, partnerFeatures, partnerTierCatalog, partnerTierInForce, type PartnerTierSlug } from "@callcenter/shared";
 
 // A partner's pool: the voice minutes and website chats its tier includes
 // each month, shared by all its businesses. A deployment that bills no tiers

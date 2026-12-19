@@ -2,10 +2,10 @@ import { beforeEach, expect, it, vi } from "vitest";
 import type { SQL } from "drizzle-orm";
 import { PgDialect, QueryBuilder } from "drizzle-orm/pg-core";
 const mocks = vi.hoisted(() => ({ transaction: vi.fn(), enqueue: vi.fn(), alert: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...await original<typeof import("@lobbystack/db")>(), withBusinessTransaction: mocks.transaction, enqueueOutbox: mocks.enqueue }));
+vi.mock("@callcenter/db", async (original) => ({ ...await original<typeof import("@callcenter/db")>(), withBusinessTransaction: mocks.transaction, enqueueOutbox: mocks.enqueue }));
 vi.mock("./notifications", () => ({ queueOperatorAlertInTransaction: mocks.alert }));
 vi.mock("../authz", () => ({ requireBusinessAdmin: vi.fn(), requireBusinessMembership: vi.fn() }));
-import { appointments, calendarBusyBlocks, calendarConnections } from "@lobbystack/db";
+import { appointments, calendarBusyBlocks, calendarConnections } from "@callcenter/db";
 import { assignCalendarStaff, connectCalendar, disconnectCalendar, forgetStaleRetiredCalendarTokens, queueUnsyncedAppointmentSyncs, resolveCalendarAccessToken, selectCalendar, updateAppointmentSyncStateInTransaction, upsertBusyBlocks } from "./calendar";
 
 const now = new Date("2026-09-13T12:00:00Z");

@@ -26,6 +26,6 @@ DROP POLICY IF EXISTS sms_consent_events_tenant_isolation ON public.sms_consent_
 CREATE POLICY sms_consent_events_tenant_isolation ON public.sms_consent_events
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker') OR app.has_business_membership(business_id)));
-REVOKE UPDATE, DELETE ON public.sms_consent_events FROM lobbystack_app, lobbystack_worker;
-GRANT SELECT, INSERT ON public.sms_consent_events TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.sms_consent_events TO lobbystack_readonly;
+REVOKE UPDATE, DELETE ON public.sms_consent_events FROM callcenter_app, callcenter_worker;
+GRANT SELECT, INSERT ON public.sms_consent_events TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.sms_consent_events TO callcenter_readonly;

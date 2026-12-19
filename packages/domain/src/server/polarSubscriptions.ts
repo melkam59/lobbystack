@@ -1,4 +1,4 @@
-import { liveSubscriptionStates } from "@lobbystack/shared";
+import { liveSubscriptionStates } from "@callcenter/shared";
 
 /** What one Polar event does to the billing account its customer names. */
 export type SubscriptionEventEffect = "apply" | "end" | "ignore";

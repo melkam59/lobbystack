@@ -1,8 +1,8 @@
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, numberWaitlist, phoneNumbers, withBusinessTransaction } from "@lobbystack/db";
-import { carrierConfigured, numbersCarrierFor, telephonyRoutes } from "@lobbystack/providers/telephony/config";
-import { HOST_EMAIL_BRAND, isBlockedCountry, normalizeInterfaceLocale } from "@lobbystack/shared";
+import { businesses, enqueueOutbox, numberWaitlist, phoneNumbers, withBusinessTransaction } from "@callcenter/db";
+import { carrierConfigured, numbersCarrierFor, telephonyRoutes } from "@callcenter/providers/telephony/config";
+import { HOST_EMAIL_BRAND, isBlockedCountry, normalizeInterfaceLocale } from "@callcenter/shared";
 
 import { appBaseUrl } from "./appBaseUrl";
 import type { DomainContext } from "./context";

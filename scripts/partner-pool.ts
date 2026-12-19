@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import type { PartnerHostPool } from "@lobbystack/domain";
+import type { PartnerHostPool } from "@callcenter/domain";
 
 // Sets or clears a partner's pool on a deployment that bills partners no
 // tier: the voice minutes and website chats its businesses share each month.
@@ -30,7 +30,7 @@ admins get an email at 80% and at 100% of it, and owners see this month's use
 on the console's Billing page.
 
 Required env:
-  DATABASE_URL or LOBBYSTACK_APP_DATABASE_URL
+  DATABASE_URL or CALLCENTER_APP_DATABASE_URL
 `);
 }
 
@@ -92,8 +92,8 @@ async function main(): Promise<void> {
     process.exitCode = command.exitCode;
     return;
   }
-  const [{ createDatabaseClient }, { setPartnerHostPool }] = await Promise.all([import("@lobbystack/db"), import("@lobbystack/domain")]);
-  const app = createDatabaseClient("lobbystack_app");
+  const [{ createDatabaseClient }, { setPartnerHostPool }] = await Promise.all([import("@callcenter/db"), import("@callcenter/domain")]);
+  const app = createDatabaseClient("callcenter_app");
   try {
     const result = await setPartnerHostPool({ db: app.db }, command.kind === "clear" ? { partner: command.partner, clear: true } : command);
     for (const line of describePartnerPool(result)) console.log(line);

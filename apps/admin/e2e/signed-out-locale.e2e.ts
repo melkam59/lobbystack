@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { interfaceLocaleTags } from "@lobbystack/shared";
+import { interfaceLocaleTags } from "@callcenter/shared";
 
 import enAuthCopy from "../public/locales/en/auth.json" with { type: "json" };
 import frAuthCopy from "../public/locales/fr/auth.json" with { type: "json" };

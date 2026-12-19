@@ -1,7 +1,7 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { sql } from "drizzle-orm";
 
-import { createDatabaseClient } from "@lobbystack/db";
+import { createDatabaseClient } from "@callcenter/db";
 
 import { respectingAuthRateLimit } from "./fixtures/auth-rate-limit";
 import { completeSignupEmailVerification, isolateAuthRateLimit } from "./fixtures/email-verification";
@@ -17,7 +17,7 @@ const prefix = "pending-state-e2e";
 async function cleanup(): Promise<void> {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) return;
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   try {
     await database.db.execute(sql`delete from public.businesses where slug like ${`${prefix}-%`}`);
     await database.db.execute(sql`delete from public.outbox_messages where aggregate_id in (select id from public.users where email like ${`${prefix}-%@example.invalid`})`);

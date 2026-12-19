@@ -5,15 +5,15 @@ const mocks = vi.hoisted(() => ({
   withBusinessTransaction: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
 }));
 
 vi.mock("./affiliates", () => ({ recordAffiliateCommissionInTransaction: mocks.recordAffiliateCommissionInTransaction }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: vi.fn() }));
 
-import { billingAccounts, billingTransactions, providerEvents } from "@lobbystack/db";
+import { billingAccounts, billingTransactions, providerEvents } from "@callcenter/db";
 
 import { createBillingCheckoutRequestInTransaction, endManagedPlanInTransaction, orderRefundedCents, reconcileBillingProviderEvent, setManagedPlanInTransaction } from "./billing";
 import { recordProductEventInTransaction } from "./productEvents";

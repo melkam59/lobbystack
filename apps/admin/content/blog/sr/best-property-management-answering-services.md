@@ -4,7 +4,7 @@ seoTitle: "Upravljanje nekretninama: najbolje usluge za pozive 2026"
 description: "Uporedite usluge odgovaranja na pozive za upravljanje nekretninama, uživo i AI: cene iz oktobra 2026, curenje vode, kvar grejanja i veza sa AppFolio i Buildium."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/best-property-management-answering-services-hero.webp"
@@ -15,9 +15,9 @@ canonicalSlug: "best-property-management-answering-services"
 
 Najbolja usluga odgovaranja na pozive za **upravljanje nekretninama** u oktobru 2026. zavisi od toga gde žive Vaši radni nalozi. PATLive i Continental Message Solution koriste agente uživo i navode AppFolio, Yardi, Buildium ili Rent Manager. Buildium, AppFolio i Rent Manager nude sopstvenu liniju za održavanje. Specialty Answering Service, MAP i Ambs imaju najniže cene po minutu među uslugama uživo sa ove liste.
 
-LobbyStack objavljuje ovu listu i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa jasno navedenim ograničenjima. Ne povezuje se sa AppFolio, Buildium, Yardi ni Rent Manager sistemom.
+Digital Construct objavljuje ovu listu i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa jasno navedenim ograničenjima. Ne povezuje se sa AppFolio, Buildium, Yardi ni Rent Manager sistemom.
 
-**Cene proverene 9. i 10. oktobra 2026.** Svaku cenu smo pročitali na sajtu samog dobavljača, u američkim dolarima bez poreza. Ove usluge su uglavnom namenjene Severnoj Americi, a LobbyStack nudi brojeve u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji i na Novom Zelandu. Za druge delatnosti pogledajte [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
+**Cene proverene 9. i 10. oktobra 2026.** Svaku cenu smo pročitali na sajtu samog dobavljača, u američkim dolarima bez poreza. Ove usluge su uglavnom namenjene Severnoj Americi, a Digital Construct nudi brojeve u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji i na Novom Zelandu. Za druge delatnosti pogledajte [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
 ## Koja usluga za upravljanje nekretninama odgovara Vašem portfoliju?
 
@@ -30,7 +30,7 @@ Birajte prema tri stvari: ko treba da primi poziv zbog curenja vode u 2 ujutru, 
 - **Continental Message Solution, najbolji za korisnike Rent Manager sistema koji žele ljude:** Rent Manager ga navodi kao partnera za integraciju. Paketi se naplaćuju na svakih 28 dana, od $50.
 - **Buildium Maintenance Contact Center, najbolji za korisnike Buildium sistema:** $0.70 ili $1.10 po stanu mesečno, uz minimum od $140 mesečno i $300 za aktivaciju.
 - **Smith.ai, najbolji AI sa recepcionerima uživo u pozadini:** 25 besplatnih AI poziva mesečno, a njegova stranica za upravljanje nekretninama navodi AppFolio, Buildium i Yardi.
-- **LobbyStack (naš), najbolji jeftin AI za razgledanja u Google Calendar, Cal.com ili Calendly i stanare koji govore mnogo jezika:** $30 mesečno za 150 minuta, bez naknade za aktivaciju i bez veze sa softverom za upravljanje nekretninama.
+- **Digital Construct (naš), najbolji jeftin AI za razgledanja u Google Calendar, Cal.com ili Calendly i stanare koji govore mnogo jezika:** $30 mesečno za 150 minuta, bez naknade za aktivaciju i bez veze sa softverom za upravljanje nekretninama.
 
 ## Kako se ove usluge porede?
 
@@ -52,7 +52,7 @@ Tabela obuhvata šest usluga uživo, linije za održavanje koje nude Buildium, A
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, uz prebacivanje na čoveka | $0 za 25 poziva | Po pozivu | Nema | $105 | $270 |
 | [Goodcall](https://www.goodcall.com/pricing) | AI | $79/mes. za 100 jedinstvenih pozivalaca | Po jedinstvenom pozivaocu | Nije navedena | $79 | $118.50 |
 | [Rosie](https://heyrosie.com/pricing) | AI | $49/mes. za 250 min | Nije navedena | Nije navedena | $49, ili $149 sa preusmeravanjem | $149 |
-| [LobbyStack](/sr/pricing/) (naš) | AI | $30/mes. za 150 min | Po sekundi | Nema ni na jednom paketu | $36 | $90 |
+| [Digital Construct](/sr/pricing/) (naš) | AI | $30/mes. za 150 min | Po sekundi | Nema ni na jednom paketu | $36 | $90 |
 
 Odeljak o troškovima, niže, prikazuje paket i računicu iza svake ćelije.
 
@@ -116,7 +116,7 @@ Rent Manager [Call Center](https://www.rentmanager.com/247-call-support-made-eas
 
 ## Postoji li AI usluga odgovaranja na pozive za upravljanje nekretninama?
 
-Da. AppFolio linija opisana gore radi na AI-ju. Smith.ai, Goodcall, Rosie i LobbyStack odgovaraju stanarima, zakazuju razgledanja ili šalju link za zakazivanje, i prosleđuju hitne pozive ili upozorenja Vašem timu. Pri obimu poziva iznad koštaju manje od usluga uživo. Pre potpisivanja proverite ko dobija poziv zbog curenja vode u 2 ujutru i šta se dešava ako ta osoba ne odgovori.
+Da. AppFolio linija opisana gore radi na AI-ju. Smith.ai, Goodcall, Rosie i Digital Construct odgovaraju stanarima, zakazuju razgledanja ili šalju link za zakazivanje, i prosleđuju hitne pozive ili upozorenja Vašem timu. Pri obimu poziva iznad koštaju manje od usluga uživo. Pre potpisivanja proverite ko dobija poziv zbog curenja vode u 2 ujutru i šta se dešava ako ta osoba ne odgovori.
 
 ### Smith.ai AI Receptionist: najbolji AI sa recepcionerima uživo u pozadini
 
@@ -130,13 +130,13 @@ Goodcall naplaćuje po jedinstvenom pozivaocu i ne meri minute: $79 mesečno pok
 
 Rosie paket od $49 pokriva 250 minuta, bez preusmeravanja poziva, i zakazuje samo linkom poslatim SMS-om. Paket od $149 dodaje zakazivanje u kalendar i preusmeravanje uživo, a paket od $299 dodaje kaskadno preusmeravanje koje proba više brojeva ([stranica sa cenama](https://heyrosie.com/pricing)). Ako potrošite minute, Rosie Vas prebacuje u viši paket. Njena [stranica za upravljanje nekretninama](https://heyrosie.com/industries/property-management) kaže da Vas odmah obaveštava o hitnim slučajevima van radnog vremena i nudi termine za razgledanje. Govori engleski i španski i ne navodi nijedan softver za upravljanje nekretninama.
 
-### LobbyStack (naš): najbolji jeftin AI za razgledanja u Google Calendar, Cal.com ili Calendly i stanare koji govore mnogo jezika
+### Digital Construct (naš): najbolji jeftin AI za razgledanja u Google Calendar, Cal.com ili Calendly i stanare koji govore mnogo jezika
 
-LobbyStack Starter paket košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Uz godišnju naplatu koštaju $24 i $80 mesečno, i nijedan paket nema naknadu za aktivaciju. LobbyStack meri potrošnju u sekundama, a neželjeni pozivi i pozivi kraći od 10 sekundi se ne naplaćuju. Starter prima 10 poziva istovremeno, a Pro nema ograničenje, što je važno kada kvar u celoj zgradi natera mnogo stanara da zovu u isto vreme.
+Digital Construct Starter paket košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Uz godišnju naplatu koštaju $24 i $80 mesečno, i nijedan paket nema naknadu za aktivaciju. Digital Construct meri potrošnju u sekundama, a neželjeni pozivi i pozivi kraći od 10 sekundi se ne naplaćuju. Starter prima 10 poziva istovremeno, a Pro nema ograničenje, što je važno kada kvar u celoj zgradi natera mnogo stanara da zovu u isto vreme.
 
-LobbyStack govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Recepcioner odgovara na jeziku pozivaoca. Listu hitnih slučajeva pišete običnim jezikom, a on poklapajuće pozive preusmerava na Vaš broj za preusmeravanje. Ako preusmeravanje ne uspe, kaže to pozivaocu, ponudi da primi poruku, a Vaš tim može da dobije upozorenje „Live call transfer failed“. Razgledanja zakazuje u Google Calendar, Cal.com ili Calendly i, uz pristanak pozivaoca, šalje SMS potvrdu i podsetnik 24 sata ranije na brojeve u SAD, Kanadi i Portoriku. Za svaki poziv ostaju rezime, transkript i snimak u kontrolnoj tabli, a svaka poruka šalje upozorenje mejlom.
+Digital Construct govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Recepcioner odgovara na jeziku pozivaoca. Listu hitnih slučajeva pišete običnim jezikom, a on poklapajuće pozive preusmerava na Vaš broj za preusmeravanje. Ako preusmeravanje ne uspe, kaže to pozivaocu, ponudi da primi poruku, a Vaš tim može da dobije upozorenje „Live call transfer failed“. Razgledanja zakazuje u Google Calendar, Cal.com ili Calendly i, uz pristanak pozivaoca, šalje SMS potvrdu i podsetnik 24 sata ranije na brojeve u SAD, Kanadi i Portoriku. Za svaki poziv ostaju rezime, transkript i snimak u kontrolnoj tabli, a svaka poruka šalje upozorenje mejlom.
 
-LobbyStack se ne povezuje sa AppFolio, Buildium, Yardi ni Rent Manager sistemom, pa u njima ne otvara radne naloge. Potpisani webhookovi za 6 događaja i REST API mogu da pošalju podatke o pozivu u druge alate ako to neko iz Vašeg tima podesi. Hitni pozivi idu na Vaš broj za preusmeravanje, bez najave osobi koja prima poziv, pa nema rotacije dežurstava. Vlasnik uživo dobija drugu osobu samo ako tog zaposlenog traži po imenu. Iza AI-ja ne stoje ljudi, a AI ne odgovara na SMS poruke. Besplatni paket daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Pogledajte kako razvrstava pozive stanara na [stranici za upravljanje nekretninama](/sr/solutions/property-management-answering-service/).
+Digital Construct se ne povezuje sa AppFolio, Buildium, Yardi ni Rent Manager sistemom, pa u njima ne otvara radne naloge. Potpisani webhookovi za 6 događaja i REST API mogu da pošalju podatke o pozivu u druge alate ako to neko iz Vašeg tima podesi. Hitni pozivi idu na Vaš broj za preusmeravanje, bez najave osobi koja prima poziv, pa nema rotacije dežurstava. Vlasnik uživo dobija drugu osobu samo ako tog zaposlenog traži po imenu. Iza AI-ja ne stoje ljudi, a AI ne odgovara na SMS poruke. Besplatni paket daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Pogledajte kako razvrstava pozive stanara na [stranici za upravljanje nekretninama](/sr/solutions/property-management-answering-service/).
 
 ## Koliko košta usluga odgovaranja na pozive za upravljanje nekretninama?
 
@@ -158,13 +158,13 @@ Svaki red prikazuje najjeftiniju opciju za 60 poziva, pa za 150:
 - **Smith.ai AI Receptionist:** Free paket, 35 dodatnih poziva x $3.00 = $105; 150 poziva x $1.80 = $270 na Pro nivou od 150 poziva
 - **Goodcall:** $79; $79 + 50 x $0.79 = $118.50
 - **Rosie:** $49, ili $149 sa preusmeravanjem; $149, jer 450 minuta prelazi 250 minuta iz paketa od $49
-- **LobbyStack (naš):** $30 + 30 x $0.20 = $36; $30 + 300 x $0.20 = $90
+- **Digital Construct (naš):** $30 + 30 x $0.20 = $36; $30 + 300 x $0.20 = $90
 
 ### Naknade koje menjaju račun
 
 Ambs naplaćuje $85 za aktivaciju, a Buildium $300. CMS određuje naknadu za aktivaciju po nalogu, a AppFolio, Rent Manager i Yardi daju cene na upit. MAP dodaje telekom naknadu po pozivu i doplatu za praznike, a SAS naplaćuje $0.10 po minutu da Vam prebaci pozivaoca. Povezivanje kod Ambs-a košta 6 centi po minutu. Zakazivanje preko čoveka kod Smith.ai košta $1.50 po pozivu, a Rosie Vas prebacuje u viši paket kada potrošite minute.
 
-LobbyStack nema naknadu za aktivaciju ni na jednom paketu. Vlasnici i administratori naloga mogu da postave mesečni limit troška za prekoračenje, a kada se on dostigne, novi pozivi dobijaju signal zauzeća.
+Digital Construct nema naknadu za aktivaciju ni na jednom paketu. Vlasnici i administratori naloga mogu da postave mesečni limit troška za prekoračenje, a kada se on dostigne, novi pozivi dobijaju signal zauzeća.
 
 ## Kako usluga treba da reši curenje vode, kvar grejanja i zaključana vrata?
 
@@ -194,13 +194,13 @@ Miris gasa, požar i alarm za ugljen-monoksid idu prvo hitnim službama ili dist
 | Rent Manager Call Center | Agenti rešavaju hitne slučajeve i slanje tehničara | Nije opisan | Nisu navedeni |
 | Goodcall | Preusmerava na kontakt za eskalaciju, uz rezervni kontakt | Nije opisan | Nisu objavljeni |
 | Rosie | Obaveštenja; preusmeravanje od $149, kaskadno na $299 | Kaskada proba više brojeva | Engleski, španski |
-| LobbyStack (naš) | Vaša lista običnim jezikom; preusmeravanje na Vaš broj za preusmeravanje; poruka i upozorenje ako ne uspe | Bez rasporeda; broj za preusmeravanje menjate u podešavanjima | Govori više od 70 jezika |
+| Digital Construct (naš) | Vaša lista običnim jezikom; preusmeravanje na Vaš broj za preusmeravanje; poruka i upozorenje ako ne uspe | Bez rasporeda; broj za preusmeravanje menjate u podešavanjima | Govori više od 70 jezika |
 
 ## Da li pozivi stanara, vlasnika i potencijalnih zakupaca treba da idu na različita mesta?
 
 Da, jer im trebaju različiti ljudi i različita brzina. Stanaru kome voda curi sa plafona dežurni tehničar treba odmah. Vlasnik koji pita za mesečni izveštaj može da sačeka upravnika do jutra. Potencijalni zakupac koji pita da li su ljubimci dozvoljeni želi termin za razgledanje pre nego što pozove sledeći oglas.
 
-PATLive kaže da usmerava pozive prema vrsti pozivaoca, pa vlasnici dobijaju Vas, a stanari liniju za održavanje. Smith.ai beleži postojeće stanare u njihov karton i pravi zapis za nove zakupce. MAP, Ambs i SAS opisuju pozive stanara i potencijalnih zakupaca, ali ne i vlasnika, pa pitajte. U LobbyStack-u pišete pravilo za svaku vrstu pozivaoca, na primer da primi poruku od vlasnika i zakaže razgledanje potencijalnom zakupcu. Preusmeravanja uživo idu na Vaš broj za preusmeravanje, osim kada pozivalac traži zaposlenog po imenu.
+PATLive kaže da usmerava pozive prema vrsti pozivaoca, pa vlasnici dobijaju Vas, a stanari liniju za održavanje. Smith.ai beleži postojeće stanare u njihov karton i pravi zapis za nove zakupce. MAP, Ambs i SAS opisuju pozive stanara i potencijalnih zakupaca, ali ne i vlasnika, pa pitajte. U CallCenter-u pišete pravilo za svaku vrstu pozivaoca, na primer da primi poruku od vlasnika i zakaže razgledanje potencijalnom zakupcu. Preusmeravanja uživo idu na Vaš broj za preusmeravanje, osim kada pozivalac traži zaposlenog po imenu.
 
 ## Koje usluge rade sa AppFolio, Buildium, Yardi i Rent Manager sistemom?
 
@@ -218,7 +218,7 @@ Linije samih proizvođača softvera rade: Buildium linija je povezana sa Buildiu
 | Goodcall | Nije naveden | Nije naveden | Nije naveden | Stranica o API-ju | Česta pitanja: izvorne veze sa Google Calendar, Google Sheets i HighLevel |
 | Ambs Call Center | Nije naveden | Nije naveden | Nije naveden | Nije naveden | LeadSimple, PropertyBase, Salesforce, Zapier |
 | MAP, SAS, Rosie | Nije naveden | Nije naveden | Nije naveden | Nije naveden | Kalendari; Rosie koristi Zapier |
-| LobbyStack (naš) | Ne | Ne | Ne | Ne | Google Calendar, Cal.com, Calendly; potpisani webhookovi; REST API |
+| Digital Construct (naš) | Ne | Ne | Ne | Ne | Google Calendar, Cal.com, Calendly; potpisani webhookovi; REST API |
 
 Pre potpisivanja tražite od dobavljača da primi probni poziv i pokaže Vam rezultat u Vašem softveru: radni nalog ili servisni zahtev, pravi stan i beleške o pozivu. Logotip na sajtu ne govori da li agent može da pročita Vašu listu stanara ili samo šalje mejl.
 
@@ -234,41 +234,41 @@ Krenite od tabele iznad. Dodajte pravilo za zaključana vrata, unutrašnju tempe
 
 ### 3. Obavite tri probna poziva pre potpisivanja
 
-Pozovite svakog finalistu tri puta: curenje vode u 2 ujutru koje se širi na stan ispod, vlasnik koji pita za prošlomesečni izveštaj i potencijalni zakupac koji na španskom pita da li su ljubimci dozvoljeni. Proverite ko se javio, šta piše u rezimeu i da li je dežurni tehničar dobio poziv zbog curenja. Probni periodi: PATLive 14 dana, SAS 14 dana ili 200 minuta, besplatna proba kod MAP-a, Rosie 7 dana, Smith.ai Free paket za AI i LobbyStack Free sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
+Pozovite svakog finalistu tri puta: curenje vode u 2 ujutru koje se širi na stan ispod, vlasnik koji pita za prošlomesečni izveštaj i potencijalni zakupac koji na španskom pita da li su ljubimci dozvoljeni. Proverite ko se javio, šta piše u rezimeu i da li je dežurni tehničar dobio poziv zbog curenja. Probni periodi: PATLive 14 dana, SAS 14 dana ili 200 minuta, besplatna proba kod MAP-a, Rosie 7 dana, Smith.ai Free paket za AI i Digital Construct Free sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
 
 ### 4. Pročitajte uslove naplate
 
-Pogrešan broj od 20 sekundi naplaćuje se kao ceo minut kod MAP-a i PATLive-a, a kao 30 sekundi kod Ambs-a. SAS ga naplaćuje po sekundi, a LobbyStack računa 20 sekundi. Smith.ai naplaćuje po pozivu i ne računa neželjene pozive, a Goodcall ne računa pogrešne brojeve. Zatim proverite naknade za aktivaciju, praznike i telekom, kao i otkazne rokove. CMS naplaćuje na svakih 28 dana, pa dobijate 13 računa godišnje.
+Pogrešan broj od 20 sekundi naplaćuje se kao ceo minut kod MAP-a i PATLive-a, a kao 30 sekundi kod Ambs-a. SAS ga naplaćuje po sekundi, a Digital Construct računa 20 sekundi. Smith.ai naplaćuje po pozivu i ne računa neželjene pozive, a Goodcall ne računa pogrešne brojeve. Zatim proverite naknade za aktivaciju, praznike i telekom, kao i otkazne rokove. CMS naplaćuje na svakih 28 dana, pa dobijate 13 računa godišnje.
 
 ### 5. Zadržite svoj broj uz prosleđivanje poziva
 
-Prosledite broj kancelarije kod svog operatera van radnog vremena, kada se niko ne javi ili za sve pozive, pa stanari i dalje zovu broj koji već znaju. Naš vodič za [prosleđivanje poslovnih poziva](/sr/blog/how-to-forward-business-calls/) objašnjava podešavanja kod operatera. Kod LobbyStack-a pravilo prosleđivanja određuje na koje pozive odgovara.
+Prosledite broj kancelarije kod svog operatera van radnog vremena, kada se niko ne javi ili za sve pozive, pa stanari i dalje zovu broj koji već znaju. Naš vodič za [prosleđivanje poslovnih poziva](/sr/blog/how-to-forward-business-calls/) objašnjava podešavanja kod operatera. Kod CallCenter-a pravilo prosleđivanja određuje na koje pozive odgovara.
 
 ## Česta pitanja o uslugama odgovaranja za upravljanje nekretninama
 
 ### Postoji li besplatna usluga odgovaranja na pozive za upravljanje nekretninama?
 
-Nijedna usluga uživo sa ove liste nije besplatna, ali PATLive, SAS i MAP nude probni period. Smith.ai Free paket za AI pokriva 25 stvarnih poziva mesečno. LobbyStack Free daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, pa dve nedelje može da odgovara stanarima ako prosledite liniju.
+Nijedna usluga uživo sa ove liste nije besplatna, ali PATLive, SAS i MAP nude probni period. Smith.ai Free paket za AI pokriva 25 stvarnih poziva mesečno. Digital Construct Free daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, pa dve nedelje može da odgovara stanarima ako prosledite liniju.
 
 ### Mogu li da koristim uslugu samo van radnog vremena?
 
-Da. Podesite operatera da prosleđuje pozive kada se kancelarija zatvori. Buildium paket od $0.70 radi upravo tako: odgovara na propuštene pozive u radnom vremenu i na sve pozive van njega. PATLive i Smith.ai noću naplaćuju istu cenu. LobbyStack može da odgovara na sve pozive, samo na višak poziva ili samo van radnog vremena.
+Da. Podesite operatera da prosleđuje pozive kada se kancelarija zatvori. Buildium paket od $0.70 radi upravo tako: odgovara na propuštene pozive u radnom vremenu i na sve pozive van njega. PATLive i Smith.ai noću naplaćuju istu cenu. Digital Construct može da odgovara na sve pozive, samo na višak poziva ili samo van radnog vremena.
 
 ### Može li usluga da otvori radne naloge u mom softveru?
 
-Neke mogu. Buildium linija je povezana sa Vašim Buildium nalogom, a Rent Manager Call Center otvara servisne zahteve u Rent Manager-u. PATLive kaže da šalje tehničare preko Vašeg softvera, a Rent Manager navodi da CMS pravi tikete u realnom vremenu. LobbyStack ne otvara radne naloge; njegovi webhookovi i REST API mogu da pošalju podatke o pozivu na drugo mesto.
+Neke mogu. Buildium linija je povezana sa Vašim Buildium nalogom, a Rent Manager Call Center otvara servisne zahteve u Rent Manager-u. PATLive kaže da šalje tehničare preko Vašeg softvera, a Rent Manager navodi da CMS pravi tikete u realnom vremenu. Digital Construct ne otvara radne naloge; njegovi webhookovi i REST API mogu da pošalju podatke o pozivu na drugo mesto.
 
 ### Može li usluga da odgovara stanarima na drugim jezicima?
 
-Da. MAP, Ambs, Smith.ai i Rosie nude engleski i španski, a PATLive španski od 8 do 22 časa po istočnom vremenu, bez doplate. Posebna linija na španskom kod Smith.ai uživo košta $1.00 po pozivu. LobbyStack govori više od 70 jezika.
+Da. MAP, Ambs, Smith.ai i Rosie nude engleski i španski, a PATLive španski od 8 do 22 časa po istočnom vremenu, bez doplate. Posebna linija na španskom kod Smith.ai uživo košta $1.00 po pozivu. Digital Construct govori više od 70 jezika.
 
 ### Šta ako se dežurni tehničar ne javi?
 
-MAP eskalira dok ne dobije potvrdu prijema. Goodcall može da proba rezervni kontakt, a Rosie paket od $299 proba više brojeva redom. LobbyStack preusmerava hitne pozive na Vaš broj za preusmeravanje; ako preusmeravanje ne uspe, kaže to pozivaocu, ponudi da primi poruku i može da pošalje upozorenje „Live call transfer failed“. Ostale dobavljače pitajte tokom probnog perioda.
+MAP eskalira dok ne dobije potvrdu prijema. Goodcall može da proba rezervni kontakt, a Rosie paket od $299 proba više brojeva redom. Digital Construct preusmerava hitne pozive na Vaš broj za preusmeravanje; ako preusmeravanje ne uspe, kaže to pozivaocu, ponudi da primi poruku i može da pošalje upozorenje „Live call transfer failed“. Ostale dobavljače pitajte tokom probnog perioda.
 
 ## Kako smo proverili ove usluge
 
-Ažurirano 10. oktobra 2026. Svaku cenu, jedinicu naplate i naknadu za aktivaciju pročitali smo na stranici sa cenama, u centru za pomoć, u uslovima korišćenja ili na stranici za upravljanje nekretninama svakog dobavljača, 9. ili 10. oktobra 2026. Usluge koje daju samo ponude označili smo sa „na upit“, različite jedinice naplate poredimo samo za portfolije iznad, a integracije opisujemo rečima samog dobavljača. Podaci o LobbyStack-u dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena radimo u januaru 2027.
+Ažurirano 10. oktobra 2026. Svaku cenu, jedinicu naplate i naknadu za aktivaciju pročitali smo na stranici sa cenama, u centru za pomoć, u uslovima korišćenja ili na stranici za upravljanje nekretninama svakog dobavljača, 9. ili 10. oktobra 2026. Usluge koje daju samo ponude označili smo sa „na upit“, različite jedinice naplate poredimo samo za portfolije iznad, a integracije opisujemo rečima samog dobavljača. Podaci o CallCenter-u dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena radimo u januaru 2027.
 
 Izvori:
 
@@ -290,8 +290,8 @@ Izvori:
 - **Ljudi na svakom hitnom pozivu i potvrda prijema:** MAP Communications, Specialty Answering Service ili Ambs Call Center.
 - **Radni nalozi koje agenti uživo upisuju u Vaš softver:** PATLive ili Continental Message Solution, ili linija proizvođača Vašeg softvera ako koristite Buildium, AppFolio ili Rent Manager.
 - **AI sa recepcionerima uživo kao rezervom:** Smith.ai.
-- **Razgledanja u Google Calendar, Cal.com ili Calendly, trijaža hitnih slučajeva van radnog vremena na jedan dežurni broj za $30 do $100 mesečno, i stanari koji govore mnogo jezika:** LobbyStack.
+- **Razgledanja u Google Calendar, Cal.com ili Calendly, trijaža hitnih slučajeva van radnog vremena na jedan dežurni broj za $30 do $100 mesečno, i stanari koji govore mnogo jezika:** Digital Construct.
 
-Želite da čujete kako LobbyStack razlikuje curenje vode u 2 ujutru od slavine koja kaplje pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup), napišite listu hitnih slučajeva i testirajte ga sa 30 minuta razgovora mesečno i besplatnim brojem na 14 dana, bez kartice. Ako želite da zadržite broj, plaćeni paketi počinju od $30 mesečno, bez naknade za aktivaciju. Pogledajte kako rade trijaža i razgledanja na [stranici za upravljanje nekretninama](/sr/solutions/property-management-answering-service/).
+Želite da čujete kako Digital Construct razlikuje curenje vode u 2 ujutru od slavine koja kaplje pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup), napišite listu hitnih slučajeva i testirajte ga sa 30 minuta razgovora mesečno i besplatnim brojem na 14 dana, bez kartice. Ako želite da zadržite broj, plaćeni paketi počinju od $30 mesečno, bez naknade za aktivaciju. Pogledajte kako rade trijaža i razgledanja na [stranici za upravljanje nekretninama](/sr/solutions/property-management-answering-service/).
 
 Ako Vaš tim i prodaje nekretnine, naš vodič za [javljanje na pozive za agente za nekretnine](/sr/blog/real-estate-answering-service/) poredi opcije za pozive kupaca i prodavaca.

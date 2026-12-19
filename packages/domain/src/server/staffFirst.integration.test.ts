@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { apiCallSchema } from "@lobbystack/shared";
-import { agents, billingAccounts, billingUsageEvents, businessHours, businessMemberships, businesses, calls, contacts, createDatabaseClient, firstRealConversations, numberTrials, onboardingNumberClaimEvents, outboxMessages, partners, phoneNumbers, productEvents, users, webhookEndpoints, webhookEvents, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { apiCallSchema } from "@callcenter/shared";
+import { agents, billingAccounts, billingUsageEvents, businessHours, businessMemberships, businesses, calls, contacts, createDatabaseClient, firstRealConversations, numberTrials, onboardingNumberClaimEvents, outboxMessages, partners, phoneNumbers, productEvents, users, webhookEndpoints, webhookEvents, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 
 import { getAnalytics } from "./analytics";
 import { loadEntitlement } from "./entitlement";
@@ -14,18 +14,18 @@ import { decideStaffFirstCall, recordStaffAnsweredCall, recordStaffCallStatus, S
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const staffPhone = "+14165550142";
-const lobbyNumber = "+14165550123";
+const ownNumber = "+14165550123";
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   const rollback = new Error("rollback test fixture");
@@ -40,7 +40,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 // Security-definer functions trust session_user, so switch it rather than the current role.
-async function as<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker", run: (db: Database) => Promise<T>): Promise<T> {
+async function as<T>(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker", run: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local session authorization ${role}`));
   try {
     return await run(tx as unknown as Database);
@@ -52,13 +52,13 @@ async function as<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbysta
 async function business(tx: DatabaseTransaction, input: { plan?: "free_cloud" | "starter"; carrier?: string } = {}): Promise<string> {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Lee" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Harbor dental", timezone: "America/Toronto", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
   const plan = input.plan ?? "starter";
   await tx.insert(billingAccounts).values({ businessId, billingKey: `business:${businessId}`, plan, subscriptionState: plan === "starter" ? "active" : null }).onConflictDoUpdate({ target: billingAccounts.businessId, set: { plan, subscriptionState: plan === "starter" ? "active" : null } });
-  if (input.carrier) await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: lobbyNumber, status: "active", carrier: input.carrier, providerPhoneId: `PN${randomUUID()}` });
+  if (input.carrier) await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: ownNumber, status: "active", carrier: input.carrier, providerPhoneId: `PN${randomUUID()}` });
   return businessId;
 }
 
@@ -66,12 +66,12 @@ type Patch = Parameters<typeof saveAgentSettingsInTransaction>[1]["patch"];
 // The dashboard saves in the app role, as the signed-in operator.
 async function save(tx: DatabaseTransaction, businessId: string, patch: Patch) {
   const [member] = await tx.select({ userId: businessMemberships.userId }).from(businessMemberships).where(eq(businessMemberships.businessId, businessId));
-  return await as(tx, "lobbystack_app", (db) => withBusinessTransaction(db, { userId: member!.userId, businessId, actorType: "operator" }, (inner) => saveAgentSettingsInTransaction(inner, { businessId, businessName: "Harbor dental", patch })));
+  return await as(tx, "callcenter_app", (db) => withBusinessTransaction(db, { userId: member!.userId, businessId, actorType: "operator" }, (inner) => saveAgentSettingsInTransaction(inner, { businessId, businessName: "Harbor dental", patch })));
 }
 // The v1 API saves in the worker role.
-const saveFromApi = (tx: DatabaseTransaction, businessId: string, patch: Patch) => as(tx, "lobbystack_worker", (db) => withBusinessTransaction(db, { businessId, actorType: "worker" }, (inner) => saveAgentSettingsInTransaction(inner, { businessId, businessName: "Harbor dental", patch })));
+const saveFromApi = (tx: DatabaseTransaction, businessId: string, patch: Patch) => as(tx, "callcenter_worker", (db) => withBusinessTransaction(db, { businessId, actorType: "worker" }, (inner) => saveAgentSettingsInTransaction(inner, { businessId, businessName: "Harbor dental", patch })));
 // The webhooks run as the worker role.
-const decide = (tx: DatabaseTransaction, input: Parameters<typeof decideStaffFirstCall>[1]) => as(tx, "lobbystack_worker", (db) => decideStaffFirstCall({ db }, input));
+const decide = (tx: DatabaseTransaction, input: Parameters<typeof decideStaffFirstCall>[1]) => as(tx, "callcenter_worker", (db) => decideStaffFirstCall({ db }, input));
 
 describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
   beforeEach(() => { vi.stubEnv("OPENAI_PROJECT_ID", "proj_test"); });
@@ -142,7 +142,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     await rollbackTest(async (tx) => {
       const businessId = await business(tx, { carrier: "twilio" });
       await expect(save(tx, businessId, { staffFirstMode: "business_hours" })).rejects.toMatchObject({ code: "staff_first_number_required" });
-      await expect(save(tx, businessId, { staffFirstNumber: lobbyNumber })).rejects.toMatchObject({ code: "staff_first_number_own_line" });
+      await expect(save(tx, businessId, { staffFirstNumber: ownNumber })).rejects.toMatchObject({ code: "staff_first_number_own_line" });
     });
   });
 
@@ -196,7 +196,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("rings during hours and goes to the agent outside them", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "business_hours");
-        const at = (now: Date) => decide(tx, { businessId, e164: lobbyNumber, providerCallId: `CA${now.getTime()}`, from: "+14165550134", now });
+        const at = (now: Date) => decide(tx, { businessId, e164: ownNumber, providerCallId: `CA${now.getTime()}`, from: "+14165550134", now });
         expect(await at(open)).toEqual({ action: "ring", locale: "en", phone: staffPhone, ringSeconds: 15, message: "One moment." });
         expect(await at(closed)).toEqual({ action: "agent", locale: "en" });
       });
@@ -205,9 +205,9 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("uses one transfer attempt per ring, however often Twilio repeats the webhook", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
-        await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", now: open });
-        await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", now: open });
-        await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA2", now: open });
+        await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", now: open });
+        await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", now: open });
+        await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA2", now: open });
         const attempts = await tx.select({ sourceKey: billingUsageEvents.sourceKey }).from(billingUsageEvents).where(and(eq(billingUsageEvents.businessId, businessId), eq(billingUsageEvents.usageKind, "outbound_call_attempts")));
         expect(attempts.map((attempt) => attempt.sourceKey).sort()).toEqual(["staff_ring:CA1", "staff_ring:CA2"]);
       });
@@ -216,13 +216,13 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("sends a forwarded call to the agent when the carrier names no forwarding line", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
-        const call = (providerCallId: string, now: Date) => decide(tx, { businessId, e164: lobbyNumber, providerCallId, from: caller, now });
+        const call = (providerCallId: string, now: Date) => decide(tx, { businessId, e164: ownNumber, providerCallId, from: caller, now });
         expect((await call("CA1", open)).action).toBe("ring");
         // Twilio repeating the webhook is the same call, not a forward.
         expect((await call("CA1", open)).action).toBe("ring");
         expect((await call("CA2", new Date(open.getTime() + 20_000))).action).toBe("agent");
         // Other callers still ring, and so does this one once the ring is over.
-        expect((await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA3", from: "+14165550155", now: new Date(open.getTime() + 20_000) })).action).toBe("ring");
+        expect((await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA3", from: "+14165550155", now: new Date(open.getTime() + 20_000) })).action).toBe("ring");
         expect((await call("CA4", new Date(open.getTime() + 31_000))).action).toBe("ring");
         const attempts = await tx.select({ sourceKey: billingUsageEvents.sourceKey }).from(billingUsageEvents).where(eq(billingUsageEvents.businessId, businessId));
         expect(attempts).toHaveLength(3);
@@ -233,14 +233,14 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("won't ring the staff phone for a call from the staff phone", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
-        expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", from: staffPhone, now: open })).toEqual({ action: "agent", locale: "en" });
+        expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", from: staffPhone, now: open })).toEqual({ action: "agent", locale: "en" });
       });
     });
 
     it("skips the ring and spends no attempt outside the hours", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "business_hours");
-        await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", now: closed });
+        await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", now: closed });
         expect(await tx.select({ id: billingUsageEvents.id }).from(billingUsageEvents).where(eq(billingUsageEvents.businessId, businessId))).toEqual([]);
       });
     });
@@ -249,7 +249,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
         await tx.insert(contacts).values({ businessId, phone: "+14165550134", operatorBlockedAt: new Date() });
-        expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", from: "+14165550134", now: open })).toEqual({ action: "reject" });
+        expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", from: "+14165550134", now: open })).toEqual({ action: "reject" });
       });
     });
 
@@ -257,14 +257,14 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
         await tx.insert(numberTrials).values({ businessId, userId: (await tx.select({ id: users.id }).from(users).limit(1))[0]!.id, status: "ended", verifiedPhone: staffPhone });
-        expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", now: open })).toEqual({ action: "reject" });
+        expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", now: open })).toEqual({ action: "reject" });
       });
     });
 
     it("won't ring the line that forwarded the call here", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
-        expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", forwardedFrom: staffPhone, now: open })).toEqual({ action: "agent", locale: "en" });
+        expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", forwardedFrom: staffPhone, now: open })).toEqual({ action: "agent", locale: "en" });
       });
     });
 
@@ -272,13 +272,13 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always");
         await tx.insert(numberTrials).values({ businessId, userId: (await tx.select({ id: users.id }).from(users).limit(1))[0]!.id, status: "active", verifiedPhone: "+14165550199" });
-        expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", now: open })).toEqual({ action: "agent", locale: "en" });
+        expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", now: open })).toEqual({ action: "agent", locale: "en" });
         expect(await tx.select({ id: billingUsageEvents.id }).from(billingUsageEvents).where(eq(billingUsageEvents.businessId, businessId))).toEqual([]);
       });
     });
 
     describe("bridged minutes", () => {
-      const bridged = (tx: DatabaseTransaction, businessId: string, seconds: number, endedAt: Date, provider?: string) => as(tx, "lobbystack_worker", (db) => recordStaffAnsweredCall({ db }, { businessId, providerCallId: `CA${randomUUID()}`, to: lobbyNumber, seconds, endedAt })).then(async () => {
+      const bridged = (tx: DatabaseTransaction, businessId: string, seconds: number, endedAt: Date, provider?: string) => as(tx, "callcenter_worker", (db) => recordStaffAnsweredCall({ db }, { businessId, providerCallId: `CA${randomUUID()}`, to: ownNumber, seconds, endedAt })).then(async () => {
         if (provider) await tx.update(calls).set({ provider }).where(eq(calls.businessId, businessId));
       });
       const cap = STAFF_BRIDGED_MINUTES_PER_DAY * 60;
@@ -287,10 +287,10 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         await rollbackTest(async (tx) => {
           const businessId = await configured(tx, "always");
           await bridged(tx, businessId, cap - 1, new Date(open.getTime() - 60_000));
-          expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA-under", from: caller, now: open })).toMatchObject({ action: "ring" });
+          expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA-under", from: caller, now: open })).toMatchObject({ action: "ring" });
           await bridged(tx, businessId, 1, new Date(open.getTime() - 60_000));
           const attempts = await tx.select({ id: billingUsageEvents.id }).from(billingUsageEvents).where(eq(billingUsageEvents.businessId, businessId));
-          expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA-over", from: "+14165550135", now: open })).toEqual({ action: "agent", locale: "en" });
+          expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA-over", from: "+14165550135", now: open })).toEqual({ action: "agent", locale: "en" });
           expect(await tx.select({ id: billingUsageEvents.id }).from(billingUsageEvents).where(eq(billingUsageEvents.businessId, businessId))).toHaveLength(attempts.length);
         });
       });
@@ -299,7 +299,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         await rollbackTest(async (tx) => {
           const businessId = await configured(tx, "always");
           await bridged(tx, businessId, cap, new Date(open.getTime() - 25 * 60 * 60_000));
-          expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA-next-day", from: caller, now: open })).toMatchObject({ action: "ring" });
+          expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA-next-day", from: caller, now: open })).toMatchObject({ action: "ring" });
         });
       });
 
@@ -307,23 +307,23 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         await rollbackTest(async (tx) => {
           const businessId = await configured(tx, "always");
           await bridged(tx, businessId, cap, new Date(open.getTime() - 60_000), "openai_live");
-          expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA-receptionist", from: caller, now: open })).toMatchObject({ action: "ring" });
+          expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA-receptionist", from: caller, now: open })).toMatchObject({ action: "ring" });
         });
       });
 
-      it("holds a partner's business billed outside LobbyStack too", async () => {
+      it("holds a partner's business billed outside Digital Construct Call Center too", async () => {
         await rollbackTest(async (tx) => {
           const [partner] = await tx.insert(partners).values({ name: "Acme", slug: `acme-${randomUUID().slice(0, 8)}` }).returning({ id: partners.id });
           const businessId = randomUUID();
           await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Harbor dental", timezone: "America/Toronto", businessType: "test", telemetryEnabled: true, deploymentMode: "cloud", partnerId: partner!.id });
-          await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: lobbyNumber, status: "active", carrier: "twilio", providerPhoneId: `PN${randomUUID()}` });
+          await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: ownNumber, status: "active", carrier: "twilio", providerPhoneId: `PN${randomUUID()}` });
           await saveFromApi(tx, businessId, { staffFirstMode: "always", staffFirstNumber: staffPhone });
           await refreshBusinessSnapshot(context(tx), { businessId });
-          const { source } = await as(tx, "lobbystack_worker", (db) => withBusinessTransaction(db, { businessId, actorType: "worker" }, (inner) => loadEntitlement(inner, businessId)));
+          const { source } = await as(tx, "callcenter_worker", (db) => withBusinessTransaction(db, { businessId, actorType: "worker" }, (inner) => loadEntitlement(inner, businessId)));
           expect(source).toBe("billed_outside");
-          expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA-under", from: caller, now: open })).toMatchObject({ action: "ring" });
+          expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA-under", from: caller, now: open })).toMatchObject({ action: "ring" });
           await bridged(tx, businessId, cap, new Date(open.getTime() - 60_000));
-          expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA-outside", from: caller, now: open })).toEqual({ action: "agent", locale: "en" });
+          expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA-outside", from: caller, now: open })).toEqual({ action: "agent", locale: "en" });
         });
       });
     });
@@ -331,7 +331,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("stops ringing a business that fell back to Free", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await configured(tx, "always", "free_cloud");
-        expect(await decide(tx, { businessId, e164: lobbyNumber, providerCallId: "CA1", now: open })).toEqual({ action: "agent", locale: "en" });
+        expect(await decide(tx, { businessId, e164: ownNumber, providerCallId: "CA1", now: open })).toEqual({ action: "agent", locale: "en" });
       });
     });
   });
@@ -339,7 +339,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
   describe("recordStaffAnsweredCall", () => {
     const context = (tx: DatabaseTransaction) => ({ db: tx as unknown as Database });
     const endedAt = new Date("2026-11-02T15:00:42Z");
-    const answered = (tx: DatabaseTransaction, businessId: string, from?: string) => as(tx, "lobbystack_worker", (db) => recordStaffAnsweredCall({ db }, { businessId, providerCallId: "CA1", to: lobbyNumber, seconds: 42, endedAt, ...(from ? { from } : {}) }));
+    const answered = (tx: DatabaseTransaction, businessId: string, from?: string) => as(tx, "callcenter_worker", (db) => recordStaffAnsweredCall({ db }, { businessId, providerCallId: "CA1", to: ownNumber, seconds: 42, endedAt, ...(from ? { from } : {}) }));
 
     it("records the call once, against the caller's contact, with no minutes or conversation", async () => {
       await rollbackTest(async (tx) => {
@@ -372,7 +372,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("doesn't count a call nobody talked on, or one from a team member's verified phone", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await business(tx, { carrier: "twilio" });
-        await as(tx, "lobbystack_worker", (db) => recordStaffAnsweredCall({ db }, { businessId, providerCallId: "CA0", from: "+14165550134", to: lobbyNumber, seconds: 0, endedAt }));
+        await as(tx, "callcenter_worker", (db) => recordStaffAnsweredCall({ db }, { businessId, providerCallId: "CA0", from: "+14165550134", to: ownNumber, seconds: 0, endedAt }));
         const [owner] = await tx.select({ userId: businessMemberships.userId }).from(businessMemberships).where(eq(businessMemberships.businessId, businessId));
         await tx.update(users).set({ phone: "+14165550135", phoneVerifiedAt: new Date() }).where(eq(users.id, owner!.userId));
         await answered(tx, businessId, "+14165550135");
@@ -383,7 +383,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
     it("fires call.completed once, as the usual call resource", async () => {
       await rollbackTest(async (tx) => {
         const businessId = await business(tx, { carrier: "twilio" });
-        await tx.insert(webhookEndpoints).values({ businessId, url: "https://hooks.example.com/lobbystack", events: ["call.completed"], encryptedSecret: "secret" });
+        await tx.insert(webhookEndpoints).values({ businessId, url: "https://hooks.example.com/callcenter", events: ["call.completed"], encryptedSecret: "secret" });
         await answered(tx, businessId, "+14165550134");
         await answered(tx, businessId, "+14165550134");
         const events = await tx.select({ payload: webhookEvents.payload }).from(webhookEvents).where(and(eq(webhookEvents.businessId, businessId), eq(webhookEvents.type, "call.completed")));
@@ -398,7 +398,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         const businessId = await business(tx, { carrier: "twilio" });
         await answered(tx, businessId, "+14165550134");
         const reportedAt = new Date("2026-11-02T15:00:43Z");
-        await as(tx, "lobbystack_worker", (db) => recordStaffCallStatus({ db }, { businessId, providerCallId: "CA1", status: "completed", reportedAt }));
+        await as(tx, "callcenter_worker", (db) => recordStaffCallStatus({ db }, { businessId, providerCallId: "CA1", status: "completed", reportedAt }));
         const [row] = await tx.select({ status: calls.status, providerUpdatedAt: calls.providerUpdatedAt, providerDurationSeconds: calls.providerDurationSeconds }).from(calls).where(eq(calls.businessId, businessId));
         expect(row).toEqual({ status: "completed", providerUpdatedAt: reportedAt, providerDurationSeconds: 42 });
       });
@@ -408,7 +408,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
       await rollbackTest(async (tx) => {
         const businessId = await business(tx, { carrier: "twilio" });
         await answered(tx, businessId, "+14165550134");
-        await as(tx, "lobbystack_worker", async (db) => {
+        await as(tx, "callcenter_worker", async (db) => {
           await recordStaffCallStatus({ db }, { businessId, providerCallId: "CA1", status: "in-progress" });
           await recordStaffCallStatus({ db }, { businessId, providerCallId: "CAother", status: "completed" });
         });
@@ -444,7 +444,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
         const [trial] = await tx.insert(numberTrials).values({ businessId, userId: (await tx.select({ id: users.id }).from(users).limit(1))[0]!.id, status: "active", phoneNumberId: number!.id, verifiedPhone: staffPhone, startedAt: new Date("2026-11-01T00:00:00Z"), endsAt: new Date("2026-11-15T00:00:00Z") }).returning({ id: numberTrials.id });
         await answered(tx, businessId, "+14165550134");
         await tx.insert(calls).values({ businessId, provider: "openai_live", providerCallId: "session_1", transport: "voice", status: "completed", startedAt: new Date("2026-11-02T14:00:00Z"), endedAt: new Date("2026-11-02T14:05:00Z") });
-        expect((await as(tx, "lobbystack_worker", (db) => loadNumberTrialEmail({ db }, { businessId, trialId: trial!.id, email: "day10" })))?.callsAnswered).toBe(1);
+        expect((await as(tx, "callcenter_worker", (db) => loadNumberTrialEmail({ db }, { businessId, trialId: trial!.id, email: "day10" })))?.callsAnswered).toBe(1);
       });
     });
   });
@@ -454,7 +454,7 @@ describe.skipIf(!testUrl)("staff answers first against PostgreSQL", () => {
       const provision = async (businessId: string, e164: string) => {
         const [member] = await tx.select({ userId: businessMemberships.userId }).from(businessMemberships).where(eq(businessMemberships.businessId, businessId));
         const [claim] = await tx.insert(onboardingNumberClaimEvents).values({ businessId, userId: member!.userId, requestedE164: e164, selectionContext: {}, claimTokenHash: randomUUID(), idempotencyKey: randomUUID(), status: "provisioning" }).returning({ id: onboardingNumberClaimEvents.id });
-        await as(tx, "lobbystack_worker", (db) => completeNumberProvisioning({ db }, { businessId, claimId: claim!.id, carrier: "twilio", e164, providerPhoneId: `PN${randomUUID()}`, voiceUrl: "sip-trunk:TK1" }));
+        await as(tx, "callcenter_worker", (db) => completeNumberProvisioning({ db }, { businessId, claimId: claim!.id, carrier: "twilio", e164, providerPhoneId: `PN${randomUUID()}`, voiceUrl: "sip-trunk:TK1" }));
         return (await tx.select({ topic: outboxMessages.topic }).from(outboxMessages).where(and(eq(outboxMessages.businessId, businessId), eq(outboxMessages.topic, "phoneNumber.route"))));
       };
       const on = await business(tx);

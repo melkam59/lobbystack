@@ -1,10 +1,10 @@
 ---
-title: "Alternativa za Upfirst: LobbyStack ili Upfirst"
-seoTitle: "Alternativa za Upfirst: LobbyStack ili Upfirst"
-description: "Uporedite LobbyStack i Upfirst po cenama, zakazivanju, preusmeravanju, jezicima, otvorenom kodu i samostalnom hostovanju i izaberite pravog AI recepcionera."
+title: "Alternativa za Upfirst: Digital Construct ili Upfirst"
+seoTitle: "Alternativa za Upfirst: Digital Construct ili Upfirst"
+description: "Uporedite Digital Construct i Upfirst po cenama, zakazivanju, preusmeravanju, jezicima, otvorenom kodu i samostalnom hostovanju i izaberite pravog AI recepcionera."
 pubDate: 2026-07-30T11:50:00-04:00
 updatedDate: 2026-07-30T11:50:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/upfirst-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "sr"
 canonicalSlug: "upfirst-alternative"
 ---
 
-**Alternativu za Upfirst** možete da testirate bez kupovine paketa. Uz LobbyStack na paketu Free dobijate 30 minuta razgovora mesečno i broj telefona besplatno 14 dana. Prvi objavljeni Upfirst nivo košta $24.95 za 30 poziva.
+**Alternativu za Upfirst** možete da testirate bez kupovine paketa. Uz Digital Construct na paketu Free dobijate 30 minuta razgovora mesečno i broj telefona besplatno 14 dana. Prvi objavljeni Upfirst nivo košta $24.95 za 30 poziva.
 
-Upfirst naplaćuje po obrađenom pozivu, a LobbyStack po minutu razgovora. LobbyStack dodaje javni izvorni kod, kontrolu nad provajderima i samostalno hostovanje, što pregledane Upfirst stranice ne navode.
+Upfirst naplaćuje po obrađenom pozivu, a Digital Construct po minutu razgovora. Digital Construct dodaje javni izvorni kod, kontrolu nad provajderima i samostalno hostovanje, što pregledane Upfirst stranice ne navode.
 
-## LobbyStack i Upfirst ukratko
+## Digital Construct i Upfirst ukratko
 
-| Oblast | Upfirst | LobbyStack |
+| Oblast | Upfirst | Digital Construct |
 | --- | --- | --- |
 | Trajni besplatni paket | Ne; naveden probni period od 14 dana | 30 minuta razgovora mesečno, bez kartice, broj telefona besplatno 14 dana |
 | Ulazni paket | $24.95 za 30 poziva | Besplatno za 30 minuta razgovora mesečno |
@@ -32,13 +32,13 @@ Upfirst naplaćuje po obrađenom pozivu, a LobbyStack po minutu razgovora. Lobby
 
 Cene i funkcije su proverene 30. jula 2026. Pre kupovine pregledajte trenutne stranice oba dobavljača.
 
-## LobbyStack počinje besplatno i ostaje pod Vašom kontrolom
+## Digital Construct počinje besplatno i ostaje pod Vašom kontrolom
 
 Na paketu Free možete 14 dana da testirate pozdrave, odgovore i prave pozive na broju telefona. Izaberite plaćeni paket da biste zadržali namenski broj i preusmeravali pozive na svoj tim.
 
-Upfirst model naplate po pozivu može da odgovara firmi sa dugim razgovorima za prijem podataka. LobbyStack model po minutu može da košta manje kada pozivaoci postavljaju kratka pitanja. Devedeset poziva od po jedan minut staje u LobbyStack Starter za $30, dok Upfirst navodi 90 poziva za $59.95.
+Upfirst model naplate po pozivu može da odgovara firmi sa dugim razgovorima za prijem podataka. Digital Construct model po minutu može da košta manje kada pozivaoci postavljaju kratka pitanja. Devedeset poziva od po jedan minut staje u Digital Construct Starter za $30, dok Upfirst navodi 90 poziva za $59.95.
 
-Oba proizvoda obavljaju uobičajene zadatke recepcionera. LobbyStack se izdvaja posle računice o pozivima: kod je javan, upravljani cloud ima izlaz ka samostalnom hostovanju, a tehnički tim može da kontroliše svoje provajdere i infrastrukturu.
+Oba proizvoda obavljaju uobičajene zadatke recepcionera. Digital Construct se izdvaja posle računice o pozivima: kod je javan, upravljani cloud ima izlaz ka samostalnom hostovanju, a tehnički tim može da kontroliše svoje provajdere i infrastrukturu.
 
 ## Upfirst je dobar hostovani recepcioner
 
@@ -53,7 +53,7 @@ Upfirst maloj firmi daje direktan put do podešavanja. Podesite firmu, povežete
 
 Zbog tog obima Upfirst je ozbiljan izbor za vlasnika koji želi hostovani softver i ne želi da upravlja infrastrukturom. Njegovi godišnji paketi udružuju pozive tokom cele godine, što može da pomogne sezonskoj firmi.
 
-LobbyStack ne treba da se pravi da te prednosti ne postoje. Izbor se svodi na način naplate i kontrolu.
+Digital Construct ne treba da se pravi da te prednosti ne postoje. Izbor se svodi na način naplate i kontrolu.
 
 ## Uporedite pozive i minute na osnovu svoje evidencije poziva
 
@@ -66,17 +66,17 @@ Upfirst naplaćuje po obrađenom pozivu. Njegovi javni mesečni paketi navode:
 
 Javne cene prekoračenja opadaju kako paket raste. Poziv može da traje nekoliko minuta bez trošenja drugog kredita za poziv, pa ovaj model može da odgovara firmama sa dugim razgovorima za prijem podataka.
 
-LobbyStack hostovano korišćenje naplaćuje po minutu razgovora. Paket Free uključuje 30 minuta, Starter uključuje 150 minuta za $30 mesečno, a Pro uključuje 500 minuta za $100 mesečno. Taj model može da odgovara firmama koje primaju mnogo kratkih poziva, na primer od pozivalaca koji proveravaju radno vreme, područje rada ili slobodne termine.
+Digital Construct hostovano korišćenje naplaćuje po minutu razgovora. Paket Free uključuje 30 minuta, Starter uključuje 150 minuta za $30 mesečno, a Pro uključuje 500 minuta za $100 mesečno. Taj model može da odgovara firmama koje primaju mnogo kratkih poziva, na primer od pozivalaca koji proveravaju radno vreme, područje rada ili slobodne termine.
 
 Uzmite istoriju poziva za jedan mesec i izračunajte obe jedinice. Dvadeset dugih poziva za prijem podataka može da ide u korist paketa poziva. Dvesta kratkih poziva može da ide u korist minuta. Istaknuta cena paketa ne može da Vam odgovori na to.
 
-## LobbyStack tehničkim timovima daje izlaz iz hostovane kutije
+## Digital Construct tehničkim timovima daje izlaz iz hostovane kutije
 
 Pregledane zvanične Upfirst stranice opisuju hostovanu uslugu. Ne navode javni izvorni kod niti samostalno hostovanu primenu.
 
-[LobbyStack je otvorenog koda](https://github.com/lobbystack/lobbystack). Možete da koristite upravljani cloud, pregledate kod ili pokrenete sistem na infrastrukturi koju kontrolišete. Tim koji sam hostuje može da upravlja svojim nalozima kod provajdera, tajnim ključevima, pravilima čuvanja podataka, vremenom nadogradnji i integracijama.
+[Digital Construct je otvorenog koda](https://github.com/melkam59/callcenter). Možete da koristite upravljani cloud, pregledate kod ili pokrenete sistem na infrastrukturi koju kontrolišete. Tim koji sam hostuje može da upravlja svojim nalozima kod provajdera, tajnim ključevima, pravilima čuvanja podataka, vremenom nadogradnji i integracijama.
 
-Ta kontrola donosi posao. Neko mora da vodi primenu, prati pozive, upravlja rezervnim kopijama i testira nadogradnje. Upfirst uklanja taj teret. LobbyStack Vam daje izbor.
+Ta kontrola donosi posao. Neko mora da vodi primenu, prati pozive, upravlja rezervnim kopijama i testira nadogradnje. Upfirst uklanja taj teret. Digital Construct Vam daje izbor.
 
 Ta razlika je važna agencijama, regulisanim timovima i operaterima koji očekuju prilagođene tokove rada. Firma kojoj treba samo pouzdan hostovani recepcioner možda nikada neće koristiti pristup izvornom kodu. Tim koji želi da menja logiku poziva ili izbegne trajnu zavisnost od platforme može da ga ceni od prvog dana.
 
@@ -98,20 +98,20 @@ Pobednik je proizvod koji primenjuje pravila firme, završi zakazivanje i hitne 
 
 Upfirst ima smisla ako želite hostovanu uslugu sa širokom podrškom za jezike i zrelim skupom funkcija za samostalno podešavanje. Njegov paket zasnovan na pozivima može da bude dobar i kada pozivi obično traju duže.
 
-## Izaberite LobbyStack ako
+## Izaberite Digital Construct ako
 
-Izaberite LobbyStack za besplatno testiranje glasa u pregledaču, javni kod, samostalno hostovanje ili kontrolu nad provajderima. Agencije i tehnički timovi mogu da prilagode recepcionera.
+Izaberite Digital Construct za besplatno testiranje glasa u pregledaču, javni kod, samostalno hostovanje ili kontrolu nad provajderima. Agencije i tehnički timovi mogu da prilagode recepcionera.
 
 ## Izvori
 
 - [Upfirst cene](https://upfirst.ai/pricing)
 - [Upfirst AI recepcioner](https://upfirst.ai/solutions/ai-receptionist)
 - [Upfirst zakazivanje](https://upfirst.ai/features/scheduling)
-- [LobbyStack cene](/sr/pricing/)
-- [Pregled samostalnog hostovanja LobbyStack](https://docs.lobbystack.com/self-hosting/overview)
+- [Digital Construct cene](/sr/pricing/)
+- [Pregled samostalnog hostovanja Digital Construct](https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview)
 
 ## Zaključak
 
-LobbyStack nudi bolju polaznu tačku: besplatno testiranje u pregledaču, cene po minutu i put ka vlasništvu koji Upfirst ne navodi. Upfirst i dalje može da odgovara firmama sa dugim pozivima koje cene njegovu jezičku pokrivenost i naplatu po pozivu.
+Digital Construct nudi bolju polaznu tačku: besplatno testiranje u pregledaču, cene po minutu i put ka vlasništvu koji Upfirst ne navodi. Upfirst i dalje može da odgovara firmama sa dugim pozivima koje cene njegovu jezičku pokrivenost i naplatu po pozivu.
 
-[Počnite sa LobbyStack besplatno](/sr/pricing/) i izračunajte cenu za svoje stvarne pozive. Ako Vam je kontrola važna posle probe, [pregledajte kod na GitHubu](https://github.com/lobbystack/lobbystack).
+[Počnite sa Digital Construct besplatno](/sr/pricing/) i izračunajte cenu za svoje stvarne pozive. Ako Vam je kontrola važna posle probe, [pregledajte kod na GitHubu](https://github.com/melkam59/callcenter).

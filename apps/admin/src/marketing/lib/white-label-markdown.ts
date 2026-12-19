@@ -1,4 +1,4 @@
-import { intlLocale, partnerTierCatalog, partnerTierSlugs } from "@lobbystack/shared"
+import { intlLocale, partnerTierCatalog, partnerTierSlugs } from "@callcenter/shared"
 
 import { localizePath, type Locale } from "@/marketing/i18n"
 import { appPartnerSignupUrl } from "@/marketing/lib/app-links"

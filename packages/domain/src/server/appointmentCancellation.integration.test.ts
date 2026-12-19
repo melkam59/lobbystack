@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { appointments, businessMemberships, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems, services, staff, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, businessMemberships, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems, services, staff, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { createAppointmentChangeVerification } from "./appointmentChanges";
 import { cancelAppointment, cancelAppointmentInTransaction } from "./booking";
@@ -12,14 +12,14 @@ import { lookupCallerAppointments, requestCancellationForCaller, requestReschedu
 import { CANCELLATION_REQUEST, completeVoiceFollowUpTasks, getCallDetail, listOpenVoiceFollowUps, RESCHEDULE_REQUEST } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Appointment cancellation integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -68,18 +68,18 @@ async function seed(tx: DatabaseTransaction) {
   await tx.insert(conversations).values({ id: conversationId, businessId, contactId: milan!.id, channel: "voice" });
   const [call] = await tx.insert(calls).values({ businessId, conversationId, provider: "openai_live", providerCallId: `rtc_${randomUUID()}`, transport: "web_voice", status: "started", startedAt: new Date() }).returning();
   const db = tx as unknown as Database;
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
+  const as = async (role: "callcenter_worker" | "callcenter_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
   // The agent's tool runs as the worker; the dashboard reads as the operator.
   const request = async (input: { callerName: string; appointmentStartsAt?: string; serviceName?: string; callbackPhone?: string; callbackEmail?: string }) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await requestCancellationForCaller({ db }, { businessId, channel: "web_voice", timezone, callId: call!.id, conversationId, ...input });
   };
   const requestReschedule = async (input: { callerName: string; newStartsAt: string; appointmentStartsAt?: string; serviceName?: string; callbackPhone?: string; callbackEmail?: string }) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await requestRescheduleForCaller({ db }, { businessId, channel: "web_voice", timezone, callId: call!.id, conversationId, ...input });
   };
   const message = async (text: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await takeMessageForStaff({ db }, { businessId, channel: "web_voice", message: text, callerName: "Milan Obrenovic", callId: call!.id, conversationId });
   };
   // A request saved before this one's appointment was cancelled, or from another call.
@@ -88,11 +88,11 @@ async function seed(tx: DatabaseTransaction) {
     return (await tx.insert(inboxItems).values({ businessId, kind: "voice_message", title: "Voice message from Milan Obrenovic", body: "Cancellation request: appointment", metadata: { request: CANCELLATION_REQUEST, appointmentId } }).returning())[0]!.id;
   };
   const complete = async (inboxItemId?: string) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return await completeVoiceFollowUpTasks({ db }, { userId: userIds.scheduler, businessId, callId: call!.id, ...(inboxItemId ? { inboxItemId } : {}) });
   };
   const detail = async () => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return (await getCallDetail({ db }, { userId: userIds.scheduler, businessId, callId: call!.id }))!.followUpTasks;
   };
   const item = async (inboxItemId: string) => {
@@ -100,7 +100,7 @@ async function seed(tx: DatabaseTransaction) {
     return (await tx.select().from(inboxItems).where(eq(inboxItems.id, inboxItemId)))[0]!;
   };
   const dashboard = async () => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return await withBusinessTransaction(db, { businessId, userId: userIds.scheduler, actorType: "operator" }, async (appTx) => ({
       followUps: await listOpenVoiceFollowUps(appTx, businessId),
       upcoming: (await listUpcomingAppointments(appTx, businessId, new Date())).map((row) => row.id),
@@ -108,12 +108,12 @@ async function seed(tx: DatabaseTransaction) {
     }));
   };
   const cancel = async (userId: string, appointmentId: string) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return await cancelAppointment({ db }, { userId, businessId, appointmentId });
   };
   // The caller on the phone, the public API and MCP cancel as the worker.
   const cancelAsWorker = async (appointmentId: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await withBusinessTransaction(db, { businessId, actorType: "worker" }, async (workerTx) => await cancelAppointmentInTransaction(workerTx, { businessId, appointmentId, change: { source: "caller" } }));
   };
   const status = async (appointmentId: string) => {
@@ -122,11 +122,11 @@ async function seed(tx: DatabaseTransaction) {
   };
   // The self-service check a phone call from the booking number runs before a change.
   const verify = async (input: { callerPhone: string; appointmentStartsAt?: string; serviceName?: string }) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await createAppointmentChangeVerification({ db }, { businessId, action: "cancel", ...input });
   };
   const lookup = async (callerPhone: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await lookupCallerAppointments({ db }, { businessId, callerPhone });
   };
   return { ids, userIds, request, requestReschedule, message, openRequest, complete, detail, item, dashboard, cancel, cancelAsWorker, status, verify, lookup };

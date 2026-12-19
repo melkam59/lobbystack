@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { removeContactPasscode, setContactPasscode } from "@lobbystack/domain";
-import { isContactPasscode, isGuessableContactPasscode } from "@lobbystack/shared";
+import { removeContactPasscode, setContactPasscode } from "@callcenter/domain";
+import { isContactPasscode, isGuessableContactPasscode } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

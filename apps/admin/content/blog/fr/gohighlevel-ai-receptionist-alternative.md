@@ -1,25 +1,25 @@
 ---
-title: "Alternative GoHighLevel pour réceptionniste IA : LobbyStack"
-seoTitle: "Alternative GoHighLevel : réceptionniste IA LobbyStack"
-description: "Alternative GoHighLevel : comparez une réceptionniste IA GoHighLevel et LobbyStack sur les prix Voice AI, la refacturation et la marque, en novembre 2026."
+title: "Alternative GoHighLevel pour réceptionniste IA : Digital Construct"
+seoTitle: "Alternative GoHighLevel : réceptionniste IA Digital Construct"
+description: "Alternative GoHighLevel : comparez une réceptionniste IA GoHighLevel et Digital Construct sur les prix Voice AI, la refacturation et la marque, en novembre 2026."
 pubDate: 2026-11-01T12:00:00-05:00
 updatedDate: 2026-11-01T12:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/gohighlevel-ai-receptionist-alternative-hero.webp"
-coverImageAlt: "Couverture crème avec une ombre douce et le titre anglais « GoHighLevel AI receptionist alternative: LobbyStack »"
+coverImageAlt: "Couverture crème avec une ombre douce et le titre anglais « GoHighLevel AI receptionist alternative: Digital Construct »"
 locale: "fr"
 canonicalSlug: "gohighlevel-ai-receptionist-alternative"
 ---
 
-Une **réceptionniste IA GoHighLevel** tourne sur Voice AI de HighLevel : elle convient aux agences dont les clients vivent déjà dans ce CRM. Comme **alternative GoHighLevel**, [LobbyStack](/fr/white-label/) convient aux agences qui veulent vendre seulement une réceptionniste, avec un palier partenaire gratuit, une réserve de minutes partagée et un code sous licence MIT.
+Une **réceptionniste IA GoHighLevel** tourne sur Voice AI de HighLevel : elle convient aux agences dont les clients vivent déjà dans ce CRM. Comme **alternative GoHighLevel**, [Digital Construct](/fr/white-label/) convient aux agences qui veulent vendre seulement une réceptionniste, avec un palier partenaire gratuit, une réserve de minutes partagée et un code sous licence MIT.
 
-Nous avons lu la [page de prix](https://www.gohighlevel.com/pricing) de HighLevel et son [article sur les prix de l'IA](https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing) le 1er novembre 2026. LobbyStack vend son propre programme : vérifiez les sources ci-dessous.
+Nous avons lu la [page de prix](https://www.gohighlevel.com/pricing) de HighLevel et son [article sur les prix de l'IA](https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing) le 1er novembre 2026. Digital Construct vend son propre programme : vérifiez les sources ci-dessous.
 
-## LobbyStack et GoHighLevel en un coup d'œil
+## Digital Construct et GoHighLevel en un coup d'œil
 
-| | LobbyStack White Label | GoHighLevel |
+| | Digital Construct White Label | GoHighLevel |
 | --- | --- | --- |
 | Ce que vous obtenez | Une réceptionniste IA | Une suite CRM et marketing avec Voice AI |
 | Prix agence | Palier Gratuit, puis 49 $, 199 $ ou 499 $ par mois | 97 $, 297 $ ou 497 $ par mois |
@@ -54,41 +54,41 @@ Prenons dix clients qui utilisent 100 minutes chacun, soit 1 000 minutes par moi
 | HighLevel, moteur à 0,045 $ et voix à 0,015 $ | 60 $ en plus de votre offre | Jetons LLM et frais de téléphonie |
 | HighLevel, GPT Live 1 | 120 $ en plus de votre offre | Frais de téléphonie |
 | HighLevel, AI Employee Unlimited sur chaque compte | 970 $ en plus de votre offre | Frais de téléphonie |
-| Palier Growth de LobbyStack | 199 $ | Rien d'autre à ce volume, avec 10 numéros et 1 300 minutes |
+| Palier Growth de Digital Construct | 199 $ | Rien d'autre à ce volume, avec 10 numéros et 1 300 minutes |
 
-Si votre agence paie déjà 297 $ pour HighLevel, son option à la minute coûte moins cher sur le papier. Si vous achetiez HighLevel seulement pour vendre une réceptionniste, le palier Growth de LobbyStack remplace cette offre pour un montant fixe, ce qui rend votre marge plus facile à prévoir.
+Si votre agence paie déjà 297 $ pour HighLevel, son option à la minute coûte moins cher sur le papier. Si vous achetiez HighLevel seulement pour vendre une réceptionniste, le palier Growth de Digital Construct remplace cette offre pour un montant fixe, ce qui rend votre marge plus facile à prévoir.
 
-## Que change LobbyStack comme alternative GoHighLevel ?
+## Que change Digital Construct comme alternative GoHighLevel ?
 
 **Vous vendez un seul produit.** Votre client obtient une réceptionniste qui répond aux appels, prend les rendez-vous, prend des messages et transfère les appels urgents. Il se connecte à un petit tableau de bord à votre marque, et vous évitez la formation au CRM.
 
-**Vous pouvez commencer à 0 $.** Le palier Gratuit ne demande aucune carte et inclut 30 minutes vocales par mois, de quoi envoyer aux prospects une [démo construite à partir de leur propre site](https://docs.lobbystack.com/fr/white-label/demos). Les clients directs ont aussi un forfait gratuit avec 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours.
+**Vous pouvez commencer à 0 $.** Le palier Gratuit ne demande aucune carte et inclut 30 minutes vocales par mois, de quoi envoyer aux prospects une [démo construite à partir de leur propre site](https://docs.callcenter.srv1912542.hstgr.cloud/fr/white-label/demos). Les clients directs ont aussi un forfait gratuit avec 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours.
 
-**Vous gardez les paiements.** Les clients paient sur une page de paiement au nom de votre société, sur votre compte Stripe, et LobbyStack ne prend aucune part. Notre guide pour [créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) détaille les formules et les prix.
+**Vous gardez les paiements.** Les clients paient sur une page de paiement au nom de votre société, sur votre compte Stripe, et Digital Construct ne prend aucune part. Notre guide pour [créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) détaille les formules et les prix.
 
-**Vous pouvez lire le code.** Le [dépôt](https://github.com/lobbystack/lobbystack) est sous licence MIT. Un [modèle Railway](https://docs.lobbystack.com/fr/self-hosting/overview) le déploie avec vos propres identifiants OpenAI et Twilio, et vous prenez en charge l'hébergement et les mises à jour.
+**Vous pouvez lire le code.** Le [dépôt](https://github.com/melkam59/callcenter) est sous licence MIT. Un [modèle Railway](https://docs.callcenter.srv1912542.hstgr.cloud/fr/self-hosting/overview) le déploie avec vos propres identifiants OpenAI et Twilio, et vous prenez en charge l'hébergement et les mises à jour.
 
-**Vous pouvez le piloter depuis une conversation.** Connectez Claude ou ChatGPT à votre partenaire par le [serveur MCP de LobbyStack](https://docs.lobbystack.com/fr/white-label/mcp-for-agencies), et demandez-lui de faire une démo ou de créer une formule.
+**Vous pouvez le piloter depuis une conversation.** Connectez Claude ou ChatGPT à votre partenaire par le [serveur MCP de Digital Construct](https://docs.callcenter.srv1912542.hstgr.cloud/fr/white-label/mcp-for-agencies), et demandez-lui de faire une démo ou de créer une formule.
 
-LobbyStack a des limites qu'une agence doit peser. Il n'a ni CRM, ni tunnels de vente, ni campagnes, ni connexion native à HighLevel : vous enverriez donc les données par webhooks et par l'API. Il répond seulement aux appels entrants. Il ne répond pas aux textos entrants avec l'IA, et le clavardage du site ne fait pas partie des forfaits hébergés. Les numéros viennent des États-Unis, du Canada, de Porto Rico, du Royaume-Uni, d'Australie et de Nouvelle-Zélande, les voix viennent de GPT-Live, et LobbyStack ne clone pas de voix.
+Digital Construct a des limites qu'une agence doit peser. Il n'a ni CRM, ni tunnels de vente, ni campagnes, ni connexion native à HighLevel : vous enverriez donc les données par webhooks et par l'API. Il répond seulement aux appels entrants. Il ne répond pas aux textos entrants avec l'IA, et le clavardage du site ne fait pas partie des forfaits hébergés. Les numéros viennent des États-Unis, du Canada, de Porto Rico, du Royaume-Uni, d'Australie et de Nouvelle-Zélande, les voix viennent de GPT-Live, et Digital Construct ne clone pas de voix.
 
 ## Transférer une réceptionniste depuis GoHighLevel
 
 Vous ne pouvez pas importer un agent Voice AI. Prévoyez une courte reconstruction pour chaque client :
 
-1. Copiez le prompt de l'agent dans les règles de LobbyStack, et ses faits dans des entrées de connaissances.
+1. Copiez le prompt de l'agent dans les règles de Digital Construct, et ses faits dans des entrées de connaissances.
 2. Ajoutez le site du client, pour que la réceptionniste lise ses services et ses horaires.
 3. Ajoutez les services que le client réserve, et connectez Google Agenda, Cal.com ou Calendly.
-4. Enregistrez le résultat comme [modèle](https://docs.lobbystack.com/fr/white-label/templates) pour le prochain client du même métier.
+4. Enregistrez le résultat comme [modèle](https://docs.callcenter.srv1912542.hstgr.cloud/fr/white-label/templates) pour le prochain client du même métier.
 5. Renvoyez la ligne du client vers le nouveau numéro, et gardez l'ancien agent jusqu'à ce que vous ayez écouté de vrais appels.
 
 ## Choisissez GoHighLevel si
 
 Choisissez GoHighLevel si vos clients gèrent déjà leur CRM, leurs campagnes et leurs relances dans cet outil, et si vous voulez que la réceptionniste agisse sur ces fiches. Il convient aussi aux agences qui vendent toute la suite par SaaS Mode, ou qui veulent choisir parmi de nombreuses voix et de nombreux modèles.
 
-## Choisissez LobbyStack si
+## Choisissez Digital Construct si
 
-Choisissez LobbyStack si une réceptionniste constitue toute votre offre, si vos clients n'ont pas besoin de CRM, ou si vous voulez tester l'activité à 0 $ avant de vous engager sur une offre mensuelle. Il convient aussi aux agences qui veulent le code source comme porte de sortie, avec un déploiement Railway sur leurs propres comptes.
+Choisissez Digital Construct si une réceptionniste constitue toute votre offre, si vos clients n'ont pas besoin de CRM, ou si vous voulez tester l'activité à 0 $ avant de vous engager sur une offre mensuelle. Il convient aussi aux agences qui veulent le code source comme porte de sortie, avec un déploiement Railway sur leurs propres comptes.
 
 ## Sources
 
@@ -98,8 +98,8 @@ Vérifiées le 1er novembre 2026 :
 - [Prix des produits IA de HighLevel](https://help.gohighlevel.com/support/solutions/articles/155000006652-ai-product-pricing)
 - [Refacturation à tarif fixe de HighLevel](https://help.gohighlevel.com/support/solutions/articles/155000008422-fixed-rate-rebilling-for-ai-products)
 - [Actions Voice AI de HighLevel](https://help.gohighlevel.com/support/solutions/articles/155000005267-separate-during-call-and-post-call-actions-in-voice-ai)
-- [Aperçu de LobbyStack White Label](https://docs.lobbystack.com/fr/white-label/overview) et [paliers](https://docs.lobbystack.com/fr/white-label/tiers)
+- [Aperçu de Digital Construct White Label](https://docs.callcenter.srv1912542.hstgr.cloud/fr/white-label/overview) et [paliers](https://docs.callcenter.srv1912542.hstgr.cloud/fr/white-label/tiers)
 
 ## Verdict
 
-Gardez votre réceptionniste IA GoHighLevel si vous vendez le CRM. Choisissez LobbyStack si vous vendez la réceptionniste. Comparez d'autres options dans notre [comparatif des plateformes en marque blanche](/fr/blog/white-label-ai-voice-agent-platforms/), ou [commencez sur le palier Gratuit](/fr/white-label/) et envoyez une démo à un prospect.
+Gardez votre réceptionniste IA GoHighLevel si vous vendez le CRM. Choisissez Digital Construct si vous vendez la réceptionniste. Comparez d'autres options dans notre [comparatif des plateformes en marque blanche](/fr/blog/white-label-ai-voice-agent-platforms/), ou [commencez sur le palier Gratuit](/fr/white-label/) et envoyez une démo à un prospect.

@@ -1,17 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
 import { runWithAdapter } from "@better-auth/core/context";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { createDatabaseClient, type DatabaseClient } from "@lobbystack/db";
+import { createDatabaseClient, type DatabaseClient } from "@callcenter/db";
 
 const state = vi.hoisted(() => ({ clients: {} as Record<string, DatabaseClient>, enqueue: vi.fn(), allowed: vi.fn() }));
 vi.mock("server-only", () => ({}));
 vi.mock("./databases", () => ({ getDatabase: (role: string) => state.clients[role] }));
 vi.mock("./email-verification-policy", async original => ({ ...await original<typeof import("./email-verification-policy")>(), assertEmailVerificationSendAllowed: state.allowed }));
-vi.mock("@lobbystack/db", async original => ({ ...await original<typeof import("@lobbystack/db")>(), enqueueOutbox: state.enqueue, withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => callback({}) }));
+vi.mock("@callcenter/db", async original => ({ ...await original<typeof import("@callcenter/db")>(), enqueueOutbox: state.enqueue, withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => callback({}) }));
 
 // Dedicated local fixture: real PG roles, locks, transactions and Better Auth;
 // delivery and Redis quotas are isolated from external services.
-const url = process.env.LOBBYSTACK_AUTH_TEST_DATABASE_URL;
+const url = process.env.CALLCENTER_AUTH_TEST_DATABASE_URL;
 if (url && (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1"].includes(new URL(url).hostname) || !/test/i.test(new URL(url).pathname))) {
   throw new Error("Auth integration tests require a dedicated local test database.");
 }
@@ -20,23 +20,23 @@ let admin: DatabaseClient | undefined;
 
 beforeAll(async () => {
   if (!url) return;
-  admin = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: url });
+  admin = createDatabaseClient("callcenter_migrator", { DATABASE_URL: url });
   await admin.pool.query(`
     do $$ begin
-      if not exists (select from pg_roles where rolname = 'lobbystack_auth') then create role lobbystack_auth; end if;
-      if not exists (select from pg_roles where rolname = 'lobbystack_app') then create role lobbystack_app; end if;
+      if not exists (select from pg_roles where rolname = 'callcenter_auth') then create role callcenter_auth; end if;
+      if not exists (select from pg_roles where rolname = 'callcenter_app') then create role callcenter_app; end if;
     end $$;
     create schema ${schema};
     create table ${schema}.users (id uuid primary key, email text, email_verified boolean);
     create table ${schema}.verifications (id uuid primary key, identifier text not null, value text not null, expires_at timestamptz not null, created_at timestamptz not null, updated_at timestamptz not null);
-    grant usage on schema ${schema} to lobbystack_auth, lobbystack_app;
-    grant select on ${schema}.users to lobbystack_auth;
-    grant select, insert, update, delete on ${schema}.verifications to lobbystack_auth;
+    grant usage on schema ${schema} to callcenter_auth, callcenter_app;
+    grant select on ${schema}.users to callcenter_auth;
+    grant select, insert, update, delete on ${schema}.verifications to callcenter_auth;
   `);
-  for (const role of ["lobbystack_auth", "lobbystack_app"] as const) {
+  for (const role of ["callcenter_auth", "callcenter_app"] as const) {
     const scoped = new URL(url);
     scoped.searchParams.set("options", `-c role=${role} -c search_path=${schema}`);
-    state.clients[role] = createDatabaseClient(role, { DATABASE_URL: scoped.toString(), LOBBYSTACK_AUTH_POOL_MAX: "2" });
+    state.clients[role] = createDatabaseClient(role, { DATABASE_URL: scoped.toString(), CALLCENTER_AUTH_POOL_MAX: "2" });
   }
   vi.stubEnv("DATABASE_URL", url);
   vi.stubEnv("REDIS_URL", "");

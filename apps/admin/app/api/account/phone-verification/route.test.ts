@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   startOperatorPhoneVerification: mocks.startOperatorPhoneVerification,
   getOperatorPhoneVerification: mocks.getOperatorPhoneVerification,
   checkOperatorPhoneVerificationCode: mocks.checkOperatorPhoneVerificationCode,

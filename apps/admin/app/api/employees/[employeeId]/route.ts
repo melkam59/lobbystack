@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { deleteEmployee, updateEmployee } from "@lobbystack/domain";
+import { deleteEmployee, updateEmployee } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { employeeHours, employeeServiceIds, employeeTimeOff, optionalEmployeePhone } from "@/lib/employee-phone";
 import { operatorRoute } from "@/lib/operator-request";

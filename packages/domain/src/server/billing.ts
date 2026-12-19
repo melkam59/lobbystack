@@ -1,8 +1,8 @@
 import { and, desc, eq, gt, inArray, isNotNull, like, lt, lte, or, sql } from "drizzle-orm";
 
-import { billingAccounts, billingCheckoutRequests, billingTransactions, billingUsageEvents, businesses, enqueueOutbox, partnerBillingAccounts, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { billingErrorCodes, DEFAULT_WEB_CALL_MAX_DURATION_MS, hasLiveEntitlement, liveSubscriptionStates, MAX_WEB_CALL_MAX_DURATION_MS, type BillingPlanSlug } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { billingAccounts, billingCheckoutRequests, billingTransactions, billingUsageEvents, businesses, enqueueOutbox, partnerBillingAccounts, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { billingErrorCodes, DEFAULT_WEB_CALL_MAX_DURATION_MS, hasLiveEntitlement, liveSubscriptionStates, MAX_WEB_CALL_MAX_DURATION_MS, type BillingPlanSlug } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { recordAffiliateCommissionInTransaction } from "./affiliates";
@@ -176,7 +176,7 @@ export async function createBillingCheckoutRequestInTransaction(
   // A partner's business pays its partner, never the host through Polar.
   await requireBusinessCapability(tx, { businessId: input.businessId, capability: "billing" });
   const account = (await tx.select({ source: billingAccounts.source, plan: billingAccounts.plan, subscriptionState: billingAccounts.subscriptionState }).from(billingAccounts).where(eq(billingAccounts.businessId, input.businessId)).limit(1))[0];
-  if (isManagedBillingAccount(account)) throw Object.assign(new Error("This business is on a managed plan, so LobbyStack bills it directly."), { status: 409 });
+  if (isManagedBillingAccount(account)) throw Object.assign(new Error("This business is on a managed plan, so Digital Construct Call Center bills it directly."), { status: 409 });
   if ((await loadEntitlement(tx, input.businessId)).live) {
     throw Object.assign(new Error("This workspace already has a paid plan. Change it from Manage subscription."), { status: 409, code: billingErrorCodes.subscriptionActive });
   }
@@ -214,7 +214,7 @@ export async function createBillingCheckoutRequestInTransaction(
 }
 
 /**
- * A billing account whose plan the LobbyStack operator runs outside Polar and
+ * A billing account whose plan the Digital Construct Call Center operator runs outside Polar and
  * bills directly. Polar events don't change it unless the business starts a
  * live Polar subscription, which then takes over.
  */

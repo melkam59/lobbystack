@@ -11,7 +11,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/lib/dashboard-request", () => ({ readDashboardRequest: async () => ({ businessId: "business", user: { id: "user" }, can: (capability: string) => fixture.capabilities.includes(capability) }) }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({}) }));
 vi.mock("@/components/agent-shell", () => ({ AgentShell: () => null }));
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   getAgent: vi.fn(async (_context: unknown, input: { agentId: string }) => {
     const agent = fixture.agents.get(input.agentId);
     if (!agent) throw Object.assign(new Error("Agent not found."), { status: 404 });

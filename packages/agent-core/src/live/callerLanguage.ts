@@ -1,4 +1,4 @@
-import { runtimeLocaleName, type RuntimeLocale } from "@lobbystack/shared";
+import { runtimeLocaleName, type RuntimeLocale } from "@callcenter/shared";
 
 // The language the caller speaks now, for the backend to answer in. A
 // knowledge passage in French pulled a caller who had asked for Arabic into

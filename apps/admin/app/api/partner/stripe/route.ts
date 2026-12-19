@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getPartnerStripeConnection } from "@lobbystack/domain";
+import { getPartnerStripeConnection } from "@callcenter/domain";
 import { partnerRoute } from "@/lib/partner-request";
 import { withStripeConnect } from "@/lib/stripe-connect";
 

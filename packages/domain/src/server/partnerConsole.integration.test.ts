@@ -2,8 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, billingAccounts, billingUsageEvents, businesses, businessInvitations, businessMemberships, createDatabaseClient, onboardingNumberClaimEvents, outboxMessages, partnerBusinessOpens, partnerPlatformKeys, phoneNumbers, services, storageObjects, userActiveBusinesses, users, webhookEndpoints, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { planEntitlement, type PartnerAccessLevel } from "@lobbystack/shared";
+import { auditLogs, billingAccounts, billingUsageEvents, businesses, businessInvitations, businessMemberships, createDatabaseClient, onboardingNumberClaimEvents, outboxMessages, partnerBusinessOpens, partnerPlatformKeys, phoneNumbers, services, storageObjects, userActiveBusinesses, users, webhookEndpoints, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { planEntitlement, type PartnerAccessLevel } from "@callcenter/shared";
 
 import { reserveWidgetChatUsageInTransaction } from "./billing";
 import { forgetCachedBrands } from "./brands";
@@ -14,14 +14,14 @@ import { acceptInvitation, inviteMember, listUserBusinesses, readActiveBusinessI
 import { correctUsageInTransaction, readAllowanceUsageInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner console integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -56,7 +56,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -66,7 +66,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -76,12 +76,12 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
  * the current role, so this switches the session to the worker's.
  */
 async function asWorker<T>(tx: DatabaseTransaction, businessId: string, run: (inner: DatabaseTransaction) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, run);
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -182,10 +182,10 @@ describe.skipIf(!client)("usage in the console and in the business", () => {
       const asWorkerRole = await refusal(asWorker(tx, harbor, async (inner) => await inner.execute(sql`select * from app.list_partner_business_usage(${acme.partnerId}::uuid, ${periodKey})`)));
       expect(asWorkerRole).toMatchObject({ code: "42501" });
 
-      // The business's dashboard shows its usage against loadEntitlement's allowance: none while it's billed outside LobbyStack.
+      // The business's dashboard shows its usage against loadEntitlement's allowance: none while it's billed outside Digital Construct Call Center.
       const dashboard = (userId: string, businessId: string) => asOperator(tx, { userId, businessId }, async (inner) => await readAllowanceUsageInTransaction(inner, { businessId, now }));
       const resetsAt = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString();
-      // Billed outside LobbyStack, Harbor has no package, so no overage either.
+      // Billed outside Digital Construct Call Center, Harbor has no package, so no overage either.
       expect(await dashboard(harborOwner!.userId, harbor)).toEqual({ periodKey, resetsAt, voiceSeconds: { used: 750, included: null, blocked: false }, chats: { used: 2, included: null, blocked: false }, overage: null });
       // Row-level security shows the partner's member none of it before an open, and all of it after.
       expect((await dashboard(acme.member.userId, harbor)).voiceSeconds.used).toBe(0);

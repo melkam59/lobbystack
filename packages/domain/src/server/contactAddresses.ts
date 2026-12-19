@@ -1,7 +1,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 
-import { contactAddresses, type DatabaseTransaction } from "@lobbystack/db";
-import { CONTACT_ADDRESS_MAX_LINES, isAddressCountry, type ApiContactAddress, type ApiContactAddressInput } from "@lobbystack/shared";
+import { contactAddresses, type DatabaseTransaction } from "@callcenter/db";
+import { CONTACT_ADDRESS_MAX_LINES, isAddressCountry, type ApiContactAddress, type ApiContactAddressInput } from "@callcenter/shared";
 
 /** A contact's postal address. Every field may be empty; `lines` holds the street lines in order. */
 export type ContactAddress = {

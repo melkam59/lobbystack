@@ -1,10 +1,10 @@
 // Hand-written SQL migrations that run in order after the Drizzle generated
-// migrations. They are tracked in `__lobbystack_migrations` so each file is
+// migrations. They are tracked in `__callcenter_migrations` so each file is
 // applied at most once; replaying them would take ACCESS EXCLUSIVE locks on
 // live tables (RLS bootstrap, policy rewrites) and can deadlock against running
 // workers. Keep this list and `packages/db/migrations/*.sql` in sync; the
 // accompanying test fails when a file is missing or extra.
-export const MIGRATION_JOURNAL_TABLE = "__lobbystack_migrations";
+export const MIGRATION_JOURNAL_TABLE = "__callcenter_migrations";
 
 export const ROLE_MIGRATION = "0000_roles.sql";
 
@@ -259,7 +259,7 @@ export const SCHEMA_MIGRATIONS = [
   "0260_number_trial_network_count.sql",
 ] as const;
 
-const CONCURRENT_INDEX_DIRECTIVE = /^-- lobbystack:concurrent-index ([a-z][a-z0-9_]*)$/m;
+const CONCURRENT_INDEX_DIRECTIVE = /^-- callcenter:concurrent-index ([a-z][a-z0-9_]*)$/m;
 
 export function concurrentIndexName(contents: string): string | undefined {
   return CONCURRENT_INDEX_DIRECTIVE.exec(contents)?.[1];

@@ -1,4 +1,4 @@
-import { enqueueOutbox, type DatabaseTransaction } from "@lobbystack/db";
+import { enqueueOutbox, type DatabaseTransaction } from "@callcenter/db";
 
 export type AgentSnapshotChange = "agent_created" | "agent_updated" | "agent_archived" | "channel_moved";
 

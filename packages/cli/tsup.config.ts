@@ -15,5 +15,5 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   treeshake: true,
-  noExternal: [/^@lobbystack\//, "yaml", "zod"],
+  noExternal: [/^@callcenter\//, "yaml", "zod"],
 });

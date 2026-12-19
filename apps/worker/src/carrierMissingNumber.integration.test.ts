@@ -2,24 +2,24 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { businesses, businessNotifications, createDatabaseClient, defaultAgentIdOf, numberTrials, outboxMessages, phoneNumbers, productEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { convertNumberTrialInTransaction, createBusiness, markNumberMissingAtCarrier, reconcileCarrierNumbers } from "@lobbystack/domain";
-import { CarrierNumberMissingError, type CarrierAdapters } from "@lobbystack/providers/telephony/types";
-import { createTwilioCarrier } from "@lobbystack/providers/twilio/twilioCarrier";
-import type { TwilioProvider } from "@lobbystack/providers/twilio/twilioProvider";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { businesses, businessNotifications, createDatabaseClient, defaultAgentIdOf, numberTrials, outboxMessages, phoneNumbers, productEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { convertNumberTrialInTransaction, createBusiness, markNumberMissingAtCarrier, reconcileCarrierNumbers } from "@callcenter/domain";
+import { CarrierNumberMissingError, type CarrierAdapters } from "@callcenter/providers/telephony/types";
+import { createTwilioCarrier } from "@callcenter/providers/twilio/twilioCarrier";
+import type { TwilioProvider } from "@callcenter/providers/twilio/twilioProvider";
 
 import { handleJob } from "./handlers";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Carrier missing number tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -36,7 +36,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 
 /** Runs the job as the worker's role, as production does. */
 async function asWorker<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -74,7 +74,7 @@ const job = (type: JobEnvelope["type"], businessId: string, payload: Record<stri
 async function trialBusiness(tx: DatabaseTransaction, input: { releaseAt: Date }) {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Lee", emailVerified: true });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Gone number clinic", timezone: "America/Toronto", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ deploymentMode: "cloud", onboardingStage: "complete", telemetryEnabled: true }).where(eq(businesses.id, businessId));

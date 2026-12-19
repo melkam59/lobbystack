@@ -65,7 +65,7 @@ describe.each(SUPPORTED_LOCALES)("%s app name", (locale) => {
   it("comes from the deployment's branding rather than the text", () => {
     for (const [namespace, bundle] of Object.entries(localeResources[locale])) {
       for (const [key, value] of leafEntries(bundle)) {
-        if (!LITERAL_NAME_KEYS.has(`${namespace}:${key}`)) expect(value, `${locale}/${namespace}:${key}`).not.toContain("LobbyStack");
+        if (!LITERAL_NAME_KEYS.has(`${namespace}:${key}`)) expect(value, `${locale}/${namespace}:${key}`).not.toContain("Digital Construct Call Center");
       }
     }
   });

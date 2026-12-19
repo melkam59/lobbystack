@@ -1,21 +1,21 @@
 import { randomUUID } from "node:crypto";
 
-import { checkInTokenVariable } from "@lobbystack/shared";
+import { checkInTokenVariable } from "@callcenter/shared";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { checkInAnswers, createDatabaseClient, productEvents, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { checkInAnswers, createDatabaseClient, productEvents, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 import { checkInTokenVariables, recordCheckInAnswer } from "./checkIn";
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -34,7 +34,7 @@ async function workspace(tx: DatabaseTransaction) {
   const userId = randomUUID();
   const email = `${randomUUID()}@example.invalid`;
   await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
   await tx.execute(sql`reset role`);
   return { userId, businessId };
@@ -42,7 +42,7 @@ async function workspace(tx: DatabaseTransaction) {
 
 // The page's route runs as the app role, with no signed-in operator.
 async function confirmAsApp(tx: DatabaseTransaction, token: string) {
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const result = await recordCheckInAnswer({ db: tx as unknown as Database }, { token });
   await tx.execute(sql`reset role`);
   return result;

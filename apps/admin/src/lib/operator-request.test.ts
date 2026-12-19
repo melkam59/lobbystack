@@ -16,12 +16,12 @@ const fixture = vi.hoisted(() => ({
   report: vi.fn(),
   record: vi.fn(async () => undefined),
 }));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), recordProductEventBestEffort: fixture.record }));
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), recordProductEventBestEffort: fixture.record }));
 vi.mock("./auth", () => ({ getSession: async () => fixture.session }));
 vi.mock("./error-reporting", () => ({ reportServerError: fixture.report }));
 vi.mock("./domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
-vi.mock("@lobbystack/db", async (original) => {
-  const db = await original<typeof import("@lobbystack/db")>();
+vi.mock("@callcenter/db", async (original) => {
+  const db = await original<typeof import("@callcenter/db")>();
   // Each transaction here reads the user's active business on a brand, or their membership and the business's partner and access level, and without
   // a membership the business with the person's partner open of it.
   const rows = async (table: unknown) => table === db.users ? [{ activeBusinessId: fixture.activeBusinessId }] : table === db.userActiveBusinesses ? (fixture.partnerActiveBusinessId ? [{ businessId: fixture.partnerActiveBusinessId }] : []) : table === db.businesses ? fixture.opened : fixture.memberships;
@@ -30,7 +30,7 @@ vi.mock("@lobbystack/db", async (original) => {
   return { ...db, withBusinessTransaction: async (_db: unknown, context: unknown, callback: (tx: unknown) => unknown) => { fixture.transactions.push(context); return await callback(tx); } };
 });
 
-import { neutralRefusal, neutralRefusalReasons, publicRefusals } from "@lobbystack/domain";
+import { neutralRefusal, neutralRefusalReasons, publicRefusals } from "@callcenter/domain";
 import { operatorRoute, readFormDataWithin, signedInRoute, type OperatorRequest, type SignedInRequest } from "./operator-request";
 import { setBrandHeaders } from "./request-brand";
 

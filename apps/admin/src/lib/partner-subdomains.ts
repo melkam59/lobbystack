@@ -1,5 +1,5 @@
-import { reserveMissingPartnerSubdomains, type DomainContext } from "@lobbystack/domain";
-import { isMaintenanceMode, partnerFeatures } from "@lobbystack/shared";
+import { reserveMissingPartnerSubdomains, type DomainContext } from "@callcenter/domain";
+import { isMaintenanceMode, partnerFeatures } from "@callcenter/shared";
 
 import { createDomainContext } from "./domain-context";
 import type { AdminStartupContext } from "./startup-role-assertion";

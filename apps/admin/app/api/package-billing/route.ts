@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getPackageBilling } from "@lobbystack/domain";
+import { getPackageBilling } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 import { withStripeConnect } from "@/lib/stripe-connect";
 

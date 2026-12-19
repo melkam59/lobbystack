@@ -12,7 +12,7 @@ describe("logRedisErrors", () => {
     vi.useFakeTimers();
     const client = new EventEmitter();
     const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    logRedisErrors(client as unknown as Redis, "lobbystack:client");
+    logRedisErrors(client as unknown as Redis, "callcenter:client");
 
     expect(() => client.emit("error", new Error("connect ECONNREFUSED"))).not.toThrow();
     client.emit("error", new Error("connect ECONNREFUSED"));
@@ -20,8 +20,8 @@ describe("logRedisErrors", () => {
     client.emit("error", new Error("Connection is closed."));
 
     expect(error.mock.calls).toEqual([
-      [JSON.stringify({ event: "redis.error", connection: "lobbystack:client", message: "connect ECONNREFUSED" })],
-      [JSON.stringify({ event: "redis.error", connection: "lobbystack:client", message: "Connection is closed." })],
+      [JSON.stringify({ event: "redis.error", connection: "callcenter:client", message: "connect ECONNREFUSED" })],
+      [JSON.stringify({ event: "redis.error", connection: "callcenter:client", message: "Connection is closed." })],
     ]);
   });
 });

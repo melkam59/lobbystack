@@ -14,7 +14,7 @@ describe("trade page details", () => {
   it("gives every trade a complete example call and call table", () => {
     for (const [slug, details] of entries) {
       expect(details.call.length, slug).toBeGreaterThanOrEqual(6)
-      expect(details.call[0]?.speaker, slug).toBe("lobbystack")
+      expect(details.call[0]?.speaker, slug).toBe("callcenter")
       expect(
         details.call.filter((line) => line.note).length,
         slug
@@ -60,7 +60,7 @@ describe("trade page details", () => {
       if (!page) throw new Error(`Missing page ${slug}`)
       const markdown = landingPageMarkdown(page)
       for (const line of details.call) {
-        const speaker = line.speaker === "caller" ? "Caller" : "LobbyStack"
+        const speaker = line.speaker === "caller" ? "Caller" : "Digital Construct"
         expect(markdown, slug).toContain(`- ${line.at} **${speaker}:** ${line.text}`)
       }
       for (const { action, rows } of routingGroups(details)) {

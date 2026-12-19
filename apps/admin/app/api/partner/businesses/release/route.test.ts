@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), release: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, releaseBusiness: fixture.release }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, releaseBusiness: fixture.release }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";
@@ -49,7 +49,7 @@ it("needs a business, and passes the domain's refusals through", async () => {
 
 it("acts only on the partner whose host the request came in on", async () => {
   fakeBusiness(businessId);
-  const response = await call({ partnerId, businessId }, { "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  const response = await call({ partnerId, businessId }, { "x-callcenter-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-callcenter-brand-origin": "https://bright.portal.example.test" });
   expect(response.status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   expect(fixture.release).not.toHaveBeenCalled();

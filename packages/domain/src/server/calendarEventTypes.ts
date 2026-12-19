@@ -1,8 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, services, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, enqueueOutbox, services, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
-import { slugFromName } from "@lobbystack/shared";
+import { slugFromName } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 
@@ -10,7 +10,7 @@ import type { DomainContext } from "./context";
 // calendar is the source of truth for a linked service: the reconcile job
 // copies its name, length, description and price, and its open start times,
 // which already apply the event type's schedule, buffers, minimum notice,
-// limits and hosts. Unlinked services keep LobbyStack's own availability.
+// limits and hosts. Unlinked services keep Digital Construct Call Center's own availability.
 
 /** What a booking provider says about one of its event types. hidden: off its booking page, so callers aren't offered it. */
 export type ImportedEventType = { id: string; title: string; lengthInMinutes: number; description?: string | null; price?: { amountMinor: number; currency: string } | null; videoOnly: boolean; hidden?: boolean | undefined };
@@ -121,7 +121,7 @@ async function unlinkServiceInTransaction(tx: DatabaseTransaction, businessId: s
 
 /**
  * A disconnected calendar no longer decides its services' times, so they go
- * back to LobbyStack's own availability and stay on. Call it in the
+ * back to Digital Construct Call Center's own availability and stay on. Call it in the
  * disconnect's transaction.
  */
 export async function unlinkConnectionServicesInTransaction(tx: DatabaseTransaction, input: { businessId: string; connectionId: string }): Promise<void> {

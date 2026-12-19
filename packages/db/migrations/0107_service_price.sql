@@ -1,7 +1,7 @@
 -- Service prices. Each business charges in one currency (ISO 4217 code). A
 -- service's price is a whole number of that currency's ISO minor unit: cents
 -- for USD and EUR, hundredths for RSD, whole yen for JPY (see
--- currencyFractionDigits in @lobbystack/shared). price_type says how to read it:
+-- currencyFractionDigits in @callcenter/shared). price_type says how to read it:
 -- fixed (price_minor), from (a starting price in price_minor), range
 -- (price_minor to price_max_minor), or in_person (the business sets it once it
 -- knows the customer, so no amount). Null means no price is set.

@@ -4,7 +4,7 @@ seoTitle: "Besplatan AI recepcioner: besplatni paketi i probni periodi"
 description: "Postoji li besplatan AI recepcioner? Uporedili smo 20 opcija u oktobru 2026: koji besplatni paketi odgovaraju na prave pozive, koji su probni i šta plaćate posle."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/free-ai-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "free-ai-receptionist"
 
 Besplatan AI recepcioner, odnosno AI virtuelni asistent za pozive, obično je jedna od četiri ponude: besplatan paket sa malim mesečnim limitom, probni period koji ističe posle 7 do 30 dana, početni kredit na platformi na kojoj ga sami sklapate, ili otvoreni kod koji sami hostujete. U oktobru 2026. našli smo dva besplatna paketa koja bez naplate odgovaraju na prave pozive: Smith.ai (25 poziva mesečno) i HireJosie (15 minuta mesečno).
 
-**Proverili smo 9. i 10. oktobra 2026.** na stranici sa cenama, u čestim pitanjima ili na stranici za registraciju svakog dobavljača, u američkim dolarima. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera. Naš paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana. Posle 14 dana broj prestaje da se javlja ako ne izaberete plaćeni paket.
+**Proverili smo 9. i 10. oktobra 2026.** na stranici sa cenama, u čestim pitanjima ili na stranici za registraciju svakog dobavljača, u američkim dolarima. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera. Naš paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana. Posle 14 dana broj prestaje da se javlja ako ne izaberete plaćeni paket.
 
 ## Šta znači „besplatan” AI recepcioner ili virtuelni asistent?
 
@@ -23,10 +23,10 @@ Dobavljači reč „besplatno” koriste za četiri različite ponude. Za svaku 
 
 | Vrsta ponude | Šta dobijate | Šta je prekida | Primeri (oktobar 2026) |
 | --- | --- | --- | --- |
-| Besplatan paket | Mala mesečna količina, bez datuma isteka | Potrošeni pozivi ili minuti za taj mesec | Smith.ai, HireJosie, LobbyStack |
+| Besplatan paket | Mala mesečna količina, bez datuma isteka | Potrošeni pozivi ili minuti za taj mesec | Smith.ai, HireJosie, Digital Construct |
 | Probni period | Plaćeni paket na određen broj dana | Kraj probnog perioda ili njegovih minuta | Upfirst, ElevenLabs Reception, ModPhone |
 | Početni kredit | Nekoliko dolara potrošnje na platformi za glasovnu AI | Potrošen kredit | Vapi ($5), Retell AI ($10) |
-| Otvoreni kod | Kod koji pokrećete na svom serveru | Ništa, ali Vam dobavljači usluga naplaćuju | LobbyStack (MIT licenca) |
+| Otvoreni kod | Kod koji pokrećete na svom serveru | Ništa, ali Vam dobavljači usluga naplaćuju | Digital Construct (MIT licenca) |
 
 Peti oblik dolazi uz softver koji već plaćate. Quo agent Sona uključuje 1.000 kredita mesečno, oko 10 poziva, ali samo uz [plaćeni Quo paket](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing), od $19 po korisniku mesečno ($15 uz godišnje plaćanje).
 
@@ -40,13 +40,13 @@ Pet dobavljača koje smo proverili Vam dozvoljava da počnete sa $0, bez probnog
 | [HireJosie](https://hirejosie.ai/pricing/) | 15 AI minuta mesečno i 1 broj, bez kartice | Da, a posle 15 minuta govorna pošta | Pro košta $49 za 500 minuta, zatim $0.25 po minutu |
 | [ServiceAgent](https://serviceagent.ai/pricing) | Paket Launch: $0 mesečno, bez uključenih kredita | Da, uz plaćanje po kreditu | Oko $0.30 do $0.60 po AI glasovnom minutu; Core košta $49 |
 | [Goodcall](https://www.goodcall.com/pricing) | Demo agent koji besplatno pravite i testirate | Ne: plaćate kad povežete broj | Starter košta $79 za 100 jedinstvenih pozivalaca |
-| [LobbyStack](/sr/pricing/) (naš) | 30 minuta razgovora mesečno, bez kartice | Da, 14 dana na besplatnom broju | Starter košta $30 za 150 minuta, zatim $0.20 po minutu |
+| [Digital Construct](/sr/pricing/) (naš) | 30 minuta razgovora mesečno, bez kartice | Da, 14 dana na besplatnom broju | Starter košta $30 za 150 minuta, zatim $0.20 po minutu |
 
 - **Smith.ai** ima najveći trajni besplatni paket koji smo našli. Uključuje zakazivanje preko alata kao što je Calendly, usmeravanje poziva, snimke, transkripte i sažetke. Ne uključuje podršku telefonom, e-poštom ni četom, niti posebnu pomoć pri uvođenju. Svaki poziv posle 25. košta $3.00.
 - **HireJosie** u besplatnom paketu daje poseban broj, zakazivanje u Google Calendar i prebacivanje poziva uz najavu. Petnaest minuta je dovoljno za oko pet poziva od po 3 minuta, a zatim pozivi idu na govornu poštu. Broj zadržavate samo ako mesečno dobije bar 3 poziva od različitih klijenata, a besplatan paket nosi HireJosie oznaku.
 - **ServiceAgent** prodaje softver za firme koje rade na terenu, sa recepcionerom ugrađenim pored CRM-a, zakazivanja, fakturisanja i recenzija. Paket Launch nema mesečnu pretplatu, ali svaki AI glasovni minut troši 15 kredita, a kredit košta od $0.02 do $0.04.
 - **Goodcall** nema besplatan probni period. Demo agenta pravite i testirate besplatno, a plaćate kad povežete broj telefona.
-- **LobbyStack** Free 14 dana odgovara na prave pozive na broju telefona. [Više detalja u nastavku](#šta-uključuje-lobbystack-paket-free).
+- **Digital Construct** Free 14 dana odgovara na prave pozive na broju telefona. [Više detalja u nastavku](#šta-uključuje-callcenter-paket-free).
 
 Neke liste i odgovori četbotova navode i druge besplatne pakete. Uvrstili smo samo ponude koje smo potvrdili na sajtu samog dobavljača. Stranice RingCentrala, na primer, prikazuju probni period od 14 dana i paket od $49, bez besplatne opcije.
 
@@ -91,7 +91,7 @@ Ove platforme Vam daju glasovnog agenta. Ostalo pravite sami: uputstva, zakaziva
 
 ## Da li je AI recepcioner otvorenog koda besplatan?
 
-Kod Vas ne košta ništa, a troškove rada plaćate sami. LobbyStack kod je pod MIT licencom, pa ga možete sami hostovati preko Docker Compose-a ili Railway šablona, bez plaćanja LobbyStacku. Instalacija na Vašem serveru nema ograničenja minuta iz LobbyStack paketa.
+Kod Vas ne košta ništa, a troškove rada plaćate sami. Digital Construct kod je pod MIT licencom, pa ga možete sami hostovati preko Docker Compose-a ili Railway šablona, bez plaćanja CallCenteru. Instalacija na Vašem serveru nema ograničenja minuta iz Digital Construct paketa.
 
 I dalje plaćate:
 
@@ -102,19 +102,19 @@ I dalje plaćate:
 
 Twilio i OpenAI obrađuju zvuk dok poziv traje, i kad sami hostujete. Samostalno hostovanje odgovara firmi koja ima tehnički potkovanu osobu u timu, ili agenciji koja želi da vodi recepcionere za svoje klijente. Stranica o [AI recepcioneru na sopstvenom serveru](/sr/solutions/self-hosted-ai-receptionist/) opisuje postavljanje, a naš spisak [usluga otvorenog koda za AI odgovaranje na pozive](/sr/blog/best-open-source-ai-phone-answering-services/) poredi druge projekte.
 
-## Šta uključuje LobbyStack paket Free?
+## Šta uključuje Digital Construct paket Free?
 
-LobbyStack paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana. Kartica nije potrebna. Tokom tih 14 dana broj odgovara na prave pozive, a preusmeravanja idu samo na mobilni broj koji ste potvrdili. Posle toga broj prestaje da se javlja ako ne izaberete Starter ili Pro, a recepcionera i dalje testirate u pregledaču. Sam paket ne ističe.
+Digital Construct paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana. Kartica nije potrebna. Tokom tih 14 dana broj odgovara na prave pozive, a preusmeravanja idu samo na mobilni broj koji ste potvrdili. Posle toga broj prestaje da se javlja ako ne izaberete Starter ili Pro, a recepcionera i dalje testirate u pregledaču. Sam paket ne ističe.
 
 Iskoristite 30 minuta da:
 
 - napišete pozdrav, pravila i način prebacivanja poziva običnim jezikom, pa čujete kako ih recepcioner sprovodi
 - učitate svoj sajt i česta pitanja (do 1 MB teksta na paketu Free) i postavite mu pitanja koja postavljaju Vaši klijenti
-- isprobate pozivaoca koji govori drugi jezik: LobbyStack govori više od 70 jezika preko OpenAI GPT-Live i odgovara na jeziku pozivaoca
+- isprobate pozivaoca koji govori drugi jezik: Digital Construct govori više od 70 jezika preko OpenAI GPT-Live i odgovara na jeziku pozivaoca
 
 Kad potrošite 30 minuta, probni pozivi staju do sledećeg meseca ili dok ne pređete na viši paket. Paket Free čuva istoriju poziva 30 dana.
 
-| LobbyStack paket | Cena mesečno | Uključeno | Posle toga |
+| Digital Construct paket | Cena mesečno | Uključeno | Posle toga |
 | --- | --- | --- | --- |
 | Free | $0 | 30 minuta razgovora mesečno, broj telefona besplatno 14 dana | Pozivi se preusmeravaju na Vaš broj za preusmeravanje do sledećeg meseca |
 | Starter | $30, ili $24 uz godišnje plaćanje | 150 minuta, jedan poslovni broj | $0.20 po minutu |
@@ -126,7 +126,7 @@ Nijedan paket nema naknadu za aktivaciju. Starter i Pro se javljaju na broj u SA
 
 Besplatna opcija prestaje da bude dovoljna kad ne može da primi pozive koje biste inače propustili. Obično o tome odlučuje jedno od četiri ograničenja:
 
-1. **Ne javlja se na Vaš pravi broj ili se javlja samo kratko.** Demo agenti, kao što je Goodcall demo, potvrđuju glas i pravila, ali ne pokrivaju Vašu liniju. LobbyStack Free je pokriva 14 dana.
+1. **Ne javlja se na Vaš pravi broj ili se javlja samo kratko.** Demo agenti, kao što je Goodcall demo, potvrđuju glas i pravila, ali ne pokrivaju Vašu liniju. Digital Construct Free je pokriva 14 dana.
 2. **Limit je manji od broja propuštenih poziva.** Petnaest minuta je dovoljno za oko pet poziva od po 3 minuta. Dvadeset pet poziva je manje od jednog dnevno.
 3. **Probni period ističe.** Probni period od 7 dana možda neće obuhvatiti Vaš najprometniji dan.
 4. **Treba Vam zakazivanje, prebacivanje ili SMS.** Proverite koji paket ih uključuje. Rosie paket od $49 šalje pozivaocu link za zakazivanje putem SMS-a umesto da zakaže termin u Vašem kalendaru, i ne prebacuje pozive. Obe funkcije počinju od njihovog paketa od $149.
@@ -142,27 +142,27 @@ Tabela pretpostavlja 60 poziva mesečno od po 3 minuta, odnosno 180 minuta. To t
 | Upfirst | Premium: 90 poziva | $59.95 |
 | HireJosie | Pro: 500 minuta | $49.00 |
 | AI-Receptionist.com | Essential: 75 minuta, plus 105 Booster minuta po $0.25 | $40.25 |
-| LobbyStack (naš) | Starter: 150 minuta, plus 30 po $0.20 | $36.00 |
+| Digital Construct (naš) | Starter: 150 minuta, plus 30 po $0.20 | $36.00 |
 
-Paketi se razlikuju i po načinu naplate i po sadržaju. Smith.ai i Upfirst naplaćuju po pozivu, pa Vas duži poziv ne košta više. Essential paket sajta AI-Receptionist.com ne navodi slanje SMS poruka. Pri većem obimu HireJosie je jeftiniji: njegov Pro paket košta $49 za 500 minuta, a LobbyStack Pro $100 za iste minute. Za plaćene pakete drugih dobavljača pogledajte [koliko košta AI recepcioner](/sr/blog/ai-receptionist-savings/).
+Paketi se razlikuju i po načinu naplate i po sadržaju. Smith.ai i Upfirst naplaćuju po pozivu, pa Vas duži poziv ne košta više. Essential paket sajta AI-Receptionist.com ne navodi slanje SMS poruka. Pri većem obimu HireJosie je jeftiniji: njegov Pro paket košta $49 za 500 minuta, a Digital Construct Pro $100 za iste minute. Za plaćene pakete drugih dobavljača pogledajte [koliko košta AI recepcioner](/sr/blog/ai-receptionist-savings/).
 
 ## Pitanja o besplatnim AI recepcionerima
 
 ### Postoji li besplatna AI usluga odgovaranja na pozive?
 
-Postoji, ali retko koja besplatno odgovara na prave pozive. U oktobru 2026. besplatan paket Smith.ai pokriva 25 pravih poziva mesečno, a HireJosie 15 minuta uz poseban broj. Većina drugih AI usluga nudi probni period od 7 do 30 dana. Neki besplatni paketi služe za probu u pregledaču i nemaju broj telefona. LobbyStack Free dodaje broj telefona na 14 dana.
+Postoji, ali retko koja besplatno odgovara na prave pozive. U oktobru 2026. besplatan paket Smith.ai pokriva 25 pravih poziva mesečno, a HireJosie 15 minuta uz poseban broj. Većina drugih AI usluga nudi probni period od 7 do 30 dana. Neki besplatni paketi služe za probu u pregledaču i nemaju broj telefona. Digital Construct Free dodaje broj telefona na 14 dana.
 
 ### Može li besplatan AI recepcioner da se javlja na moj poslovni broj?
 
-Neki mogu. Besplatni paketi Smith.ai i HireJosie primaju prave pozive, kao i probni periodi kod Upfirsta, ElevenLabs Receptiona i ModPhonea, dok traju. Zadržavate svoj broj i podesite kod operatera preusmeravanje poziva na broj AI recepcionera. LobbyStack Free 14 dana odgovara na prave pozive na broju telefona. Goodcall demo agent ne može da se javlja na telefonsku liniju.
+Neki mogu. Besplatni paketi Smith.ai i HireJosie primaju prave pozive, kao i probni periodi kod Upfirsta, ElevenLabs Receptiona i ModPhonea, dok traju. Zadržavate svoj broj i podesite kod operatera preusmeravanje poziva na broj AI recepcionera. Digital Construct Free 14 dana odgovara na prave pozive na broju telefona. Goodcall demo agent ne može da se javlja na telefonsku liniju.
 
 ### Da li besplatan AI recepcioner traži platnu karticu?
 
-Često ne traži. Besplatan paket HireJosie i probni periodi kod ModPhonea, Upfirsta, ElevenLabs Receptiona, CloudTalka, PhoneFlowa, AI-Receptionist.com i Rosie navode da kartica nije potrebna, a ni LobbyStack Free je ne traži. Smith.ai, RingCentral, Nextiva, Dialzara, My AI Front Desk i Zoom to nisu navodili na stranicama koje smo proverili.
+Često ne traži. Besplatan paket HireJosie i probni periodi kod ModPhonea, Upfirsta, ElevenLabs Receptiona, CloudTalka, PhoneFlowa, AI-Receptionist.com i Rosie navode da kartica nije potrebna, a ni Digital Construct Free je ne traži. Smith.ai, RingCentral, Nextiva, Dialzara, My AI Front Desk i Zoom to nisu navodili na stranicama koje smo proverili.
 
 ### Šta se dešava kad potrošite besplatne minute?
 
-Zavisi od dobavljača. Besplatan paket HireJosie prebacuje pozive na govornu poštu, probni period ElevenLabs Receptiona prestaje da odgovara, a LobbyStack Free zaustavlja probne pozive do sledećeg meseca. Smith.ai naplaćuje $3.00 za svaki poziv posle 25. Pre nego što se oslonite na besplatnu opciju, proverite da li se ona zaustavlja, naplaćuje ili Vas prebacuje na veći paket.
+Zavisi od dobavljača. Besplatan paket HireJosie prebacuje pozive na govornu poštu, probni period ElevenLabs Receptiona prestaje da odgovara, a Digital Construct Free zaustavlja probne pozive do sledećeg meseca. Smith.ai naplaćuje $3.00 za svaki poziv posle 25. Pre nego što se oslonite na besplatnu opciju, proverite da li se ona zaustavlja, naplaćuje ili Vas prebacuje na veći paket.
 
 ### Da li je besplatan AI recepcioner dovoljan za malu firmu?
 
@@ -172,4 +172,4 @@ Uglavnom samo za probu. Firma koja propusti pet poziva nedeljno propusti oko 22 
 
 Poslušajte glas i proverite pravila na besplatnom paketu, pa pokrenite probni period na pravim preusmerenim pozivima. Zatim izaberite paket koji pokriva pozive koje danas propuštate.
 
-LobbyStack paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Napišite pravila, učitajte sajt i pozovite recepcionera sa najtežim pitanjima. Kad zvuči kako treba, uz Starter broj nastavlja da se javlja za $30 mesečno i 150 minuta, bez naknade za aktivaciju. [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) ili uporedite [LobbyStack pakete](/sr/pricing/).
+Digital Construct paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Napišite pravila, učitajte sajt i pozovite recepcionera sa najtežim pitanjima. Kad zvuči kako treba, uz Starter broj nastavlja da se javlja za $30 mesečno i 150 minuta, bez naknade za aktivaciju. [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) ili uporedite [Digital Construct pakete](/sr/pricing/).

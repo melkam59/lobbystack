@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, staff, staffServiceAssignments, users, withBusinessTransaction } from "@lobbystack/db";
-import { createService, listCatalog } from "@lobbystack/domain";
+import { businesses, businessMemberships, createDatabaseClient, staff, staffServiceAssignments, users, withBusinessTransaction } from "@callcenter/db";
+import { createService, listCatalog } from "@callcenter/domain";
 
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const auth = createDatabaseClient("lobbystack_auth"), worker = createDatabaseClient("lobbystack_worker"), app = createDatabaseClient("lobbystack_app");
+const auth = createDatabaseClient("callcenter_auth"), worker = createDatabaseClient("callcenter_worker"), app = createDatabaseClient("callcenter_app");
 const userId = randomUUID(), businessId = randomUUID(), foreignBusinessId = randomUUID();
 try {
   await auth.db.insert(users).values({ id: userId, email: `${userId}@catalog.invalid`, normalizedEmail: `${userId}@catalog.invalid` });

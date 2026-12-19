@@ -19,8 +19,8 @@ vi.mock("./demos", () => ({ recordProspectDemoCallOutcome: vi.fn() }));
 vi.mock("./notifications", () => ({ releaseCallTexts: mocks.releaseCallTexts }));
 vi.mock("./numberTrials", () => ({ transferNumberRefusal: mocks.transferNumberRefusal }));
 // The call row read when a transfer goes through, and the job it queues.
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/db")>()),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, run: (tx: unknown) => unknown) => await run({ select: () => ({ from: () => ({ where: () => ({ limit: mocks.storedCarrierCall }) }) }) }),
   enqueueOutbox: mocks.enqueueOutbox,
 }));

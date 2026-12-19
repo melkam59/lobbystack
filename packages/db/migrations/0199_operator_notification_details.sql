@@ -30,11 +30,11 @@ AS $$
   FROM public.business_memberships m
   JOIN public.users u ON u.id = m.user_id
   LEFT JOIN public.operator_notification_preferences p ON p.business_id = m.business_id AND p.user_id = m.user_id
-  WHERE session_user = 'lobbystack_worker'
+  WHERE session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND m.business_id = target_business_id AND m.status = 'active'
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_operator_alert_recipients(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_operator_alert_recipients(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_operator_alert_recipients(uuid) TO callcenter_worker;

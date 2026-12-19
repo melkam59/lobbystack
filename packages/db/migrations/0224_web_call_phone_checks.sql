@@ -1,5 +1,5 @@
 -- On a website call the caller says or types the number to text, so nothing
--- shows it's theirs. Before LobbyStack records their yes to texts or texts
+-- shows it's theirs. Before Digital Construct Call Center records their yes to texts or texts
 -- that number, it sends a 4-digit code there and the caller reads it back.
 -- Each row is one code for one number on one call. The code itself is only
 -- ever stored hashed, and only once the worker sends it. visitor_id is the
@@ -35,6 +35,6 @@ CREATE POLICY web_call_phone_checks_tenant_isolation ON public.web_call_phone_ch
   USING (business_id = app.current_business_id() AND app.current_actor_type() IN ('system', 'worker'))
   WITH CHECK (business_id = app.current_business_id() AND app.current_actor_type() IN ('system', 'worker'));
 
-GRANT SELECT, INSERT, UPDATE ON public.web_call_phone_checks TO lobbystack_app;
-GRANT SELECT, INSERT, UPDATE ON public.web_call_phone_checks TO lobbystack_worker;
-GRANT SELECT ON public.web_call_phone_checks TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE ON public.web_call_phone_checks TO callcenter_app;
+GRANT SELECT, INSERT, UPDATE ON public.web_call_phone_checks TO callcenter_worker;
+GRANT SELECT ON public.web_call_phone_checks TO callcenter_readonly;

@@ -5,8 +5,8 @@ const mocks = vi.hoisted(() => ({
   withBusinessTransaction: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
 }));
 
@@ -19,7 +19,7 @@ vi.mock("./productEvents", () => ({ recordProductEvent: mocks.recordProductEvent
 
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { validateTelemetryEvent } from "@lobbystack/telemetry";
+import { validateTelemetryEvent } from "@callcenter/telemetry";
 
 import { indexDocumentText, refreshBusinessSnapshot, searchAgentKnowledge, searchKnowledgeEvidence } from "./knowledge";
 

@@ -5,9 +5,9 @@ import { join } from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@lobbystack/providers", async () => await import("../../../../../../packages/providers/src/index"));
+vi.mock("@callcenter/providers", async () => await import("../../../../../../packages/providers/src/index"));
 
-import { createStorageProvider } from "@lobbystack/providers";
+import { createStorageProvider } from "@callcenter/providers";
 import { GET, PUT } from "./route";
 
 let storagePath = "";
@@ -19,7 +19,7 @@ const previousEnvironment = {
 };
 
 beforeEach(async () => {
-  storagePath = await mkdtemp(join(tmpdir(), "lobbystack-admin-storage-"));
+  storagePath = await mkdtemp(join(tmpdir(), "callcenter-admin-storage-"));
   process.env.STORAGE_PROVIDER = "local";
   process.env.LOCAL_STORAGE_PATH = storagePath;
   process.env.LOCAL_STORAGE_SIGNING_SECRET = "route-test-signing-secret";
@@ -42,7 +42,7 @@ describe("local storage HTTP route", { concurrent: false }, () => {
     const upload = await storage.createUpload({ key: "business/knowledge/object/file.txt", contentType: "text/plain", length: body.byteLength, checksum });
     const uploadResponse = await PUT(new Request(upload.url, {
       method: "PUT",
-      headers: { "content-type": "text/plain", "x-lobbystack-checksum-sha256": checksum },
+      headers: { "content-type": "text/plain", "x-callcenter-checksum-sha256": checksum },
       body,
     }));
     expect(uploadResponse.status).toBe(204);
@@ -65,7 +65,7 @@ describe("local storage HTTP route", { concurrent: false }, () => {
     const upload = await storage.createUpload({ key: "business/knowledge/object/file.txt", contentType: "text/plain", length: 4, checksum: "invalid" });
     const checksumResponse = await PUT(new Request(upload.url, {
       method: "PUT",
-      headers: { "content-type": "text/plain", "x-lobbystack-checksum-sha256": "invalid" },
+      headers: { "content-type": "text/plain", "x-callcenter-checksum-sha256": "invalid" },
       body: "test",
     }));
     expect(checksumResponse.status).toBe(400);

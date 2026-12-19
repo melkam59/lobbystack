@@ -39,7 +39,7 @@ describe("branding route", () => {
     const unknown = await visit("https://other.portal.example.test/api/branding");
     expect(unknown.status).toBe(404);
     // A client's own copy of the proxy's header gets it the host brand on the host's domain, nothing more.
-    const forged = await visit("https://desk.example.test/api/branding", { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+    const forged = await visit("https://desk.example.test/api/branding", { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" });
     expect(await forged.json()).toEqual({ appName: "Acme Desk", logoUrl: "/api/branding/logo?v=abc" });
   });
 

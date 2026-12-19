@@ -207,22 +207,22 @@ const copyByLocale = {
   en: {
     heading: "Answering service by trade",
     intro:
-      "See how LobbyStack handles emergencies, bookings, and quotes for your kind of business.",
+      "See how Digital Construct handles emergencies, bookings, and quotes for your kind of business.",
   },
   fr: {
     heading: "Réponse téléphonique par métier",
     intro:
-      "Voyez comment LobbyStack traite les urgences, les rendez‑vous et les demandes de prix dans votre secteur.",
+      "Voyez comment Digital Construct traite les urgences, les rendez‑vous et les demandes de prix dans votre secteur.",
   },
   es: {
     heading: "Atención telefónica por sector",
     intro:
-      "Vea cómo LobbyStack gestiona emergencias, reservas y presupuestos en su tipo de negocio.",
+      "Vea cómo Digital Construct gestiona emergencias, reservas y presupuestos en su tipo de negocio.",
   },
   sr: {
     heading: "Odgovaranje na pozive po delatnostima",
     intro:
-      "Pogledajte kako LobbyStack rešava hitne slučajeve, zakazivanja i upite za ponude u Vašoj vrsti posla.",
+      "Pogledajte kako Digital Construct rešava hitne slučajeve, zakazivanja i upite za ponude u Vašoj vrsti posla.",
   },
 }
 

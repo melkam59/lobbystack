@@ -2,7 +2,7 @@ import type { AddressInfo } from "node:net";
 import type { Server } from "node:http";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSchemaReadiness, type SchemaStatus } from "@lobbystack/db";
+import { createSchemaReadiness, type SchemaStatus } from "@callcenter/db";
 
 import { applySchemaStatus, startHealthServer, type WorkerHealthState } from "./health";
 import { startingRoutes, waitForSchema } from "./schemaWait";

@@ -49,7 +49,7 @@ describe("selectWebsitePages", () => {
     expect(selectWebsitePages(pages, { locale: "en", limit: 2 })).toEqual(["https://x.com/pricing", "https://x.com/about"]);
   });
 
-  // A docs site like docs.lobbystack.com, where generated API reference pages outnumber the rest.
+  // A docs site like docs.callcenter.srv1912542.hstgr.cloud, where generated API reference pages outnumber the rest.
   const docsSite = [
     ...Array.from({ length: 30 }, (_, index) => `https://docs.x.com/api-reference/calls/operation-${index}`),
     "https://docs.x.com/changelog",

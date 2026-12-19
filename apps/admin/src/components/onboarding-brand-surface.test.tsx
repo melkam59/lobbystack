@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { OnboardingBrandSurface } from "./onboarding-brand-surface";
 
 const router = vi.hoisted(() => ({ replace: vi.fn(), prefetch: vi.fn() }));
-const branding = vi.hoisted(() => ({ appName: "LobbyStack", logoUrl: null as string | null, ready: true, setBranding: vi.fn() }));
+const branding = vi.hoisted(() => ({ appName: "Digital Construct Call Center", logoUrl: null as string | null, ready: true, setBranding: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("@/components/branding-provider", () => ({ useBranding: () => branding }));
@@ -58,7 +58,7 @@ describe("brand onboarding", () => {
   });
 
   it("keeps the default name when skipped", async () => {
-    const fetchMock = vi.fn(async () => Response.json({ appName: "LobbyStack", logoUrl: null }));
+    const fetchMock = vi.fn(async () => Response.json({ appName: "Digital Construct Call Center", logoUrl: null }));
     vi.stubGlobal("fetch", fetchMock);
     renderSurface({ askAppName: true, askLogo: true });
     await userEvent.click(screen.getByRole("button", { name: "brand.skip" }));

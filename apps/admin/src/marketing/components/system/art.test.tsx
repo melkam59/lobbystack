@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { intlLocale, partnerTierCatalog, partnerTierSlugs } from "@lobbystack/shared"
+import { intlLocale, partnerTierCatalog, partnerTierSlugs } from "@callcenter/shared"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 

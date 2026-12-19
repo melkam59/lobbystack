@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { isUuid } from "@lobbystack/shared";
+import { isUuid } from "@callcenter/shared";
 
-import { revokeOAuthGrant } from "@lobbystack/domain";
+import { revokeOAuthGrant } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

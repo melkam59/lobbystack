@@ -2,7 +2,7 @@ import { expect, type Page, type TestInfo } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { desc, eq } from "drizzle-orm";
 
-import { createDatabaseClient, outboxMessages, users } from "@lobbystack/db";
+import { createDatabaseClient, outboxMessages, users } from "@callcenter/db";
 
 /** Gives the page its own client IP for auth rate limits and returns it for API requests. */
 export async function isolateAuthRateLimit(page: Page, email: string, testInfo: Pick<TestInfo, "parallelIndex" | "repeatEachIndex" | "retry" | "workerIndex">): Promise<string> {
@@ -29,7 +29,7 @@ export async function completeSignupEmailVerification(page: Page, email: string,
   }, { email, password });
   expect(unverifiedSignIn).toEqual({ status: 403, code: "EMAIL_NOT_VERIFIED" });
 
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   let code: string | undefined;
   let userId: string | undefined;
   try {

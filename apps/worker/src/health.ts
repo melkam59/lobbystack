@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 
-import type { SchemaStatus } from "@lobbystack/db";
+import type { SchemaStatus } from "@callcenter/db";
 
 export type WorkerHealthState = {
   ready: boolean;

@@ -177,8 +177,8 @@ for (const routeCase of routes) for (const viewport of viewports) for (const loc
         await request.fulfill({
           contentType: "application/javascript",
           body: routeCase.interaction?.startsWith("auth-") && routeCase.interaction !== "auth-challenge-missing"
-            ? "window.turnstile={ready:function(callback){callback()},render:function(element,options){setTimeout(function(){options.callback('parity-fixture-token')},0);return 'parity-widget'},remove:function(){},reset:function(){},execute:function(){}};setTimeout(function(){window.__lobbystackTurnstileLoaded&&window.__lobbystackTurnstileLoaded()},0);"
-            : "window.turnstile={ready:function(callback){callback()},render:function(){return 'parity-widget'},remove:function(){},reset:function(){},execute:function(){}};setTimeout(function(){window.__lobbystackTurnstileLoaded&&window.__lobbystackTurnstileLoaded()},0);",
+            ? "window.turnstile={ready:function(callback){callback()},render:function(element,options){setTimeout(function(){options.callback('parity-fixture-token')},0);return 'parity-widget'},remove:function(){},reset:function(){},execute:function(){}};setTimeout(function(){window.__callcenterTurnstileLoaded&&window.__callcenterTurnstileLoaded()},0);"
+            : "window.turnstile={ready:function(callback){callback()},render:function(){return 'parity-widget'},remove:function(){},reset:function(){},execute:function(){}};setTimeout(function(){window.__callcenterTurnstileLoaded&&window.__callcenterTurnstileLoaded()},0);",
         });
       });
     }
@@ -348,7 +348,7 @@ for (const routeCase of routes) for (const viewport of viewports) for (const loc
       const originalAnimationFrame = window.requestAnimationFrame.bind(window);
       window.requestAnimationFrame = callback => originalAnimationFrame(() => callback(0));
     });
-    await page.addInitScript(({ locale, theme }) => { localStorage.setItem("lobbystack.locale", locale); localStorage.setItem("theme", theme); document.documentElement?.classList.toggle("dark", theme === "dark"); }, { locale, theme });
+    await page.addInitScript(({ locale, theme }) => { localStorage.setItem("callcenter.locale", locale); localStorage.setItem("theme", theme); document.documentElement?.classList.toggle("dark", theme === "dark"); }, { locale, theme });
     if (login) {
       const loginUrl = new URL(paritySide === "reference" ? "/login" : `/${locale}/login`, baseURL!);
       await page.goto(loginUrl.toString(), { waitUntil: "domcontentloaded" });
@@ -364,7 +364,7 @@ for (const routeCase of routes) for (const viewport of viewports) for (const loc
     await page.addStyleTag({ content: "*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;caret-color:transparent!important}" });
     const expectedPath = (paritySide === "port" ? routeCase.portExpectedPath : undefined) ?? routeCase.expectedPath ?? routeCase.path;
     await expect.poll(() => new URL(page.url()).pathname, { message: `The fixture must render the requested route or its documented redirect: ${routePath}` }).toBe(new URL(pathForSide(expectedPath), baseURL!).pathname);
-    await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale")), { message: "Rendered fixture locale must match the matrix case; use a separate persisted user per locale." }).toBe(locale);
+    await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale")), { message: "Rendered fixture locale must match the matrix case; use a separate persisted user per locale." }).toBe(locale);
     await expect.poll(() => page.locator("html").evaluate((element) => element.classList.contains("dark"))).toBe((routeCase.forcedTheme ?? theme) === "dark");
     if (routeCase.interaction?.startsWith("auth-")) {
       const auth = JSON.parse(readFileSync(fileURLToPath(new URL(`../public/locales/${locale}/auth.json`, import.meta.url)), "utf8"));

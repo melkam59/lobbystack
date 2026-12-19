@@ -1,4 +1,4 @@
-import { normalizeRuntimeLocale, type RuntimeLocale } from "@lobbystack/shared";
+import { normalizeRuntimeLocale, type RuntimeLocale } from "@callcenter/shared";
 
 export type ConversationSessionSummary =
   | { kind: "message_taking"; summary?: string }

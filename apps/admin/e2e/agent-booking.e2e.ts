@@ -1,8 +1,8 @@
 import { createHash, randomUUID } from "node:crypto";
 import { test, expect, type Browser } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
-import { agents, appointments, billingAccounts, businessHours, businesses, createDatabaseClient, inboxItems, outboxMessages, services, staff, users, widgetKeys, type Database, defaultAgentIdOf } from "@lobbystack/db";
-import { createBusiness, refreshBusinessSnapshot } from "@lobbystack/domain";
+import { agents, appointments, billingAccounts, businessHours, businesses, createDatabaseClient, inboxItems, outboxMessages, services, staff, users, widgetKeys, type Database, defaultAgentIdOf } from "@callcenter/db";
+import { createBusiness, refreshBusinessSnapshot } from "@callcenter/domain";
 import { startWidgetProvider } from "./fixtures/widget-provider";
 import english from "../public/locales/en/widget.json" with { type: "json" };
 
@@ -55,7 +55,7 @@ test("a new business books through the website chat agent", async ({ browser }) 
   test.skip(process.env.WIDGET_E2E !== "1", "Requires the isolated local AI endpoint; never run against live provider keys.");
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("Disposable E2E database required.");
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   const { userId, businessId, key } = await seedBusiness(database.db, "instant");
   const chat = await openChat(browser, key);
   try {
@@ -86,7 +86,7 @@ test("request mode passes the appointment to the team instead of booking", async
   test.skip(process.env.WIDGET_E2E !== "1", "Requires the isolated local AI endpoint; never run against live provider keys.");
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("Disposable E2E database required.");
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   const { userId, businessId, key } = await seedBusiness(database.db, "request");
   const chat = await openChat(browser, key);
   try {

@@ -133,7 +133,7 @@ describe("landing cookie consent helpers", () => {
 
   it("ignores blocked browser storage when clearing PostHog storage", () => {
     const blockedWindow = {
-      location: { hostname: "lobbystack.com" },
+      location: { hostname: "callcenter.srv1912542.hstgr.cloud" },
     }
 
     Object.defineProperties(blockedWindow, {

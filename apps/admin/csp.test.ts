@@ -12,7 +12,7 @@ it("allows recording fetch and playback in both emitted policies", async () => {
   vi.stubEnv("S3_BUCKET", "recordings");
   vi.stubEnv("S3_ENDPOINT", "https://t3.storageapi.dev");
   vi.stubEnv("S3_FORCE_PATH_STYLE", "false");
-  vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://ts.lobbystack.com");
+  vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://ts.callcenter.srv1912542.hstgr.cloud");
   vi.stubEnv("APP_BASE_URL", "https://dashboard.example");
   const headers = await nextConfig.headers!();
   const policies = [
@@ -22,7 +22,7 @@ it("allows recording fetch and playback in both emitted policies", async () => {
   for (const policy of policies) {
     expect(policy).toBeTruthy();
     for (const directive of ["script-src", "connect-src"]) {
-      expect(policy?.split(";").find(value => value.trim().startsWith(directive))?.split(" ")).toContain("https://ts.lobbystack.com");
+      expect(policy?.split(";").find(value => value.trim().startsWith(directive))?.split(" ")).toContain("https://ts.callcenter.srv1912542.hstgr.cloud");
     }
     for (const directive of ["connect-src", "media-src"]) {
       expect(policy?.split(";").find(value => value.trim().startsWith(directive))?.split(" ")).toContain("https://recordings.t3.storageapi.dev");
@@ -55,14 +55,14 @@ describe("recordingStorageSource", () => {
 
 describe("posthogSources", () => {
   it("allows the configured PostHog proxy alongside PostHog's own hosts", () => {
-    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "https://ts.lobbystack.com" })).toEqual([
-      "https://ts.lobbystack.com",
+    expect(posthogSources({ NEXT_PUBLIC_POSTHOG_HOST: "https://ts.callcenter.srv1912542.hstgr.cloud" })).toEqual([
+      "https://ts.callcenter.srv1912542.hstgr.cloud",
       "https://*.posthog.com",
     ]);
   });
 
   it("allows the SDK's default proxy when no host is configured", () => {
-    expect(posthogSources({})).toEqual(["https://ts.lobbystack.com", "https://*.posthog.com"]);
+    expect(posthogSources({})).toEqual(["https://ts.callcenter.srv1912542.hstgr.cloud", "https://*.posthog.com"]);
   });
 
   it("falls back to PostHog hosts for malformed values", () => {

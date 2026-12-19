@@ -7,7 +7,7 @@ export default defineConfig({
   out: "./migrations/generated",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? "postgres://lobbystack_app:lobbystack@127.0.0.1:5432/lobbystack",
+    url: process.env.DATABASE_URL ?? "postgres://callcenter_app:callcenter@127.0.0.1:5432/callcenter",
   },
   strict: true,
   verbose: true,

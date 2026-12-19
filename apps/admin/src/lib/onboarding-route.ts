@@ -1,8 +1,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { getActiveOnboardingState, resolveOnboardingRoute, type OnboardingStage, type OnboardingState } from "@lobbystack/domain";
-import { ONBOARDING_READING_ROUTE } from "@lobbystack/shared";
+import { getActiveOnboardingState, resolveOnboardingRoute, type OnboardingStage, type OnboardingState } from "@callcenter/domain";
+import { ONBOARDING_READING_ROUTE } from "@callcenter/shared";
 
 import { getAppDatabase } from "./api-helpers";
 import { getSession } from "./auth";

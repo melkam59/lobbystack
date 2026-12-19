@@ -1,6 +1,6 @@
 # Respond to critical alerts
 
-Configure these conditions in your OTLP backend or infrastructure monitoring system. LobbyStack does not include a monitoring service.
+Configure these conditions in your OTLP backend or infrastructure monitoring system. Digital Construct Call Center does not include a monitoring service.
 
 ## ReplacementOutboxDeadLettered
 
@@ -14,11 +14,11 @@ The worker reports BullMQ `worker.error` events and a stopped outbox dispatcher 
 
 ## ReplacementOutboxDispatcherUnavailable
 
-At least three PostgreSQL polling attempts failed within five minutes. Check the dispatcher database URL, `lobbystack_dispatcher` role, PostgreSQL readiness, connection limits, and network status. Pending durable work remains in PostgreSQL and should resume automatically after recovery.
+At least three PostgreSQL polling attempts failed within five minutes. Check the dispatcher database URL, `callcenter_dispatcher` role, PostgreSQL readiness, connection limits, and network status. Pending durable work remains in PostgreSQL and should resume automatically after recovery.
 
 ## TrialNumberEarlyText
 
-A free trial number got a text within 30 minutes of its claim. A PostHog destination named "Post to Discord on trial number early text" posts each `ops.trial_number_early_text` event to the same Discord channel as the error tracking alerts, with the business ID, the minutes since the claim and the sender kind. A short code or an alphanumeric sender minutes after the claim points to a number claimed to receive another service's verification code. Look up the business by its ID and decide whether to release the number yourself: LobbyStack doesn't release it.
+A free trial number got a text within 30 minutes of its claim. A PostHog destination named "Post to Discord on trial number early text" posts each `ops.trial_number_early_text` event to the same Discord channel as the error tracking alerts, with the business ID, the minutes since the claim and the sender kind. A short code or an alphanumeric sender minutes after the claim points to a number claimed to receive another service's verification code. Look up the business by its ID and decide whether to release the number yourself: Digital Construct Call Center doesn't release it.
 
 ## Test each alert
 

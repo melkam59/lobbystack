@@ -1,8 +1,8 @@
-import { demoSnapshot, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, type BusinessContextSnapshot } from "@callcenter/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { z } from "zod";
 
-vi.mock("@lobbystack/domain", async () => ({
+vi.mock("@callcenter/domain", async () => ({
   countKnowledgeTokens: (await import("../../domain/src/knowledgeRanking")).countKnowledgeTokens,
   KNOWLEDGE_SEARCH_TOKEN_BUDGET: 3000,
   knowledgeQueryTerms: (await import("../../domain/src/knowledgeRanking")).knowledgeQueryTerms,
@@ -15,7 +15,7 @@ vi.mock("@lobbystack/domain", async () => ({
   recordTextConsentForCaller: vi.fn(async () => "subscribed"),
 }));
 
-import { cancelForCaller, getSmsConsentOnFile, recordTextConsentForCaller, verifyCallerChangeCode, verifyCallerForChange } from "@lobbystack/domain";
+import { cancelForCaller, getSmsConsentOnFile, recordTextConsentForCaller, verifyCallerChangeCode, verifyCallerForChange } from "@callcenter/domain";
 import { createAgentTools, type AgentChannel } from "./tools";
 
 type Execute = (input: object, options: object) => Promise<Record<string, unknown>>;

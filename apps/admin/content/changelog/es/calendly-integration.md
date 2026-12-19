@@ -9,6 +9,6 @@ category: "Producto"
 
 Ya puede conectar Calendly desde **Integraciones**. Elija un tipo de evento y cada cita que reserve su recepcionista de IA aparecerá en Calendly como una reserva de ese tipo. Sus otros eventos de Calendly, y los calendarios que Calendly revisa, bloquean esos horarios para quienes llaman.
 
-Los cambios que haga en Calendly vuelven a LobbyStack. Si cancela una reserva allí, LobbyStack cancela la cita. Si mueve una, LobbyStack mueve la cita y su recordatorio. Recibe una alerta en ambos casos, y usted comunica la nueva hora a quien llama.
+Los cambios que haga en Calendly vuelven a Digital Construct. Si cancela una reserva allí, Digital Construct cancela la cita. Si mueve una, Digital Construct mueve la cita y su recordatorio. Recibe una alerta en ambos casos, y usted comunica la nueva hora a quien llama.
 
-Calendly exige un plan de pago, Standard o superior, y limita las reservas de otras aplicaciones a 100 por día por usuario por debajo de Enterprise. Recibe el nombre de quien llama y una dirección sustituta, así que no le escribe. Para conectar su cuenta, empiece por la [guía de integraciones](https://docs.lobbystack.com/es/integrations/overview).
+Calendly exige un plan de pago, Standard o superior, y limita las reservas de otras aplicaciones a 100 por día por usuario por debajo de Enterprise. Recibe el nombre de quien llama y una dirección sustituta, así que no le escribe. Para conectar su cuenta, empiece por la [guía de integraciones](https://docs.callcenter.srv1912542.hstgr.cloud/es/integrations/overview).

@@ -11,7 +11,7 @@ import commonEn from "../../public/locales/en/common.json";
 import en from "../../public/locales/en/dashboard.json";
 import knowledgeEn from "../../public/locales/en/knowledge.json";
 import settingsEn from "../../public/locales/en/settings.json";
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 import { ALL_CAPABILITIES, BusinessCapabilitiesProvider } from "./business-capabilities-provider";
 import { LiveOverviewSurface } from "./live-overview-surface";
 import { UpgradePlanDialogProvider } from "./upgrade-plan-dialog-context";

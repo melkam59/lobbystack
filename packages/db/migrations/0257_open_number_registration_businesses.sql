@@ -11,9 +11,9 @@ AS $$
   SELECT DISTINCT r.business_id
   FROM public.number_registrations r
   WHERE r.status IN ('submitting', 'in_review')
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_open_number_registration_businesses() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_open_number_registration_businesses() TO lobbystack_dispatcher;
+GRANT EXECUTE ON FUNCTION app.list_open_number_registration_businesses() TO callcenter_dispatcher;

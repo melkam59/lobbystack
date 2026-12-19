@@ -52,7 +52,7 @@ export function signInFailureIsExpected(status: number): boolean {
 }
 
 export function buildConfig(source: NodeJS.ProcessEnv = process.env): SmokeConfig {
-  const adminBaseUrl = trimTrailingSlash(source.ADMIN_BASE_URL ?? "https://app.lobbystack.com");
+  const adminBaseUrl = trimTrailingSlash(source.ADMIN_BASE_URL ?? "https://app.callcenter.srv1912542.hstgr.cloud");
   const workerBaseUrl = source.WORKER_BASE_URL ? trimTrailingSlash(source.WORKER_BASE_URL) : undefined;
   return {
     adminBaseUrl,

@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), read: vi.fn(), skip: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/stripe-connect", () => ({ withStripeConnect: (domain: object) => ({ ...domain, stripeConnect: "stripe" }) }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerSetupGuide: fixture.read, setPartnerSetupStepsSkipped: fixture.skip }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerSetupGuide: fixture.read, setPartnerSetupStepsSkipped: fixture.skip }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET, PATCH } from "./route";
@@ -41,7 +41,7 @@ it("passes the steps and the choice to the partner operation, which checks them"
 });
 
 it("acts only on the host's partner on a partner's host, and passes the domain's refusals through", async () => {
-  const headers = { "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "https://other.portal.example.test" };
+  const headers = { "x-callcenter-brand": `partner:${otherPartnerId}`, "x-callcenter-brand-origin": "https://other.portal.example.test" };
   expect((await GET(new Request(`http://localhost:3000/api/partner/setup?partnerId=${partnerId}`, { headers }))).status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   expect((await patch({ stepIds: ["brand"], skipped: true }, "")).status).toBe(400);

@@ -1,4 +1,4 @@
-import { isUuid, type ApiOperationId } from "@lobbystack/shared";
+import { isUuid, type ApiOperationId } from "@callcenter/shared";
 
 import type { Client } from "./client";
 import type { Connection } from "./config";

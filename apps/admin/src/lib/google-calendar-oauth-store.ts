@@ -1,5 +1,5 @@
 import { and, eq, gt } from "drizzle-orm";
-import { verifications } from "@lobbystack/db";
+import { verifications } from "@callcenter/db";
 import { getAuthDatabase } from "./auth";
 import { calendarOAuthStateDigest, verifyCalendarOAuthState, type CalendarOAuthProvider } from "./google-calendar-oauth";
 

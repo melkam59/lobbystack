@@ -29,7 +29,7 @@ AS $$
   )
 $$;
 REVOKE ALL ON FUNCTION app.partner_key_has_scope(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_key_has_scope(uuid, text) TO lobbystack_app, lobbystack_worker, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.partner_key_has_scope(uuid, text) TO callcenter_app, callcenter_worker, callcenter_readonly;
 
 -- A demo a key made keeps the key's id for good, since the column has no
 -- foreign key, so the demo outlives its partner, whose deletion sets
@@ -60,4 +60,4 @@ BEGIN
   RETURN deleted;
 END $$;
 REVOKE ALL ON FUNCTION app.prune_partner_api_idempotency_keys(timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.prune_partner_api_idempotency_keys(timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.prune_partner_api_idempotency_keys(timestamptz) TO callcenter_worker;

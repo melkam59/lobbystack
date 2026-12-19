@@ -109,8 +109,8 @@ import {
   type DomainContext,
   type WebhookEndpointDetail,
   type WebhookManager,
-} from "@lobbystack/domain";
-import { SecretBox } from "@lobbystack/providers";
+} from "@callcenter/domain";
+import { SecretBox } from "@callcenter/providers";
 import {
   apiAppointmentCreateSchema,
   apiAppointmentRescheduleSchema,
@@ -161,7 +161,7 @@ import {
   type ApiKeyScope,
   type ApiOperationId,
   type WebhookEventType,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { getAuthDatabase } from "../auth";
 import { getDatabase } from "../databases";
@@ -169,12 +169,12 @@ import { createDomainContext, createWorkerDomainContext } from "../domain-contex
 import { enforceFixedWindow, fixedWindowLimit } from "../fixed-window-limit";
 import { calendarSigningConfigured, createCalendarConnectLink } from "../google-calendar-oauth";
 import { calendarProvider, calendarProviderConfigured } from "../calendar-providers";
-import { calendarProviderLabel } from "@lobbystack/providers/calendar";
+import { calendarProviderLabel } from "@callcenter/providers/calendar";
 import { partnerNumberSearch } from "../partner-numbers";
 import { checkPhoneNumberSearchLimit } from "../phone-number-search-limit";
 import { getStorageProvider } from "../storage";
 import { withStripeConnect } from "../stripe-connect";
-import { guardedNumberSearch } from "@lobbystack/providers/telephony/registry";
+import { guardedNumberSearch } from "@callcenter/providers/telephony/registry";
 import { getNumberClaimTokenSecret, getTelephony, numbersConfigured } from "../telephony";
 import { hasVerifiedPhone } from "../verified-phone";
 import { data, handleApiRequest, pageQuery, queryParam, readApiBody, uuidParam, type ApiCredential, type ApiResult, type HandlerInputFor, type McpCredential } from "./http";
@@ -433,7 +433,7 @@ export const v1Operations = {
       // The address got an email moments ago. Answer as if sent, as sign-up and password reset do.
       return { body: data(invitation) };
     }
-    return { body: data(await inviteUserForApi({ auth: getAuthDatabase().db, app: getDatabase("lobbystack_app").db }, { key: credential, idempotencyKey, body, appBaseUrl })) };
+    return { body: data(await inviteUserForApi({ auth: getAuthDatabase().db, app: getDatabase("callcenter_app").db }, { key: credential, idempotencyKey, body, appBaseUrl })) };
   }),
   // A partner's group holds every business of the partner, so its keys list them all.
   listBusinesses: operation("listBusinesses", async ({ request, context, credential }) => ({ body: await listBusinessesForApi(context, { groupId: credential.group, ...pageQuery(request) }) })),

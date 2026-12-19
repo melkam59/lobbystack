@@ -8,14 +8,14 @@ vi.mock("better-auth/adapters/drizzle", async () => {
   return { drizzleAdapter: () => memoryAdapter(store.tables) };
 });
 vi.mock("./databases", () => ({ getDatabase: (role: string) => ({ db: {}, role }) }));
-vi.mock("@lobbystack/db", async importOriginal => ({ ...await importOriginal<typeof import("@lobbystack/db")>(), assertDatabaseRole: async () => undefined }));
+vi.mock("@callcenter/db", async importOriginal => ({ ...await importOriginal<typeof import("@callcenter/db")>(), assertDatabaseRole: async () => undefined }));
 
 const base = "http://localhost:3000";
 const page = "/fr/signup?returnTo=%2Fagent&source=calculator";
 // What the proxy sets on the host's domain, and on a partner's subdomain.
-const hostBrand = { "x-lobbystack-brand": "host" };
+const hostBrand = { "x-callcenter-brand": "host" };
 const partnerOrigin = "http://acme.partners.localhost:3000";
-const partnerBrand = { host: "acme.partners.localhost:3000", "x-lobbystack-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-lobbystack-brand-origin": partnerOrigin };
+const partnerBrand = { host: "acme.partners.localhost:3000", "x-callcenter-brand": "partner:7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11", "x-callcenter-brand-origin": partnerOrigin };
 // Better Auth keeps rate limits in one process-wide map, so each request gets its own client.
 let client = 0;
 const clientHeaders = (brand: Record<string, string> = hostBrand) => ({ "content-type": "application/json", "x-real-ip": `198.51.100.${++client}`, ...brand });

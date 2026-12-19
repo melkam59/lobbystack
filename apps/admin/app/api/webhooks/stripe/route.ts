@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { recordStripeConnectEvent } from "@lobbystack/domain";
-import type { StripeConnectEvent } from "@lobbystack/providers/stripe/stripeConnect";
+import { recordStripeConnectEvent } from "@callcenter/domain";
+import type { StripeConnectEvent } from "@callcenter/providers/stripe/stripeConnect";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { getStripeConnect } from "@/lib/stripe-connect";
 

@@ -4,7 +4,7 @@ seoTitle: "Attorney answering service: 2026 law firm prices"
 description: "Compare each answering service for lawyers and law firms in 2026, live and AI, with attorney answering service prices checked in December, intake and Clio sync."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/law-firm-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "law-firm-answering-service"
 
 An answering service for lawyers answers your firm's calls, takes new-client intake and gets urgent matters to an attorney. For 40 five-minute calls a month, a live attorney answering service with published prices costs $349 to $740, and an AI receptionist costs $39.95 to $95, as of December 7, 2026. Answering Legal, LEX Reception and Lexidesk quote on request, and Veza Reception starts at $200 a month for 100 minutes.
 
-LobbyStack publishes this guide and sells an AI receptionist. It appears in the AI section, which also lists what it can't do for a firm, such as syncing with Clio or running a conflict check.
+Digital Construct publishes this guide and sells an AI receptionist. It appears in the AI section, which also lists what it can't do for a firm, such as syncing with Clio or running a conflict check.
 
 **Prices checked December 7, 2026.** We read every price on the vendor's own site, in US dollars before tax. This guide compares services. It isn't legal advice, so check your state's professional conduct rules with your bar.
 
@@ -44,7 +44,7 @@ The best answering service for attorneys depends on who should take a new client
 - **Lexidesk, best AI built only for law firms:** AI phone and chat intake with native Clio and Lawmatics links. Price on request.
 - **Smith.ai AI Receptionist, best AI with live receptionists behind it:** $50 a month for 25 calls, a 30-day money-back guarantee and escalation to live agents.
 - **Upfirst, best low per-call AI price:** $24.95 a month for 30 calls, with Clio scheduling.
-- **LobbyStack (ours), best low-cost AI for overflow and after-hours calls:** $30 a month for 150 minutes, consultation booking in Google Calendar, Cal.com or Calendly and answers in 70+ languages, with no practice-software sync.
+- **Digital Construct (ours), best low-cost AI for overflow and after-hours calls:** $30 a month for 150 minutes, consultation booking in Google Calendar, Cal.com or Calendly and answers in 70+ languages, with no practice-software sync.
 
 ## How do law firm answering services compare?
 
@@ -65,7 +65,7 @@ The table covers eight live services and four AI ones. They bill per minute, per
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, with live escalation | $50/mo for 25 calls | Per call | $95 | $212.50 |
 | [Lexidesk](https://lexidesk.ai/pricing) | AI, legal | Price on request | Flat monthly fee by volume | On request | On request |
 | [Upfirst](https://upfirst.ai/pricing) | AI | $24.95/mo for 30 calls | Per call | $39.95 | $69.95 |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | $40 | $100 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | $40 | $100 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -107,7 +107,7 @@ Abby Connect sells human and AI receptionists on one plan: $164 for 50 Abby Minu
 
 ## Is there an AI answering service for law firms?
 
-Yes. Lexidesk builds AI intake only for law firms. Smith.ai, Abby Connect and Upfirst offer AI receptionists with legal pages and Clio links. LobbyStack answers, takes intake details and books consultations, without a link to practice software. None of the AI pages we read mention conflict checks.
+Yes. Lexidesk builds AI intake only for law firms. Smith.ai, Abby Connect and Upfirst offer AI receptionists with legal pages and Clio links. Digital Construct answers, takes intake details and books consultations, without a link to practice software. None of the AI pages we read mention conflict checks.
 
 ### Smith.ai AI Receptionist: best AI with live receptionists behind it
 
@@ -121,9 +121,9 @@ Lexidesk's AI agent answers phone calls and website chat 24/7, qualifies callers
 
 Upfirst bills per call: $24.95 a month for 30 calls, $59.95 for 90, $159.95 for 300 and $299 for 600 ([pricing page](https://upfirst.ai/pricing)). Spam and calls under 15 seconds don't count. Its [law firm page](https://upfirst.ai/industries/law-firms) says the AI handles legal intake and schedules consultations, connects to Clio for scheduling, and reaches MyCase, Lawmatics and Clio Grow through Zapier. It supports 35+ languages, Spanish included, and offers a free trial of 14 days or 100 calls, whichever comes first, with no card.
 
-### LobbyStack (ours): best low-cost AI for overflow and after-hours calls
+### Digital Construct (ours): best low-cost AI for overflow and after-hours calls
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds.
 
 It answers every call or only overflow and after-hours calls, on a number in the US, Canada, Puerto Rico, the UK, Australia or New Zealand, or on your existing number through call forwarding. It asks the intake questions you write, takes messages and books consultations into Google Calendar, Cal.com or Calendly. When the caller agrees, it texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers. It transfers urgent calls, such as an arrest or a hearing tomorrow, to your transfer number. The receptionist speaks 70+ languages on OpenAI GPT-Live, Spanish included. The dashboard keeps a summary, transcript and recording of every call, and you get an email alert when it takes a message.
 
@@ -146,18 +146,18 @@ Each line shows the cheapest option for 40 calls (200 minutes), then for 100 cal
 - **Abby Connect:** $599 for 200 minutes with people; $1,380 for 500. If the AI takes every call, 200 minutes use 100 Abby Minutes, which fits the $329 plan.
 - **Ruby:** $740 for 200 minutes; $1,770 for 500
 - **Upfirst:** $24.95 + 10 x $1.50 = $39.95; $59.95 + 10 x $1.00 = $69.95
-- **LobbyStack (ours):** $30 + 50 x $0.20 = $40; $100 on Starter ($30 + 350 x $0.20) or on Pro
+- **Digital Construct (ours):** $30 + 50 x $0.20 = $40; $100 on Starter ($30 + 350 x $0.20) or on Pro
 - **Smith.ai AI Receptionist:** Basic, $50 + 15 x $3.00 = $95; Pro, $150 + 25 x $2.50 = $212.50
 
 ### Fees that change the bill
 
 Smith.ai's live add-ons are per call, so conflict checks, extended intake and booking grow with volume. Alert charges $75 or $100 per retainer and warns of possible setup fees and add-ons. Ruby bills after-call notes as call time. Abby Connect doesn't publish a dollar overage rate, so ask for it in writing before a busy month. Answering Legal, LEX Reception and Lexidesk set prices by quote.
 
-LobbyStack has no setup fee on any plan. On Starter and Pro, you can set a monthly overage spending cap. Once spending reaches it, new calls get a busy signal.
+Digital Construct has no setup fee on any plan. On Starter and Pro, you can set a monthly overage spending cap. Once spending reaches it, new calls get a busy signal.
 
 ## Which answering services sync with Clio, MyCase and Lawmatics?
 
-Most live services here name all three. LEX Reception, PATLive, Abby Connect, Ruby and Smith.ai's live service list Clio, MyCase and Lawmatics, and Answering Legal lists Clio Grow, MyCase and Lawmatics. Among AI options, Lexidesk links to Clio and Lawmatics, Smith.ai's AI to Clio, MyCase and Lawmatics, and Upfirst to Clio. LobbyStack connects to none of them.
+Most live services here name all three. LEX Reception, PATLive, Abby Connect, Ruby and Smith.ai's live service list Clio, MyCase and Lawmatics, and Answering Legal lists Clio Grow, MyCase and Lawmatics. Among AI options, Lexidesk links to Clio and Lawmatics, Smith.ai's AI to Clio, MyCase and Lawmatics, and Upfirst to Clio. Digital Construct connects to none of them.
 
 | Service | Clio | MyCase | Lawmatics | Notes |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@ Most live services here name all three. LEX Reception, PATLive, Abby Connect, Ru
 | Smith.ai AI Receptionist | Clio Grow and Clio Manage | Yes | Yes | Smith.ai's integration pages name the AI Receptionist, checked December 7, 2026 |
 | Lexidesk | Clio Grow and Clio Manage | Not named | Native | Also HubSpot and HighLevel |
 | Upfirst | Direct, for scheduling | Zapier or a custom action | Through Zapier | Custom actions for other tools; plan not stated |
-| LobbyStack (ours) | No | No | No | Signed webhooks for 6 events and a REST API |
+| Digital Construct (ours) | No | No | No | Signed webhooks for 6 events and a REST API |
 
 A listed integration can mean a native link, a Zapier recipe or a receptionist typing into your software, and several of these pages don't say which. During the trial, ask each finalist to create a test lead in your system and check what arrives.
 
@@ -189,7 +189,7 @@ In practice, that points to a short first call:
 3. Have the receptionist say it can't give legal advice and that an attorney will follow up.
 4. If the service records calls, add a recording notice to the greeting where your state requires one.
 
-Then ask each finalist, in writing, who can see your call records and how long it keeps them. Smith.ai's legal page says it doesn't share your lead or client information with other customers, and Abby Connect and Veza say they train receptionists on confidentiality. LobbyStack saves a summary, transcript and recording of every call in your dashboard, and it makes no compliance certification claim. Its code is MIT-licensed, so you can self-host it and keep stored call records on your own servers. The phone carrier and OpenAI's voice model still process the audio while a call is live.
+Then ask each finalist, in writing, who can see your call records and how long it keeps them. Smith.ai's legal page says it doesn't share your lead or client information with other customers, and Abby Connect and Veza say they train receptionists on confidentiality. Digital Construct saves a summary, transcript and recording of every call in your dashboard, and it makes no compliance certification claim. Its code is MIT-licensed, so you can self-host it and keep stored call records on your own servers. The phone carrier and OpenAI's voice model still process the audio while a call is live.
 
 ## Where does an AI receptionist fit in a law firm?
 
@@ -197,7 +197,7 @@ An AI receptionist fits the calls that follow a script: overflow while staff are
 
 Take a two-attorney family law firm, as an example rather than a customer. A paralegal answers from 9 to 5, and the firm forwards unanswered and after-hours calls to an AI receptionist. The AI takes each caller's name, number, matter type and the other party's name, and books consultations into the attorneys' Google Calendar. It transfers a caller with a protective-order hearing tomorrow to the on-call attorney's mobile. The next morning, the paralegal runs conflict checks on the overnight names before anyone calls back.
 
-With LobbyStack, that setup costs $40 at 40 five-minute calls a month and $100 at 100. If you need intake written into Clio during the call, a conflict check before booking, or a person on every call, choose a live service or Lexidesk. To write the intake questions, start from our [phone answering scripts](/blog/phone-answering-script/). To keep your firm's number, [forward your business calls](/blog/how-to-forward-business-calls/) only when you're busy or closed. For nights and weekends, see how [AI after-hours answering](/solutions/after-hours-answering-service/) works.
+With Digital Construct, that setup costs $40 at 40 five-minute calls a month and $100 at 100. If you need intake written into Clio during the call, a conflict check before booking, or a person on every call, choose a live service or Lexidesk. To write the intake questions, start from our [phone answering scripts](/blog/phone-answering-script/). To keep your firm's number, [forward your business calls](/blog/how-to-forward-business-calls/) only when you're busy or closed. For nights and weekends, see how [AI after-hours answering](/solutions/after-hours-answering-service/) works.
 
 ## How do you choose a law firm answering service?
 
@@ -207,11 +207,11 @@ Pull last month's call count and average call length from your phone bill. Per-c
 
 ### 2. Place three test calls during the trial
 
-Call each finalist as a new personal-injury lead at 9 p.m., as an existing client whose hearing is tomorrow, and as a Spanish-speaking caller. Check who answered, what the intake captured, and whether the urgent call reached an attorney. Trials: Veza and PATLive run 14 days, Answering Legal gives 400 free minutes, Upfirst runs 14 days or 100 calls with no card, Smith.ai's AI Basic plan comes with a 30-day money-back guarantee, and LobbyStack Free gives you 30 voice minutes a month and a phone number free for 14 days.
+Call each finalist as a new personal-injury lead at 9 p.m., as an existing client whose hearing is tomorrow, and as a Spanish-speaking caller. Check who answered, what the intake captured, and whether the urgent call reached an attorney. Trials: Veza and PATLive run 14 days, Answering Legal gives 400 free minutes, Upfirst runs 14 days or 100 calls with no card, Smith.ai's AI Basic plan comes with a 30-day money-back guarantee, and Digital Construct Free gives you 30 voice minutes a month and a phone number free for 14 days.
 
 ### 3. Read the billing terms
 
-A 20-second wrong number bills as a full minute at Ruby and PATLive and as 30 seconds at Abby Connect. LobbyStack counts it as 20 seconds. Upfirst skips calls under 15 seconds, and Smith.ai's pricing pages don't say how they count short calls. Then check setup fees, retainer fees and notice periods: Smith.ai's AI plans need 30 days' notice to cancel.
+A 20-second wrong number bills as a full minute at Ruby and PATLive and as 30 seconds at Abby Connect. Digital Construct counts it as 20 seconds. Upfirst skips calls under 15 seconds, and Smith.ai's pricing pages don't say how they count short calls. Then check setup fees, retainer fees and notice periods: Smith.ai's AI plans need 30 days' notice to cancel.
 
 ### 4. Test the integration and get confidentiality terms in writing
 
@@ -225,23 +225,23 @@ Answering Legal doesn't publish prices. Its pricing page asks you to call or fil
 
 ### Can an answering service run conflict checks?
 
-Smith.ai's live receptionists can, for $0.50 a call; its pricing page says they check new leads for conflicts in your CRM. The other services in this guide collect the names your team needs to check. LobbyStack doesn't run conflict checks, but it can ask for the other party's name and include it in the call record.
+Smith.ai's live receptionists can, for $0.50 a call; its pricing page says they check new leads for conflicts in your CRM. The other services in this guide collect the names your team needs to check. Digital Construct doesn't run conflict checks, but it can ask for the other party's name and include it in the call record.
 
 ### Can an AI receptionist give legal advice?
 
-It shouldn't, and your instructions should say so. Have the receptionist tell callers it can't give legal advice and that an attorney will follow up, then take a message or book a consultation. LobbyStack gives no legal advice. It takes intake details and messages, books consultations and transfers urgent calls to your transfer number.
+It shouldn't, and your instructions should say so. Have the receptionist tell callers it can't give legal advice and that an attorney will follow up, then take a message or book a consultation. Digital Construct gives no legal advice. It takes intake details and messages, books consultations and transfers urgent calls to your transfer number.
 
 ### Is there a free legal answering service?
 
-No live service here is free, and trials come closest: Veza and PATLive offer 14 days, and Answering Legal offers 400 free minutes. Smith.ai's AI plans start at $50 a month for 25 calls. LobbyStack Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer your firm's line for two weeks if you forward it.
+No live service here is free, and trials come closest: Veza and PATLive offer 14 days, and Answering Legal offers 400 free minutes. Smith.ai's AI plans start at $50 a month for 25 calls. Digital Construct Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer your firm's line for two weeks if you forward it.
 
 ### Can I use a legal answering service only after hours?
 
-Yes. Set your carrier to forward calls when the office closes or when nobody answers. Ruby, PATLive, Smith.ai and Abby Connect say nights and weekends cost the same as daytime calls. LobbyStack answers whatever your carrier forwards, so your forwarding rule decides when it picks up: after hours, when nobody answers, or on every call.
+Yes. Set your carrier to forward calls when the office closes or when nobody answers. Ruby, PATLive, Smith.ai and Abby Connect say nights and weekends cost the same as daytime calls. Digital Construct answers whatever your carrier forwards, so your forwarding rule decides when it picks up: after hours, when nobody answers, or on every call.
 
 ## How we checked these services
 
-Updated December 7, 2026. We re-read every price and billing unit on the vendor's own pricing page or help center on December 7, 2026. Integration and legal-page details come from our check on October 9 and 10, 2026, except Smith.ai's integration pages, which we re-read on December 7. We mark quote-only services as price on request, and we compare per-call and per-minute prices only at the call pattern above. LobbyStack's figures come from its [pricing page](/pricing/). Some lists that rank for this topic print older prices: MyCase's list, updated January 2026, shows $235 and $245 for Ruby's 50-minute plan, which costs $255 today. Our next price check is March 2027.
+Updated December 7, 2026. We re-read every price and billing unit on the vendor's own pricing page or help center on December 7, 2026. Integration and legal-page details come from our check on October 9 and 10, 2026, except Smith.ai's integration pages, which we re-read on December 7. We mark quote-only services as price on request, and we compare per-call and per-minute prices only at the call pattern above. Digital Construct's figures come from its [pricing page](/pricing/). Some lists that rank for this topic print older prices: MyCase's list, updated January 2026, shows $235 and $245 for Ruby's 50-minute plan, which costs $255 today. Our next price check is March 2027.
 
 Sources, with pricing pages and Smith.ai's integration pages read December 7, 2026, and other pages October 9 or 10, 2026:
 
@@ -261,6 +261,6 @@ Sources, with pricing pages and Smith.ai's integration pages read December 7, 20
 - **People on every call, trained only on legal calls:** Answering Legal, LEX Reception or Veza Reception.
 - **Conflict screening against your CRM:** Smith.ai's live receptionists.
 - **Intake written into Clio, MyCase or Lawmatics:** PATLive, Abby Connect, Smith.ai or Answering Legal, or Lexidesk and Smith.ai's AI Receptionist for AI.
-- **Overflow and after-hours calls with consultations booked in Google Calendar, Cal.com or Calendly, for $30 to $100 a month:** LobbyStack.
+- **Overflow and after-hours calls with consultations booked in Google Calendar, Cal.com or Calendly, for $30 to $100 a month:** Digital Construct.
 
-Want to hear LobbyStack take a new-client call before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. To keep the number, Starter costs $30 a month with no setup fee.
+Want to hear Digital Construct take a new-client call before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. To keep the number, Starter costs $30 a month with no setup fee.

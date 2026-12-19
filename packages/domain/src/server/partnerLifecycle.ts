@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, lte, notInArray, or, sql } from "drizzle-orm";
 
-import { businesses, partnerLifecycleEvents, partnerLifecycles, partnerMembers, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { partnerTierInForce, type PartnerTierAccount } from "@lobbystack/shared";
+import { businesses, partnerLifecycleEvents, partnerLifecycles, partnerMembers, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { partnerTierInForce, type PartnerTierAccount } from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import type { DomainContext } from "./context";

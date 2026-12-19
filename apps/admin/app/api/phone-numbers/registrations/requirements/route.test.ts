@@ -2,8 +2,8 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ assertCountry: vi.fn(), record: vi.fn() }));
-vi.mock("@lobbystack/domain", async (original) => {
-  const domain = await original<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (original) => {
+  const domain = await original<typeof import("@callcenter/domain")>();
   return {
     NUMBER_REGISTRATION_KINDS: domain.NUMBER_REGISTRATION_KINDS,
     publicRefusalCode: domain.publicRefusalCode,

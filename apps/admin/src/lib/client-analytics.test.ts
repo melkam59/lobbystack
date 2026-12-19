@@ -35,13 +35,13 @@ afterEach(() => {
 describe("client analytics initialization", () => {
   it("initializes once with the documented Next.js configuration", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
-    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://ts.lobbystack.com");
+    vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "https://ts.callcenter.srv1912542.hstgr.cloud");
     await start();
     expect(mocks.posthog.init).toHaveBeenCalledTimes(1);
     const [token, config] = mocks.posthog.init.mock.calls[0]!;
     expect(token).toBe("fixture-key");
     expect(config).toMatchObject({
-      api_host: "https://ts.lobbystack.com",
+      api_host: "https://ts.callcenter.srv1912542.hstgr.cloud",
       ui_host: "https://us.posthog.com",
       defaults: "2026-05-30",
       autocapture: false,
@@ -64,7 +64,7 @@ describe("client analytics initialization", () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture-key");
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_HOST", "");
     await start();
-    expect(mocks.posthog.init.mock.calls[0]![1]).toMatchObject({ api_host: "https://ts.lobbystack.com" });
+    expect(mocks.posthog.init.mock.calls[0]![1]).toMatchObject({ api_host: "https://ts.callcenter.srv1912542.hstgr.cloud" });
   });
 
   // PostHog keeps an opt-in in localStorage and starts opted in from it, so a

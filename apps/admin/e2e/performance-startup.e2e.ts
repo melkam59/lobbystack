@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, users, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, createDatabaseClient, users, withBusinessTransaction } from "@callcenter/db";
 import enCommon from "../public/locales/en/common.json" with { type: "json" };
 import enSettings from "../public/locales/en/settings.json" with { type: "json" };
 import fr from "../public/locales/fr/contacts.json" with { type: "json" };
@@ -24,8 +24,8 @@ test("server-provided French auth copy survives unavailable client translation f
 test("the first dashboard page ships every translation, so startup and section changes request no locale files", async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(120_000);
   const fixtures = migrator();
-  const worker = createDatabaseClient("lobbystack_worker");
-  const auth = createDatabaseClient("lobbystack_auth");
+  const worker = createDatabaseClient("callcenter_worker");
+  const auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID();
   const context = await browser.newContext({ locale: "fr" });
   const page = await context.newPage();
@@ -62,8 +62,8 @@ test("the first dashboard page ships every translation, so startup and section c
 test("switching the dashboard language loads the new language late", async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(120_000);
   const fixtures = migrator();
-  const worker = createDatabaseClient("lobbystack_worker");
-  const auth = createDatabaseClient("lobbystack_auth");
+  const worker = createDatabaseClient("callcenter_worker");
+  const auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID();
   const context = await browser.newContext({ locale: "en" });
   const page = await context.newPage();

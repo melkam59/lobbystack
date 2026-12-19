@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { businessContextSnapshots, businesses, createDatabaseClient, knowledgeDocuments, outboxMessages, websiteIngestionJobs, withBusinessTransaction } from "@lobbystack/db";
+import { businessContextSnapshots, businesses, createDatabaseClient, knowledgeDocuments, outboxMessages, websiteIngestionJobs, withBusinessTransaction } from "@callcenter/db";
 import copy from "../public/locales/fr/demos.json" with { type: "json" };
 
 test("authorized demo operator creates, rotates, publishes and revokes a disposable French demo", async ({ browser, baseURL }) => {
   const state = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_FR;
   const foreignState = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_EN;
   test.skip(!state || !foreignState || process.env.DEMO_OPERATOR_E2E !== "1", "Requires configured disposable operator/non-operator fixtures and a paused worker.");
-  const worker = createDatabaseClient("lobbystack_worker");
+  const worker = createDatabaseClient("callcenter_worker");
   const context = await browser.newContext({ storageState: state!, locale: "fr" });
   const headers = { Origin: baseURL!, "Sec-Fetch-Site": "same-origin" };
   let created: { demoId: string; businessId: string; websiteIngestionJobId: string; token: string } | undefined;

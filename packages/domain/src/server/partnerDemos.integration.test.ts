@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { agentRules, agents, billingUsageEvents, businesses, businessMemberships, createDatabaseClient, outboxMessages, partnerUsageMonths, phoneNumbers, platformKeyBusinesses, prospectDemos, storageObjects, users, websiteIngestionJobs, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { PROSPECT_DEMO_WIDGET_ID } from "@lobbystack/shared";
+import { agentRules, agents, billingUsageEvents, businesses, businessMemberships, createDatabaseClient, outboxMessages, partnerUsageMonths, phoneNumbers, platformKeyBusinesses, prospectDemos, storageObjects, users, websiteIngestionJobs, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { PROSPECT_DEMO_WIDGET_ID } from "@callcenter/shared";
 
 import { forgetCachedBrands } from "./brands";
 import { capabilityNames, HOST_BRAND_SCOPE, requireBusinessAccess, type BrandScope } from "./businessAccess";
@@ -18,14 +18,14 @@ import { listUserBusinesses, NEW_BUSINESS_AGENT_INSTRUCTIONS, readActiveBusiness
 import { periodKeyFor } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner demo integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -60,7 +60,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -70,17 +70,17 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
 /** Runs the call path as the worker runtime role, the way the admin's call routes do, then goes back to the app role. */
 async function asWorker<T>(tx: DatabaseTransaction, run: (context: { db: Database }) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local role lobbystack_worker`);
+  await tx.execute(sql`set local role callcenter_worker`);
   try {
     return await run({ db: tx as unknown as Database });
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -122,7 +122,7 @@ const notFound = { status: 404, code: "demo_not_found" };
 describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => {
   it("makes a demo under the partner's brand, as one of its businesses with no owner, whose link opens on its domain", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const bright = await partner(tx, "Bright Desk");
       const demo = await createPartnerDemo(bright.context, bright.ownerActor, { ...demoInput("Harbor Dental"), accessLevel: "activity" });
 
@@ -141,7 +141,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
       expect(stored.demo).toEqual({ partnerId: bright.partnerId, operatorUserId: bright.owner.userId });
       // The agent names the partner, never the host.
       expect(stored.instructions).toContain("This is a prospect demo from Bright Desk.");
-      expect(stored.instructions).not.toMatch(/LobbyStack|Front Desk/);
+      expect(stored.instructions).not.toMatch(/CallCenter|Front Desk/);
 
       // Everyone on the team sees it on the Demos page, and it stays off the Businesses page until it's claimed.
       for (const actor of [bright.ownerActor, bright.memberActor]) {
@@ -156,7 +156,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("names the host's brand in the host's own demos", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const [operator] = await people(tx, 1);
       const demo = await createProspectDemo({ db: tx as unknown as Database }, { operatorUserId: operator!.userId, ...demoInput("Pier Dental") });
       const instructions = await asMigrator(tx, async () => (await tx.select({ content: agentRules.content }).from(agentRules).where(and(eq(agentRules.businessId, demo.businessId), eq(agentRules.channel, "voice"))))[0]?.content);
@@ -167,7 +167,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("keeps each partner's demos to its own team, and refuses platform keys and a partner without a domain", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       // Every suite signs Acme up before Bright, so parallel suites wait on each other's partners instead of deadlocking.
       const acme = await partner(tx, "Acme Reception");
       const bright = await partner(tx, "Bright Desk");
@@ -199,7 +199,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("gives a demo a new link on the partner's domain, refuses to publish one that isn't ready, and turns one off for anyone on the team", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const bright = await partner(tx, "Bright Desk");
       const demo = await createPartnerDemo(bright.context, bright.memberActor, demoInput("Harbor Dental"));
 
@@ -227,7 +227,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("keeps a claimed demo with the partner, on its domain, at the access level the partner picked", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const bright = await partner(tx, "Bright Desk");
       const [prospect] = await people(tx, 1);
       const demo = await createPartnerDemo(bright.context, bright.ownerActor, { ...demoInput("Harbor Dental"), accessLevel: "activity" });
@@ -276,7 +276,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
       expect(capabilityNames.filter((capability) => access.can(capability))).toEqual(["activity"]);
       expect(await refusal(withBusinessTransaction(bright.context.db, { userId: prospect!.userId, businessId: demo.businessId, actorType: "operator" }, async (inner) => await requireBusinessAccess(inner, { userId: prospect!.userId, businessId: demo.businessId, brand: HOST_BRAND_SCOPE })))).toMatchObject({ status: 403 });
 
-      // It moves to the Businesses page with its owner, billed outside LobbyStack until an owner or admin sells it a package, and the Demos page shows it claimed.
+      // It moves to the Businesses page with its owner, billed outside Digital Construct Call Center until an owner or admin sells it a package, and the Demos page shows it claimed.
       expect((await listPartnerBusinesses(bright.context, bright.ownerActor)).map((row) => [row.businessId, row.accessLevel, row.owner, row.billing])).toEqual([[demo.businessId, "activity", { email: prospect!.email, status: "joined" }, { kind: "outside" }]]);
       expect(await groups()).toEqual([bright.partnerId]);
       expect((await listPartnerDemos(bright.context, bright.memberActor)).map((row) => [row.demoId, row.status])).toEqual([[demo.demoId, "claimed"]]);
@@ -292,12 +292,12 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("counts a demo's calls like any other of the partner's businesses' usage", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const bright = await partner(tx, "Bright Desk");
       const demo = await createPartnerDemo(bright.context, bright.memberActor, demoInput("Harbor Dental"));
       await publish(tx, demo.demoId);
 
-      // A partner's demo has no package, so it's billed outside LobbyStack and draws on the partner's pool, as its businesses do.
+      // A partner's demo has no package, so it's billed outside Digital Construct Call Center and draws on the partner's pool, as its businesses do.
       expect(await asWorker(tx, async (context) => await withBusinessTransaction(context.db, { businessId: demo.businessId, actorType: "worker" }, async (inner) => await loadEntitlement(inner, demo.businessId)))).toMatchObject({ live: true, source: "billed_outside", poolPartnerId: bright.partnerId });
       // The call route starts a partner's demo call as billable.
       const started = await asWorker(tx, async (context) => await startLiveWebCall(context, { businessId: demo.businessId, sessionId: `live_${randomUUID()}`, widgetId: PROSPECT_DEMO_WIDGET_ID, billable: true, maxDurationMs: 120_000, sessionPurpose: "prospect_demo", prospectDemoId: demo.demoId }));
@@ -311,7 +311,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("draws a demo's calls on the partner's pool, and holds them to the calls the partner's businesses may have open at once", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       // With all six tier products set, the deployment bills tiers, and a partner on Free shares 1,800 seconds a month between its businesses.
       for (const tier of ["STARTER", "GROWTH", "SCALE"]) for (const interval of ["MONTHLY", "ANNUAL"]) vi.stubEnv(`POLAR_PARTNER_${tier}_${interval}_PRODUCT_ID`, `prod_${tier.toLowerCase()}_${interval.toLowerCase()}`);
       // A name of its own, so its slug never waits on another suite's partner.
@@ -349,7 +349,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("leaves the settings a demo writes for itself out of a template saved from it", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const bright = await partner(tx, "Bright Desk");
       const demo = await createPartnerDemo(bright.context, bright.memberActor, demoInput("Harbor Dental"));
       const template = await exportBusinessTemplate(bright.context, bright.ownerActor, demo.businessId);
@@ -363,7 +363,7 @@ describe.skipIf(!client)("a partner's prospect demos against PostgreSQL", () => 
 
   it("deletes a closed demo nobody claimed with its business, for owners and admins only", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       // Every suite signs Acme up before Bright, so parallel suites wait on each other's partners instead of deadlocking.
       const acme = await partner(tx, "Acme Reception");
       const bright = await partner(tx, "Bright Desk");

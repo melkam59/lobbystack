@@ -49,11 +49,11 @@ CREATE POLICY partner_platform_keys_admin_revoke ON public.partner_platform_keys
   USING (app.current_actor_type() = 'operator' AND app.partner_role(partner_id) IN ('owner', 'admin') AND revoked_at IS NULL)
   WITH CHECK (app.current_actor_type() = 'operator' AND app.partner_role(partner_id) IN ('owner', 'admin') AND revoked_at IS NOT NULL AND revoked_by_user_id = app.current_user_id());
 
-GRANT SELECT, INSERT ON public.partner_platform_keys TO lobbystack_app;
+GRANT SELECT, INSERT ON public.partner_platform_keys TO callcenter_app;
 -- An update only revokes: no key moves to another partner or gets another
 -- name, hash, access or scopes.
-GRANT UPDATE (revoked_at, revoked_by_user_id, updated_at) ON public.partner_platform_keys TO lobbystack_app;
-GRANT SELECT ON public.partner_platform_keys TO lobbystack_readonly;
+GRANT UPDATE (revoked_at, revoked_by_user_id, updated_at) ON public.partner_platform_keys TO callcenter_app;
+GRANT SELECT ON public.partner_platform_keys TO callcenter_readonly;
 
 -- API requests arrive with no tenant context, so this maps a presented key's
 -- hash to its key and partner, as app.resolve_api_key does for a business's
@@ -75,7 +75,7 @@ AS $$
   LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.resolve_partner_platform_key(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_partner_platform_key(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_partner_platform_key(text) TO callcenter_worker;
 
 -- Records when a partner's key was last used, at most once a minute, so busy
 -- integrations don't write on every request. The worker role can't read the
@@ -94,7 +94,7 @@ AS $$
     AND (last_used_at IS NULL OR last_used_at < now() - interval '1 minute')
 $$;
 REVOKE ALL ON FUNCTION app.touch_partner_platform_key(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.touch_partner_platform_key(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.touch_partner_platform_key(uuid) TO callcenter_worker;
 
 -- A request resolves its key before its own transaction starts, so a revoke
 -- can commit while the request still runs. A request calls this in the
@@ -119,7 +119,7 @@ BEGIN
   RETURN FOUND;
 END $$;
 REVOKE ALL ON FUNCTION app.lock_active_partner_platform_key(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.lock_active_partner_platform_key(uuid) TO lobbystack_worker, lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.lock_active_partner_platform_key(uuid) TO callcenter_worker, callcenter_app;
 
 -- A partner's keys use the partner as their group (ADR 0010), so the
 -- partner's businesses are that group's, in the table that links every
@@ -200,7 +200,7 @@ ON CONFLICT DO NOTHING;
 -- receiving data at once. The partner's owners and admins aren't on its
 -- businesses' teams, so this reads every business's endpoints, and only for
 -- an owner or admin of the key's partner once the key is revoked. Returns the
--- endpoints it turned off. Only lobbystack_app, which the console uses, may
+-- endpoints it turned off. Only callcenter_app, which the console uses, may
 -- call it.
 CREATE OR REPLACE FUNCTION app.disable_revoked_partner_platform_key_webhooks(p_key_id uuid)
 RETURNS TABLE (endpoint_id uuid, business_id uuid)
@@ -233,7 +233,7 @@ BEGIN
   SELECT audited.entity_id, audited.business_id FROM audited;
 END $$;
 REVOKE ALL ON FUNCTION app.disable_revoked_partner_platform_key_webhooks(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.disable_revoked_partner_platform_key_webhooks(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.disable_revoked_partner_platform_key_webhooks(uuid) TO callcenter_app;
 
 -- The admin calls this when it starts, with the ids of the keys in its
 -- PLATFORM_API_KEYS, to turn off the endpoints a removed key set up. A key a
@@ -280,4 +280,4 @@ BEGIN
   RETURN disabled_count;
 END $$;
 REVOKE ALL ON FUNCTION app.disable_removed_platform_key_webhooks(uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.disable_removed_platform_key_webhooks(uuid[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.disable_removed_platform_key_webhooks(uuid[]) TO callcenter_worker;

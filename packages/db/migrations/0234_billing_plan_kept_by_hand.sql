@@ -27,7 +27,7 @@ FOR EACH ROW
 WHEN (OLD.plan_kept_by_hand IS DISTINCT FROM NEW.plan_kept_by_hand)
 EXECUTE FUNCTION app.keep_package_billing_with_system();
 
--- LobbyStack's own business on its cloud keeps its Pro plan by hand. It's the
+-- Digital Construct Call Center's own business on its cloud keeps its Pro plan by hand. It's the
 -- business the production marketing site's demo call reaches, by the slug
 -- WEB_CALL_PUBLIC_BUSINESS_SLUG names for production in .railway/railway.ts.
 -- Slugs are unique, and no other deployment has a business with this one, so
@@ -36,5 +36,5 @@ UPDATE public.billing_accounts account
 SET plan_kept_by_hand = true, updated_at = now()
 FROM public.businesses business
 WHERE business.id = account.business_id
-  AND business.slug = 'lobbystack-mp35s9y1'
+  AND business.slug = 'callcenter-mp35s9y1'
   AND NOT account.plan_kept_by_hand;

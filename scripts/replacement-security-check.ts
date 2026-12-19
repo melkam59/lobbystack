@@ -2,9 +2,9 @@ import { readFile, readdir } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { uploadCreateRequestSchema } from "@lobbystack/contracts";
-import { assertPublicHttpUrl } from "@lobbystack/providers";
-import { redactTelemetryProperties } from "@lobbystack/telemetry";
+import { uploadCreateRequestSchema } from "@callcenter/contracts";
+import { assertPublicHttpUrl } from "@callcenter/providers";
+import { redactTelemetryProperties } from "@callcenter/telemetry";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -28,12 +28,12 @@ async function main(): Promise<void> {
   const browserFiles: string[] = [];
   for (const path of adminFiles) {
     const source = await readFile(path, "utf8");
-    assert(!source.includes("@lobbystack/worker") && !source.includes("apps/worker/src"), `Admin imports worker implementation: ${relative(root, path)}`);
+    assert(!source.includes("@callcenter/worker") && !source.includes("apps/worker/src"), `Admin imports worker implementation: ${relative(root, path)}`);
     if (source.includes('"use client"')) browserFiles.push(path);
   }
   for (const path of browserFiles) {
     const source = await readFile(path, "utf8");
-    assert(!source.includes("@opentelemetry/sdk-node") && !source.includes("@lobbystack/telemetry/node"), `Browser source imports Node telemetry: ${relative(root, path)}`);
+    assert(!source.includes("@opentelemetry/sdk-node") && !source.includes("@callcenter/telemetry/node"), `Browser source imports Node telemetry: ${relative(root, path)}`);
   }
 
   const [proxy, csp, headers] = await Promise.all([

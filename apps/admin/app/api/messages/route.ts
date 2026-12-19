@@ -1,9 +1,9 @@
 import { and, desc, eq, ilike, notInArray, or, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { businesses, contacts, conversations, messages, widgetVisitors } from "@lobbystack/db";
-import { appendMessage, setAutomationState } from "@lobbystack/domain";
-import { isTextChatChannel, isUuid, TEXT_CHAT_CHANNELS } from "@lobbystack/shared";
+import { businesses, contacts, conversations, messages, widgetVisitors } from "@callcenter/db";
+import { appendMessage, setAutomationState } from "@callcenter/domain";
+import { isTextChatChannel, isUuid, TEXT_CHAT_CHANNELS } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { instagramConfigured } from "@/lib/instagram-oauth";
 import { operatorRoute } from "@/lib/operator-request";

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { apiOperations, type ApiOperationId } from "@lobbystack/shared";
+import { apiOperations, type ApiOperationId } from "@callcenter/shared";
 
 import { generatedTool, mcpToolOptOuts } from "./generated-tools";
 import { partnerMcpTools } from "./partner-tools";

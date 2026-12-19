@@ -29,13 +29,13 @@ AS $$
   WHERE demo.partner_id = p_partner_id
     AND business.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) IN ('operator', 'system')
     AND app.partner_role(p_partner_id) IS NOT NULL
   ORDER BY demo.created_at DESC, demo.id
 $$;
 REVOKE ALL ON FUNCTION app.list_partner_prospect_demos(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_partner_prospect_demos(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_partner_prospect_demos(uuid) TO callcenter_app;
 
 -- The host's demo operator manages only the host's own demos, so a partner's
 -- demo never reaches the host's Demos page, even when its maker is the
@@ -71,5 +71,5 @@ $$;
 
 REVOKE ALL ON FUNCTION app.resolve_operator_prospect_demo(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.list_operator_prospect_demos() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_operator_prospect_demo(uuid) TO lobbystack_app;
-GRANT EXECUTE ON FUNCTION app.list_operator_prospect_demos() TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.resolve_operator_prospect_demo(uuid) TO callcenter_app;
+GRANT EXECUTE ON FUNCTION app.list_operator_prospect_demos() TO callcenter_app;

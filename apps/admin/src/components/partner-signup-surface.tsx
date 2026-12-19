@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { partnerSlugFromName } from "@lobbystack/shared";
+import { partnerSlugFromName } from "@callcenter/shared";
 import { useBranding } from "@/components/branding-provider";
 import { ReplacementOnboardingShell } from "@/components/replacement-onboarding-shell";
 import { Button } from "@/components/ui/button";

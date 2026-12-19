@@ -89,30 +89,30 @@ describe("telemetry redaction", () => {
 
   it("redacts bearer tokens embedded in telemetry URL values", () => {
     const redacted = redactTelemetryProperties({
-      originUrl: "https://app.lobbystack.com/demo/acme-secret-token?source=campaign",
+      originUrl: "https://app.callcenter.srv1912542.hstgr.cloud/demo/acme-secret-token?source=campaign",
       fragmentUrl:
-        "https://app.lobbystack.com/demo#prospect_demo_token=acme-secret-token",
+        "https://app.callcenter.srv1912542.hstgr.cloud/demo#prospect_demo_token=acme-secret-token",
       confirmationUrl:
-        "https://app.lobbystack.com/confirm-email-change?token=secret&email=person%40example.com",
+        "https://app.callcenter.srv1912542.hstgr.cloud/confirm-email-change?token=secret&email=person%40example.com",
       signupUrl:
-        "https://app.lobbystack.com/signup?returnTo=%2Fclaim-demo%3Ftoken%3Dacme-secret-token",
+        "https://app.callcenter.srv1912542.hstgr.cloud/signup?returnTo=%2Fclaim-demo%3Ftoken%3Dacme-secret-token",
       errorDetail:
-        "Request failed while loading https://app.lobbystack.com/demo/acme-secret-token",
+        "Request failed while loading https://app.callcenter.srv1912542.hstgr.cloud/demo/acme-secret-token",
       statusDetail: "Invalid token",
     });
 
     expect(redacted.originUrl).toBe(
-      "https://app.lobbystack.com/demo/[redacted]?source=campaign",
+      "https://app.callcenter.srv1912542.hstgr.cloud/demo/[redacted]?source=campaign",
     );
-    expect(redacted.fragmentUrl).toBe("https://app.lobbystack.com/demo");
+    expect(redacted.fragmentUrl).toBe("https://app.callcenter.srv1912542.hstgr.cloud/demo");
     expect(redacted.confirmationUrl).toBe(
-      "https://app.lobbystack.com/confirm-email-change",
+      "https://app.callcenter.srv1912542.hstgr.cloud/confirm-email-change",
     );
     expect(redacted.signupUrl).toBe(
-      "https://app.lobbystack.com/signup?returnTo=%2Fclaim-demo",
+      "https://app.callcenter.srv1912542.hstgr.cloud/signup?returnTo=%2Fclaim-demo",
     );
     expect(redacted.errorDetail).toBe(
-      "Request failed while loading https://app.lobbystack.com/demo/[redacted]",
+      "Request failed while loading https://app.callcenter.srv1912542.hstgr.cloud/demo/[redacted]",
     );
     expect(redacted.statusDetail).toBe("Invalid token");
   });
@@ -222,18 +222,18 @@ describe("telemetry redaction", () => {
 
   it("redacts OTEL attributes that might contain customer data", () => {
     const attributes = redactOtelAttributes({
-      "lobbystack.customer_phone": "+14165550000",
-      "lobbystack.customer_name": "Jane Doe",
-      "lobbystack.tool_name": "bookAppointment",
+      "callcenter.customer_phone": "+14165550000",
+      "callcenter.customer_name": "Jane Doe",
+      "callcenter.tool_name": "bookAppointment",
       "storage.object_key": "business/private-file.pdf",
       "storage.file_name": "private-file.pdf",
       "url.full": "https://storage.example.test/private-file.pdf?X-Amz-Signature=secret",
       "http.status_code": 200,
     });
 
-    expect(attributes["lobbystack.customer_phone"]).toBe("***0000");
-    expect(attributes["lobbystack.customer_name"]).toBe("[redacted]");
-    expect(attributes["lobbystack.tool_name"]).toBe("bookAppointment");
+    expect(attributes["callcenter.customer_phone"]).toBe("***0000");
+    expect(attributes["callcenter.customer_name"]).toBe("[redacted]");
+    expect(attributes["callcenter.tool_name"]).toBe("bookAppointment");
     expect(attributes["storage.object_key"]).toBe("[redacted]");
     expect(attributes["storage.file_name"]).toBe("[redacted]");
     expect(attributes["url.full"]).toBe("[redacted-signed-url]");

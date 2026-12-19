@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 
-import { businesses, createDatabaseClient, outboxMessages } from "@lobbystack/db";
+import { businesses, createDatabaseClient, outboxMessages } from "@callcenter/db";
 
 import agent from "../public/locales/en/agent.json" with { type: "json" };
 import onboarding from "../public/locales/en/onboarding.json" with { type: "json" };
@@ -17,7 +17,7 @@ const named = (key: string, word: string) => key.replace("{{word}}", word);
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 // Removes only this test's user and business, so copies running in parallel keep theirs.
@@ -47,7 +47,7 @@ test("an owner adds, edits and deletes how agents say a word", async ({ page }, 
   try {
     const stored = async () => (await database.db.select({ pronunciations: businesses.pronunciations }).from(businesses).where(eq(businesses.id, businessId!)))[0]?.pronunciations;
 
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

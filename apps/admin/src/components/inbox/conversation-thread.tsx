@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, Send, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { isTextChatChannel } from "@lobbystack/shared";
+import { isTextChatChannel } from "@callcenter/shared";
 
 import { canEditContacts, EditableContactName } from "@/components/editable-contact-name";
 import { useTelemetry } from "@/components/product-analytics";

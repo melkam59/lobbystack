@@ -1,4 +1,4 @@
-import { isUuid, normalizeHostname } from "@lobbystack/shared";
+import { isUuid, normalizeHostname } from "@callcenter/shared";
 
 import { configuredAppOrigins } from "./app-origins";
 
@@ -9,9 +9,9 @@ import { configuredAppOrigins } from "./app-origins";
 // origin.
 
 /** The brand the proxy resolved the request to: `host`, or `partner:<partner id>`. Absent when it resolved none. */
-export const BRAND_HEADER = "x-lobbystack-brand";
+export const BRAND_HEADER = "x-callcenter-brand";
 /** On a partner's host, the origin the visitor used, such as https://acme.receptionistportal.com. */
-export const BRAND_ORIGIN_HEADER = "x-lobbystack-brand-origin";
+export const BRAND_ORIGIN_HEADER = "x-callcenter-brand-origin";
 
 const BRAND_HEADERS = [BRAND_HEADER, BRAND_ORIGIN_HEADER] as const;
 

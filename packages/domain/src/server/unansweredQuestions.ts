@@ -1,6 +1,6 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 
-import { unansweredQuestions, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { unansweredQuestions, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import type { DomainContext } from "./context";

@@ -1,10 +1,10 @@
 import { and, desc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, numberRegistrations, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { CarrierRegistration, RegistrationState } from "@lobbystack/providers/telephony/numberRegistration";
-import type { CarrierId, NumberKind, PurchaseRegistration } from "@lobbystack/providers/telephony/types";
-import { LEGACY_PHONE_STAGES } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@lobbystack/telemetry";
+import { businesses, enqueueOutbox, numberRegistrations, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { CarrierRegistration, RegistrationState } from "@callcenter/providers/telephony/numberRegistration";
+import type { CarrierId, NumberKind, PurchaseRegistration } from "@callcenter/providers/telephony/types";
+import { LEGACY_PHONE_STAGES } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@callcenter/telemetry";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { postBusinessNotificationInTransaction, resolveBusinessNotificationsInTransaction } from "./businessNotifications";
@@ -23,7 +23,7 @@ import { recordProductEventInTransaction } from "./productEvents";
 // (migration 0242). The business submits what the carrier asks for, the admin
 // creates and submits the carrier's registration in the same request, and
 // the worker follows the review and buys the number once the carrier
-// approves. LobbyStack keeps the carrier's IDs and the outcome, never what was
+// approves. Digital Construct Call Center keeps the carrier's IDs and the outcome, never what was
 // submitted. See docs/specs/international-numbers.md.
 
 export { isNumberRegistrationCountry, NUMBER_REGISTRATION_KINDS, numberRegistrationCountries } from "./numberRegistrationCountries";

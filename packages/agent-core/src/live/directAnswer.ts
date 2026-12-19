@@ -1,4 +1,4 @@
-import { countKnowledgeTokens } from "@lobbystack/domain";
+import { countKnowledgeTokens } from "@callcenter/domain";
 
 import type { ToolName } from "../capabilities";
 

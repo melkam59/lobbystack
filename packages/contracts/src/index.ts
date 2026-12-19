@@ -128,7 +128,7 @@ export const snapshotSchema = z.object({
   displayName: z.string().min(1),
   legalName: z.string().optional(),
   timezone: z.string().min(1),
-  // runtimeLocales from @lobbystack/shared, which this package doesn't depend on.
+  // runtimeLocales from @callcenter/shared, which this package doesn't depend on.
   defaultLocale: z.enum(["en", "fr", "es", "sr", "de", "pt", "it", "nl", "pl", "tr", "vi", "tl", "sv", "ru", "uk"]),
   businessType: z.string().min(1),
   telemetryEnabled: z.boolean().optional(),
@@ -154,7 +154,7 @@ export const snapshotSchema = z.object({
     title: z.string(),
     content: z.string(),
     order: z.number(),
-    // ruleChannels from @lobbystack/shared. Absent: every channel.
+    // ruleChannels from @callcenter/shared. Absent: every channel.
     channel: z.enum(["voice", "sms", "web_chat", "instagram"]).optional(),
   })).optional(),
   appointmentChangePolicy: z.object({

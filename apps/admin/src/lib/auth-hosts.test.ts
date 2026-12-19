@@ -11,8 +11,8 @@ vi.mock("better-auth/adapters/drizzle", async () => {
 });
 vi.mock("./databases", () => ({ getDatabase: (role: string) => ({ db: {}, role }) }));
 vi.mock("./branding", () => ({ loadRequestEmailBrand: async () => ({ kind: "partner", partnerId }) }));
-vi.mock("@lobbystack/db", async importOriginal => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async importOriginal => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   assertDatabaseRole: async () => undefined,
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => await callback({}),
   enqueueOutbox: async (_tx: unknown, message: { payload: Record<string, unknown> }) => { store.queued.push(message.payload); return "message"; },
@@ -22,8 +22,8 @@ const partnerId = "7b0c5a43-62c4-4a51-9d0e-6f6f0e0d9a11";
 const base = "http://localhost:3000";
 const acme = "http://acme.partners.localhost:3000";
 const beta = "http://beta.partners.localhost:3000";
-const hostBrand = { host: "localhost:3000", "x-lobbystack-brand": "host" };
-const acmeBrand = { host: "acme.partners.localhost:3000", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": acme };
+const hostBrand = { host: "localhost:3000", "x-callcenter-brand": "host" };
+const acmeBrand = { host: "acme.partners.localhost:3000", "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": acme };
 // Better Auth keeps rate limits in one process-wide map, so each request gets its own client.
 let client = 0;
 
@@ -36,7 +36,7 @@ async function auth() {
 }
 
 async function post(path: string, brand: Record<string, string>, origin: string, body: unknown): Promise<Response> {
-  const at = brand["x-lobbystack-brand-origin"] ?? base;
+  const at = brand["x-callcenter-brand-origin"] ?? base;
   return await (await auth()).handler(new Request(`${at}/api/auth${path}`, {
     method: "POST",
     // What a browser's fetch sends: the page's origin and its fetch metadata.
@@ -92,7 +92,7 @@ it("answers the link reset with a 404 on every host, since resets go by emailed 
 
 it("accepts requests on a partner's own domain once the proxy resolved it there, and with only Caddy's on-demand TLS turned on", async () => {
   const own = "http://app.acme.example:3000";
-  const ownBrand = { host: "app.acme.example:3000", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": own };
+  const ownBrand = { host: "app.acme.example:3000", "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": own };
   const signIn = { email: "nobody@example.invalid", password: "StrongPassword123!" };
   for (const baseDomain of ["partners.localhost", ""]) {
     vi.resetModules();
@@ -109,7 +109,7 @@ it("keeps a partner's own domain among Better Auth's hosts for the brand cache's
   const { admitPartnerHost } = await import("./auth");
   const allowedHosts = ["*.partners.localhost", "*.partners.localhost:*"];
   const env = { PARTNER_BASE_DOMAIN: "partners.localhost" };
-  const own = new Headers({ "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://app.acme.example" });
+  const own = new Headers({ "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://app.acme.example" });
   admitPartnerHost(allowedHosts, own, env, 0);
   admitPartnerHost(allowedHosts, own, env, 10_000);
   expect(allowedHosts).toEqual(["*.partners.localhost", "*.partners.localhost:*", "app.acme.example"]);

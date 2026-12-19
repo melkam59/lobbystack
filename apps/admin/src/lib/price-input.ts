@@ -1,4 +1,4 @@
-import { currencyFractionDigits, intlLocale } from "@lobbystack/shared";
+import { currencyFractionDigits, intlLocale } from "@callcenter/shared";
 
 // Price text as people type it in the dashboard, read in the currency's
 // smallest unit. Services and the partner console's packages share it.

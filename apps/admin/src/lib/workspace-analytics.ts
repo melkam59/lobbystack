@@ -1,6 +1,6 @@
 import { isFreshPendingRecord } from "./pending-analytics";
 
-const storageKey = "lobbystack.pending-workspace-switch";
+const storageKey = "callcenter.pending-workspace-switch";
 
 type PendingWorkspaceSwitch = {
   businessId: string;

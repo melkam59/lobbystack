@@ -1,10 +1,10 @@
-import { defaultAppointmentChangePolicy, defaultGreeting, AGENT_INSTRUCTIONS_MAX_LENGTH, AGENT_TEXT_MAX_LENGTH } from "@lobbystack/shared";
+import { defaultAppointmentChangePolicy, defaultGreeting, AGENT_INSTRUCTIONS_MAX_LENGTH, AGENT_TEXT_MAX_LENGTH } from "@callcenter/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ enqueueOutbox: vi.fn() }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   enqueueOutbox: mocks.enqueueOutbox,
 }));
 

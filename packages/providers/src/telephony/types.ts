@@ -1,7 +1,7 @@
 import type { NumberRegistrar } from "./numberRegistration";
 
 /**
- * The carriers LobbyStack can buy numbers from, text through and take calls
+ * The carriers Digital Construct Call Center can buy numbers from, text through and take calls
  * on. Adding one means a new adapter that implements the capabilities below,
  * plus its id here.
  */

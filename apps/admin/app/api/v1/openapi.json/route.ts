@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { buildOpenApiDocument } from "@lobbystack/shared";
+import { buildOpenApiDocument } from "@callcenter/shared";
 
 import { methodNotAllowed } from "@/lib/public-api/http";
 

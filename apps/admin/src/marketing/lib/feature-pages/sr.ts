@@ -3,15 +3,15 @@ import type { FeaturePagesCopy } from "./types"
 export const featurePagesSr: FeaturePagesCopy = {
   "call-transfers": {
     seo: {
-      title: "AI recepcioner preusmerava pozive Vašem timu | LobbyStack",
+      title: "AI recepcioner preusmerava pozive Vašem timu | Digital Construct",
       description:
-        "LobbyStack se javlja na svaki poziv, rešava rutinske i preusmerava hitne na Vaš telefon. Pravila pišete običnim jezikom i više ne filtrirate pozive sami.",
+        "Digital Construct se javlja na svaki poziv, rešava rutinske i preusmerava hitne na Vaš telefon. Pravila pišete običnim jezikom i više ne filtrirate pozive sami.",
     },
     name: "Preusmeravanje poziva",
     hero: {
-      title: "Pozivi kojima ste potrebni stižu do Vas. Ostalo rešava LobbyStack.",
+      title: "Pozivi kojima ste potrebni stižu do Vas. Ostalo rešava Digital Construct.",
       intro:
-        "LobbyStack se javlja prvi, rešava rutinske pozive i preusmerava hitne na Vaš telefon.",
+        "Digital Construct se javlja prvi, rešava rutinske pozive i preusmerava hitne na Vaš telefon.",
     },
     facts: [
       "Pravila preusmeravanja običnim jezikom",
@@ -24,7 +24,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       items: [
         {
           title: "Hitni pozivi zvone na Vašem telefonu",
-          body: "Napišite pravilo jednom: pukla cev, nema grejanja, pozivalac traži vlasnika. LobbyStack te pozive preusmerava na broj koji ste odredili.",
+          body: "Napišite pravilo jednom: pukla cev, nema grejanja, pozivalac traži vlasnika. Digital Construct te pozive preusmerava na broj koji ste odredili.",
         },
         {
           title: "Pozivalac dobija pravu osobu",
@@ -38,7 +38,7 @@ export const featurePagesSr: FeaturePagesCopy = {
     },
     example: {
       eyebrow: "Osoblje se javlja prvo",
-      title: "Javite se kada možete. Ostalo hvata LobbyStack.",
+      title: "Javite se kada možete. Ostalo hvata Digital Construct.",
       body: "Vaš telefon zvoni onoliko dugo koliko odredite, a Vi pritiskate 1 da preuzmete poziv. Ako to niko ne uradi, javlja se Vaš recepcioner, pa nijedan pozivalac ne završava na govornoj pošti.",
       mock: {
         kind: "rows",
@@ -62,7 +62,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       },
       {
         title: "Pozivaoci stižu do Vas i kada potrošite minute",
-        body: "Kada potrošite minute iz paketa, LobbyStack prosleđuje pozive na Vaš broj za preusmeravanje, pa niko ne nailazi na mrtvu liniju.",
+        body: "Kada potrošite minute iz paketa, Digital Construct prosleđuje pozive na Vaš broj za preusmeravanje, pa niko ne nailazi na mrtvu liniju.",
         points: [
           "Pozivi se prosleđuju Vašem timu",
           "Prosleđeni pozivi ne troše minute",
@@ -83,7 +83,7 @@ export const featurePagesSr: FeaturePagesCopy = {
         },
         {
           title: "Javljajte se na pozive koji to zaslužuju",
-          body: "LobbyStack se javlja na rutinske pozive i zakazuje termine bez Vas.",
+          body: "Digital Construct se javlja na rutinske pozive i zakazuje termine bez Vas.",
         },
       ],
     },
@@ -121,20 +121,20 @@ export const featurePagesSr: FeaturePagesCopy = {
     ],
     closing: {
       titleLines: ["Javljajte se na pozive koji donose novac.", "Ostale predajte."],
-      body: "Odredite broj za preusmeravanje i pustite LobbyStack da filtrira svaki poziv.",
+      body: "Odredite broj za preusmeravanje i pustite Digital Construct da filtrira svaki poziv.",
     },
   },
   knowledge: {
     seo: {
-      title: "Baza znanja AI recepcionera sa Vašeg sajta | LobbyStack",
+      title: "Baza znanja AI recepcionera sa Vašeg sajta | Digital Construct",
       description:
-        "Nalepite adresu sajta i otpremite fajlove. LobbyStack odgovara pozivaocima Vašim radnim vremenom, cenama i pravilima i beleži svako pitanje bez odgovora.",
+        "Nalepite adresu sajta i otpremite fajlove. Digital Construct odgovara pozivaocima Vašim radnim vremenom, cenama i pravilima i beleži svako pitanje bez odgovora.",
     },
     name: "Baza znanja",
     hero: {
       title: "Nalepite adresu sajta. Vaš recepcioner zna Vašu firmu.",
       intro:
-        "LobbyStack čita Vaš sajt, dokumente i beleške, pa pozivaocima odgovara Vašim radnim vremenom, cenama i pravilima.",
+        "Digital Construct čita Vaš sajt, dokumente i beleške, pa pozivaocima odgovara Vašim radnim vremenom, cenama i pravilima.",
     },
     facts: [
       "Uvozi Vaš sajt",
@@ -147,7 +147,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       items: [
         {
           title: "Uči sa Vašeg sajta",
-          body: "Nalepite URL i LobbyStack čita Vaše javne stranice: usluge, radno vreme, cene i česta pitanja. Ponovo ih čita svake nedelje.",
+          body: "Nalepite URL i Digital Construct čita Vaše javne stranice: usluge, radno vreme, cene i česta pitanja. Ponovo ih čita svake nedelje.",
         },
         {
           title: "Čita Vaše dokumente",
@@ -197,7 +197,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       items: [
         {
           title: "Uvezite sajt",
-          body: "Nalepite početnu stranicu i LobbyStack čita stranice bitne pozivaocima.",
+          body: "Nalepite početnu stranicu i Digital Construct čita stranice bitne pozivaocima.",
         },
         {
           title: "Dodajte ono što fali",
@@ -247,15 +247,15 @@ export const featurePagesSr: FeaturePagesCopy = {
   },
   rules: {
     seo: {
-      title: "Pravila i cene AI recepcionera običnim jezikom | LobbyStack",
+      title: "Pravila i cene AI recepcionera običnim jezikom | Digital Construct",
       description:
-        "Obučite AI recepcionera običnim jezikom. Recite LobbyStack-u šta da pita, koje cene da navede i kada da preusmeri poziv. On to radi u svakom pozivu.",
+        "Obučite AI recepcionera običnim jezikom. Recite CallCenter-u šta da pita, koje cene da navede i kada da preusmeri poziv. On to radi u svakom pozivu.",
     },
     name: "Pravila i cene",
     hero: {
       title: "Obučite recepcionera običnim jezikom",
       intro:
-        "Recite LobbyStack-u šta da pita, koju cenu da navede i kada da preda poziv, kao što biste objasnili novom zaposlenom. On se drži Vaših pravila u svakom pozivu.",
+        "Recite CallCenter-u šta da pita, koju cenu da navede i kada da preda poziv, kao što biste objasnili novom zaposlenom. On se drži Vaših pravila u svakom pozivu.",
     },
     facts: [
       "Pravila pisana Vašim rečima",
@@ -327,7 +327,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Da li moram da pravim tok poziva?",
         answer:
-          "Ne. Pišete uputstva običnim jezikom i Vaš recepcioner ih sledi. LobbyStack nema alat za crtanje dijagrama toka.",
+          "Ne. Pišete uputstva običnim jezikom i Vaš recepcioner ih sledi. Digital Construct nema alat za crtanje dijagrama toka.",
       },
       {
         question: "Šta ako pozivalac pita nešto što moja pravila ne pokrivaju?",
@@ -362,7 +362,7 @@ export const featurePagesSr: FeaturePagesCopy = {
   },
   "voices-and-languages": {
     seo: {
-      title: "Glasovi AI recepcionera na više od 70 jezika | LobbyStack",
+      title: "Glasovi AI recepcionera na više od 70 jezika | Digital Construct",
       description:
         "Izaberite jedan od 22 prirodna glasa, napišite svoj pozdrav i pustite AI recepcionera da odgovara na više od 70 jezika i menja jezik kada to uradi pozivalac.",
     },
@@ -407,7 +407,7 @@ export const featurePagesSr: FeaturePagesCopy = {
     sections: [
       {
         title: "Jedan broj za svaki jezik Vaših klijenata",
-        body: "LobbyStack govori više od 70 jezika, među njima španski i francuski. Vaša pravila i cene ostaju isti na svakom.",
+        body: "Digital Construct govori više od 70 jezika, među njima španski i francuski. Vaša pravila i cene ostaju isti na svakom.",
         points: [
           "Menja jezik kada i pozivalac",
           "Ista pravila na svakom jeziku",
@@ -454,7 +454,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       },
       {
         question: "Da li drugi jezici koštaju više?",
-        answer: "Ne. U cenama LobbyStack-a nema doplate za jezike.",
+        answer: "Ne. U cenama CallCenter-a nema doplate za jezike.",
       },
       {
         question: "Hoće li zvučati robotski?",
@@ -478,9 +478,9 @@ export const featurePagesSr: FeaturePagesCopy = {
   },
   inbox: {
     seo: {
-      title: "Transkripti i snimci poziva AI recepcionera | LobbyStack",
+      title: "Transkripti i snimci poziva AI recepcionera | Digital Construct",
       description:
-        "Svaki poziv na koji se LobbyStack javi stiže u Prijemno sanduče sa ishodom, celim transkriptom i snimkom. Za par sekundi vidite ko je zvao i šta sledi.",
+        "Svaki poziv na koji se Digital Construct javi stiže u Prijemno sanduče sa ishodom, celim transkriptom i snimkom. Za par sekundi vidite ko je zvao i šta sledi.",
     },
     name: "Prijemno sanduče",
     hero: {
@@ -537,7 +537,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       },
       {
         title: "Svaki pozivalac ima istoriju",
-        body: "LobbyStack pravi kontakt za svakog pozivaoca, sa pozivima, SMS porukama i terminima po redu.",
+        body: "Digital Construct pravi kontakt za svakog pozivaoca, sa pozivima, SMS porukama i terminima po redu.",
         points: [
           "Hronologija aktivnosti",
           "Termini i status",
@@ -549,7 +549,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       title: "Od zvona do povratnog poziva",
       items: [
         {
-          title: "LobbyStack preuzima poziv",
+          title: "Digital Construct preuzima poziv",
           body: "Odgovara, zakazuje ili prima poruku, po Vašim pravilima.",
         },
         {
@@ -565,9 +565,9 @@ export const featurePagesSr: FeaturePagesCopy = {
     faqTitle: "Pitanja o Prijemnom sandučetu",
     faqs: [
       {
-        question: "Da li LobbyStack snima pozive?",
+        question: "Da li Digital Construct snima pozive?",
         answer:
-          "LobbyStack čuva transkript svakog poziva i može da sačuva snimak. Pustite ga na kartici Snimak u pozivu.",
+          "Digital Construct čuva transkript svakog poziva i može da sačuva snimak. Pustite ga na kartici Snimak u pozivu.",
       },
       {
         question: "Mogu li da pretražujem stare pozive?",
@@ -577,7 +577,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Moram li da otvorim Prijemno sanduče da bih znao da je neko zvao?",
         answer:
-          "Ne. LobbyStack Vam za svaki odgovoreni poziv šalje e-poruku sa pozivaocem, vremenom, trajanjem i rezimeom. Plaćeni paketi mogu da dodaju SMS obaveštenja.",
+          "Ne. Digital Construct Vam za svaki odgovoreni poziv šalje e-poruku sa pozivaocem, vremenom, trajanjem i rezimeom. Plaćeni paketi mogu da dodaju SMS obaveštenja.",
       },
       {
         question: "Da li AI odgovara na SMS poruke?",
@@ -600,15 +600,15 @@ export const featurePagesSr: FeaturePagesCopy = {
   },
   notifications: {
     seo: {
-      title: "Rezime poziva e-poštom i SMS obaveštenja | LobbyStack",
+      title: "Rezime poziva e-poštom i SMS obaveštenja | Digital Construct",
       description:
-        "LobbyStack Vam posle svakog poziva šalje rezime e-poštom, Vašem timu SMS kada pozivalac čeka povratni poziv, a klijentima SMS potvrdu i podsetnik.",
+        "Digital Construct Vam posle svakog poziva šalje rezime e-poštom, Vašem timu SMS kada pozivalac čeka povratni poziv, a klijentima SMS potvrdu i podsetnik.",
     },
     name: "Obaveštenja",
     hero: {
       title: "Rezime svakog poziva u Vašoj e-pošti",
       intro:
-        "LobbyStack Vam šalje e-poruku posle svakog poziva i SMS kada neko čeka povratni poziv. Vaši klijenti dobijaju potvrdu i podsetnik SMS-om.",
+        "Digital Construct Vam šalje e-poruku posle svakog poziva i SMS kada neko čeka povratni poziv. Vaši klijenti dobijaju potvrdu i podsetnik SMS-om.",
     },
     facts: [
       "Rezime svakog poziva e-poštom",
@@ -653,7 +653,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       },
       {
         title: "Usklađeno od prve poruke",
-        body: "LobbyStack u toku poziva traži saglasnost od svakog klijenta, poštuje STOP i HELP i šalje sa verifikovanog besplatnog (toll-free) broja.",
+        body: "Digital Construct u toku poziva traži saglasnost od svakog klijenta, poštuje STOP i HELP i šalje sa verifikovanog besplatnog (toll-free) broja.",
         points: [
           "Saglasnost zabeležena za svaki broj",
           "STOP i HELP su pokriveni",
@@ -665,7 +665,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       title: "Kako stiže do Vas",
       items: [
         {
-          title: "LobbyStack preuzima poziv",
+          title: "Digital Construct preuzima poziv",
           body: "Odgovara, zakazuje ili prima poruku, po Vašim pravilima.",
         },
         {
@@ -693,11 +693,11 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Da li moram da registrujem broj za slanje SMS-ova?",
         answer:
-          "Ne. Na LobbyStack cloud-u poruke odlaze sa besplatnog (toll-free) broja koji LobbyStack poseduje i koji je verifikovao. Samostalno hostovana instalacija šalje sa sopstvenog Twilio broja.",
+          "Ne. Na Digital Construct cloud-u poruke odlaze sa besplatnog (toll-free) broja koji Digital Construct poseduje i koji je verifikovao. Samostalno hostovana instalacija šalje sa sopstvenog Twilio broja.",
       },
       {
-        question: "U koje zemlje LobbyStack šalje SMS?",
-        answer: "U Sjedinjene Američke Države, Kanadu i Portoriko, na LobbyStack cloud-u.",
+        question: "U koje zemlje Digital Construct šalje SMS?",
+        answer: "U Sjedinjene Američke Države, Kanadu i Portoriko, na Digital Construct cloud-u.",
       },
       {
         question: "Da li klijenti moraju da prihvate SMS poruke da bi zakazali?",
@@ -706,7 +706,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Da li AI odgovara na SMS poruke?",
         answer:
-          "Ne. LobbyStack šalje potvrde, podsetnike i obaveštenja. Poruke koje Vaši klijenti pošalju čekaju Vaš tim u Prijemnom sandučetu.",
+          "Ne. Digital Construct šalje potvrde, podsetnike i obaveštenja. Poruke koje Vaši klijenti pošalju čekaju Vaš tim u Prijemnom sandučetu.",
       },
     ],
     closing: {
@@ -716,7 +716,7 @@ export const featurePagesSr: FeaturePagesCopy = {
   },
   analytics: {
     seo: {
-      title: "Analitika AI recepcionera: vrednost termina i ušteda | LobbyStack",
+      title: "Analitika AI recepcionera: vrednost termina i ušteda | Digital Construct",
       description:
         "Vidite šta Vam je AI recepcioner zaradio: vrednost zakazanih poslova, ušteđene sate, ishod svakog poziva i poređenje ove nedelje sa prošlom.",
     },
@@ -724,7 +724,7 @@ export const featurePagesSr: FeaturePagesCopy = {
     hero: {
       title: "Vidite šta Vam je recepcioner zaradio",
       intro:
-        "LobbyStack prikazuje vrednost poslova koje je zakazao, sate koje Vam je uštedeo i broj poziva koje je rešio bez Vašeg tima.",
+        "Digital Construct prikazuje vrednost poslova koje je zakazao, sate koje Vam je uštedeo i broj poziva koje je rešio bez Vašeg tima.",
     },
     facts: [
       "Vrednost termina, poslednjih 30 dana",
@@ -737,7 +737,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       items: [
         {
           title: "Vrednost termina u dolarima",
-          body: "LobbyStack sabira cenu svakog termina koji je zakazao, pa vidite koliko je telefon doneo.",
+          body: "Digital Construct sabira cenu svakog termina koji je zakazao, pa vidite koliko je telefon doneo.",
         },
         {
           title: "Sati vraćeni u Vašu nedelju",
@@ -786,7 +786,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       title: "Gde da gledate",
       items: [
         {
-          title: "LobbyStack preuzima Vaše pozive",
+          title: "Digital Construct preuzima Vaše pozive",
           body: "Svaki poziv i termin se broji čim se desi.",
         },
         {
@@ -832,13 +832,13 @@ export const featurePagesSr: FeaturePagesCopy = {
   },
   integrations: {
     seo: {
-      title: "AI recepcioner uz kalendar, Zapier i webhook-ove | LobbyStack",
+      title: "AI recepcioner uz kalendar, Zapier i webhook-ove | Digital Construct",
       description:
-        "Povežite LobbyStack sa Google Calendar, Cal.com ili Calendly i šaljite svaki poziv, termin i poruku u svoj CRM preko Zapier-a, webhook-ova ili REST API-ja.",
+        "Povežite Digital Construct sa Google Calendar, Cal.com ili Calendly i šaljite svaki poziv, termin i poruku u svoj CRM preko Zapier-a, webhook-ova ili REST API-ja.",
     },
     name: "Integracije",
     hero: {
-      title: "Uključite LobbyStack u alate koje već koristite",
+      title: "Uključite Digital Construct u alate koje već koristite",
       intro:
         "Povežite Google Calendar, Cal.com ili Calendly i Vaš recepcioner zakazuje u stvarno slobodne termine. Zapier i webhook-ovi šalju svaki poziv, termin i poruku u Vaš CRM.",
     },
@@ -853,7 +853,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       items: [
         {
           title: "Zakazano u Vašem pravom kalendaru",
-          body: "LobbyStack čita kada ste zauzeti i nudi samo termine koje imate. Termin se upisuje u kalendar koji ste izabrali.",
+          body: "Digital Construct čita kada ste zauzeti i nudi samo termine koje imate. Termin se upisuje u kalendar koji ste izabrali.",
         },
         {
           title: "Zapier bez koda",
@@ -868,7 +868,7 @@ export const featurePagesSr: FeaturePagesCopy = {
     example: {
       eyebrow: "Događaji",
       title: "Svaki poziv i termin, poslat tamo gde Vam treba",
-      body: "Pretplatite se na događaje koji Vas zanimaju i LobbyStack šalje svaki čim se desi.",
+      body: "Pretplatite se na događaje koji Vas zanimaju i Digital Construct šalje svaki čim se desi.",
       mock: {
         kind: "rows",
         rows: [
@@ -917,14 +917,14 @@ export const featurePagesSr: FeaturePagesCopy = {
     faqTitle: "Pitanja o integracijama",
     faqs: [
       {
-        question: "U koje kalendare LobbyStack zakazuje?",
+        question: "U koje kalendare Digital Construct zakazuje?",
         answer:
           "Google Calendar, Cal.com i Calendly. Za Calendly Vam treba njegov paket Standard ili viši, jer Calendly u paketu Free blokira zakazivanje iz drugih aplikacija.",
       },
       {
         question: "Da li radi sa mojim CRM-om?",
         answer:
-          "Da, preko Zapier-a ili webhook-ova. LobbyStack šalje svaki poziv, termin, poruku i novi kontakt, a Vaš CRM ih dalje obrađuje.",
+          "Da, preko Zapier-a ili webhook-ova. Digital Construct šalje svaki poziv, termin, poruku i novi kontakt, a Vaš CRM ih dalje obrađuje.",
       },
       {
         question: "Postoji li API?",
@@ -934,7 +934,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Šta ako moj endpoint ne radi?",
         answer:
-          "LobbyStack pokušava ponovo oko 23 sata, zatim isključuje endpoint i obaveštava Vaš tim. Propuštene događaje pošaljite ponovo iz dnevnika isporuka.",
+          "Digital Construct pokušava ponovo oko 23 sata, zatim isključuje endpoint i obaveštava Vaš tim. Propuštene događaje pošaljite ponovo iz dnevnika isporuka.",
       },
       {
         question: "Da li su integracije u svakom paketu?",
@@ -943,7 +943,7 @@ export const featurePagesSr: FeaturePagesCopy = {
       {
         question: "Može li da pomeri ili otkaže događaj u mom kalendaru?",
         answer:
-          "Da. Kada dozvolite izmene termina, LobbyStack ažurira događaj u Vašem kalendaru.",
+          "Da. Kada dozvolite izmene termina, Digital Construct ažurira događaj u Vašem kalendaru.",
       },
     ],
     closing: {

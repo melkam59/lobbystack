@@ -16,7 +16,7 @@ AS $$
   WHERE link.partner_id = p_partner_id
     AND business.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_worker can execute this, so read the setting.
+    -- would read 'none'; only callcenter_worker can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'worker'
     -- Keyset paging on the millisecond value, as the API's cursors carry it.
     AND (p_before_created IS NULL OR (date_trunc('milliseconds', business.created_at), business.id) < (p_before_created, p_before_id))
@@ -26,4 +26,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_platform_partner_businesses(text, timestamptz, uuid, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_platform_partner_businesses(text, timestamptz, uuid, integer) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.list_platform_partner_businesses(text, timestamptz, uuid, integer) TO callcenter_worker;

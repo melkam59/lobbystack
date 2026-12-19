@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { appointments, auditLogs, businessHours, businessMemberships, businesses, contacts, createDatabaseClient, services, staff, users } from "@lobbystack/db";
+import { appointments, auditLogs, businessHours, businessMemberships, businesses, contacts, createDatabaseClient, services, staff, users } from "@callcenter/db";
 
 import common from "../public/locales/en/common.json" with { type: "json" };
 import contactCopy from "../public/locales/en/contacts.json" with { type: "json" };
@@ -17,7 +17,7 @@ const timezone = "America/Toronto";
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 // Removes only this test's user and business, so copies running in parallel keep theirs.
@@ -34,7 +34,7 @@ test("an owner creates a contact, books them an appointment, and both show in th
   const email = `${prefix}-${randomUUID()}@example.invalid`;
   const businessId = randomUUID();
   try {
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

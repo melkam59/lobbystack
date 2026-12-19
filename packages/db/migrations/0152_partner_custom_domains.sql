@@ -70,7 +70,7 @@ CREATE POLICY partner_domains_system_update ON public.partner_domains FOR UPDATE
 DROP POLICY IF EXISTS partner_domains_system_delete ON public.partner_domains;
 CREATE POLICY partner_domains_system_delete ON public.partner_domains FOR DELETE
   USING (app.current_actor_type() = 'system' AND kind = 'custom');
-GRANT DELETE ON public.partner_domains TO lobbystack_app;
+GRANT DELETE ON public.partner_domains TO callcenter_app;
 
 -- The worker sets partners' own domains up with the provider, with no person
 -- or business in its context, so it reaches every partner's own domain and
@@ -78,15 +78,15 @@ GRANT DELETE ON public.partner_domains TO lobbystack_app;
 -- never moves a domain to another partner or hostname or changes its token.
 DROP POLICY IF EXISTS partner_domains_worker_read ON public.partner_domains;
 CREATE POLICY partner_domains_worker_read ON public.partner_domains FOR SELECT
-  TO lobbystack_worker
+  TO callcenter_worker
   USING (app.current_actor_type() = 'worker' AND kind = 'custom');
 DROP POLICY IF EXISTS partner_domains_worker_update ON public.partner_domains;
 CREATE POLICY partner_domains_worker_update ON public.partner_domains FOR UPDATE
-  TO lobbystack_worker
+  TO callcenter_worker
   USING (app.current_actor_type() = 'worker' AND kind = 'custom')
   WITH CHECK (app.current_actor_type() = 'worker' AND kind = 'custom');
-GRANT SELECT ON public.partner_domains TO lobbystack_worker;
-GRANT UPDATE (provider_hostname_id, dns_records, provider_errors, checked_at, verified_at, failed_at, updated_at) ON public.partner_domains TO lobbystack_worker;
+GRANT SELECT ON public.partner_domains TO callcenter_worker;
+GRANT UPDATE (provider_hostname_id, dns_records, provider_errors, checked_at, verified_at, failed_at, updated_at) ON public.partner_domains TO callcenter_worker;
 
 -- What a partner's pages and emails show of it, now with its own domain once
 -- verified, which becomes its origin. A function's columns can't change in
@@ -121,4 +121,4 @@ AS $$
   WHERE partner.id = p_partner_id
 $$;
 REVOKE ALL ON FUNCTION app.partner_brand(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO callcenter_app, callcenter_worker;

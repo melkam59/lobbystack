@@ -1,5 +1,5 @@
-import { carrierConfigured, numbersCarrierFor, telephonyRoutes } from "@lobbystack/providers/telephony/config";
-import type { NumberKind } from "@lobbystack/providers/telephony/types";
+import { carrierConfigured, numbersCarrierFor, telephonyRoutes } from "@callcenter/providers/telephony/config";
+import type { NumberKind } from "@callcenter/providers/telephony/types";
 
 // The countries where a business registers with the carrier for its own
 // number (numberRegistrations.ts), apart from the rest of that module so the

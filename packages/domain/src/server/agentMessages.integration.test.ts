@@ -2,21 +2,21 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, businessNotifications, calls, contacts, conversations, createDatabaseClient, inboxItems, messages, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, businessNotifications, calls, contacts, conversations, createDatabaseClient, inboxItems, messages, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { takeMessageForStaff } from "./agentActions";
 import { loadMessageResource } from "./publicApi/resources";
 import { listOpenVoiceFollowUps } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Agent message integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -40,7 +40,7 @@ async function seed(tx: DatabaseTransaction) {
   await tx.insert(conversations).values({ id: conversationId, businessId, contactId: caller!.id, channel: "voice" });
   const [call] = await tx.insert(calls).values({ businessId, conversationId, contactId: caller!.id, provider: "openai_live", providerCallId: `rtc_${randomUUID()}`, transport: "web_voice", status: "started", startedAt: new Date() }).returning();
   const db = tx as unknown as Database;
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
+  const as = async (role: "callcenter_worker" | "callcenter_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
   const reset = async () => { await tx.execute(sql`reset role`); };
   return { businessId, contactId: caller!.id, conversationId, callId: call!.id, db, as, reset };
 }
@@ -49,7 +49,7 @@ describe.skipIf(!testUrl)("messages with only an email", () => {
   it("saves a website caller's message with the email on the task, in the call's conversation", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, contactId, conversationId, callId, db, as, reset } = await seed(tx);
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       // The browser call's request carries no conversation, as when it's missing from the delegation.
       const taken = await takeMessageForStaff({ db }, { businessId, channel: "web_voice", message: "Wants a quote for three locations.", callerName: "Ada", callbackEmail: "ada@example.com", callId });
       expect(taken).toMatchObject({ ok: true });
@@ -72,7 +72,7 @@ describe.skipIf(!testUrl)("messages with only an email", () => {
       expect((await tx.select({ email: contacts.email }).from(contacts).where(eq(contacts.id, contactId)))[0]).toEqual({ email: "ada@example.com" });
 
       // The dashboard and the v1 API show it.
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       const [open, resource] = await withBusinessTransaction(db, { businessId, actorType: "worker" }, async (scoped) => [await listOpenVoiceFollowUps(scoped, businessId), await loadMessageResource(scoped, businessId, taken.inboxItemId)] as const);
       expect(open[0]?.body).toContain("Callback email: ada@example.com");
       expect(resource).toMatchObject({ callback_email: "ada@example.com", callback_phone: null, channel: "web_voice", call_id: callId });
@@ -83,7 +83,7 @@ describe.skipIf(!testUrl)("messages with only an email", () => {
     await rollbackTest(async (tx) => {
       const { businessId, contactId, callId, db, as, reset } = await seed(tx);
       await tx.update(contacts).set({ email: "known@example.com" }).where(eq(contacts.id, contactId));
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       await takeMessageForStaff({ db }, { businessId, channel: "web_voice", message: "Call me.", callbackEmail: "other@example.com", callId });
       await reset();
       expect((await tx.select({ email: contacts.email }).from(contacts).where(eq(contacts.id, contactId)))[0]).toEqual({ email: "known@example.com" });
@@ -93,7 +93,7 @@ describe.skipIf(!testUrl)("messages with only an email", () => {
   it("creates no conversation for a message with no call, conversation or phone", async () => {
     await rollbackTest(async (tx) => {
       const { businessId, db, as, reset } = await seed(tx);
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       const taken = await takeMessageForStaff({ db }, { businessId, channel: "web_voice", message: "Send me the price list.", callbackEmail: "ada@example.com" });
       expect(taken).toMatchObject({ ok: true });
       await reset();

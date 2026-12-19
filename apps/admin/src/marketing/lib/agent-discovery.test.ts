@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from "node:fs"
-import { billingPlanCatalog } from "@lobbystack/shared"
+import { billingPlanCatalog } from "@callcenter/shared"
 import { describe, expect, it } from "vitest"
 
 import {

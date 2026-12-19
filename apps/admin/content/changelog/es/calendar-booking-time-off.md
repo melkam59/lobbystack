@@ -9,7 +9,7 @@ notify: true
 dashboardHref: "/appointments"
 ---
 
-La página **Citas** ahora muestra sus reservas en un calendario por día, semana o mes. Haga clic en un hueco libre para reservar a un cliente a esa hora. LobbyStack comprueba la disponibilidad y envía los mismos mensajes de confirmación que cuando reserva su agente.
+La página **Citas** ahora muestra sus reservas en un calendario por día, semana o mes. Haga clic en un hueco libre para reservar a un cliente a esa hora. Digital Construct comprueba la disponibilidad y envía los mismos mensajes de confirmación que cuando reserva su agente.
 
 Cada cita tiene dos tipos de notas. Su agente puede leer las **Notas** a quien llama una vez que lo ha verificado. Las **Notas internas** quedan dentro de su equipo: el agente, el cliente y la API nunca las ven.
 

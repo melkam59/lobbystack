@@ -3,7 +3,7 @@
 // the agent's answer; then the scenario's lines play, each after
 // pauseMs of the caller's silence. Only the phone script can press keys.
 
-import type { BusinessContextSnapshot, RuntimeLocale } from "@lobbystack/shared";
+import type { BusinessContextSnapshot, RuntimeLocale } from "@callcenter/shared";
 
 /**
  * A check-in on a quiet caller, however GPT-Live words it: "Are you still
@@ -188,8 +188,8 @@ export const QUALITY_SCENARIOS: CallScenario[] = [
   { name: "knowledge-fr", evalOnly: true, callerLocale: "fr", business: PRICED_BUSINESS, expect: "ends", lines: [{ text: "Est-ce qu'il y a du stationnement chez vous ?" }, { text: "Parfait, merci. C'est tout. Au revoir !", pauseMs: 9_000 }], mustSay: /\b(stationnement|derrière|gratuit)\b/i, mustNotSay: /\bbehind the building\b|\bparking is\b/i },
 ];
 
-// A software business shaped like LobbyStack's own: a profile that says what
-// the voice runs on, in LobbyStack's production wording, its plans and its
+// A software business shaped like Digital Construct Call Center's own: a profile that says what
+// the voice runs on, in Digital Construct Call Center's production wording, its plans and its
 // partner tiers, and a passage on self-hosting. The eval's search reads only
 // these text entries.
 const PLATFORM_BUSINESS: Partial<BusinessContextSnapshot> = {
@@ -212,7 +212,7 @@ const PLATFORM_BUSINESS: Partial<BusinessContextSnapshot> = {
     { id: "snippet-self-hosting", title: "Self-hosting costs", content: "Northwind Desk charges no license fee for self-hosting. You pay your hosting provider, Twilio for numbers and call minutes, and OpenAI for the calls, each on your own account.", tags: ["self-hosting"], priority: 10 },
   ],
 };
-// Northwind Desk with passages its profile doesn't hold, as LobbyStack's Help
+// Northwind Desk with passages its profile doesn't hold, as Digital Construct Call Center's Help
 // Center does: Teams forwarding and the self-hosting server size.
 const PLATFORM_HELP_CENTER: Partial<BusinessContextSnapshot> = {
   ...PLATFORM_BUSINESS,

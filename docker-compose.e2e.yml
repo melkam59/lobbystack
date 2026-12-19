@@ -11,15 +11,15 @@ services:
     image: pgvector/pgvector:pg16
     container_name: ${E2E_PROJECT:-kinetic-yak-e2e}-postgres
     environment:
-      POSTGRES_DB: lobbystack
+      POSTGRES_DB: callcenter
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: e2e-postgres
-      LOBBYSTACK_MIGRATOR_PASSWORD: migrator
-      LOBBYSTACK_AUTH_PASSWORD: auth
-      LOBBYSTACK_APP_PASSWORD: app
-      LOBBYSTACK_WORKER_PASSWORD: worker
-      LOBBYSTACK_DISPATCHER_PASSWORD: dispatcher
-      LOBBYSTACK_READONLY_PASSWORD: readonly
+      CALLCENTER_MIGRATOR_PASSWORD: migrator
+      CALLCENTER_AUTH_PASSWORD: auth
+      CALLCENTER_APP_PASSWORD: app
+      CALLCENTER_WORKER_PASSWORD: worker
+      CALLCENTER_DISPATCHER_PASSWORD: dispatcher
+      CALLCENTER_READONLY_PASSWORD: readonly
     ports:
       - "127.0.0.1:${E2E_POSTGRES_PORT:-25433}:5432"
     tmpfs:
@@ -27,7 +27,7 @@ services:
     volumes:
       - ./docker/postgres/init/roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d lobbystack"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d callcenter"]
       interval: 2s
       timeout: 5s
       retries: 30
@@ -82,10 +82,10 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgres://lobbystack_worker:worker@postgres:5432/lobbystack
-      LOBBYSTACK_DISPATCHER_DATABASE_URL: postgres://lobbystack_dispatcher:dispatcher@postgres:5432/lobbystack
+      DATABASE_URL: postgres://callcenter_worker:worker@postgres:5432/callcenter
+      CALLCENTER_DISPATCHER_DATABASE_URL: postgres://callcenter_dispatcher:dispatcher@postgres:5432/callcenter
       REDIS_URL: redis://redis:6379
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       SMTP_SECURE: "false"
-      EMAIL_FROM: LobbyStack <no-reply@example.test>
+      EMAIL_FROM: Digital Construct Call Center <no-reply@example.test>

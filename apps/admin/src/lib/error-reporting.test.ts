@@ -26,7 +26,7 @@ describe("server exception reporting", () => {
     vi.stubEnv("POSTHOG_CAPTURE_DEV_EXCEPTIONS", "true");
     await reportServerError(new Error("Local failure the developer wants to see"), { operation: "fixture" });
     expect(mocks.capture).toHaveBeenCalledTimes(1);
-    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "lobbystack-admin", environment: "development", release: "development" });
+    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "callcenter-admin", environment: "development", release: "development" });
   });
   it("reports a Docker Compose self-host's exceptions, whose release reads development", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture");
@@ -34,7 +34,7 @@ describe("server exception reporting", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     await reportServerError(new Error("Self-hosted failure"), { operation: "fixture" });
     expect(mocks.capture).toHaveBeenCalledTimes(1);
-    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "lobbystack-admin", release: "development" });
+    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "callcenter-admin", release: "development" });
   });
   it("captures sanitized diagnostics once and retains correlation", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture");
@@ -86,7 +86,7 @@ describe("server exception reporting", () => {
   });
   it("sends a Polar webhook report with Polar's ids and the reason, and types out any other field", async () => {
     vi.stubEnv("NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN", "fixture");
-    vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+    vi.stubEnv("APP_BASE_URL", "https://staging.callcenter.srv1912542.hstgr.cloud");
     vi.spyOn(console, "error").mockImplementation(() => {});
     await reportPolarWebhookError(new Error("fixture"), { operation: "polar_webhook.unresolved", route: "/api/webhooks/polar", method: "POST", provider: "polar", eventType: "subscription.active", reason: "unknown_business", providerEventId: "delivery-1", subscriptionId: "sub-1" });
     const [, , properties] = mocks.capture.mock.calls[0]!;

@@ -2,20 +2,20 @@ import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { appointments, businessHours, businessMemberships, businesses, calendarBusyBlocks, calendarConnections, closures, createDatabaseClient, numberTrials, services, staff, staffServiceAssignments, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, businessHours, businessMemberships, businesses, calendarBusyBlocks, calendarConnections, closures, createDatabaseClient, numberTrials, services, staff, staffServiceAssignments, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { bookAppointment, findAvailability, findOpeningsInTransaction, rescheduleAppointmentInTransaction } from "./booking";
 import { businessToday, createEmployee, deleteEmployee, listEmployees, resolveEmployee, updateEmployee } from "./employees";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Employee integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {

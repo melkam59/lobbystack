@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { completeVoiceFollowUpTasks, getCallDetail } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { completeVoiceFollowUpTasks, getCallDetail } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

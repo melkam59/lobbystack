@@ -9,9 +9,9 @@ const domain = vi.hoisted(() => ({
   numberRegistrationToSync: vi.fn(),
   reserveRegisteredNumberClaim: vi.fn(),
 }));
-vi.mock("@lobbystack/domain", () => domain);
+vi.mock("@callcenter/domain", () => domain);
 
-import { RegistrationDiscardError, RegistrationMissingError } from "@lobbystack/providers/telephony/numberRegistration";
+import { RegistrationDiscardError, RegistrationMissingError } from "@callcenter/providers/telephony/numberRegistration";
 
 import { discardNumberRegistration, purchaseRegisteredNumber, REGISTERED_NUMBER_RETRY_MS, REGISTRATION_DISCARD_MAX_WAIT_MS, REGISTRATION_DISCARD_RETRY_MS, sweepNumberRegistrations, syncNumberRegistration } from "./numberRegistrationJobs";
 

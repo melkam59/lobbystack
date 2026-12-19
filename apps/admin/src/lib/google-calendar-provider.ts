@@ -1,4 +1,4 @@
-import { GoogleCalendarProvider } from "@lobbystack/providers";
+import { GoogleCalendarProvider } from "@callcenter/providers";
 
 export function googleCalendarProvider(): GoogleCalendarProvider {
   const clientId = process.env.GOOGLE_CLIENT_ID;

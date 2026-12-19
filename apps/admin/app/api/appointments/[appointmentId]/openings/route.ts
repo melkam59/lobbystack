@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { findRescheduleOpenings } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { findRescheduleOpenings } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

@@ -4,7 +4,7 @@ seoTitle: "Atención telefónica en Quebec: precios y opciones"
 description: "Servicio de atención telefónica en Quebec: 7 centros de llamadas y recepcionistas con IA comparados en noviembre de 2026, con sus precios y lo que cambia la Ley 96."
 pubDate: 2026-11-03T09:00:00-05:00
 updatedDate: 2026-11-03T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/phone-answering-service-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-service-quebec"
 
 Un **servicio de atención telefónica** contesta las llamadas de su empresa cuando usted no puede: un equipo de operadores en un centro de llamadas o una recepcionista con IA. En Quebec, pocos centros de llamadas publican sus precios. RTL anuncia planes desde CAD 85 al mes en horario de oficina, y los demás trabajan con presupuesto. Las recepcionistas con IA muestran sus tarifas, desde USD 30 al mes.
 
-*Precios revisados el 3 de noviembre de 2026 en el sitio de cada proveedor, en dólares canadienses salvo que se indique otra moneda. LobbyStack escribió esta guía y vende una recepcionista con IA. Por eso aparece en la tabla, en último lugar, con sus límites.*
+*Precios revisados el 3 de noviembre de 2026 en el sitio de cada proveedor, en dólares canadienses salvo que se indique otra moneda. Digital Construct escribió esta guía y vende una recepcionista con IA. Por eso aparece en la tabla, en último lugar, con sus límites.*
 
 ## ¿Qué es un servicio de atención telefónica?
 
@@ -39,7 +39,7 @@ Buscamos los servicios que atienden en francés a las empresas de Quebec y leím
 | [Centre d'appel STP](https://www.centredappelstp.com/) | Operadores bilingües | Ciudad de Quebec | Con presupuesto, sin contrato ni cargo de instalación | Línea de urgencias 24 horas |
 | [Callora](https://callora.ca/tarifs) | Recepcionista con IA | Sept-Îles | CAD 0.49 por minuto, más CAD 5 al mes por el número, impuestos aparte | 24 horas |
 | [Dialbox](https://dialbox.ca/pricing) | Recepcionista con IA | Canadá | CAD 129 al mes por 100 llamadas, CAD 299 por 300 | 24 horas |
-| [LobbyStack](/es/pricing/) | Recepcionista con IA | Canadá | USD 30 al mes por 150 minutos, luego USD 0.20 por minuto | 24 horas |
+| [Digital Construct](/es/pricing/) | Recepcionista con IA | Canadá | USD 30 al mes por 150 minutos, luego USD 0.20 por minuto | 24 horas |
 
 Communication LGP y [Telmatik](https://telmatik.com/LandingPage/), en la Rive-Sud de Montreal, pertenecen a la misma empresa, Tootelo Innovation. Si pide dos presupuestos, habla con el mismo proveedor.
 
@@ -53,7 +53,7 @@ Tomemos un plomero o una clínica que pierde 40 llamadas al mes, de 3 minutos ca
 |---|---|---|
 | Callora | 120 minutos a CAD 0.49, más CAD 5 por el número | CAD 63.80, impuestos aparte |
 | Dialbox | Plan Core, 100 llamadas incluidas | CAD 129 |
-| LobbyStack | Starter, 150 minutos incluidos | USD 30 |
+| Digital Construct | Starter, 150 minutos incluidos | USD 30 |
 | RTL | Plan inicial, horario de oficina | Desde CAD 85, según el volumen |
 
 Para Kewix, LGP y STP, pida un presupuesto con el mismo volumen. Pida que le precisen el precio por minuto o por llamada, la duración mínima facturada, el horario cubierto y el preaviso de cancelación.
@@ -78,7 +78,7 @@ Elija operadores si sus llamadas exigen criterio: un cliente enojado, una lista 
 
 Elija una recepcionista con IA si la mayoría de sus llamadas se parecen: preguntas sobre su horario y sus precios, citas por reservar, urgencias por transferir. Contesta de noche y el fin de semana al mismo precio, toma varias llamadas a la vez y reserva durante la llamada.
 
-LobbyStack, por ejemplo, habla más de 70 idiomas, incluidos el francés y el inglés. Reserva en Google Calendar, Cal.com o Calendly, envía la confirmación por SMS a los clientes que la aceptan y transfiere a su celular las llamadas que sus reglas marcan como urgentes. Sus límites: cobra en dólares estadounidenses, solo se conecta a Google Calendar, Cal.com y Calendly, y no reemplaza a una persona en una llamada delicada. Nuestra página de [recepcionista con IA en Quebec](/es/solutions/ai-receptionist-quebec/) detalla esta configuración.
+Digital Construct, por ejemplo, habla más de 70 idiomas, incluidos el francés y el inglés. Reserva en Google Calendar, Cal.com o Calendly, envía la confirmación por SMS a los clientes que la aceptan y transfiere a su celular las llamadas que sus reglas marcan como urgentes. Sus límites: cobra en dólares estadounidenses, solo se conecta a Google Calendar, Cal.com y Calendly, y no reemplaza a una persona en una llamada delicada. Nuestra página de [recepcionista con IA en Quebec](/es/solutions/ai-receptionist-quebec/) detalla esta configuración.
 
 ## ¿Cómo elegir un servicio de atención telefónica en Quebec?
 
@@ -92,7 +92,7 @@ LobbyStack, por ejemplo, habla más de 70 idiomas, incluidos el francés y el in
 
 ### ¿Cuánto cuesta un servicio de atención telefónica en Quebec?
 
-El 3 de noviembre de 2026, RTL anunciaba planes desde CAD 85 al mes en horario de oficina, y los demás centros de llamadas quebequenses que consultamos trabajaban con presupuesto. Las recepcionistas con IA publican sus precios: CAD 0.49 por minuto en Callora, CAD 129 al mes por 100 llamadas en Dialbox y USD 30 al mes por 150 minutos en LobbyStack.
+El 3 de noviembre de 2026, RTL anunciaba planes desde CAD 85 al mes en horario de oficina, y los demás centros de llamadas quebequenses que consultamos trabajaban con presupuesto. Las recepcionistas con IA publican sus precios: CAD 0.49 por minuto en Callora, CAD 129 al mes por 100 llamadas en Dialbox y USD 30 al mes por 150 minutos en Digital Construct.
 
 ### ¿Un servicio de atención telefónica debe contestar en francés?
 
@@ -104,7 +104,7 @@ Sí. Usted activa con su compañía telefónica un desvío de llamadas al númer
 
 ### ¿Una recepcionista con IA puede reservar citas?
 
-Sí, si se conecta a su calendario. LobbyStack ofrece los horarios libres de su Google Calendar, Cal.com o Calendly y reserva durante la llamada. Un centro de llamadas también puede reservar, pero pregunte si ese servicio cuesta más.
+Sí, si se conecta a su calendario. Digital Construct ofrece los horarios libres de su Google Calendar, Cal.com o Calendly y reserva durante la llamada. Un centro de llamadas también puede reservar, pero pregunte si ese servicio cuesta más.
 
 ### ¿Un servicio de atención contesta de noche y el fin de semana?
 
@@ -112,4 +112,4 @@ Los centros de llamadas de la tabla ofrecen servicio las 24 horas, a menudo en u
 
 ## Pruebe antes de elegir
 
-Tome el número de llamadas de su último mes y busque su fila en la tabla de las 40 llamadas. Si le interesa una recepcionista con IA, el plan gratuito de LobbyStack incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Llámela en francés con sus preguntas reales. [Cree una cuenta gratuita](https://app.lobbystack.com/es/signup) o [consulte los precios](/es/pricing/).
+Tome el número de llamadas de su último mes y busque su fila en la tabla de las 40 llamadas. Si le interesa una recepcionista con IA, el plan gratuito de Digital Construct incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Llámela en francés con sus preguntas reales. [Cree una cuenta gratuita](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) o [consulte los precios](/es/pricing/).

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { demoSnapshot, type BusinessContextSnapshot, type SnapshotAgent } from "@lobbystack/shared";
+import { demoSnapshot, type BusinessContextSnapshot, type SnapshotAgent } from "@callcenter/shared";
 
 import { buildBusinessContextSnapshot, businessHasPhoneNumber, snapshotForAgent } from "./snapshot";
 

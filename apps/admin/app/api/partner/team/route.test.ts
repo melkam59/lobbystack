@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), invite: vi.fn(), change: vi.fn(), remove: vi.fn(), revoke: vi.fn(), limit: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/fixed-window-limit", () => ({ enforceFixedWindow: fixture.limit, fixedWindowLimit: () => ({}) }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerTeam: fixture.list, invitePartnerMember: fixture.invite, changePartnerMemberRole: fixture.change, removePartnerMember: fixture.remove, revokePartnerInvitation: fixture.revoke }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerTeam: fixture.list, invitePartnerMember: fixture.invite, changePartnerMemberRole: fixture.change, removePartnerMember: fixture.remove, revokePartnerInvitation: fixture.revoke }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE, GET, PATCH, POST } from "./route";

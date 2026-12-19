@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { appointments, businesses, calendarConnections, calls, contacts, conversations, createDatabaseClient, notifications, outboxMessages, services, staff, users, webCallPhoneChecks, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, businesses, calendarConnections, calls, contacts, conversations, createDatabaseClient, notifications, outboxMessages, services, staff, users, webCallPhoneChecks, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { bookForCaller, findOpenings } from "./agentActions";
 import { disconnectCalendarInTransaction } from "./calendar";
@@ -11,14 +11,14 @@ import { saveLinkedServiceSlots, syncCalendarEventTypes, type ImportedEventType 
 import { updateServiceInTransaction } from "./catalog";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Calendar event type integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -45,7 +45,7 @@ async function seed(tx: DatabaseTransaction) {
   await tx.insert(staff).values({ businessId, name: "Ana", timezone, isEmployee: true });
   const [connection] = await tx.insert(calendarConnections).values({ businessId, ownerUserId: userId, provider: "calcom", externalAccountId: "owner@example.invalid", status: "connected", lastSyncedAt: new Date() }).returning();
   const [haircut] = await tx.insert(services).values({ businessId, name: "  haircut ", slug: "haircut", durationMinutes: 30, priceMinor: 3000 }).returning();
-  await tx.execute(sql`set local role lobbystack_worker`);
+  await tx.execute(sql`set local role callcenter_worker`);
   return { businessId, connectionId: connection!.id, haircutId: haircut!.id, deskId: desk!.id, db: tx as unknown as Database };
 }
 
@@ -73,7 +73,7 @@ describe.skipIf(!client)("calendar event types as services", () => {
       expect(await tx.select({ id: outboxMessages.id }).from(outboxMessages).where(and(eq(outboxMessages.businessId, businessId), eq(outboxMessages.topic, "snapshot.refresh")))).not.toHaveLength(0);
 
       // A rename in Cal.com shows up after one sync, and nothing changes when nothing did.
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const renamed = [{ ...eventTypes[0]!, title: "Haircut and style" }, eventTypes[1]!];
       expect((await syncCalendarEventTypes({ db }, { businessId, connectionId, eventTypes: renamed })).changed).toBe(true);
       expect((await syncCalendarEventTypes({ db }, { businessId, connectionId, eventTypes: renamed })).changed).toBe(false);
@@ -81,13 +81,13 @@ describe.skipIf(!client)("calendar event types as services", () => {
       expect((await rows())[0]).toMatchObject({ id: haircutId, name: "Haircut and style" });
 
       // The demo's event type is gone: its service is unlinked and off.
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       await syncCalendarEventTypes({ db }, { businessId, connectionId, eventTypes: [renamed[0]!] });
       await tx.execute(sql`reset role`);
       expect((await rows())[1]).toMatchObject({ name: "Product demo", active: false, syncSource: "manual", eventTypeId: null, meetingLink: false });
 
-      // Disconnecting the calendar hands the haircut back to LobbyStack's own availability, still on.
-      await tx.execute(sql`set local role lobbystack_worker`);
+      // Disconnecting the calendar hands the haircut back to Digital Construct Call Center's own availability, still on.
+      await tx.execute(sql`set local role callcenter_worker`);
       await tx.execute(sql`select set_config('app.business_id', ${businessId}, true), set_config('app.actor_type', 'worker', true)`);
       await disconnectCalendarInTransaction(tx, { businessId, connectionId });
       await tx.execute(sql`reset role`);
@@ -100,7 +100,7 @@ describe.skipIf(!client)("calendar event types as services", () => {
     const setup = async (tx: DatabaseTransaction) => {
       const seeded = await seed(tx);
       const sync = async (types: ImportedEventType[]) => {
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         const result = await syncCalendarEventTypes({ db: seeded.db }, { businessId: seeded.businessId, connectionId: seeded.connectionId, eventTypes: types });
         await tx.execute(sql`reset role`);
         return result;
@@ -215,7 +215,7 @@ describe.skipIf(!client)("calendar event types as services", () => {
       expect(await tx.select({ topic: outboxMessages.topic }).from(outboxMessages).where(and(eq(outboxMessages.businessId, businessId), eq(outboxMessages.aggregateId, appointment!.id), eq(outboxMessages.topic, "calendar.syncAppointment")))).toHaveLength(1);
 
       // The booked slot isn't offered again before the next sync, and a second caller with the same email reuses the contact.
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const left = await findOpenings({ db }, { businessId, serviceName: "Product demo", date });
       expect(left.ok && left.openings.map((opening) => opening.startsAt)).toEqual([slots[1], slots[2]].map((slot) => new Date(slot!).toISOString()));
       expect(await bookForCaller({ db }, { businessId, service: { name: "Product demo" }, startsAt: slots[0]!, timezone, contactEmail: "ADA@example.com", channel: "web_chat" })).toEqual({ ok: false, reason: "taken" });
@@ -225,7 +225,7 @@ describe.skipIf(!client)("calendar event types as services", () => {
 
       // Slots older than a sync's worth stop bookings, as stale busy time does.
       await tx.update(services).set({ calendarSlotsSyncedAt: new Date(Date.now() - 60 * 60_000) }).where(eq(services.id, demo));
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       expect(await findOpenings({ db }, { businessId, serviceName: "Product demo", date })).toMatchObject({ openings: [], reason: "calendar_not_synced" });
     });
   });
@@ -279,7 +279,7 @@ describe.skipIf(!client)("calendar event types as services", () => {
       };
       const status = async (phone: string) => (await tx.select({ status: contacts.smsConsentStatus }).from(contacts).where(and(eq(contacts.businessId, businessId), eq(contacts.phone, phone))))[0]?.status;
       const book = async (callId: string, startsAt: string, contactPhone: string) => {
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         const result = await bookForCaller({ db }, { businessId, service: { name: "Product demo" }, startsAt, timezone, contactEmail: `${contactPhone.slice(-4)}@example.com`, contactPhone, contactName: "Ada", channel: "web_voice", callId, smsConsent: "agreed" });
         await tx.execute(sql`reset role`);
         return result;

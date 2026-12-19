@@ -1,4 +1,4 @@
-import type { DatabaseTransaction } from "@lobbystack/db";
+import type { DatabaseTransaction } from "@callcenter/db";
 
 import { postBusinessNotificationInTransaction, type PostBusinessNotificationInput } from "./businessNotifications";
 import { queueOperatorAlertInTransaction, type OperatorAlertInput } from "./notifications";

@@ -18,7 +18,7 @@ A partner connects its Stripe account through Stripe Connect. The deployment the
 
 Stripe sends invoices and receipts in the partner's name, charges cards, and retries failed payments. The partner handles refunds and disputes in its own Stripe dashboard. The host never holds a business's payment. Businesses that buy a plan from the host keep paying it through Polar.
 
-Both providers are optional on a deployment. Without Stripe Connect, every partner business is billed outside LobbyStack. Without tier products in Polar, the host doesn't bill partners through LobbyStack.
+Both providers are optional on a deployment. Without Stripe Connect, every partner business is billed outside Digital Construct Call Center. Without tier products in Polar, the host doesn't bill partners through Digital Construct Call Center.
 
 ## Rationale
 
@@ -26,7 +26,7 @@ A partner owns the relationship with its businesses, so the bill has to come fro
 
 We considered two alternatives:
 
-- **Billing outside the product.** The deployment would send businesses no bill, and partners would invoice from their own tools. echowin and RingReady work this way, and Synthflow has since September 2026. We rejected it: a small partner without billing tools would have to set some up before it could sell LobbyStack.
+- **Billing outside the product.** The deployment would send businesses no bill, and partners would invoice from their own tools. echowin and RingReady work this way, and Synthflow has since September 2026. We rejected it: a small partner without billing tools would have to set some up before it could sell Digital Construct Call Center.
 - **The host collects and pays partners out.** The host would charge businesses and send partners their share. That makes the host responsible for each business's tax, refunds, and failed payments, and for partner payouts.
 
 Six of the full white-label products we studied bill through the partner's Stripe: GoHighLevel, Autocalls, Famulor, Vapify, VoiceAI Connect, and Assistable.

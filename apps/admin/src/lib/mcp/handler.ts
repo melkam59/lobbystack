@@ -19,8 +19,8 @@ import {
   type ResolvedOAuthGrant,
   type ResolvedPartnerOAuthGrant,
   type ResolvedPlatformKey,
-} from "@lobbystack/domain";
-import { isApiKeyScope, keyHasScope, type ApiErrorCode, type ApiKeyScope } from "@lobbystack/shared";
+} from "@callcenter/domain";
+import { isApiKeyScope, keyHasScope, type ApiErrorCode, type ApiKeyScope } from "@callcenter/shared";
 
 import { runAfterResponse } from "../after-response";
 import { configuredAppOrigins } from "../app-origins";
@@ -28,11 +28,11 @@ import { createWorkerDomainContext } from "../domain-context";
 import { enforceApiRateLimit } from "../public-api/rate-limit";
 import { mcpBearerChallenge, mcpResourceUrl, tokenAudienceMatches } from "./oauth-config";
 import { partnerMcpTools } from "./partner-tools";
-import { createLobbyStackMcpServer, type McpPrincipal, type McpServerDependencies } from "./server";
+import { createCallCenterMcpServer, type McpPrincipal, type McpServerDependencies } from "./server";
 import { mcpTools } from "./tools";
 
 // HTTP entry for /api/mcp: Streamable HTTP, stateless. Callers authenticate
-// with a LobbyStack API key (`Bearer lsk_...`), an OAuth access token issued
+// with a Digital Construct Call Center API key (`Bearer lsk_...`), an OAuth access token issued
 // to an MCP client (`Bearer lsa_...`), or a partner's platform key (`Bearer
 // lsp_...`). A per-business key or a business grant picks one business. A
 // partner's platform key or an agency grant acts for the partner, and names
@@ -133,7 +133,7 @@ function principalFromAuthInfo(authInfo: AuthInfo | undefined): McpPrincipal {
   return { ...principal, scopes };
 }
 
-export function createLobbyStackMcpHttpHandler(dependencies: McpHandlerDependencies = {}): (request: Request) => Promise<Response> {
+export function createCallCenterMcpHttpHandler(dependencies: McpHandlerDependencies = {}): (request: Request) => Promise<Response> {
   const serverDependencies: McpServerDependencies = {
     context: dependencies.context ?? (createWorkerDomainContext as () => DomainContext),
     rateLimit: dependencies.rateLimit ?? enforceApiRateLimit,
@@ -154,7 +154,7 @@ export function createLobbyStackMcpHttpHandler(dependencies: McpHandlerDependenc
   const touchGrant = dependencies.touchGrant ?? (async (grantId: string) => await touchOAuthGrant(serverDependencies.context(), grantId));
   const findPlatformKey = dependencies.resolvePlatformKey ?? (async (value: string) => await resolvePlatformKey(serverDependencies.context(), value));
   const touchPlatformKey = dependencies.touchPlatformKey ?? (async (resolved: ResolvedPlatformKey) => await touchPlatformKeyLastUsed(serverDependencies.context(), resolved));
-  const mcp: McpHttpHandler = createMcpHandler(({ authInfo }) => createLobbyStackMcpServer(principalFromAuthInfo(authInfo), serverDependencies), {
+  const mcp: McpHttpHandler = createMcpHandler(({ authInfo }) => createCallCenterMcpServer(principalFromAuthInfo(authInfo), serverDependencies), {
     onerror: (error) => console.warn(JSON.stringify({ event: "mcp.transport_error", message: error.message })),
   });
 
@@ -163,10 +163,10 @@ export function createLobbyStackMcpHttpHandler(dependencies: McpHandlerDependenc
     // outside the configured app URLs is refused, including one that matches the
     // request's Host, so a DNS-rebinding page cannot drive the endpoint.
     const origin = request.headers.get("origin");
-    if (origin !== null && !trustedMcpOrigins().has(origin.trim())) return jsonError(403, "forbidden", "This origin may not call the LobbyStack MCP server.");
+    if (origin !== null && !trustedMcpOrigins().has(origin.trim())) return jsonError(403, "forbidden", "This origin may not call the Digital Construct Call Center MCP server.");
 
     const token = bearerToken(request.headers.get("authorization"));
-    if (!token) return jsonError(401, "unauthorized", "Sign in with OAuth, or send a LobbyStack API key as Authorization: Bearer <key>.", { "WWW-Authenticate": mcpBearerChallenge() });
+    if (!token) return jsonError(401, "unauthorized", "Sign in with OAuth, or send a Digital Construct Call Center API key as Authorization: Bearer <key>.", { "WWW-Authenticate": mcpBearerChallenge() });
 
     let credential: VerifiedCredential | null = null;
     if (isOAuthAccessToken(token)) {

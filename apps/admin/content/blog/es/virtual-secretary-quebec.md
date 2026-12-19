@@ -4,7 +4,7 @@ seoTitle: "Secretaria virtual en Quebec: tarifas y opciones en 2026"
 description: "Secretaria virtual en Quebec: qué hace, sus tarifas por hora en noviembre de 2026 y cuándo basta una recepcionista con IA para sus llamadas. Con precios y cálculos."
 pubDate: 2026-11-03T09:30:00-05:00
 updatedDate: 2026-11-03T09:30:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/virtual-secretary-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "virtual-secretary-quebec"
 
 Una **secretaria virtual** trabaja a distancia para su empresa: contesta sus llamadas, gestiona su correo y su agenda, y se encarga de parte de su trabajo administrativo. En Quebec, las agencias de colocación que publican sus precios cobraban de CAD 9.99 a CAD 19.95 por hora en noviembre de 2026, más cargos de reclutamiento. Si solo necesita que alguien conteste el teléfono, una recepcionista con IA cuesta menos.
 
-*Precios revisados el 3 de noviembre de 2026 en el sitio de cada proveedor, en dólares canadienses salvo que se indique otra moneda. LobbyStack escribió esta guía y vende una recepcionista con IA, que presentamos más abajo como la nuestra.*
+*Precios revisados el 3 de noviembre de 2026 en el sitio de cada proveedor, en dólares canadienses salvo que se indique otra moneda. Digital Construct escribió esta guía y vende una recepcionista con IA, que presentamos más abajo como la nuestra.*
 
 ## ¿Qué hace una secretaria virtual?
 
@@ -66,7 +66,7 @@ Para una empresa que sobre todo necesita que alguien conteste el teléfono mient
 
 Una recepcionista con IA basta si la mayoría de sus llamadas siguen el mismo camino: una pregunta sobre su horario o sus precios, una cita por reservar, una urgencia por transferir, un mensaje por tomar. No prepara sus facturas ni ordena su correo. Para ese trabajo, una asistente sigue siendo útil, y puede trabajar menos horas si la IA toma las llamadas.
 
-Con LobbyStack, por ejemplo:
+Con Digital Construct, por ejemplo:
 
 - habla más de 70 idiomas, incluidos el francés y el inglés;
 - contesta a partir de su sitio web, sus documentos y los precios que usted le da;
@@ -95,7 +95,7 @@ Solo si usted compra esas horas. La mayoría trabaja de día. Para las llamadas 
 
 ### ¿Una secretaria virtual puede reservar mis citas?
 
-Sí, si le da acceso a su agenda. Una recepcionista con IA como LobbyStack también reserva durante la llamada, en Google Calendar, Cal.com o Calendly, y envía la confirmación por SMS al cliente que la acepta.
+Sí, si le da acceso a su agenda. Una recepcionista con IA como Digital Construct también reserva durante la llamada, en Google Calendar, Cal.com o Calendly, y envía la confirmación por SMS al cliente que la acepta.
 
 ### ¿Una recepcionista con IA puede reemplazar a una secretaria virtual?
 
@@ -103,4 +103,4 @@ Para las llamadas habituales, sí. Para el correo, las facturas y los expediente
 
 ## Pruebe una recepcionista con IA antes de contratar a alguien
 
-El plan gratuito de LobbyStack incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Agregue sus servicios en francés, llámela con sus preguntas reales y vea qué parte de sus llamadas resuelve sola. [Cree una cuenta gratuita](https://app.lobbystack.com/es/signup) o lea nuestra página de [recepcionista con IA en Quebec](/es/solutions/ai-receptionist-quebec/).
+El plan gratuito de Digital Construct incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Agregue sus servicios en francés, llámela con sus preguntas reales y vea qué parte de sus llamadas resuelve sola. [Cree una cuenta gratuita](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) o lea nuestra página de [recepcionista con IA en Quebec](/es/solutions/ai-receptionist-quebec/).

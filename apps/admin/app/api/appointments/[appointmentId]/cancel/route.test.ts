@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ cancel: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ cancelAppointment: fixture.cancel }));
+vi.mock("@callcenter/domain", () => ({ cancelAppointment: fixture.cancel }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

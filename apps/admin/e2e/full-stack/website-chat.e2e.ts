@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
 
-import { conversations } from "@lobbystack/db";
-import { refreshBusinessSnapshot } from "@lobbystack/domain";
+import { conversations } from "@callcenter/db";
+import { refreshBusinessSnapshot } from "@callcenter/domain";
 
 import commonCopy from "../../public/locales/en/common.json" with { type: "json" };
 import navCopy from "../../public/locales/en/nav.json" with { type: "json" };

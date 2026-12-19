@@ -30,12 +30,12 @@ const whiteLabelLink = { label: "Bela etiketa", href: "/white-label/" }
 const existingNumberFaq: FaqItem = {
   question: "Da li radi sa mojim postojećim poslovnim brojem?",
   answer:
-    "Da. Preusmerite pozive sa broja koji Vaši klijenti već znaju ili koristite poseban LobbyStack broj za višak poziva i pozive van radnog vremena.",
+    "Da. Preusmerite pozive sa broja koji Vaši klijenti već znaju ili koristite poseban Digital Construct broj za višak poziva i pozive van radnog vremena.",
 }
 
 const callReviewFaq = (details: string): FaqItem => ({
   question: "Da li ću videti o čemu se razgovaralo u svakom pozivu?",
-  answer: `Da. LobbyStack na kontrolnoj tabli čuva rezime, transkript i snimak svakog poziva, zajedno sa ${details}. Kada primi poruku, Vaš tim dobija obaveštenje e-poštom, ili SMS-om ako ga uključite.`,
+  answer: `Da. Digital Construct na kontrolnoj tabli čuva rezime, transkript i snimak svakog poziva, zajedno sa ${details}. Kada primi poruku, Vaš tim dobija obaveštenje e-poštom, ili SMS-om ako ga uključite.`,
 })
 
 const tradeRelatedLinks = [
@@ -105,16 +105,16 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
     group: "solution",
     slug: "ai-phone-answering",
     path: "/solutions/ai-phone-answering/",
-    title: "AI služba za odgovaranje na pozive za male firme | LobbyStack",
+    title: "AI služba za odgovaranje na pozive za male firme | Digital Construct",
     description:
-      "LobbyStack, AI služba za odgovaranje na pozive, javlja se umesto Vas, zakazuje termine u Google Calendar, Cal.com ili Calendly i preusmerava hitne pozive. Isprobajte besplatno.",
+      "Digital Construct, AI služba za odgovaranje na pozive, javlja se umesto Vas, zakazuje termine u Google Calendar, Cal.com ili Calendly i preusmerava hitne pozive. Isprobajte besplatno.",
     eyebrow: "AI odgovaranje na pozive",
     h1: "AI služba za odgovaranje na pozive na koje Vi ne stižete da se javite",
     intro:
-      "Kada ste na poslu ili sa klijentom, pozivalac kome se niko ne javi zove sledeću firmu sa svog spiska. LobbyStack se javlja na Vaš broj, zakazuje posetu u Google Calendar, Cal.com ili Calendly i zvoni na Vaš telefon kada je poziv hitan.",
+      "Kada ste na poslu ili sa klijentom, pozivalac kome se niko ne javi zove sledeću firmu sa svog spiska. Digital Construct se javlja na Vaš broj, zakazuje posetu u Google Calendar, Cal.com ili Calendly i zvoni na Vaš telefon kada je poziv hitan.",
     image: "/illustrations/call-capture.webp",
     imageAlt:
-      "AI služba za odgovaranje na pozive LobbyStack se javlja na poziv dok je tim zauzet",
+      "AI služba za odgovaranje na pozive Digital Construct se javlja na poziv dok je tim zauzet",
     proofPoints: [
       "Radi na poslovnom broju koji već imate",
       "Zakazuje u Google Calendar, Cal.com ili Calendly tokom poziva",
@@ -124,7 +124,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
     sections: [
       {
         title: "Naša AI služba za odgovaranje na pozive koristi Vaše podatke i zakazuje posetu",
-        body: "Pozivaoci razgovaraju kao što bi razgovarali sa Vašom recepcijom. LobbyStack odgovara na pitanja na osnovu usluga, cena, radnog vremena i pravila koje dodate i zakazuje posetu pre nego što pozivalac spusti slušalicu.",
+        body: "Pozivaoci razgovaraju kao što bi razgovarali sa Vašom recepcijom. Digital Construct odgovara na pitanja na osnovu usluga, cena, radnog vremena i pravila koje dodate i zakazuje posetu pre nego što pozivalac spusti slušalicu.",
         points: [
           "Odgovara na osnovu teksta, PDF dokumenata ili stranica sa Vašeg sajta",
           "Nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i, ako pozivalac pristane, šalje potvrdu i podsetnik SMS-om",
@@ -132,7 +132,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Hitni pozivi stižu do osobe",
-        body: "Običnim rečima napišite šta je hitno, na primer voda koja curi kroz plafon ili klijent koji traži vlasnika. LobbyStack postavlja pitanja koja Vaše pravilo traži, a zatim preusmerava poziv na Vaš dežurni broj ili na zaposlenog kog pozivalac traži.",
+        body: "Običnim rečima napišite šta je hitno, na primer voda koja curi kroz plafon ili klijent koji traži vlasnika. Digital Construct postavlja pitanja koja Vaše pravilo traži, a zatim preusmerava poziv na Vaš dežurni broj ili na zaposlenog kog pozivalac traži.",
         points: [
           "Ako se niko ne javi, kaže to pozivaocu i ponudi da primi poruku",
           "Vaš tim može da dobije obaveštenje kada preusmeravanje ne uspe",
@@ -158,7 +158,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Pročitajte kod koji se javlja na Vaš telefon",
-        body: "LobbyStack je otvorenog koda pod MIT licencom. Koristite LobbyStack Cloud ili ga pokrenite na svom serveru sa svojim Twilio i OpenAI nalozima.",
+        body: "Digital Construct je otvorenog koda pod MIT licencom. Koristite Digital Construct Cloud ili ga pokrenite na svom serveru sa svojim Twilio i OpenAI nalozima.",
         points: [
           "Starter i Pro uključuju broj u SAD, Kanadi, Velikoj Britaniji, Australiji ili na Novom Zelandu",
           "Poziv u 2 posle ponoći košta isto kao poziv u podne",
@@ -169,12 +169,12 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       {
         question: "Šta je AI služba za odgovaranje na pozive?",
         answer:
-          "AI služba za odgovaranje na pozive se javlja na Vaše poslovne pozive glasovnom veštačkom inteligencijom umesto osobom. LobbyStack razgovara sa pozivaocem, odgovara na pitanja na osnovu podataka koje dodate, zakazuje termine u Google Calendar, Cal.com ili Calendly, prima poruke i hitne pozive preusmerava Vašem timu, prema pravilima koja napišete.",
+          "AI služba za odgovaranje na pozive se javlja na Vaše poslovne pozive glasovnom veštačkom inteligencijom umesto osobom. Digital Construct razgovara sa pozivaocem, odgovara na pitanja na osnovu podataka koje dodate, zakazuje termine u Google Calendar, Cal.com ili Calendly, prima poruke i hitne pozive preusmerava Vašem timu, prema pravilima koja napišete.",
       },
       {
         question: "Da li je to dobra AI služba za odgovaranje na pozive za malu firmu?",
         answer:
-          "Da. LobbyStack je napravljen za radnje koje vode vlasnici, majstore, klinike i salone kojima telefon zvoni dok su svi zauzeti. Besplatan paket uključuje 30 minuta razgovora mesečno. Starter košta $30 mesečno za 150 minuta, a Pro $100 mesečno za 500, i nijedan paket nema naknadu za aktivaciju.",
+          "Da. Digital Construct je napravljen za radnje koje vode vlasnici, majstore, klinike i salone kojima telefon zvoni dok su svi zauzeti. Besplatan paket uključuje 30 minuta razgovora mesečno. Starter košta $30 mesečno za 150 minuta, a Pro $100 mesečno za 500, i nijedan paket nema naknadu za aktivaciju.",
       },
       {
         question: "Koliko traje podešavanje?",
@@ -184,17 +184,17 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       {
         question: "Mogu li da zadržim svoj poslovni broj?",
         answer:
-          "Da. Prosledite postojeći broj na LobbyStack preko svog telefonskog operatera, a pozivaoci zovu broj koji već znaju. Starter i Pro uključuju i jedan Vaš broj u SAD, Kanadi, Velikoj Britaniji, Australiji ili na Novom Zelandu.",
+          "Da. Prosledite postojeći broj na Digital Construct preko svog telefonskog operatera, a pozivaoci zovu broj koji već znaju. Starter i Pro uključuju i jedan Vaš broj u SAD, Kanadi, Velikoj Britaniji, Australiji ili na Novom Zelandu.",
       },
       {
         question: "Može li da se javlja samo kada smo zauzeti ili zatvoreni?",
         answer:
-          "Da. Podešavanja prosleđivanja kod Vašeg operatera određuju koji pozivi stižu do LobbyStack-a: pozivi kada je linija zauzeta, pozivi na koje se niko ne javi, pozivi posle zatvaranja ili svi pozivi. Podešavanje možete da promenite kad god želite, za praznik ili mirnu nedelju.",
+          "Da. Podešavanja prosleđivanja kod Vašeg operatera određuju koji pozivi stižu do CallCenter-a: pozivi kada je linija zauzeta, pozivi na koje se niko ne javi, pozivi posle zatvaranja ili svi pozivi. Podešavanje možete da promenite kad god želite, za praznik ili mirnu nedelju.",
       },
       {
         question: "Može li da zakazuje termine tokom poziva?",
         answer:
-          "Da. Povežite Google Calendar, Cal.com ili Calendly i dodajte svoje usluge. LobbyStack nudi slobodne termine u okviru radnog vremena, zakazuje onaj koji pozivalac izabere i, ako pozivalac pristane, šalje potvrdu i podsetnik SMS-om 24 sata ranije. Na LobbyStack Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
+          "Da. Povežite Google Calendar, Cal.com ili Calendly i dodajte svoje usluge. Digital Construct nudi slobodne termine u okviru radnog vremena, zakazuje onaj koji pozivalac izabere i, ako pozivalac pristane, šalje potvrdu i podsetnik SMS-om 24 sata ranije. Na Digital Construct Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
       },
       {
         question: "Šta se dešava kada pozivaocu treba prava osoba?",
@@ -242,7 +242,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       },
       pricingLink,
     ],
-    ctaHeading: "Neka LobbyStack preuzme sledeći poziv na koji ne stižete da se javite",
+    ctaHeading: "Neka Digital Construct preuzme sledeći poziv na koji ne stižete da se javite",
     ctaBody:
       "Unesite svoje podatke, prosledite broj i sami ga pozovite. Besplatan paket uključuje 30 minuta razgovora mesečno.",
     ctaPrimaryLabel: "Isprobajte besplatno",
@@ -252,16 +252,16 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
     group: "solution",
     slug: "ai-appointment-scheduler",
     path: "/solutions/ai-appointment-scheduler/",
-    title: "AI zakazivanje termina za dolazne pozive | LobbyStack",
+    title: "AI zakazivanje termina za dolazne pozive | Digital Construct",
     description:
-      "LobbyStack nudi AI zakazivanje termina za pozive koje primate. Nudi slobodne termine iz Google Calendar-a, Cal.com-a ili Calendly-ja, zakazuje posetu i šalje potvrdu SMS-om.",
+      "Digital Construct nudi AI zakazivanje termina za pozive koje primate. Nudi slobodne termine iz Google Calendar-a, Cal.com-a ili Calendly-ja, zakazuje posetu i šalje potvrdu SMS-om.",
     eyebrow: "AI zakazivanje termina",
     h1: "AI zakazivanje termina koje zakaže pozivaoca pre nego što spusti slušalicu",
     intro:
-      "Kada pozivalac dobije govornu poštu, sledeća firma koju pozove može da ga zakaže pre nego što mu uzvratite poziv. LobbyStack se javlja, nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja, zakazuje onaj koji pozivalac izabere i šalje mu potvrdu SMS-om.",
+      "Kada pozivalac dobije govornu poštu, sledeća firma koju pozove može da ga zakaže pre nego što mu uzvratite poziv. Digital Construct se javlja, nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja, zakazuje onaj koji pozivalac izabere i šalje mu potvrdu SMS-om.",
     image: "/illustrations/booking-flow.webp",
     imageAlt:
-      "LobbyStack AI zakazivanje termina upisuje pozivaoca u slobodan termin",
+      "Digital Construct AI zakazivanje termina upisuje pozivaoca u slobodan termin",
     proofPoints: [
       "Zakazuje u Google Calendar, Cal.com ili Calendly tokom poziva",
       "Nudi samo termine u okviru Vašeg radnog vremena",
@@ -274,7 +274,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
         body: "Saznaje koja usluga treba pozivaocu, pronalazi termine dovoljno duge za taj posao i daje mu da bira. Pozivalac izabere jedan, a termin se pojavljuje u Vašem Google Calendar-u, Cal.com-u ili Calendly-ju.",
         points: [
           "Ako pozivalac pristane, odmah mu šalje potvrdu SMS-om, a podsetnik 24 sata ranije",
-          "Na LobbyStack Cloud-u SMS poruke stižu na američke i kanadske brojeve",
+          "Na Digital Construct Cloud-u SMS poruke stižu na američke i kanadske brojeve",
         ],
       },
       {
@@ -304,8 +304,8 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
         ],
       },
       {
-        title: "Za koje pozive služi LobbyStack AI zakazivanje termina",
-        body: "LobbyStack obavlja AI zakazivanje termina za pozive koji stižu do Vas. Ne zove spiskove potencijalnih klijenata i ne prati hladne kontakte. Jedini odlazni pozivi koje upućuje su preusmeravanja.",
+        title: "Za koje pozive služi Digital Construct AI zakazivanje termina",
+        body: "Digital Construct obavlja AI zakazivanje termina za pozive koji stižu do Vas. Ne zove spiskove potencijalnih klijenata i ne prati hladne kontakte. Jedini odlazni pozivi koje upućuje su preusmeravanja.",
         points: [
           "Novi klijenti, stalni klijenti i oni koji zovu van radnog vremena mogu da zakažu već u prvom pozivu",
           "Želite sami da odobrite svaku posetu? Podesite ga da željeno vreme pozivaoca sačuva kao zahtev za Vaš tim",
@@ -317,18 +317,18 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       {
         question: "Šta je AI zakazivanje termina?",
         answer:
-          "AI zakazivanje termina znači da glasovna veštačka inteligencija zakazuje termine telefonom. LobbyStack se javlja na Vaše dolazne pozive, pita šta pozivaocu treba, nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje onaj koji izabere. Ne upućuje odlazne prodajne pozive.",
+          "AI zakazivanje termina znači da glasovna veštačka inteligencija zakazuje termine telefonom. Digital Construct se javlja na Vaše dolazne pozive, pita šta pozivaocu treba, nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje onaj koji izabere. Ne upućuje odlazne prodajne pozive.",
       },
       {
         question:
           "Da li je AI zakazivanje termina isto što i AI ugovaranje sastanaka?",
         answer:
-          "Ne sasvim. Ugovaranje sastanaka često znači odlazne pozive kojima se zakazuju prodajni sastanci, a AI zakazivanje termina obrađuje pozive koji stižu do Vas. Ljudi koriste oba naziva. LobbyStack radi ovo drugo: zakazuje, pomera i otkazuje termine dok je pozivalac na vezi.",
+          "Ne sasvim. Ugovaranje sastanaka često znači odlazne pozive kojima se zakazuju prodajni sastanci, a AI zakazivanje termina obrađuje pozive koji stižu do Vas. Ljudi koriste oba naziva. Digital Construct radi ovo drugo: zakazuje, pomera i otkazuje termine dok je pozivalac na vezi.",
       },
       {
         question: "U koji kalendar zakazuje?",
         answer:
-          "U Google Calendar, Cal.com ili Calendly. Povežete nalog i izaberete kalendar ili tip događaja u koji stižu termini. LobbyStack iz njega čita zauzeto vreme, pa ne nudi termin koji je već zauzet.",
+          "U Google Calendar, Cal.com ili Calendly. Povežete nalog i izaberete kalendar ili tip događaja u koji stižu termini. Digital Construct iz njega čita zauzeto vreme, pa ne nudi termin koji je već zauzet.",
       },
       {
         question: "Mogu li da izaberem koja pitanja postavlja pre zakazivanja?",
@@ -343,7 +343,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       {
         question: "Da li šalje potvrde i podsetnike?",
         answer:
-          "Da, kada pozivalac pristane tokom poziva. LobbyStack SMS-om šalje potvrdu termina, podsetnik 24 sata pre termina i potvrdu otkazivanja. Na LobbyStack Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
+          "Da, kada pozivalac pristane tokom poziva. Digital Construct SMS-om šalje potvrdu termina, podsetnik 24 sata pre termina i potvrdu otkazivanja. Na Digital Construct Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
       },
       {
         question: "Može li da zakazuje termine van radnog vremena?",
@@ -396,16 +396,16 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
     group: "solution",
     slug: "ai-receptionist-for-home-services",
     path: "/solutions/ai-receptionist-for-home-services/",
-    title: "AI recepcioner za kućne usluge i majstore | LobbyStack",
+    title: "AI recepcioner za kućne usluge i majstore | Digital Construct",
     description:
       "AI recepcioner za kućne usluge koji se javlja dok Vaša ekipa radi, zakazuje poslove u Google Calendar, Cal.com ili Calendly i hitne slučajeve preusmerava dežurnom majstoru.",
     eyebrow: "Kućne usluge",
     h1: "AI recepcioner za kućne usluge koji zakazuje poslove dok Vi radite",
     intro:
-      "Ne možete da se javite ispod sudopere ili sa krova. LobbyStack se javlja, beleži adresu i problem, zakazuje posetu u Google Calendar, Cal.com ili Calendly i hitne slučajeve koje ste definisali preusmerava na Vaš dežurni telefon.",
+      "Ne možete da se javite ispod sudopere ili sa krova. Digital Construct se javlja, beleži adresu i problem, zakazuje posetu u Google Calendar, Cal.com ili Calendly i hitne slučajeve koje ste definisali preusmerava na Vaš dežurni telefon.",
     image: "/illustrations/industry-bookings.webp",
     imageAlt:
-      "LobbyStack AI recepcioner za kućne usluge zakazuje posao iz telefonskog poziva",
+      "Digital Construct AI recepcioner za kućne usluge zakazuje posao iz telefonskog poziva",
     proofPoints: [
       "Javlja se na broj koji Vaši klijenti već zovu",
       "Hitne slučajeve preusmerava na Vaš dežurni telefon",
@@ -416,7 +416,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       {
         title:
           "Naša služba za odgovaranje na pozive za kućne usluge odvaja hitne slučajeve od redovnih poslova",
-        body: "Vi odlučujete koji pozivi su hitni. Sve ostalo LobbyStack zakazuje ili zapisuje za Vas.",
+        body: "Vi odlučujete koji pozivi su hitni. Sve ostalo Digital Construct zakazuje ili zapisuje za Vas.",
         points: [
           "Hitni slučajevi, kao što su pukla cev ili kvar grejanja zimi, idu Vašem dežurnom majstoru, sa adresom i opisom problema u transkriptu",
           "Za poslove koji mogu da sačekaju nudi slobodan termin iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zapisuje poziv",
@@ -424,7 +424,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Od zahteva za ponudu do posete za procenu",
-        body: "LobbyStack navodi samo cene koje unesete. Kada cena zavisi od posla, kaže to i zakazuje posetu.",
+        body: "Digital Construct navodi samo cene koje unesete. Kada cena zavisi od posla, kaže to i zakazuje posetu.",
         points: [
           "Beleži adresu i podatke koje Vaša pravila traže",
           "Pozivalac dobija potvrdu posete SMS-om",
@@ -432,7 +432,7 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Zadržite broj koji piše na Vašem vozilu",
-        body: "Preusmerite poslovnu liniju na LobbyStack preko svog telefonskog operatera. Izaberite kada se javlja: kada je linija zauzeta, kada se niko ne javi, posle zatvaranja ili na svaki poziv. Promenite to kad god želite, na primer za praznični vikend.",
+        body: "Preusmerite poslovnu liniju na Digital Construct preko svog telefonskog operatera. Izaberite kada se javlja: kada je linija zauzeta, kada se niko ne javi, posle zatvaranja ili na svaki poziv. Promenite to kad god želite, na primer za praznični vikend.",
         points: [
           "Starter i Pro uključuju i Vaš sopstveni broj",
           "Pozivaoci zovu broj koji već imaju",
@@ -453,18 +453,18 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
       {
         question: "Šta je AI recepcioner za kućne usluge?",
         answer:
-          "To je glasovna veštačka inteligencija koja se javlja na telefon firme za vodoinstalaterske radove, grejanje i klimatizaciju, električne instalacije, krovove ili drugi zanat. LobbyStack se javlja kada Vaša ekipa ne može, beleži adresu i problem, zakazuje posete u Google Calendar, Cal.com ili Calendly, odgovara na pitanja na osnovu Vaših podataka i hitne slučajeve preusmerava na Vaš dežurni broj.",
+          "To je glasovna veštačka inteligencija koja se javlja na telefon firme za vodoinstalaterske radove, grejanje i klimatizaciju, električne instalacije, krovove ili drugi zanat. Digital Construct se javlja kada Vaša ekipa ne može, beleži adresu i problem, zakazuje posete u Google Calendar, Cal.com ili Calendly, odgovara na pitanja na osnovu Vaših podataka i hitne slučajeve preusmerava na Vaš dežurni broj.",
       },
       {
         question:
           "Po čemu se razlikuje od službe za odgovaranje na pozive za kućne usluge?",
         answer:
-          "LobbyStack zakazuje posetu tokom poziva, dok kod službe sa živim operaterima osoba čita Vaš scenario i prima poruku. Hitne slučajeve preusmerava dok je pozivalac još na vezi i čuva rezime, transkript i snimak svakog poziva. Plaćate minute koje potrošite, a poziv noću košta isto kao poziv u podne.",
+          "Digital Construct zakazuje posetu tokom poziva, dok kod službe sa živim operaterima osoba čita Vaš scenario i prima poruku. Hitne slučajeve preusmerava dok je pozivalac još na vezi i čuva rezime, transkript i snimak svakog poziva. Plaćate minute koje potrošite, a poziv noću košta isto kao poziv u podne.",
       },
       {
         question: "Može li da obradi hitne pozive noću?",
         answer:
-          "Da. Vi zapisujete šta je hitno, na primer kvar grejanja, curenje koje traje ili izlivanje kanalizacije. LobbyStack postavlja pitanja koja Vaše pravilo traži, a zatim preusmerava poziv na Vaš dežurni broj. Ako preusmeravanje ne uspe, nudi da primi poruku, a Vaš tim može da dobije obaveštenje.",
+          "Da. Vi zapisujete šta je hitno, na primer kvar grejanja, curenje koje traje ili izlivanje kanalizacije. Digital Construct postavlja pitanja koja Vaše pravilo traži, a zatim preusmerava poziv na Vaš dežurni broj. Ako preusmeravanje ne uspe, nudi da primi poruku, a Vaš tim može da dobije obaveštenje.",
       },
       {
         question: "Hoće li zakazivati poslove dok sam na terenu?",
@@ -527,24 +527,24 @@ const bespokeSolutionPagesSr: Record<string, SeoLandingPage> = {
 
 const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/about/": serbianPage("/about/", {
-    title: "O nama | LobbyStack, AI recepcioner otvorenog koda",
+    title: "O nama | Digital Construct, AI recepcioner otvorenog koda",
     description:
-      "LobbyStack je AI recepcioner otvorenog koda za male firme. Javlja se na pozive, zakazuje termine i prosleđuje pozive Vašem timu.",
+      "Digital Construct je AI recepcioner otvorenog koda za male firme. Javlja se na pozive, zakazuje termine i prosleđuje pozive Vašem timu.",
     eyebrow: "O nama",
-    h1: "LobbyStack je AI recepcioner otvorenog koda za male firme",
+    h1: "Digital Construct je AI recepcioner otvorenog koda za male firme",
     intro:
-      "Napravili smo LobbyStack za vlasnike koji propuštaju pozive dok rade sa klijentom. Javlja se na Vaš telefon, zakazuje termine u Google Calendar, Cal.com ili Calendly i prosleđuje poziv Vašem timu kada pozivaocu treba čovek. Kod je javan pod MIT licencom, pa možete da koristite LobbyStack Cloud ili da ga pokrenete na svom serveru.",
+      "Napravili smo Digital Construct za vlasnike koji propuštaju pozive dok rade sa klijentom. Javlja se na Vaš telefon, zakazuje termine u Google Calendar, Cal.com ili Calendly i prosleđuje poziv Vašem timu kada pozivaocu treba čovek. Kod je javan pod MIT licencom, pa možete da koristite Digital Construct Cloud ili da ga pokrenete na svom serveru.",
     imageAlt:
-      "LobbyStack kod na GitHub-u, pokrenut na LobbyStack Cloud-u ili na Vašem serveru",
+      "Digital Construct kod na GitHub-u, pokrenut na Digital Construct Cloud-u ili na Vašem serveru",
     proofPoints: [
       "Kod pod MIT licencom na GitHub-u",
-      "Radi na LobbyStack Cloud-u ili na Vašem serveru",
+      "Radi na Digital Construct Cloud-u ili na Vašem serveru",
       "Pozivi, termini, preusmeravanja i rezimei na jednoj kontrolnoj tabli",
     ],
     sections: [
       {
         title: "Napravili smo ga za pozive na koje ne možete da se javite",
-        body: "Telefon zazvoni usred šišanja, čišćenja zuba ili posla na drugom kraju grada. Govorna pošta ne zakazuje nikoga, pa pozivalac zove sledeću firmu. Napravili smo LobbyStack da se javi na te pozive, zakaže šta može i ostatak Vam pošalje sa zapisanim detaljima.",
+        body: "Telefon zazvoni usred šišanja, čišćenja zuba ili posla na drugom kraju grada. Govorna pošta ne zakazuje nikoga, pa pozivalac zove sledeću firmu. Napravili smo Digital Construct da se javi na te pozive, zakaže šta može i ostatak Vam pošalje sa zapisanim detaljima.",
         points: [
           "Javlja se dok radite sa klijentom, posle zatvaranja ili dok ste na terenu",
           "Zakazuje u Google Calendar, Cal.com ili Calendly i šalje SMS potvrdu klijentima koji pristanu",
@@ -553,16 +553,16 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Možete da pročitate kako odlučuje šta da uradi u pozivu",
-        body: "Vaš recepcioner razgovara sa Vašim klijentima, čita Vaš kalendar i odlučuje kada da Vas probudi. Treba da možete da proverite kako donosi te odluke. Ceo LobbyStack je na GitHub-u pod MIT licencom, i svako može da ga čita, pokreće ili menja.",
+        body: "Vaš recepcioner razgovara sa Vašim klijentima, čita Vaš kalendar i odlučuje kada da Vas probudi. Treba da možete da proverite kako donosi te odluke. Ceo Digital Construct je na GitHub-u pod MIT licencom, i svako može da ga čita, pokreće ili menja.",
         points: [
           "Sami pročitajte promptove, alate i obradu poziva",
-          "Počnite na LobbyStack Cloud-u i kasnije pređite na svoj server",
+          "Počnite na Digital Construct Cloud-u i kasnije pređite na svoj server",
           "Napravite kopiju projekta i prilagodite je svom načinu rada",
         ],
       },
       {
         title: "Napravljen za firme koje zakazuju telefonom",
-        body: "Pravimo LobbyStack za vlasnike i male timove kojima posao stiže telefonom: salone i spa centre, stomatološke ordinacije, vodoinstalatere i druge majstore, upravnike nekretnina. Agencije mogu i da ga preprodaju svojim klijentima pod sopstvenim brendom.",
+        body: "Pravimo Digital Construct za vlasnike i male timove kojima posao stiže telefonom: salone i spa centre, stomatološke ordinacije, vodoinstalatere i druge majstore, upravnike nekretnina. Agencije mogu i da ga preprodaju svojim klijentima pod sopstvenim brendom.",
         points: [
           "Vlasnici koji propuštaju pozive tokom termina ili na terenu",
           "Firme koje žele da pozivalac završi razgovor sa zakazanim terminom, bez glasovnog menija",
@@ -571,11 +571,11 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Vi odlučujete šta govori, zakazuje i prosleđuje",
-        body: "Pravila pišete običnim jezikom: šta recepcioner sme da kaže pozivaocima, šta sme da zakaže i kada Vam prosleđuje poziv. Na LobbyStack Cloud-u mi vodimo hostovanje, nadzor i ažuriranja. Na svom serveru Vi pokrećete isti kod.",
+        body: "Pravila pišete običnim jezikom: šta recepcioner sme da kaže pozivaocima, šta sme da zakaže i kada Vam prosleđuje poziv. Na Digital Construct Cloud-u mi vodimo hostovanje, nadzor i ažuriranja. Na svom serveru Vi pokrećete isti kod.",
         points: [
           "Dodajte svoj sajt, dokumente, usluge i radno vreme kao njegovo znanje",
           "Pregledajte rezime, transkript i ishod svakog poziva na kontrolnoj tabli",
-          "Pročitajte dokumentaciju ili pišite na support@lobbystack.com kada Vam treba pomoć",
+          "Pročitajte dokumentaciju ili pišite na support@callcenter.srv1912542.hstgr.cloud kada Vam treba pomoć",
         ],
       },
     ],
@@ -583,27 +583,27 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     relatedLinks: [
       { label: "Funkcije", href: "/features/" },
       { label: "Javna dokumentacija", href: "/docs/api/" },
-      { label: "GitHub", href: "https://github.com/lobbystack/lobbystack" },
+      { label: "GitHub", href: "https://github.com/melkam59/callcenter" },
     ],
-    ctaHeading: "Isprobajte LobbyStack na svojim pozivima",
+    ctaHeading: "Isprobajte Digital Construct na svojim pozivima",
     ctaBody:
       "Počnite sa besplatnim paketom i 30 minuta razgovora mesečno, bez kartice, ili prvo pročitajte kod na GitHub-u.",
     ctaSecondaryLabel: "Pročitajte kod na GitHub-u",
-    ctaSecondaryHref: "https://github.com/lobbystack/lobbystack",
+    ctaSecondaryHref: "https://github.com/melkam59/callcenter",
   }),
 
   "/solutions/after-hours-answering-service/": serbianPage(
     "/solutions/after-hours-answering-service/",
     {
-      title: "AI služba za odgovaranje na pozive van radnog vremena | LobbyStack",
+      title: "AI služba za odgovaranje na pozive van radnog vremena | Digital Construct",
       description:
         "Služba za odgovaranje na pozive van radnog vremena: redovne pozive zakazuje u Google Calendar, Cal.com ili Calendly, a hitne preusmerava na dežurni telefon. Od $30 mesečno.",
       eyebrow: "Javljanje van radnog vremena",
       h1: "AI služba za odgovaranje na pozive van radnog vremena koja Vas budi samo zbog hitnih slučajeva",
       intro:
-        "U jedan posle ponoći, pozivalac bez grejanja zove onoga ko se prvi javi. LobbyStack se javlja na Vaš poslovni broj noću, vikendom i praznicima. Za hitne slučajeve koje određuju Vaša pravila zvoni na Vaš dežurni telefon, a redovne pozive zakazuje u Google Calendar, Cal.com ili Calendly.",
+        "U jedan posle ponoći, pozivalac bez grejanja zove onoga ko se prvi javi. Digital Construct se javlja na Vaš poslovni broj noću, vikendom i praznicima. Za hitne slučajeve koje određuju Vaša pravila zvoni na Vaš dežurni telefon, a redovne pozive zakazuje u Google Calendar, Cal.com ili Calendly.",
       imageAlt:
-        "LobbyStack se javlja na pozive van radnog vremena i hitan slučaj preusmerava na dežurni telefon",
+        "Digital Construct se javlja na pozive van radnog vremena i hitan slučaj preusmerava na dežurni telefon",
       proofPoints: [
         "Javlja se na Vaš postojeći broj kada zatvorite",
         "Hitne slučajeve preusmerava na Vaš dežurni telefon",
@@ -612,7 +612,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Hitni slučajevi stižu na Vaš dežurni telefon",
-          body: "Vi zapisujete šta je hitno, na primer nema grejanja ispod zadate temperature, voda koja ne prestaje da curi ili stanar koji je ostao zaključan napolju. LobbyStack postavlja pitanja koja Vaše pravilo traži, a zatim preusmerava poziv na Vaš dežurni broj. Adresa i opis problema ostaju u transkriptu poziva.",
+          body: "Vi zapisujete šta je hitno, na primer nema grejanja ispod zadate temperature, voda koja ne prestaje da curi ili stanar koji je ostao zaključan napolju. Digital Construct postavlja pitanja koja Vaše pravilo traži, a zatim preusmerava poziv na Vaš dežurni broj. Adresa i opis problema ostaju u transkriptu poziva.",
           points: [
             "Može da pročita Vaša bezbednosna uputstva, na primer gde se zatvara voda",
             "Ako preusmeravanje ne uspe, nudi da primi poruku i može da obavesti Vaš tim",
@@ -636,7 +636,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Koliko košta služba za odgovaranje na pozive van radnog vremena",
-          body: "Službe sa živim operaterima obično naplaćuju po minutu ili po pozivu, a neke dodaju naknadu za praznike. LobbyStack naplaćuje mesečni paket sa uključenim minutima, a minut u 3 ujutru na praznik košta isto kao bilo koji drugi. Recimo da mesečno dobijete 40 poziva van radnog vremena od po oko 3 minuta. To je 120 minuta, što staje u Starter za $30.",
+          body: "Službe sa živim operaterima obično naplaćuju po minutu ili po pozivu, a neke dodaju naknadu za praznike. Digital Construct naplaćuje mesečni paket sa uključenim minutima, a minut u 3 ujutru na praznik košta isto kao bilo koji drugi. Recimo da mesečno dobijete 40 poziva van radnog vremena od po oko 3 minuta. To je 120 minuta, što staje u Starter za $30.",
           points: [
             "Free: 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice",
             "Starter: $30 mesečno za 150 minuta, zatim $0.20 po minutu",
@@ -648,17 +648,17 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta je služba za odgovaranje na pozive van radnog vremena?",
           answer:
-            "Ona se javlja na Vaš poslovni telefon kada ne radite: noću, vikendom i praznicima. Kod službe sa živim operaterima osoba prima poruku. LobbyStack je AI služba za odgovaranje na pozive van radnog vremena, pa tokom poziva i odgovara na pitanja na osnovu Vaših podataka, zakazuje termine u Google Calendar, Cal.com ili Calendly i hitne slučajeve preusmerava na Vaš dežurni broj.",
+            "Ona se javlja na Vaš poslovni telefon kada ne radite: noću, vikendom i praznicima. Kod službe sa živim operaterima osoba prima poruku. Digital Construct je AI služba za odgovaranje na pozive van radnog vremena, pa tokom poziva i odgovara na pitanja na osnovu Vaših podataka, zakazuje termine u Google Calendar, Cal.com ili Calendly i hitne slučajeve preusmerava na Vaš dežurni broj.",
         },
         {
           question: "Može li da zakazuje termine van radnog vremena?",
           answer:
-            "Da. LobbyStack nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja u okviru radnog vremena, zakazuje onaj koji pozivalac izabere i, ako pristane, šalje mu potvrdu SMS-om. Termin vidite u kalendaru ujutru.",
+            "Da. Digital Construct nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja u okviru radnog vremena, zakazuje onaj koji pozivalac izabere i, ako pristane, šalje mu potvrdu SMS-om. Termin vidite u kalendaru ujutru.",
         },
         {
           question: "Kako odlučuje šta je hitno?",
           answer:
-            "Vi pišete pravila, na primer „Nema grejanja kada je napolju ispod 40°F“ ili „Voda koja ne prestaje da curi“. LobbyStack postavlja pitanja koja svako pravilo traži i preusmerava pozive koji mu odgovaraju. Na sve ostalo odgovara, zakazuje termin ili ga zapisuje za jutro.",
+            "Vi pišete pravila, na primer „Nema grejanja kada je napolju ispod 40°F“ ili „Voda koja ne prestaje da curi“. Digital Construct postavlja pitanja koja svako pravilo traži i preusmerava pozive koji mu odgovaraju. Na sve ostalo odgovara, zakazuje termin ili ga zapisuje za jutro.",
         },
         {
           question: "Da li će buditi moje dežurno osoblje zbog sitnica?",
@@ -685,12 +685,12 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           question:
             "Koliko košta služba za odgovaranje na pozive van radnog vremena?",
           answer:
-            "Paket Free u LobbyStack-u uključuje 30 minuta razgovora mesečno. Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, a Pro $100 mesečno za 500 minuta, zatim $0.18 po minutu. Minut noću ili za praznik košta isto kao svaki drugi, a neželjeni pozivi i pozivi kraći od 10 sekundi se ne računaju.",
+            "Paket Free u CallCenter-u uključuje 30 minuta razgovora mesečno. Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, a Pro $100 mesečno za 500 minuta, zatim $0.18 po minutu. Minut noću ili za praznik košta isto kao svaki drugi, a neželjeni pozivi i pozivi kraći od 10 sekundi se ne računaju.",
         },
         {
           question: "Po čemu se razlikuje od govorne pošte?",
           answer:
-            "Govorna pošta snimi poruku i ostavi pozivaoca da čeka. LobbyStack razgovara sa pozivaocem, zakazuje ono što može da se zakaže i preusmerava ono što ne može da čeka. Pozivalac završava poziv sa odgovorom, zakazanim terminom ili porukom za Vaš tim.",
+            "Govorna pošta snimi poruku i ostavi pozivaoca da čeka. Digital Construct razgovara sa pozivaocem, zakazuje ono što može da se zakaže i preusmerava ono što ne može da čeka. Pozivalac završava poziv sa odgovorom, zakazanim terminom ili porukom za Vaš tim.",
         },
       ],
       faqHeading: "Pitanja o službama za odgovaranje na pozive van radnog vremena",
@@ -713,7 +713,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         pricingLink,
       ],
-      ctaHeading: "Neka LobbyStack preuzme večerašnje pozive",
+      ctaHeading: "Neka Digital Construct preuzme večerašnje pozive",
       ctaBody:
         "Napišite pravila za hitne slučajeve, preusmerite broj kada zatvorite i sami ga pozovite. Besplatan paket uključuje 30 minuta mesečno.",
       ...ctaLabels,
@@ -724,15 +724,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     "/solutions/ai-receptionist-for-dental-offices/",
     {
       title:
-        "AI recepcioner za stomatološke ordinacije i služba za pozive | LobbyStack",
+        "AI recepcioner za stomatološke ordinacije i služba za pozive | Digital Construct",
       description:
         "AI recepcioner za stomatološke ordinacije: javlja se kada je recepcija zauzeta ili zatvorena, zakazuje u Google Calendar, Cal.com ili Calendly i preusmerava hitne slučajeve.",
       eyebrow: "Stomatološke ordinacije",
       h1: "AI recepcioner za stomatološke ordinacije koji zakazuje pacijente dok je recepcija zauzeta",
       intro:
-        "Pacijenti zovu tokom prijema, za vreme pauze za ručak i posle zatvaranja, a ti pozivi završavaju u govornoj pošti. LobbyStack se javlja na liniju Vaše ordinacije, nove pacijente i uklanjanje kamenca zakazuje u Google Calendar, Cal.com ili Calendly, a hitne stomatološke slučajeve preusmerava na Vaš dežurni broj. Plaćeni paketi počinju od $30 mesečno.",
+        "Pacijenti zovu tokom prijema, za vreme pauze za ručak i posle zatvaranja, a ti pozivi završavaju u govornoj pošti. Digital Construct se javlja na liniju Vaše ordinacije, nove pacijente i uklanjanje kamenca zakazuje u Google Calendar, Cal.com ili Calendly, a hitne stomatološke slučajeve preusmerava na Vaš dežurni broj. Plaćeni paketi počinju od $30 mesečno.",
       imageAlt:
-        "LobbyStack zakazuje pregled za novog pacijenta i šalje potvrdu SMS-om",
+        "Digital Construct zakazuje pregled za novog pacijenta i šalje potvrdu SMS-om",
       proofPoints: [
         "Zakazuje u Google Calendar, Cal.com ili Calendly i dan ranije šalje podsetnik SMS-om",
         "Hitne slučajeve van radnog vremena preusmerava na Vaš dežurni broj",
@@ -741,7 +741,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Recepcija ostaje posvećena pacijentu ispred sebe",
-          body: "Telefon zazvoni tokom prijema, a LobbyStack preuzima pozive novih pacijenata, pitanja o osiguranju i zakazivanje. Zakazuje redovne posete, odgovara na pitanja o prihvaćenim osiguranjima, parkingu i formularima, a sve ostalo zapisuje da Vaš tim reši između dva pacijenta.",
+          body: "Telefon zazvoni tokom prijema, a Digital Construct preuzima pozive novih pacijenata, pitanja o osiguranju i zakazivanje. Zakazuje redovne posete, odgovara na pitanja o prihvaćenim osiguranjima, parkingu i formularima, a sve ostalo zapisuje da Vaš tim reši između dva pacijenta.",
           points: [
             "Javlja se kada je linija zauzeta, posle zatvaranja ili na svaki poziv, u zavisnosti od toga kako prosleđujete broj",
             "Čuva snimak, transkript i rezime od jedne rečenice za svaki poziv",
@@ -749,7 +749,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Novi pacijenti zakazuju već u prvom pozivu",
-          body: "LobbyStack beleži osiguravajuću kuću pacijenta i razlog posete, nudi slobodne termine u okviru radnog vremena i zakazuje pregled u Google Calendar, Cal.com ili Calendly. Ako više volite da svaku posetu sami potvrdite, podesite ga da željeno vreme sačuva kao zahtev za Vaš tim. Pacijenti koji pristanu dobijaju SMS potvrdu i podsetnik dan ranije. Na LobbyStack Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
+          body: "Digital Construct beleži osiguravajuću kuću pacijenta i razlog posete, nudi slobodne termine u okviru radnog vremena i zakazuje pregled u Google Calendar, Cal.com ili Calendly. Ako više volite da svaku posetu sami potvrdite, podesite ga da željeno vreme sačuva kao zahtev za Vaš tim. Pacijenti koji pristanu dobijaju SMS potvrdu i podsetnik dan ranije. Na Digital Construct Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
           points: [
             "Zakazuje za ordinaciju ili posebno za svakog stomatologa i dentalnog higijeničara",
             "Ako uključite izmene termina, pacijenti mogu da pomere ili otkažu termin sa broja sa kog su zakazali",
@@ -757,7 +757,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Hitni stomatološki slučajevi idu po Vašim pravilima",
-          body: "Vi određujete šta je hitno, na primer otok, temperatura, izbijen zub ili krvarenje koje ne prestaje. LobbyStack postavlja ta pitanja, a zatim zakazuje prvi slobodan termin ili preusmerava poziv na Vaš dežurni broj. Uputstva za negu koja pacijenti treba da čuju napišite u pravilima, svojim rečima.",
+          body: "Vi određujete šta je hitno, na primer otok, temperatura, izbijen zub ili krvarenje koje ne prestaje. Digital Construct postavlja ta pitanja, a zatim zakazuje prvi slobodan termin ili preusmerava poziv na Vaš dežurni broj. Uputstva za negu koja pacijenti treba da čuju napišite u pravilima, svojim rečima.",
           points: [
             "Preusmeravanje ide na jedan broj po ordinaciji, pa taj broj prosledite onome ko dežura",
             "Ako preusmeravanje ne uspe, nudi da primi poruku i može da obavesti Vaš tim",
@@ -765,7 +765,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Pacijenti govore na svom jeziku",
-          body: "LobbyStack govori više od 70 jezika. Kada pacijent počne da govori drugim jezikom ili ga zatraži, recepcioner prelazi na taj jezik, a Vi birate jezik pozdrava. Radi na OpenAI GPT-Live modelu.",
+          body: "Digital Construct govori više od 70 jezika. Kada pacijent počne da govori drugim jezikom ili ga zatraži, recepcioner prelazi na taj jezik, a Vi birate jezik pozdrava. Radi na OpenAI GPT-Live modelu.",
           points: [
             "Kontrolna tabla i imejlovi stižu Vam na engleskom, francuskom, španskom ili srpskom",
             "SMS potvrde i podsetnici stižu na jeziku Vaše ordinacije",
@@ -773,7 +773,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Koliko košta AI recepcioner za stomatološke ordinacije",
-          body: "Nijedan paket nema naknadu za aktivaciju, a cene su u američkim dolarima. LobbyStack meri potrošnju u sekundama, a pozivi kraći od 10 sekundi ili prekinuti kao neželjeni se ne računaju. Godišnja naplata je 20% jeftinija, pa Starter izlazi $24 mesečno, a Pro $80. AI recepcioneri specijalizovani za stomatologiju koji objavljuju cene koštali su od $299 do $1,199 mesečno kada smo 27. oktobra 2026. proverili njihove sajtove.",
+          body: "Nijedan paket nema naknadu za aktivaciju, a cene su u američkim dolarima. Digital Construct meri potrošnju u sekundama, a pozivi kraći od 10 sekundi ili prekinuti kao neželjeni se ne računaju. Godišnja naplata je 20% jeftinija, pa Starter izlazi $24 mesečno, a Pro $80. AI recepcioneri specijalizovani za stomatologiju koji objavljuju cene koštali su od $299 do $1,199 mesečno kada smo 27. oktobra 2026. proverili njihove sajtove.",
           points: [
             "Free: 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice",
             "Starter: $30 mesečno za 150 minuta i jedan broj, zatim $0.20 po minutu",
@@ -782,7 +782,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Kada je bolji recepcioner specijalizovan za stomatologiju",
-          body: "LobbyStack zakazuje samo u Google Calendar, Cal.com ili Calendly, pa Vaš tim nove termine prepisuje u Dentrix, Open Dental ili Eaglesoft. LobbyStack ne tvrdi da je usklađen sa HIPAA, ne proverava pravo na pokriće kod osiguravača i ne vodi kampanje za pozivanje pacijenata na kontrolu. Ako Vam treba nešto od toga, izaberite stomatološkog dobavljača. Svaku tvrdnju ispod pročitali smo na sajtu dobavljača 27. oktobra 2026.",
+          body: "Digital Construct zakazuje samo u Google Calendar, Cal.com ili Calendly, pa Vaš tim nove termine prepisuje u Dentrix, Open Dental ili Eaglesoft. Digital Construct ne tvrdi da je usklađen sa HIPAA, ne proverava pravo na pokriće kod osiguravača i ne vodi kampanje za pozivanje pacijenata na kontrolu. Ako Vam treba nešto od toga, izaberite stomatološkog dobavljača. Svaku tvrdnju ispod pročitali smo na sajtu dobavljača 27. oktobra 2026.",
           points: [
             "Upis termina u softver ordinacije: Dentina navodi 11 sistema u koje upisuje termine",
             "Recepcioner povezan sa softverom ordinacije: Peerlogic navodi 8 sistema sa kojima se povezuje",
@@ -794,22 +794,22 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta je AI recepcioner za stomatološke ordinacije?",
           answer:
-            "AI recepcioner za stomatološke ordinacije je glasovna veštačka inteligencija koja se javlja na telefon ordinacije. Zakazuje termine, odgovara na pitanja o radnom vremenu i prihvaćenim osiguranjima, prima poruke i hitne slučajeve preusmerava na osobu. Ordinacije ga koriste za višak poziva, pauzu za ručak i pozive van radnog vremena, ili za sve pozive. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly. Neki proizvodi specijalizovani za stomatologiju umesto toga upisuju termine u softver za vođenje ordinacije.",
+            "AI recepcioner za stomatološke ordinacije je glasovna veštačka inteligencija koja se javlja na telefon ordinacije. Zakazuje termine, odgovara na pitanja o radnom vremenu i prihvaćenim osiguranjima, prima poruke i hitne slučajeve preusmerava na osobu. Ordinacije ga koriste za višak poziva, pauzu za ručak i pozive van radnog vremena, ili za sve pozive. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly. Neki proizvodi specijalizovani za stomatologiju umesto toga upisuju termine u softver za vođenje ordinacije.",
         },
         {
           question: "Koliko košta AI recepcioner za stomatološke ordinacije?",
           answer:
-            "LobbyStack košta $30 mesečno na paketu Starter ili $100 mesečno na paketu Pro, bez naknade za aktivaciju. Starter uključuje 150 minuta, zatim $0.20 po minutu. Pro uključuje 500 minuta, zatim $0.18 po minutu, pa 1,000 minuta mesečno na paketu Pro košta $190. Pozivi kraći od 10 sekundi i pozivi prekinuti kao neželjeni se ne računaju. AI recepcioneri specijalizovani za stomatologiju koji objavljuju cene koštali su od $299 mesečno po lokaciji uz godišnju naplatu (Dentina) do $1,199 mesečno (Viva AI) kada smo ih proverili 27. oktobra 2026.",
+            "Digital Construct košta $30 mesečno na paketu Starter ili $100 mesečno na paketu Pro, bez naknade za aktivaciju. Starter uključuje 150 minuta, zatim $0.20 po minutu. Pro uključuje 500 minuta, zatim $0.18 po minutu, pa 1,000 minuta mesečno na paketu Pro košta $190. Pozivi kraći od 10 sekundi i pozivi prekinuti kao neželjeni se ne računaju. AI recepcioneri specijalizovani za stomatologiju koji objavljuju cene koštali su od $299 mesečno po lokaciji uz godišnju naplatu (Dentina) do $1,199 mesečno (Viva AI) kada smo ih proverili 27. oktobra 2026.",
         },
         {
-          question: "Da li je LobbyStack usklađen sa HIPAA?",
+          question: "Da li je Digital Construct usklađen sa HIPAA?",
           answer:
-            "LobbyStack ne tvrdi da je usklađen sa HIPAA. Za svaki poziv čuva snimak, transkript, rezime od jedne rečenice, broj pozivaoca i ime koje navede, kao i termin koji je zakazao. Plaćeni paketi čuvaju snimke i transkripte 90 dana, a poruke 365 dana. Paket Free ih čuva 30 dana. Ako LobbyStack hostujete sami, njegova kopija tih podataka ostaje na Vašim serverima, ali Twilio i OpenAI i dalje obrađuju zvuk poziva. Proverite sa osobom zaduženom za usklađenost pre nego što pacijenti počnu da zovu.",
+            "Digital Construct ne tvrdi da je usklađen sa HIPAA. Za svaki poziv čuva snimak, transkript, rezime od jedne rečenice, broj pozivaoca i ime koje navede, kao i termin koji je zakazao. Plaćeni paketi čuvaju snimke i transkripte 90 dana, a poruke 365 dana. Paket Free ih čuva 30 dana. Ako Digital Construct hostujete sami, njegova kopija tih podataka ostaje na Vašim serverima, ali Twilio i OpenAI i dalje obrađuju zvuk poziva. Proverite sa osobom zaduženom za usklađenost pre nego što pacijenti počnu da zovu.",
         },
         {
           question: "Može li da zakazuje direktno u Dentrix ili Open Dental?",
           answer:
-            "Ne. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly i ne povezuje se sa Dentrix-om, Open Dental-om, Eaglesoft-om ni drugim softverom za vođenje ordinacije, pa Vaš tim nove termine prepisuje. Potpisani webhook-ovi i REST API mogu da šalju podatke o terminima i pozivima u Zapier ili Vaše alate. Ako Vam treba upis termina u softver ordinacije, Dentina navodi 11 sistema u koje upisuje termine, a Peerlogic navodi 8 sa kojima se povezuje (provereno 27. oktobra 2026.).",
+            "Ne. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly i ne povezuje se sa Dentrix-om, Open Dental-om, Eaglesoft-om ni drugim softverom za vođenje ordinacije, pa Vaš tim nove termine prepisuje. Potpisani webhook-ovi i REST API mogu da šalju podatke o terminima i pozivima u Zapier ili Vaše alate. Ako Vam treba upis termina u softver ordinacije, Dentina navodi 11 sistema u koje upisuje termine, a Peerlogic navodi 8 sa kojima se povezuje (provereno 27. oktobra 2026.).",
         },
         {
           question: "Kako postupa sa hitnim stomatološkim pozivom?",
@@ -824,12 +824,12 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Može li da zakaže termin za novog pacijenta?",
           answer:
-            "Da. Beleži ime novog pacijenta, broj telefona, osiguravajuću kuću, razlog posete i željeno vreme, a zatim zakazuje slobodan termin u Google Calendar, Cal.com ili Calendly u okviru Vašeg radnog vremena. Možete ga podesiti i da željeno vreme sačuva kao zahtev koji Vaš tim potvrđuje. Ako pacijent pristane, šalje mu SMS potvrdu i podsetnik 24 sata ranije. Na LobbyStack Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
+            "Da. Beleži ime novog pacijenta, broj telefona, osiguravajuću kuću, razlog posete i željeno vreme, a zatim zakazuje slobodan termin u Google Calendar, Cal.com ili Calendly u okviru Vašeg radnog vremena. Možete ga podesiti i da željeno vreme sačuva kao zahtev koji Vaš tim potvrđuje. Ako pacijent pristane, šalje mu SMS potvrdu i podsetnik 24 sata ranije. Na Digital Construct Cloud-u SMS poruke stižu na američke i kanadske brojeve.",
         },
         {
           question: "Na kojim jezicima pacijenti mogu da govore?",
           answer:
-            "Pacijenti mogu da govore na više od 70 jezika. Recepcioner prelazi na drugi jezik kada pacijent počne njime da govori ili ga zatraži, a Vi birate jezik pozdrava. Radi na OpenAI GPT-Live modelu, a cenovnik LobbyStack-a ne navodi doplatu za jezike.",
+            "Pacijenti mogu da govore na više od 70 jezika. Recepcioner prelazi na drugi jezik kada pacijent počne njime da govori ili ga zatraži, a Vi birate jezik pozdrava. Radi na OpenAI GPT-Live modelu, a cenovnik CallCenter-a ne navodi doplatu za jezike.",
         },
         {
           question:
@@ -845,7 +845,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Da li AI recepcioner zamenjuje recepcionera u mojoj ordinaciji?",
           answer:
-            "Ne. LobbyStack pokriva telefon: javlja se, zakazuje, odgovara na rutinska pitanja, prima poruke i preusmerava hitne pozive. Prijem pacijenata, naplata, provera osiguranja, upis termina u softver ordinacije i odgovori na SMS poruke pacijenata ostaju Vašem osoblju. Ne vodi kampanje za pozivanje na kontrolu, a jedini odlazni pozivi koje upućuje su preusmeravanja.",
+            "Ne. Digital Construct pokriva telefon: javlja se, zakazuje, odgovara na rutinska pitanja, prima poruke i preusmerava hitne pozive. Prijem pacijenata, naplata, provera osiguranja, upis termina u softver ordinacije i odgovori na SMS poruke pacijenata ostaju Vašem osoblju. Ne vodi kampanje za pozivanje na kontrolu, a jedini odlazni pozivi koje upućuje su preusmeravanja.",
         },
       ],
       faqHeading: "Pitanja o AI recepcionerima za stomatološke ordinacije",
@@ -882,15 +882,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/ai-receptionist-for-salons-and-spas/": serbianPage(
     "/solutions/ai-receptionist-for-salons-and-spas/",
     {
-      title: "AI recepcioner za salone i spa centre | LobbyStack",
+      title: "AI recepcioner za salone i spa centre | Digital Construct",
       description:
         "AI recepcioner za salone i spa centre koji se javlja dok farbate, zakazuje kod osobe koju klijent traži i navodi cene iz Vašeg cenovnika usluga.",
       eyebrow: "Saloni i spa centri",
       h1: "AI recepcioner za salone koji zakazuje dok su Vam ruke zauzete",
       intro:
-        "Telefon zazvoni usred farbanja ili masaže, a LobbyStack se javi. Zakazuje u Google Calendar, Cal.com ili Calendly kod osobe koju klijent traži i odgovara iz Vašeg cenovnika usluga, pa se poziv završava terminom u kalendaru.",
+        "Telefon zazvoni usred farbanja ili masaže, a Digital Construct se javi. Zakazuje u Google Calendar, Cal.com ili Calendly kod osobe koju klijent traži i odgovara iz Vašeg cenovnika usluga, pa se poziv završava terminom u kalendaru.",
       imageAlt:
-        "Dan jedne frizerke u LobbyStack-u, sa balayage tretmanom zakazanim telefonom u slobodnom terminu",
+        "Dan jedne frizerke u CallCenter-u, sa balayage tretmanom zakazanim telefonom u slobodnom terminu",
       proofPoints: [
         "Zakazuje u Google Calendar, Cal.com ili Calendly prema trajanju usluge i radnom vremenu svakog frizera",
         "Šalje SMS potvrdu i podsetnik 24 sata ranije klijentima koji pristanu",
@@ -899,7 +899,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Zakažite kod osobe koju klijent traži",
-          body: "Dodajte svakog frizera, koloristu i masera sa uslugama koje radi i radnim vremenom. Klijent koji traži nekoga po imenu čuje slobodne termine te osobe. Ako je ta osoba odsutna, LobbyStack kaže kada se vraća i nudi drugi dan ili drugu osobu.",
+          body: "Dodajte svakog frizera, koloristu i masera sa uslugama koje radi i radnim vremenom. Klijent koji traži nekoga po imenu čuje slobodne termine te osobe. Ako je ta osoba odsutna, Digital Construct kaže kada se vraća i nudi drugi dan ili drugu osobu.",
           points: [
             "Pronalazi termin dovoljno dug za uslugu, pa balayage od 150 minuta dobija 150 minuta",
             "Preskače slobodne dane i sate van rasporeda svake osobe",
@@ -908,7 +908,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Pomerajte i otkazujte termine tokom poziva",
-          body: "Klijentkinja zove da pomeri šišanje sa subote na četvrtak. LobbyStack pronalazi termin po njenom broju, imenu i vremenu termina, ponavlja joj izmenu i ažurira Vaš kalendar kada ona potvrdi. Pre izmene možete da zahtevate i SMS kod ili PIN na tastaturi.",
+          body: "Klijentkinja zove da pomeri šišanje sa subote na četvrtak. Digital Construct pronalazi termin po njenom broju, imenu i vremenu termina, ponavlja joj izmenu i ažurira Vaš kalendar kada ona potvrdi. Pre izmene možete da zahtevate i SMS kod ili PIN na tastaturi.",
           points: [
             "Navodi Vaša pravila otkazivanja kada ih dodate u beleške",
             "Prosleđuje zahtev Vašem timu kada ne pronađe termin",
@@ -917,7 +917,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Telefonska služba za salone koja zna Vaš cenovnik",
-          body: "Svakoj usluzi dodelite trajanje i cenu: fiksnu, početnu, raspon ili cenu koja se određuje na licu mesta. LobbyStack navodi cenu koju ste uneli i ne izmišlja cenu koju ste ostavili praznu. Dodajte i svoj sajt i pravila u PDF-u, pa odgovara na pitanja o testu na alergiju, parkingu ili poklon-karticama.",
+          body: "Svakoj usluzi dodelite trajanje i cenu: fiksnu, početnu, raspon ili cenu koja se određuje na licu mesta. Digital Construct navodi cenu koju ste uneli i ne izmišlja cenu koju ste ostavili praznu. Dodajte i svoj sajt i pravila u PDF-u, pa odgovara na pitanja o testu na alergiju, parkingu ili poklon-karticama.",
           points: [
             "Svakom klijentu navodi cenu iz Vašeg cenovnika usluga",
             "Prima poruku za Vaš tim kada Vaše beleške ne pokrivaju pitanje",
@@ -925,7 +925,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Zakažite klijente koji zovu posle zatvaranja",
-          body: "U 21 čas klijentkinja primeti da joj je potreban izrastak. LobbyStack se tada javlja isto kao u podne i zakazuje u terminima koje ste otvorili. Sledećeg jutra na kontrolnoj tabli nalazite svaki poziv sa rezimeom, transkriptom i ishodom.",
+          body: "U 21 čas klijentkinja primeti da joj je potreban izrastak. Digital Construct se tada javlja isto kao u podne i zakazuje u terminima koje ste otvorili. Sledećeg jutra na kontrolnoj tabli nalazite svaki poziv sa rezimeom, transkriptom i ishodom.",
           points: [
             "Šalje Vam obaveštenje imejlom ili SMS-om za pozive na koje Vaš tim treba da odgovori",
             "Govori više od 70 jezika i prelazi na jezik pozivaoca",
@@ -936,27 +936,27 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta radi AI recepcioner za salon?",
           answer:
-            "Javlja se na telefon Vašeg salona kada niko na recepciji ne može. LobbyStack zakazuje termine u Google Calendar, Cal.com ili Calendly, pomera ih i otkazuje, odgovara na pitanja iz Vašeg cenovnika i pravila i prebacuje poziv na osobu kada klijent to zatraži ili kada to nalažu Vaša pravila. Svaki poziv se pojavljuje na kontrolnoj tabli sa rezimeom i transkriptom.",
+            "Javlja se na telefon Vašeg salona kada niko na recepciji ne može. Digital Construct zakazuje termine u Google Calendar, Cal.com ili Calendly, pomera ih i otkazuje, odgovara na pitanja iz Vašeg cenovnika i pravila i prebacuje poziv na osobu kada klijent to zatraži ili kada to nalažu Vaša pravila. Svaki poziv se pojavljuje na kontrolnoj tabli sa rezimeom i transkriptom.",
         },
         {
           question: "Mogu li klijenti da zakažu kod određenog frizera?",
           answer:
-            "Da. Dodajte frizere na stranici Zaposleni sa uslugama koje rade, radnim vremenom i odsustvima. LobbyStack pita da li klijent želi nekoga posebno, nudi slobodne termine te osobe i kaže klijentu kod koga je termin. Ako klijent nema želju, zakazuje kod prve slobodne osobe koja radi tu uslugu.",
+            "Da. Dodajte frizere na stranici Zaposleni sa uslugama koje rade, radnim vremenom i odsustvima. Digital Construct pita da li klijent želi nekoga posebno, nudi slobodne termine te osobe i kaže klijentu kod koga je termin. Ako klijent nema želju, zakazuje kod prve slobodne osobe koja radi tu uslugu.",
         },
         {
           question: "Da li radi sa mojim softverom za zakazivanje u salonu?",
           answer:
-            "Ne direktno. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly i ne povezuje se sa platformama za zakazivanje u salonima. Ako Vaš salon zakazuje u drugoj aplikaciji, podesite LobbyStack da prima zahteve: beleži uslugu, osobu i vreme koje klijent želi, a Vaš tim potvrđuje termin. Webhookovi i LobbyStack API mogu da proslede svaki zahtev Vašim drugim alatima.",
+            "Ne direktno. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly i ne povezuje se sa platformama za zakazivanje u salonima. Ako Vaš salon zakazuje u drugoj aplikaciji, podesite Digital Construct da prima zahteve: beleži uslugu, osobu i vreme koje klijent želi, a Vaš tim potvrđuje termin. Webhookovi i Digital Construct API mogu da proslede svaki zahtev Vašim drugim alatima.",
         },
         {
           question: "Mogu li klijenti da otkažu ili pomere termin telefonom?",
           answer:
-            "Da, kada uključite izmene termina. LobbyStack povezuje termin sa brojem pozivaoca, imenom i vremenom termina, ponavlja izmenu i zatim ažurira Vaš kalendar. Možete da tražite i SMS kod ili PIN na tastaturi. Kada ne pronađe termin, prosleđuje zahtev Vašem timu.",
+            "Da, kada uključite izmene termina. Digital Construct povezuje termin sa brojem pozivaoca, imenom i vremenom termina, ponavlja izmenu i zatim ažurira Vaš kalendar. Možete da tražite i SMS kod ili PIN na tastaturi. Kada ne pronađe termin, prosleđuje zahtev Vašem timu.",
         },
         {
           question: "Da li šalje podsetnike za termine?",
           answer:
-            "Da. Klijenti koji tokom poziva pristanu na SMS poruke dobijaju potvrdu zakazivanja, podsetnik 24 sata pre termina i potvrdu ako otkažu. Na LobbyStack Cloud-u ove poruke stižu samo na brojeve iz SAD i Kanade, a vreme slanja i tekst ne možete da menjate.",
+            "Da. Klijenti koji tokom poziva pristanu na SMS poruke dobijaju potvrdu zakazivanja, podsetnik 24 sata pre termina i potvrdu ako otkažu. Na Digital Construct Cloud-u ove poruke stižu samo na brojeve iz SAD i Kanade, a vreme slanja i tekst ne možete da menjate.",
         },
         {
           question: "Može li da odgovara na pitanja o cenama i uslugama?",
@@ -971,12 +971,12 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta se dešava kada klijent želi da razgovara sa osobom?",
           answer:
-            "LobbyStack prebacuje poziv. Klijent koji traži frizera po imenu dobija telefon tog frizera, ako ste ga dodali, a svi ostali idu na Vaš podrazumevani broj za preusmeravanje. Možete i da napišete pravila po kojima umesto toga prima poruku.",
+            "Digital Construct prebacuje poziv. Klijent koji traži frizera po imenu dobija telefon tog frizera, ako ste ga dodali, a svi ostali idu na Vaš podrazumevani broj za preusmeravanje. Možete i da napišete pravila po kojima umesto toga prima poruku.",
         },
         {
           question: "Mogu li da zadržim broj svog salona?",
           answer:
-            "Da. Preusmerite svoj postojeći broj na LobbyStack, za sve pozive ili samo za one koje propustite. Klijenti i dalje biraju broj koji znaju.",
+            "Da. Preusmerite svoj postojeći broj na Digital Construct, za sve pozive ili samo za one koje propustite. Klijenti i dalje biraju broj koji znaju.",
         },
         {
           question: "Koliko košta AI recepcioner za salon?",
@@ -1006,16 +1006,16 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/self-hosted-ai-receptionist/": serbianPage(
     "/solutions/self-hosted-ai-receptionist/",
     {
-      title: "Samostalno hostovan AI recepcioner otvorenog koda | LobbyStack",
+      title: "Samostalno hostovan AI recepcioner otvorenog koda | Digital Construct",
       description:
-        "Pokrenite LobbyStack, samostalno hostovan AI recepcioner otvorenog koda, na svom serveru uz Docker Compose ili Railway. Snimci ostaju kod Vas.",
+        "Pokrenite Digital Construct, samostalno hostovan AI recepcioner otvorenog koda, na svom serveru uz Docker Compose ili Railway. Snimci ostaju kod Vas.",
       eyebrow: "Samostalno hostovanje",
       h1: "Samostalno hostovan AI recepcioner koji čuva zapise o pozivima na Vašem serveru",
       intro:
-        "AI recepcioner koji hostuje dobavljač čuva snimke Vaših klijenata na tuđim serverima. LobbyStack odgovara na Vaše pozive, zakazuje termine i prima poruke sa servera kojim Vi upravljate i tamo čuva svaki snimak, transkript i kontakt.",
+        "AI recepcioner koji hostuje dobavljač čuva snimke Vaših klijenata na tuđim serverima. Digital Construct odgovara na Vaše pozive, zakazuje termine i prima poruke sa servera kojim Vi upravljate i tamo čuva svaki snimak, transkript i kontakt.",
       heroFootnote:
         "Samostalno hostovanje je besplatno pod MIT licencom. Hosting, Twilio i OpenAI plaćate direktno.",
-      imageAlt: "LobbyStack kao samostalno hostovan AI recepcioner na Vašem serveru",
+      imageAlt: "Digital Construct kao samostalno hostovan AI recepcioner na Vašem serveru",
       proofPoints: [
         "Jedan server sa 2 vCPU i 4 GB RAM-a",
         "Docker Compose ili Railway šablon",
@@ -1051,7 +1051,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Prilagodite kod svojim pozivima",
-          body: "Dobijate isti TypeScript monorepo na kome radi LobbyStack Cloud. Menjajte uputstva recepcionera u packages/agent-core ili dodajte alat koji ga povezuje sa softverom koji Vaš tim već koristi.",
+          body: "Dobijate isti TypeScript monorepo na kome radi Digital Construct Cloud. Menjajte uputstva recepcionera u packages/agent-core ili dodajte alat koji ga povezuje sa softverom koji Vaš tim već koristi.",
           points: [
             "Čet i embeddingi ka bilo kom endpointu kompatibilnom sa OpenAI-jem",
             "Glasovni pozivi na OpenAI GPT-Live sa Vašim ključem",
@@ -1062,12 +1062,12 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta je samostalno hostovan AI recepcioner?",
           answer:
-            "Samostalno hostovan AI recepcioner radi na serveru koji Vi kontrolišete, a ne kod dobavljača. I dalje odgovara na Vaše pozive, zakazuje termine i prima poruke, ali kontrolna tabla, baza podataka i snimci ostaju na Vašoj mašini. LobbyStack je otvorenog koda pod MIT licencom, pa ga možete sami instalirati.",
+            "Samostalno hostovan AI recepcioner radi na serveru koji Vi kontrolišete, a ne kod dobavljača. I dalje odgovara na Vaše pozive, zakazuje termine i prima poruke, ali kontrolna tabla, baza podataka i snimci ostaju na Vašoj mašini. Digital Construct je otvorenog koda pod MIT licencom, pa ga možete sami instalirati.",
         },
         {
-          question: "Da li je LobbyStack otvorenog koda?",
+          question: "Da li je Digital Construct otvorenog koda?",
           answer:
-            "Da. LobbyStack koristi MIT licencu. Kod možete čitati, forkovati, menjati, deliti i postavljati. Uz kopije ili značajne delove softvera zadržite obaveštenje o autorskim pravima i dozvoli.",
+            "Da. Digital Construct koristi MIT licencu. Kod možete čitati, forkovati, menjati, deliti i postavljati. Uz kopije ili značajne delove softvera zadržite obaveštenje o autorskim pravima i dozvoli.",
         },
         {
           question: "Šta mi treba za samostalno hostovanje?",
@@ -1082,7 +1082,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Koliko košta samostalno hostovanje?",
           answer:
-            "LobbyStack ne naplaćuje licencu za samostalno hostovanje. Plaćate hosting provajdera, Twilio za brojeve i minute poziva i OpenAI za pozive, svakog preko sopstvenog naloga. Pre poređenja sa Cloud paketom uračunajte sate koje će Vaš tim provesti na ažuriranjima, rezervnim kopijama i nadzoru.",
+            "Digital Construct ne naplaćuje licencu za samostalno hostovanje. Plaćate hosting provajdera, Twilio za brojeve i minute poziva i OpenAI za pozive, svakog preko sopstvenog naloga. Pre poređenja sa Cloud paketom uračunajte sate koje će Vaš tim provesti na ažuriranjima, rezervnim kopijama i nadzoru.",
         },
         {
           question: "Kako funkcionišu ažuriranja?",
@@ -1095,9 +1095,9 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
             "Samostalno hostovanje stavlja aplikaciju i poslovne podatke koje ona čuva na infrastrukturu koju Vi kontrolišete. Twilio, OpenAI, Vaš hosting provajder i svaka integracija koju povežete i dalje obrađuju delove svakog poziva. Proverite kako svaki od njih postupa sa podacima i sprovedite sopstvenu procenu privatnosti i usklađenosti.",
         },
         {
-          question: "Može li agencija da hostuje LobbyStack za svoje klijente?",
+          question: "Može li agencija da hostuje Digital Construct za svoje klijente?",
           answer:
-            "Da. MIT licenca dozvoljava agencijama da menjaju i distribuiraju LobbyStack za rad sa klijentima, a partnerske white-label funkcije rade i na samostalnoj instalaciji. Naziv LobbyStack, logotipi i brending podležu posebnim pravima na žig.",
+            "Da. MIT licenca dozvoljava agencijama da menjaju i distribuiraju Digital Construct za rad sa klijentima, a partnerske white-label funkcije rade i na samostalnoj instalaciji. Naziv Digital Construct, logotipi i brending podležu posebnim pravima na žig.",
         },
         {
           question: "Da li pružate podršku za samostalne instalacije?",
@@ -1113,35 +1113,35 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           label: "Vodič za samostalno hostovanje",
-          href: "https://docs.lobbystack.com/self-hosting/overview",
+          href: "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview",
         },
-        { label: "GitHub", href: "https://github.com/lobbystack/lobbystack" },
+        { label: "GitHub", href: "https://github.com/melkam59/callcenter" },
         pricingLink,
         { label: "Cene za samostalno hostovanje", href: "/pricing/self-hosted/" },
         whiteLabelLink,
       ],
-      ctaHeading: "Pokrenite LobbyStack na svom serveru",
+      ctaHeading: "Pokrenite Digital Construct na svom serveru",
       ctaBody:
         "Vodič za samostalno hostovanje navodi servise, naloge kod provajdera i rezervne kopije o kojima ćete brinuti. Vodič za Docker Compose Vas vodi kroz instalaciju na jednom serveru.",
       ctaPrimaryLabel: "Pročitajte vodič za hostovanje",
-      ctaPrimaryHref: "https://docs.lobbystack.com/self-hosting/overview",
+      ctaPrimaryHref: "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview",
       ctaSecondaryLabel: "Pogledajte na GitHub-u",
-      ctaSecondaryHref: "https://github.com/lobbystack/lobbystack",
+      ctaSecondaryHref: "https://github.com/melkam59/callcenter",
     }
   ),
 
   "/solutions/ai-receptionist-for-plumbers/": serbianPage(
     "/solutions/ai-receptionist-for-plumbers/",
     {
-      title: "AI telefonska služba za vodoinstalatere 24/7 | LobbyStack",
+      title: "AI telefonska služba za vodoinstalatere 24/7 | Digital Construct",
       description:
-        "LobbyStack je AI telefonska služba za vodoinstalatere. Pozivaocu čita Vaše korake za zatvaranje vode, a puklu cev preusmerava dežurnom majstoru.",
+        "Digital Construct je AI telefonska služba za vodoinstalatere. Pozivaocu čita Vaše korake za zatvaranje vode, a puklu cev preusmerava dežurnom majstoru.",
       eyebrow: "Vodoinstalateri",
       h1: "Telefonska služba za vodoinstalatere koja se javlja kada cev pukne u ponoć",
       intro:
-        "Pozivaocu kome voda curi kroz plafon treba glavni ventil i vodoinstalater na putu. LobbyStack mu čita Vaše korake za zatvaranje vode, uzima adresu i preusmerava poziv dežurnom vodoinstalateru, a odgušenja i bojlere zakazuje u Vaš kalendar.",
+        "Pozivaocu kome voda curi kroz plafon treba glavni ventil i vodoinstalater na putu. Digital Construct mu čita Vaše korake za zatvaranje vode, uzima adresu i preusmerava poziv dežurnom vodoinstalateru, a odgušenja i bojlere zakazuje u Vaš kalendar.",
       imageAlt:
-        "Poziv zbog pukle cevi koji LobbyStack preusmerava dežurnom vodoinstalateru",
+        "Poziv zbog pukle cevi koji Digital Construct preusmerava dežurnom vodoinstalateru",
       proofPoints: [
         "Čita Vaše korake za zatvaranje vode pozivaocu kome curi voda",
         "Pukle cevi i izlivanje kanalizacije preusmerava dežurnom vodoinstalateru",
@@ -1151,7 +1151,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           title:
             "Pozivalac sa hitnim curenjem čuje Vaše korake za zatvaranje vode",
-          body: "U bazu znanja upišite gde je glavni ventil, kada treba isključiti bojler i šta raditi ako se oseti miris gasa. LobbyStack te korake čita pozivaocu, uzima adresu i preusmerava poziv na Vaš dežurni broj.",
+          body: "U bazu znanja upišite gde je glavni ventil, kada treba isključiti bojler i šta raditi ako se oseti miris gasa. Digital Construct te korake čita pozivaocu, uzima adresu i preusmerava poziv na Vaš dežurni broj.",
           points: [
             "Pita da li voda još curi i da li je čista ili iz kanalizacije",
             "Slavinu koja kaplje zakazuje u prvi slobodan termin",
@@ -1160,7 +1160,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Zakazuje odgušenja dok ste ispod sudopere",
-          body: "LobbyStack nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja, zakazuje onaj koji pozivalac izabere i šalje mu SMS potvrdu ako pristane. Za zamenu bojlera ili instalacija zakazuje izlazak na procenu umesto da nagađa cenu.",
+          body: "Digital Construct nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja, zakazuje onaj koji pozivalac izabere i šalje mu SMS potvrdu ako pristane. Za zamenu bojlera ili instalacija zakazuje izlazak na procenu umesto da nagađa cenu.",
           points: [
             "Zakazuje u Google Calendar, Cal.com ili Calendly dok je pozivalac na vezi",
             "Ako želite sami da odobrite posao, beleži željeni termin kao zahtev",
@@ -1169,7 +1169,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           title:
             "Telefonska služba za vodoinstalatere koja odgovara na pitanje o ceni",
-          body: "Upišite početnu cenu odgušenja, cenu izlaska i doplatu za intervenciju van radnog vremena. LobbyStack navodi samo cene koje ste uneli, kao tačan iznos, početnu cenu ili raspon.",
+          body: "Upišite početnu cenu odgušenja, cenu izlaska i doplatu za intervenciju van radnog vremena. Digital Construct navodi samo cene koje ste uneli, kao tačan iznos, početnu cenu ili raspon.",
           points: [
             "Za uslugu bez upisane cene zakazuje izlazak na procenu",
             "Pozivaocima navodi Vaše područje rada i radno vreme",
@@ -1180,38 +1180,38 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta radi telefonska služba za vodoinstalatere?",
           answer:
-            "Javlja se na pozive koje ne stignete da primite i po Vašim pravilima odlučuje šta dalje. LobbyStack pukle cevi i izlivanje kanalizacije preusmerava dežurnom vodoinstalateru, odgušenja i bojlere zakazuje u Google Calendar, Cal.com ili Calendly, a za svaki poziv čuva rezime, transkript i snimak.",
+            "Javlja se na pozive koje ne stignete da primite i po Vašim pravilima odlučuje šta dalje. Digital Construct pukle cevi i izlivanje kanalizacije preusmerava dežurnom vodoinstalateru, odgušenja i bojlere zakazuje u Google Calendar, Cal.com ili Calendly, a za svaki poziv čuva rezime, transkript i snimak.",
         },
         {
           question: "Može li pozivaocu da objasni kako da zatvori vodu?",
           answer:
-            "Da. Dodajte korake za zatvaranje vode u bazu znanja i LobbyStack će ih pročitati pozivaocu koji prijavi curenje. Zatim preusmerava poziv ili zakazuje izlazak, po Vašim pravilima. Obavite probni poziv da čujete kako zvuči.",
+            "Da. Dodajte korake za zatvaranje vode u bazu znanja i Digital Construct će ih pročitati pozivaocu koji prijavi curenje. Zatim preusmerava poziv ili zakazuje izlazak, po Vašim pravilima. Obavite probni poziv da čujete kako zvuči.",
         },
         {
           question: "Šta se dešava ako pozivalac oseti miris gasa?",
           answer:
-            "Pozivalac čuje pravilo koje Vi napišete. Uobičajeno je da napusti objekat i pozove hitnu službu distributera gasa. LobbyStack čita taj scenario, a zatim preusmerava poziv ili prima poruku, po Vašim pravilima.",
+            "Pozivalac čuje pravilo koje Vi napišete. Uobičajeno je da napusti objekat i pozove hitnu službu distributera gasa. Digital Construct čita taj scenario, a zatim preusmerava poziv ili prima poruku, po Vašim pravilima.",
         },
         {
           question: "Može li da navede cenu odgušenja ili izlaska?",
           answer:
-            "Da, ako mu date iznose. LobbyStack navodi tačnu cenu, početnu cenu ili raspon. Vi birate koje usluge dobijaju cenu, a za koje, kao što su zamena bojlera i instalacija, zakazuje izlazak na procenu.",
+            "Da, ako mu date iznose. Digital Construct navodi tačnu cenu, početnu cenu ili raspon. Vi birate koje usluge dobijaju cenu, a za koje, kao što su zamena bojlera i instalacija, zakazuje izlazak na procenu.",
         },
         {
           question: "Šta ako se dežurni vodoinstalater ne javi?",
           answer:
-            "Pozivalac dobija govornu poštu tog telefona, ako je ima. LobbyStack predaje poziv Vašem dežurnom broju i izlazi iz razgovora čim telefon zazvoni. Ako preusmeravanje ne uspe, kaže to pozivaocu i nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“.",
+            "Pozivalac dobija govornu poštu tog telefona, ako je ima. Digital Construct predaje poziv Vašem dežurnom broju i izlazi iz razgovora čim telefon zazvoni. Ako preusmeravanje ne uspe, kaže to pozivaocu i nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“.",
         },
         {
           question: "Da li radi sa mojim postojećim poslovnim brojem?",
           answer:
-            "Da. Podesite kod operatera da se Vaš postojeći broj prosleđuje na LobbyStack, za sve pozive ili samo za propuštene i one van radnog vremena.",
+            "Da. Podesite kod operatera da se Vaš postojeći broj prosleđuje na Digital Construct, za sve pozive ili samo za propuštene i one van radnog vremena.",
         },
         {
           question:
             "Po čemu se razlikuje od službe sa živim operaterima?",
           answer:
-            "LobbyStack zakazuje posao tokom poziva, a operater u klasičnoj službi obično čita Vaš scenario i prima poruku. LobbyStack navodi i cene koje unesete. Neobične pozive čovek bolje rešava, pa ih LobbyStack preusmerava Vašem timu ili prima poruku.",
+            "Digital Construct zakazuje posao tokom poziva, a operater u klasičnoj službi obično čita Vaš scenario i prima poruku. Digital Construct navodi i cene koje unesete. Neobične pozive čovek bolje rešava, pa ih Digital Construct preusmerava Vašem timu ili prima poruku.",
         },
         {
           question: "Koliko košta telefonska služba za vodoinstalatere?",
@@ -1234,7 +1234,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         pricingLink,
       ],
-      ctaHeading: "Neka LobbyStack preuzme večerašnje dežurstvo",
+      ctaHeading: "Neka Digital Construct preuzme večerašnje dežurstvo",
       ctaBody:
         "Počnite na paketu Free, upišite korake za zatvaranje vode i prosledite liniju van radnog vremena kada probni pozivi prođu kako želite.",
       ...ctaLabels,
@@ -1244,13 +1244,13 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/ai-receptionist-for-hvac/": serbianPage(
     "/solutions/ai-receptionist-for-hvac/",
     {
-      title: "AI recepcioner za grejanje i klimatizaciju | LobbyStack",
+      title: "AI recepcioner za grejanje i klimatizaciju | Digital Construct",
       description:
         "AI recepcioner za grejanje i klimatizaciju. Kvarove grejanja i klime preusmerava dežurnom tehničaru, a servise zakazuje tokom poziva. Od $30 mesečno.",
       eyebrow: "Grejanje i klimatizacija",
       h1: "AI recepcioner za grejanje i klimatizaciju za kotao koji stane noću",
       intro:
-        "Kada kotao stane u ponoć, a niko se ne javi, porodica zove sledeću firmu sa spiska. LobbyStack takav poziv preusmerava Vašem dežurnom tehničaru po pravilima koja napišete, a redovne servise i procene za zamenu sistema zakazuje u Google Calendar, Cal.com ili Calendly dok je pozivalac na vezi.",
+        "Kada kotao stane u ponoć, a niko se ne javi, porodica zove sledeću firmu sa spiska. Digital Construct takav poziv preusmerava Vašem dežurnom tehničaru po pravilima koja napišete, a redovne servise i procene za zamenu sistema zakazuje u Google Calendar, Cal.com ili Calendly dok je pozivalac na vezi.",
       imageAlt:
         "Hitan poziv zbog kvara grejanja preusmeren dežurnom tehničaru firme za grejanje i klimatizaciju",
       proofPoints: [
@@ -1261,7 +1261,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Javlja se na višak poziva tokom toplotnog talasa",
-          body: "Telefoni utihnu u aprilu, a prve vrele nedelje u junu zvone ceo dan. Podesite kod operatera da se pozivi prosleđuju na LobbyStack kada je linija zauzeta ili se niko ne javi, ili prosledite sve. LobbyStack svakog pozivaoca pita za vrstu sistema, simptome i adresu, pa zakazuje prvi slobodan termin ili ostavlja poruku Vašoj kancelariji.",
+          body: "Telefoni utihnu u aprilu, a prve vrele nedelje u junu zvone ceo dan. Podesite kod operatera da se pozivi prosleđuju na Digital Construct kada je linija zauzeta ili se niko ne javi, ili prosledite sve. Digital Construct svakog pozivaoca pita za vrstu sistema, simptome i adresu, pa zakazuje prvi slobodan termin ili ostavlja poruku Vašoj kancelariji.",
           points: [
             "Vi birate kada operater prosleđuje: kad je zauzeto, kad se niko ne javi ili uvek",
             "Poruka stiže sa imenom pozivaoca, brojem za povratni poziv i hitnošću",
@@ -1269,7 +1269,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Hitan kvar grejanja zvoni dežurnom tehničaru",
-          body: "Pravila hitnosti pišete običnim rečima, prema simptomima, temperaturi u kući i tome ko u njoj živi. Ako u januaru stane kotao, a u kući je beba, poziv ide dežurnom tehničaru. Ako je termostat podešen na hlađenje, pozivalac čuje korake za proveru koje ste odobrili. Za miris gasa ili alarm za ugljen-monoksid LobbyStack prvo čita Vaša bezbednosna uputstva, pa preusmerava poziv.",
+          body: "Pravila hitnosti pišete običnim rečima, prema simptomima, temperaturi u kući i tome ko u njoj živi. Ako u januaru stane kotao, a u kući je beba, poziv ide dežurnom tehničaru. Ako je termostat podešen na hlađenje, pozivalac čuje korake za proveru koje ste odobrili. Za miris gasa ili alarm za ugljen-monoksid Digital Construct prvo čita Vaša bezbednosna uputstva, pa preusmerava poziv.",
           points: [
             "Pita koliko je stepeni u kući i ko u njoj živi",
             "Ako se tehničar ne javi, pozivalac dobija govornu poštu tog telefona",
@@ -1278,7 +1278,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Zakazuje procenu za novi sistem dok kupac još zove",
-          body: "Vlasnik kuće koji traži cenu novog sistema neće dugo čekati povratni poziv. LobbyStack pita za veličinu kuće, starost sistema i vrstu energenta, pa zakazuje izlazak na procenu u Google Calendar, Cal.com ili Calendly dok je pozivalac na vezi. Ako želite sami da odobrite svaku posetu, režim zahteva beleži termin koji pozivalac želi, a Vaš tim ga potvrđuje.",
+          body: "Vlasnik kuće koji traži cenu novog sistema neće dugo čekati povratni poziv. Digital Construct pita za veličinu kuće, starost sistema i vrstu energenta, pa zakazuje izlazak na procenu u Google Calendar, Cal.com ili Calendly dok je pozivalac na vezi. Ako želite sami da odobrite svaku posetu, režim zahteva beleži termin koji pozivalac želi, a Vaš tim ga potvrđuje.",
           points: [
             "Izbegava termine koji su već zauzeti u Vašem kalendaru",
             "Pozivaocu koji pristane šalje SMS potvrdu i podsetnik 24 sata pre posete, na brojeve iz SAD i Kanade",
@@ -1286,7 +1286,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Govori više od 70 jezika",
-          body: "LobbyStack govori više od 70 jezika uz OpenAI GPT-Live. Kada pozivalac zatraži drugi jezik ili progovori na njemu, prelazi na taj jezik i zadržava Vaša pravila hitnosti i zakazivanja.",
+          body: "Digital Construct govori više od 70 jezika uz OpenAI GPT-Live. Kada pozivalac zatraži drugi jezik ili progovori na njemu, prelazi na taj jezik i zadržava Vaša pravila hitnosti i zakazivanja.",
           points: [
             "Vi birate jezik pozdrava",
             "Cene paketa iste su na svakom jeziku",
@@ -1297,19 +1297,19 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta radi AI recepcioner za grejanje i klimatizaciju?",
           answer:
-            "Javlja se na pozive koje Vaša kancelarija propusti i po Vašim pravilima odlučuje šta dalje. LobbyStack pozive zbog kvara grejanja, klime ili mirisa gasa preusmerava dežurnom tehničaru, servise i procene zakazuje u Google Calendar, Cal.com ili Calendly, a za svaki poziv čuva rezime, transkript i snimak.",
+            "Javlja se na pozive koje Vaša kancelarija propusti i po Vašim pravilima odlučuje šta dalje. Digital Construct pozive zbog kvara grejanja, klime ili mirisa gasa preusmerava dežurnom tehničaru, servise i procene zakazuje u Google Calendar, Cal.com ili Calendly, a za svaki poziv čuva rezime, transkript i snimak.",
         },
         {
           question:
             "Može li da se javlja samo kada je kancelarija preopterećena?",
           answer:
-            "Da, preko prosleđivanja poziva kod Vašeg operatera. Prosleđujte pozive kada je linija zauzeta ili se niko ne javi, posle zatvaranja ili uvek. LobbyStack se javlja na sve što stigne na njegov broj, pa u sezoni možete da prosleđujete višak poziva, a noću sve.",
+            "Da, preko prosleđivanja poziva kod Vašeg operatera. Prosleđujte pozive kada je linija zauzeta ili se niko ne javi, posle zatvaranja ili uvek. Digital Construct se javlja na sve što stigne na njegov broj, pa u sezoni možete da prosleđujete višak poziva, a noću sve.",
         },
         {
           question:
             "Kako odlučuje koji poziv zbog kvara grejanja ili klime je hitan?",
           answer:
-            "Pravilo opisujete običnim jezikom, na primer: nema grejanja i u kući je ispod 55°F (oko 13°C), ili u kući živi starija osoba ili beba. LobbyStack postavlja pitanja potrebna za Vaše pravilo i odgovarajuće pozive preusmerava dežurnom tehničaru.",
+            "Pravilo opisujete običnim jezikom, na primer: nema grejanja i u kući je ispod 55°F (oko 13°C), ili u kući živi starija osoba ili beba. Digital Construct postavlja pitanja potrebna za Vaše pravilo i odgovarajuće pozive preusmerava dežurnom tehničaru.",
         },
         {
           question: "Šta se dešava ako se dežurni tehničar ne javi?",
@@ -1319,29 +1319,29 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Koje podatke o sistemu može da prikupi?",
           answer:
-            "Sve što traže Vaši tehničari: vrstu sistema, marku, približnu starost, vrstu energenta, očitavanje termostata i simptome koje pozivalac opisuje. LobbyStack čuva odgovore u transkriptu i snimku poziva. Kada recepcioner primi poruku, ona stiže u Vaše prijemno sanduče sa imenom pozivaoca, brojem za povratni poziv i hitnošću. Događaj u Google Calendar-u prikazuje samo uslugu i ime pozivaoca.",
+            "Sve što traže Vaši tehničari: vrstu sistema, marku, približnu starost, vrstu energenta, očitavanje termostata i simptome koje pozivalac opisuje. Digital Construct čuva odgovore u transkriptu i snimku poziva. Kada recepcioner primi poruku, ona stiže u Vaše prijemno sanduče sa imenom pozivaoca, brojem za povratni poziv i hitnošću. Događaj u Google Calendar-u prikazuje samo uslugu i ime pozivaoca.",
         },
         {
           question: "Može li da navede cenu redovnog servisa ili dijagnostike?",
           answer:
-            "Da, ako mu date iznose. LobbyStack navodi tačnu cenu, početnu cenu ili raspon. Za zamenu celog sistema zakazuje izlazak na procenu.",
+            "Da, ako mu date iznose. Digital Construct navodi tačnu cenu, početnu cenu ili raspon. Za zamenu celog sistema zakazuje izlazak na procenu.",
         },
         {
           question:
             "Da li radi sa ServiceTitan-om, Housecall Pro-om ili Jobber-om?",
           answer:
-            "Ne direktno. LobbyStack se od kalendara povezuje samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Šalje potpisane webhook-ove kada se poziv završi, kada se termin zakaže, pomeri ili otkaže, kada primi poruku ili napravi kontakt, a ima i REST API sa ključevima ograničenih ovlašćenja. Zapier se povezuje preko oba. Ako firmu vodite u Jobber-u ili Housecall Pro-u, njihovi recepcioneri zakazuju poslove direktno u tom softveru, a LobbyStack to ne može.",
+            "Ne direktno. Digital Construct se od kalendara povezuje samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Šalje potpisane webhook-ove kada se poziv završi, kada se termin zakaže, pomeri ili otkaže, kada primi poruku ili napravi kontakt, a ima i REST API sa ključevima ograničenih ovlašćenja. Zapier se povezuje preko oba. Ako firmu vodite u Jobber-u ili Housecall Pro-u, njihovi recepcioneri zakazuju poslove direktno u tom softveru, a Digital Construct to ne može.",
         },
         {
           question: "Da li radi sa mojim postojećim poslovnim brojem?",
           answer:
-            "Da. Podesite kod operatera da se Vaš postojeći broj prosleđuje na LobbyStack, za sve pozive ili samo za višak poziva i pozive van radnog vremena. Ako želite da prenesete broj, javite se LobbyStack timu. LobbyStack broj možete jednom zameniti u Podešavanja > Broj telefona.",
+            "Da. Podesite kod operatera da se Vaš postojeći broj prosleđuje na Digital Construct, za sve pozive ili samo za višak poziva i pozive van radnog vremena. Ako želite da prenesete broj, javite se Digital Construct timu. Digital Construct broj možete jednom zameniti u Podešavanja > Broj telefona.",
         },
         {
           question:
             "Da li da izaberem AI recepcionera ili službu sa živim operaterima?",
           answer:
-            "Ljudi bolje rešavaju neobične pozive. U MAP Communications-u, službi sa živim operaterima, agenti rade po spisku dežurnih koji im pošaljete i mogu da zakazuju termine. Njen paket Pay As You Go košta $49 mesečno plus $1.37 po minutu (provereno 9. oktobra 2026.). Dodatni minuti u LobbyStack-u koštaju $0.20 na paketu Starter i $0.18 na paketu Pro. LobbyStack ipak preusmerava samo na jedan broj. Izaberite službu uživo ako želite osobu na svakom pozivu ili spisak dežurnih koji se smenjuju.",
+            "Ljudi bolje rešavaju neobične pozive. U MAP Communications-u, službi sa živim operaterima, agenti rade po spisku dežurnih koji im pošaljete i mogu da zakazuju termine. Njen paket Pay As You Go košta $49 mesečno plus $1.37 po minutu (provereno 9. oktobra 2026.). Dodatni minuti u CallCenter-u koštaju $0.20 na paketu Starter i $0.18 na paketu Pro. Digital Construct ipak preusmerava samo na jedan broj. Izaberite službu uživo ako želite osobu na svakom pozivu ili spisak dežurnih koji se smenjuju.",
         },
         {
           question: "Mogu li da ga isprobam pre nego što prosledim liniju?",
@@ -1385,15 +1385,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/ai-receptionist-for-electricians/": serbianPage(
     "/solutions/ai-receptionist-for-electricians/",
     {
-      title: "AI telefonska služba za električare | LobbyStack",
+      title: "AI telefonska služba za električare | Digital Construct",
       description:
-        "LobbyStack je AI telefonska služba za električare. Čita Vaša bezbednosna uputstva za varnice i dim i zakazuje procene za razvodne table i punjače.",
+        "Digital Construct je AI telefonska služba za električare. Čita Vaša bezbednosna uputstva za varnice i dim i zakazuje procene za razvodne table i punjače.",
       eyebrow: "Električari",
       h1: "Telefonska služba za električare koja opasne pozive šalje dežurnom, a procene zakazuje",
       intro:
-        "Jedan pozivalac oseća miris paljevine iz utičnice, a sledeći traži ponudu za punjač električnog vozila. LobbyStack prvom čita Vaš bezbednosni scenario i preusmerava ga dežurnom električaru, a drugom zakazuje izlazak na procenu.",
+        "Jedan pozivalac oseća miris paljevine iz utičnice, a sledeći traži ponudu za punjač električnog vozila. Digital Construct prvom čita Vaš bezbednosni scenario i preusmerava ga dežurnom električaru, a drugom zakazuje izlazak na procenu.",
       imageAlt:
-        "Poziv zbog opasnosti koji LobbyStack preusmerava dežurnom električaru",
+        "Poziv zbog opasnosti koji Digital Construct preusmerava dežurnom električaru",
       proofPoints: [
         "Čita Vaš bezbednosni scenario za varnice, dim i miris paljevine",
         "Opasne pozive preusmerava dežurnom električaru",
@@ -1402,7 +1402,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Bezbednosna uputstva za hitne pozive, Vašim rečima",
-          body: "Kada neko prijavi dim ili miris paljevine, LobbyStack čita uputstva koja ste napisali: isključite osigurač ako mu se bezbedno prilazi, izađite iz kuće i pozovite hitne službe ako ima vatre. Zatim pita za adresu i šta je pozivalac video, pa preusmerava poziv dežurnom električaru.",
+          body: "Kada neko prijavi dim ili miris paljevine, Digital Construct čita uputstva koja ste napisali: isključite osigurač ako mu se bezbedno prilazi, izađite iz kuće i pozovite hitne službe ako ima vatre. Zatim pita za adresu i šta je pozivalac video, pa preusmerava poziv dežurnom električaru.",
           points: [
             "Obavite probni poziv da čujete kako scenario zvuči",
             "Svaki takav poziv ostaje na kontrolnoj tabli sa transkriptom i snimkom",
@@ -1410,7 +1410,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Pre izlaska proverava da li je nestanak struje na mreži",
-          body: "Pozivalac bez struje možda ima izbačen glavni osigurač, a možda je ceo kraj bez struje. LobbyStack postavlja Vaša pitanja: da li komšije imaju struju i da li je elektrodistribucija objavila nestanak. Kvar na mreži upućuje elektrodistribuciji, a kvar u kućnoj instalaciji dobija termin.",
+          body: "Pozivalac bez struje možda ima izbačen glavni osigurač, a možda je ceo kraj bez struje. Digital Construct postavlja Vaša pitanja: da li komšije imaju struju i da li je elektrodistribucija objavila nestanak. Kvar na mreži upućuje elektrodistribuciji, a kvar u kućnoj instalaciji dobija termin.",
           points: [
             "Vi odlučujete koji odgovori vode do termina",
             "Odgovori pozivaoca ostaju uz poziv",
@@ -1419,7 +1419,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           title:
             "Telefonska služba za električare koja zakazuje procene za table i punjače",
-          body: "Nove razvodne table, punjači za električna vozila i rezervni agregati su veći poslovi, a pozivaoci skupljaju više ponuda. LobbyStack beleži jačinu priključka, starost kuće, opremu koju pozivalac želi i da li je vlasnik kuće, pa zakazuje izlazak na procenu u Google Calendar, Cal.com ili Calendly.",
+          body: "Nove razvodne table, punjači za električna vozila i rezervni agregati su veći poslovi, a pozivaoci skupljaju više ponuda. Digital Construct beleži jačinu priključka, starost kuće, opremu koju pozivalac želi i da li je vlasnik kuće, pa zakazuje izlazak na procenu u Google Calendar, Cal.com ili Calendly.",
           points: [
             "Odgovori ostaju uz poziv, pa ih vidite pre izlaska",
             "Pozivaocu koji pristane šalje SMS potvrdu",
@@ -1430,7 +1430,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta telefonska služba za električare treba da obradi?",
           answer:
-            "Dve vrste poziva: opasne situacije kojima trebaju bezbednosna uputstva i brzo preusmeravanje, i zahteve za procenu kojima trebaju prava pitanja. LobbyStack obe vrste obrađuje po pravilima koja napišete i zakazuje procene u Google Calendar, Cal.com ili Calendly tokom poziva.",
+            "Dve vrste poziva: opasne situacije kojima trebaju bezbednosna uputstva i brzo preusmeravanje, i zahteve za procenu kojima trebaju prava pitanja. Digital Construct obe vrste obrađuje po pravilima koja napišete i zakazuje procene u Google Calendar, Cal.com ili Calendly tokom poziva.",
         },
         {
           question: "Šta kaže nekome ko prijavi varnice ili dim?",
@@ -1446,23 +1446,23 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta pita o novim razvodnim tablama i punjačima?",
           answer:
-            "Ono što izaberete. Električari često pitaju za jačinu priključka, starost kuće, punjač ili agregat koji pozivalac želi i da li je vlasnik kuće. LobbyStack odgovore čuva uz poziv.",
+            "Ono što izaberete. Električari često pitaju za jačinu priključka, starost kuće, punjač ili agregat koji pozivalac želi i da li je vlasnik kuće. Digital Construct odgovore čuva uz poziv.",
         },
         {
           question:
             "Po čemu se AI recepcioner razlikuje od virtuelnog recepcionera za električare?",
           answer:
-            "Virtuelni recepcioner je obično osoba koja se sa udaljenosti javlja u dogovoreno radno vreme. LobbyStack se javlja kad god Vaš operater prosledi poziv, prati pravila koja napišete i preusmerava poziv dežurnom električaru kada je potreban čovek.",
+            "Virtuelni recepcioner je obično osoba koja se sa udaljenosti javlja u dogovoreno radno vreme. Digital Construct se javlja kad god Vaš operater prosledi poziv, prati pravila koja napišete i preusmerava poziv dežurnom električaru kada je potreban čovek.",
         },
         {
           question: "Može li drugačije da usmerava poslovne i stambene pozive?",
           answer:
-            "Delimično. LobbyStack može da pita da li je objekat poslovni ili stambeni, pa jednu vrstu poziva zakaže, a za drugu primi poruku. Preusmeravanja idu na jedan broj, pa poslovne pozive ne može da pošalje na posebnu liniju.",
+            "Delimično. Digital Construct može da pita da li je objekat poslovni ili stambeni, pa jednu vrstu poziva zakaže, a za drugu primi poruku. Preusmeravanja idu na jedan broj, pa poslovne pozive ne može da pošalje na posebnu liniju.",
         },
         {
           question: "Da li radi sa mojim postojećim poslovnim brojem?",
           answer:
-            "Da. Podesite kod operatera da se Vaš postojeći broj prosleđuje na LobbyStack, za sve pozive ili samo za propuštene i one van radnog vremena.",
+            "Da. Podesite kod operatera da se Vaš postojeći broj prosleđuje na Digital Construct, za sve pozive ili samo za propuštene i one van radnog vremena.",
         },
         {
           question: "Koliko košta telefonska služba za električare?",
@@ -1481,7 +1481,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         pricingLink,
       ],
-      ctaHeading: "Neka sledeću procenu za tablu zakaže LobbyStack dok ste na poslu",
+      ctaHeading: "Neka sledeću procenu za tablu zakaže Digital Construct dok ste na poslu",
       ctaBody:
         "Na paketu Free napišite bezbednosni scenario i pitanja za procene, pa prosledite liniju.",
       ...ctaLabels,
@@ -1490,15 +1490,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
 
   "/solutions/ai-receptionist-for-garage-door-repair/": tradePage({
     path: "/solutions/ai-receptionist-for-garage-door-repair/",
-    title: "AI recepcioner za popravku garažnih vrata | LobbyStack",
+    title: "AI recepcioner za popravku garažnih vrata | Digital Construct",
     description:
       "AI recepcioner za popravku garažnih vrata: zakazuje popravku puknute opruge i zove dežurnog tehničara kad vrata noću ne mogu da se zatvore. Od $30 mesečno.",
     eyebrow: "Popravka garažnih vrata",
     h1: "AI recepcioner za popravku garažnih vrata koji zakazuje popravku puknute opruge",
     intro:
-      "Vlasnik kuće čuje prasak, a automobil ostaje zarobljen u garaži. LobbyStack mu kaže da ne podiže vrata rukom, uzima adresu i veličinu vrata i zakazuje prvi slobodan termin, a vrata koja noću ne mogu da se zatvore preusmerava Vašem dežurnom tehničaru.",
+      "Vlasnik kuće čuje prasak, a automobil ostaje zarobljen u garaži. Digital Construct mu kaže da ne podiže vrata rukom, uzima adresu i veličinu vrata i zakazuje prvi slobodan termin, a vrata koja noću ne mogu da se zatvore preusmerava Vašem dežurnom tehničaru.",
     imageAlt:
-      "Poziv zbog puknute opruge koji LobbyStack zakazuje u prvi slobodan termin",
+      "Poziv zbog puknute opruge koji Digital Construct zakazuje u prvi slobodan termin",
     proofPoints: [
       "Zakazuje popravke za isti dan u Google Calendar, Cal.com ili Calendly",
       "Čita Vaša bezbednosna uputstva za puknute opruge i sajle",
@@ -1507,7 +1507,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     sections: [
       {
         title: "Vrata koja noću ne mogu da se zatvore idu dežurnom tehničaru",
-        body: "Otvorena garaža noću ostavlja kuću nezaštićenom. LobbyStack pita šta se desilo i da li su vrata otvorena ili zatvorena, pa preusmerava poziv po Vašim pravilima. Automobil zarobljen u garaži može da dobije prvi jutarnji termin.",
+        body: "Otvorena garaža noću ostavlja kuću nezaštićenom. Digital Construct pita šta se desilo i da li su vrata otvorena ili zatvorena, pa preusmerava poziv po Vašim pravilima. Automobil zarobljen u garaži može da dobije prvi jutarnji termin.",
         points: [
           "Vi pišete koja stanja vrata su hitna",
           "Odgovori pozivaoca ostaju uz poziv na kontrolnoj tabli",
@@ -1515,7 +1515,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Zakazuje ponude za nova vrata i popravke motora",
-        body: "LobbyStack pita za veličinu i vrstu vrata i marku motora, nudi Vaše slobodne termine i zakazuje izlazak dok je pozivalac na vezi. Pozivalac dobija SMS potvrdu ako pristane.",
+        body: "Digital Construct pita za veličinu i vrstu vrata i marku motora, nudi Vaše slobodne termine i zakazuje izlazak dok je pozivalac na vezi. Pozivalac dobija SMS potvrdu ako pristane.",
         points: [
           "Tehničar vidi podatke o vratima pre izlaska",
           "Pita i za šifru kapije, ako je potrebna",
@@ -1523,7 +1523,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Vodi pozivaoca kroz uputstva koja odobrite",
-        body: "Kada daljinski ne radi ili motor ne reaguje, LobbyStack čita korake za resetovanje koje ste napisali. Ako ne pomognu, zakazuje izlazak.",
+        body: "Kada daljinski ne radi ili motor ne reaguje, Digital Construct čita korake za resetovanje koje ste napisali. Ako ne pomognu, zakazuje izlazak.",
         points: [
           "Čita samo korake koje ste odobrili",
           "Uputstva menjate u bazi znanja kad god želite",
@@ -1534,22 +1534,22 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       {
         question: "Šta je AI recepcioner za popravku garažnih vrata?",
         answer:
-          "To je recepcioner koji se javlja na Vaše pozive dok ste na poslu ili ne radite. LobbyStack pita šta se desilo sa vratima, zakazuje popravke i procene u Google Calendar, Cal.com ili Calendly, a pozive koje Vaša pravila označe kao hitne, na primer vrata koja noću ne mogu da se zatvore, preusmerava dežurnom tehničaru.",
+          "To je recepcioner koji se javlja na Vaše pozive dok ste na poslu ili ne radite. Digital Construct pita šta se desilo sa vratima, zakazuje popravke i procene u Google Calendar, Cal.com ili Calendly, a pozive koje Vaša pravila označe kao hitne, na primer vrata koja noću ne mogu da se zatvore, preusmerava dežurnom tehničaru.",
       },
       {
         question: "Šta kaže pozivaocu sa puknutom oprugom?",
         answer:
-          "Ono što napišete u bezbednosnim uputstvima. Uobičajeno je da pozivaocu kaže da ne podiže vrata rukom, jer opruga nosi veći deo njihove težine. Zatim LobbyStack zakazuje popravku u prvi slobodan termin.",
+          "Ono što napišete u bezbednosnim uputstvima. Uobičajeno je da pozivaocu kaže da ne podiže vrata rukom, jer opruga nosi veći deo njihove težine. Zatim Digital Construct zakazuje popravku u prvi slobodan termin.",
       },
       {
         question: "Može li da prima pozive za garažna vrata van radnog vremena?",
         answer:
-          "Da. LobbyStack i noću prati Vaša pravila. Automobil zarobljen u garaži može da dobije prvi jutarnji termin, a vrata koja ne mogu da se zatvore idu dežurnom tehničaru. Odgovori pozivaoca ostaju uz poziv na kontrolnoj tabli.",
+          "Da. Digital Construct i noću prati Vaša pravila. Automobil zarobljen u garaži može da dobije prvi jutarnji termin, a vrata koja ne mogu da se zatvore idu dežurnom tehničaru. Odgovori pozivaoca ostaju uz poziv na kontrolnoj tabli.",
       },
       {
         question: "Šta može da pita pozivaoce?",
         answer:
-          "Ono što izaberete: šta se desilo, da li su vrata otvorena ili zatvorena, da li su za jedan ili dva automobila, marku motora i šifru kapije. LobbyStack odgovore čuva uz poziv.",
+          "Ono što izaberete: šta se desilo, da li su vrata otvorena ili zatvorena, da li su za jedan ili dva automobila, marku motora i šifru kapije. Digital Construct odgovore čuva uz poziv.",
       },
       {
         question: "Mogu li da ga koristim samo za višak poziva?",
@@ -1563,22 +1563,22 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
     ],
     faqHeading: "Pitanja o AI recepcionerima za popravku garažnih vrata",
-    ctaHeading: "Neka sledeću puknutu oprugu zakaže LobbyStack dok ste na merdevinama",
+    ctaHeading: "Neka sledeću puknutu oprugu zakaže Digital Construct dok ste na merdevinama",
     ctaBody:
       "Na paketu Free upišite bezbednosna uputstva i radno vreme, obavite probni poziv, pa prosledite liniju.",
   }),
 
   "/solutions/ai-receptionist-for-appliance-repair/": tradePage({
     path: "/solutions/ai-receptionist-for-appliance-repair/",
-    title: "AI recepcioner za popravku kućnih aparata, 24/7 | LobbyStack",
+    title: "AI recepcioner za popravku kućnih aparata, 24/7 | Digital Construct",
     description:
       "AI recepcioner za popravku kućnih aparata: pita za marku, model i kvar, navodi Vašu cenu dijagnostike i zakazuje izlazak tokom poziva. Od $30 mesečno.",
     eyebrow: "Popravka kućnih aparata",
     h1: "AI recepcioner za popravku kućnih aparata koji zakazuje izlazak sa brojem modela",
     intro:
-      "Serviser mora da zna marku, model i kvar pre nego što krene na teren. LobbyStack to pita, proverava da li servisirate tu marku, navodi Vašu cenu dijagnostike i zakazuje termin dok ste na drugoj popravci.",
+      "Serviser mora da zna marku, model i kvar pre nego što krene na teren. Digital Construct to pita, proverava da li servisirate tu marku, navodi Vašu cenu dijagnostike i zakazuje termin dok ste na drugoj popravci.",
     imageAlt:
-      "Poziv za popravku frižidera koji LobbyStack zakazuje sa markom i modelom",
+      "Poziv za popravku frižidera koji Digital Construct zakazuje sa markom i modelom",
     proofPoints: [
       "Pita za aparat, marku, model i simptome",
       "Navodi cenu dijagnostike koju unesete",
@@ -1587,7 +1587,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     sections: [
       {
         title: "Zakazuje servisni izlazak dok ste na drugoj popravci",
-        body: "LobbyStack pita za aparat, marku, model i simptome, pa zakazuje termin u Vaš Google Calendar, Cal.com ili Calendly. Serviser čita odgovore u rezimeu poziva pre izlaska.",
+        body: "Digital Construct pita za aparat, marku, model i simptome, pa zakazuje termin u Vaš Google Calendar, Cal.com ili Calendly. Serviser čita odgovore u rezimeu poziva pre izlaska.",
         points: [
           "Može da pita i za šifru greške, starost aparata i garanciju",
           "Pozivaocu koji pristane šalje SMS potvrdu",
@@ -1595,7 +1595,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Odgovara na pitanja o markama i ceni dijagnostike",
-        body: "Pozivaoci prvo pitaju da li popravljate njihovu marku i koliko košta dijagnostika. LobbyStack odgovara na osnovu maraka i cena koje unesete, pa pozivalac sa markom koju ne servisirate to čuje pre nego što iko zakaže izlazak.",
+        body: "Pozivaoci prvo pitaju da li popravljate njihovu marku i koliko košta dijagnostika. Digital Construct odgovara na osnovu maraka i cena koje unesete, pa pozivalac sa markom koju ne servisirate to čuje pre nego što iko zakaže izlazak.",
         points: [
           "Navodi tačnu cenu, početnu cenu ili raspon",
           "Kaže kako se cena dijagnostike računa u popravku, ako to upišete",
@@ -1603,7 +1603,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Veš mašina koja pušta vodu prati Vaše hitno pravilo",
-        body: "Uobičajeno podešavanje čita pozivaocu Vaš savet za zatvaranje vode i zakazuje prvi slobodan termin. Ako dodate dežurni broj, LobbyStack preusmerava pozive koje Vaša pravila označe kao hitne.",
+        body: "Uobičajeno podešavanje čita pozivaocu Vaš savet za zatvaranje vode i zakazuje prvi slobodan termin. Ako dodate dežurni broj, Digital Construct preusmerava pozive koje Vaša pravila označe kao hitne.",
         points: [
           "Pozivalac čuje savet za zatvaranje vode pre zakazivanja",
           "Dežurni broj dodajete samo ako ga želite",
@@ -1614,27 +1614,27 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       {
         question: "Šta je AI recepcioner za popravku kućnih aparata?",
         answer:
-          "To je recepcioner koji se javlja na pozive Vaše radnje dok su serviseri na popravkama. LobbyStack pita za aparat, marku, model i simptome, navodi cene koje unesete i zakazuje izlazak u Google Calendar, Cal.com ili Calendly tokom poziva.",
+          "To je recepcioner koji se javlja na pozive Vaše radnje dok su serviseri na popravkama. Digital Construct pita za aparat, marku, model i simptome, navodi cene koje unesete i zakazuje izlazak u Google Calendar, Cal.com ili Calendly tokom poziva.",
       },
       {
         question: "Može li da proveri koje marke servisiram?",
         answer:
-          "Da. Upišite marke koje popravljate i LobbyStack kaže pozivaocu da li servisirate njegovu. Pozivalac sa drugom markom to čuje pre nego što iko zakaže izlazak.",
+          "Da. Upišite marke koje popravljate i Digital Construct kaže pozivaocu da li servisirate njegovu. Pozivalac sa drugom markom to čuje pre nego što iko zakaže izlazak.",
       },
       {
         question: "Može li da navede cenu dijagnostike?",
         answer:
-          "Da, ako mu date iznos. LobbyStack navodi tačnu cenu, početnu cenu ili raspon i kaže kako se cena dijagnostike računa u popravku.",
+          "Da, ako mu date iznos. Digital Construct navodi tačnu cenu, početnu cenu ili raspon i kaže kako se cena dijagnostike računa u popravku.",
       },
       {
         question: "Šta može da pita pozivaoce?",
         answer:
-          "Ono što izaberete: vrstu aparata, marku, broj modela, simptome, šifru greške, starost, garanciju i da li aparat radi na struju ili gas. LobbyStack odgovore čuva uz poziv, pa ih serviser čita pre izlaska.",
+          "Ono što izaberete: vrstu aparata, marku, broj modela, simptome, šifru greške, starost, garanciju i da li aparat radi na struju ili gas. Digital Construct odgovore čuva uz poziv, pa ih serviser čita pre izlaska.",
       },
       {
         question: "Može li da obradi hitne pozive, kao što je veš mašina koja pušta vodu?",
         answer:
-          "Da, po Vašim pravilima. Uobičajeno podešavanje čita pozivaocu Vaš savet za zatvaranje vode i zakazuje prvi slobodan termin. Ako dodate dežurni broj, LobbyStack preusmerava pozive koje pravila označe kao hitne.",
+          "Da, po Vašim pravilima. Uobičajeno podešavanje čita pozivaocu Vaš savet za zatvaranje vode i zakazuje prvi slobodan termin. Ako dodate dežurni broj, Digital Construct preusmerava pozive koje pravila označe kao hitne.",
       },
       existingNumberFaq,
       {
@@ -1643,22 +1643,22 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
     ],
     faqHeading: "Pitanja o AI recepcionerima za popravku kućnih aparata",
-    ctaHeading: "Neka LobbyStack zakazuje sutrašnje popravke dok ste na današnjoj",
+    ctaHeading: "Neka Digital Construct zakazuje sutrašnje popravke dok ste na današnjoj",
     ctaBody:
       "Na paketu Free upišite marke koje servisirate i cenu dijagnostike, obavite probni poziv, pa prosledite liniju.",
   }),
 
   "/solutions/ai-receptionist-for-restoration-companies/": tradePage({
     path: "/solutions/ai-receptionist-for-restoration-companies/",
-    title: "AI recepcioner za sanaciju šteta od vode i požara | LobbyStack",
+    title: "AI recepcioner za sanaciju šteta od vode i požara | Digital Construct",
     description:
       "AI recepcioner za sanaciju šteta od vode i požara: poplavu u 1 ujutru šalje dežurnoj ekipi, beleži izvor vode i podatke o osiguranju i zakazuje preglede na buđ.",
     eyebrow: "Sanacija šteta",
     h1: "AI recepcioner za firme za sanaciju koji prima poziv zbog poplave u 1 ujutru",
     intro:
-      "Voda posle oluje ulazi u podrum, a porodica je na spratu. LobbyStack čita Vaš bezbednosni scenario, pita odakle voda dolazi i da li će prijaviti štetu osiguranju, pa preusmerava poziv Vašoj dežurnoj ekipi. Stare mrlje i buđ dobijaju dnevni termin.",
+      "Voda posle oluje ulazi u podrum, a porodica je na spratu. Digital Construct čita Vaš bezbednosni scenario, pita odakle voda dolazi i da li će prijaviti štetu osiguranju, pa preusmerava poziv Vašoj dežurnoj ekipi. Stare mrlje i buđ dobijaju dnevni termin.",
     imageAlt:
-      "Poziv zbog poplavljenog podruma koji LobbyStack preusmerava dežurnoj ekipi firme za sanaciju",
+      "Poziv zbog poplavljenog podruma koji Digital Construct preusmerava dežurnoj ekipi firme za sanaciju",
     proofPoints: [
       "Poplavu, kanalizaciju i štetu od požara preusmerava dežurnoj ekipi",
       "Uz svaki poziv čuva izvor vode, dubinu i podatke o osiguranju",
@@ -1667,7 +1667,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     sections: [
       {
         title: "Zakazuje provere buđi i merenja vlage",
-        body: "Pozivi zbog starih mrlja i mirisa buđi dobijaju dnevni termin. LobbyStack pita da li je skoro bilo curenja ili poplave i zakazuje proveru u Vaš Google Calendar, Cal.com ili Calendly.",
+        body: "Pozivi zbog starih mrlja i mirisa buđi dobijaju dnevni termin. Digital Construct pita da li je skoro bilo curenja ili poplave i zakazuje proveru u Vaš Google Calendar, Cal.com ili Calendly.",
         points: [
           "Nudi slobodne termine i zakazuje onaj koji pozivalac izabere",
           "Pozivaocu koji pristane šalje SMS potvrdu",
@@ -1675,7 +1675,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Podaci o osiguranju ostaju uz poziv",
-        body: "LobbyStack pita za osiguravajuću kuću i broj odštetnog zahteva, kada postoji, i odgovara na pitanja o naplati iz podataka koje unesete. Kada pozove procenitelj, prima poruku sa brojem zahteva i kontakt podacima.",
+        body: "Digital Construct pita za osiguravajuću kuću i broj odštetnog zahteva, kada postoji, i odgovara na pitanja o naplati iz podataka koje unesete. Kada pozove procenitelj, prima poruku sa brojem zahteva i kontakt podacima.",
         points: [
           "Pita i da li pozivalac planira da prijavi štetu",
           "Broj zahteva vidite u rezimeu poziva",
@@ -1683,7 +1683,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Hitni pozivi zbog vode, kanalizacije i požara zvone na dežurni telefon",
-        body: "Vi pišete pravilo hitnosti. LobbyStack čita bezbednosni scenario, pita odakle voda dolazi, da li još ulazi i koliko je duboka, pa preusmerava poziv na Vaš dežurni broj.",
+        body: "Vi pišete pravilo hitnosti. Digital Construct čita bezbednosni scenario, pita odakle voda dolazi, da li još ulazi i koliko je duboka, pa preusmerava poziv na Vaš dežurni broj.",
         points: [
           "Ako se ekipa ne javi, pozivalac dobija govornu poštu tog telefona",
           "Kada preusmeravanje ne uspe, nudi da primi poruku",
@@ -1694,27 +1694,27 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       {
         question: "Šta je AI recepcioner za firme za sanaciju šteta?",
         answer:
-          "To je recepcioner koji se javlja na Vaše pozive dok je ekipa na terenu ili spava. LobbyStack poplavu, izlivanje kanalizacije i štetu od požara preusmerava dežurnoj ekipi, preglede na buđ i merenja vlage zakazuje u Google Calendar, Cal.com ili Calendly, a uz svaki poziv čuva izvor vode i podatke o osiguranju.",
+          "To je recepcioner koji se javlja na Vaše pozive dok je ekipa na terenu ili spava. Digital Construct poplavu, izlivanje kanalizacije i štetu od požara preusmerava dežurnoj ekipi, preglede na buđ i merenja vlage zakazuje u Google Calendar, Cal.com ili Calendly, a uz svaki poziv čuva izvor vode i podatke o osiguranju.",
       },
       {
         question: "Može li noću da prima pozive zbog štete od vode?",
         answer:
-          "Da. Prosledite liniju van radnog vremena ili sve pozive. LobbyStack čita Vaš bezbednosni scenario, pita odakle voda dolazi i da li još ulazi, a dežurnu ekipu zove kada poziv odgovara Vašem pravilu hitnosti.",
+          "Da. Prosledite liniju van radnog vremena ili sve pozive. Digital Construct čita Vaš bezbednosni scenario, pita odakle voda dolazi i da li još ulazi, a dežurnu ekipu zove kada poziv odgovara Vašem pravilu hitnosti.",
       },
       {
         question: "Šta beleži za odštetne zahteve?",
         answer:
-          "Ono što tražite. Firme za sanaciju često pitaju za osiguravajuću kuću, broj odštetnog zahteva, ako postoji, i da li pozivalac planira da prijavi štetu. Kada pozove procenitelj, LobbyStack prima poruku sa brojem zahteva i kontakt podacima.",
+          "Ono što tražite. Firme za sanaciju često pitaju za osiguravajuću kuću, broj odštetnog zahteva, ako postoji, i da li pozivalac planira da prijavi štetu. Kada pozove procenitelj, Digital Construct prima poruku sa brojem zahteva i kontakt podacima.",
       },
       {
         question: "Da li zakazuje preglede na buđ i procene?",
         answer:
-          "Da. LobbyStack pita za skorašnja curenja ili poplave, nudi Vaše slobodne termine i zakazuje pregled dok je pozivalac na vezi. Pozivaocu koji pristane šalje SMS potvrdu.",
+          "Da. Digital Construct pita za skorašnja curenja ili poplave, nudi Vaše slobodne termine i zakazuje pregled dok je pozivalac na vezi. Pozivaocu koji pristane šalje SMS potvrdu.",
       },
       {
         question: "Šta ako se dežurna ekipa ne javi?",
         answer:
-          "Pozivalac dobija govornu poštu tog telefona, ako je ima. LobbyStack predaje poziv Vašem dežurnom broju i izlazi iz razgovora čim telefon zazvoni. Ako preusmeravanje ne uspe, nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“.",
+          "Pozivalac dobija govornu poštu tog telefona, ako je ima. Digital Construct predaje poziv Vašem dežurnom broju i izlazi iz razgovora čim telefon zazvoni. Ako preusmeravanje ne uspe, nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“.",
       },
       callReviewFaq("opisom štete"),
       {
@@ -1730,15 +1730,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
 
   "/solutions/ai-receptionist-for-locksmiths/": tradePage({
     path: "/solutions/ai-receptionist-for-locksmiths/",
-    title: "AI recepcioner za bravare, 24/7 | LobbyStack",
+    title: "AI recepcioner za bravare, 24/7 | Digital Construct",
     description:
       "AI recepcioner za bravare: navodi Vašu cenu otvaranja, uzima podatke o automobilu i lokaciju i preusmerava poziv dežurnom bravaru u svako doba. Od $30 mesečno.",
     eyebrow: "Bravari",
     h1: "AI recepcioner za bravare koji noćna zaključavanja šalje dežurnom bravaru",
     intro:
-      "Vozač stoji na parkingu u 11 uveče, a ključevi su u automobilu. LobbyStack proverava da niko nije zaključan unutra, uzima podatke o automobilu i lokaciju, navodi Vašu cenu intervencije van radnog vremena i preusmerava poziv dežurnom bravaru.",
+      "Vozač stoji na parkingu u 11 uveče, a ključevi su u automobilu. Digital Construct proverava da niko nije zaključan unutra, uzima podatke o automobilu i lokaciju, navodi Vašu cenu intervencije van radnog vremena i preusmerava poziv dežurnom bravaru.",
     imageAlt:
-      "Poziv zbog zaključanog automobila koji LobbyStack preusmerava dežurnom bravaru",
+      "Poziv zbog zaključanog automobila koji Digital Construct preusmerava dežurnom bravaru",
     proofPoints: [
       "Navodi cenu otvaranja pre nego što preusmeri poziv",
       "Zaključane kuće i automobile preusmerava dežurnom bravaru",
@@ -1747,7 +1747,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
     sections: [
       {
         title: "Hitna otvaranja idu dežurnom bravaru",
-        body: "Kada neko ne može da uđe u kuću ili automobil, ne ostavlja poruku. LobbyStack prvo pita da li je neko zaključan unutra, zatim uzima tačnu lokaciju i marku, model i godište automobila, pa preusmerava poziv na Vaš dežurni broj.",
+        body: "Kada neko ne može da uđe u kuću ili automobil, ne ostavlja poruku. Digital Construct prvo pita da li je neko zaključan unutra, zatim uzima tačnu lokaciju i marku, model i godište automobila, pa preusmerava poziv na Vaš dežurni broj.",
         points: [
           "Za dete ili ljubimca zaključanog u automobilu čita Vaše pravilo, na primer da pozivalac pozove hitne službe",
           "Odgovori ostaju uz poziv na kontrolnoj tabli",
@@ -1755,7 +1755,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Zakazuje zamenu uložaka, daljinske ključeve i ugradnju brava",
-        body: "Za ključeve automobila LobbyStack pita za marku, model i godište, a za ugradnju broj vrata. Zatim zakazuje dnevni izlazak u Vaš Google Calendar, Cal.com ili Calendly.",
+        body: "Za ključeve automobila Digital Construct pita za marku, model i godište, a za ugradnju broj vrata. Zatim zakazuje dnevni izlazak u Vaš Google Calendar, Cal.com ili Calendly.",
         points: [
           "Nudi slobodne termine i zakazuje onaj koji pozivalac izabere",
           "Pozivaocu koji pristane šalje SMS potvrdu",
@@ -1763,7 +1763,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       },
       {
         title: "Odgovara na pitanje o ceni pre svega ostalog",
-        body: "Pozivaoci prvo pitaju koliko košta otvaranje ili zamena uloška. LobbyStack navodi cene koje unesete i kaže koji dokument treba da pripreme.",
+        body: "Pozivaoci prvo pitaju koliko košta otvaranje ili zamena uloška. Digital Construct navodi cene koje unesete i kaže koji dokument treba da pripreme.",
         points: [
           "Navodi tačnu cenu, početnu cenu ili raspon",
           "Traži ličnu kartu ili dokaz o vlasništvu, po Vašem pravilu",
@@ -1774,27 +1774,27 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       {
         question: "Šta radi AI recepcioner za bravare?",
         answer:
-          "Javlja se na Vaše pozive dok ste na poslu ili ne radite. LobbyStack navodi Vašu cenu otvaranja, uzima podatke o automobilu ili adresu i preusmerava zaključavanja dežurnom bravaru. Zamenu uložaka, daljinske ključeve i ugradnje zakazuje u Google Calendar, Cal.com ili Calendly.",
+          "Javlja se na Vaše pozive dok ste na poslu ili ne radite. Digital Construct navodi Vašu cenu otvaranja, uzima podatke o automobilu ili adresu i preusmerava zaključavanja dežurnom bravaru. Zamenu uložaka, daljinske ključeve i ugradnje zakazuje u Google Calendar, Cal.com ili Calendly.",
       },
       {
         question: "Može li da navede moju cenu otvaranja?",
         answer:
-          "Da, ako mu date iznos. LobbyStack navodi tačnu cenu, početnu cenu ili raspon i kaže pozivaocu koji dokument ili dokaz o vlasništvu treba da pripremi.",
+          "Da, ako mu date iznos. Digital Construct navodi tačnu cenu, početnu cenu ili raspon i kaže pozivaocu koji dokument ili dokaz o vlasništvu treba da pripremi.",
       },
       {
         question: "Šta ako je dete ili ljubimac zaključan u automobilu?",
         answer:
-          "Pozivalac čuje pravilo koje Vi napišete. Uobičajeno je da odmah pozove hitne službe, a LobbyStack zatim preusmerava poziv dežurnom bravaru. Pre svega ostalog pita da li je neko unutra.",
+          "Pozivalac čuje pravilo koje Vi napišete. Uobičajeno je da odmah pozove hitne službe, a Digital Construct zatim preusmerava poziv dežurnom bravaru. Pre svega ostalog pita da li je neko unutra.",
       },
       {
         question: "Šta pita pre nego što preusmeri poziv?",
         answer:
-          "Ono što izaberete. Bravari često pitaju da li je neko zaključan unutra, za tačnu lokaciju i za marku, model i godište automobila. LobbyStack odgovore čuva uz poziv.",
+          "Ono što izaberete. Bravari često pitaju da li je neko zaključan unutra, za tačnu lokaciju i za marku, model i godište automobila. Digital Construct odgovore čuva uz poziv.",
       },
       {
         question: "Da li zakazuje dnevne poslove?",
         answer:
-          "Da. LobbyStack nudi Vaše slobodne termine za zamenu uložaka, izradu ključeva i ugradnju brava, zakazuje onaj koji pozivalac izabere i šalje SMS potvrdu ako pristane.",
+          "Da. Digital Construct nudi Vaše slobodne termine za zamenu uložaka, izradu ključeva i ugradnju brava, zakazuje onaj koji pozivalac izabere i šalje SMS potvrdu ako pristane.",
       },
       existingNumberFaq,
       {
@@ -1811,15 +1811,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/after-hours-answering-service-for-contractors/": serbianPage(
     "/solutions/after-hours-answering-service-for-contractors/",
     {
-      title: "Služba za pozive van radnog vremena za izvođače | LobbyStack",
+      title: "Služba za pozive van radnog vremena za izvođače | Digital Construct",
       description:
         "Telefonska služba za izvođače radova van radnog vremena. Povezuje klijente sa projektom, hitne slučajeve preusmerava dežurnom i zakazuje konsultacije.",
       eyebrow: "Izvođači van radnog vremena",
       h1: "Telefonska služba za izvođače radova za noći, vikende i curenja na gradilištu",
       intro:
-        "Klijent usred renoviranja zove u 9 uveče jer ima vodu u kuhinji. LobbyStack mu kaže da zatvori glavni ventil, pita o kom projektu je reč i preusmerava poziv Vašem dežurnom rukovodiocu, a novim klijentima zakazuje konsultacije.",
+        "Klijent usred renoviranja zove u 9 uveče jer ima vodu u kuhinji. Digital Construct mu kaže da zatvori glavni ventil, pita o kom projektu je reč i preusmerava poziv Vašem dežurnom rukovodiocu, a novim klijentima zakazuje konsultacije.",
       imageAlt:
-        "Poziv zbog curenja na gradilištu koji LobbyStack preusmerava dežurnom rukovodiocu projekta",
+        "Poziv zbog curenja na gradilištu koji Digital Construct preusmerava dežurnom rukovodiocu projekta",
       proofPoints: [
         "Povezuje postojeće klijente sa njihovim projektom",
         "Hitne slučajeve sa gradilišta preusmerava dežurnom rukovodiocu",
@@ -1828,7 +1828,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Zakazuje konsultacije za nove projekte",
-          body: "Novi klijent koji zove u 9 uveče čuje pitanja koja biste i Vi postavili, o obimu posla, budžetu i rokovima. LobbyStack zakazuje konsultacije u Vaš Google Calendar, Cal.com ili Calendly pre nego što pozove sledećeg izvođača.",
+          body: "Novi klijent koji zove u 9 uveče čuje pitanja koja biste i Vi postavili, o obimu posla, budžetu i rokovima. Digital Construct zakazuje konsultacije u Vaš Google Calendar, Cal.com ili Calendly pre nego što pozove sledećeg izvođača.",
           points: [
             "Za ponudu beleži obim posla, lokaciju i kontakt",
             "Navodi samo cene koje mu date",
@@ -1836,7 +1836,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Pitanja klijenata čekaju jutro kao poruke",
-          body: "LobbyStack pitanja postojećih klijenata o rasporedu i pozive podizvođača i dobavljača beleži kao poruke, sa imenom pozivaoca i onim što traži. Vaši rukovodioci ih čitaju ujutru umesto za večerom.",
+          body: "Digital Construct pitanja postojećih klijenata o rasporedu i pozive podizvođača i dobavljača beleži kao poruke, sa imenom pozivaoca i onim što traži. Vaši rukovodioci ih čitaju ujutru umesto za večerom.",
           points: [
             "Robopozive i prodajne pozive može da prekine, a pozivi koje prekine kao neželjene ne troše minute",
             "Rezime svakog poziva čeka na kontrolnoj tabli",
@@ -1844,7 +1844,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Hitan slučaj na gradilištu zvoni dežurnom",
-          body: "Pravilo hitnosti pišete običnim rečima, na primer aktivno curenje, bezbednosni rizik ili kvar grejanja zimi. LobbyStack pita da li pozivalac ima projekat sa Vama i koji, postavlja pitanja koja Vaše pravilo traži i odgovarajuće pozive preusmerava na dežurni broj.",
+          body: "Pravilo hitnosti pišete običnim rečima, na primer aktivno curenje, bezbednosni rizik ili kvar grejanja zimi. Digital Construct pita da li pozivalac ima projekat sa Vama i koji, postavlja pitanja koja Vaše pravilo traži i odgovarajuće pozive preusmerava na dežurni broj.",
           points: [
             "Postojeći klijenti prolaze kroz Vaša pravila za projekte",
             "Ostali pozivi čekaju jutro u redu poruka",
@@ -1855,32 +1855,32 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta je telefonska služba za izvođače radova?",
           answer:
-            "To je služba koja se javlja na Vašu liniju kada ekipa ne radi ili je na drugom poslu. LobbyStack povezuje pozivaoce sa njihovim projektom, hitne slučajeve sa gradilišta preusmerava dežurnom rukovodiocu, zakazuje konsultacije za nove poslove, a sve ostalo čuva kao poruke za jutro.",
+            "To je služba koja se javlja na Vašu liniju kada ekipa ne radi ili je na drugom poslu. Digital Construct povezuje pozivaoce sa njihovim projektom, hitne slučajeve sa gradilišta preusmerava dežurnom rukovodiocu, zakazuje konsultacije za nove poslove, a sve ostalo čuva kao poruke za jutro.",
         },
         {
           question: "Kako odlučuje koji pozivi van radnog vremena su hitni?",
           answer:
-            "Po pravilu koje napišete običnim rečima, na primer aktivno curenje, bezbednosni rizik ili kvar grejanja zimi. LobbyStack postavlja pitanja koja Vaše pravilo traži i odgovarajuće pozive preusmerava na dežurni broj. Ostali čekaju jutro.",
+            "Po pravilu koje napišete običnim rečima, na primer aktivno curenje, bezbednosni rizik ili kvar grejanja zimi. Digital Construct postavlja pitanja koja Vaše pravilo traži i odgovarajuće pozive preusmerava na dežurni broj. Ostali čekaju jutro.",
         },
         {
           question: "Može li da razlikuje postojeće klijente od novih?",
           answer:
-            "Da. LobbyStack može da pita da li pozivalac ima projekat sa Vama i koji. Postojeći klijenti prolaze kroz Vaša pravila za projekte, a novi dobijaju pitanja o obimu posla, budžetu i rokovima.",
+            "Da. Digital Construct može da pita da li pozivalac ima projekat sa Vama i koji. Postojeći klijenti prolaze kroz Vaša pravila za projekte, a novi dobijaju pitanja o obimu posla, budžetu i rokovima.",
         },
         {
           question: "Može li da zakaže konsultacije za sledeći radni dan?",
           answer:
-            "Da. LobbyStack nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje konsultacije tokom poziva, pa su novi poslovi u rasporedu kada tim počne dan.",
+            "Da. Digital Construct nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje konsultacije tokom poziva, pa su novi poslovi u rasporedu kada tim počne dan.",
         },
         {
           question: "Šta se dešava kada pozivalac van radnog vremena traži ponudu?",
           answer:
-            "LobbyStack pita za obim posla, lokaciju i kontakt podatke, pa zakazuje izlazak na procenu ili prima poruku za Vašu kancelariju. Navodi samo cene koje mu date.",
+            "Digital Construct pita za obim posla, lokaciju i kontakt podatke, pa zakazuje izlazak na procenu ili prima poruku za Vašu kancelariju. Navodi samo cene koje mu date.",
         },
         {
           question: "Da li služba za pozive van radnog vremena filtrira neželjene pozive?",
           answer:
-            "Da. LobbyStack može da prekine robopozive i prodajne pozive, a pozivi koje prekine kao neželjene ne računaju se u Vaše minute. Dežurni telefon zvoni samo za pozive koje Vaša pravila pošalju na njega.",
+            "Da. Digital Construct može da prekine robopozive i prodajne pozive, a pozivi koje prekine kao neželjene ne računaju se u Vaše minute. Dežurni telefon zvoni samo za pozive koje Vaša pravila pošalju na njega.",
         },
         {
           question: "Koliko košta za izvođača radova?",
@@ -1922,15 +1922,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/property-management-answering-service/": serbianPage(
     "/solutions/property-management-answering-service/",
     {
-      title: "AI telefonska služba za upravljanje nekretninama | LobbyStack",
+      title: "AI telefonska služba za upravljanje nekretninama | Digital Construct",
       description:
         "AI telefonska služba za upravljanje nekretninama. Hitne kvarove šalje dežurnom tehničaru, redovne beleži za jutro i zakazuje razgledanja stanova.",
       eyebrow: "Upravljanje nekretninama",
       h1: "Telefonska služba za upravljanje nekretninama i kvarove u 2 ujutru",
       intro:
-        "Stanari zovu u 2 ujutru zbog curenja, zaključanih vrata ili hladnih radijatora, a zainteresovani zakupci u podne pitaju za ljubimce i parking. LobbyStack hitne slučajeve sa Vaše liste šalje dežurnom tehničaru, ostalo beleži za jutro i zakazuje razgledanja Vašem agentu za izdavanje.",
+        "Stanari zovu u 2 ujutru zbog curenja, zaključanih vrata ili hladnih radijatora, a zainteresovani zakupci u podne pitaju za ljubimce i parking. Digital Construct hitne slučajeve sa Vaše liste šalje dežurnom tehničaru, ostalo beleži za jutro i zakazuje razgledanja Vašem agentu za izdavanje.",
       imageAlt:
-        "Poziv stanara zbog curenja koji LobbyStack preusmerava dežurnom tehničaru za održavanje",
+        "Poziv stanara zbog curenja koji Digital Construct preusmerava dežurnom tehničaru za održavanje",
       proofPoints: [
         "Hitne slučajeve sa Vaše liste preusmerava dežurnom tehničaru",
         "Redovne zahteve za popravke beleži za jutro",
@@ -1940,7 +1940,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           title:
             "Razvrstajte pozive za održavanje po svojoj listi hitnih slučajeva",
-          body: "Upišite listu koju već koristite, na primer poplava, nema grejanja zimi, miris gasa, zaključana vrata i zapušena kanalizacija. LobbyStack pita stanara za broj stana i šta vidi, hitne slučajeve preusmerava dežurnom tehničaru, a slavinu koja kaplje beleži za jutro.",
+          body: "Upišite listu koju već koristite, na primer poplava, nema grejanja zimi, miris gasa, zaključana vrata i zapušena kanalizacija. Digital Construct pita stanara za broj stana i šta vidi, hitne slučajeve preusmerava dežurnom tehničaru, a slavinu koja kaplje beleži za jutro.",
           points: [
             "Uz svaki zahtev beleži broj stana i broj za povratni poziv",
             "Redovni zahtevi čekaju jutro u redu poruka",
@@ -1948,7 +1948,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Zakazuje razgledanja za Vašeg agenta za izdavanje",
-          body: "Kada neko želi da vidi stan, LobbyStack proverava kalendar Vašeg agenta, nudi slobodne termine i zakazuje razgledanje. Pozivaocu koji pristane šalje SMS potvrdu.",
+          body: "Kada neko želi da vidi stan, Digital Construct proverava kalendar Vašeg agenta, nudi slobodne termine i zakazuje razgledanje. Pozivaocu koji pristane šalje SMS potvrdu.",
           points: [
             "Agent vidi razgledanje u svom kalendaru",
             "Na pitanja o stanu pre razgledanja odgovara iz Vaših podataka",
@@ -1956,7 +1956,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Odgovara na pitanja o kiriji i zakupu",
-          body: "Upišite kiriju, depozit, pravila za ljubimce, parking i slobodne stanove. LobbyStack odgovara iz tih podataka, pa stanar koji u 11 uveče pita kada se plaća kirija ne budi Vašeg tehničara.",
+          body: "Upišite kiriju, depozit, pravila za ljubimce, parking i slobodne stanove. Digital Construct odgovara iz tih podataka, pa stanar koji u 11 uveče pita kada se plaća kirija ne budi Vašeg tehničara.",
           points: [
             "Za pitanje bez odgovora u Vašim podacima prima poruku za kancelariju",
             "Rezime i transkript svakog poziva čekaju na kontrolnoj tabli",
@@ -1967,22 +1967,22 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta radi telefonska služba za upravljanje nekretninama?",
           answer:
-            "Javlja se na pozive stanara i zainteresovanih zakupaca kada kancelarija ne može. LobbyStack hitne slučajeve sa Vaše liste preusmerava dežurnom tehničaru, redovne popravke beleži za jutro, odgovara na pitanja o zakupu i zakazuje razgledanja.",
+            "Javlja se na pozive stanara i zainteresovanih zakupaca kada kancelarija ne može. Digital Construct hitne slučajeve sa Vaše liste preusmerava dežurnom tehničaru, redovne popravke beleži za jutro, odgovara na pitanja o zakupu i zakazuje razgledanja.",
         },
         {
           question: "Može li da razlikuje hitan kvar od redovnog zahteva?",
           answer:
-            "Da. Listu hitnih slučajeva zadajete običnim rečima, na primer poplava, nema grejanja ispod zadate temperature, miris gasa ili zaključana vrata. LobbyStack postavlja dodatna pitanja, odgovarajuće pozive preusmerava dežurnom tehničaru, a ostalo beleži za jutro.",
+            "Da. Listu hitnih slučajeva zadajete običnim rečima, na primer poplava, nema grejanja ispod zadate temperature, miris gasa ili zaključana vrata. Digital Construct postavlja dodatna pitanja, odgovarajuće pozive preusmerava dežurnom tehničaru, a ostalo beleži za jutro.",
         },
         {
           question: "Može li da odgovara na pitanja o mojim nekretninama?",
           answer:
-            "Da. U bazu znanja dodajte kiriju, depozit, pravila za ljubimce, parking i slobodne stanove. LobbyStack odgovara na osnovu tih podataka, a za pitanje na koje ne zna odgovor prima poruku.",
+            "Da. U bazu znanja dodajte kiriju, depozit, pravila za ljubimce, parking i slobodne stanove. Digital Construct odgovara na osnovu tih podataka, a za pitanje na koje ne zna odgovor prima poruku.",
         },
         {
           question: "Može li da zakazuje razgledanja?",
           answer:
-            "Da. LobbyStack proverava kalendar Vašeg agenta za izdavanje, nudi slobodne termine, zakazuje razgledanje i šalje SMS potvrdu ako zainteresovani pristane.",
+            "Da. Digital Construct proverava kalendar Vašeg agenta za izdavanje, nudi slobodne termine, zakazuje razgledanje i šalje SMS potvrdu ako zainteresovani pristane.",
         },
         {
           question: "Da li odgovara stanodavcima sa nekoliko stanova?",
@@ -1992,7 +1992,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Da li radi sa postojećim brojem kancelarije?",
           answer:
-            "Da. Prosledite liniju kancelarije na LobbyStack van radnog vremena ili tokom celog dana, a stanari nastavljaju da zovu broj koji znaju.",
+            "Da. Prosledite liniju kancelarije na Digital Construct van radnog vremena ili tokom celog dana, a stanari nastavljaju da zovu broj koji znaju.",
         },
         {
           question:
@@ -2027,15 +2027,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/roofing-answering-service/": serbianPage(
     "/solutions/roofing-answering-service/",
     {
-      title: "AI telefonska služba za krovopokrivače | LobbyStack",
+      title: "AI telefonska služba za krovopokrivače | Digital Construct",
       description:
         "AI telefonska služba za krovopokrivače. Posle oluje zakazuje preglede pre dolaska procenitelja, odgovara o osiguranju i curenja šalje dežurnoj ekipi.",
       eyebrow: "Krovopokrivači",
       h1: "Telefonska služba za krovopokrivače za jutro posle grada",
       intro:
-        "Posle oluje vlasnici kuća žele nekoga na krovu pre nego što dođe procenitelj osiguranja. LobbyStack proverava da li krov curi, pita za starost krova i odštetni zahtev i zakazuje pregled u Vaš kalendar, a aktivna curenja preusmerava dežurnoj ekipi.",
+        "Posle oluje vlasnici kuća žele nekoga na krovu pre nego što dođe procenitelj osiguranja. Digital Construct proverava da li krov curi, pita za starost krova i odštetni zahtev i zakazuje pregled u Vaš kalendar, a aktivna curenja preusmerava dežurnoj ekipi.",
       imageAlt:
-        "Poziv zbog štete od grada koji LobbyStack zakazuje u prvi slobodan termin za pregled krova",
+        "Poziv zbog štete od grada koji Digital Construct zakazuje u prvi slobodan termin za pregled krova",
       proofPoints: [
         "Zakazuje preglede posle oluje u Google Calendar, Cal.com ili Calendly",
         "Odgovara na pitanja o osiguranju i proceniteljima po Vašem scenariju",
@@ -2045,7 +2045,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           title:
             "Telefonska služba za krovopokrivače koja zakazuje preglede posle oluje",
-          body: "Grad i vetar za nekoliko dana donesu pozive za više nedelja. LobbyStack uzima adresu, starost krova i štetu koju vlasnik vidi, pa zakazuje prvi slobodan pregled.",
+          body: "Grad i vetar za nekoliko dana donesu pozive za više nedelja. Digital Construct uzima adresu, starost krova i štetu koju vlasnik vidi, pa zakazuje prvi slobodan pregled.",
           points: [
             "Kancelarija ujutru zatiče zakazane preglede u kalendaru",
             "Pozivaocu koji pristane šalje SMS potvrdu",
@@ -2053,7 +2053,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Odgovara na pitanja o osiguranju po Vašem scenariju",
-          body: "Vlasnici pitaju da li radite sa njihovim osiguranjem, da li ćete se sastati sa proceniteljem i koliko košta pregled. Odgovore napišete jednom, a LobbyStack ih daje u svakom pozivu.",
+          body: "Vlasnici pitaju da li radite sa njihovim osiguranjem, da li ćete se sastati sa proceniteljem i koliko košta pregled. Odgovore napišete jednom, a Digital Construct ih daje u svakom pozivu.",
           points: [
             "Za pitanje van scenarija prima poruku za povratni poziv",
             "Javlja se i kada posle oluje stigne više poziva istovremeno",
@@ -2061,7 +2061,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Aktivno curenje ide dežurnoj ekipi",
-          body: "Voda koja curi kroz plafon traži ceradu još večeras. Vi određujete šta je hitno, a LobbyStack pita za adresu i šta curi, pa takve pozive preusmerava dežurnoj ekipi. Nekoliko otpalih šindri bez curenja dobija termin za pregled.",
+          body: "Voda koja curi kroz plafon traži ceradu još večeras. Vi određujete šta je hitno, a Digital Construct pita za adresu i šta curi, pa takve pozive preusmerava dežurnoj ekipi. Nekoliko otpalih šindri bez curenja dobija termin za pregled.",
           points: [
             "Pita za adresu pre nego što preusmeri poziv",
             "Ako se ekipa ne javi, pozivalac dobija govornu poštu tog telefona",
@@ -2082,7 +2082,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Može li da odgovara na pitanja o odštetnim zahtevima?",
           answer:
-            "Da, iz odgovora koje napišete, na primer da li se sastajete sa proceniteljima i sa kojim osiguravajućim kućama radite. Za sve van scenarija LobbyStack prima poruku za povratni poziv.",
+            "Da, iz odgovora koje napišete, na primer da li se sastajete sa proceniteljima i sa kojim osiguravajućim kućama radite. Za sve van scenarija Digital Construct prima poruku za povratni poziv.",
         },
         {
           question: "Da li navodi cene popravke ili zamene krova?",
@@ -2093,12 +2093,12 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           question:
             "Po čemu se AI recepcioner za krovopokrivače razlikuje od službe sa živim operaterima?",
           answer:
-            "LobbyStack zakazuje pregled u Vaš kalendar tokom poziva i odgovara na pitanja o osiguranju iz Vašeg scenarija, a operater obično primi poruku. Neobične pozive čovek bolje rešava, pa LobbyStack za sve van scenarija prima poruku.",
+            "Digital Construct zakazuje pregled u Vaš kalendar tokom poziva i odgovara na pitanja o osiguranju iz Vašeg scenarija, a operater obično primi poruku. Neobične pozive čovek bolje rešava, pa Digital Construct za sve van scenarija prima poruku.",
         },
         {
           question: "Da li radi sa mojim postojećim poslovnim brojem?",
           answer:
-            "Da. Prosledite postojeći broj na LobbyStack ili mu šaljite samo propuštene pozive i one van radnog vremena.",
+            "Da. Prosledite postojeći broj na Digital Construct ili mu šaljite samo propuštene pozive i one van radnog vremena.",
         },
         {
           question: "Koliko košta telefonska služba za krovopokrivače?",
@@ -2127,18 +2127,18 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/open-source-ai-receptionist/": serbianPage(
     "/solutions/open-source-ai-receptionist/",
     {
-      title: "AI recepcioner otvorenog koda pod MIT licencom | LobbyStack",
+      title: "AI recepcioner otvorenog koda pod MIT licencom | Digital Construct",
       description:
-        "LobbyStack je AI recepcioner otvorenog koda pod MIT licencom. Pročitajte njegov kod, izmenite ga i hostujte na svom serveru ili na LobbyStack Cloud-u.",
+        "Digital Construct je AI recepcioner otvorenog koda pod MIT licencom. Pročitajte njegov kod, izmenite ga i hostujte na svom serveru ili na Digital Construct Cloud-u.",
       eyebrow: "Otvoren kod",
       h1: "AI recepcioner otvorenog koda koji možete proveriti, menjati i sami hostovati",
       intro:
-        "Pre nego što AI počne da se javlja na Vaš telefon, želećete da znate šta govori pozivaocima i gde završavaju njihovi snimci. LobbyStack odgovara na pozive, zakazuje termine i prosleđuje pozivaoce Vašem timu, a ceo njegov kod je na GitHub-u pod MIT licencom da biste ga proverili.",
+        "Pre nego što AI počne da se javlja na Vaš telefon, želećete da znate šta govori pozivaocima i gde završavaju njihovi snimci. Digital Construct odgovara na pozive, zakazuje termine i prosleđuje pozivaoce Vašem timu, a ceo njegov kod je na GitHub-u pod MIT licencom da biste ga proverili.",
       imageAlt:
-        "LobbyStack repozitorijum na GitHub-u pod MIT licencom",
+        "Digital Construct repozitorijum na GitHub-u pod MIT licencom",
       proofPoints: [
         "Ceo TypeScript kod na GitHub-u",
-        "Hostujte ga sami ili na LobbyStack Cloud-u",
+        "Hostujte ga sami ili na Digital Construct Cloud-u",
         "Samostalno hostovani pozivi idu preko Vaših Twilio i OpenAI naloga",
       ],
       sections: [
@@ -2169,11 +2169,11 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           ],
         },
         {
-          title: "Ili neka ga LobbyStack hostuje",
-          body: "LobbyStack Cloud pokreće isti otvoreni kod umesto Vas, sa minutima razgovora u svakom paketu. Počnite sa besplatnim paketom i isprobajte recepcionera u pregledaču pre nego što preusmerite broj.",
+          title: "Ili neka ga Digital Construct hostuje",
+          body: "Digital Construct Cloud pokreće isti otvoreni kod umesto Vas, sa minutima razgovora u svakom paketu. Počnite sa besplatnim paketom i isprobajte recepcionera u pregledaču pre nego što preusmerite broj.",
           points: [
             "Besplatan paket sa 30 minuta razgovora mesečno i probnim brojem na 14 dana",
-            "Hosting, ažuriranja i rezervne kopije preuzima LobbyStack",
+            "Hosting, ažuriranja i rezervne kopije preuzima Digital Construct",
             "Starter za 30 USD mesečno sa 150 minuta",
           ],
         },
@@ -2182,7 +2182,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta je AI recepcioner otvorenog koda?",
           answer:
-            "AI recepcioner otvorenog koda odgovara na pozive Vaše firme i objavljuje svoj kod, pa svako može da ga čita, menja i pokrene na svom serveru. LobbyStack je jedan od njih, pod MIT licencom. Odgovara na pitanja, zakazuje termine, prima poruke i prosleđuje pozivaoce osobi.",
+            "AI recepcioner otvorenog koda odgovara na pozive Vaše firme i objavljuje svoj kod, pa svako može da ga čita, menja i pokrene na svom serveru. Digital Construct je jedan od njih, pod MIT licencom. Odgovara na pitanja, zakazuje termine, prima poruke i prosleđuje pozivaoce osobi.",
         },
         {
           question: "Zašto je otvoren kod važan za AI recepcionera?",
@@ -2190,35 +2190,35 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
             "Vaš recepcioner razgovara sa Vašim klijentima i čuva njihova imena, brojeve i snimke. Kada je kod javan, Vi ili Vaš programer možete da proverite šta govori, šta čuva i gde idu podaci pre nego što mu pošaljete prave pozive. Ta provera je najvažnija ako radite po pravilima o privatnosti ili odgovarate na pozive za klijente.",
         },
         {
-          question: "Mogu li sam da hostujem LobbyStack?",
+          question: "Mogu li sam da hostujem Digital Construct?",
           answer:
             "Da. Vodič za Docker Compose ga instalira na server sa 2 vCPU i 4 GB RAM-a, a Railway šablon umesto Vas postavlja servise i baze podataka. Koristite svoje Twilio i OpenAI naloge. Stranica o samostalno hostovanom AI recepcioneru opisuje instalaciju.",
         },
         {
           question: "Mogu li da menjam AI promptove i tokove poziva?",
           answer:
-            "Da. Uputstva i alati su u workspace-u packages/agent-core. Izmenite pozdrav, uvodna pitanja, korake zakazivanja ili pravila prosleđivanja u svom forku, pa ga postavite. Na LobbyStack Cloud-u isto ponašanje menjate u AI podešavanjima i pravilima na kontrolnoj tabli.",
+            "Da. Uputstva i alati su u workspace-u packages/agent-core. Izmenite pozdrav, uvodna pitanja, korake zakazivanja ili pravila prosleđivanja u svom forku, pa ga postavite. Na Digital Construct Cloud-u isto ponašanje menjate u AI podešavanjima i pravilima na kontrolnoj tabli.",
         },
         {
           question: "Da li otvoren kod znači manje podrške?",
           answer:
-            "Ne. Na LobbyStack Cloud-u paket Starter uključuje podršku e-poštom, a Pro prioritetnu e-poštu. Ako sami hostujete, imate vodiče na docs.lobbystack.com i issue tracker na GitHub-u. Za pomoć našeg tima kupite paket Premium podrška ili Enterprise podrška.",
+            "Ne. Na Digital Construct Cloud-u paket Starter uključuje podršku e-poštom, a Pro prioritetnu e-poštu. Ako sami hostujete, imate vodiče na docs.callcenter.srv1912542.hstgr.cloud i issue tracker na GitHub-u. Za pomoć našeg tima kupite paket Premium podrška ili Enterprise podrška.",
         },
         {
           question:
             "Da li su moji podaci o pozivima bezbedni u projektu otvorenog koda?",
           answer:
-            "Vaši podaci o pozivima ostaju tamo gde pokrećete LobbyStack. Kada sami hostujete, snimci, transkripti i kontakti ostaju u Vašoj PostgreSQL bazi i skladištu, a Vi određujete rezervne kopije i rokove čuvanja. Twilio i OpenAI i dalje obrađuju zvuk poziva uživo preko Vaših naloga. Na LobbyStack Cloud-u te podatke čuva LobbyStack. U oba slučaja možete čitati kod i videti šta se čuva.",
+            "Vaši podaci o pozivima ostaju tamo gde pokrećete Digital Construct. Kada sami hostujete, snimci, transkripti i kontakti ostaju u Vašoj PostgreSQL bazi i skladištu, a Vi određujete rezervne kopije i rokove čuvanja. Twilio i OpenAI i dalje obrađuju zvuk poziva uživo preko Vaših naloga. Na Digital Construct Cloud-u te podatke čuva Digital Construct. U oba slučaja možete čitati kod i videti šta se čuva.",
         },
         {
           question: "Po čemu se razlikuje od AI recepcionera zatvorenog koda?",
           answer:
-            "Dobavljač zatvorenog koda drži svoje promptove, usmeravanje i obradu podataka privatnim, pa možete menjati samo ono što njegova stranica sa podešavanjima dozvoljava. Uz LobbyStack možete da čitate ceo sistem, forkujete ga i menjate bilo koji njegov deo.",
+            "Dobavljač zatvorenog koda drži svoje promptove, usmeravanje i obradu podataka privatnim, pa možete menjati samo ono što njegova stranica sa podešavanjima dozvoljava. Uz Digital Construct možete da čitate ceo sistem, forkujete ga i menjate bilo koji njegov deo.",
         },
         {
           question: "Gde mogu da nađem izvorni kod?",
           answer:
-            "Na GitHub-u, na adresi github.com/lobbystack/lobbystack. Možete ga čitati, otvarati issue-e i slati pull requestove. Fajl CONTRIBUTING.md u repozitorijumu objašnjava kako da pošaljete izmenu.",
+            "Na GitHub-u, na adresi github.com/melkam59/callcenter. Možete ga čitati, otvarati issue-e i slati pull requestove. Fajl CONTRIBUTING.md u repozitorijumu objašnjava kako da pošaljete izmenu.",
         },
       ],
       faqHeading: "Pitanja o AI recepcionerima otvorenog koda",
@@ -2231,32 +2231,32 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
           label: "Kako je složen open-source sistem",
           href: "/blog/open-source-ai-receptionist-stack/",
         },
-        { label: "GitHub", href: "https://github.com/lobbystack/lobbystack" },
+        { label: "GitHub", href: "https://github.com/melkam59/callcenter" },
         pricingLink,
         whiteLabelLink,
       ],
       ctaHeading: "Pročitajte kod, pa izaberite gde će raditi",
       ctaBody:
-        "Počnite od repozitorijuma na GitHub-u. Hostujte LobbyStack na svom serveru ili ga besplatno isprobajte na LobbyStack Cloud-u.",
+        "Počnite od repozitorijuma na GitHub-u. Hostujte Digital Construct na svom serveru ili ga besplatno isprobajte na Digital Construct Cloud-u.",
       ctaPrimaryLabel: "Pogledajte kod na GitHub-u",
-      ctaPrimaryHref: "https://github.com/lobbystack/lobbystack",
+      ctaPrimaryHref: "https://github.com/melkam59/callcenter",
       ctaSecondaryLabel: "Pročitajte vodič za hostovanje",
-      ctaSecondaryHref: "https://docs.lobbystack.com/self-hosting/overview",
+      ctaSecondaryHref: "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview",
     }
   ),
 
   "/solutions/ai-receptionist-quebec/": serbianPage(
     "/solutions/ai-receptionist-quebec/",
     {
-      title: "AI recepcioner za firme u Kvebeku, na francuskom | LobbyStack",
+      title: "AI recepcioner za firme u Kvebeku, na francuskom | Digital Construct",
       description:
         "AI recepcioner za male firme u Kvebeku: javlja se na francuskom na Vašem broju, zakazuje u Google Calendar, Cal.com ili Calendly i prelazi na engleski kada ga pozivalac govori.",
       eyebrow: "Kvebek",
       h1: "AI recepcioner koji Vašim klijentima u Kvebeku odgovara na francuskom",
       intro:
-        "Na gradilištu ste u Lavalu ili sa klijentom, a telefon zvoni. LobbyStack se javlja na francuskom na Vašem poslovnom broju, odgovara na osnovu Vaših usluga i cena i zakazuje termin u Google Calendar, Cal.com ili Calendly. Kada pozivalac govori engleski, prelazi na engleski.",
+        "Na gradilištu ste u Lavalu ili sa klijentom, a telefon zvoni. Digital Construct se javlja na francuskom na Vašem poslovnom broju, odgovara na osnovu Vaših usluga i cena i zakazuje termin u Google Calendar, Cal.com ili Calendly. Kada pozivalac govori engleski, prelazi na engleski.",
       imageAlt:
-        "LobbyStack se na francuskom javlja na poziv firme iz Kvebeka i zakazuje termin",
+        "Digital Construct se na francuskom javlja na poziv firme iz Kvebeka i zakazuje termin",
       proofPoints: [
         "Pozdravlja pozivaoce na francuskom i govori više od 70 jezika",
         "Kanadski brojevi, sa pretragom po pozivnom broju",
@@ -2266,7 +2266,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Vaši pozivi počinju na francuskom",
-          body: "Izaberite francuski za pozdrav i svaki poziv počinje na francuskom, od prve reči do zakazivanja. Kada pozivalac zatraži engleski ili jasno govori neki drugi jezik, LobbyStack prelazi na taj jezik do kraja poziva i zadržava Vaša pravila.",
+          body: "Izaberite francuski za pozdrav i svaki poziv počinje na francuskom, od prve reči do zakazivanja. Kada pozivalac zatraži engleski ili jasno govori neki drugi jezik, Digital Construct prelazi na taj jezik do kraja poziva i zadržava Vaša pravila.",
           points: [
             "Govori više od 70 jezika uz OpenAI GPT-Live",
             "Ista pravila za zakazivanje i prebacivanje važe na svakom jeziku",
@@ -2274,7 +2274,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Zadržite svoj broj ili uzmite kanadski",
-          body: "Preusmerite sadašnju liniju na LobbyStack, za sve pozive ili samo za propuštene i one van radnog vremena. Vaši klijenti zovu broj koji već znaju. Starter i Pro uključuju i Vaš sopstveni broj, a kanadske brojeve možete da tražite po pozivnom broju, kao što su 514, 418 ili 819, kada operater ima slobodan broj.",
+          body: "Preusmerite sadašnju liniju na Digital Construct, za sve pozive ili samo za propuštene i one van radnog vremena. Vaši klijenti zovu broj koji već znaju. Starter i Pro uključuju i Vaš sopstveni broj, a kanadske brojeve možete da tražite po pozivnom broju, kao što su 514, 418 ili 819, kada operater ima slobodan broj.",
           points: [
             "Preusmeravanje kada je linija zauzeta, kada se niko ne javi, van radnog vremena ili stalno",
             "Besplatan paket uključuje broj telefona na 14 dana",
@@ -2290,7 +2290,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Hitni pozivi zvone na Vašem mobilnom",
-          body: "Običnim rečima napišite koji pozivi ne mogu da čekaju, na primer curenje vode ili klijent koji traži vlasnika. LobbyStack postavlja pitanja koja Vaše pravilo traži, a zatim prebacuje poziv na Vaš mobilni ili osobi koju pozivalac traži. Za sve ostalo prima poruku, uz obaveštenje e-poštom ili SMS-om ako ih uključite.",
+          body: "Običnim rečima napišite koji pozivi ne mogu da čekaju, na primer curenje vode ili klijent koji traži vlasnika. Digital Construct postavlja pitanja koja Vaše pravilo traži, a zatim prebacuje poziv na Vaš mobilni ili osobi koju pozivalac traži. Za sve ostalo prima poruku, uz obaveštenje e-poštom ili SMS-om ako ih uključite.",
           points: [
             "Ako se niko ne javi, kaže to pozivaocu i nudi da primi poruku",
             "Svaki poziv stiže sa rezimeom, transkriptom i ishodom",
@@ -2301,7 +2301,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta AI recepcioner radi za firmu u Kvebeku?",
           answer:
-            "Javlja se na pozive koje Vaš tim ne može da primi, na francuskom ili na jeziku pozivaoca. LobbyStack odgovara na pitanja na osnovu usluga, cena i radnog vremena koje dodate, zakazuje termine u Google Calendar, Cal.com ili Calendly, prebacuje hitne pozive na Vaš mobilni i za sve ostalo prima poruku.",
+            "Javlja se na pozive koje Vaš tim ne može da primi, na francuskom ili na jeziku pozivaoca. Digital Construct odgovara na pitanja na osnovu usluga, cena i radnog vremena koje dodate, zakazuje termine u Google Calendar, Cal.com ili Calendly, prebacuje hitne pozive na Vaš mobilni i za sve ostalo prima poruku.",
         },
         {
           question: "Da li govori kvebečki francuski?",
@@ -2311,27 +2311,27 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Može li da odgovara i na engleskom?",
           answer:
-            "Da. LobbyStack govori više od 70 jezika. Prelazi na engleski ili neki drugi jezik kada pozivalac to zatraži ili ga jasno govori. Vaša pravila za zakazivanje, prebacivanje i poruke ostaju ista.",
+            "Da. Digital Construct govori više od 70 jezika. Prelazi na engleski ili neki drugi jezik kada pozivalac to zatraži ili ga jasno govori. Vaša pravila za zakazivanje, prebacivanje i poruke ostaju ista.",
         },
         {
-          question: "Da li LobbyStack usklađuje moju firmu sa zakonom 96?",
+          question: "Da li Digital Construct usklađuje moju firmu sa zakonom 96?",
           answer:
             "Ne sam. Pomaže Vam da pozivaoce uslužite na francuskom preko telefona, ali Povelja o francuskom jeziku pokriva mnogo više: natpise, ugovore, sajtove i fakture. Office québécois de la langue française (OQLF) objašnjava Vaše obaveze, a pravnik može da pregleda Vaš slučaj.",
         },
         {
           question: "Gde se obrađuju podaci o pozivima?",
           answer:
-            "LobbyStack je kanadska firma. Podatke o pozivima obrađuje u Kanadi, Sjedinjenim Državama i drugim zemljama u kojima posluju njeni dobavljači, kao što su OpenAI i Twilio, kako objašnjava njena politika privatnosti. Ako podaci moraju da ostanu na serverima koje Vi kontrolišete, LobbyStack možete da hostujete sami.",
+            "Digital Construct je kanadska firma. Podatke o pozivima obrađuje u Kanadi, Sjedinjenim Državama i drugim zemljama u kojima posluju njeni dobavljači, kao što su OpenAI i Twilio, kako objašnjava njena politika privatnosti. Ako podaci moraju da ostanu na serverima koje Vi kontrolišete, Digital Construct možete da hostujete sami.",
         },
         {
           question: "Da li radi sa mojim softverom za zakazivanje?",
           answer:
-            "LobbyStack se od kalendara direktno povezuje samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Šalje i potpisane webhookove kada se poziv završi ili kada zakaže termin, a Zapier se povezuje na njih, pa podatke možete da pošaljete u drugi alat.",
+            "Digital Construct se od kalendara direktno povezuje samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Šalje i potpisane webhookove kada se poziv završi ili kada zakaže termin, a Zapier se povezuje na njih, pa podatke možete da pošaljete u drugi alat.",
         },
         {
           question: "Koliko košta?",
           answer:
-            "LobbyStack naplaćuje u američkim dolarima. Besplatan paket uključuje 30 minuta razgovora mesečno. Starter košta US$30 mesečno za 150 minuta, a Pro US$100 mesečno za 500, zatim US$0.20 i US$0.18 po dodatnom minutu. Nijedan paket nema naknadu za aktivaciju, a pozivi kraći od 10 sekundi ili završeni kao neželjeni ne računaju se.",
+            "Digital Construct naplaćuje u američkim dolarima. Besplatan paket uključuje 30 minuta razgovora mesečno. Starter košta US$30 mesečno za 150 minuta, a Pro US$100 mesečno za 500, zatim US$0.20 i US$0.18 po dodatnom minutu. Nijedan paket nema naknadu za aktivaciju, a pozivi kraći od 10 sekundi ili završeni kao neželjeni ne računaju se.",
         },
       ],
       faqHeading: "Pitanja o AI recepcionerima u Kvebeku",
@@ -2361,15 +2361,15 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
   "/solutions/ai-receptionist-for-renovation-contractors/": serbianPage(
     "/solutions/ai-receptionist-for-renovation-contractors/",
     {
-      title: "AI recepcioner za izvođače renoviranja | LobbyStack",
+      title: "AI recepcioner za izvođače renoviranja | Digital Construct",
       description:
         "AI recepcioner za izvođače renoviranja: zakazuje izlaske na procenu dok ste na gradilištu, proverava Vaše područje rada i prebacuje hitne slučajeve sa gradilišta.",
       eyebrow: "Izvođači renoviranja",
       h1: "AI recepcioner za izvođače renoviranja koji zakazuje procene dok ste na gradilištu",
       intro:
-        "Vlasnik kuće koji traži cenu za renoviranje kupatila zove nekoliko izvođača u istom satu. LobbyStack se javlja na Vašu liniju dok Vi radite, pita za vrstu radova, adresu i rokove i zakazuje izlazak na procenu u Google Calendar, Cal.com ili Calendly pre nego što pozivalac spusti slušalicu.",
+        "Vlasnik kuće koji traži cenu za renoviranje kupatila zove nekoliko izvođača u istom satu. Digital Construct se javlja na Vašu liniju dok Vi radite, pita za vrstu radova, adresu i rokove i zakazuje izlazak na procenu u Google Calendar, Cal.com ili Calendly pre nego što pozivalac spusti slušalicu.",
       imageAlt:
-        "Izlazak na procenu za renoviranje kupatila koji je LobbyStack zakazao u kalendar izvođača",
+        "Izlazak na procenu za renoviranje kupatila koji je Digital Construct zakazao u kalendar izvođača",
       proofPoints: [
         "Zakazuje izlaske na procenu u Google Calendar, Cal.com ili Calendly tokom poziva",
         "Proverava poštanski broj pozivaoca prema Vašem području rada",
@@ -2378,7 +2378,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
       sections: [
         {
           title: "Zakazuje izlazak na procenu dok je pozivalac na vezi",
-          body: "LobbyStack postavlja pitanja koja biste i Vi postavili: vrsta radova, adresa, rokovi i, ako želite, budžet. Zatim nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje izlazak. Ako želite da odobrite svaki izlazak, režim zahteva beleži vreme koje pozivalac želi, a Vaš tim ga potvrđuje.",
+          body: "Digital Construct postavlja pitanja koja biste i Vi postavili: vrsta radova, adresa, rokovi i, ako želite, budžet. Zatim nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje izlazak. Ako želite da odobrite svaki izlazak, režim zahteva beleži vreme koje pozivalac želi, a Vaš tim ga potvrđuje.",
           points: [
             "Preskače termine koji su već zauzeti u Vašem kalendaru",
             "Klijentima koji pristanu šalje SMS potvrdu i podsetnik",
@@ -2386,7 +2386,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Proverava Vaše područje rada pre zakazivanja",
-          body: "Dodajte gradove ili poštanske brojeve koje pokrivate. Pozivalac van Vašeg područja čuje da tamo ne idete, umesto da dobije izlazak koji će Vaš tim morati da otkaže. Vi odlučujete da li LobbyStack ipak prima poruku za te pozive.",
+          body: "Dodajte gradove ili poštanske brojeve koje pokrivate. Pozivalac van Vašeg područja čuje da tamo ne idete, umesto da dobije izlazak koji će Vaš tim morati da otkaže. Vi odlučujete da li Digital Construct ipak prima poruku za te pozive.",
           points: [
             "Odgovara na osnovu područja rada, radnog vremena i usluga koje unesete",
             "Navodi samo cene koje mu date, kao početnu cenu ili raspon",
@@ -2394,7 +2394,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Postojeći klijenti dobijaju pravu osobu",
-          body: "Klijent usred renoviranja zove zbog vode ispod sudopere koju ste upravo ugradili. LobbyStack pita da li ima projekat sa Vama, prati Vaše pravilo hitnosti i zove Vaš mobilni. Pitanja o rasporedu i materijalu postaju poruke koje Vaš tim čita na kraju dana.",
+          body: "Klijent usred renoviranja zove zbog vode ispod sudopere koju ste upravo ugradili. Digital Construct pita da li ima projekat sa Vama, prati Vaše pravilo hitnosti i zove Vaš mobilni. Pitanja o rasporedu i materijalu postaju poruke koje Vaš tim čita na kraju dana.",
           points: [
             "Ako se ne javite, nudi da primi poruku",
             "Pozivi dobavljača i podizvođača takođe postaju poruke",
@@ -2402,7 +2402,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         },
         {
           title: "Odgovara na pitanja koja dobijate svake nedelje",
-          body: "Dodajte svoj sajt, garancije i podatke koje ponavljate u svakom pozivu, kao što su broj RBQ licence, rokovi ili radovi koje ne radite. LobbyStack odgovara na osnovu tih beleški i prima poruku kada pitanje nije pokriveno.",
+          body: "Dodajte svoj sajt, garancije i podatke koje ponavljate u svakom pozivu, kao što su broj RBQ licence, rokovi ili radovi koje ne radite. Digital Construct odgovara na osnovu tih beleški i prima poruku kada pitanje nije pokriveno.",
           points: [
             "Čita PDF fajlove, tekst i stranice Vašeg sajta",
             "Čuva rezime, transkript i snimak svakog poziva",
@@ -2413,7 +2413,7 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Šta AI recepcioner radi za izvođača renoviranja?",
           answer:
-            "Javlja se na pozive koje propustite na gradilištu. LobbyStack pita za vrstu radova i adresu, zakazuje izlaske na procenu u Google Calendar, Cal.com ili Calendly, prebacuje hitne slučajeve postojećih klijenata na Vaš mobilni i za sve ostalo prima poruku.",
+            "Javlja se na pozive koje propustite na gradilištu. Digital Construct pita za vrstu radova i adresu, zakazuje izlaske na procenu u Google Calendar, Cal.com ili Calendly, prebacuje hitne slučajeve postojećih klijenata na Vaš mobilni i za sve ostalo prima poruku.",
         },
         {
           question: "Može li da navede cenu preko telefona?",
@@ -2423,17 +2423,17 @@ const restoredSerbianSeoPages: Record<string, SeoLandingPage> = {
         {
           question: "Može li da razlikuje postojeće klijente od novih?",
           answer:
-            "Da. LobbyStack može da pita pozivaoca da li ima projekat sa Vama. Postojeći klijenti prolaze kroz Vaša pravila za projekte i hitne slučajeve, a novi dobijaju Vaša pitanja o radovima, adresi i rokovima.",
+            "Da. Digital Construct može da pita pozivaoca da li ima projekat sa Vama. Postojeći klijenti prolaze kroz Vaša pravila za projekte i hitne slučajeve, a novi dobijaju Vaša pitanja o radovima, adresi i rokovima.",
         },
         {
           question: "Da li radi sa Jobberom ili Buildertrendom?",
           answer:
-            "Ne direktno. LobbyStack se od kalendara povezuje samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Šalje potpisane webhookove kada se poziv završi ili kada zakaže termin i nudi REST API, a Zapier se povezuje na oba.",
+            "Ne direktno. Digital Construct se od kalendara povezuje samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Šalje potpisane webhookove kada se poziv završi ili kada zakaže termin i nudi REST API, a Zapier se povezuje na oba.",
         },
         {
           question: "Mogu li da zadržim svoj poslovni broj?",
           answer:
-            "Da. Zatražite od svog telefonskog operatera da preusmeri Vaš broj na LobbyStack, za sve pozive ili samo za propuštene pozive i večeri. Vaši klijenti zovu isti broj kao ranije.",
+            "Da. Zatražite od svog telefonskog operatera da preusmeri Vaš broj na Digital Construct, za sve pozive ili samo za propuštene pozive i večeri. Vaši klijenti zovu isti broj kao ranije.",
         },
         {
           question: "Koliko košta?",

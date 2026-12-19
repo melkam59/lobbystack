@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { and, eq, like, sql } from "drizzle-orm";
 
-import { appointments, auditLogs, businessHours, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems, notifications, services, staff } from "@lobbystack/db";
+import { appointments, auditLogs, businessHours, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems, notifications, services, staff } from "@callcenter/db";
 
 import common from "../public/locales/en/common.json" with { type: "json" };
 import contactsCopy from "../public/locales/en/contacts.json" with { type: "json" };
@@ -16,7 +16,7 @@ const password = "Operator-Actions-Password-123!";
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 async function removeFixtures(database: ReturnType<typeof migrator>, email: string, businessId: string | undefined): Promise<void> {
@@ -28,7 +28,7 @@ async function removeFixtures(database: ReturnType<typeof migrator>, email: stri
 
 /** Signs up and creates a workspace through onboarding, then opens it on its dashboard. */
 async function newOwner(page: Page, testInfo: TestInfo, database: ReturnType<typeof migrator>, email: string): Promise<string> {
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto("/en/signup");
   await page.locator('input[type="email"]').fill(email);

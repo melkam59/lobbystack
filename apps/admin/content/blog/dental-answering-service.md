@@ -4,7 +4,7 @@ seoTitle: "Dental answering service: 2026 prices compared"
 description: "Compare dental answering services, live and AI, priced in November 2026: HIPAA claims, booking into Dentrix or Open Dental, and after-hours emergency calls."
 pubDate: 2026-11-23T09:00:00-05:00
 updatedDate: 2026-11-23T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/dental-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "dental-answering-service"
 
 A dental answering service answers your practice's phone when the front desk can't: at lunch, after close, or during the check-in rush. In November 2026, live services such as Ruby and Specialty Answering Service cost $188 to $485 for 40 calls a month and say they handle calls under HIPAA. AI receptionists built for dentists, such as Dentina and Viva, cost $299 to $699 a month and book into your practice software.
 
-LobbyStack publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It makes no HIPAA claim and doesn't connect to any practice management software.
+Digital Construct publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It makes no HIPAA claim and doesn't connect to any practice management software.
 
 **Prices checked November 23, 2026.** We read every price on the vendor's own website that day, in US dollars before tax, along with each vendor's dental or healthcare page. For the wider market, see [how much an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Pick by two questions: does your compliance officer need a vendor that states HI
 - **Dentina, best AI for booking into practice software:** unlimited calls from $299 per location a month billed annually, writing to 11 practice systems.
 - **Viva AI, best AI for many languages and outreach:** HIPAA and SOC 2 Type II with a signed BAA, 100+ languages, from $349 a month.
 - **Peerlogic, best AI bundled with a dental phone system:** the AI receptionist comes with its VoIP phones on the $699 Premium plan.
-- **LobbyStack (ours), best for practices on Google Calendar, Cal.com or Calendly:** $30 a month for 150 minutes with no setup fee, if your compliance review accepts a vendor that makes no HIPAA claim.
+- **Digital Construct (ours), best for practices on Google Calendar, Cal.com or Calendly:** $30 a month for 150 minutes with no setup fee, if your compliance review accepts a vendor that makes no HIPAA claim.
 
 ## How do dental answering services compare?
 
@@ -46,7 +46,7 @@ The table covers three live services and five AI ones. They bill per minute, per
 | [Viva AI](https://www.getviva.ai/) | AI, dental only | $349/mo for 4,000 credits | 10 credits per AI call minute | Yes, with a BAA | "All major" systems | $349 | $349 |
 | [Peerlogic](https://www.peerlogic.com/pricing-page) | AI with its phone system | $699/mo Premium | Monthly plan | Yes | PMS sync on every plan | $699 | $699 |
 | [Arini](https://www.arini.ai/) | AI, dental only | Price on request | Not published | Not stated on its homepage | "Your existing systems" | Price on request | Price on request |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | No claim | No | $30 | $60 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | No claim | No | $30 | $60 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -74,7 +74,7 @@ Bilingual receptionists take Spanish calls from 8 a.m. to 10 p.m. Eastern at no 
 
 ## Is there an AI answering service for dentists?
 
-Yes. Dentina, Viva AI, Peerlogic and Arini sell AI receptionists built only for dental and other healthcare practices, and all four say they work with your practice software. General AI receptionists such as LobbyStack cost less and book into a calendar instead.
+Yes. Dentina, Viva AI, Peerlogic and Arini sell AI receptionists built only for dental and other healthcare practices, and all four say they work with your practice software. General AI receptionists such as Digital Construct cost less and book into a calendar instead.
 
 ### Dentina: best AI for booking into practice software
 
@@ -96,17 +96,17 @@ Peerlogic sells a dental phone system with AI on top ([pricing page](https://www
 
 [Arini](https://www.arini.ai/) builds AI for dental groups, from single practices to DSOs with 100+ locations. It handles overflow and after-hours calls and runs reactivation and confirmation campaigns. Its homepage says agents integrate with your existing systems, and Arini publishes no prices.
 
-### LobbyStack (ours): best for practices on Google Calendar, Cal.com or Calendly
+### Digital Construct (ours): best for practices on Google Calendar, Cal.com or Calendly
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds.
 
 It answers your practice's line when you forward it: overflow, lunch, after hours or every call. It collects a new patient's name, insurance carrier and reason for the visit, then books an open slot in Google Calendar, Cal.com or Calendly within your opening hours. When the patient agrees, it texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers. You decide which symptoms count as urgent, such as swelling, fever or a knocked-out tooth, and it transfers those calls to your transfer number, such as the on-call dentist's mobile. Each call opens in your practice's default language, and the receptionist switches when a patient speaks another one, across 70+ languages on OpenAI GPT-Live.
 
-The limits matter more in a dental office than in most businesses. LobbyStack makes no HIPAA claim. It doesn't connect to Dentrix, Open Dental, Eaglesoft or any other practice software, so your team copies bookings over. It doesn't verify insurance, run recall campaigns or reply to patient texts. Self-hosting keeps LobbyStack's copy of call records on your own servers, but Twilio and OpenAI still process the audio. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. The [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) page covers the setup.
+The limits matter more in a dental office than in most businesses. Digital Construct makes no HIPAA claim. It doesn't connect to Dentrix, Open Dental, Eaglesoft or any other practice software, so your team copies bookings over. It doesn't verify insurance, run recall campaigns or reply to patient texts. Self-hosting keeps Digital Construct's copy of call records on your own servers, but Twilio and OpenAI still process the audio. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. The [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) page covers the setup.
 
 ## How much does a dental answering service cost?
 
-At 40 three-minute calls a month, the live services here cost $187.80 to $485 and the AI services $30 to $699. At 100 calls, the live services run $384.20 to $1,160, while Dentina, Viva and Peerlogic stay at their flat price and LobbyStack costs $60. Arini publishes no prices, so we left it out.
+At 40 three-minute calls a month, the live services here cost $187.80 to $485 and the AI services $30 to $699. At 100 calls, the live services run $384.20 to $1,160, while Dentina, Viva and Peerlogic stay at their flat price and Digital Construct costs $60. Arini publishes no prices, so we left it out.
 
 ### An after-hours month (40 calls) and an overflow month (100 calls)
 
@@ -118,13 +118,13 @@ Each line shows the cheapest option for 40 calls (120 minutes), then for 100 cal
 - **Dentina:** $299 at both volumes, billed annually, or $399 for transfers and emergency forwarding
 - **Viva AI:** $349 at both volumes, since 300 minutes uses 3,000 of Gold's 4,000 credits
 - **Peerlogic:** $699 at both volumes, with its phone system included
-- **LobbyStack (ours):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (ours):** $30; $30 + 150 x $0.20 = $60
 
 ### Fees that change the bill
 
 SAS charges $0.10 a minute to patch a caller to you. Dentina's prices assume annual billing, and outbound campaigns cost extra. Viva charges $0.10 per credit past your allowance, and Peerlogic adds $35 a month for each extra voice line. A practice with three dentists pays $650 a month on Viva's Unlimited plan.
 
-LobbyStack has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and LobbyStack sets none by default. Once spending reaches the cap, new calls get a busy signal.
+Digital Construct has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and Digital Construct sets none by default. Once spending reaches the cap, new calls get a busy signal.
 
 ## Does a dental answering service need to be HIPAA compliant?
 
@@ -139,13 +139,13 @@ Usually, yes. Patients share health details on the phone, such as swelling, a cr
 | Viva AI | HIPAA compliant and SOC 2 Type II, with a BAA signed for every practice |
 | Peerlogic | HIPAA compliance and SOC 2 certification on every plan |
 | Arini | No HIPAA statement on its homepage |
-| LobbyStack (ours) | No HIPAA claim |
+| Digital Construct (ours) | No HIPAA claim |
 
-A claim on a website doesn't replace a signed agreement. Ask each finalist for its BAA before patients call, and read where it stores recordings and for how long. LobbyStack keeps recordings and transcripts for 90 days on paid plans.
+A claim on a website doesn't replace a signed agreement. Ask each finalist for its BAA before patients call, and read where it stores recordings and for how long. Digital Construct keeps recordings and transcripts for 90 days on paid plans.
 
 ## Which dental answering services book into Dentrix, Open Dental or Eaglesoft?
 
-Dentina names all three among 11 systems. Viva says it integrates with all major systems, and Peerlogic lists PMS sync on every plan, though neither names systems on the pages we read. The live services book into a calendar, and PATLive mentions practice management software in general terms. LobbyStack connects to none of them.
+Dentina names all three among 11 systems. Viva says it integrates with all major systems, and Peerlogic lists PMS sync on every plan, though neither names systems on the pages we read. The live services book into a calendar, and PATLive mentions practice management software in general terms. Digital Construct connects to none of them.
 
 | Service | Dentrix | Open Dental | Eaglesoft | How |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ Dentina names all three among 11 systems. Viva says it integrates with all major
 | PATLive | Not named | Not named | Not named | Native integrations with practice software |
 | Specialty Answering Service | Not named | Not named | Not named | Your online calendar or SAS's own |
 | Ruby | Not named | Not named | Not named | Zapier and calendars; confirm at onboarding |
-| LobbyStack (ours) | No | No | No | Google Calendar, Cal.com, Calendly; webhooks and a REST API |
+| Digital Construct (ours) | No | No | No | Google Calendar, Cal.com, Calendly; webhooks and a REST API |
 
 If your schedule lives in Dentrix and you want new patients booked there during the call, start with Dentina, Viva or Peerlogic. Ask each one to book a test appointment into your practice software during the trial.
 
@@ -169,7 +169,7 @@ The services differ in who decides what counts as urgent, how the on-call dentis
 - **PATLive:** agents relay urgent after-hours details to your on-call team.
 - **Dentina:** emergency and after-hours call forwarding and warm transfers come with Premium.
 - **Viva AI:** emergencies trigger alerts, and Platinum lists live call transfer.
-- **LobbyStack (ours):** you set the triage questions and which answers count as urgent, and it transfers urgent calls to your transfer number. If the transfer doesn't connect, it offers to take a message and your team can get a "Live call transfer failed" alert.
+- **Digital Construct (ours):** you set the triage questions and which answers count as urgent, and it transfers urgent calls to your transfer number. If the transfer doesn't connect, it offers to take a message and your team can get a "Live call transfer failed" alert.
 
 Put your own after-hours instructions in the script, in your words, and have your dentist approve them. Test one emergency call on each finalist before you sign.
 
@@ -185,7 +185,7 @@ If your practice requires a BAA, drop every vendor that won't sign one before yo
 
 ### 3. Place three test calls
 
-Call each finalist three times: a new patient asking whether you take their insurance, a patient with swelling at 9 p.m., and an existing patient moving a cleaning. Make one in Spanish if your patients speak it. Check what the summary said, where the booking landed, and whether the on-call phone rang. Trials: SAS 14 days, Dentina and Viva 30 days, PATLive free trial, and LobbyStack Free, with 30 minutes a month and a phone number free for 14 days.
+Call each finalist three times: a new patient asking whether you take their insurance, a patient with swelling at 9 p.m., and an existing patient moving a cleaning. Make one in Spanish if your patients speak it. Check what the summary said, where the booking landed, and whether the on-call phone rang. Trials: SAS 14 days, Dentina and Viva 30 days, PATLive free trial, and Digital Construct Free, with 30 minutes a month and a phone number free for 14 days.
 
 ### 4. Keep your practice number
 
@@ -195,27 +195,27 @@ Forward your existing number from your carrier for overflow, after-hours or ever
 
 ### How much does a dental answering service cost per month?
 
-For 40 three-minute calls, the live services in this list cost $187.80 to $485 a month, and dental AI receptionists cost $299 to $699. LobbyStack costs $30. At 100 calls, live services run $384.20 to $1,160, because they bill by the minute.
+For 40 three-minute calls, the live services in this list cost $187.80 to $485 a month, and dental AI receptionists cost $299 to $699. Digital Construct costs $30. At 100 calls, live services run $384.20 to $1,160, because they bill by the minute.
 
 ### Can a dental answering service book appointments?
 
-Yes. Live services book into your online calendar or their own, and Dentina, Viva and Peerlogic book into your practice software during the call. LobbyStack books into Google Calendar, Cal.com or Calendly and can save a preferred time as a request for your team instead.
+Yes. Live services book into your online calendar or their own, and Dentina, Viva and Peerlogic book into your practice software during the call. Digital Construct books into Google Calendar, Cal.com or Calendly and can save a preferred time as a request for your team instead.
 
 ### Is an AI receptionist safe for a dental office?
 
-That depends on your compliance requirements. Viva says it signs a BAA with every practice, and Dentina and Peerlogic say they're HIPAA compliant. LobbyStack makes no HIPAA claim, so check with your compliance officer before patients call it.
+That depends on your compliance requirements. Viva says it signs a BAA with every practice, and Dentina and Peerlogic say they're HIPAA compliant. Digital Construct makes no HIPAA claim, so check with your compliance officer before patients call it.
 
 ### Can I use a dental answering service only at lunch and after hours?
 
-Yes. Set your carrier to forward unanswered calls during lunch and all calls after close. Ruby, SAS, PATLive and Dentina all describe overflow and after-hours coverage. LobbyStack answers whatever your carrier forwards, so your forwarding rule sets its hours.
+Yes. Set your carrier to forward unanswered calls during lunch and all calls after close. Ruby, SAS, PATLive and Dentina all describe overflow and after-hours coverage. Digital Construct answers whatever your carrier forwards, so your forwarding rule sets its hours.
 
 ### Can a dental answering service answer in Spanish?
 
-Yes. Ruby offers Spanish 24/7, PATLive from 8 a.m. to 10 p.m. Eastern, and SAS employs English and Spanish speakers. Dentina covers English and Spanish on Standard and up to 57 languages on Premium, and Viva lists 100+. LobbyStack answers in the patient's language across 70+ languages. For Spanish hours and fees across more services, see our guide to [bilingual answering services](/blog/bilingual-answering-service/).
+Yes. Ruby offers Spanish 24/7, PATLive from 8 a.m. to 10 p.m. Eastern, and SAS employs English and Spanish speakers. Dentina covers English and Spanish on Standard and up to 57 languages on Premium, and Viva lists 100+. Digital Construct answers in the patient's language across 70+ languages. For Spanish hours and fees across more services, see our guide to [bilingual answering services](/blog/bilingual-answering-service/).
 
 ## How we checked these services
 
-We read every price and claim on November 23, 2026, on the vendor's own site. We mark quote-only services as price on request and compare different billing units only at the call pattern above. A HIPAA statement in the table means the vendor's site makes the claim; we didn't audit any vendor. LobbyStack's figures come from its [pricing page](/pricing/). Our next price check is February 2027.
+We read every price and claim on November 23, 2026, on the vendor's own site. We mark quote-only services as price on request and compare different billing units only at the call pattern above. A HIPAA statement in the table means the vendor's site makes the claim; we didn't audit any vendor. Digital Construct's figures come from its [pricing page](/pricing/). Our next price check is February 2027.
 
 Sources:
 
@@ -232,6 +232,6 @@ Sources:
 - **People on every call and a signed BAA:** Ruby, or Specialty Answering Service for a lower bill.
 - **Bookings written into Dentrix, Open Dental or Eaglesoft:** Dentina or Viva AI.
 - **A new phone system with AI included:** Peerlogic.
-- **Overflow and after-hours calls booked into Google Calendar, Cal.com or Calendly for $30 to $100 a month, with no HIPAA requirement from your compliance review:** LobbyStack.
+- **Overflow and after-hours calls booked into Google Calendar, Cal.com or Calendly for $30 to $100 a month, with no HIPAA requirement from your compliance review:** Digital Construct.
 
-Want to hear LobbyStack take a new-patient call before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Then compare plans on [LobbyStack pricing](/pricing/), or read how it handles patients' calls on the [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) page.
+Want to hear Digital Construct take a new-patient call before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Then compare plans on [Digital Construct pricing](/pricing/), or read how it handles patients' calls on the [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) page.

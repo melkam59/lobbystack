@@ -1,6 +1,6 @@
-import { agentModelId, describeAgentUsage, liveDelegationEnvironment, type DelegationTiming, type LiveCallSummary } from "@lobbystack/agent-core";
-import { LIVE_CALL_PROVIDER, recordAiGenerationEvent, recordProductEvent, type DomainContext } from "@lobbystack/domain";
-import { getPostHogDistinctIdForBusinessSystem, percentileMs, type TelemetryProperties } from "@lobbystack/telemetry";
+import { agentModelId, describeAgentUsage, liveDelegationEnvironment, type DelegationTiming, type LiveCallSummary } from "@callcenter/agent-core";
+import { LIVE_CALL_PROVIDER, recordAiGenerationEvent, recordProductEvent, type DomainContext } from "@callcenter/domain";
+import { getPostHogDistinctIdForBusinessSystem, percentileMs, type TelemetryProperties } from "@callcenter/telemetry";
 
 export type LiveCallTelemetryContext = {
   businessId: string;

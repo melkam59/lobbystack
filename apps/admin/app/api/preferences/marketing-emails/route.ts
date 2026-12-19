@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { marketingEmailsSubscribed, setMarketingEmailsSubscribed } from "@lobbystack/domain";
+import { marketingEmailsSubscribed, setMarketingEmailsSubscribed } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { getAuthDatabase } from "@/lib/auth";
 import { signedInRoute } from "@/lib/operator-request";

@@ -66,8 +66,8 @@ BEGIN
       'CREATE POLICY %I_tenant_isolation ON public.%I USING (business_id = app.current_business_id() AND (app.current_actor_type() IN (''system'', ''worker'', ''dispatcher'') OR app.has_business_membership(business_id))) WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN (''system'', ''worker'', ''dispatcher'') OR app.has_business_membership(business_id)))',
       table_name, table_name
     );
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO lobbystack_app, lobbystack_worker', table_name);
-    EXECUTE format('GRANT SELECT ON public.%I TO lobbystack_readonly', table_name);
+    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO callcenter_app, callcenter_worker', table_name);
+    EXECUTE format('GRANT SELECT ON public.%I TO callcenter_readonly', table_name);
   END LOOP;
 END
 $$;

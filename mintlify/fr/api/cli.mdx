@@ -1,38 +1,38 @@
 ---
 title: "Intégrer une entreprise en ligne de commande"
-description: "Décrivez une entreprise dans un seul fichier, et laissez la commande lobbystack configurer ses connaissances, sa agent, son forfait, son numéro de téléphone et son propriétaire."
+description: "Décrivez une entreprise dans un seul fichier, et laissez la commande callcenter configurer ses connaissances, sa agent, son forfait, son numéro de téléphone et son propriétaire."
 sidebarTitle: "Ligne de commande"
 contentType: "How-to"
 ---
 
-La commande `lobbystack` travaille avec LobbyStack par l'[API](/fr/api/overview). `lobbystack onboard` lit un fichier qui décrit une entreprise et rend l'entreprise conforme à ce fichier. Elle crée l'entreprise, ajoute ses connaissances, configure l'agent et les services, choisit un forfait, réserve un numéro de téléphone et envoie au propriétaire un lien pour prendre le relais. Quand vous modifiez le fichier et la relancez, elle ne change que ce qui diffère.
+La commande `callcenter` travaille avec Digital Construct Call Center par l'[API](/fr/api/overview). `callcenter onboard` lit un fichier qui décrit une entreprise et rend l'entreprise conforme à ce fichier. Elle crée l'entreprise, ajoute ses connaissances, configure l'agent et les services, choisit un forfait, réserve un numéro de téléphone et envoie au propriétaire un lien pour prendre le relais. Quand vous modifiez le fichier et la relancez, elle ne change que ce qui diffère.
 
 ## Installer la commande
 
-La commande fait partie du [dépôt LobbyStack](https://github.com/lobbystack/lobbystack). Il vous faut Node.js 26 et pnpm 10.
+La commande fait partie du [dépôt Digital Construct Call Center](https://github.com/melkam59/callcenter). Il vous faut Node.js 26 et pnpm 10.
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/melkam59/callcenter.git
+cd callcenter
 pnpm install
-pnpm --filter "@lobbystack/cli..." build
+pnpm --filter "@callcenter/cli..." build
 ```
 
 Le résultat tient en un seul fichier, `packages/cli/dist/bin.js`, qui s'exécute avec Node.js seul. Copiez-le où vous voulez, ou créez un alias :
 
 ```bash
-alias lobbystack="node $PWD/packages/cli/dist/bin.js"
+alias callcenter="node $PWD/packages/cli/dist/bin.js"
 ```
 
 ## Se connecter
 
-`lobbystack login` vérifie une clé et l'enregistre, avec l'adresse du tableau de bord, dans un profil :
+`callcenter login` vérifie une clé et l'enregistre, avec l'adresse du tableau de bord, dans un profil :
 
 ```bash
-lobbystack login --url https://app.lobbystack.com --key-stdin < key.txt
+callcenter login --url https://app.callcenter.srv1912542.hstgr.cloud --key-stdin < key.txt
 ```
 
-`--key-stdin` garde la clé hors de l'historique de votre shell. Sur un déploiement auto-hébergé, utilisez votre `APP_BASE_URL`. `lobbystack whoami` affiche la clé utilisée et son entreprise.
+`--key-stdin` garde la clé hors de l'historique de votre shell. Sur un déploiement auto-hébergé, utilisez votre `APP_BASE_URL`. `callcenter whoami` affiche la clé utilisée et son entreprise.
 
 La clé que vous utilisez détermine ce que `onboard` peut faire :
 
@@ -40,7 +40,7 @@ La clé que vous utilisez détermine ce que `onboard` peut faire :
 - **Une clé de plateforme de l'hôte** crée de nouvelles entreprises. La personne qui gère le déploiement crée ces clés ; consultez [Clés de plateforme](/fr/api/authentication#clés-de-plateforme). Une clé qui a accès à toutes les entreprises peut aussi donner à une entreprise un forfait et un numéro. Une clé avec un accès de groupe ne le peut pas : le propriétaire paie les deux, et une fois qu'il a réclamé l'entreprise, la clé ne l'atteint plus. Laissez `plan` et `phone_number` hors de son manifeste : le propriétaire les choisit dans le tableau de bord. Une clé avec un accès de groupe laisse aussi au propriétaire la lecture complète d'un site.
 - **Une clé de plateforme de partenaire**, créée dans la page **Clés API** de la console partenaire, crée des entreprises pour le partenaire. Donnez-lui `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` et `team:manage`, plus `phone_numbers:manage` et `phone_numbers:purchase` pour un numéro, ce qui demande un palier payant. Avec `owner` dans son manifeste, le partenaire invite le propriétaire en créant l'entreprise. Sans ce champ, personne ne reçoit d'invitation et l'entreprise n'a pas de propriétaire. `business.access_level` définit ce que l'équipe de l'entreprise peut utiliser. Laissez `plan` hors du manifeste : les entreprises d'un partenaire n'achètent pas les forfaits de l'hôte.
 
-Dans un script ou une CI, définissez `LOBBYSTACK_URL` et `LOBBYSTACK_API_KEY` au lieu de vous connecter.
+Dans un script ou une CI, définissez `CALLCENTER_URL` et `CALLCENTER_API_KEY` au lieu de vous connecter.
 
 ## Décrire l'entreprise
 
@@ -106,14 +106,14 @@ owner:
 | `onboarding` | L'intégration se termine dès qu'il ne lui manque plus rien, sauf si la clé a un accès de groupe, ou appartient à un partenaire et que l'entreprise a un propriétaire ou une invitation à le devenir : elle reste alors ouverte pour le propriétaire. `skip_number: true` la termine sans numéro, `complete` indique si elle se termine, et `source` indique d'où vient l'entreprise. |
 | `owner` | L'`email` de la personne qui sera propriétaire de l'entreprise. Elle reçoit un lien pour la réclamer. Avec la clé de plateforme d'un partenaire, elle reçoit plutôt une invitation à se connecter sur le tableau de bord du partenaire, envoyée quand la clé crée l'entreprise. La clé d'un partenaire peut laisser `owner` de côté. |
 
-La commande ne supprime jamais ce que le fichier omet. Pour retirer un service, une règle ou une connaissance, utilisez le tableau de bord ou les autres commandes `lobbystack`.
+La commande ne supprime jamais ce que le fichier omet. Pour retirer un service, une règle ou une connaissance, utilisez le tableau de bord ou les autres commandes `callcenter`.
 
 ## Prévisualiser les changements
 
 `--plan` affiche ce qu'une exécution changerait, sans rien changer :
 
 ```bash
-lobbystack onboard acme.yaml --plan
+callcenter onboard acme.yaml --plan
 ```
 
 ```text
@@ -134,7 +134,7 @@ Une erreur dans le fichier, ou un document absent ou hors du dossier du manifest
 ## Lancer la commande
 
 ```bash
-lobbystack onboard acme.yaml
+callcenter onboard acme.yaml
 ```
 
 Chaque ligne dit ce qu'une étape a fait :
@@ -150,7 +150,7 @@ files          uploaded     docs/price-list.pdf
 
 Un paiement et un numéro de téléphone coûtent de l'argent, donc la commande demande confirmation avant de lancer l'un ou l'autre. Passez `--yes` pour sauter les questions, ce dont un script a besoin : sans terminal où poser la question, la commande s'arrête.
 
-Pour configurer une entreprise qui existe déjà, mettez son ID dans `business.id`. `--business <id>` fonctionne aussi quand l'entreprise porte déjà le nom du manifeste. La commande ignore `LOBBYSTACK_BUSINESS` et l'entreprise enregistrée dans un profil, pour qu'un nouveau manifeste n'atterrisse jamais sur l'une d'elles par erreur.
+Pour configurer une entreprise qui existe déjà, mettez son ID dans `business.id`. `--business <id>` fonctionne aussi quand l'entreprise porte déjà le nom du manifeste. La commande ignore `CALLCENTER_BUSINESS` et l'entreprise enregistrée dans un profil, pour qu'un nouveau manifeste n'atterrisse jamais sur l'une d'elles par erreur.
 
 Le lien de réclamation part une fois tout le reste terminé, ou avant le paiement quand une clé qui a accès à toutes les entreprises configure un forfait que le propriétaire paie. Quand le propriétaire l'accepte, une clé avec un accès de groupe et la clé API qui l'a envoyé n'atteignent plus l'entreprise, et une nouvelle exécution le signale. Une clé qui a accès à toutes les entreprises l'atteint toujours.
 
@@ -174,7 +174,7 @@ La commande garde les ID qu'elle crée dans un fichier d'état à côté du mani
 
 - Après un échec, l'exécution suivante reprend là où la précédente s'est arrêtée. Elle renvoie les mêmes requêtes, donc elle récupère l'entreprise, le numéro ou la page de paiement déjà créés au lieu d'en créer d'autres.
 - Les fichiers sont envoyés une seule fois. Quand le contenu, le titre ou les étiquettes d'un fichier changent, l'exécution suivante envoie la nouvelle version et supprime l'ancienne. Un fichier déplacé dans le dossier garde son envoi.
-- Un document ou un site qui n'a pas pu être lu est relu une fois à l'exécution suivante. S'il échoue de la même façon, la commande le signale, et `lobbystack knowledge retry <id>` le relit une fois le problème réglé.
+- Un document ou un site qui n'a pas pu être lu est relu une fois à l'exécution suivante. S'il échoue de la même façon, la commande le signale, et `callcenter knowledge retry <id>` le relit une fois le problème réglé.
 - Un fichier d'état créé pour un tableau de bord est refusé sur un autre. Passez `--state <path>` pour en garder un par tableau de bord.
 
 Sans fichier d'état, une clé de plateforme ne crée pas d'entreprise si vous en avez déjà intégré une du même nom. Mettez l'ID de cette entreprise dans `business.id` pour la configurer, ou donnez un autre nom à la nouvelle. Une fois l'entreprise réclamée par son propriétaire, `GET /businesses` ne la liste plus, même pour une clé qui a accès à toutes les entreprises : conservez donc le fichier d'état, ou copiez dans `business.id` l'ID qu'affiche la première exécution.
@@ -186,44 +186,44 @@ Sans fichier d'état, une clé de plateforme ne crée pas d'entreprise si vous e
 | `0` | L'entreprise est conforme au fichier. |
 | `1` | L'API ou le réseau a échoué, ou la réservation d'un numéro ou la lecture d'un site a échoué. Relancez plus tard. |
 | `2` | Le fichier ou une option doit être corrigé, ou une question a reçu la réponse non ou n'a pas pu être posée : passez `--yes` dans les scripts. |
-| `3` | LobbyStack a refusé la clé, ou il manque une portée à la clé. |
+| `3` | Digital Construct Call Center a refusé la clé, ou il manque une portée à la clé. |
 | `4` | Pas terminé : le reste attend un paiement ou la réclamation du propriétaire. |
 
 `--json` affiche plutôt l'ID de l'entreprise, le fichier d'état, chaque changement et ce que l'exécution attend, en JSON.
 
 ## Autres commandes
 
-`lobbystack` a une commande pour chaque point de terminaison de l'API, regroupées comme l'API : `lobbystack services list`, `lobbystack knowledge upload`, `lobbystack numbers search`, etc. `lobbystack --help` liste les groupes, et `--help` après n'importe quelle commande liste ses options. Avec la clé d'un partenaire, huit autres groupes appellent les [points de terminaison partenaire](/fr/api/authentication#points-de-terminaison-partenaire) : `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` et `payments`. Par exemple, `lobbystack demos list` liste vos démos pour prospects.
+`callcenter` a une commande pour chaque point de terminaison de l'API, regroupées comme l'API : `callcenter services list`, `callcenter knowledge upload`, `callcenter numbers search`, etc. `callcenter --help` liste les groupes, et `--help` après n'importe quelle commande liste ses options. Avec la clé d'un partenaire, huit autres groupes appellent les [points de terminaison partenaire](/fr/api/authentication#points-de-terminaison-partenaire) : `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` et `payments`. Par exemple, `callcenter demos list` liste vos démos pour prospects.
 
 Une option qui active ou désactive quelque chose accepte `true`, `false` ou aucune valeur. Pour un service, `--active`, `--active true` et `--active=true` l'activent ; `--no-active`, `--active false` et `--active=false` le désactivent :
 
 ```bash
-lobbystack services update <service_id> --active false
+callcenter services update <service_id> --active false
 ```
 
-Quand la commande attend encore un argument, le `true` ou le `false` placé après l'option devient cet argument : `lobbystack services add --active false` crée un service nommé `false`. Écrivez l'argument en premier, comme dans `lobbystack services add Coupe --active false`.
+Quand la commande attend encore un argument, le `true` ou le `false` placé après l'option devient cet argument : `callcenter services add --active false` crée un service nommé `false`. Écrivez l'argument en premier, comme dans `callcenter services add Coupe --active false`.
 
-`lobbystack agents list` liste les agents de l'entreprise. `lobbystack receptionist` et `lobbystack rules` modifient l'agent par défaut. `lobbystack rules add --channel sms` ajoute une règle pour les textos seulement, et `lobbystack rules list` montre le canal de chaque règle.
+`callcenter agents list` liste les agents de l'entreprise. `callcenter receptionist` et `callcenter rules` modifient l'agent par défaut. `callcenter rules add --channel sms` ajoute une règle pour les textos seulement, et `callcenter rules list` montre le canal de chaque règle.
 
 ### Vérifier ce que sait l'agent
 
-`lobbystack knowledge search` cherche une question comme l'agent le fait pendant un appel et affiche ce qu'il lirait : les passages de votre site et de vos fichiers, avec l'adresse de chaque page, et les textes et les FAQ qui correspondent, du plus pertinent au moins pertinent. `lobbystack knowledge questions` liste les questions des appelants auxquelles l'agent n'a pas su répondre. Répondez à une question avec `lobbystack knowledge answer`, qui enregistre votre réponse comme FAQ partagée, ou retirez-la de la liste avec `lobbystack knowledge dismiss` :
+`callcenter knowledge search` cherche une question comme l'agent le fait pendant un appel et affiche ce qu'il lirait : les passages de votre site et de vos fichiers, avec l'adresse de chaque page, et les textes et les FAQ qui correspondent, du plus pertinent au moins pertinent. `callcenter knowledge questions` liste les questions des appelants auxquelles l'agent n'a pas su répondre. Répondez à une question avec `callcenter knowledge answer`, qui enregistre votre réponse comme FAQ partagée, ou retirez-la de la liste avec `callcenter knowledge dismiss` :
 
 ```bash
-lobbystack knowledge search "Combien coûte l'installation d'un chauffe-eau?"
-lobbystack knowledge questions
-lobbystack knowledge answer <question_id> "Oui, le samedi de 9 h à 15 h."
+callcenter knowledge search "Combien coûte l'installation d'un chauffe-eau?"
+callcenter knowledge questions
+callcenter knowledge answer <question_id> "Oui, le samedi de 9 h à 15 h."
 ```
 
-`lobbystack messages done <message_id>` marque un message comme fait. `lobbystack calls recording <call_id>` affiche un lien qui télécharge l'enregistrement de l'appel pendant 5 minutes. `lobbystack knowledge source <source_id>` montre le texte que LobbyStack a lu dans une page ou un fichier, et `lobbystack knowledge sources --parent-id <source_id>` liste les pages enregistrées par la lecture d'un site web.
+`callcenter messages done <message_id>` marque un message comme fait. `callcenter calls recording <call_id>` affiche un lien qui télécharge l'enregistrement de l'appel pendant 5 minutes. `callcenter knowledge source <source_id>` montre le texte que Digital Construct Call Center a lu dans une page ou un fichier, et `callcenter knowledge sources --parent-id <source_id>` liste les pages enregistrées par la lecture d'un site web.
 
 ### Acheter un numéro pour un autre agent
 
-`lobbystack numbers search-extra` liste les numéros que vous pouvez acheter pour un autre agent, chacun avec son prix mensuel. Les numéros supplémentaires demandent le module Numéros supplémentaires, facturé chaque mois en dehors du forfait. La première fois, lancez `lobbystack billing extra-numbers --wait` et envoyez la page affichée à la personne qui paie. Achetez ensuite un numéro au prix que la recherche a montré :
+`callcenter numbers search-extra` liste les numéros que vous pouvez acheter pour un autre agent, chacun avec son prix mensuel. Les numéros supplémentaires demandent le module Numéros supplémentaires, facturé chaque mois en dehors du forfait. La première fois, lancez `callcenter billing extra-numbers --wait` et envoyez la page affichée à la personne qui paie. Achetez ensuite un numéro au prix que la recherche a montré :
 
 ```bash
-lobbystack numbers search-extra --country CA
-lobbystack numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
+callcenter numbers search-extra --country CA
+callcenter numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
 ```
 
-`--accept-monthly-price-cents` doit correspondre au prix de l'offre, sinon l'API refuse l'achat. Envoyez `null` pour une offre sans prix, comme sur un serveur auto-hébergé. `lobbystack numbers list` montre l'agent et le prix mensuel de chaque numéro. `--kind toll_free` cherche des numéros sans frais aux États-Unis et au Canada, à 2,15 $ US par mois.
+`--accept-monthly-price-cents` doit correspondre au prix de l'offre, sinon l'API refuse l'achat. Envoyez `null` pour une offre sans prix, comme sur un serveur auto-hébergé. `callcenter numbers list` montre l'agent et le prix mensuel de chaque numéro. `--kind toll_free` cherche des numéros sans frais aux États-Unis et au Canada, à 2,15 $ US par mois.

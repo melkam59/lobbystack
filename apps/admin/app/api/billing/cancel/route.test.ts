@@ -6,10 +6,10 @@ const fixture = vi.hoisted(() => ({
   record: vi.fn(),
 }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/providers", () => ({ PolarBillingProvider: class { cancelSubscriptionAtPeriodEnd = fixture.cancel; } }));
-vi.mock("@lobbystack/domain", () => ({ recordProductEventBestEffort: fixture.record }));
+vi.mock("@callcenter/providers", () => ({ PolarBillingProvider: class { cancelSubscriptionAtPeriodEnd = fixture.cancel; } }));
+vi.mock("@callcenter/domain", () => ({ recordProductEventBestEffort: fixture.record }));
 
-import { validateTelemetryEvent, type TelemetryEventName } from "@lobbystack/telemetry";
+import { validateTelemetryEvent, type TelemetryEventName } from "@callcenter/telemetry";
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";
 

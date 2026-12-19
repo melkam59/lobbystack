@@ -1,11 +1,11 @@
 "use client";
 
-import { BookOpen, ChevronsUpDown, Contrast, Crown, ExternalLink, FileText, Gift, LifeBuoy, LogOut, MessageSquare, ShieldCheck, User as UserIcon, type LucideIcon } from "lucide-react";
+import { BookOpen, ChevronsUpDown, Contrast, Crown, ExternalLink, FileText, LifeBuoy, LogOut, MessageSquare, ShieldCheck, User as UserIcon, type LucideIcon } from "lucide-react";
 import { useTheme } from "./theme-provider";
 import { Fragment, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
-import { brandLinks } from "@lobbystack/shared";
+import { brandLinks } from "@callcenter/shared";
 
 import { useBranding } from "@/components/branding-provider";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -67,7 +67,6 @@ export function useAccountMenuGroups({ onFeedback, onSignOut, onUpgradeToPro, sh
   const help: AccountMenuItem[] = [
     ...(onFeedback ? [{ key: "feedback", label: t("common:feedback.trigger"), icon: MessageSquare, onSelect: onFeedback }] : []),
     ...(docsHref ? [{ key: "help", label: t("common:feedback.helpCenter"), icon: BookOpen, href: docsHref, external: true }] : []),
-    ...(partner ? [] : [{ key: "affiliate", label: t("items.affiliate"), icon: Gift, href: "/affiliate" }]),
   ];
   const theme: AccountMenuItem = { key: "theme", label: t("sidebar.toggleTheme"), icon: Contrast, keepOpen: true, onSelect: () => setTheme(resolvedTheme === "dark" ? "light" : "dark") };
   const partnerLinks: AccountMenuItem[] = partner

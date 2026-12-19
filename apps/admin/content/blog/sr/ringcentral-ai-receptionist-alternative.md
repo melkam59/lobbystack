@@ -4,7 +4,7 @@ seoTitle: "Cena za RingCentral AI Receptionist u 2026: trošak i ocena"
 description: "Cena za RingCentral AI Receptionist na dan 9. oktobra 2026: $49 samostalno ili $39 uz RingEX za 100 minuta, zatim $0.50 po minutu. Uporedite troškove po broju minuta."
 pubDate: 2026-07-30T10:40:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/ringcentral-ai-receptionist-alternative-hero.webp"
@@ -13,9 +13,9 @@ locale: "sr"
 canonicalSlug: "ringcentral-ai-receptionist-alternative"
 ---
 
-**Cena za RingCentral AI Receptionist** na dan 9. oktobra 2026. počinje od $49 mesečno za samostalni paket, ili od $39 mesečno kao dodatak plaćenom RingEX paketu. Oba uključuju 100 minuta. Dodatni minut košta $0.50, a RingCentral svaki poziv zaokružuje naviše na sledećih 30 sekundi. [LobbyStack Starter](/sr/pricing/) košta $30 za 150 minuta, zatim $0.20 po minutu.
+**Cena za RingCentral AI Receptionist** na dan 9. oktobra 2026. počinje od $49 mesečno za samostalni paket, ili od $39 mesečno kao dodatak plaćenom RingEX paketu. Oba uključuju 100 minuta. Dodatni minut košta $0.50, a RingCentral svaki poziv zaokružuje naviše na sledećih 30 sekundi. [Digital Construct Starter](/sr/pricing/) košta $30 za 150 minuta, zatim $0.20 po minutu.
 
-**Cene smo proverili 9. oktobra 2026.** u valuti svakog dobavljača, bez poreza. LobbyStack je napisao ovu stranicu i prodaje konkurentskog AI recepcionera. Tog dana smo pročitali RingCentral stranice sa cenama za SAD i druge regione, česta pitanja o AI Receptionist i uslove usluge, a linkove smo stavili u odeljak Izvori. Ako ste negde videli cenu od $59, RingCentral stranica sa cenama je 9. oktobra prikazivala $49.
+**Cene smo proverili 9. oktobra 2026.** u valuti svakog dobavljača, bez poreza. Digital Construct je napisao ovu stranicu i prodaje konkurentskog AI recepcionera. Tog dana smo pročitali RingCentral stranice sa cenama za SAD i druge regione, česta pitanja o AI Receptionist i uslove usluge, a linkove smo stavili u odeljak Izvori. Ako ste negde videli cenu od $59, RingCentral stranica sa cenama je 9. oktobra prikazivala $49.
 
 ## Koliko košta RingCentral AI Receptionist?
 
@@ -50,11 +50,11 @@ RingCentral uslovi za dodatne usluge uvode četiri pravila naplate:
 
 ## Koliko će Vas RingCentral AI Receptionist koštati mesečno?
 
-Uz 300 naplaćenih minuta mesečno, samostalni AIR košta $149, a LobbyStack Starter $60. Tabela ispod sabira cenu svakog paketa i prekoračenje po potrošnji, prema cenama od 9. oktobra 2026.
+Uz 300 naplaćenih minuta mesečno, samostalni AIR košta $149, a Digital Construct Starter $60. Tabela ispod sabira cenu svakog paketa i prekoračenje po potrošnji, prema cenama od 9. oktobra 2026.
 
 ### Mesečni iznosi od 100 do 500 minuta
 
-| Naplaćeni minuti mesečno | AIR samostalno | AIR dodatak + RingEX Core licenca | LobbyStack Starter (naš) | LobbyStack Pro (naš) |
+| Naplaćeni minuti mesečno | AIR samostalno | AIR dodatak + RingEX Core licenca | Digital Construct Starter (naš) | Digital Construct Pro (naš) |
 | --- | --- | --- | --- | --- |
 | 100 | $49 | $69 | $30 | $100 |
 | 120 (40 poziva od tri minuta) | $59 | $79 | $30 | $100 |
@@ -68,15 +68,15 @@ Računica: samostalni AIR je $49 plus $0.50 za svaki minut preko 100. Kolona sa 
 
 Recimo da u mesecu imate 60 poziva, a svaki traje 2 minuta i 10 sekundi. RingCentral svaki naplaćuje kao 2 minuta i 30 sekundi, pa mesec iznosi 150 naplaćenih minuta. To je $74 na samostalnom paketu, ili $64 za AIR stavku na dodatku ($94 sa RingEX licencom).
 
-LobbyStack broji sekunde, pa istih 60 poziva troši 130 minuta, u okviru 150 koje Starter uključuje. Račun ostaje $30.
+Digital Construct broji sekunde, pa istih 60 poziva troši 130 minuta, u okviru 150 koje Starter uključuje. Račun ostaje $30.
 
-LobbyStack Vam ne računa u minute ni u prekoračenje pozive kraće od 10 sekundi, kao ni pozive koje recepcioner prekine kao spam. RingCentral stranica sa cenama ne navodi kako broji spam, prekinute pozive ili vrlo kratke pozive. Ako Vam na liniju stiže mnogo robotskih poziva, pitajte pre kupovine.
+Digital Construct Vam ne računa u minute ni u prekoračenje pozive kraće od 10 sekundi, kao ni pozive koje recepcioner prekine kao spam. RingCentral stranica sa cenama ne navodi kako broji spam, prekinute pozive ili vrlo kratke pozive. Ako Vam na liniju stiže mnogo robotskih poziva, pitajte pre kupovine.
 
-## RingCentral AI Receptionist ili LobbyStack
+## RingCentral AI Receptionist ili Digital Construct
 
 Oba proizvoda, stanje od 9. oktobra 2026. godine:
 
-| | RingCentral AIR | LobbyStack (naš) |
+| | RingCentral AIR | Digital Construct (naš) |
 | --- | --- | --- |
 | Ulazna cena | $49 mesečno samostalno, ili $39 plus RingEX licenca | $30 mesečno na paketu Starter |
 | Uključeni minuti | 100 | 150 na paketu Starter, 500 na paketu Pro ($100) |
@@ -94,13 +94,13 @@ Oba proizvoda, stanje od 9. oktobra 2026. godine:
 | Naknada za podešavanje | Nije navedena | Nema je ni na jednom paketu |
 | Izvorni kod i samostalno hostovanje | Nije reklamirano | MIT licenca; samostalno hostovanje uz Docker Compose ili Railway |
 
-LobbyStack Starter košta $19 manje od samostalnog AIR i uključuje 50 minuta više. Uz RingEX dodatak, sama AIR stavka pada na $39, što je i dalje $9 više od paketa Starter. Firma bez RingEX plaća još $30 za licencu.
+Digital Construct Starter košta $19 manje od samostalnog AIR i uključuje 50 minuta više. Uz RingEX dodatak, sama AIR stavka pada na $39, što je i dalje $9 više od paketa Starter. Firma bez RingEX plaća još $30 za licencu.
 
 AIR nudi više u pet oblasti: CRM sinhronizacija, zakazivanje u Outlook, AI odgovori na SMS poruke, usmeravanje između više lokacija i izbor između osam glasova. Samostalni paket odgovara i na pozive upućene broju koji već imate, pa Vam za njega ne treba RingCentral telefonski sistem.
 
 ## Da li je RingCentral AI Receptionist dobar?
 
-Jeste, za firmu koja već koristi RingEX ili kojoj trebaju CRM sinhronizacija i usmeravanje između lokacija. Vlasnik koji prati cenu po minutu platiće više za AIR prekoračenje od $0.50 uz zaokruživanje na 30 sekundi nego za LobbyStack minut od $0.20, obračunat po sekundi. Ovu ocenu smo zasnovali na RingCentral stranicama i ne navodimo ocene korisnika.
+Jeste, za firmu koja već koristi RingEX ili kojoj trebaju CRM sinhronizacija i usmeravanje između lokacija. Vlasnik koji prati cenu po minutu platiće više za AIR prekoračenje od $0.50 uz zaokruživanje na 30 sekundi nego za Digital Construct minut od $0.20, obračunat po sekundi. Ovu ocenu smo zasnovali na RingCentral stranicama i ne navodimo ocene korisnika.
 
 ### Gde je AIR jak
 
@@ -109,7 +109,7 @@ Jeste, za firmu koja već koristi RingEX ili kojoj trebaju CRM sinhronizacija i 
 - Podatke o potencijalnim klijentima šalje u Salesforce, HubSpot i Zoho, a termine upisuje u Google ili Outlook kalendar.
 - AI SMS agent odgovara na poruke, uz napomenu RingCentral-a da mogu nastati dodatni troškovi.
 - Usmerava pozivaoce po imenu, lokaciji i ključnoj reči kroz više lokacija i predaje pozive Vašem timu uživo, uz kontekst.
-- RingCentral opisuje AIR kao proizvod napravljen da podrži HIPAA usklađenost i navodi SOC 2, ali stranica sa cenama ne pominje BAA. LobbyStack ne tvrdi da ispunjava HIPAA ni SOC 2.
+- RingCentral opisuje AIR kao proizvod napravljen da podrži HIPAA usklađenost i navodi SOC 2, ali stranica sa cenama ne pominje BAA. Digital Construct ne tvrdi da ispunjava HIPAA ni SOC 2.
 - Podešavanje radite sami: recepcionera učite sa svog sajta, čestih pitanja ili dokumenata, a plaćeni proizvod dolazi sa probnim periodom od 14 dana.
 
 ### Gde AIR košta više ili nudi manje
@@ -134,7 +134,7 @@ U Kanadi RingCentral prodaje AIR kao samostalni paket ili kao dodatak. U Velikoj
 
 Cene su u kanadskim dolarima (C$), britanskim funtama (£) i australijskim dolarima (A$), sa RingCentral regionalnih stranica sa cenama.
 
-LobbyStack naplaćuje sve pakete u američkim dolarima: $30 mesečno za Starter i $100 za Pro. Nudi lokalne brojeve u SAD, Kanadi, Portoriku i na Novom Zelandu, i mobilne brojeve u Velikoj Britaniji i Australiji. Na usluzi LobbyStack Cloud potvrde i podsetnici za termine, kao i SMS obaveštenja za Vaš tim, idu na brojeve iz SAD, Kanade i Portorika. Firma iz Velike Britanije ili Australije šalje SMS sa svog LobbyStack mobilnog broja, pa ih dobijaju i njeni pozivaoci i tim u toj zemlji. Brojevi na Novom Zelandu ne primaju SMS, pa pozivaoci sa Novog Zelanda ne dobijaju SMS potvrde ni podsetnike.
+Digital Construct naplaćuje sve pakete u američkim dolarima: $30 mesečno za Starter i $100 za Pro. Nudi lokalne brojeve u SAD, Kanadi, Portoriku i na Novom Zelandu, i mobilne brojeve u Velikoj Britaniji i Australiji. Na usluzi Digital Construct Cloud potvrde i podsetnici za termine, kao i SMS obaveštenja za Vaš tim, idu na brojeve iz SAD, Kanade i Portorika. Firma iz Velike Britanije ili Australije šalje SMS sa svog Digital Construct mobilnog broja, pa ih dobijaju i njeni pozivaoci i tim u toj zemlji. Brojevi na Novom Zelandu ne primaju SMS, pa pozivaoci sa Novog Zelanda ne dobijaju SMS potvrde ni podsetnike.
 
 ## Kako se AIR poredi sa AI recepcionerima drugih telefonskih sistema?
 
@@ -142,14 +142,14 @@ Zoom, Nextiva, CloudTalk i Quo prodaju AI recepcionera uz svoje telefonske siste
 
 - **[Zoom AI Receptionist](/sr/blog/zoom-ai-receptionist-alternative/):** $29.99 mesečno, uz mesečnu naplatu, za 100 minuta razgovora, bez obaveze da koristite Zoom Phone. To je $19.01 manje od samostalnog AIR za isti broj minuta. Zoom ne objavljuje cenu dodatnih minuta.
 - **[Nextiva XBert](/sr/blog/nextiva-xbert-alternative/):** $99 mesečno za 100 interakcija, zatim $0.99 po interakciji. Interakcija je poziv duži od 30 sekundi ili prepiska putem SMS-a ili chata od tri ili više poruka, pa jedna kvota pokriva pozive, SMS i chat. Nextiva u čestim pitanjima navodi da XBert možete kupiti samostalno ili kao dodatak.
-- **CloudTalk AI Receptionist:** $99 mesečno za 200 minuta, a CloudTalk navodi da je prvih 50 minuta u prvom mesecu besplatno. CloudTalk ne objavljuje cenu prekoračenja i ne navodi da li Vam treba i telefonska licenca. Navodi 70+ jezika, kao i LobbyStack, a zaposleni mogu da se javljaju na isti broj.
+- **CloudTalk AI Receptionist:** $99 mesečno za 200 minuta, a CloudTalk navodi da je prvih 50 minuta u prvom mesecu besplatno. CloudTalk ne objavljuje cenu prekoračenja i ne navodi da li Vam treba i telefonska licenca. Navodi 70+ jezika, kao i Digital Construct, a zaposleni mogu da se javljaju na isti broj.
 - **Quo Sona:** $25 mesečno za 4,000 kredita, oko 40 poziva, zatim $0.75 po pozivu, uz plaćeni Quo paket (Starter je $19 po korisniku, uz mesečnu naplatu). Dug poziv troši iste kredite kao kratak, što ide u korist Quo timovima čiji pozivi traju dugo.
 
 Za širu tabelu sa dobavljačima kojima je AI glavni proizvod, pogledajte [koliko AI recepcioner košta kod različitih dobavljača](/sr/blog/ai-receptionist-savings/). Ako razmatrate i uslugu sa živim operaterima, pogledajte [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
 ### Da li se AI recepcioneri isplate?
 
-To zavisi od toga koliko poziva propuštate i koliko Vam vredi jedan zakazan posao. [Procenite koliko Vas koštaju propušteni pozivi](/sr/missed-call-revenue-calculator/) i proverite [kada se AI recepcioner isplati](/sr/blog/ai-receptionist-savings/). Ako želite da ga testirate na svojim pitanjima, besplatni LobbyStack paket Vam daje 30 minuta razgovora mesečno i broj telefona na 14 dana, a RingCentral nudi probni period za AIR od 14 dana.
+To zavisi od toga koliko poziva propuštate i koliko Vam vredi jedan zakazan posao. [Procenite koliko Vas koštaju propušteni pozivi](/sr/missed-call-revenue-calculator/) i proverite [kada se AI recepcioner isplati](/sr/blog/ai-receptionist-savings/). Ako želite da ga testirate na svojim pitanjima, besplatni Digital Construct paket Vam daje 30 minuta razgovora mesečno i broj telefona na 14 dana, a RingCentral nudi probni period za AIR od 14 dana.
 
 ## Šta da pitate RingCentral pre kupovine
 
@@ -162,7 +162,7 @@ Izračunajte ceo mesečni račun: AI paket, sve telefonske licence i prekoračen
 5. Da li probni period od 14 dana traži kreditnu karticu i šta se dešava kada istekne?
 6. Koji "dodatni troškovi" mogu da se pojave na Vašem nalogu?
 
-Zatim obavite ista tri test poziva na AIR i na LobbyStack: pozivalac van radnog vremena želi da zakaže termin, drugi usred razgovora pređe na španski, a treći recepcioner preusmeri, ali se niko ne javi. Proverite šta svaki proizvod zabeleži i koliko minuta svaki poziv doda na račun.
+Zatim obavite ista tri test poziva na AIR i na Digital Construct: pozivalac van radnog vremena želi da zakaže termin, drugi usred razgovora pređe na španski, a treći recepcioner preusmeri, ali se niko ne javi. Proverite šta svaki proizvod zabeleži i koliko minuta svaki poziv doda na račun.
 
 ## Izaberite RingCentral AIR ako
 
@@ -172,19 +172,19 @@ Zatim obavite ista tri test poziva na AIR i na LobbyStack: pozivalac van radnog 
 - Usmeravate pozivaoce po imenu ili lokaciji između više lokacija.
 - Želite izbor glasova ili RingCentral podešavanje koje podržava HIPAA.
 
-## Izaberite LobbyStack ako
+## Izaberite Digital Construct ako
 
-LobbyStack Vam odgovara ako želite nižu cenu po minutu i besplatan test pre kupovine:
+Digital Construct Vam odgovara ako želite nižu cenu po minutu i besplatan test pre kupovine:
 
 - Besplatni paket daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice.
 - Starter košta $30 za 150 minuta, zatim $0.20 po minutu, obračunato po sekundi. Pozivi kraći od 10 sekundi i pozivi koje recepcioner prekine kao spam ne ulaze u potrošnju.
-- LobbyStack govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Recepcioner odgovara na jeziku pozivaoca.
+- Digital Construct govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Recepcioner odgovara na jeziku pozivaoca.
 - Zakazuje u Google Calendar, Cal.com ili Calendly i, kada se pozivalac složi, šalje SMS potvrdu i podsetnik 24 sata pre termina na brojeve iz SAD, Kanade i Portorika.
 - Starter uključuje 20 pokušaja preusmeravanja mesečno na Vaš broj za preusmeravanje, a recepcioner nudi da primi poruku ako preusmeravanje ne uspe.
 - Nijedan paket nema naknadu za podešavanje, a pretplatu otkazujete u podešavanjima naplate, bez naknade za otkazivanje.
 - Kod je pod MIT licencom. Možete sami da ga hostujete sa svojim OpenAI i Twilio nalozima i da čuvate snimke i transkripte na serverima koje kontrolišete. Twilio i OpenAI i dalje obrađuju zvuk poziva uživo.
 
-Postojeći broj zadržavate tako što ga prosledite na LobbyStack. [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i čujte recepcionera u pregledaču, ili [uporedite pakete](/sr/pricing/).
+Postojeći broj zadržavate tako što ga prosledite na Digital Construct. [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i čujte recepcionera u pregledaču, ili [uporedite pakete](/sr/pricing/).
 
 ## Izvori
 
@@ -202,9 +202,9 @@ Sve smo proverili 9. oktobra 2026. godine:
 - [Nextiva XBert](https://www.nextiva.com/products/xbert)
 - [CloudTalk AI Receptionist](https://www.cloudtalk.io/ai-receptionist/)
 - [Quo Sona cene](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing)
-- [LobbyStack cene](/sr/pricing/)
-- [LobbyStack GitHub repozitorijum](https://github.com/lobbystack/lobbystack)
+- [Digital Construct cene](/sr/pricing/)
+- [Digital Construct GitHub repozitorijum](https://github.com/melkam59/callcenter)
 
 ## Zaključak
 
-Vlasniku koji ne koristi RingCentral, LobbyStack nudi nižu cenu po minutu i broji pozive po sekundi, dok RingCentral svaki poziv zaokružuje naviše na sledećih 30 sekundi. Ako već koristite RingEX i trebaju Vam CRM sinhronizacija, zakazivanje u Outlook i administracija na jednom mestu, AIR dodatak od $39 može da se isplati. Da biste isprobali LobbyStack na svojim pitanjima pre bilo kakve uplate, [počnite na besplatnom paketu](/sr/pricing/).
+Vlasniku koji ne koristi RingCentral, Digital Construct nudi nižu cenu po minutu i broji pozive po sekundi, dok RingCentral svaki poziv zaokružuje naviše na sledećih 30 sekundi. Ako već koristite RingEX i trebaju Vam CRM sinhronizacija, zakazivanje u Outlook i administracija na jednom mestu, AIR dodatak od $39 može da se isplati. Da biste isprobali Digital Construct na svojim pitanjima pre bilo kakve uplate, [počnite na besplatnom paketu](/sr/pricing/).

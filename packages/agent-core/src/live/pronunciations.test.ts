@@ -1,4 +1,4 @@
-import { demoSnapshot, PRONUNCIATIONS_MAX, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, PRONUNCIATIONS_MAX, type BusinessContextSnapshot } from "@callcenter/shared";
 import { DateTime } from "luxon";
 import { describe, expect, it } from "vitest";
 

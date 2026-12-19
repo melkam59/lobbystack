@@ -9,6 +9,6 @@ category: "Produit"
 
 Vous pouvez maintenant connecter Calendly depuis **Intégrations**. Choisissez un type d'événement : chaque rendez-vous que votre réceptionniste IA prend apparaît dans Calendly comme une réservation de ce type. Vos autres événements Calendly, et les calendriers que Calendly vérifie, bloquent ces créneaux pour les appelants.
 
-Les changements faits dans Calendly reviennent dans LobbyStack. Si vous y annulez une réservation, LobbyStack annule le rendez-vous. Si vous en déplacez une, LobbyStack déplace le rendez-vous et son rappel. Vous recevez une alerte dans les deux cas, et vous annoncez la nouvelle heure à l'appelant.
+Les changements faits dans Calendly reviennent dans Digital Construct. Si vous y annulez une réservation, Digital Construct annule le rendez-vous. Si vous en déplacez une, Digital Construct déplace le rendez-vous et son rappel. Vous recevez une alerte dans les deux cas, et vous annoncez la nouvelle heure à l'appelant.
 
-Calendly exige un forfait payant, Standard ou supérieur, et limite les réservations d'autres applications à 100 par jour par utilisateur sous Enterprise. Il reçoit le nom de l'appelant et une adresse de remplacement, et ne lui écrit donc pas. Pour connecter votre compte, commencez par le [guide des intégrations](https://docs.lobbystack.com/fr/integrations/overview).
+Calendly exige un forfait payant, Standard ou supérieur, et limite les réservations d'autres applications à 100 par jour par utilisateur sous Enterprise. Il reçoit le nom de l'appelant et une adresse de remplacement, et ne lui écrit donc pas. Pour connecter votre compte, commencez par le [guide des intégrations](https://docs.callcenter.srv1912542.hstgr.cloud/fr/integrations/overview).

@@ -1,4 +1,4 @@
-import { normalizeInterfaceLocale } from "@lobbystack/shared";
+import { normalizeInterfaceLocale } from "@callcenter/shared";
 
 import {
   DEFAULT_LOCALE,
@@ -7,11 +7,11 @@ import {
 } from "./locale";
 
 /** Request header carrying the locale the proxy negotiated for this request. */
-export const LOCALE_HEADER = "x-lobbystack-locale";
+export const LOCALE_HEADER = "x-callcenter-locale";
 /** Request header describing where the negotiated locale came from. */
-export const LOCALE_SOURCE_HEADER = "x-lobbystack-locale-source";
+export const LOCALE_SOURCE_HEADER = "x-callcenter-locale-source";
 /** Request header carrying the pathname so server components can scope translations. */
-export const PATHNAME_HEADER = "x-lobbystack-pathname";
+export const PATHNAME_HEADER = "x-callcenter-pathname";
 
 export type LocaleSource = "path" | "query" | "cookie" | "header" | "default";
 

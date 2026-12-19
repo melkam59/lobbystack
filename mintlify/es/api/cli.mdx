@@ -1,38 +1,38 @@
 ---
 title: "Incorpore un negocio desde la línea de comandos"
-description: "Describa un negocio en un solo archivo y deje que el comando lobbystack configure su conocimiento, su agente, su plan, su número de teléfono y su propietario."
+description: "Describa un negocio en un solo archivo y deje que el comando callcenter configure su conocimiento, su agente, su plan, su número de teléfono y su propietario."
 sidebarTitle: "Línea de comandos"
 contentType: "How-to"
 ---
 
-El comando `lobbystack` trabaja con LobbyStack a través de la [API](/es/api/overview). `lobbystack onboard` lee un archivo que describe un negocio y hace que el negocio coincida con él. Crea el negocio, agrega su conocimiento, configura el agente y los servicios, elige un plan, reserva un número de teléfono y envía al propietario un enlace para hacerse cargo. Cuando cambia el archivo y lo ejecuta de nuevo, solo cambia lo que difiere.
+El comando `callcenter` trabaja con Digital Construct Call Center a través de la [API](/es/api/overview). `callcenter onboard` lee un archivo que describe un negocio y hace que el negocio coincida con él. Crea el negocio, agrega su conocimiento, configura el agente y los servicios, elige un plan, reserva un número de teléfono y envía al propietario un enlace para hacerse cargo. Cuando cambia el archivo y lo ejecuta de nuevo, solo cambia lo que difiere.
 
 ## Instale el comando
 
-El comando forma parte del [repositorio de LobbyStack](https://github.com/lobbystack/lobbystack). Necesita Node.js 26 y pnpm 10.
+El comando forma parte del [repositorio de Digital Construct Call Center](https://github.com/melkam59/callcenter). Necesita Node.js 26 y pnpm 10.
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/melkam59/callcenter.git
+cd callcenter
 pnpm install
-pnpm --filter "@lobbystack/cli..." build
+pnpm --filter "@callcenter/cli..." build
 ```
 
 El resultado es un solo archivo, `packages/cli/dist/bin.js`, que se ejecuta solo con Node.js. Cópielo donde quiera o cree un alias:
 
 ```bash
-alias lobbystack="node $PWD/packages/cli/dist/bin.js"
+alias callcenter="node $PWD/packages/cli/dist/bin.js"
 ```
 
 ## Inicie sesión
 
-`lobbystack login` comprueba una clave y la guarda, con la dirección del panel, como un perfil:
+`callcenter login` comprueba una clave y la guarda, con la dirección del panel, como un perfil:
 
 ```bash
-lobbystack login --url https://app.lobbystack.com --key-stdin < key.txt
+callcenter login --url https://app.callcenter.srv1912542.hstgr.cloud --key-stdin < key.txt
 ```
 
-`--key-stdin` mantiene la clave fuera del historial de su shell. En un despliegue autoalojado, use su `APP_BASE_URL`. `lobbystack whoami` muestra la clave en uso y su negocio.
+`--key-stdin` mantiene la clave fuera del historial de su shell. En un despliegue autoalojado, use su `APP_BASE_URL`. `callcenter whoami` muestra la clave en uso y su negocio.
 
 La clave que use decide lo que `onboard` puede hacer:
 
@@ -40,7 +40,7 @@ La clave que use decide lo que `onboard` puede hacer:
 - **Una clave de plataforma del anfitrión** crea negocios nuevos. Quien opera el despliegue crea estas claves; consulte [Claves de plataforma](/es/api/authentication#claves-de-plataforma). Una clave con acceso a todos los negocios también puede dar a un negocio un plan y un número. Una clave con acceso de grupo no puede: el propietario paga ambos, y cuando reclama el negocio, la clave ya no llega a él. Deje `plan` y `phone_number` fuera de su manifiesto: el propietario los elige en el panel. Una clave con acceso de grupo también deja al propietario la lectura completa de un sitio.
 - **Una clave de plataforma de socio**, de la página **Claves de API** de la consola de socios, crea negocios para el socio. Dele `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` y `team:manage`, además de `phone_numbers:manage` y `phone_numbers:purchase` para un número, que necesita un nivel de pago. Con `owner` en su manifiesto, el socio invita al propietario al crear el negocio. Sin él, nadie recibe una invitación y el negocio no tiene propietario. `business.access_level` define lo que puede usar el equipo del negocio. Deje `plan` fuera, porque los negocios de un socio no compran los planes del anfitrión.
 
-En un script o en CI, defina `LOBBYSTACK_URL` y `LOBBYSTACK_API_KEY` en lugar de iniciar sesión.
+En un script o en CI, defina `CALLCENTER_URL` y `CALLCENTER_API_KEY` en lugar de iniciar sesión.
 
 ## Describa el negocio
 
@@ -106,14 +106,14 @@ owner:
 | `onboarding` | La incorporación termina cuando ya no le falta nada, salvo si la clave tiene acceso de grupo, o pertenece a un socio y el negocio tiene un propietario o una invitación para serlo: entonces queda abierta para el propietario. `skip_number: true` la termina sin número, `complete` indica si termina, y `source` registra de dónde vino el negocio. |
 | `owner` | El `email` de la persona que será propietaria del negocio. Recibe un enlace para reclamarlo. Con la clave de plataforma de un socio, recibe en cambio una invitación para iniciar sesión en el panel del socio, enviada cuando la clave crea el negocio. La clave de un socio puede omitir `owner`. |
 
-El comando nunca elimina lo que el archivo omite. Para quitar un servicio, una regla o un conocimiento, use el panel o los otros comandos de `lobbystack`.
+El comando nunca elimina lo que el archivo omite. Para quitar un servicio, una regla o un conocimiento, use el panel o los otros comandos de `callcenter`.
 
 ## Revise los cambios antes
 
 `--plan` muestra lo que cambiaría una ejecución, sin cambiar nada:
 
 ```bash
-lobbystack onboard acme.yaml --plan
+callcenter onboard acme.yaml --plan
 ```
 
 ```text
@@ -134,7 +134,7 @@ Un error en el archivo, o un documento que falta o que está fuera de la carpeta
 ## Ejecútelo
 
 ```bash
-lobbystack onboard acme.yaml
+callcenter onboard acme.yaml
 ```
 
 Cada línea dice lo que hizo un paso:
@@ -150,7 +150,7 @@ files          uploaded     docs/price-list.pdf
 
 Un pago y un número de teléfono cuestan dinero, así que el comando pregunta antes de iniciar cualquiera de los dos. Pase `--yes` para omitir las preguntas, lo que necesita un script: sin una terminal donde preguntar, el comando se detiene.
 
-Para configurar un negocio que ya existe, ponga su ID en `business.id`. `--business <id>` también funciona cuando el negocio ya tiene el nombre del manifiesto. El comando ignora `LOBBYSTACK_BUSINESS` y el negocio guardado en un perfil, para que un manifiesto nuevo nunca caiga en uno de ellos por error.
+Para configurar un negocio que ya existe, ponga su ID en `business.id`. `--business <id>` también funciona cuando el negocio ya tiene el nombre del manifiesto. El comando ignora `CALLCENTER_BUSINESS` y el negocio guardado en un perfil, para que un manifiesto nuevo nunca caiga en uno de ellos por error.
 
 El enlace de reclamación sale cuando todo lo demás está hecho, o antes del pago cuando una clave con acceso a todos los negocios configura un plan que paga el propietario. Cuando el propietario lo acepta, una clave con acceso de grupo y la clave de API que lo envió ya no llegan al negocio, y una nueva ejecución lo indica. Una clave con acceso a todos los negocios sigue llegando.
 
@@ -174,7 +174,7 @@ El comando guarda los ID que crea en un archivo de estado junto al manifiesto, c
 
 - Después de un fallo, la siguiente ejecución continúa donde se detuvo la anterior. Envía las mismas solicitudes otra vez, así que recupera el negocio, el número o la página de pago que ya creó en lugar de crear otros.
 - Los archivos se suben una sola vez. Cuando cambia el contenido, el título o las etiquetas de un archivo, la siguiente ejecución sube la versión nueva y elimina la anterior. Un archivo que mueve dentro de la carpeta conserva su subida.
-- Un documento o un sitio que no se pudo leer se vuelve a leer una vez en la siguiente ejecución. Si falla igual otra vez, el comando lo indica, y `lobbystack knowledge retry <id>` lo vuelve a leer cuando el problema esté resuelto.
+- Un documento o un sitio que no se pudo leer se vuelve a leer una vez en la siguiente ejecución. Si falla igual otra vez, el comando lo indica, y `callcenter knowledge retry <id>` lo vuelve a leer cuando el problema esté resuelto.
 - Un archivo de estado creado para un panel se rechaza en otro. Pase `--state <path>` para tener uno por panel.
 
 Sin un archivo de estado, una clave de plataforma no crea un negocio si ya incorporó uno con el mismo nombre. Ponga el ID de ese negocio en `business.id` para configurarlo, o dé otro nombre al negocio nuevo. Cuando su propietario reclama un negocio, `GET /businesses` deja de listarlo, incluso para una clave con acceso a todos los negocios, así que conserve el archivo de estado o copie en `business.id` el ID que muestra la primera ejecución.
@@ -186,44 +186,44 @@ Sin un archivo de estado, una clave de plataforma no crea un negocio si ya incor
 | `0` | El negocio coincide con el archivo. |
 | `1` | La API o la red fallaron, o falló la reserva de un número o la lectura de un sitio. Ejecútelo de nuevo más tarde. |
 | `2` | El archivo o una opción necesita cambios, o se respondió que no a una pregunta o no se pudo preguntar: pase `--yes` en los scripts. |
-| `3` | LobbyStack rechazó la clave, o a la clave le falta un permiso. |
+| `3` | Digital Construct Call Center rechazó la clave, o a la clave le falta un permiso. |
 | `4` | Sin terminar: lo demás espera un pago o la reclamación del propietario. |
 
 `--json` muestra en su lugar el ID del negocio, el archivo de estado, cada cambio y lo que espera la ejecución, en JSON.
 
 ## Otros comandos
 
-`lobbystack` tiene un comando para cada endpoint de la API, agrupados como la API: `lobbystack services list`, `lobbystack knowledge upload`, `lobbystack numbers search`, etc. `lobbystack --help` enumera los grupos, y `--help` después de cualquier comando enumera sus opciones. Con la clave de un socio, ocho grupos más llaman a los [endpoints de socio](/es/api/authentication#endpoints-de-socio): `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` y `payments`. Por ejemplo, `lobbystack demos list` enumera sus demos para prospectos.
+`callcenter` tiene un comando para cada endpoint de la API, agrupados como la API: `callcenter services list`, `callcenter knowledge upload`, `callcenter numbers search`, etc. `callcenter --help` enumera los grupos, y `--help` después de cualquier comando enumera sus opciones. Con la clave de un socio, ocho grupos más llaman a los [endpoints de socio](/es/api/authentication#endpoints-de-socio): `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` y `payments`. Por ejemplo, `callcenter demos list` enumera sus demos para prospectos.
 
 Las opciones que activan o desactivan algo aceptan `true`, `false` o ningún valor. Con un servicio, `--active`, `--active true` y `--active=true` lo activan, y `--no-active`, `--active false` y `--active=false` lo desactivan:
 
 ```bash
-lobbystack services update <service_id> --active false
+callcenter services update <service_id> --active false
 ```
 
-Si al comando aún le falta un argumento, el `true` o `false` que va después de la opción ocupa su lugar: `lobbystack services add --active false` crea un servicio llamado `false`. Escriba primero el argumento, como en `lobbystack services add Corte --active false`.
+Si al comando aún le falta un argumento, el `true` o `false` que va después de la opción ocupa su lugar: `callcenter services add --active false` crea un servicio llamado `false`. Escriba primero el argumento, como en `callcenter services add Corte --active false`.
 
-`lobbystack agents list` enumera los agentes del negocio. `lobbystack receptionist` y `lobbystack rules` cambian el agente predeterminado. `lobbystack rules add --channel sms` añade una regla solo para los SMS, y `lobbystack rules list` muestra el canal de cada regla.
+`callcenter agents list` enumera los agentes del negocio. `callcenter receptionist` y `callcenter rules` cambian el agente predeterminado. `callcenter rules add --channel sms` añade una regla solo para los SMS, y `callcenter rules list` muestra el canal de cada regla.
 
 ### Compruebe lo que sabe el agente
 
-`lobbystack knowledge search` busca una pregunta como lo hace el agente en una llamada y muestra lo que leería: pasajes de su sitio web y sus archivos, con la dirección de cada página, y los textos y las preguntas frecuentes que coinciden, del más pertinente al menos pertinente. `lobbystack knowledge questions` enumera las preguntas de quienes llamaron que el agente no supo responder. Responda una con `lobbystack knowledge answer`, que guarda su respuesta como pregunta frecuente compartida, o quítela de la lista con `lobbystack knowledge dismiss`:
+`callcenter knowledge search` busca una pregunta como lo hace el agente en una llamada y muestra lo que leería: pasajes de su sitio web y sus archivos, con la dirección de cada página, y los textos y las preguntas frecuentes que coinciden, del más pertinente al menos pertinente. `callcenter knowledge questions` enumera las preguntas de quienes llamaron que el agente no supo responder. Responda una con `callcenter knowledge answer`, que guarda su respuesta como pregunta frecuente compartida, o quítela de la lista con `callcenter knowledge dismiss`:
 
 ```bash
-lobbystack knowledge search "¿Cuánto cuesta instalar un calentador de agua?"
-lobbystack knowledge questions
-lobbystack knowledge answer <question_id> "Sí, los sábados de 9 a 3."
+callcenter knowledge search "¿Cuánto cuesta instalar un calentador de agua?"
+callcenter knowledge questions
+callcenter knowledge answer <question_id> "Sí, los sábados de 9 a 3."
 ```
 
-`lobbystack messages done <message_id>` marca un mensaje como hecho. `lobbystack calls recording <call_id>` muestra un enlace que descarga la grabación de la llamada durante 5 minutos. `lobbystack knowledge source <source_id>` muestra el texto que LobbyStack leyó de una página o un archivo, y `lobbystack knowledge sources --parent-id <source_id>` enumera las páginas que guardó la lectura de un sitio web.
+`callcenter messages done <message_id>` marca un mensaje como hecho. `callcenter calls recording <call_id>` muestra un enlace que descarga la grabación de la llamada durante 5 minutos. `callcenter knowledge source <source_id>` muestra el texto que Digital Construct Call Center leyó de una página o un archivo, y `callcenter knowledge sources --parent-id <source_id>` enumera las páginas que guardó la lectura de un sitio web.
 
 ### Compre un número para otro agente
 
-`lobbystack numbers search-extra` enumera los números que puede comprar para otro agente, cada uno con su precio mensual. Los números adicionales necesitan el complemento Números adicionales, que se factura cada mes aparte del plan. La primera vez, ejecute `lobbystack billing extra-numbers --wait` y envíe la página que muestra a quien paga. Después compre un número al precio que mostró la búsqueda:
+`callcenter numbers search-extra` enumera los números que puede comprar para otro agente, cada uno con su precio mensual. Los números adicionales necesitan el complemento Números adicionales, que se factura cada mes aparte del plan. La primera vez, ejecute `callcenter billing extra-numbers --wait` y envíe la página que muestra a quien paga. Después compre un número al precio que mostró la búsqueda:
 
 ```bash
-lobbystack numbers search-extra --country CA
-lobbystack numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
+callcenter numbers search-extra --country CA
+callcenter numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
 ```
 
-`--accept-monthly-price-cents` tiene que coincidir con el precio de la oferta, o la API rechaza la compra. Envíe `null` para una oferta sin precio, como en un servidor autoalojado. `lobbystack numbers list` muestra el agente y el precio mensual de cada número. `--kind toll_free` busca números gratuitos en Estados Unidos y Canadá, que cuestan 2,15 USD al mes.
+`--accept-monthly-price-cents` tiene que coincidir con el precio de la oferta, o la API rechaza la compra. Envíe `null` para una oferta sin precio, como en un servidor autoalojado. `callcenter numbers list` muestra el agente y el precio mensual de cada número. `--kind toll_free` busca números gratuitos en Estados Unidos y Canadá, que cuestan 2,15 USD al mes.

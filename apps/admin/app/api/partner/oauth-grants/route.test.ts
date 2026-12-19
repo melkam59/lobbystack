@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), revoke: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerOAuthGrants: fixture.list, revokePartnerOAuthGrant: fixture.revoke }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerOAuthGrants: fixture.list, revokePartnerOAuthGrant: fixture.revoke }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE } from "./[grantId]/route";

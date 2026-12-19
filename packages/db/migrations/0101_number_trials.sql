@@ -54,8 +54,8 @@ BEGIN
       'CREATE POLICY %I_tenant_isolation ON public.%I USING (business_id = app.current_business_id() AND (app.current_actor_type() IN (''system'', ''worker'', ''dispatcher'') OR app.has_business_membership(business_id))) WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN (''system'', ''worker'', ''dispatcher'') OR app.has_business_membership(business_id)))',
       table_name, table_name
     );
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO lobbystack_app, lobbystack_worker', table_name);
-    EXECUTE format('GRANT SELECT ON public.%I TO lobbystack_readonly', table_name);
+    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO callcenter_app, callcenter_worker', table_name);
+    EXECUTE format('GRANT SELECT ON public.%I TO callcenter_readonly', table_name);
   END LOOP;
 END
 $$;
@@ -69,7 +69,7 @@ CREATE OR REPLACE FUNCTION app.reserve_trial_number_claim(target_business_id uui
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; account_plan text; account_state text; user_phone text; user_phone_verified_at timestamptz;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   -- The once-per-user, per-phone and per-network checks below read other businesses' trials,
   -- so trial claims take turns: two workspaces claiming at once can't both pass them.
@@ -100,14 +100,14 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) TO callcenter_app;
 
 -- Phone verification is back in onboarding, right before the number step, so
 -- a verified phone moves the workspace on to choosing a number.
 CREATE OR REPLACE FUNCTION app.complete_phone_verification(target_business_id uuid, target_user_id uuid, target_attempt_id uuid, provider_status text)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   UPDATE public.onboarding_phone_verifications SET status = 'approved', approved_at = now(), updated_at = now(), last_error = NULL WHERE id = target_attempt_id AND business_id = target_business_id AND user_id = target_user_id AND status = 'pending';
   IF NOT FOUND THEN RETURN false; END IF;
   UPDATE public.users SET phone = (SELECT phone_e164 FROM public.onboarding_phone_verifications WHERE id = target_attempt_id), phone_verified_at = now(), updated_at = now() WHERE id = target_user_id;
@@ -115,7 +115,7 @@ BEGIN
   RETURN provider_status = 'approved';
 END $$;
 REVOKE ALL ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) TO callcenter_app;
 
 -- The owner a worker emails about the business's number and plan. Row-level
 -- security hides users from the worker, so this answers only for the business
@@ -131,7 +131,7 @@ AS $$
   FROM public.businesses b
   JOIN public.business_memberships m ON m.business_id = b.id AND m.role = 'business_owner' AND m.status = 'active'
   JOIN public.users u ON u.id = m.user_id
-  WHERE session_user = 'lobbystack_worker'
+  WHERE session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND b.id = target_business_id
@@ -139,4 +139,4 @@ AS $$
   LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.resolve_business_owner_contact(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_owner_contact(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_owner_contact(uuid) TO callcenter_worker;

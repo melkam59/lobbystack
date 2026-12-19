@@ -11,7 +11,7 @@ CREATE OR REPLACE FUNCTION app.reserve_trial_number_claim(target_business_id uui
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; user_phone text; user_phone_verified_at timestamptz; user_email_verified boolean; user_email text; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   -- The once-per-user, per-phone and per-network checks below read other businesses' trials,
@@ -60,7 +60,7 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) TO callcenter_app;
 
 -- Whether a phone already backed a free trial, in any workspace, including
 -- one deleted since. The phone step asks before it texts a code for the
@@ -68,13 +68,13 @@ GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb
 CREATE OR REPLACE FUNCTION app.number_trial_phone_used(target_business_id uuid, target_user_id uuid, target_phone text)
 RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   IF target_phone IS NULL OR target_phone = '' THEN RETURN false; END IF;
   RETURN EXISTS (SELECT 1 FROM public.number_trials WHERE status <> 'failed' AND verified_phone = target_phone)
     OR EXISTS (SELECT 1 FROM public.number_trial_marks WHERE NOT failed AND phone_hash = app.number_trial_mark_hash('phone', target_phone));
 END $$;
 REVOKE ALL ON FUNCTION app.number_trial_phone_used(uuid, uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_trial_phone_used(uuid, uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_trial_phone_used(uuid, uuid, text) TO callcenter_app;
 
 -- A verified phone backs one trial for 36 months after it started, so a mark
 -- with a phone hash stays that long. The per-phone rule needs only the phone
@@ -100,4 +100,4 @@ BEGIN
   RETURN deleted;
 END $$;
 REVOKE ALL ON FUNCTION app.prune_number_trial_marks(timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.prune_number_trial_marks(timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.prune_number_trial_marks(timestamptz) TO callcenter_worker;

@@ -4,13 +4,13 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 
 const markdown = `---
 title: Fonctionnalités de réceptionniste IA
-description: Découvrez les fonctionnalités LobbyStack pour répondre au téléphone, qualifier les demandes, prendre des rendez‑vous, envoyer des notifications SMS, transférer les urgences et produire des résumés.
+description: Découvrez les fonctionnalités Digital Construct pour répondre au téléphone, qualifier les demandes, prendre des rendez‑vous, envoyer des notifications SMS, transférer les urgences et produire des résumés.
 url: ${absoluteUrl("/fr/features/")}
 ---
 
-# Fonctionnalités LobbyStack
+# Fonctionnalités Digital Construct
 
-LobbyStack répond aux appels, prend des rendez‑vous, collecte les détails importants, prend des messages et transfère les appels vers une personne quand il le faut.
+Digital Construct répond aux appels, prend des rendez‑vous, collecte les détails importants, prend des messages et transfère les appels vers une personne quand il le faut.
 
 ## Capacités principales
 
@@ -31,5 +31,5 @@ export const GET = () =>
     canonical: absoluteUrl("/fr/features/"),
     title: "Fonctionnalités de réceptionniste IA",
     description:
-      "Découvrez les fonctionnalités LobbyStack pour répondre au téléphone, qualifier les demandes, prendre des rendez‑vous, envoyer des notifications SMS, transférer les urgences et produire des résumés.",
+      "Découvrez les fonctionnalités Digital Construct pour répondre au téléphone, qualifier les demandes, prendre des rendez‑vous, envoyer des notifications SMS, transférer les urgences et produire des résumés.",
   })

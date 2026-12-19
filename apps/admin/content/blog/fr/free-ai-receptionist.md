@@ -4,7 +4,7 @@ seoTitle: "Réceptionniste IA gratuit : forfaits et essais comparés"
 description: "Existe-t-il un répondeur IA gratuit ? Nous avons comparé 20 offres en octobre 2026 : forfaits gratuits qui prennent de vrais appels, essais et prix ensuite."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/free-ai-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "free-ai-receptionist"
 
 Un répondeur IA gratuit, ou réceptionniste IA gratuit, correspond à l'une de ces quatre offres : un forfait gratuit plafonné chaque mois, un essai qui s'arrête après 7 à 30 jours, un crédit de départ sur une plateforme à monter vous-même, ou un code open source que vous hébergez. En octobre 2026, nous avons trouvé deux forfaits gratuits qui prennent de vrais appels sans frais : Smith.ai (25 appels par mois) et HireJosie (15 minutes par mois).
 
-**Offres vérifiées les 9 et 10 octobre 2026** sur la page de tarifs, la FAQ ou la page d'inscription de chaque fournisseur, en dollars américains. Ces offres visent surtout l'Amérique du Nord. LobbyStack a rédigé ce guide et vend un réceptionniste IA. Notre forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Après 14 jours, le numéro cesse de répondre, sauf si vous choisissez un forfait payant.
+**Offres vérifiées les 9 et 10 octobre 2026** sur la page de tarifs, la FAQ ou la page d'inscription de chaque fournisseur, en dollars américains. Ces offres visent surtout l'Amérique du Nord. Digital Construct a rédigé ce guide et vend un réceptionniste IA. Notre forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Après 14 jours, le numéro cesse de répondre, sauf si vous choisissez un forfait payant.
 
 ## Que veut dire « gratuit » pour un répondeur IA ?
 
@@ -23,10 +23,10 @@ Les fournisseurs emploient « gratuit » pour quatre offres différentes. Pour
 
 | Type d'offre | Ce que vous obtenez | Ce qui y met fin | Exemples (octobre 2026) |
 | --- | --- | --- | --- |
-| Forfait gratuit | Une petite enveloppe chaque mois, sans date de fin | L'épuisement des appels ou des minutes du mois | Smith.ai, HireJosie, LobbyStack |
+| Forfait gratuit | Une petite enveloppe chaque mois, sans date de fin | L'épuisement des appels ou des minutes du mois | Smith.ai, HireJosie, Digital Construct |
 | Essai gratuit | Un forfait payant pendant un nombre de jours fixé | La fin de l'essai, ou de ses minutes | Upfirst, ElevenLabs Reception, ModPhone |
 | Crédit de départ | Quelques dollars d'utilisation sur une plateforme d'IA vocale | Le solde du crédit | Vapi (5 $), Retell AI (10 $) |
-| Open source | Un code que vous faites tourner sur votre propre serveur | Rien, mais vos fournisseurs vous facturent | LobbyStack (licence MIT) |
+| Open source | Un code que vous faites tourner sur votre propre serveur | Rien, mais vos fournisseurs vous facturent | Digital Construct (licence MIT) |
 
 Une cinquième forme se cache dans un logiciel que vous payez déjà. L'agent Sona de Quo comprend 1 000 crédits par mois, soit environ 10 appels, mais seulement avec un [forfait Quo payant](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing), à partir de 19 $ par utilisateur et par mois (15 $ en facturation annuelle).
 
@@ -40,13 +40,13 @@ Cinq des fournisseurs vérifiés vous laissent démarrer à 0 $ sans durée d'es
 | [HireJosie](https://hirejosie.ai/pricing/) | 15 minutes d'IA par mois et 1 numéro, sans carte | Oui, puis messagerie vocale après 15 minutes | Pro à 49 $ pour 500 minutes, puis 0,25 $ la minute |
 | [ServiceAgent](https://serviceagent.ai/pricing) | Forfait Launch : 0 $ par mois, sans crédits inclus | Oui, payé au crédit | Environ 0,30 $ à 0,60 $ par minute vocale d'IA ; Core à 49 $ |
 | [Goodcall](https://www.goodcall.com/pricing) | Un agent de démonstration à créer et tester gratuitement | Non : vous payez dès que vous connectez un numéro | Starter à 79 $ pour 100 appelants uniques |
-| [LobbyStack](/fr/pricing/) (le nôtre) | 30 minutes vocales par mois, sans carte | Oui, pendant 14 jours sur un numéro de téléphone gratuit | Starter à 30 $ pour 150 minutes, puis 0,20 $ la minute |
+| [Digital Construct](/fr/pricing/) (le nôtre) | 30 minutes vocales par mois, sans carte | Oui, pendant 14 jours sur un numéro de téléphone gratuit | Starter à 30 $ pour 150 minutes, puis 0,20 $ la minute |
 
 - **Smith.ai** offre la plus grande enveloppe gratuite permanente que nous ayons trouvée. Son forfait gratuit comprend la prise de rendez-vous avec des outils comme Calendly, le routage des appels, les enregistrements, les transcriptions et les résumés. Il exclut l'assistance par téléphone, e-mail et chat, ainsi que l'accompagnement dédié. Chaque appel au-delà de 25 coûte 3,00 $.
 - **HireJosie** inclut dans son forfait gratuit un numéro dédié, la prise de rendez-vous dans Google Agenda et les transferts accompagnés. Quinze minutes couvrent environ cinq appels de 3 minutes, puis les appels basculent sur la messagerie vocale. Vous gardez le numéro seulement s'il reçoit au moins 3 appels de clients différents par mois, et le forfait gratuit porte la marque HireJosie.
 - **ServiceAgent** vend un logiciel pour les entreprises d'intervention, avec un réceptionniste intégré à côté du CRM, de la prise de rendez-vous, de la facturation et des avis. Son forfait Launch n'a pas d'abonnement mensuel, mais chaque minute vocale d'IA consomme 15 crédits, vendus de 0,02 $ à 0,04 $ l'unité.
 - **Goodcall** n'a pas d'essai gratuit. Vous créez et testez un agent de démonstration gratuitement, puis vous payez dès que vous connectez un numéro de téléphone.
-- **LobbyStack** Gratuit répond à de vrais appels sur un numéro de téléphone pendant 14 jours. [Détails plus bas](#que-comprend-le-forfait-gratuit-de-lobbystack-).
+- **Digital Construct** Gratuit répond à de vrais appels sur un numéro de téléphone pendant 14 jours. [Détails plus bas](#que-comprend-le-forfait-gratuit-de-callcenter-).
 
 Certaines listes et certains chatbots citent d'autres forfaits gratuits. Nous n'avons retenu que les offres confirmées sur le site du fournisseur lui-même. Les pages de RingCentral, par exemple, affichent un essai de 14 jours et un forfait à 49 $, sans offre gratuite.
 
@@ -91,7 +91,7 @@ Ces plateformes vous donnent un agent vocal. Vous construisez le reste : les ins
 
 ## Un réceptionniste IA open source est-il gratuit ?
 
-Le code ne vous coûte rien, et les frais de fonctionnement sont à votre charge. Le code de LobbyStack est sous licence MIT : vous pouvez l'héberger avec Docker Compose ou un modèle Railway sans rien payer à LobbyStack. Une installation auto-hébergée n'a aucune limite de minutes liée aux forfaits LobbyStack.
+Le code ne vous coûte rien, et les frais de fonctionnement sont à votre charge. Le code de Digital Construct est sous licence MIT : vous pouvez l'héberger avec Docker Compose ou un modèle Railway sans rien payer à Digital Construct. Une installation auto-hébergée n'a aucune limite de minutes liée aux forfaits Digital Construct.
 
 Vous payez quand même :
 
@@ -102,19 +102,19 @@ Vous payez quand même :
 
 Twilio et OpenAI traitent l'audio pendant l'appel, y compris sur une installation auto-hébergée. L'auto-hébergement convient à une entreprise qui a une personne technique en interne, ou à une agence qui veut gérer des réceptionnistes pour ses clients. La page [réceptionniste IA auto-hébergé](/fr/solutions/self-hosted-ai-receptionist/) décrit l'installation, et notre liste des [services open source de réponse téléphonique par IA](/fr/blog/best-open-source-ai-phone-answering-services/) compare d'autres projets.
 
-## Que comprend le forfait Gratuit de LobbyStack ?
+## Que comprend le forfait Gratuit de Digital Construct ?
 
-Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours. Il ne demande pas de carte. Pendant ces 14 jours, le numéro répond à de vrais appels, et les transferts vont uniquement vers le numéro mobile que vous avez vérifié. Ensuite, le numéro cesse de répondre, sauf si vous choisissez Starter ou Pro, et vous continuez à tester dans votre navigateur. Le forfait lui-même n'expire pas.
+Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours. Il ne demande pas de carte. Pendant ces 14 jours, le numéro répond à de vrais appels, et les transferts vont uniquement vers le numéro mobile que vous avez vérifié. Ensuite, le numéro cesse de répondre, sauf si vous choisissez Starter ou Pro, et vous continuez à tester dans votre navigateur. Le forfait lui-même n'expire pas.
 
 Servez-vous des 30 minutes pour :
 
 - rédiger votre accueil, vos règles et votre politique de transfert en langage courant, puis écouter le réceptionniste les appliquer
 - charger votre site et votre FAQ (jusqu'à 1 Mo de texte sur Gratuit) et lui poser les questions de vos clients
-- tester un appelant qui parle une autre langue : LobbyStack parle plus de 70 langues avec OpenAI GPT-Live et répond dans celle de l'appelant
+- tester un appelant qui parle une autre langue : Digital Construct parle plus de 70 langues avec OpenAI GPT-Live et répond dans celle de l'appelant
 
 Une fois les 30 minutes utilisées, les appels de test s'arrêtent jusqu'au mois suivant ou jusqu'à ce que vous changiez de forfait. Gratuit conserve l'historique des appels 30 jours.
 
-| Forfait LobbyStack | Prix par mois | Inclus | Ensuite |
+| Forfait Digital Construct | Prix par mois | Inclus | Ensuite |
 | --- | --- | --- | --- |
 | Gratuit | 0 $ | 30 minutes vocales par mois, numéro de téléphone gratuit pendant 14 jours | Les appels sont renvoyés vers votre numéro de transfert jusqu'au mois suivant |
 | Starter | 30 $, ou 24 $ en facturation annuelle | 150 minutes, un numéro professionnel | 0,20 $ la minute |
@@ -142,27 +142,27 @@ Ce tableau suppose 60 appels par mois de 3 minutes chacun, soit 180 minutes. Nou
 | Upfirst | Premium : 90 appels | 59,95 $ |
 | HireJosie | Pro : 500 minutes | 49,00 $ |
 | AI-Receptionist.com | Essential : 75 minutes, plus 105 minutes Booster à 0,25 $ | 40,25 $ |
-| LobbyStack (le nôtre) | Starter : 150 minutes, plus 30 à 0,20 $ | 36,00 $ |
+| Digital Construct (le nôtre) | Starter : 150 minutes, plus 30 à 0,20 $ | 36,00 $ |
 
-Les forfaits diffèrent aussi par leur mode de facturation et leur contenu. Smith.ai et Upfirst facturent à l'appel : un appel plus long ne vous coûte rien de plus. Le forfait Essential d'AI-Receptionist.com n'annonce pas d'envoi de SMS. À plus gros volume, HireJosie coûte moins cher : son forfait Pro vaut 49 $ pour 500 minutes, contre 100 $ pour les mêmes minutes avec LobbyStack Pro. Pour les forfaits payants d'autres fournisseurs, voyez [ce que coûte un réceptionniste IA](/fr/blog/ai-receptionist-savings/).
+Les forfaits diffèrent aussi par leur mode de facturation et leur contenu. Smith.ai et Upfirst facturent à l'appel : un appel plus long ne vous coûte rien de plus. Le forfait Essential d'AI-Receptionist.com n'annonce pas d'envoi de SMS. À plus gros volume, HireJosie coûte moins cher : son forfait Pro vaut 49 $ pour 500 minutes, contre 100 $ pour les mêmes minutes avec Digital Construct Pro. Pour les forfaits payants d'autres fournisseurs, voyez [ce que coûte un réceptionniste IA](/fr/blog/ai-receptionist-savings/).
 
 ## Questions sur les réceptionnistes IA gratuits
 
 ### Existe-t-il un répondeur IA gratuit ?
 
-Oui, mais peu prennent de vrais appels gratuitement. En octobre 2026, le forfait gratuit de Smith.ai couvre 25 vrais appels par mois, et celui de HireJosie 15 minutes avec un numéro dédié. La plupart des autres services de réponse par IA proposent des essais de 7 à 30 jours. Certains forfaits gratuits sont des tests dans le navigateur sans numéro. Celui de LobbyStack ajoute un numéro de téléphone pendant 14 jours.
+Oui, mais peu prennent de vrais appels gratuitement. En octobre 2026, le forfait gratuit de Smith.ai couvre 25 vrais appels par mois, et celui de HireJosie 15 minutes avec un numéro dédié. La plupart des autres services de réponse par IA proposent des essais de 7 à 30 jours. Certains forfaits gratuits sont des tests dans le navigateur sans numéro. Celui de Digital Construct ajoute un numéro de téléphone pendant 14 jours.
 
 ### Un réceptionniste IA gratuit peut-il répondre à mon numéro professionnel ?
 
-Certains, oui. Les forfaits gratuits de Smith.ai et de HireJosie prennent de vrais appels, et les essais d'Upfirst, d'ElevenLabs Reception et de ModPhone aussi, tant qu'ils durent. Vous gardez votre numéro actuel et demandez à votre opérateur de renvoyer les appels vers le numéro de l'IA. LobbyStack Gratuit prend de vrais appels pendant 14 jours sur un numéro de téléphone gratuit. L'agent de démonstration de Goodcall ne répond pas à une ligne téléphonique.
+Certains, oui. Les forfaits gratuits de Smith.ai et de HireJosie prennent de vrais appels, et les essais d'Upfirst, d'ElevenLabs Reception et de ModPhone aussi, tant qu'ils durent. Vous gardez votre numéro actuel et demandez à votre opérateur de renvoyer les appels vers le numéro de l'IA. Digital Construct Gratuit prend de vrais appels pendant 14 jours sur un numéro de téléphone gratuit. L'agent de démonstration de Goodcall ne répond pas à une ligne téléphonique.
 
 ### Faut-il une carte bancaire pour un réceptionniste IA gratuit ?
 
-Souvent non. Le forfait gratuit de HireJosie et les essais de ModPhone, Upfirst, ElevenLabs Reception, CloudTalk, PhoneFlow, AI-Receptionist.com et Rosie indiquent qu'aucune carte n'est demandée, et LobbyStack Gratuit n'en demande pas non plus. Smith.ai, RingCentral, Nextiva, Dialzara, My AI Front Desk et Zoom ne le précisaient pas sur les pages consultées.
+Souvent non. Le forfait gratuit de HireJosie et les essais de ModPhone, Upfirst, ElevenLabs Reception, CloudTalk, PhoneFlow, AI-Receptionist.com et Rosie indiquent qu'aucune carte n'est demandée, et Digital Construct Gratuit n'en demande pas non plus. Smith.ai, RingCentral, Nextiva, Dialzara, My AI Front Desk et Zoom ne le précisaient pas sur les pages consultées.
 
 ### Que se passe-t-il quand les minutes gratuites sont épuisées ?
 
-Cela dépend du fournisseur. Le forfait gratuit de HireJosie bascule les appels sur la messagerie vocale, l'essai d'ElevenLabs Reception cesse de répondre, et LobbyStack Gratuit arrête les appels de test jusqu'au mois suivant. Smith.ai facture 3,00 $ chaque appel au-delà de 25. Avant de compter sur une offre gratuite, vérifiez si elle s'arrête, vous facture ou vous fait changer de forfait.
+Cela dépend du fournisseur. Le forfait gratuit de HireJosie bascule les appels sur la messagerie vocale, l'essai d'ElevenLabs Reception cesse de répondre, et Digital Construct Gratuit arrête les appels de test jusqu'au mois suivant. Smith.ai facture 3,00 $ chaque appel au-delà de 25. Avant de compter sur une offre gratuite, vérifiez si elle s'arrête, vous facture ou vous fait changer de forfait.
 
 ### Un réceptionniste IA gratuit suffit-il à une petite entreprise ?
 
@@ -172,4 +172,4 @@ En général, seulement pour tester. Une entreprise qui manque cinq appels par s
 
 Écoutez la voix et vérifiez vos règles avec un forfait gratuit, puis lancez un essai sur de vrais appels renvoyés. Choisissez ensuite le forfait qui couvre les appels que vous manquez aujourd'hui.
 
-Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Rédigez vos règles, chargez votre site et appelez-le avec vos questions les plus difficiles. Quand le résultat vous convient, Starter garde votre numéro en service pour 30 $ par mois et 150 minutes, sans frais de mise en service. [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) ou comparez les [forfaits LobbyStack](/fr/pricing/).
+Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Rédigez vos règles, chargez votre site et appelez-le avec vos questions les plus difficiles. Quand le résultat vous convient, Starter garde votre numéro en service pour 30 $ par mois et 150 minutes, sans frais de mise en service. [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou comparez les [forfaits Digital Construct](/fr/pricing/).

@@ -2,11 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { and, asc, eq, gte, inArray, isNotNull, isNull, lt, ne, notInArray, or, type SQL } from "drizzle-orm";
 
-import { businesses, calls, enqueueOutbox, knowledgeDocuments, storageObjects, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { getKnowledgeStorageLimitBytes, KNOWLEDGE_UPLOAD_MAX_BYTES } from "@lobbystack/shared";
+import { businesses, calls, enqueueOutbox, knowledgeDocuments, storageObjects, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { getKnowledgeStorageLimitBytes, KNOWLEDGE_UPLOAD_MAX_BYTES } from "@callcenter/shared";
 import { getKnowledgeStorageUsageBytes, KnowledgeStorageLimitError } from "./knowledge";
 import { requireActiveAgentInTransaction } from "./agents";
-import { isAllowedUploadContentType } from "@lobbystack/contracts";
+import { isAllowedUploadContentType } from "@callcenter/contracts";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import type { DomainContext } from "./context";

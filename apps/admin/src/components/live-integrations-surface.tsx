@@ -26,7 +26,7 @@ import googleCalendar from "@iconify-icons/logos/google-calendar-2020";
 import zapierIcon from "@iconify-icons/logos/zapier-icon";
 import { Icon } from "@iconify/react/offline";
 
-// shortcut: the private invite link, since the Zapier app isn't public yet; switch to https://zapier.com/apps/lobbystack/integrations once Zapier lists it.
+// shortcut: the private invite link, since the Zapier app isn't public yet; switch to https://zapier.com/apps/callcenter/integrations once Zapier lists it.
 const ZAPIER_URL = "https://zapier.com/developer/public-invite/246868/514017/c9d0e185f460afe60a82c7678d8558a1/";
 
 function GoogleCalendarLogo() {

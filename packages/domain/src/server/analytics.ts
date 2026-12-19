@@ -1,8 +1,8 @@
 import { and, countDistinct, eq, gte, inArray, lt, not, sql, type SQL, type SQLWrapper } from "drizzle-orm";
 import { DateTime, IANAZone } from "luxon";
 
-import { agentOfRow, agents, appointments, businesses, calls, conversations, messages, services, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { DEFAULT_WEB_CALL_MAX_DURATION_MS, discountedAmount, isNonBillableCallDisposition, MAX_PHONE_CALL_MS, MIN_BILLABLE_VOICE_DURATION_SECONDS, nonBillableCallDispositions, servicePriceFromColumns, type ServicePriceType } from "@lobbystack/shared";
+import { agentOfRow, agents, appointments, businesses, calls, conversations, messages, services, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { DEFAULT_WEB_CALL_MAX_DURATION_MS, discountedAmount, isNonBillableCallDisposition, MAX_PHONE_CALL_MS, MIN_BILLABLE_VOICE_DURATION_SECONDS, nonBillableCallDispositions, servicePriceFromColumns, type ServicePriceType } from "@callcenter/shared";
 
 import { requireBusinessMembership } from "../authz";
 import { listActiveAgentsInTransaction } from "./agents";

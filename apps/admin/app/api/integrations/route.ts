@@ -1,9 +1,9 @@
 import { and, count, eq, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { billingAccounts, businessHours, businesses, phoneNumbers, services } from "@lobbystack/db";
-import { assignCalendarStaff, calcomEventTypeWarnings, calendlyEventTypeWarnings, discoverCalendars, disconnectCalendar, listCalendarConnections, listCalendarStaff, refreshCalendar, resolveCalendarAccessToken, selectCalendar, type CalcomEventTypeWarning, type CalendlyEventTypeWarning, type DomainContext } from "@lobbystack/domain";
-import { SecretBox, calendarProviderLabel, type CalcomEventType, type CalendlyEventType } from "@lobbystack/providers";
+import { billingAccounts, businessHours, businesses, phoneNumbers, services } from "@callcenter/db";
+import { assignCalendarStaff, calcomEventTypeWarnings, calendlyEventTypeWarnings, discoverCalendars, disconnectCalendar, listCalendarConnections, listCalendarStaff, refreshCalendar, resolveCalendarAccessToken, selectCalendar, type CalcomEventTypeWarning, type CalendlyEventTypeWarning, type DomainContext } from "@callcenter/domain";
+import { SecretBox, calendarProviderLabel, type CalcomEventType, type CalendlyEventType } from "@callcenter/providers";
 import { jsonError } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 import { calcomCalendarProvider, calendarProvider, calendarProviderConfigured, calendlyCalendarProvider } from "@/lib/calendar-providers";

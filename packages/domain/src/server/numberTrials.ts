@@ -1,12 +1,12 @@
 import { DateTime } from "luxon";
 import { and, desc, eq, gt, gte, inArray, isNull, lte, ne, notInArray, sql } from "drizzle-orm";
 
-import { agentOfRow, agents, businesses, calls, onboardingNumberClaimEvents, defaultAgentOf, enqueueOutbox, numberTrials, numberWaitlist, onboardingPhoneVerifications, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { numberCountryReady } from "@lobbystack/providers/telephony/config";
-import { CARRIERS_FORWARDING_REFUSED_CALLS, CARRIERS_WITH_STAFF_FIRST, isCarrierId, type CarrierId, type NumberRoutingMode } from "@lobbystack/providers/telephony/types";
-import { isTrialTransferPhone, transferPhoneRefusal } from "@lobbystack/providers/telephony/transferPhone";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
-import { errorCode, normalizeInterfaceLocale, type InterfaceLocale } from "@lobbystack/shared";
+import { agentOfRow, agents, businesses, calls, onboardingNumberClaimEvents, defaultAgentOf, enqueueOutbox, numberTrials, numberWaitlist, onboardingPhoneVerifications, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { numberCountryReady } from "@callcenter/providers/telephony/config";
+import { CARRIERS_FORWARDING_REFUSED_CALLS, CARRIERS_WITH_STAFF_FIRST, isCarrierId, type CarrierId, type NumberRoutingMode } from "@callcenter/providers/telephony/types";
+import { isTrialTransferPhone, transferPhoneRefusal } from "@callcenter/providers/telephony/transferPhone";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
+import { errorCode, normalizeInterfaceLocale, type InterfaceLocale } from "@callcenter/shared";
 
 import { AuthorizationError, hasMinimumRole, requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { enqueueAgentSnapshotRefresh } from "./agentSnapshot";
@@ -39,7 +39,7 @@ const NUMBER_COUNTRIES: NumberCountry[] = ["US", "CA", "PR", "GB", "AU", "NZ"];
 /**
  * Countries we sell numbers in. The US, Canada and Puerto Rico need no
  * registration; the others need what the country's carrier asks for, such as
- * the regulatory bundle Twilio approved for LobbyStack and its address, or a
+ * the regulatory bundle Twilio approved for Digital Construct Call Center and its address, or a
  * Telnyx requirement group. See docs/voice/runtime.md.
  */
 export function numberCountries(env: NodeJS.ProcessEnv = process.env): NumberCountry[] {

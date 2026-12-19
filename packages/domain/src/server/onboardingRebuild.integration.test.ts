@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { agents, billingAccounts, businesses, calls, createDatabaseClient, defaultAgentOf, numberTrials, onboardingNumberClaimEvents, outboxMessages, transcripts, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { DASHBOARD_TEST_CALL_WIDGET_ID, defaultGreeting } from "@lobbystack/shared";
+import { agents, billingAccounts, businesses, calls, createDatabaseClient, defaultAgentOf, numberTrials, onboardingNumberClaimEvents, outboxMessages, transcripts, users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { DASHBOARD_TEST_CALL_WIDGET_ID, defaultGreeting } from "@callcenter/shared";
 import { loadSetupGuideInTransaction } from "./activation";
 import { advanceOnboardingStage, getActiveOnboardingState, submitOnboardingAttribution } from "./onboarding";
 import { HOST_BRAND_SCOPE } from "./businessAccess";
@@ -10,14 +10,14 @@ import { failNumberProvisioning, skipOnboardingNumber } from "./phoneNumbers";
 import { applySiteLanguageInTransaction, createBusiness, updateBusinessInTransaction } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -32,7 +32,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   }
 }
 
-async function asRole<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker", work: (db: Database) => Promise<T>): Promise<T> {
+async function asRole<T>(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker", work: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local role ${role}`));
   try {
     return await work(tx as unknown as Database);
@@ -41,7 +41,7 @@ async function asRole<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobb
   }
 }
 
-const asApp = <T,>(tx: DatabaseTransaction, work: (db: Database) => Promise<T>) => asRole(tx, "lobbystack_app", work);
+const asApp = <T,>(tx: DatabaseTransaction, work: (db: Database) => Promise<T>) => asRole(tx, "callcenter_app", work);
 
 async function workspace(tx: DatabaseTransaction, stage: string, input: { defaultLocale?: string; defaultLocaleGuessed?: boolean } = {}) {
   const userId = randomUUID();
@@ -117,7 +117,7 @@ describe.skipIf(!testUrl)("the onboarding rebuild against dedicated PostgreSQL r
 
       // A failed purchase goes back to picking one, where the country fallback still works.
       const [claim] = await tx.insert(onboardingNumberClaimEvents).values({ businessId, userId, status: "provisioning", requestedE164: "+15145550100", selectionContext: {}, claimTokenHash: randomUUID(), idempotencyKey: randomUUID() }).returning({ id: onboardingNumberClaimEvents.id });
-      await asRole(tx, "lobbystack_worker", (db) => failNumberProvisioning({ db }, { businessId, claimId: claim!.id, unavailable: true }));
+      await asRole(tx, "callcenter_worker", (db) => failNumberProvisioning({ db }, { businessId, claimId: claim!.id, unavailable: true }));
       expect((await business(tx, businessId)).stage).toBe("phone_number");
       await asApp(tx, (db) => skipOnboardingNumber({ db }, { userId, businessId, countryCode: "FR" }));
       expect((await business(tx, businessId)).stage).toBe("attribution");
@@ -198,7 +198,7 @@ describe.skipIf(!testUrl)("the onboarding rebuild against dedicated PostgreSQL r
     await rollbackTest(async (tx) => {
       const { userId, businessId } = await workspace(tx, "meet");
       await tx.update(businesses).set({ deploymentMode: "self_hosted_standard" }).where(eq(businesses.id, businessId));
-      await tx.execute(sql`set local session authorization lobbystack_app`);
+      await tx.execute(sql`set local session authorization callcenter_app`);
       await tx.execute(sql`select set_config('app.user_id', ${userId}, true), set_config('app.business_id', ${businessId}, true)`);
       await tx.execute(sql`select app.reserve_onboarding_number_claim(${businessId}::uuid, ${userId}::uuid, '+15550100000', '{}'::jsonb, ${randomUUID()}, ${randomUUID()})`);
       await tx.execute(sql`reset session authorization`);
@@ -210,7 +210,7 @@ describe.skipIf(!testUrl)("the onboarding rebuild against dedicated PostgreSQL r
     await rollbackTest(async (tx) => {
       const { businessId } = await workspace(tx, "verify_phone", { defaultLocale: "en", defaultLocaleGuessed: true });
       const { name } = await business(tx, businessId);
-      expect(await asRole(tx, "lobbystack_worker", async () => {
+      expect(await asRole(tx, "callcenter_worker", async () => {
         await tx.execute(sql`select set_config('app.business_id', ${businessId}, true), set_config('app.actor_type', 'worker', true)`);
         return await applySiteLanguageInTransaction(tx, { businessId, locale: "fr" });
       })).toBe(true);

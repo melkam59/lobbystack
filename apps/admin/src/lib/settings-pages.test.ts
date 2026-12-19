@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 
 import { localeResources } from "./i18n-resources";
 import { ACCOUNT_PAGES, BUSINESS_PAGES, businessLandingPage, settingsLandingPage, visibleSettingsPages, WORKSPACE_PAGES } from "./settings-pages";

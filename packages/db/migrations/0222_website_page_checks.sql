@@ -39,5 +39,5 @@ CREATE POLICY website_refresh_budgets_worker ON public.website_refresh_budgets
   USING (app.current_actor_type() = 'worker')
   WITH CHECK (app.current_actor_type() = 'worker');
 
-GRANT SELECT, INSERT, UPDATE ON public.website_refresh_budgets TO lobbystack_worker;
-GRANT SELECT ON public.website_refresh_budgets TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE ON public.website_refresh_budgets TO callcenter_worker;
+GRANT SELECT ON public.website_refresh_budgets TO callcenter_readonly;

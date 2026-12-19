@@ -85,11 +85,11 @@ CREATE POLICY business_number_charges_worker_update ON public.business_number_ch
   USING (app.current_actor_type() = 'worker')
   WITH CHECK (app.current_actor_type() = 'worker');
 
-GRANT SELECT ON public.business_number_charges TO lobbystack_app;
-GRANT SELECT ON public.business_number_charges TO lobbystack_worker;
+GRANT SELECT ON public.business_number_charges TO callcenter_app;
+GRANT SELECT ON public.business_number_charges TO callcenter_worker;
 -- Settling a month moves only its counts, never the number or its price.
-GRANT UPDATE (months_settled, months_charged, updated_at) ON public.business_number_charges TO lobbystack_worker;
-GRANT SELECT ON public.business_number_charges TO lobbystack_readonly;
+GRANT UPDATE (months_settled, months_charged, updated_at) ON public.business_number_charges TO callcenter_worker;
+GRANT SELECT ON public.business_number_charges TO callcenter_readonly;
 
 -- The numbers a direct business's plan includes before extra ones cost more,
 -- or null when its plan sells none: a plan with no number limit, Free, or a
@@ -164,7 +164,7 @@ CREATE OR REPLACE FUNCTION app.reserve_extra_number_claim(target_business_id uui
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE claim_id uuid; business_row public.businesses%ROWTYPE; included integer; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   SELECT id INTO claim_id FROM public.onboarding_number_claim_events WHERE business_id = target_business_id AND idempotency_key = request_key;
@@ -197,14 +197,14 @@ BEGIN
   RETURN claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer) TO callcenter_app;
 
 -- 0159's replacement, for the number the operator picked. Everything else is as 0159 defined it.
 CREATE OR REPLACE FUNCTION app.reserve_replacement_number_claim(target_business_id uuid, target_user_id uuid, target_e164 text, selection jsonb, token_hash text, request_key text, target_number_id uuid)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE claim_id uuid; claim_reserved_at timestamptz; old_number_id uuid; old_number_e164 text; business_row public.businesses%ROWTYPE; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   SELECT id INTO claim_id FROM public.onboarding_number_claim_events WHERE business_id = target_business_id AND idempotency_key = request_key;
@@ -228,7 +228,7 @@ BEGIN
   RETURN claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_replacement_number_claim(uuid,uuid,text,jsonb,text,text,uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_replacement_number_claim(uuid,uuid,text,jsonb,text,text,uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_replacement_number_claim(uuid,uuid,text,jsonb,text,text,uuid) TO callcenter_app;
 
 -- The months of extra numbers that are due, oldest first, as
 -- app.due_partner_number_charges lists a partner's. A month is charged while
@@ -264,4 +264,4 @@ AS $$
   LIMIT GREATEST(max_rows, 0)
 $$;
 REVOKE ALL ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) TO callcenter_worker;

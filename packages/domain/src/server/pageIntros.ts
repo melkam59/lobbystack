@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import { userPageIntros, withBusinessTransaction } from "@lobbystack/db";
-import { isPageIntroKey, type PageIntroKey } from "@lobbystack/shared";
+import { userPageIntros, withBusinessTransaction } from "@callcenter/db";
+import { isPageIntroKey, type PageIntroKey } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 

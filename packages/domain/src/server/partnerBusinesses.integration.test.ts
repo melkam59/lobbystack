@@ -2,8 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { affiliateAttributions, affiliateProfiles, auditLogs, billingAccounts, businesses, businessInvitations, businessMemberships, createDatabaseClient, numberTrials, numberWaitlist, outboxMessages, phoneNumbers, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { billedOutsideEntitlement, type PartnerAccessLevel } from "@lobbystack/shared";
+import { affiliateAttributions, affiliateProfiles, auditLogs, billingAccounts, businesses, businessInvitations, businessMemberships, createDatabaseClient, numberTrials, numberWaitlist, outboxMessages, phoneNumbers, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { billedOutsideEntitlement, type PartnerAccessLevel } from "@callcenter/shared";
 
 import { attributeBusiness } from "./affiliates";
 import { createBillingCheckoutRequestInTransaction, setOverageSpendingCap } from "./billing";
@@ -24,14 +24,14 @@ import { acceptInvitation, createBusiness, listUserBusinesses, readActiveBusines
 import { readVoiceSecondsLeftInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner business integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -76,7 +76,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -86,7 +86,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -96,12 +96,12 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
  * switches it rather than the current role.
  */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -110,12 +110,12 @@ async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Prom
  * functions trust session_user, so this switches it rather than the role.
  */
 async function asAppSession<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_app`);
+  await tx.execute(sql`set local session authorization callcenter_app`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -325,7 +325,7 @@ describe.skipIf(!client)("access levels", () => {
       const checkout = (businessId: string) => withBusinessTransaction(context.db, { userId: owner!.userId, businessId, actorType: "operator" }, async (inner) => await createBillingCheckoutRequestInTransaction(inner, { userId: owner!.userId, businessId, target: "starter", billingInterval: "monthly" }));
       await expect(checkout(full)).rejects.toMatchObject(outside);
       await expect(checkout(direct)).resolves.toEqual(expect.any(String));
-      await expect(createWebhookEndpoint(context, { businessId: full, manager: { kind: "operator", userId: owner!.userId }, url: "https://hooks.example.com/lobbystack", events: ["call.completed"] })).rejects.toMatchObject(outside);
+      await expect(createWebhookEndpoint(context, { businessId: full, manager: { kind: "operator", userId: owner!.userId }, url: "https://hooks.example.com/callcenter", events: ["call.completed"] })).rejects.toMatchObject(outside);
       await expect(setOverageSpendingCap(context, { userId: owner!.userId, businessId: full, capCents: 5_000 })).rejects.toMatchObject(outside);
       // MCP's consent screen offers only direct businesses.
       expect((await listGrantableBusinesses(context.db, owner!.userId)).map((business) => business.businessId)).toEqual([direct]);
@@ -368,7 +368,7 @@ describe.skipIf(!client)("claim links", () => {
       const acme = await partner(tx, "Acme Reception");
       const [owner, claimant] = await people(tx, 2);
       const businessId = await ownedPartnerBusiness(tx, { actor: acme.ownerActor, owner: owner!, name: "Harbor Dental" });
-      const caller: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: owner!.userId, actor: "platform_key" };
+      const caller: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: owner!.userId, actor: "platform_key" };
       await expect(asWorker(tx, () => createClaimLinkForApi(acme.context, caller, { email: claimant!.email }, { userId: owner!.userId }))).rejects.toMatchObject({ status: 409, code: "conflict", message: "You can't claim a partner's business. Its partner can release it to its owner." });
 
       // A claim link made some other way still hands nothing over.
@@ -382,7 +382,7 @@ describe.skipIf(!client)("claim links", () => {
 });
 
 describe.skipIf(!client)("billing a partner's business", () => {
-  it("bills it outside LobbyStack with no usage limit, and gives it a live entitlement in SQL too", async () => {
+  it("bills it outside Digital Construct Call Center with no usage limit, and gives it a live entitlement in SQL too", async () => {
     await rollbackTest(async (tx) => {
       const acme = await partner(tx, "Acme Reception");
       const [owner] = await people(tx, 1);

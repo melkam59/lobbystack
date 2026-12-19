@@ -1,4 +1,4 @@
-import { selfHostedSupportCatalog } from "@lobbystack/shared"
+import { selfHostedSupportCatalog } from "@callcenter/shared"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
@@ -38,10 +38,10 @@ describe("self-hosted pricing page", () => {
     expect(links).toContain(selfHostedSupportCatalog.business.premium.checkoutUrls.annual)
     expect(links).toContain(selfHostedSupportCatalog.business.enterprise.checkoutUrls.annual)
     expect(links).not.toContain(selfHostedSupportCatalog.business.premium.checkoutUrls.monthly)
-    expect(links.some((href) => href.startsWith("https://docs.lobbystack.com/") && href.endsWith("self-hosting/overview"))).toBe(true)
+    expect(links.some((href) => href.startsWith("https://docs.callcenter.srv1912542.hstgr.cloud/") && href.endsWith("self-hosting/overview"))).toBe(true)
     expect(links).toContain(`${prefix(locale)}/pricing/`)
     expect(links).toContain(`${prefix(locale)}/white-label/#self-hosted-tiers`)
-    expect(links).toContain("mailto:support@lobbystack.com?subject=Self-hosted%20support")
+    expect(links).toContain("mailto:support@callcenter.srv1912542.hstgr.cloud?subject=Self-hosted%20support")
   })
 
   it("shows each plan's price per business, the free edition and the hidden comparison", () => {
@@ -90,7 +90,7 @@ describe("self-hosted pricing page", () => {
   it.each(SUPPORTED_LOCALES)("publishes %s metadata with its FAQ as structured data", (locale) => {
     const seo = selfHostedPricingPageSeo(locale)
     expect(seo.canonicalPath).toBe(`${prefix(locale)}/pricing/self-hosted/`)
-    expect(seo.title).toContain("LobbyStack")
+    expect(seo.title).toContain("Digital Construct")
     expect(seo.description?.length).toBeLessThanOrEqual(160)
     const faqPage = seo.jsonLd?.find((item) => item["@type"] === "FAQPage")
     expect(faqPage?.mainEntity).toHaveLength(getSelfHostedPricingFaqs(locale).length)

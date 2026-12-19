@@ -25,9 +25,9 @@ import { SectionTitle } from "@/marketing/components/system/SectionTitle"
 import { SplitCard } from "@/marketing/components/system/SplitCard"
 import { cn } from "@/marketing/lib/utils"
 
-const overviewUrl = "https://docs.lobbystack.com/self-hosting/overview"
-const composeUrl = "https://docs.lobbystack.com/self-hosting/docker-compose"
-const railwayUrl = "https://railway.com/deploy/lobbystack"
+const overviewUrl = "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview"
+const composeUrl = "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/docker-compose"
+const railwayUrl = "https://railway.com/deploy/callcenter"
 
 /** A short list under a split card's body. */
 function Points({ points }: { points: string[] }) {

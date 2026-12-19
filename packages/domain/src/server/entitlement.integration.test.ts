@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, billingUsageEvents, businesses, createDatabaseClient, onboardingPhoneVerifications, phoneNumbers, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { hasLiveEntitlement, type Entitlement } from "@lobbystack/shared";
+import { billingAccounts, billingUsageEvents, businesses, createDatabaseClient, onboardingPhoneVerifications, phoneNumbers, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { hasLiveEntitlement, type Entitlement } from "@callcenter/shared";
 
 import { getWebVoiceBillingAllowance, getWidgetChatAllowance, reserveTextReplyUsageInTransaction, reserveWebVoiceUsageInTransaction, reserveWidgetChatUsageInTransaction } from "./billing";
 import { loadEntitlement } from "./entitlement";
@@ -11,14 +11,14 @@ import { createBusiness } from "./tenancy";
 import { getVoiceSecondsLeftInTransaction, periodKeyFor, reserveUsageInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const claimTokenSecret = "entitlement-test-secret";
@@ -36,7 +36,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 // Security-definer functions trust session_user, so switch it rather than the current role.
-async function as<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker", run: (db: Database) => Promise<T>): Promise<T> {
+async function as<T>(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker", run: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local session authorization ${role}`));
   try {
     return await run(tx as unknown as Database);
@@ -47,7 +47,7 @@ async function as<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbysta
 
 /** Runs one step as the worker inside a savepoint, so a refusal leaves the test's transaction usable. */
 async function asWorker<T>(tx: DatabaseTransaction, businessId: string, run: (inner: DatabaseTransaction) => Promise<T>): Promise<T> {
-  return await as(tx, "lobbystack_worker", async (db) => await withBusinessTransaction(db, { businessId, actorType: "worker" }, run));
+  return await as(tx, "callcenter_worker", async (db) => await withBusinessTransaction(db, { businessId, actorType: "worker" }, run));
 }
 
 /** A random Toronto number, so tests running at once never share one. */
@@ -70,7 +70,7 @@ async function numberStepBusiness(tx: DatabaseTransaction, input: { withNumber?:
   const userId = randomUUID();
   const phone = testNumber();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Owner", phone, phoneVerifiedAt: new Date(), emailVerified: true });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Entitlement ${randomUUID()}`, timezone: "America/Toronto", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: input.withNumber ? "complete" : "phone_number" }).where(eq(businesses.id, businessId));
@@ -142,7 +142,7 @@ describe.skipIf(!testUrl)("direct plan entitlements against dedicated PostgreSQL
       await setPlan(tx, businessId, plan);
       // The worker meters usage and the dashboard reads billing as the operator, each through row-level security.
       expect(await asWorker(tx, businessId, async (inner) => await loadEntitlement(inner, businessId))).toEqual(expected);
-      expect(await as(tx, "lobbystack_app", async (db) => await withBusinessTransaction(db, { userId, businessId, actorType: "operator" }, async (inner) => await loadEntitlement(inner, businessId)))).toEqual(expected);
+      expect(await as(tx, "callcenter_app", async (db) => await withBusinessTransaction(db, { userId, businessId, actorType: "operator" }, async (inner) => await loadEntitlement(inner, businessId)))).toEqual(expected);
       expect(hasLiveEntitlement(plan.account)).toBe(expected.live);
       const [row] = (await tx.execute<{ live: boolean }>(sql`select app.has_live_entitlement(${businessId}::uuid) as live`)).rows;
       expect(row?.live).toBe(expected.live);
@@ -197,33 +197,33 @@ describe.skipIf(!testUrl)("number rules per direct plan against dedicated Postgr
     await rollbackTest(async (tx) => {
       const owner = await numberStepBusiness(tx);
       await setPlan(tx, owner.businessId, plan);
-      const search = await as(tx, "lobbystack_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, claimTokenSecret }, inventory));
+      const search = await as(tx, "callcenter_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, claimTokenSecret }, inventory));
       expect(search.trial).toBe(trialOffered);
     });
     // A dedicated number picked on Starter, claimed once the business is on this plan.
     await rollbackTest(async (tx) => {
       const owner = await numberStepBusiness(tx);
       await setPlan(tx, owner.businessId, starterPlan);
-      const { numbers } = await as(tx, "lobbystack_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, claimTokenSecret }, inventory));
+      const { numbers } = await as(tx, "callcenter_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, claimTokenSecret }, inventory));
       await setPlan(tx, owner.businessId, plan);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveOnboardingNumberClaim({ db }, { ...owner, claimToken: numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe(dedicated);
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveOnboardingNumberClaim({ db }, { ...owner, claimToken: numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe(dedicated);
     });
     // A trial number picked on Free, claimed once the business is on this plan.
     await rollbackTest(async (tx) => {
       const owner = await numberStepBusiness(tx);
-      const { numbers } = await as(tx, "lobbystack_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, claimTokenSecret }, inventory));
+      const { numbers } = await as(tx, "callcenter_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, claimTokenSecret }, inventory));
       await setPlan(tx, owner.businessId, plan);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveOnboardingNumberClaim({ db }, { ...owner, claimToken: numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe(trial);
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveOnboardingNumberClaim({ db }, { ...owner, claimToken: numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe(trial);
     });
     // A replacement for the business's number: searching needs the plan, and so does claiming.
     await rollbackTest(async (tx) => {
       const owner = await numberStepBusiness(tx, { withNumber: true });
       await setPlan(tx, owner.businessId, plan);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory)))).toBe(dedicated);
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory)))).toBe(dedicated);
       await setPlan(tx, owner.businessId, starterPlan);
-      const { numbers } = await as(tx, "lobbystack_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory));
+      const { numbers } = await as(tx, "callcenter_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory));
       await setPlan(tx, owner.businessId, plan);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveReplacementNumberClaim({ db }, { ...owner, claimToken: numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe(dedicated);
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveReplacementNumberClaim({ db }, { ...owner, claimToken: numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe(dedicated);
     });
   });
 
@@ -269,7 +269,7 @@ describe.skipIf(!testUrl)("usage limits per direct plan against dedicated Postgr
         expect(await reserveWidgetChatUsageInTransaction(inner, { businessId, conversationId: randomUUID() })).toEqual({ allowed: true, errorCode: null, plan: "free_cloud" });
         expect(await reserveWidgetChatUsageInTransaction(inner, { businessId, conversationId: randomUUID() })).toEqual({ allowed: false, errorCode: "chat_ai_limit_reached", plan: "free_cloud" });
       });
-      await as(tx, "lobbystack_worker", async (db) => expect(await getWidgetChatAllowance({ db }, { businessId })).toEqual({ allowed: false, errorCode: "chat_ai_limit_reached", plan: "free_cloud" }));
+      await as(tx, "callcenter_worker", async (db) => expect(await getWidgetChatAllowance({ db }, { businessId })).toEqual({ allowed: false, errorCode: "chat_ai_limit_reached", plan: "free_cloud" }));
     });
   });
 
@@ -335,7 +335,7 @@ describe.skipIf(!testUrl)("usage limits per direct plan against dedicated Postgr
           expect(await reserveUsageInTransaction(inner, { businessId, usageKind: "alert_sms_segments", sourceKey: `sms:${randomUUID()}`, quantity: 1_000 })).toMatchObject({ allowed: true, syncNeeded: false, plan });
           expect(await reserveWebVoiceUsageInTransaction(inner, { businessId, callId: callIds[businessId]! })).toEqual({ allowed: true, errorCode: null, maxDurationMs: 600_000, plan });
         });
-        await as(tx, "lobbystack_worker", async (db) => expect(await getWebVoiceBillingAllowance({ db }, { businessId })).toEqual({ allowed: true, errorCode: null, maxDurationMs: 600_000, plan }));
+        await as(tx, "callcenter_worker", async (db) => expect(await getWebVoiceBillingAllowance({ db }, { businessId })).toEqual({ allowed: true, errorCode: null, maxDurationMs: 600_000, plan }));
       }
       const browserCall = async (businessId: string) => await tx.select({ quantity: billingUsageEvents.quantity, syncStatus: billingUsageEvents.syncStatus }).from(billingUsageEvents).where(and(eq(billingUsageEvents.businessId, businessId), eq(billingUsageEvents.sourceKey, `voice:${callIds[businessId]}`)));
       expect(await browserCall(enterpriseBusiness)).toEqual([{ quantity: 600, syncStatus: "skipped" }]);

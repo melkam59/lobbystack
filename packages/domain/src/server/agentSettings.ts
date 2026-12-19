@@ -1,7 +1,7 @@
 
 import { and, eq, isNull } from "drizzle-orm";
 
-import { agents, businesses, phoneNumbers, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, businesses, phoneNumbers, type DatabaseTransaction } from "@callcenter/db";
 import {
   appointmentChangeVerificationModes,
   bookingModes,
@@ -26,7 +26,7 @@ import {
   type RuntimeLocale,
   type StaffFirstMode,
   type TransferPolicy,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { enqueueAgentSnapshotRefresh } from "./agentSnapshot";
 import { requestBusinessProfileRegenerateInTransaction, withBusinessProfile, type BusinessProfile } from "./businessProfile";

@@ -1,7 +1,7 @@
 import { and, asc, count, desc, eq, inArray, isNull, ne, notInArray, sql } from "drizzle-orm";
 
-import { agentKnowledgeExclusions, agentRules, agents, conversations, inOrder, instagramAccounts, knowledgeDocuments, knowledgeSnippets, phoneNumbers, storageObjects, widgetKeys, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { billingErrorCodes, defaultAppointmentChangePolicy, type Entitlement } from "@lobbystack/shared";
+import { agentKnowledgeExclusions, agentRules, agents, conversations, inOrder, instagramAccounts, knowledgeDocuments, knowledgeSnippets, phoneNumbers, storageObjects, widgetKeys, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { billingErrorCodes, defaultAppointmentChangePolicy, type Entitlement } from "@callcenter/shared";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { enqueueAgentSnapshotRefresh } from "./agentSnapshot";

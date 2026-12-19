@@ -1,14 +1,14 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-import { WIDGET_APPEARANCE_GLOBAL } from "@lobbystack/shared";
+import { WIDGET_APPEARANCE_GLOBAL } from "@callcenter/shared";
 
 import { loadWidgetAppearance, requestIpHash } from "@/lib/widget-keys";
 import { enforceWidgetLoaderRateLimits } from "@/lib/widget-policy";
 
 export const runtime = "nodejs";
 
-const STUB = "/* LobbyStack widget loader is unavailable. Run `pnpm --filter @lobbystack/embed build`. */";
+const STUB = "/* Digital Construct Call Center widget loader is unavailable. Run `pnpm --filter @callcenter/embed build`. */";
 const EMBED_FILE = path.join(process.cwd(), "public", "embed", "embed.js");
 // Every widget key is "wk_live_" and 24 random bytes in base64url (insertWidgetKeyInTransaction in packages/domain). Anything else is not a key.
 const WIDGET_KEY_PATTERN = /^wk_live_[A-Za-z0-9_-]{32}$/;

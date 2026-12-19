@@ -19,8 +19,8 @@ function renderOn(branding: BrandingSnapshot) {
 }
 
 it("links the host's demo page back to the host's site and offers its free trial", () => {
-  renderOn({ appName: "LobbyStack", logoUrl: null, final: true });
-  expect(screen.getByRole("link", { name: "LobbyStack" }).getAttribute("href")).toMatch(/^https:\/\/lobbystack\.com\/?$/);
+  renderOn({ appName: "Digital Construct Call Center", logoUrl: null, final: true });
+  expect(screen.getByRole("link", { name: "Digital Construct Call Center" }).getAttribute("href")).toMatch(/^https:\/\/callcenter\.com\/?$/);
   expect(screen.getByRole("link", { name: "Try for free" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Log in" }).getAttribute("href")).toBe("/en/login");
 });

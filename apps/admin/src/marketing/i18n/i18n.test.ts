@@ -62,8 +62,8 @@ describe("landing i18n route helpers", () => {
       "/fr/pricing/?interval=year#plans"
     )
     expect(localizeHref("fr", "/cookie-policy/")).toBe("/fr/cookie-policy/")
-    expect(localizeHref("fr", "https://docs.lobbystack.com/introduction")).toBe(
-      "https://docs.lobbystack.com/introduction"
+    expect(localizeHref("fr", "https://docs.callcenter.srv1912542.hstgr.cloud/introduction")).toBe(
+      "https://docs.callcenter.srv1912542.hstgr.cloud/introduction"
     )
     expect(localizeHref("fr", "/openapi.json")).toBe("/openapi.json")
     expect(localizeHref("fr", "/.well-known/api-catalog")).toBe(
@@ -73,11 +73,11 @@ describe("landing i18n route helpers", () => {
 
   it("generates hreflang alternates from the unprefixed canonical path", () => {
     const alternates = (path: string) => [
-      { hrefLang: "en", href: `https://lobbystack.com${path}` },
-      { hrefLang: "fr", href: `https://lobbystack.com/fr${path}` },
-      { hrefLang: "es", href: `https://lobbystack.com/es${path}` },
-      { hrefLang: "sr-Latn", href: `https://lobbystack.com/sr${path}` },
-      { hrefLang: "x-default", href: `https://lobbystack.com${path}` },
+      { hrefLang: "en", href: `https://callcenter.srv1912542.hstgr.cloud${path}` },
+      { hrefLang: "fr", href: `https://callcenter.srv1912542.hstgr.cloud/fr${path}` },
+      { hrefLang: "es", href: `https://callcenter.srv1912542.hstgr.cloud/es${path}` },
+      { hrefLang: "sr-Latn", href: `https://callcenter.srv1912542.hstgr.cloud/sr${path}` },
+      { hrefLang: "x-default", href: `https://callcenter.srv1912542.hstgr.cloud${path}` },
     ]
 
     expect(alternateLocaleLinks("/fr/pricing/")).toEqual(alternates("/pricing/"))

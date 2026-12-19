@@ -1,6 +1,6 @@
 # Configure transactional email
 
-LobbyStack sends authentication and operational email through the worker's SMTP provider. The current flows include verification, password reset, email changes, notifications, and feedback delivery.
+Digital Construct Call Center sends authentication and operational email through the worker's SMTP provider. The current flows include verification, password reset, email changes, notifications, and feedback delivery.
 
 ## Configure the environment
 

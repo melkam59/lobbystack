@@ -4,7 +4,7 @@ Partners reach their dashboards on a subdomain of the partner base domain, such 
 
 ## On the cloud
 
-Cloudflare carries every partner hostname to the Dokploy server in [Deploy LobbyStack on Dokploy](dokploy.md). Subdomains of `receptionistportal.com` arrive through a wildcard record, and partners' own domains through Cloudflare for SaaS. Traefik sends each hostname it has no other route for to the production admin, which answers the hostname with its partner's brand, or with a 404 when it belongs to no partner.
+Cloudflare carries every partner hostname to the Dokploy server in [Deploy Digital Construct Call Center on Dokploy](dokploy.md). Subdomains of `receptionistportal.com` arrive through a wildcard record, and partners' own domains through Cloudflare for SaaS. Traefik sends each hostname it has no other route for to the production admin, which answers the hostname with its partner's brand, or with a 404 when it belongs to no partner.
 
 ### Set up the partner base domain
 
@@ -58,14 +58,14 @@ http:
     partner-hosts:
       loadBalancer:
         servers:
-          - url: http://lobbystack-admin-8oaiya:3000
+          - url: http://callcenter-admin-8oaiya:3000
 ```
 
-The URL names the production admin's app name from [Services](dokploy.md#services). Traefik watches the directory and loads the file without a restart. Priority 1 ranks this route below every route Dokploy writes, so `app.lobbystack.com`, `staging.lobbystack.com` and the Dokploy panel keep theirs. With **Full**, Cloudflare sends a visitor's plain HTTP request to port 80, where the second router moves it to HTTPS.
+The URL names the production admin's app name from [Services](dokploy.md#services). Traefik watches the directory and loads the file without a restart. Priority 1 ranks this route below every route Dokploy writes, so `app.callcenter.srv1912542.hstgr.cloud`, `staging.callcenter.srv1912542.hstgr.cloud` and the Dokploy panel keep theirs. With **Full**, Cloudflare sends a visitor's plain HTTP request to port 80, where the second router moves it to HTTPS.
 
 ### Let people at partners' businesses sign up
 
-Sign-up asks for a Turnstile challenge, and the `lobbystack-signup` widget renders only on the hostnames it lists. A listed domain covers its subdomains, so add `receptionistportal.com` to the widget's hostnames to cover every partner subdomain.
+Sign-up asks for a Turnstile challenge, and the `callcenter-signup` widget renders only on the hostnames it lists. A listed domain covers its subdomains, so add `receptionistportal.com` to the widget's hostnames to cover every partner subdomain.
 
 Invitations and every other email link go to the partner's subdomain, even after the partner connects its own domain, so invited people sign up there. A partner's own domain still serves sign-in. To let people sign up on it too, add it to the widget's hostnames once it goes live. A widget on Cloudflare's Free plan lists up to 10 hostnames, and an Enterprise widget up to 200.
 

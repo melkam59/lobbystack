@@ -1,0 +1,12 @@
+{
+  "name": "callcenter",
+  "description": "Install, run and troubleshoot a self-hosted Digital Construct Call Center with Docker and an OpenAI API key, then add a phone number",
+  "author": {
+    "name": "Digital Construct Call Center",
+    "url": "https://callcenter.srv1912542.hstgr.cloud"
+  },
+  "homepage": "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/quickstart",
+  "repository": "https://github.com/melkam59/callcenter",
+  "license": "MIT",
+  "keywords": ["callcenter", "self-hosting", "docker", "ai-receptionist", "voice-agent"]
+}

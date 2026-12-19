@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 
-import { STRIPE_ACCOUNT_COUNTRIES, intlLocale, isStripeAccountCountry, type PartnerStripeStatus } from "@lobbystack/shared";
+import { STRIPE_ACCOUNT_COUNTRIES, intlLocale, isStripeAccountCountry, type PartnerStripeStatus } from "@callcenter/shared";
 import { PageHeader } from "@/components/page-header";
 import { refreshPartnerSetup } from "@/components/partner-setup-guide";
 import { useConsolePartner } from "@/components/partner-shell";

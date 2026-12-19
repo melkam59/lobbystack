@@ -1,6 +1,6 @@
-import type { AuthzRole } from "@lobbystack/contracts";
-import type { DatabaseTransaction } from "@lobbystack/db";
-import type { BusinessAccess, Capability, DomainContext } from "@lobbystack/domain";
+import type { AuthzRole } from "@callcenter/contracts";
+import type { DatabaseTransaction } from "@callcenter/db";
+import type { BusinessAccess, Capability, DomainContext } from "@callcenter/domain";
 
 import { asApiResponse, jsonError } from "./api-helpers";
 import type { OperatorRequest, RouteOptions, SignedInRequest } from "./operator-request";

@@ -32,7 +32,7 @@ AS $$
   WHERE link.group_id = p_group_id
     AND business.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_worker can execute this, so read the setting.
+    -- would read 'none'; only callcenter_worker can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'worker'
     -- Keyset paging on the millisecond value, as the API's cursors carry it.
     AND (p_before_created IS NULL OR (date_trunc('milliseconds', business.created_at), business.id) < (p_before_created, p_before_id))
@@ -42,7 +42,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_platform_key_businesses(text, timestamptz, uuid, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_platform_key_businesses(text, timestamptz, uuid, integer) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.list_platform_key_businesses(text, timestamptz, uuid, integer) TO callcenter_worker;
 
 -- Accepting a claim link still removes the links that let a group's platform
 -- keys reach the business. Only the table's name changes from migration 0117.
@@ -59,7 +59,7 @@ BEGIN
   UPDATE public.users SET active_business_id = NULL, updated_at = now() WHERE id = p_sender_user_id AND active_business_id = p_business_id;
 END $$;
 REVOKE ALL ON FUNCTION app.finish_business_handover(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.finish_business_handover(uuid, uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.finish_business_handover(uuid, uuid) TO callcenter_app;
 
 -- A release runs this migration before it deploys the worker and the admin,
 -- and a rollback can put the previous admin back on this schema. That admin
@@ -74,8 +74,8 @@ CREATE VIEW public.platform_partner_businesses WITH (security_invoker = true) AS
   SELECT business_id, group_id AS partner_id, created_by_platform_key_id, created_at
   FROM public.platform_key_businesses;
 REVOKE ALL ON public.platform_partner_businesses FROM PUBLIC;
-GRANT SELECT ON public.platform_partner_businesses TO lobbystack_app, lobbystack_readonly;
-GRANT SELECT, INSERT, DELETE ON public.platform_partner_businesses TO lobbystack_worker;
+GRANT SELECT ON public.platform_partner_businesses TO callcenter_app, callcenter_readonly;
+GRANT SELECT, INSERT, DELETE ON public.platform_partner_businesses TO callcenter_worker;
 
 CREATE FUNCTION app.list_platform_partner_businesses(p_partner_id text, p_before_created timestamptz, p_before_id uuid, p_limit integer)
 RETURNS TABLE (business_id uuid, name text, timezone varchar, default_locale varchar, website_url text, onboarding_stage varchar, created_at timestamptz)
@@ -86,4 +86,4 @@ AS $$
   SELECT * FROM app.list_platform_key_businesses(p_partner_id, p_before_created, p_before_id, p_limit)
 $$;
 REVOKE ALL ON FUNCTION app.list_platform_partner_businesses(text, timestamptz, uuid, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_platform_partner_businesses(text, timestamptz, uuid, integer) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.list_platform_partner_businesses(text, timestamptz, uuid, integer) TO callcenter_worker;

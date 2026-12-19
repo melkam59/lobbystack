@@ -1,5 +1,5 @@
 {
-  "name": "@lobbystack/db",
+  "name": "@callcenter/db",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -25,8 +25,8 @@
     "db:backfill-agent-links": "tsx src/cli.ts backfill-agent-links"
   },
   "dependencies": {
-    "@lobbystack/contracts": "workspace:*",
-    "@lobbystack/telemetry": "workspace:*",
+    "@callcenter/contracts": "workspace:*",
+    "@callcenter/telemetry": "workspace:*",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",

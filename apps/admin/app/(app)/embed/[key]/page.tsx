@@ -1,4 +1,4 @@
-import { normalizeInterfaceLocale, WIDGET_COLOR_PATTERN } from "@lobbystack/shared";
+import { normalizeInterfaceLocale, WIDGET_COLOR_PATTERN } from "@callcenter/shared";
 
 import { WidgetChatClient } from "@/components/widget/widget-chat-client";
 

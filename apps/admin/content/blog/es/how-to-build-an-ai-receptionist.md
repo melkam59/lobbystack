@@ -4,7 +4,7 @@ seoTitle: "Crear una recepcionista virtual con la voz de ChatGPT"
 description: "Cómo crear una recepcionista virtual con IA sobre GPT-Live, el modelo de ChatGPT Voice: voces de la API, telefonía, plataformas, código abierto y costos."
 pubDate: 2026-10-16T09:00:00-04:00
 updatedDate: 2026-10-16T09:00:00-04:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/how-to-build-an-ai-receptionist-hero.webp"
@@ -60,13 +60,13 @@ Para las llamadas telefónicas, usted escribe:
 
 La [página del modelo GPT-Live-1](https://developers.openai.com/api/docs/models/gpt-live-1) fija el precio de las sesiones de voz en $0.05 por minuto, cobrado por segundo. El modelo del servidor y sus herramientas cuestan aparte, a sus tarifas normales. El nivel gratuito de la API no tiene acceso a GPT-Live, y el nivel Build permite 50 llamadas simultáneas.
 
-Este camino le da control total, y ninguna plataforma se queda con parte del precio por minuto. También le deja cada caso límite. Un ejemplo de nuestros registros: GPT-Live espera a que quien llama hable primero, así que iniciamos cada llamada con una orden de saludo. Del 3 al 8 de octubre de 2026, saludó a partir de esa orden en 24 de 40 llamadas con audio conectado. Nuestras [notas del motor de voz](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md) explican los reintentos que agregamos para las demás.
+Este camino le da control total, y ninguna plataforma se queda con parte del precio por minuto. También le deja cada caso límite. Un ejemplo de nuestros registros: GPT-Live espera a que quien llama hable primero, así que iniciamos cada llamada con una orden de saludo. Del 3 al 8 de octubre de 2026, saludó a partir de esa orden en 24 de 40 llamadas con audio conectado. Nuestras [notas del motor de voz](https://github.com/melkam59/callcenter/blob/main/docs/voice/runtime.md) explican los reintentos que agregamos para las demás.
 
 ## Opción 2: conectar GPT-Live a un número de teléfono
 
 OpenAI no ofrece números de teléfono, así que necesita un operador. La [guía de telefonía de OpenAI](https://developers.openai.com/api/docs/guides/voice-sip) describe dos formas de conectarlo:
 
-- **SIP directo.** El operador envía el audio de la llamada directo a OpenAI por un trunk SIP, con señalización TLS y audio SRTP. Su servidor solo maneja webhooks, ajustes de sesión y herramientas. LobbyStack usa este camino con un trunk Twilio Elastic SIP. [Bandwidth](https://dev.bandwidth.com/docs/voice/integrations/openai/live/sip/) publica una guía para llamadas entrantes por SIP.
+- **SIP directo.** El operador envía el audio de la llamada directo a OpenAI por un trunk SIP, con señalización TLS y audio SRTP. Su servidor solo maneja webhooks, ajustes de sesión y herramientas. Digital Construct usa este camino con un trunk Twilio Elastic SIP. [Bandwidth](https://dev.bandwidth.com/docs/voice/integrations/openai/live/sip/) publica una guía para llamadas entrantes por SIP.
 - **Puente de audio en su servidor.** Su servidor lleva el audio entre el operador y GPT-Live por WebRTC o WebSocket. [Agent Connect de Twilio](https://www.twilio.com/en-us/blog/developers/twilio-openai-gpt-live-1-api-resources) incluye un `GPTLiveProvider` que conecta Twilio Media Streams con GPT-Live-1. [Telnyx](https://developers.telnyx.com/docs/voice/sip-trunking/gpt-live-configuration-guide) documenta las llamadas salientes con su Voice API.
 
 El SIP directo le pide menos código, porque OpenAI aloja el audio. Un puente le da el flujo de audio si quiere procesarlo usted; su servidor maneja entonces las dos conexiones y todo el ciclo de la llamada.
@@ -94,7 +94,7 @@ El código es suyo y evita las tarifas de plataforma. Le queda escribir la recep
 
 ## Opción 5: partir de una recepcionista virtual de código abierto
 
-Una recepcionista de código abierto trae lo que las opciones 1 a 4 le dejan a usted. [LobbyStack](/es/solutions/self-hosted-ai-receptionist/) atiende cada llamada, por teléfono o en el navegador, con `gpt-live-1`, y su agente ya tiene herramientas para:
+Una recepcionista de código abierto trae lo que las opciones 1 a 4 le dejan a usted. [Digital Construct](/es/solutions/self-hosted-ai-receptionist/) atiende cada llamada, por teléfono o en el navegador, con `gpt-live-1`, y su agente ya tiene herramientas para:
 
 - horarios, servicios y respuestas sacadas de su sitio web, sus PDF y sus preguntas frecuentes
 - buscar espacios y reservar en Google Calendar, Cal.com o Calendly, o tomar una solicitud de cita para su equipo
@@ -111,8 +111,8 @@ Cada llamada llega con transcripción, grabación y resumen en el panel. Contamo
 | Operador y GPT-Live | `gpt-live-1` | Herramientas, almacenamiento, panel | Tarifas del operador más OpenAI |
 | Vapi | `gpt-live-1` (beta) | Lógica de la recepcionista en su editor | Página de precios de Vapi |
 | LiveKit o Pipecat | `gpt-live-1` con un plugin | Herramientas, almacenamiento, panel, alojamiento | Alojamiento, OpenAI y operador |
-| LobbyStack autoalojado | `gpt-live-1`, `marin` | Cuentas de proveedores e instalación | Alojamiento, OpenAI y Twilio |
-| LobbyStack Cloud | `gpt-live-1`, `marin` | Los datos de su negocio | Plan Free con 30 minutos de voz al mes; $30 al mes por 150 minutos |
+| Digital Construct autoalojado | `gpt-live-1`, `marin` | Cuentas de proveedores e instalación | Alojamiento, OpenAI y Twilio |
+| Digital Construct Cloud | `gpt-live-1`, `marin` | Los datos de su negocio | Plan Free con 30 minutos de voz al mes; $30 al mes por 150 minutos |
 
 Precios revisados el 16 de octubre de 2026.
 
@@ -120,24 +120,24 @@ Precios revisados el 16 de octubre de 2026.
 
 Por el camino de la API, sume tres líneas. OpenAI cobra $0.05 por minuto de voz, así que una llamada de 3 minutos cuesta $0.15 antes de todo lo demás. El modelo del servidor que responde las solicitudes delegadas cuesta aparte y depende del modelo elegido y de cuánto trabaja por llamada. El operador cobra el número y los minutos. La [guía de costos de OpenAI](https://developers.openai.com/api/docs/guides/voice-latency-cost) da la fórmula: segundos de voz entre 60, por la tarifa de voz, más los costos del servidor.
 
-Esa cuenta deja fuera el tiempo de ingeniería: alguien tiene que escribir las herramientas, probar llamadas y corregir las que salen mal. Una recepcionista alojada junta ese trabajo en un solo precio. El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos, luego $0.20 por minuto, y las llamadas de menos de 10 segundos y las de spam no cuentan. Nuestra [guía de costos de una recepcionista con IA](/es/blog/ai-receptionist-savings/) compara 17 proveedores.
+Esa cuenta deja fuera el tiempo de ingeniería: alguien tiene que escribir las herramientas, probar llamadas y corregir las que salen mal. Una recepcionista alojada junta ese trabajo en un solo precio. El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos, luego $0.20 por minuto, y las llamadas de menos de 10 segundos y las de spam no cuentan. Nuestra [guía de costos de una recepcionista con IA](/es/blog/ai-receptionist-savings/) compara 17 proveedores.
 
 ## ¿Se puede crear una recepcionista con IA gratis?
 
-No por la API: el nivel gratuito de OpenAI no incluye GPT-Live, y los operadores cobran los números y los minutos. El software libre ayuda: LobbyStack tiene licencia MIT, y alojarlo usted no cuesta nada más que sus servidores y las facturas de sus proveedores.
+No por la API: el nivel gratuito de OpenAI no incluye GPT-Live, y los operadores cobran los números y los minutos. El software libre ayuda: Digital Construct tiene licencia MIT, y alojarlo usted no cuesta nada más que sus servidores y las facturas de sus proveedores.
 
-Para probar sin pagar, el plan Free de LobbyStack le da 30 minutos de voz al mes sin tarjeta, y un número de teléfono gratis durante 14 días. Pasados los 14 días, el número deja de contestar si no cambia a un plan de pago, y usted sigue probando en el navegador. El plan en sí no vence.
+Para probar sin pagar, el plan Free de Digital Construct le da 30 minutos de voz al mes sin tarjeta, y un número de teléfono gratis durante 14 días. Pasados los 14 días, el número deja de contestar si no cambia a un plan de pago, y usted sigue probando en el navegador. El plan en sí no vence.
 
-## Por qué recomendamos LobbyStack
+## Por qué recomendamos Digital Construct
 
-Nosotros hacemos LobbyStack, así que lea esta parte sabiéndolo. Para una recepcionista con el sonido de ChatGPT, es la opción que le ahorra más trabajo:
+Nosotros hacemos Digital Construct, así que lea esta parte sabiéndolo. Para una recepcionista con el sonido de ChatGPT, es la opción que le ahorra más trabajo:
 
 - **Funciona con el modelo de ChatGPT Voice.** Cada llamada usa `gpt-live-1` con la voz predeterminada de OpenAI, `marin`. No usa una de las nueve voces de la aplicación ChatGPT, porque la API no las ofrece.
-- **La voz es una línea de código.** En su propia instalación, cambie `DEFAULT_VOICE` en [`packages/agent-core/src/live/session.ts`](https://github.com/lobbystack/lobbystack/blob/main/packages/agent-core/src/live/session.ts) por cualquier voz de GPT-Live. Las cuentas alojadas usan `marin`; el panel no tiene selector de voz por ahora.
-- **Es de código abierto con licencia MIT.** Lea la [licencia](https://github.com/lobbystack/lobbystack/blob/main/LICENSE), haga un fork del código, cambie las instrucciones o revéndalo.
-- **Se despliega con un botón en Railway.** La [plantilla de LobbyStack para Railway](https://railway.com/deploy/lobbystack) despliega el admin, el worker, un servicio de migración, PostgreSQL, Redis y un bucket de almacenamiento. Railway genera todos los secretos y las contraseñas de las bases de datos. Usted pega una clave de API de OpenAI y sus credenciales de Twilio.
+- **La voz es una línea de código.** En su propia instalación, cambie `DEFAULT_VOICE` en [`packages/agent-core/src/live/session.ts`](https://github.com/melkam59/callcenter/blob/main/packages/agent-core/src/live/session.ts) por cualquier voz de GPT-Live. Las cuentas alojadas usan `marin`; el panel no tiene selector de voz por ahora.
+- **Es de código abierto con licencia MIT.** Lea la [licencia](https://github.com/melkam59/callcenter/blob/main/LICENSE), haga un fork del código, cambie las instrucciones o revéndalo.
+- **Se despliega con un botón en Railway.** La [plantilla de Digital Construct para Railway](https://railway.com/deploy/callcenter) despliega el admin, el worker, un servicio de migración, PostgreSQL, Redis y un bucket de almacenamiento. Railway genera todos los secretos y las contraseñas de las bases de datos. Usted pega una clave de API de OpenAI y sus credenciales de Twilio.
 
-Las llamadas de prueba en el navegador funcionan en cuanto termina el despliegue. El correo, las llamadas telefónicas, la importación del sitio web y Google Calendar requieren más ajustes. Para el teléfono, eso significa un webhook de OpenAI, con su secreto en el admin, y un trunk Twilio Elastic SIP, con su identificador en el worker. La [guía de autoalojamiento](https://docs.lobbystack.com/es/self-hosting/overview) explica ambos pasos, y una [guía de Docker Compose](https://docs.lobbystack.com/es/self-hosting/docker-compose) cubre sus propios servidores.
+Las llamadas de prueba en el navegador funcionan en cuanto termina el despliegue. El correo, las llamadas telefónicas, la importación del sitio web y Google Calendar requieren más ajustes. Para el teléfono, eso significa un webhook de OpenAI, con su secreto en el admin, y un trunk Twilio Elastic SIP, con su identificador en el worker. La [guía de autoalojamiento](https://docs.callcenter.srv1912542.hstgr.cloud/es/self-hosting/overview) explica ambos pasos, y una [guía de Docker Compose](https://docs.callcenter.srv1912542.hstgr.cloud/es/self-hosting/docker-compose) cubre sus propios servidores.
 
 ## Preguntas sobre cómo crear una recepcionista con IA
 
@@ -145,18 +145,18 @@ Las llamadas de prueba en el navegador funcionan en cuanto termina el despliegue
 
 GPT-Live-1 es el modelo de voz predeterminado para los usuarios de pago de ChatGPT, y la API lo ofrece como `gpt-live-1`. Los usuarios gratuitos de ChatGPT tienen GPT-Live-1 mini.
 
-### ¿Puedo elegir otra voz en LobbyStack?
+### ¿Puedo elegir otra voz en Digital Construct?
 
 Sí, si lo aloja usted. Cambie `DEFAULT_VOICE` en `packages/agent-core/src/live/session.ts` por otra voz de GPT-Live, como `cedar` o una de las voces regionales. La tabla de OpenAI no tiene voces en español, así que pruebe varias con su saludo en español antes de elegir. OpenAI fija la voz para toda la sesión, así que el cambio se aplica a las llamadas nuevas.
 
 ### ¿Necesito Twilio?
 
-Para las llamadas telefónicas en LobbyStack, sí: las llamadas llegan a GPT-Live por un trunk Twilio Elastic SIP. Las llamadas en el navegador no necesitan operador. Si construye su propio sistema, Telnyx, Bandwidth y otros operadores SIP también sirven.
+Para las llamadas telefónicas en Digital Construct, sí: las llamadas llegan a GPT-Live por un trunk Twilio Elastic SIP. Las llamadas en el navegador no necesitan operador. Si construye su propio sistema, Telnyx, Bandwidth y otros operadores SIP también sirven.
 
 ### ¿Una recepcionista hecha así puede agendar citas?
 
-Solo si le da una herramienta de reservas. GPT-Live habla; su servidor revisa el calendario y guarda la cita. LobbyStack reserva en Google Calendar, Cal.com o Calendly, o toma solicitudes que su equipo confirma.
+Solo si le da una herramienta de reservas. GPT-Live habla; su servidor revisa el calendario y guarda la cita. Digital Construct reserva en Google Calendar, Cal.com o Calendly, o toma solicitudes que su equipo confirma.
 
 ## Escuche la voz antes de construir
 
-La prueba más rápida es una llamada. Pulse el botón de llamada de [nuestra página de inicio](/es/) y pregunte por LobbyStack. Para probarlo con su negocio, [cree una cuenta gratis](https://app.lobbystack.com/es/signup), o despliegue la [plantilla de Railway](https://railway.com/deploy/lobbystack) y alójelo usted. Vea los [precios](/es/pricing/) cuando quiera un número de teléfono.
+La prueba más rápida es una llamada. Pulse el botón de llamada de [nuestra página de inicio](/es/) y pregunte por Digital Construct. Para probarlo con su negocio, [cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup), o despliegue la [plantilla de Railway](https://railway.com/deploy/callcenter) y alójelo usted. Vea los [precios](/es/pricing/) cuando quiera un número de teléfono.

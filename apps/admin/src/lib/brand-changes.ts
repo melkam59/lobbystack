@@ -1,5 +1,5 @@
 import Redis from "ioredis";
-import { brandChangesChannel, encodeBrandChange, listenForBrandChanges, type BrandChangePublisher } from "@lobbystack/domain";
+import { brandChangesChannel, encodeBrandChange, listenForBrandChanges, type BrandChangePublisher } from "@callcenter/domain";
 
 import { reportServerError } from "./error-reporting";
 import { readyRedis } from "./redis";
@@ -35,7 +35,7 @@ export function listenForBrandChangesOnce(): void {
     protocol: 2,
     lazyConnect: true,
     maxRetriesPerRequest: null,
-    connectionName: `${process.env.REDIS_PREFIX ?? "lobbystack"}:admin-brands`,
+    connectionName: `${process.env.REDIS_PREFIX ?? "callcenter"}:admin-brands`,
   });
   subscriber.on("error", () => undefined);
   listenForBrandChanges(subscriber).catch((error: unknown) => {

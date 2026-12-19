@@ -7,10 +7,10 @@ contentType: "How-to"
 
 The **Knowledge** page is where you add information the agent can use when answering callers. Use it for facts that should be straightforward to retrieve: hours, location, parking, pricing notes, service descriptions, policies, intake requirements, and FAQs.
 
-LobbyStack supports three knowledge sources: text entries, uploaded documents, and public website imports.
+Digital Construct Call Center supports three knowledge sources: text entries, uploaded documents, and public website imports.
 
 <Note>
-  Hosted plans include 1 MB of knowledge text on Free, 5 MB on Starter, and 20 MB on Pro, or about 400, 2,000, and 8,000 pages. The limit counts the text LobbyStack extracts from your documents and websites, not the size of the files. Each document you upload can be up to 10 MB.
+  Hosted plans include 1 MB of knowledge text on Free, 5 MB on Starter, and 20 MB on Pro, or about 400, 2,000, and 8,000 pages. The limit counts the text Digital Construct Call Center extracts from your documents and websites, not the size of the files. Each document you upload can be up to 10 MB.
 </Note>
 
 ## Text entries
@@ -56,9 +56,9 @@ Uploaded documents enter a processing flow before they are ready. The table show
 
 ## Website imports
 
-Website import reads a public website and adds its pages to your knowledge. LobbyStack starts from the sitemap your site names in its `robots.txt`, or from `/sitemap.xml`. On a site without a sitemap, LobbyStack follows the links from the address you enter.
+Website import reads a public website and adds its pages to your knowledge. Digital Construct Call Center starts from the sitemap your site names in its `robots.txt`, or from `/sitemap.xml`. On a site without a sitemap, Digital Construct Call Center follows the links from the address you enter.
 
-LobbyStack reads pages in this order until it reaches your plan's page limit:
+Digital Construct Call Center reads pages in this order until it reaches your plan's page limit:
 
 1. Pricing, plans, products, features, services, and solutions
 2. The home page, and about, contact, and FAQ pages
@@ -72,7 +72,7 @@ LobbyStack reads pages in this order until it reaches your plan's page limit:
 | Starter | 320 |
 | Pro, Enterprise, and self-hosted | 500 |
 
-LobbyStack keeps only the pages in your business's default language. On a site with translated copies, such as `/fr/` or `/es/` pages, it picks your language's pages from the sitemap's language tags, each page's language, and the page address. If no page is in your language, it reads them all.
+Digital Construct Call Center keeps only the pages in your business's default language. On a site with translated copies, such as `/fr/` or `/es/` pages, it picks your language's pages from the sitemap's language tags, each page's language, and the page address. If no page is in your language, it reads them all.
 
 Website import skips:
 
@@ -86,7 +86,7 @@ Website import skips:
     Go to **Business** > **Knowledge**, click **Add Knowledge**, and choose **Website**.
   </Step>
   <Step title="Enter a public URL">
-    Paste the homepage or section URL you want LobbyStack to crawl.
+    Paste the homepage or section URL you want Digital Construct Call Center to crawl.
   </Step>
   <Step title="Start import">
     Click **Import**. The website appears as one row, and its page count grows as pages finish processing.
@@ -97,7 +97,7 @@ When a caller's question matches several pages, your agent prefers your pricing 
 
 ### Weekly refresh of your website
 
-LobbyStack reads each website again once a week, so your agent quotes the prices and hours your site shows today. You don't set anything up. Each read replaces the website's pages:
+Digital Construct Call Center reads each website again once a week, so your agent quotes the prices and hours your site shows today. You don't set anything up. Each read replaces the website's pages:
 
 - Pages that changed get their new text.
 - Pages that left your site, or no longer fit in the page limit, leave your knowledge.
@@ -119,7 +119,7 @@ A question asked again with different capitalization or punctuation counts on th
     Go to **Business** > **Knowledge** and scroll to **Unanswered Questions**. When questions are waiting, owners and admins also get a link under **Action required** on [Home](/dashboard/home).
   </Step>
   <Step title="Write the answer">
-    Click **Answer**, write what the agent should say in up to 5,000 characters, and click **Save Answer**. LobbyStack adds a text entry titled with the question to the Knowledge table. New calls and conversations use it shortly after you save, and you can edit it like any other entry.
+    Click **Answer**, write what the agent should say in up to 5,000 characters, and click **Save Answer**. Digital Construct Call Center adds a text entry titled with the question to the Knowledge table. New calls and conversations use it shortly after you save, and you can edit it like any other entry.
   </Step>
   <Step title="Dismiss what you won't answer">
     Click **Dismiss** to take a question off the list.
@@ -131,7 +131,7 @@ A question asked again with different capitalization or punctuation counts on th
 | Question | If someone asks it again |
 | --- | --- |
 | Answered | Your agent uses your answer. If its lookup still finds nothing, the question returns to the list as a new question, with its count back at 1. |
-| Dismissed | The question stays off the list, even if people keep asking. It returns as a new question only if someone asks after LobbyStack has deleted it. |
+| Dismissed | The question stays off the list, even if people keep asking. It returns as a new question only if someone asks after Digital Construct Call Center has deleted it. |
 
 You can't bring a dismissed question back from the dashboard. To answer it later, add a [text entry](#text-entries) yourself.
 
@@ -139,15 +139,15 @@ You can't bring a dismissed question back from the dashboard. To answer it later
 
 Owners and admins can answer and dismiss questions. Viewers can read the list, but they don't get the **Answer** and **Dismiss** buttons or the link on Home. If your business has **Activity only** access through a partner, your team doesn't see the Knowledge page.
 
-### How long LobbyStack keeps questions
+### How long Digital Construct Call Center keeps questions
 
-LobbyStack deletes a question 30 days after someone last asked it on Free, or 365 days on Starter and Pro. Each new ask restarts that period, including on a dismissed question. A text entry you saved as an answer stays in your knowledge until you delete it.
+Digital Construct Call Center deletes a question 30 days after someone last asked it on Free, or 365 days on Starter and Pro. Each new ask restarts that period, including on a dismissed question. A text entry you saved as an answer stays in your knowledge until you delete it.
 
 ## Manage sources
 
 The Knowledge table shows one row per source. A website is one row with its page count, and each file and text entry is a row of its own. From the table you can:
 
-- Open a file's row to read the text LobbyStack extracted.
+- Open a file's row to read the text Digital Construct Call Center extracted.
 - Open a text entry's row to edit it.
 - Turn a source off without deleting it, and turn it on again.
 - Delete a source permanently. Deleting a website deletes all its pages and stops an import still bringing them in.
@@ -183,7 +183,7 @@ New shared sources start on for every agent. Turning a source off for one agent 
 
 A website can be in the shared knowledge or in one agent's, not both. To keep one agent from using a shared website, turn it off on that agent's page.
 
-Answers to [unanswered questions](#answer-unanswered-questions) always go to the shared knowledge. Your business profile and opening hours come from shared knowledge only. When you remove an agent, LobbyStack deletes the knowledge only that agent used.
+Answers to [unanswered questions](#answer-unanswered-questions) always go to the shared knowledge. Your business profile and opening hours come from shared knowledge only. When you remove an agent, Digital Construct Call Center deletes the knowledge only that agent used.
 
 <Tip>
   Prefer a smaller set of accurate entries over a large library of stale content. Caller-facing accuracy matters more than volume.

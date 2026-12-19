@@ -42,19 +42,19 @@ vi.mock("./databases", async () => {
 });
 vi.mock("./branding", () => ({ loadRequestEmailBrand: async () => ({ kind: "host" }) }));
 vi.mock("./error-reporting", () => ({ reportServerError: fixture.report }));
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   assertDatabaseRole: async () => undefined,
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   connectCalendar: fixture.connectCalendar,
   connectInstagramAccount: fixture.connectInstagram,
   requireActiveAgentInTransaction: fixture.requireAgent,
   switchWorkspace: fixture.switchWorkspace,
 }));
-vi.mock("@lobbystack/providers", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/providers")>(),
+vi.mock("@callcenter/providers", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/providers")>(),
   GoogleCalendarProvider: class {
     buildAuthorizationUrl({ state }: { state: string }) { return `https://accounts.google.test/o/oauth2/v2/auth?state=${encodeURIComponent(state)}`; }
     async exchangeCode(code: string) { fixture.exchanged.push(code); return { accessToken: "google-token", expiresIn: 3600 }; }
@@ -81,7 +81,7 @@ vi.mock("./instagram-oauth", async (importOriginal) => ({
 }));
 vi.mock("./operator-request", () => import("./operator-request.fake"));
 
-const { forgetCachedBrands } = await import("@lobbystack/domain");
+const { forgetCachedBrands } = await import("@callcenter/domain");
 const { getAuth } = await import("./auth");
 const { hashReplacementPassword } = await import("./password");
 const { fakeOperator, resetFakeOperator } = await import("./operator-request.fake");
@@ -96,10 +96,10 @@ const businessId = "c3a1e9d2-5b7f-4c80-9e1d-2f3a4b5c6d7e";
 const base = "http://localhost:3000";
 const subdomain = "http://acme.partners.localhost:3000";
 const own = "http://app.acme.example";
-const hostBrand = { host: "localhost:3000", "x-lobbystack-brand": "host" };
-const subdomainBrand = { host: "acme.partners.localhost:3000", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": subdomain };
-const ownBrand = { host: "app.acme.example", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": own };
-const otherBrand = { host: "beta.partners.localhost:3000", "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "http://beta.partners.localhost:3000" };
+const hostBrand = { host: "localhost:3000", "x-callcenter-brand": "host" };
+const subdomainBrand = { host: "acme.partners.localhost:3000", "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": subdomain };
+const ownBrand = { host: "app.acme.example", "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": own };
+const otherBrand = { host: "beta.partners.localhost:3000", "x-callcenter-brand": `partner:${otherPartnerId}`, "x-callcenter-brand-origin": "http://beta.partners.localhost:3000" };
 const acme: FakeBrandPartner = { partnerId, name: "Acme Agency", subdomain: "acme.partners.localhost", customDomain: "app.acme.example" };
 const beta: FakeBrandPartner = { partnerId: otherPartnerId, name: "Beta Agency", subdomain: "beta.partners.localhost" };
 

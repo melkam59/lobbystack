@@ -7,7 +7,7 @@ const fixture = vi.hoisted(() => ({
   recording: vi.fn(),
   object: vi.fn(),
 }));
-vi.mock("@lobbystack/domain", () => ({ getCallRecording: fixture.recording, findDownloadableObject: fixture.object }));
+vi.mock("@callcenter/domain", () => ({ getCallRecording: fixture.recording, findDownloadableObject: fixture.object }));
 
 import { GET } from "./route";
 

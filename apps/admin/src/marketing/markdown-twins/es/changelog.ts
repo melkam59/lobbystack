@@ -10,9 +10,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 export const GET = async () => {
   const entries = await getChangelogEntries("es")
 
-  const markdown = `# ¿Qué hay de nuevo en LobbyStack?
+  const markdown = `# ¿Qué hay de nuevo en Digital Construct?
 
-Novedades del producto, integraciones y mejoras del equipo de LobbyStack.
+Novedades del producto, integraciones y mejoras del equipo de Digital Construct.
 
 ## Novedades
 

@@ -2,8 +2,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 
 import { and, asc, desc, eq, gt, inArray, lt, or, sql } from "drizzle-orm";
 
-import { agentOrDefaultOf, agents, appointmentChangeVerifications, appointments, auditLogs, businesses, contacts, enqueueOutbox, services, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { canTextNumber, normalizeAppointmentChangePolicy, normalizeInterfaceLocale, type AppointmentChangeVerificationMode, type InterfaceLocale } from "@lobbystack/shared";
+import { agentOrDefaultOf, agents, appointmentChangeVerifications, appointments, auditLogs, businesses, contacts, enqueueOutbox, services, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { canTextNumber, normalizeAppointmentChangePolicy, normalizeInterfaceLocale, type AppointmentChangeVerificationMode, type InterfaceLocale } from "@callcenter/shared";
 
 import { appointmentTimesMatch, serviceNamesMatch, substantiveServiceNameFactMatches } from "./appointmentFacts";
 import { checkContactPasscodeInTransaction, contactPasscodeUsableInTransaction } from "./contactPasscodes";

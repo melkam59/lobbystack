@@ -1,12 +1,12 @@
 import { sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { decideStaffFirstCall, loadStaffFirstHandover, loadStaffPrompt, recordStaffAnsweredCall } from "@lobbystack/domain";
-import { appBaseUrl, sipAddress } from "@lobbystack/providers/telephony/config";
-import { isAllowedTransferPhone } from "@lobbystack/providers/telephony/transferPhone";
-import { dialAgentTwiml, emptyTwiml, hangupTwiml, agentDialOutcome, referTargetPhone, referTwiml, rejectTwiml, ringStaffTwiml, staffDialOutcome, staffPressTwiml, staffPromptTwiml } from "@lobbystack/providers/twilio/staffFirstTwiml";
-import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@lobbystack/providers/twilio/webhookSecurity";
-import type { RuntimeLocale } from "@lobbystack/shared";
+import { decideStaffFirstCall, loadStaffFirstHandover, loadStaffPrompt, recordStaffAnsweredCall } from "@callcenter/domain";
+import { appBaseUrl, sipAddress } from "@callcenter/providers/telephony/config";
+import { isAllowedTransferPhone } from "@callcenter/providers/telephony/transferPhone";
+import { dialAgentTwiml, emptyTwiml, hangupTwiml, agentDialOutcome, referTargetPhone, referTwiml, rejectTwiml, ringStaffTwiml, staffDialOutcome, staffPressTwiml, staffPromptTwiml } from "@callcenter/providers/twilio/staffFirstTwiml";
+import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@callcenter/providers/twilio/webhookSecurity";
+import type { RuntimeLocale } from "@callcenter/shared";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 import { noteForwardedCall } from "@/lib/forwarded-calls";

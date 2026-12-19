@@ -29,11 +29,11 @@ describe("generateEnv", () => {
 
   it("fills a generated password into DATABASE_URL", () => {
     const { output, generated } = generateEnv(
-      "POSTGRES_PASSWORD=replace-with-a-long-local-password\nDATABASE_URL=postgres://postgres:replace-with-a-long-local-password@127.0.0.1:15433/lobbystack",
+      "POSTGRES_PASSWORD=replace-with-a-long-local-password\nDATABASE_URL=postgres://postgres:replace-with-a-long-local-password@127.0.0.1:15433/callcenter",
       () => "pw",
     );
 
-    expect(output).toBe("POSTGRES_PASSWORD=pw\nDATABASE_URL=postgres://postgres:pw@127.0.0.1:15433/lobbystack");
+    expect(output).toBe("POSTGRES_PASSWORD=pw\nDATABASE_URL=postgres://postgres:pw@127.0.0.1:15433/callcenter");
     expect(generated).toEqual(["POSTGRES_PASSWORD"]);
   });
 });

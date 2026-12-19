@@ -7,8 +7,8 @@
 // See docs/voice/runtime.md.
 import { and, eq } from "drizzle-orm";
 
-import { phoneNumbers, withBusinessTransaction } from "@lobbystack/db";
-import { TwilioProvider, type TwilioCallOrigin } from "@lobbystack/providers/twilio/twilioProvider";
+import { phoneNumbers, withBusinessTransaction } from "@callcenter/db";
+import { TwilioProvider, type TwilioCallOrigin } from "@callcenter/providers/twilio/twilioProvider";
 import { getAppDatabase } from "@/lib/api-helpers";
 
 type SipHeader = { name: string; value: string };

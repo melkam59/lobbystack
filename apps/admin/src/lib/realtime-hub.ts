@@ -1,5 +1,5 @@
 import Redis from "ioredis";
-import type { RealtimeEvent } from "@lobbystack/contracts";
+import type { RealtimeEvent } from "@callcenter/contracts";
 
 import { parseRealtimeMessage } from "./realtime";
 
@@ -23,7 +23,7 @@ class RealtimeHub {
   private closed = false;
 
   constructor(redisUrl: string, private readonly prefix: string, private readonly onClose: (hub: RealtimeHub) => void) {
-    this.subscriber = new Redis(redisUrl, { protocol: 2, maxRetriesPerRequest: 1, lazyConnect: true, connectionName: "lobbystack:widget-sse" });
+    this.subscriber = new Redis(redisUrl, { protocol: 2, maxRetriesPerRequest: 1, lazyConnect: true, connectionName: "callcenter:widget-sse" });
     this.subscriber.on("message", (name: string, rawMessage: string) => this.dispatch(name, rawMessage));
     // A drop ends this hub: its listeners reset and the next one connects afresh.
     this.subscriber.once("close", () => this.close());
@@ -96,7 +96,7 @@ export function realtimeConfigured(): boolean {
 export async function listenToBusinessRealtime(businessId: string, listener: RealtimeListener): Promise<() => void> {
   const redisUrl = process.env.REDIS_URL;
   if (!redisUrl) throw new Error("Realtime is not configured.");
-  hub ??= new RealtimeHub(redisUrl, process.env.REDIS_PREFIX ?? "lobbystack", (closed) => {
+  hub ??= new RealtimeHub(redisUrl, process.env.REDIS_PREFIX ?? "callcenter", (closed) => {
     if (hub === closed) hub = undefined;
   });
   return await hub.listen(businessId, listener);

@@ -56,7 +56,7 @@ describe("readBrandingEnvironment", () => {
 describe("resolveBranding", () => {
   const none = { appName: null, logoUrl: null };
 
-  it("falls back to LobbyStack and its built-in mark", () => {
+  it("falls back to Digital Construct Call Center and its built-in mark", () => {
     expect(resolveBranding({ environment: none, saved: null })).toEqual({
       appName: DEFAULT_APP_NAME,
       logoUrl: null,

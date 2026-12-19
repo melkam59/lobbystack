@@ -1,5 +1,5 @@
 {
-  "name": "@lobbystack/domain",
+  "name": "@callcenter/domain",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -12,11 +12,11 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@lobbystack/contracts": "workspace:*",
-    "@lobbystack/db": "workspace:*",
-    "@lobbystack/providers": "workspace:*",
-    "@lobbystack/shared": "workspace:*",
-    "@lobbystack/telemetry": "workspace:*",
+    "@callcenter/contracts": "workspace:*",
+    "@callcenter/db": "workspace:*",
+    "@callcenter/providers": "workspace:*",
+    "@callcenter/shared": "workspace:*",
+    "@callcenter/telemetry": "workspace:*",
     "disposable-email-domains-js": "^2.4.0",
     "drizzle-orm": "^0.45.4",
     "luxon": "^3.7.2",

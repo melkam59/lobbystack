@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { twilioSmsInboundSchema } from "@lobbystack/contracts";
-import { isSharedSmsSender, receiveInboundSms, receiveSharedSenderSms } from "@lobbystack/domain";
-import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@lobbystack/providers/twilio/webhookSecurity";
+import { twilioSmsInboundSchema } from "@callcenter/contracts";
+import { isSharedSmsSender, receiveInboundSms, receiveSharedSenderSms } from "@callcenter/domain";
+import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@callcenter/providers/twilio/webhookSecurity";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 import { twilioSmsAuthToken } from "@/lib/twilio-status-auth";

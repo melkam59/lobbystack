@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { conversations, firstRealConversations, messages } from "@lobbystack/db";
+import { conversations, firstRealConversations, messages } from "@callcenter/db";
 
 import common from "../../public/locales/en/common.json" with { type: "json" };
 

@@ -4,7 +4,7 @@ seoTitle: "Best property management answering service: 2026 prices"
 description: "Find the best property management answering service for your portfolio: live and AI options, prices checked October 2026, leak triage, AppFolio and Buildium sync."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/best-property-management-answering-services-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-property-management-answering-services"
 
 The best property management answering service in October 2026 depends on where your work orders live. PATLive and Continental Message Solution use live agents and name AppFolio, Yardi, Buildium or Rent Manager. Buildium, AppFolio and Rent Manager offer their own maintenance lines. Specialty Answering Service, MAP and Ambs charge the lowest per-minute rates of the live services here.
 
-LobbyStack publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It doesn't connect to AppFolio, Buildium, Yardi or Rent Manager.
+Digital Construct publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It doesn't connect to AppFolio, Buildium, Yardi or Rent Manager.
 
 **Prices checked October 9 and 10, 2026.** We read every price on the vendor's own site, in US dollars before tax. For other industries, see [what an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
@@ -30,7 +30,7 @@ Pick by three things: who should take a 2 a.m. leak call, where the work order h
 - **Continental Message Solution, best for Rent Manager users who want live agents:** Rent Manager lists it as an integration partner. Plans run per 28 days from $50.
 - **Buildium Maintenance Contact Center, best for Buildium users:** $0.70 or $1.10 per unit a month, with a $140 monthly minimum and $300 setup.
 - **Smith.ai, best AI with live receptionists behind it:** 25 free AI calls a month, and its property management page names AppFolio, Buildium and Yardi.
-- **LobbyStack (ours), best low-cost AI for showings in Google Calendar, Cal.com or Calendly and callers in many languages:** $30 a month for 150 minutes with no setup fee, and no property management software sync.
+- **Digital Construct (ours), best low-cost AI for showings in Google Calendar, Cal.com or Calendly and callers in many languages:** $30 a month for 150 minutes with no setup fee, and no property management software sync.
 
 ## How do property management answering services compare?
 
@@ -52,7 +52,7 @@ The table covers six live services, the maintenance lines offered by Buildium, A
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, with live escalation | $0 for 25 calls | Per call | None | $105 | $270 |
 | [Goodcall](https://www.goodcall.com/pricing) | AI | $79/mo for 100 unique callers | Per unique caller | Not stated | $79 | $118.50 |
 | [Rosie](https://heyrosie.com/pricing) | AI | $49/mo for 250 min | Not stated | Not listed | $49, or $149 with transfers | $149 |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $36 | $90 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $36 | $90 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -116,7 +116,7 @@ Yardi Breeze Premier's [RentCafe Connect](https://www.yardibreeze.com/blog/2022/
 
 ## Is there an AI answering service for property management?
 
-Yes. AppFolio's contact center above runs on AI. Smith.ai, Goodcall, Rosie and LobbyStack answer tenant calls, book showings or text booking links, and send urgent calls or alerts to your team. At the call volumes above, they cost less than the live services. Before you sign, test who gets the 2 a.m. leak call and what happens if that person doesn't pick up.
+Yes. AppFolio's contact center above runs on AI. Smith.ai, Goodcall, Rosie and Digital Construct answer tenant calls, book showings or text booking links, and send urgent calls or alerts to your team. At the call volumes above, they cost less than the live services. Before you sign, test who gets the 2 a.m. leak call and what happens if that person doesn't pick up.
 
 ### Smith.ai AI Receptionist: best AI with live receptionists behind it
 
@@ -130,13 +130,13 @@ Goodcall charges per unique caller and doesn't meter minutes: $79 a month covers
 
 Rosie's $49 plan covers 250 minutes but has no transfers and books only by texted link. The $149 plan adds calendar booking and live transfers, and the $299 plan adds waterfall transfers that try several numbers ([pricing page](https://heyrosie.com/pricing)). Going over your minutes moves you up a plan. Its [property management page](https://heyrosie.com/industries/property-management) says Rosie "notifies you immediately" about after-hours emergencies and offers showing slots. It speaks English and Spanish and names no property management software.
 
-### LobbyStack (ours): best low-cost AI for showings in Google Calendar, Cal.com or Calendly and callers in many languages
+### Digital Construct (ours): best low-cost AI for showings in Google Calendar, Cal.com or Calendly and callers in many languages
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds, and spam and calls under 10 seconds aren't billed. Starter answers 10 calls at once and Pro has no limit, which matters when a building-wide outage sends many tenants to the phone together.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds, and spam and calls under 10 seconds aren't billed. Starter answers 10 calls at once and Pro has no limit, which matters when a building-wide outage sends many tenants to the phone together.
 
 The receptionist speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. You write your emergency list in plain language, and it transfers matching calls to your transfer number. If the transfer can't go through, it tells the caller, offers to take a message, and your team can get a "Live call transfer failed" alert. It books showings into Google Calendar, Cal.com or Calendly and, when the caller agrees, texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers. Every call gets a summary, transcript and recording in the dashboard, and messages trigger an email alert.
 
-LobbyStack doesn't sync with AppFolio, Buildium, Yardi or Rent Manager, so it creates no work orders there. Signed webhooks for 6 events and a REST API can push call details into other tools if someone on your team builds it. Urgent calls go to your transfer number with no briefing, so there's no on-call rotation. Owners reach a different person live only when they ask for that employee by name. No human agents back it up, and the AI doesn't reply to texts. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. See how it sorts tenant calls on the [property management answering page](/solutions/property-management-answering-service/).
+Digital Construct doesn't sync with AppFolio, Buildium, Yardi or Rent Manager, so it creates no work orders there. Signed webhooks for 6 events and a REST API can push call details into other tools if someone on your team builds it. Urgent calls go to your transfer number with no briefing, so there's no on-call rotation. Owners reach a different person live only when they ask for that employee by name. No human agents back it up, and the AI doesn't reply to texts. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. See how it sorts tenant calls on the [property management answering page](/solutions/property-management-answering-service/).
 
 ## How much do property management answering services cost?
 
@@ -158,13 +158,13 @@ Each line shows the cheapest option for 60 calls, then for 150:
 - **Smith.ai AI Receptionist:** Free plan, 35 extra calls x $3.00 = $105; 150 calls x $1.80 = $270 on the 150-call Pro level
 - **Goodcall:** $79; $79 + 50 x $0.79 = $118.50
 - **Rosie:** $49, or $149 with transfers; $149, because 450 minutes passes the $49 plan's 250
-- **LobbyStack (ours):** $30 + 30 x $0.20 = $36; $30 + 300 x $0.20 = $90
+- **Digital Construct (ours):** $30 + 30 x $0.20 = $36; $30 + 300 x $0.20 = $90
 
 ### Fees that change the bill
 
 Ambs charges $85 setup and Buildium $300. CMS sets setup fees by account, and AppFolio, Rent Manager and Yardi quote on request. MAP adds a telecom fee per call and a holiday fee, and SAS charges $0.10 a minute to patch calls to you. Ambs patching costs 6 cents a minute. Smith.ai's live booking costs $1.50 a call, and Rosie moves you up a plan when you pass your minutes.
 
-LobbyStack has no setup fee on any plan. Owners and admins can set a monthly overage spending cap, and once spending reaches it, new calls get a busy signal.
+Digital Construct has no setup fee on any plan. Owners and admins can set a monthly overage spending cap, and once spending reaches it, new calls get a busy signal.
 
 ## How should an answering service handle leaks, no heat and lockouts?
 
@@ -194,13 +194,13 @@ Gas smells, fires and carbon monoxide alarms go to 911 or the gas utility first.
 | Rent Manager Call Center | Agents handle emergencies and dispatching | Not described | Not stated |
 | Goodcall | Transfers to an escalation contact, with a backup | Not described | Not published |
 | Rosie | Notifications; transfers from $149, waterfall on $299 | Waterfall tries several numbers | English, Spanish |
-| LobbyStack (ours) | Your plain-language list; transfer to your transfer number; message and alert if it fails | No schedule; you change the transfer number in settings | Speaks 70+ languages |
+| Digital Construct (ours) | Your plain-language list; transfer to your transfer number; message and alert if it fails | No schedule; you change the transfer number in settings | Speaks 70+ languages |
 
 ## Should tenant, owner and prospect calls go to different places?
 
 Yes, because they need different people and different speeds. A tenant with water coming through the ceiling needs the on-call tech now. An owner asking about a statement can wait for the manager in the morning. A prospect asking about pets wants a showing slot before they call the next listing.
 
-PATLive says it routes by caller type, so owners reach you and tenants reach the maintenance line. Smith.ai logs existing tenants to their record and creates a lead for new prospects. MAP, Ambs and SAS describe tenant and prospect calls but don't describe owner handling, so ask. With LobbyStack, you write a rule for each caller type, such as taking a message from owners and booking prospects into a showing slot. Live transfers go to your transfer number, unless the caller asks for an employee by name.
+PATLive says it routes by caller type, so owners reach you and tenants reach the maintenance line. Smith.ai logs existing tenants to their record and creates a lead for new prospects. MAP, Ambs and SAS describe tenant and prospect calls but don't describe owner handling, so ask. With Digital Construct, you write a rule for each caller type, such as taking a message from owners and booking prospects into a showing slot. Live transfers go to your transfer number, unless the caller asks for an employee by name.
 
 ## Which answering services sync with AppFolio, Buildium, Yardi and Rent Manager?
 
@@ -218,7 +218,7 @@ The software vendors' own lines do: Buildium's connects to Buildium, Rent Manage
 | Goodcall | Not named | Not named | Not named | API page | FAQ: native links to Google Calendar, Google Sheets and HighLevel |
 | Ambs Call Center | Not named | Not named | Not named | Not named | LeadSimple, PropertyBase, Salesforce, Zapier |
 | MAP, SAS, Rosie | Not named | Not named | Not named | Not named | Calendars; Rosie uses Zapier |
-| LobbyStack (ours) | No | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks; REST API |
+| Digital Construct (ours) | No | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks; REST API |
 
 Before you sign, ask the vendor to take a test call and show you the result in your software: a work order or service issue, the right unit, and the call notes. A logo on a web page doesn't tell you whether the agent can read your tenant list or only emails you a message.
 
@@ -234,41 +234,41 @@ Use the table above as a start. Add your lockout policy, the indoor temperature 
 
 ### 3. Place three test calls before you sign
 
-Call each finalist three times: a 2 a.m. leak spreading to the unit below, an owner asking about last month's statement, and a prospect asking about pets in Spanish. Check who answered, what the summary said, and whether the on-call tech got the leak. Trials: PATLive 14 days, SAS 14 days or 200 minutes, MAP free trial, Rosie 7 days, Smith.ai's AI Free plan, and LobbyStack Free, with 30 minutes a month and a phone number free for 14 days.
+Call each finalist three times: a 2 a.m. leak spreading to the unit below, an owner asking about last month's statement, and a prospect asking about pets in Spanish. Check who answered, what the summary said, and whether the on-call tech got the leak. Trials: PATLive 14 days, SAS 14 days or 200 minutes, MAP free trial, Rosie 7 days, Smith.ai's AI Free plan, and Digital Construct Free, with 30 minutes a month and a phone number free for 14 days.
 
 ### 4. Read the billing terms
 
-A 20-second wrong number bills as a full minute at MAP and PATLive and as 30 seconds at Ambs. SAS bills it by the second and LobbyStack counts 20 seconds. Smith.ai bills per call and excludes spam, and Goodcall doesn't count wrong numbers. Then check setup, holiday and telecom fees, and notice periods. CMS bills every 28 days, so you get 13 bills a year.
+A 20-second wrong number bills as a full minute at MAP and PATLive and as 30 seconds at Ambs. SAS bills it by the second and Digital Construct counts 20 seconds. Smith.ai bills per call and excludes spam, and Goodcall doesn't count wrong numbers. Then check setup, holiday and telecom fees, and notice periods. CMS bills every 28 days, so you get 13 bills a year.
 
 ### 5. Keep your number with call forwarding
 
-Forward your existing office number from your carrier after hours, on no answer, or for every call, so the number tenants already have stays the same. Our guide to [forwarding business calls](/blog/how-to-forward-business-calls/) covers the carrier settings. With LobbyStack, your forwarding rule decides which calls it answers.
+Forward your existing office number from your carrier after hours, on no answer, or for every call, so the number tenants already have stays the same. Our guide to [forwarding business calls](/blog/how-to-forward-business-calls/) covers the carrier settings. With Digital Construct, your forwarding rule decides which calls it answers.
 
 ## Questions about property management answering services
 
 ### Is there a free property management answering service?
 
-No live service here is free, though trials come close: PATLive 14 days, SAS 14 days or 200 minutes, and MAP a free trial with no card. Smith.ai's AI Free plan covers 25 real calls a month. LobbyStack Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer tenant calls for two weeks if you forward your line.
+No live service here is free, though trials come close: PATLive 14 days, SAS 14 days or 200 minutes, and MAP a free trial with no card. Smith.ai's AI Free plan covers 25 real calls a month. Digital Construct Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer tenant calls for two weeks if you forward your line.
 
 ### Can I use an answering service only after hours?
 
-Yes. Set your carrier to forward calls when the office closes, and keep answering during the day. Buildium's $0.70 plan works this way, answering missed calls during office hours and every call after hours. PATLive and Smith.ai charge the same rate at night. LobbyStack can answer every call, only overflow, or only after-hours calls.
+Yes. Set your carrier to forward calls when the office closes, and keep answering during the day. Buildium's $0.70 plan works this way, answering missed calls during office hours and every call after hours. PATLive and Smith.ai charge the same rate at night. Digital Construct can answer every call, only overflow, or only after-hours calls.
 
 ### Can an answering service create work orders in my software?
 
-Some can. Buildium's line connects to your Buildium account, and Rent Manager's Call Center creates service issues in Rent Manager. PATLive says agents dispatch through your software, and Rent Manager lists CMS as creating tickets in real time. LobbyStack creates no work orders; its webhooks and REST API can send call details elsewhere.
+Some can. Buildium's line connects to your Buildium account, and Rent Manager's Call Center creates service issues in Rent Manager. PATLive says agents dispatch through your software, and Rent Manager lists CMS as creating tickets in real time. Digital Construct creates no work orders; its webhooks and REST API can send call details elsewhere.
 
 ### Can an answering service answer tenants in Spanish?
 
-Yes. MAP, Ambs, Smith.ai and Rosie list English and Spanish, and PATLive offers Spanish from 8am to 10pm ET at no extra charge. Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. LobbyStack speaks 70+ languages, Spanish included.
+Yes. MAP, Ambs, Smith.ai and Rosie list English and Spanish, and PATLive offers Spanish from 8am to 10pm ET at no extra charge. Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. Digital Construct speaks 70+ languages, Spanish included.
 
 ### What happens if the on-call tech doesn't answer?
 
-MAP keeps escalating until your on-call person confirms receipt. Goodcall can try a backup contact, and Rosie's $299 plan tries several numbers in turn. LobbyStack transfers urgent calls to your transfer number; if the transfer can't go through, it tells the caller, offers to take a message and can send a "Live call transfer failed" alert. Ask other vendors during the trial.
+MAP keeps escalating until your on-call person confirms receipt. Goodcall can try a backup contact, and Rosie's $299 plan tries several numbers in turn. Digital Construct transfers urgent calls to your transfer number; if the transfer can't go through, it tells the caller, offers to take a message and can send a "Live call transfer failed" alert. Ask other vendors during the trial.
 
 ## How we checked these services
 
-Updated October 10, 2026. We read each price, billing unit and setup fee on the vendor's own pricing page, help center, terms or property management page on October 9 or 10, 2026. We mark quote-only services as such, compare different billing units only at the portfolio sizes above, and report software integrations in the vendor's own words. LobbyStack's figures come from its [pricing page](/pricing/). Our next price check is January 2027.
+Updated October 10, 2026. We read each price, billing unit and setup fee on the vendor's own pricing page, help center, terms or property management page on October 9 or 10, 2026. We mark quote-only services as such, compare different billing units only at the portfolio sizes above, and report software integrations in the vendor's own words. Digital Construct's figures come from its [pricing page](/pricing/). Our next price check is January 2027.
 
 Sources:
 
@@ -290,8 +290,8 @@ Sources:
 - **People on every emergency call and a confirmed handoff:** MAP Communications, Specialty Answering Service or Ambs Call Center.
 - **Work orders written in your software by live agents:** PATLive or Continental Message Solution, or your software vendor's own line if you run Buildium, AppFolio or Rent Manager.
 - **AI with live receptionists to fall back on:** Smith.ai.
-- **Showings in Google Calendar, Cal.com or Calendly, after-hours triage to your on-call number for $30 to $100 a month, and tenants who speak many languages:** LobbyStack.
+- **Showings in Google Calendar, Cal.com or Calendly, after-hours triage to your on-call number for $30 to $100 a month, and tenants who speak many languages:** Digital Construct.
 
-Want to hear LobbyStack tell a 2 a.m. leak from a dripping faucet before you pay? [Create a free account](https://app.lobbystack.com/en/signup), write your emergency list, and test it with 30 voice minutes a month and a free number for 14 days, no card needed. To keep the number, paid plans start at $30 a month with no setup fee. See how triage and showings work on the [property management answering page](/solutions/property-management-answering-service/).
+Want to hear Digital Construct tell a 2 a.m. leak from a dripping faucet before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup), write your emergency list, and test it with 30 voice minutes a month and a free number for 14 days, no card needed. To keep the number, paid plans start at $30 a month with no setup fee. See how triage and showings work on the [property management answering page](/solutions/property-management-answering-service/).
 
 If your team also lists and sells homes, our guide to [real estate answering services](/blog/real-estate-answering-service/) compares the options for buyer and seller calls.

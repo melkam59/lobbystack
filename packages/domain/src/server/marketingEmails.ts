@@ -1,9 +1,9 @@
 import { eq, sql } from "drizzle-orm";
 
-import { users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { signPayload, verifySignedPayload } from "@lobbystack/providers/crypto/signedPayload";
-import type { EmailUnsubscribeLinks } from "@lobbystack/providers/email/smtp";
-import { isUuid, normalizeAuthEmail, normalizeInterfaceLocale } from "@lobbystack/shared";
+import { users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { signPayload, verifySignedPayload } from "@callcenter/providers/crypto/signedPayload";
+import type { EmailUnsubscribeLinks } from "@callcenter/providers/email/smtp";
+import { isUuid, normalizeAuthEmail, normalizeInterfaceLocale } from "@callcenter/shared";
 
 import { appBaseUrl } from "./appBaseUrl";
 

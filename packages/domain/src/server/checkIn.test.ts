@@ -1,17 +1,17 @@
 import { randomUUID } from "node:crypto";
 
-import { CHECK_IN_ANSWERS, checkInTokenVariable } from "@lobbystack/shared";
+import { CHECK_IN_ANSWERS, checkInTokenVariable } from "@callcenter/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ recordProductEventInTransaction: vi.fn(), tx: undefined as unknown }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: mocks.recordProductEventInTransaction }));
-vi.mock("@lobbystack/db", async (original) => ({
-  ...await original<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (original) => ({
+  ...await original<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, _input: unknown, run: (tx: unknown) => Promise<unknown>) => await run(mocks.tx),
 }));
 
 import { CHECK_IN_LINK_LIFETIME_MS, checkInTokenVariables, readCheckInToken, recordCheckInAnswer } from "./checkIn";
-import { signPayload } from "@lobbystack/providers/crypto/signedPayload";
+import { signPayload } from "@callcenter/providers/crypto/signedPayload";
 
 const businessId = randomUUID();
 const token = (answer: (typeof CHECK_IN_ANSWERS)[number] = "connect_number", now = Date.now()) => checkInTokenVariables(businessId, now)[checkInTokenVariable(answer)]!;

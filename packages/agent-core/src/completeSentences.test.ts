@@ -1,4 +1,4 @@
-import { demoSnapshot } from "@lobbystack/shared";
+import { demoSnapshot } from "@callcenter/shared";
 import { generateText, streamText, wrapLanguageModel } from "ai";
 import { convertArrayToReadableStream, MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";

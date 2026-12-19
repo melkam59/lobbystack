@@ -2,10 +2,10 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { closePassedAppointmentRequests } from "@lobbystack/domain";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { closePassedAppointmentRequests } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => ({ ...await importOriginal<typeof import("@lobbystack/domain")>(), closePassedAppointmentRequests: vi.fn(async () => ({ closed: 2 })) }));
+vi.mock("@callcenter/domain", async (importOriginal) => ({ ...await importOriginal<typeof import("@callcenter/domain")>(), closePassedAppointmentRequests: vi.fn(async () => ({ closed: 2 })) }));
 vi.mock("./calendarJobs", async (importOriginal) => ({ ...await importOriginal<typeof import("./calendarJobs")>(), reconcileBusinessCalendar: vi.fn(async (_dependencies: unknown, businessId: string) => ({ status: "completed", entityId: businessId })) }));
 
 import { reconcileBusinessCalendar } from "./calendarJobs";

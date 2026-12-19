@@ -1,6 +1,6 @@
 -- A business's first agent was called "Agent", which read like a label in the
 -- agent switcher and lists. It's "Default agent" now, in each caller language.
--- defaultAgentName in @lobbystack/shared is the same list. Filipino's tag, fil,
+-- defaultAgentName in @callcenter/shared is the same list. Filipino's tag, fil,
 -- counts as Tagalog, as normalizeRuntimeLocale does.
 CREATE OR REPLACE FUNCTION app.default_agent_name(p_locale text)
 RETURNS text
@@ -29,7 +29,7 @@ AS $$
   END
 $$;
 REVOKE ALL ON FUNCTION app.default_agent_name(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.default_agent_name(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.default_agent_name(text) TO callcenter_app, callcenter_worker;
 
 ALTER TABLE public.agents ALTER COLUMN name SET DEFAULT 'Default agent';
 

@@ -4,12 +4,12 @@ Status: built behind a per-business flag that is off everywhere. Don't turn it o
 
 ## Problem Statement
 
-When a customer texts a business's number, LobbyStack saves the text and alerts the team. The receptionist answers phone calls, website chats and Instagram messages, but it doesn't answer texts.
+When a customer texts a business's number, Digital Construct Call Center saves the text and alerts the team. The receptionist answers phone calls, website chats and Instagram messages, but it doesn't answer texts.
 
 Two limits shape the feature:
 
 - A customer can't be asked for a Business Number or EIN to start AI texting.
-- The live terms and Help Center say LobbyStack doesn't reply to texts with AI.
+- The live terms and Help Center say Digital Construct Call Center doesn't reply to texts with AI.
 
 ## Solution
 
@@ -128,7 +128,7 @@ The receptionist never answers these. Each gets its fixed reply, or Twilio's for
 
 Matching ignores case, spaces, punctuation and accents, so `ARRÊT` and `opt-out` count.
 
-`YES` opts a customer back in only when they had opted out. Otherwise it goes to the receptionist, because "Shall I book Tuesday at 9?" gets that answer. That holds when Twilio marks the text `OptOutType=START`, which it does for `YES` as well as `START` and `UNSTOP`. With Advanced Opt-Out on, Twilio sends its own confirmation for an opt-in keyword, which LobbyStack can't stop. The shared number holds no conversations, so `YES` always counts there.
+`YES` opts a customer back in only when they had opted out. Otherwise it goes to the receptionist, because "Shall I book Tuesday at 9?" gets that answer. That holds when Twilio marks the text `OptOutType=START`, which it does for `YES` as well as `START` and `UNSTOP`. With Advanced Opt-Out on, Twilio sends its own confirmation for an opt-in keyword, which Digital Construct Call Center can't stop. The shared number holds no conversations, so `YES` always counts there.
 
 A keyword text and its fixed reply carry `sender_role` `compliance`. The job ignores those rows when it looks for the newest text and leaves them out of the receptionist's history, so `HELP` can't strand a question waiting for its job. `provider_status` can't mark them, because delivery updates overwrite it.
 
@@ -160,32 +160,32 @@ Nothing below is live. `apps/admin/src/marketing/lib/legal/terms-en.ts:109` and 
 
 Each draft replaces the last sentence of 9.1.
 
-- **English:** LobbyStack does not send marketing texts. When a business turns on AI text replies, the Service's AI assistant answers texts sent to that business's number. The assistant says it is automated, and replying STOP ends texts from that number.
-- **French:** LobbyStack n’envoie pas de SMS marketing. Lorsqu’une entreprise active les réponses par IA, l’assistant IA du Service répond aux SMS envoyés au numéro de cette entreprise. L’assistant indique qu’il est automatisé, et répondre STOP met fin aux SMS de ce numéro.
-- **Spanish:** LobbyStack no envía mensajes de texto publicitarios. Cuando un negocio activa las respuestas con IA, el asistente de IA del Servicio responde los mensajes de texto enviados al número de ese negocio. El asistente indica que es automatizado, y responder STOP pone fin a los mensajes de ese número.
-- **Serbian:** LobbyStack ne šalje marketinške SMS poruke. Kada firma uključi AI odgovore na SMS poruke, AI asistent Usluge odgovara na poruke poslate na broj te firme. Asistent navodi da je automatizovan, a odgovor STOP prekida poruke sa tog broja.
+- **English:** Digital Construct Call Center does not send marketing texts. When a business turns on AI text replies, the Service's AI assistant answers texts sent to that business's number. The assistant says it is automated, and replying STOP ends texts from that number.
+- **French:** Digital Construct Call Center n’envoie pas de SMS marketing. Lorsqu’une entreprise active les réponses par IA, l’assistant IA du Service répond aux SMS envoyés au numéro de cette entreprise. L’assistant indique qu’il est automatisé, et répondre STOP met fin aux SMS de ce numéro.
+- **Spanish:** Digital Construct Call Center no envía mensajes de texto publicitarios. Cuando un negocio activa las respuestas con IA, el asistente de IA del Servicio responde los mensajes de texto enviados al número de ese negocio. El asistente indica que es automatizado, y responder STOP pone fin a los mensajes de ese número.
+- **Serbian:** Digital Construct Call Center ne šalje marketinške SMS poruke. Kada firma uključi AI odgovore na SMS poruke, AI asistent Usluge odgovara na poruke poslate na broj te firme. Asistent navodi da je automatizovan, a odgovor STOP prekida poruke sa tog broja.
 
 ### Help Center, `mintlify/integrations/sms.mdx`
 
 Line 16:
 
-> LobbyStack doesn't send marketing, promotions, age-gated content, or manual SMS conversations from its notification number. AI text replies come from your business's own number.
+> Digital Construct Call Center doesn't send marketing, promotions, age-gated content, or manual SMS conversations from its notification number. AI text replies come from your business's own number.
 
 Line 26:
 
-> When a customer texts your business number, LobbyStack saves the message in **Messages**. With AI text replies on, the receptionist answers customers outside the US and alerts your team when it can't. US numbers, including US territories, get no AI reply until your business registers for US texting, so your team gets an alert instead. With AI text replies off, LobbyStack alerts your team and the AI doesn't reply. `STOP`, `START` and `HELP` get fixed replies. The shared toll-free number takes no conversations and answers only `STOP`, `START`, and `HELP`.
+> When a customer texts your business number, Digital Construct Call Center saves the message in **Messages**. With AI text replies on, the receptionist answers customers outside the US and alerts your team when it can't. US numbers, including US territories, get no AI reply until your business registers for US texting, so your team gets an alert instead. With AI text replies off, Digital Construct Call Center alerts your team and the AI doesn't reply. `STOP`, `START` and `HELP` get fixed replies. The shared toll-free number takes no conversations and answers only `STOP`, `START`, and `HELP`.
 
 French, `mintlify/fr/integrations/sms.mdx`:
 
-> Ligne 16 : LobbyStack n'envoie pas de marketing, de promotions, de contenu soumis à une limite d'âge ni de conversations SMS manuelles depuis son numéro de notifications. Les réponses SMS par IA partent du numéro de votre entreprise.
+> Ligne 16 : Digital Construct Call Center n'envoie pas de marketing, de promotions, de contenu soumis à une limite d'âge ni de conversations SMS manuelles depuis son numéro de notifications. Les réponses SMS par IA partent du numéro de votre entreprise.
 
-> Ligne 26 : Quand un client envoie un texto à votre numéro d'entreprise, LobbyStack enregistre le message dans **Messages**. Avec les réponses par IA activées, le réceptionniste répond aux clients hors des États-Unis et alerte votre équipe quand il ne peut pas répondre. Les numéros américains, y compris ceux des territoires américains, ne reçoivent aucune réponse de l'IA tant que votre entreprise n'est pas inscrite pour les textos vers les États-Unis : votre équipe reçoit plutôt une alerte. Avec les réponses par IA désactivées, LobbyStack alerte votre équipe et l'IA ne répond pas. `STOP`, `START` et `HELP` reçoivent des réponses fixes. Le numéro sans frais partagé ne prend aucune conversation et répond seulement à `STOP`, `START` et `HELP`.
+> Ligne 26 : Quand un client envoie un texto à votre numéro d'entreprise, Digital Construct Call Center enregistre le message dans **Messages**. Avec les réponses par IA activées, le réceptionniste répond aux clients hors des États-Unis et alerte votre équipe quand il ne peut pas répondre. Les numéros américains, y compris ceux des territoires américains, ne reçoivent aucune réponse de l'IA tant que votre entreprise n'est pas inscrite pour les textos vers les États-Unis : votre équipe reçoit plutôt une alerte. Avec les réponses par IA désactivées, Digital Construct Call Center alerte votre équipe et l'IA ne répond pas. `STOP`, `START` et `HELP` reçoivent des réponses fixes. Le numéro sans frais partagé ne prend aucune conversation et répond seulement à `STOP`, `START` et `HELP`.
 
 Spanish, `mintlify/es/integrations/sms.mdx`:
 
-> Línea 16: LobbyStack no envía marketing, promociones, contenido con restricción de edad ni conversaciones manuales por SMS desde su número de notificaciones. Las respuestas por SMS con IA salen del número de su negocio.
+> Línea 16: Digital Construct Call Center no envía marketing, promociones, contenido con restricción de edad ni conversaciones manuales por SMS desde su número de notificaciones. Las respuestas por SMS con IA salen del número de su negocio.
 
-> Línea 26: Cuando un cliente envía un mensaje de texto al número de su negocio, LobbyStack guarda el mensaje en **Mensajes**. Con las respuestas con IA activadas, la recepcionista responde a los clientes fuera de Estados Unidos y avisa a su equipo cuando no puede responder. Los números de Estados Unidos, incluidos sus territorios, no reciben respuesta de la IA hasta que su negocio se registre para enviar SMS a Estados Unidos, así que su equipo recibe un aviso. Con las respuestas con IA desactivadas, LobbyStack avisa a su equipo y la IA no responde. `STOP`, `START` y `HELP` reciben respuestas fijas. El número gratuito compartido no acepta conversaciones y solo responde a `STOP`, `START` y `HELP`.
+> Línea 26: Cuando un cliente envía un mensaje de texto al número de su negocio, Digital Construct Call Center guarda el mensaje en **Mensajes**. Con las respuestas con IA activadas, la recepcionista responde a los clientes fuera de Estados Unidos y avisa a su equipo cuando no puede responder. Los números de Estados Unidos, incluidos sus territorios, no reciben respuesta de la IA hasta que su negocio se registre para enviar SMS a Estados Unidos, así que su equipo recibe un aviso. Con las respuestas con IA desactivadas, Digital Construct Call Center avisa a su equipo y la IA no responde. `STOP`, `START` y `HELP` reciben respuestas fijas. El número gratuito compartido no acepta conversaciones y solo responde a `STOP`, `START` y `HELP`.
 
 ## Verification
 

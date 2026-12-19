@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { revokePartnerOAuthGrant } from "@lobbystack/domain";
+import { revokePartnerOAuthGrant } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 

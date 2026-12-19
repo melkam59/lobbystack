@@ -10,8 +10,8 @@ const fixture = vi.hoisted(() => ({
   submit: vi.fn(),
   discard: vi.fn(),
 }));
-vi.mock("@lobbystack/domain", async (original) => {
-  const domain = await original<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (original) => {
+  const domain = await original<typeof import("@callcenter/domain")>();
   return {
     NUMBER_REGISTRATION_KINDS: domain.NUMBER_REGISTRATION_KINDS,
     isNumberRegistrationCountry: () => true,
@@ -45,7 +45,7 @@ vi.mock("@/lib/telephony", () => ({
   }),
 }));
 
-import { neutralRefusal } from "@lobbystack/domain";
+import { neutralRefusal } from "@callcenter/domain";
 import { maxSubmissionBytes } from "@/lib/number-registrations";
 import { POST } from "./route";
 
@@ -110,7 +110,7 @@ describe("submitting a registration", () => {
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({ id: "registration", status: "in_review" });
     expect(fixture.begin).toHaveBeenCalledWith({ db: "app" }, expect.objectContaining({ userId: "user", businessId: "business", countryCode: "FR", carrier: "telnyx", selection: { city: "Paris" }, monthlyPriceCents: 100 }));
-    expect(fixture.submit).toHaveBeenCalledWith(expect.objectContaining({ countryCode: "FR", businessName: "Acme", label: "LobbyStack registration" }));
+    expect(fixture.submit).toHaveBeenCalledWith(expect.objectContaining({ countryCode: "FR", businessName: "Acme", label: "Digital Construct registration" }));
   });
 
   it("deletes the carrier's registration when the database can't record it", async () => {

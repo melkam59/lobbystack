@@ -1,8 +1,8 @@
-# Move LobbyStack from Railway to Dokploy
+# Move Digital Construct Call Center from Railway to Dokploy
 
-**Status:** done on 2026-10-21. The [Dokploy cutover record](dokploy-cutover-record.md) lists what happened and how it differed from this plan, and [Deploy LobbyStack on Dokploy](../deployment/dokploy.md) describes the running setup. Phase 1, the release path, is done: releases ran on GitLab CI from 2026-10-21 and moved back to GitHub Actions on 2026-10-22, when the GitHub account was recovered. Moving staging's files to R2 is still open.
+**Status:** done on 2026-10-21. The [Dokploy cutover record](dokploy-cutover-record.md) lists what happened and how it differed from this plan, and [Deploy Digital Construct Call Center on Dokploy](../deployment/dokploy.md) describes the running setup. Phase 1, the release path, is done: releases ran on GitLab CI from 2026-10-21 and moved back to GitHub Actions on 2026-10-22, when the GitHub account was recovered. Moving staging's files to R2 is still open.
 
-This plan moves production and staging from Railway to the Dokploy host at `deploy.lobbystack.com`, which also keeps running the Dokploy panel and `openseo`. Production keeps `app.lobbystack.com`, so Twilio, Polar, OpenAI and Google keep their webhook and redirect URLs. The cutover takes one maintenance window of about 30 minutes, and phone calls fail during it. Railway stays frozen for 14 days as the rollback target.
+This plan moves production and staging from Railway to the Dokploy host at `deploy.callcenter.srv1912542.hstgr.cloud`, which also keeps running the Dokploy panel and `openseo`. Production keeps `app.callcenter.srv1912542.hstgr.cloud`, so Twilio, Polar, OpenAI and Google keep their webhook and redirect URLs. The cutover takes one maintenance window of about 30 minutes, and phone calls fail during it. Railway stays frozen for 14 days as the rollback target.
 
 ## Starting point
 
@@ -15,11 +15,11 @@ Railway's 7-day metrics on 2026-10-20 show this production stack:
 | `migrator` | Run-once service that CI deploys with `railway up` | 182 MB memory |
 | `Postgres` | `pgvector/pgvector:pg16` on a volume | 406 MB of 4.88 GB |
 | `Redis-production` | `redis:7-alpine`, append-only file (AOF) on, `noeviction` | 238 MB of 4.88 GB |
-| `lobbystack-production` bucket | Railway object storage in iad | 1.0 GB, 750 objects |
+| `callcenter-production` bucket | Railway object storage in iad | 1.0 GB, 750 objects |
 
-Every service averages under 0.01 vCPU, and all of them run in us-east4. Cloudflare proxies `app.lobbystack.com` to the Railway admin.
+Every service averages under 0.01 vCPU, and all of them run in us-east4. Cloudflare proxies `app.callcenter.srv1912542.hstgr.cloud` to the Railway admin.
 
-Dokploy v0.30.8 runs on an OVH VPS in Virginia (`vps-569f1528.vps.ovh.us`, `40.160.96.129`) with no remote servers. Its `LobbyStack` project already holds the `openseo` Compose stack. DNS sends `deploy.lobbystack.com` and `seo.lobbystack.com` straight to the VPS, without the Cloudflare proxy, and both use Let's Encrypt certificates.
+Dokploy v0.30.8 runs on an OVH VPS in Virginia (`vps-569f1528.vps.ovh.us`, `40.160.96.129`) with no remote servers. Its `Digital Construct Call Center` project already holds the `openseo` Compose stack. DNS sends `deploy.callcenter.srv1912542.hstgr.cloud` and `seo.callcenter.srv1912542.hstgr.cloud` straight to the VPS, without the Cloudflare proxy, and both use Let's Encrypt certificates.
 
 ## Decisions
 
@@ -30,7 +30,7 @@ Dokploy v0.30.8 runs on an OVH VPS in Virginia (`vps-569f1528.vps.ovh.us`, `40.1
 | Where images build | GitHub Actions, pushed to GitHub Container Registry (GHCR) | A Next.js build on the box would compete with live calls for CPU and memory. CI also deploys the image it tested, and a rollback redeploys an earlier tag. |
 | Object storage | Cloudflare R2 | Files survive the loss of the box, Cloudflare already runs the DNS, and 1 GB fits in R2's free tier. |
 | Staging | The same host, stopped when idle | Dokploy can't sleep services, so scripts start and stop it. |
-| Railway self-hosting template | Keep | Self-hosters deploy it from Docker Hub images, and it doesn't touch the LobbyStack Railway project. |
+| Railway self-hosting template | Keep | Self-hosters deploy it from Docker Hub images, and it doesn't touch the Digital Construct Call Center Railway project. |
 
 ## Phase 1: Code and CI
 
@@ -39,12 +39,12 @@ While the GitHub remote was unreachable, releases ran on GitLab CI and pushed to
 Ship these changes in one pull request before you touch infrastructure. None of them changes how Railway deploys:
 
 1. **Release target.** Add a repository variable `RELEASE_TARGET` set to `railway`. The `migrate-production` job runs only when it reads `railway`, and a new `release-dokploy` job runs only when it reads `dokploy`. You flip it during the cutover.
-2. **Images in GHCR.** On pushes to `main`, make `.github/workflows/runtime-images.yml` push `ghcr.io/lobbystack/lobbystack-{admin,worker,migrator}` tagged with the commit SHA. The workflow already builds them with `SERVICE_VERSION` set to the SHA. Build the admin once per environment: Next.js writes the Turnstile site key, the PostHog token and host, `DEPLOYMENT_MODE` and the brand links into the bundle. Store those values as GitHub environment variables and `POSTHOG_SOURCEMAP_API_KEY` as an environment secret.
+2. **Images in GHCR.** On pushes to `main`, make `.github/workflows/runtime-images.yml` push `localhost/callcenter-{admin,worker,migrator}` tagged with the commit SHA. The workflow already builds them with `SERVICE_VERSION` set to the SHA. Build the admin once per environment: Next.js writes the Turnstile site key, the PostHog token and host, `DEPLOYMENT_MODE` and the brand links into the bundle. Store those values as GitHub environment variables and `POSTHOG_SOURCEMAP_API_KEY` as an environment secret.
 3. **Release script.** Add `scripts/dokploy-release.ts` and call it from `release-dokploy` with `DOKPLOY_URL` and `DOKPLOY_API_KEY` from the GitHub `production` environment. Keep the two "release is current" checks from `migrate-production`. The script runs these steps and stops at the first failure:
    1. Point the `migrator` application at the new tag with `application.saveDockerProvider`, deploy it, and poll `deployment.all` until the deployment finishes.
    2. Run the `migrate` schedule with `schedule.runManually`. The call returns once the command ends, with `status: "error"` when it exits non-zero, so the script needs no polling here.
    3. Deploy `worker`, then `admin`, the same way as step 1.
-   4. Request `https://app.lobbystack.com/api/health/ready` and fail on any status other than 200.
+   4. Request `https://app.callcenter.srv1912542.hstgr.cloud/api/health/ready` and fail on any status other than 200.
 4. **Environment label.** `apps/admin/next.config.ts` and `apps/admin/src/lib/error-reporting.ts` read `RAILWAY_ENVIRONMENT_NAME` and fall back to `NODE_ENV`, so Dokploy staging would report itself as `production`. Read a new `DEPLOYMENT_ENVIRONMENT` first, pass it as an admin build argument, and keep the Railway fallback for template users. The release version needs no change: without the Railway variables, `release-version.ts` and `packages/telemetry` use the `SERVICE_VERSION` baked into the image.
 5. **Staging scripts.** Rewrite `scripts/staging-start.sh` and `scripts/staging-stop.sh` to call Dokploy's `start` and `stop` endpoints for each service, in today's order.
 6. **Docs.** Add `docs/deployment/dokploy.md` with the settings in the next two sections. Point `docs/platform.md`, the drain section of `docs/voice/runtime.md` and `docs/operations/backup-restore.md` at it.
@@ -57,9 +57,9 @@ Create these five services in each Dokploy environment:
 | --- | --- | --- | --- |
 | `postgres` | PostgreSQL database | `pgvector/pgvector:pg16` | Use Railway's `POSTGRES_DB` and `POSTGRES_USER` names. Stay on version 16 for the move. |
 | `redis` | Redis database | `redis:7-alpine` | Set the command to `redis-server --appendonly yes --maxmemory-policy noeviction --requirepass <password>`. BullMQ needs `noeviction`. |
-| `migrator` | Application, Docker source | `lobbystack-migrator` | Command `sleep infinity`, no domain. Add a disabled schedule named `migrate` that runs the production `preDeploy` command from `.railway/railway.ts`. |
-| `worker` | Application, Docker source | `lobbystack-worker` | No domain. Apply the worker settings below. |
-| `admin` | Application, Docker source | `lobbystack-admin` | Domain `app.lobbystack.com` on the container's `PORT`, with the Cloudflare origin certificate. Apply the admin settings below. |
+| `migrator` | Application, Docker source | `callcenter-migrator` | Command `sleep infinity`, no domain. Add a disabled schedule named `migrate` that runs the production `preDeploy` command from `.railway/railway.ts`. |
+| `worker` | Application, Docker source | `callcenter-worker` | No domain. Apply the worker settings below. |
+| `admin` | Application, Docker source | `callcenter-admin` | Domain `app.callcenter.srv1912542.hstgr.cloud` on the container's `PORT`, with the Cloudflare origin certificate. Apply the admin settings below. |
 
 Dokploy hands the stop grace period and health check durations to Docker unchanged, so enter them in nanoseconds. Its form labels the field "Stop Grace Period (nanoseconds)".
 
@@ -88,7 +88,7 @@ Export each Railway service's variables with `railway variables --json --service
 
 | Variable | Services | Change |
 | --- | --- | --- |
-| `DATABASE_URL` and each `LOBBYSTACK_*_DATABASE_URL` | admin, worker, migrator | Replace the host with the Postgres app name. The migrator's URL also takes the new superuser password. |
+| `DATABASE_URL` and each `CALLCENTER_*_DATABASE_URL` | admin, worker, migrator | Replace the host with the Postgres app name. The migrator's URL also takes the new superuser password. |
 | `REDIS_URL` | admin, worker | Replace the host with the Redis app name. Give Dokploy Redis the Railway `REDIS_PASSWORD`, so the password stays the same. |
 | `WORKER_INTERNAL_URL` | admin | `http://<worker app name>:3002` |
 | `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE` | admin, worker | Use the R2 values, with `S3_REGION=auto`. |
@@ -96,9 +96,9 @@ Export each Railway service's variables with `railway variables --json --service
 | `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` | worker | Remove it. `LIVE_DRAIN_TIMEOUT_MS` replaces it. |
 | `SERVICE_VERSION` | all | Remove it. A runtime value overrides the commit SHA in the image. |
 | `HOSTNAME` | admin | `0.0.0.0` |
-| `LOBBYSTACK_MAINTENANCE_MODE` | admin, worker | `true` until the cutover. |
+| `CALLCENTER_MAINTENANCE_MODE` | admin, worker | `true` until the cutover. |
 
-**Keep `ENCRYPTION_KEY` unchanged.** The app can't read its encrypted columns under a different key. The same goes for `BETTER_AUTH_SECRET`, `OTP_HASH_SECRET` and the `LOBBYSTACK_*_PASSWORD` values.
+**Keep `ENCRYPTION_KEY` unchanged.** The app can't read its encrypted columns under a different key. The same goes for `BETTER_AUTH_SECRET`, `OTP_HASH_SECRET` and the `CALLCENTER_*_PASSWORD` values.
 
 Use the app name Dokploy shows for each service, which ends in a random suffix. Staging and production share one Docker network on this box, so a bare name such as `postgres` could reach the other environment's database.
 
@@ -107,20 +107,20 @@ Use the app name Dokploy shows for each service, which ends in a random suffix. 
 Production will share the box with the panel, `openseo` and staging. Set up these guards before the staging rehearsal, so the rehearsal runs on the final setup:
 
 1. Add a 4 GB swap file. Without swap, a memory spike makes the kernel kill a process, and it could pick the worker in the middle of a call. With swap, the box slows down instead. Upgrade the VPS in the OVH control panel once the memory alert fires or swap stays in use.
-2. Turn on the Cloudflare proxy for `deploy.lobbystack.com` and `seo.lobbystack.com`. Then, in OVH's network firewall, admit ports 80 and 443 from Cloudflare's published IP ranges only, and SSH from your own address. Docker opens Traefik's ports through its own iptables rules, so `ufw` on the box can't block them.
-3. Create a Cloudflare origin certificate for `lobbystack.com` and `*.lobbystack.com`, and add it in Dokploy under **Certificates**. Set the certificate type to None on the `app`, `seo` and `deploy` domains so Traefik serves the origin certificate, and Let's Encrypt renewals stop depending on reaching the box through Cloudflare. Set the zone's SSL mode to Full (strict) after you check that every other proxied hostname has a valid certificate at its origin.
+2. Turn on the Cloudflare proxy for `deploy.callcenter.srv1912542.hstgr.cloud` and `seo.callcenter.srv1912542.hstgr.cloud`. Then, in OVH's network firewall, admit ports 80 and 443 from Cloudflare's published IP ranges only, and SSH from your own address. Docker opens Traefik's ports through its own iptables rules, so `ufw` on the box can't block them.
+3. Create a Cloudflare origin certificate for `callcenter.srv1912542.hstgr.cloud` and `*.callcenter.srv1912542.hstgr.cloud`, and add it in Dokploy under **Certificates**. Set the certificate type to None on the `app`, `seo` and `deploy` domains so Traefik serves the origin certificate, and Let's Encrypt renewals stop depending on reaching the box through Cloudflare. Set the zone's SSL mode to Full (strict) after you check that every other proxied hostname has a valid certificate at its origin.
 4. Give `openseo` and every staging service a memory limit, sized from its current use, so none of them can starve production. Leave production without limits.
 5. Cap container logs in `/etc/docker/daemon.json` with `"log-opts": {"max-size": "50m", "max-file": "3"}`, and turn on Dokploy's daily Docker cleanup.
 6. Turn on Dokploy monitoring with CPU and memory thresholds and a notification channel. Dokploy can't alert on disk usage, so add an 80% disk alert in your OpenTelemetry (OTLP) backend or OVH's monitoring. Add an external uptime check on `/api/health/ready` too.
 7. Add GHCR under **Registries** with a token that can only read packages.
-8. Create a Dokploy user for CI with access to the `LobbyStack` project alone. Store its API key as `DOKPLOY_API_KEY` in the GitHub `production` environment, next to `DOKPLOY_URL`.
+8. Create a Dokploy user for CI with access to the `Digital Construct Call Center` project alone. Store its API key as `DOKPLOY_API_KEY` in the GitHub `production` environment, next to `DOKPLOY_URL`.
 9. Create the R2 bucket and its API token. Let the token edit the bucket's cross-origin (CORS) rules, or add the `PUT` rule from `docs/deployment/railway.md` yourself. Create a second bucket for backups, add it in Dokploy as a backup destination, and back up Dokploy itself to it each day (the **Web Server** backup). That backup holds every service's settings and variables, which you need to rebuild the box.
 
 ## Phase 3: Staging rehearsal
 
 Build staging on the same host and run the whole cutover against Railway staging. Time each step, and use those times to plan the production window:
 
-1. Create a `staging` environment in the `LobbyStack` project with the five services.
+1. Create a `staging` environment in the `Digital Construct Call Center` project with the five services.
 2. Start Railway staging with `scripts/staging-start.sh`, because `railway ssh` can't reach a stopped service. Then move its data with steps 2 to 7 of the cutover.
 3. Run the checks in `docs/validation/certification-runbook.md`, then `pnpm voice:call` against staging.
 4. Start a browser test call, deploy the worker, and confirm the call carries on while the new worker takes the next call.
@@ -133,10 +133,10 @@ Build staging on the same host and run the whole cutover against Railway staging
 
 Finish this setup in the days before the window:
 
-1. Create the five services in the `production` environment of the `LobbyStack` project. Set `LOBBYSTACK_MAINTENANCE_MODE=true` on the admin and worker: the worker then starts without consuming jobs, and the admin answers 503.
+1. Create the five services in the `production` environment of the `Digital Construct Call Center` project. Set `CALLCENTER_MAINTENANCE_MODE=true` on the admin and worker: the worker then starts without consuming jobs, and the admin answers 503.
 2. Back up production Postgres to the R2 backup bucket every 6 hours and keep 28 copies. With one box, these backups are the only copy of the database off the machine.
 3. Copy the Railway bucket to R2 with `rclone sync`, and repeat the sync each day until the window.
-4. Add a proxied temporary hostname such as `app-next.lobbystack.com` to the admin, so you can check `/api/health/ready` before the DNS switch.
+4. Add a proxied temporary hostname such as `app-next.callcenter.srv1912542.hstgr.cloud` to the admin, so you can check `/api/health/ready` before the DNS switch.
 5. Check whether any provider, such as your SMTP relay, allows only Railway's outbound addresses.
 
 ## Phase 5: Cutover window
@@ -144,11 +144,11 @@ Finish this setup in the days before the window:
 Choose the hour with the fewest calls. For the provider side, follow section 3 of the [provider event ingress plan](provider-ingress-plan.md): Polar and Twilio retry webhooks that get a 503, and phone calls fail until step 8. Run these steps:
 
 1. Set `RELEASE_TARGET` to `dokploy`, and turn off **Auto Deploy** on Railway's admin and worker, so no release lands during the window.
-2. Wait until no call is in progress, then set `LOBBYSTACK_MAINTENANCE_MODE=true` on Railway's admin and worker. Wait for the old worker to exit, which it does when its last call ends.
+2. Wait until no call is in progress, then set `CALLCENTER_MAINTENANCE_MODE=true` on Railway's admin and worker. Wait for the old worker to exit, which it does when its last call ends.
 3. Stream the Postgres roles and database to your machine over `railway ssh`. The roles file keeps the passwords the services use. Don't use a Railway TCP proxy instead: the plain Postgres image doesn't encrypt connections.
    ```bash
    railway ssh --service Postgres --environment production -- sh -c 'pg_dumpall --roles-only -U "$POSTGRES_USER"' > roles.sql
-   railway ssh --service Postgres --environment production -- sh -c 'pg_dump --format=custom -U "$POSTGRES_USER" "$POSTGRES_DB"' > lobbystack.dump
+   railway ssh --service Postgres --environment production -- sh -c 'pg_dump --format=custom -U "$POSTGRES_USER" "$POSTGRES_DB"' > callcenter.dump
    ```
 4. Save Redis the same way. Redis holds delayed BullMQ jobs, such as retries, that the app can't rebuild from Postgres.
    ```bash
@@ -161,8 +161,8 @@ Choose the hour with the fewest calls. For the provider side, follow section 3 o
    2. Restore the database with `pg_restore --exit-on-error`.
    3. Stop Redis, put `dump.rdb` in its volume, and start it with `--appendonly no` so it loads the snapshot. Compare `DBSIZE` with Railway's, run `CONFIG SET appendonly yes`, and restore the normal command.
    4. Run the `migrate` schedule. It should apply nothing and pass `check` and `verify-rls`.
-7. Set `LOBBYSTACK_MAINTENANCE_MODE=false` on the Dokploy admin and worker, and check `/api/health/ready` on the temporary hostname.
-8. In Cloudflare, point `app.lobbystack.com` at `40.160.96.129` and keep it proxied. Cloudflare applies the change within seconds.
+7. Set `CALLCENTER_MAINTENANCE_MODE=false` on the Dokploy admin and worker, and check `/api/health/ready` on the temporary hostname.
+8. In Cloudflare, point `app.callcenter.srv1912542.hstgr.cloud` at `40.160.96.129` and keep it proxied. Cloudflare applies the change within seconds.
 9. Test production by hand:
    - Sign in, open the dashboard and upload a document.
    - Chat through the website widget and make a browser test call.
@@ -175,7 +175,7 @@ Leave Railway's worker in maintenance mode from now on. It would run the same sc
 
 ## Rollback
 
-Before step 7, roll back by setting `LOBBYSTACK_MAINTENANCE_MODE=false` on Railway and pointing DNS back at it. From step 7 on, Dokploy holds writes that Railway lacks. Put Dokploy in maintenance mode, run steps 3 to 6 in the other direction, then switch DNS back. The data is small, so the reverse move fits in a window of the same length.
+Before step 7, roll back by setting `CALLCENTER_MAINTENANCE_MODE=false` on Railway and pointing DNS back at it. From step 7 on, Dokploy holds writes that Railway lacks. Put Dokploy in maintenance mode, run steps 3 to 6 in the other direction, then switch DNS back. The data is small, so the reverse move fits in a window of the same length.
 
 ## Phase 6: After the cutover
 
@@ -183,7 +183,7 @@ Close out the move over the next 14 days:
 
 - Watch memory and disk, check that the backups land in R2, and deploy the worker once during a production test call.
 - Rebuild the box once on a throwaway VPS: install Dokploy, restore the Web Server backup, then restore Postgres from R2. If the OVH VPS dies, you recover the same way.
-- On day 14, put a final Railway `pg_dump` in the R2 backup bucket. Then delete Railway's production services, volumes and bucket, the `app.lobbystack.com` custom domain on Railway, and the `RAILWAY_PRODUCTION_TOKEN` secret. Remove the `migrate-production` job and the `RELEASE_TARGET` variable.
+- On day 14, put a final Railway `pg_dump` in the R2 backup bucket. Then delete Railway's production services, volumes and bucket, the `app.callcenter.srv1912542.hstgr.cloud` custom domain on Railway, and the `RAILWAY_PRODUCTION_TOKEN` secret. Remove the `migrate-production` job and the `RELEASE_TARGET` variable.
 - Delete Railway staging and `.railway/railway.ts`, and remove both from `scripts/check-drift.ts`. Trim `docs/deployment/railway.md` to the self-hosting template. Keep `.railway/template.ts` and the `railway` package, which the template needs.
 - To get config as code back, declare the Dokploy settings in a `.dokploy/` file and add a drift check that compares it with the API, in place of `railway config plan`.
 

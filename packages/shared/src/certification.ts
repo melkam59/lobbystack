@@ -1,14 +1,14 @@
 type Environment = Record<string, string | undefined>;
 
 export function isCertificationMode(source: Environment = process.env): boolean {
-  const value = source.LOBBYSTACK_CERTIFICATION_MODE?.trim().toLowerCase();
+  const value = source.CALLCENTER_CERTIFICATION_MODE?.trim().toLowerCase();
   if (value && value !== "true" && value !== "false") throw new Error("INVALID_CERTIFICATION_MODE");
   return value === "true";
 }
 
 export function assertCertificationRecipient(kind: "email" | "phone", recipient: string, source: Environment = process.env): void {
   if (!isCertificationMode(source)) return;
-  const key = kind === "email" ? "LOBBYSTACK_CERTIFICATION_EMAILS" : "LOBBYSTACK_CERTIFICATION_PHONES";
+  const key = kind === "email" ? "CALLCENTER_CERTIFICATION_EMAILS" : "CALLCENTER_CERTIFICATION_PHONES";
   const normalize = (value: string) => kind === "email" ? value.trim().toLowerCase() : value.trim();
   const allowed = (source[key] ?? "").split(/[\n,]/).map(normalize).filter(Boolean);
   const value = normalize(recipient);
@@ -22,7 +22,7 @@ export function assertCertificationOperationAllowed(source: Environment = proces
 
 export function assertCertificationCalendar(calendarId: string, source: Environment = process.env): void {
   if (!isCertificationMode(source)) return;
-  const allowed = (source.LOBBYSTACK_CERTIFICATION_CALENDARS ?? "").split(/[\n,]/).map((id) => id.trim()).filter(Boolean);
+  const allowed = (source.CALLCENTER_CERTIFICATION_CALENDARS ?? "").split(/[\n,]/).map((id) => id.trim()).filter(Boolean);
   if (!calendarId || calendarId === "primary" || !allowed.includes(calendarId)) throw new Error("CERTIFICATION_CALENDAR_BLOCKED");
 }
 

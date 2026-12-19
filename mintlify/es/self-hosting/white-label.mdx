@@ -1,6 +1,6 @@
 ---
 title: "Aloje la marca blanca en sus propios servidores"
-description: "Active la marca blanca en un LobbyStack autoalojado: subdominios de socios y DNS comodín, dominios propios de los socios con Caddy, Traefik o Cloudflare for SaaS, Stripe Connect, niveles de Polar, registro de socios y Turnstile."
+description: "Active la marca blanca en un Digital Construct Call Center autoalojado: subdominios de socios y DNS comodín, dominios propios de los socios con Caddy, Traefik o Cloudflare for SaaS, Stripe Connect, niveles de Polar, registro de socios y Turnstile."
 sidebarTitle: "Marca blanca"
 contentType: "How-to"
 ---
@@ -77,7 +77,7 @@ Los socios apuntan su CNAME al origen de respaldo. Si define tanto Cloudflare fo
 
 ### Traefik
 
-Traefik solo enruta los nombres de host para los que tiene un router, así que los nombres de host de los socios necesitan un router más que capture todos los demás. Traefik no emite certificados para nombres de host que no ha visto, así que combínelo con Cloudflare for SaaS, que sirve los certificados de los socios delante de él. Así funciona la nube de LobbyStack en Dokploy. Agregue un archivo de configuración dinámica, como `partner-hosts.yml`, en el directorio que vigila Traefik:
+Traefik solo enruta los nombres de host para los que tiene un router, así que los nombres de host de los socios necesitan un router más que capture todos los demás. Traefik no emite certificados para nombres de host que no ha visto, así que combínelo con Cloudflare for SaaS, que sirve los certificados de los socios delante de él. Así funciona la nube de Digital Construct Call Center en Dokploy. Agregue un archivo de configuración dinámica, como `partner-hosts.yml`, en el directorio que vigila Traefik:
 
 ```yaml partner-hosts.yml
 http:
@@ -141,14 +141,14 @@ La página **Facturación** muestra estos precios desde el código, así que dé
 
 1. Defina los seis ID de producto: `POLAR_PARTNER_STARTER_MONTHLY_PRODUCT_ID`, `POLAR_PARTNER_STARTER_ANNUAL_PRODUCT_ID`, y el mismo par para `GROWTH` y `SCALE`. Cada uno debe ser un producto distinto.
 2. Mantenga definidos `POLAR_ACCESS_TOKEN`, `POLAR_ORGANIZATION_ID` y `POLAR_WEBHOOK_SECRET`, porque sus propios planes los usan.
-3. Agregue los medidores y los precios medidos que facturan el excedente de la bolsa y los números de teléfono adicionales, como describe la [guía de facturación de Polar](https://github.com/lobbystack/lobbystack/blob/main/docs/providers/polar.md#create-the-partner-tier-products).
+3. Agregue los medidores y los precios medidos que facturan el excedente de la bolsa y los números de teléfono adicionales, como describe la [guía de facturación de Polar](https://github.com/melkam59/callcenter/blob/main/docs/providers/polar.md#create-the-partner-tier-products).
 4. Reinicie el admin y el worker. El worker registra al iniciarse si usted vende niveles.
 
 La facturación de niveles solo se activa cuando los seis productos están definidos. Entonces los socios necesitan un nivel de pago para conectar su propio dominio, y el nivel de cada socio fija su bolsa y sus números de teléfono.
 
 ### Gestione socios sin niveles
 
-Deje vacíos los productos `POLAR_PARTNER_*`, y los socios no le pagan nada a través de LobbyStack. Sus consolas no muestran la página **Facturación**, y nada limita los minutos, los chats ni los números de teléfono de sus negocios.
+Deje vacíos los productos `POLAR_PARTNER_*`, y los socios no le pagan nada a través de Digital Construct Call Center. Sus consolas no muestran la página **Facturación**, y nada limita los minutos, los chats ni los números de teléfono de sus negocios.
 
 Para limitar lo que comparten cada mes los negocios de un socio, fije su bolsa desde una copia del repositorio, con `DATABASE_URL` apuntando a su base de datos:
 

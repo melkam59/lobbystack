@@ -25,9 +25,9 @@ const testSecrets = playwrightTestSecrets(process.env);
 process.env.ENCRYPTION_KEY = testSecrets.ENCRYPTION_KEY;
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
 const localDatabaseUrl = Object.keys(replacement).length > 0
-  ? `postgres://postgres:${process.env.POSTGRES_PASSWORD ?? replacement.POSTGRES_PASSWORD ?? "postgres"}@127.0.0.1:${process.env.POSTGRES_PORT ?? replacement.POSTGRES_PORT ?? "15433"}/lobbystack`
+  ? `postgres://postgres:${process.env.POSTGRES_PASSWORD ?? replacement.POSTGRES_PASSWORD ?? "postgres"}@127.0.0.1:${process.env.POSTGRES_PORT ?? replacement.POSTGRES_PORT ?? "15433"}/callcenter`
   : undefined;
-const baseDatabaseUrl = new URL(localDatabaseUrl ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/lobbystack");
+const baseDatabaseUrl = new URL(localDatabaseUrl ?? process.env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/callcenter");
 process.env.REPLACEMENT_E2E_DATABASE_URL = baseDatabaseUrl.toString();
 
 // The specs in e2e/full-stack run against the fakes in e2e/fixtures with a real
@@ -52,15 +52,15 @@ const adminEnv = {
   // The trial journey sends Cloudflare's country next to its test header.
   TRUSTED_CLIENT_COUNTRY_HEADER: "cf-ipcountry",
   // The setup prompts journey opens the marketing site, which this hostname serves.
-  MARKETING_HOSTS: "lobbystack.localhost",
+  MARKETING_HOSTS: "callcenter.localhost",
   // The first-visit intro cards open only for a browser with the opt-in
   // cookie (e2e/fixtures/page-intros.ts), so other specs never wait behind one.
   PAGE_INTROS_E2E_OPT_IN: "true",
-  DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "lobbystack_app", process.env.LOBBYSTACK_APP_PASSWORD ?? replacement.LOBBYSTACK_APP_PASSWORD ?? "app", process.env.LOBBYSTACK_APP_DATABASE_URL),
-  LOBBYSTACK_APP_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "lobbystack_app", process.env.LOBBYSTACK_APP_PASSWORD ?? replacement.LOBBYSTACK_APP_PASSWORD ?? "app", process.env.LOBBYSTACK_APP_DATABASE_URL),
-  LOBBYSTACK_AUTH_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "lobbystack_auth", process.env.LOBBYSTACK_AUTH_PASSWORD ?? replacement.LOBBYSTACK_AUTH_PASSWORD ?? "auth", process.env.LOBBYSTACK_AUTH_DATABASE_URL),
-  LOBBYSTACK_WORKER_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "lobbystack_worker", process.env.LOBBYSTACK_WORKER_PASSWORD ?? replacement.LOBBYSTACK_WORKER_PASSWORD ?? "worker", process.env.LOBBYSTACK_WORKER_DATABASE_URL),
-  LOBBYSTACK_DISPATCHER_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "lobbystack_dispatcher", process.env.LOBBYSTACK_DISPATCHER_PASSWORD ?? replacement.LOBBYSTACK_DISPATCHER_PASSWORD ?? "dispatcher", process.env.LOBBYSTACK_DISPATCHER_DATABASE_URL),
+  DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "callcenter_app", process.env.CALLCENTER_APP_PASSWORD ?? replacement.CALLCENTER_APP_PASSWORD ?? "app", process.env.CALLCENTER_APP_DATABASE_URL),
+  CALLCENTER_APP_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "callcenter_app", process.env.CALLCENTER_APP_PASSWORD ?? replacement.CALLCENTER_APP_PASSWORD ?? "app", process.env.CALLCENTER_APP_DATABASE_URL),
+  CALLCENTER_AUTH_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "callcenter_auth", process.env.CALLCENTER_AUTH_PASSWORD ?? replacement.CALLCENTER_AUTH_PASSWORD ?? "auth", process.env.CALLCENTER_AUTH_DATABASE_URL),
+  CALLCENTER_WORKER_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "callcenter_worker", process.env.CALLCENTER_WORKER_PASSWORD ?? replacement.CALLCENTER_WORKER_PASSWORD ?? "worker", process.env.CALLCENTER_WORKER_DATABASE_URL),
+  CALLCENTER_DISPATCHER_DATABASE_URL: roleDatabaseUrl(baseDatabaseUrl, "callcenter_dispatcher", process.env.CALLCENTER_DISPATCHER_PASSWORD ?? replacement.CALLCENTER_DISPATCHER_PASSWORD ?? "dispatcher", process.env.CALLCENTER_DISPATCHER_DATABASE_URL),
   ...(process.env.REDIS_URL || replacement.REDIS_PORT ? { REDIS_URL: process.env.REDIS_URL ?? `redis://127.0.0.1:${replacement.REDIS_PORT}` } : {}),
   ...(process.env.AI_CHAT_API_KEY && process.env.AI_CHAT_BASE_URL && process.env.AI_CHAT_MODEL ? {
     AI_CHAT_API_KEY: process.env.AI_CHAT_API_KEY,

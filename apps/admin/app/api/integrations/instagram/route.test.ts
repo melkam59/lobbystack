@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const domain = vi.hoisted(() => ({ getInstagramAccount: vi.fn(), disconnectInstagramAccount: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), ...domain }));
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), ...domain }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET } from "./route";

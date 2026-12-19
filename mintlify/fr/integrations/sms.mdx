@@ -1,33 +1,33 @@
 ---
 title: "Configurer les alertes SMS et le consentement"
-description: "Quel numéro envoie les textos de LobbyStack, comment clients et opérateurs donnent leur consentement, et ce que fait STOP."
+description: "Quel numéro envoie les textos de Digital Construct Call Center, comment clients et opérateurs donnent leur consentement, et ce que fait STOP."
 sidebarTitle: "Alertes SMS et consentement"
 contentType: "Reference"
 ---
 
-LobbyStack envoie par SMS des notifications de compte sortantes, sans caractère marketing.
+Digital Construct Call Center envoie par SMS des notifications de compte sortantes, sans caractère marketing.
 
-LobbyStack envoie :
+Digital Construct Call Center envoie :
 
 - Une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation d'annulation, aux clients qui l'acceptent.
 - Un code à usage unique quand un appelant modifie un rendez-vous par téléphone et que votre entreprise en exige un.
 - Des alertes de l'espace de travail aux opérateurs vérifiés.
 
-LobbyStack n'envoie pas de marketing, de promotions, de contenu soumis à une limite d'âge, de réponses SMS générées par l'IA ni de conversations SMS manuelles depuis son numéro de notifications.
+Digital Construct Call Center n'envoie pas de marketing, de promotions, de contenu soumis à une limite d'âge, de réponses SMS générées par l'IA ni de conversations SMS manuelles depuis son numéro de notifications.
 
 ## Quel numéro envoie vos textos
 
-Sur LobbyStack cloud, vos textos viennent d'un seul numéro sans frais qui appartient à LobbyStack : +1 844 656 2290. Twilio l'a vérifié pour les notifications de compte. LobbyStack recueille le consentement de chaque client et rédige chaque message, ce qui permet à ce numéro d'envoyer des textos pour toutes les entreprises. Vous n'avez aucun numéro à enregistrer pour les textos.
+Sur Digital Construct Call Center cloud, vos textos viennent d'un seul numéro sans frais qui appartient à Digital Construct Call Center : +1 844 656 2290. Twilio l'a vérifié pour les notifications de compte. Digital Construct Call Center recueille le consentement de chaque client et rédige chaque message, ce qui permet à ce numéro d'envoyer des textos pour toutes les entreprises. Vous n'avez aucun numéro à enregistrer pour les textos.
 
 Ce numéro sans frais peut seulement envoyer des textos aux numéros des États-Unis, du Canada et de Porto Rico. Si le numéro de votre entreprise se trouve hors de ces pays et reçoit des textos, comme un mobile britannique ou australien, vos textos partent plutôt de ce numéro. Ce numéro envoie des textos aux numéros de son pays, ainsi qu'à ceux des États-Unis, du Canada et de Porto Rico. L'agent IA ne propose pas de textos aux appelants qu'il ne peut pas joindre.
 
-Sur une installation autohébergée de LobbyStack, les textos viennent du numéro Twilio de votre entreprise compatible SMS. Enregistrez ce numéro avant d'envoyer des textos à vos clients. Un numéro local américain demande une marque et une campagne 10DLC (10-digit long code), et un numéro sans frais demande une vérification sans frais (toll-free verification). Les opérateurs américains bloquent les textos des numéros non enregistrés.
+Sur une installation autohébergée de Digital Construct Call Center, les textos viennent du numéro Twilio de votre entreprise compatible SMS. Enregistrez ce numéro avant d'envoyer des textos à vos clients. Un numéro local américain demande une marque et une campagne 10DLC (10-digit long code), et un numéro sans frais demande une vérification sans frais (toll-free verification). Les opérateurs américains bloquent les textos des numéros non enregistrés.
 
-Quand un client envoie un texto à votre numéro d'entreprise, LobbyStack enregistre le message dans la [Boîte de réception](/fr/dashboard/inbox) et alerte votre équipe. L'IA ne répond pas. `STOP` et `HELP` reçoivent des réponses fixes. Le numéro sans frais partagé ne tient aucune conversation et répond seulement à `STOP`, `START` et `HELP`.
+Quand un client envoie un texto à votre numéro d'entreprise, Digital Construct Call Center enregistre le message dans la [Boîte de réception](/fr/dashboard/inbox) et alerte votre équipe. L'IA ne répond pas. `STOP` et `HELP` reçoivent des réponses fixes. Le numéro sans frais partagé ne tient aucune conversation et répond seulement à `STOP`, `START` et `HELP`.
 
 ## Modèle de consentement
 
-LobbyStack recueille le consentement aux SMS avant d'envoyer des alertes.
+Digital Construct Call Center recueille le consentement aux SMS avant d'envoyer des alertes.
 
 Les clients qui prennent rendez-vous et les opérateurs reçoivent leurs textos du même numéro, mais ils donnent leur consentement à des endroits différents.
 
@@ -39,9 +39,9 @@ Le message d'information est :
 
 > Entreprise Exemple peut-elle envoyer à ce numéro un texto de confirmation et un rappel pour votre rendez-vous ? Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide.
 
-Si l'appelant accepte, LobbyStack enregistre son consentement et envoie les SMS de rendez-vous à ce numéro de téléphone.
+Si l'appelant accepte, Digital Construct Call Center enregistre son consentement et envoie les SMS de rendez-vous à ce numéro de téléphone.
 
-Le premier texto de votre entreprise à ce client confirme son consentement. Il nomme LobbyStack et votre entreprise, et il part juste avant le premier texto de rendez-vous ou le premier code. Un client qui refuse, répond `STOP` ou change de numéro, puis accepte de nouveau, reçoit une nouvelle confirmation. Sur une installation autohébergée de LobbyStack, la confirmation et les réponses à `HELP` et `START` utilisent le nom de votre déploiement.
+Le premier texto de votre entreprise à ce client confirme son consentement. Il nomme Digital Construct Call Center et votre entreprise, et il part juste avant le premier texto de rendez-vous ou le premier code. Un client qui refuse, répond `STOP` ou change de numéro, puis accepte de nouveau, reçoit une nouvelle confirmation. Sur une installation autohébergée de Digital Construct Call Center, la confirmation et les réponses à `HELP` et `START` utilisent le nom de votre déploiement.
 
 Si l'appelant refuse, le rendez-vous est quand même réservé et aucun SMS de rendez-vous n'est envoyé.
 
@@ -49,9 +49,9 @@ Quand un appelant annule un rendez-vous et n'a jamais répondu à la question, l
 
 > Entreprise Exemple peut-elle envoyer un texto à ce numéro pour confirmer l'annulation ? Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide.
 
-Un appelant qui a déjà répondu ne se fait pas redemander : LobbyStack suit sa réponse précédente.
+Un appelant qui a déjà répondu ne se fait pas redemander : Digital Construct Call Center suit sa réponse précédente.
 
-LobbyStack enregistre le consentement seulement pendant un appel téléphonique, pour le numéro d'où le client appelle. Le clavardage du site Web et les appels depuis le navigateur ne proposent pas de textos, et une réponse donnée là n'est pas enregistrée.
+Digital Construct Call Center enregistre le consentement seulement pendant un appel téléphonique, pour le numéro d'où le client appelle. Le clavardage du site Web et les appels depuis le navigateur ne proposent pas de textos, et une réponse donnée là n'est pas enregistrée.
 
 ### Opérateurs
 
@@ -61,7 +61,7 @@ Avant que les alertes de l'espace de travail soient envoyées par SMS à un opé
 
 Le message d'information pour les opérateurs est :
 
-> J'accepte de recevoir de LobbyStack des alertes SMS sur les appels manqués, les nouveaux messages, l'activité des rendez-vous et les notifications de l'espace de travail à mon numéro de téléphone vérifié. La fréquence des messages varie. Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide. Les alertes SMS sont facultatives.
+> J'accepte de recevoir de Digital Construct Call Center des alertes SMS sur les appels manqués, les nouveaux messages, l'activité des rendez-vous et les notifications de l'espace de travail à mon numéro de téléphone vérifié. La fréquence des messages varie. Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide. Les alertes SMS sont facultatives.
 
 Les opérateurs peuvent désactiver les alertes SMS plus tard dans les réglages de notification.
 
@@ -69,7 +69,7 @@ Les opérateurs peuvent désactiver les alertes SMS plus tard dans les réglages
 
 La confirmation du consentement, le premier texto de votre entreprise à chaque client qui a accepté :
 
-> LobbyStack envoie les textos de rendez-vous de Entreprise Exemple. Fréquence variable. Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide.
+> Digital Construct Call Center envoie les textos de rendez-vous de Entreprise Exemple. Fréquence variable. Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide.
 
 Les textos suivants nomment seulement votre entreprise. Chaque texto de rendez-vous se termine par l'avis sur les frais et les instructions `STOP` et `HELP`, dans la langue du client.
 
@@ -83,23 +83,23 @@ Code pour modifier un rendez-vous :
 
 Alerte pour un opérateur :
 
-> LobbyStack : Nouveau message vocal pour Entreprise Exemple. Ouvrez votre tableau de bord pour le consulter. Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide.
+> Digital Construct Call Center : Nouveau message vocal pour Entreprise Exemple. Ouvrez votre tableau de bord pour le consulter. Des frais de messagerie et de données peuvent s'appliquer. Répondez STOP pour vous désabonner ou HELP pour obtenir de l'aide.
 
 ## Désabonnement et aide
 
-Un client qui répond `STOP` au numéro sans frais partagé ne reçoit plus aucun texto de ce numéro, de la part d'aucune entreprise. Twilio envoie la réponse à `STOP` et empêche le numéro d'écrire à ce téléphone. LobbyStack marque le téléphone comme désabonné dans chaque entreprise qui l'a comme contact, pour qu'aucune entreprise ne lui prépare de textos.
+Un client qui répond `STOP` au numéro sans frais partagé ne reçoit plus aucun texto de ce numéro, de la part d'aucune entreprise. Twilio envoie la réponse à `STOP` et empêche le numéro d'écrire à ce téléphone. Digital Construct Call Center marque le téléphone comme désabonné dans chaque entreprise qui l'a comme contact, pour qu'aucune entreprise ne lui prépare de textos.
 
 Un client qui répond `START` ou `SUBSCRIBE` peut de nouveau recevoir des textos. Chaque entreprise reprend la réponse que le client lui avait donnée. Un client qui avait accepté les textos d'une entreprise les reçoit de nouveau, et un client qui les avait refusés reste sans textos. La réponse, en anglais, nomme les entreprises qui lui enverront de nouveau des textos :
 
-> LobbyStack: You can get appointment texts from Example Business again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.
+> Digital Construct Call Center: You can get appointment texts from Example Business again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.
 
 Un client qui répond `STOP` à votre numéro d'entreprise se désabonne seulement des textos de votre entreprise. `START` à ce numéro le réabonne.
 
-Les destinataires peuvent répondre `HELP` pour obtenir les coordonnées du support. Sur le numéro partagé, la réponse, en anglais, nomme LobbyStack et les entreprises qui écrivent à ce téléphone :
+Les destinataires peuvent répondre `HELP` pour obtenir les coordonnées du support. Sur le numéro partagé, la réponse, en anglais, nomme Digital Construct Call Center et les entreprises qui écrivent à ce téléphone :
 
-> LobbyStack sends appointment texts for Example Business. For help with an appointment, call Example Business. For anything else, email hello@lobbystack.com. Reply STOP to opt out.
+> Digital Construct Call Center sends appointment texts for Example Business. For help with an appointment, call Example Business. For anything else, email hello@callcenter.srv1912542.hstgr.cloud. Reply STOP to opt out.
 
-Pour obtenir de l'aide, écrivez à [hello@lobbystack.com](mailto:hello@lobbystack.com) ou consultez [https://lobbystack.com](https://lobbystack.com).
+Pour obtenir de l'aide, écrivez à [hello@callcenter.srv1912542.hstgr.cloud](mailto:hello@callcenter.srv1912542.hstgr.cloud) ou consultez [https://callcenter.srv1912542.hstgr.cloud](https://callcenter.srv1912542.hstgr.cloud).
 
 Des frais de messagerie et de données peuvent s'appliquer.
 

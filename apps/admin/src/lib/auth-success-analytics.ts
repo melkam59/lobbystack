@@ -11,7 +11,7 @@ export type ConsumedAuthSuccess = {
   source?: AuthSuccessSource;
 };
 
-const storageKey = "lobbystack.pending-auth-success";
+const storageKey = "callcenter.pending-auth-success";
 
 function isAuthSuccessSource(value: unknown): value is AuthSuccessSource {
   return typeof value === "string" && (authSuccessSources as readonly string[]).includes(value);

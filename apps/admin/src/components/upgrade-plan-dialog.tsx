@@ -12,12 +12,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { planCards, type PlanCard } from "@lobbystack/shared";
+import { planCards, type PlanCard } from "@callcenter/shared";
 import type {
   BillingInterval,
   BillingPlanSlug,
   HostedCheckoutPlanIntervals,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 export type HostedUpgradePlan = "starter" | "pro";
 

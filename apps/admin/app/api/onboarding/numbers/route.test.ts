@@ -8,8 +8,8 @@ vi.mock("@/lib/operator-request", async () => {
   const real = await vi.importActual<typeof import("@/lib/operator-request")>("@/lib/operator-request");
   return { ...fake, reportRefusal: async (...args: Parameters<typeof real.reportRefusal>) => { await fake.reportRefusal(...args); await real.reportRefusal(...args); } };
 });
-vi.mock("@lobbystack/domain", async (original) => {
-  const domain = await original<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (original) => {
+  const domain = await original<typeof import("@callcenter/domain")>();
   return { neutralRefusal: domain.neutralRefusal, publicRefusalCode: domain.publicRefusalCode, refusalReason: domain.refusalReason, recordProductEventBestEffort: fixture.record, browserNumberCountry: () => "CA", numberCountries: () => ["US", "CA"], trialCountries: () => ["US", "CA"], trialPhoneCountries: () => ["US", "CA", "FR"], numberRegistrationCountries: () => ["FR"], verifiedPhone: async () => null, joinNumberWaitlist: vi.fn(), onboardingNumberTrialOutlook: fixture.outlook };
 });
 

@@ -13,7 +13,7 @@ import { getPhoneCountryOptions, type PhoneCountryOption } from "@/lib/phone";
 import { requestJson } from "@/lib/request-json";
 
 /**
- * The number step's way on in a country where LobbyStack sells no numbers.
+ * The number step's way on in a country where Digital Construct Call Center sells no numbers.
  * The list holds only such countries. Once the owner picks theirs, which the
  * server trusts and logs, they can ask to hear when numbers arrive there and
  * continue without a number. With countryLocked, the country is the one the
@@ -27,7 +27,7 @@ export function OnboardingNumberCountryFallback({ businessId, countryLocked = fa
   initialCountry: string | null;
   /** The next step is loading after the skip, so Continue keeps its spinner. */
   leaving?: boolean;
-  /** Where LobbyStack sells numbers, which the list leaves out. */
+  /** Where Digital Construct Call Center sells numbers, which the list leaves out. */
   numberCountries: readonly string[];
   /** Back to the picker, or null when no country has numbers. */
   onBack: (() => void) | null;

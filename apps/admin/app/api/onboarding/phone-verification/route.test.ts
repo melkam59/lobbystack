@@ -4,10 +4,10 @@ vi.mock("server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ start: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/telephony", () => ({ getOnboardingPhoneVerifyProvider: () => ({}) }));
-vi.mock("@lobbystack/domain", async (original) => ({ neutralRefusal: (await original<typeof import("@lobbystack/domain")>()).neutralRefusal, startOnboardingPhoneVerification: fixture.start }));
+vi.mock("@callcenter/domain", async (original) => ({ neutralRefusal: (await original<typeof import("@callcenter/domain")>()).neutralRefusal, startOnboardingPhoneVerification: fixture.start }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
-import { neutralRefusal } from "@lobbystack/domain";
+import { neutralRefusal } from "@callcenter/domain";
 import { POST } from "./route";
 
 const send = async (body: Record<string, unknown>) => {

@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { FIRST_DASHBOARD_VISIT, type PageIntroId, type PageIntroKey } from "@lobbystack/shared";
+import { FIRST_DASHBOARD_VISIT, type PageIntroId, type PageIntroKey } from "@callcenter/shared";
 
 type PageIntrosContextValue = {
   /** The cards the person has closed, or null when none may show. */

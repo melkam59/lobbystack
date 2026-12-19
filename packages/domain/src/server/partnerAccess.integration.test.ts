@@ -2,8 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, businesses, businessInvitations, businessMemberships, createDatabaseClient, listSchedulerBusinesses, onboardingPhoneVerifications, outboxMessages, partnerBusinessOpens, partnerMembers, services, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import type { PartnerAccessLevel } from "@lobbystack/shared";
+import { auditLogs, businesses, businessInvitations, businessMemberships, createDatabaseClient, listSchedulerBusinesses, onboardingPhoneVerifications, outboxMessages, partnerBusinessOpens, partnerMembers, services, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import type { PartnerAccessLevel } from "@callcenter/shared";
 
 import { forgetCachedBrands } from "./brands";
 import { capabilityNames, currentPartnerOpen, HOST_BRAND_SCOPE, leavePartnerBusiness, listPartnerAccess, openPartnerBusiness, PARTNER_OPEN_LIFETIME_MS, requireBusinessAccess, type BrandScope, type Capability } from "./businessAccess";
@@ -14,14 +14,14 @@ import { createApiKey } from "./publicApi/apiKeys";
 import { acceptInvitation, createBusiness, inviteMember, listUserBusinesses, readActiveBusinessId, readBusinessCapabilities, switchWorkspace, updateBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner access integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -56,7 +56,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -66,7 +66,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -75,13 +75,13 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
  * admin's own session do, then goes back to the app role. Security-definer
  * functions trust session_user, so this switches it rather than the role.
  */
-async function asSession<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker" | "lobbystack_dispatcher", run: () => Promise<T>): Promise<T> {
+async function asSession<T>(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker" | "callcenter_dispatcher", run: () => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local session authorization ${role}`));
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -347,7 +347,7 @@ describe.skipIf(!client)("the business's own team", () => {
       expect(stored).toEqual({ memberships: [{ userId: client!.userId }], invitations: [{ email: "front-desk@example.invalid", invitedByUserId: acme.member.userId }] });
 
       // Alerts go to the business's own team only, and its owner is the owner who joined.
-      const asWorker = (query: ReturnType<typeof sql>) => asSession(tx, "lobbystack_worker", async () => await withBusinessTransaction(acme.context.db, { businessId, actorType: "worker" }, async (inner) => (await inner.execute<{ user_id: string }>(query)).rows));
+      const asWorker = (query: ReturnType<typeof sql>) => asSession(tx, "callcenter_worker", async () => await withBusinessTransaction(acme.context.db, { businessId, actorType: "worker" }, async (inner) => (await inner.execute<{ user_id: string }>(query)).rows));
       expect(await asWorker(sql`select user_id from app.resolve_operator_notification_recipients(${businessId}::uuid)`)).toEqual([{ user_id: client!.userId }]);
       expect(await asWorker(sql`select user_id from app.resolve_business_owner_contact(${businessId}::uuid)`)).toEqual([{ user_id: client!.userId }]);
     });
@@ -402,11 +402,11 @@ describe.skipIf(!client)("the business's own team", () => {
       await expect(startOperatorPhoneVerification(acme.context, { ...member, phoneE164: "+14165550123", countryCode: "CA" })).rejects.toMatchObject(notHere);
       // The phone step lets the member in only while the business is offered its partner's trial number. This one isn't: its owner hasn't finished onboarding.
       const verify = { lookupLineType: async () => "mobile", sendCode: async () => ({ sid: "VE-test" }), checkCode: async () => "approved" };
-      await expect(asSession(tx, "lobbystack_app", async () => await startOnboardingPhoneVerification(acme.context, { ...member, phoneE164: "+14165550123", countryCode: "CA" }, verify))).rejects.toMatchObject(notHere);
+      await expect(asSession(tx, "callcenter_app", async () => await startOnboardingPhoneVerification(acme.context, { ...member, phoneE164: "+14165550123", countryCode: "CA" }, verify))).rejects.toMatchObject(notHere);
 
       // The database lets the open verify the member's own phone, and the application decides when. It never finishes the owner's onboarding.
-      const reserve = (userId: string, phone: string) => asSession(tx, "lobbystack_app", async () => (await withBusinessTransaction(acme.context.db, { userId, businessId, actorType: "operator" }, async (inner) => await inner.execute<{ id: string }>(sql`select app.reserve_phone_verification_attempt(${businessId}::uuid, ${userId}::uuid, ${phone}, ${"CA"}, ${null}, ${randomUUID()}) as id`))).rows[0]!.id);
-      const complete = (userId: string, attemptId: string) => asSession(tx, "lobbystack_app", async () => (await withBusinessTransaction(acme.context.db, { userId, businessId, actorType: "operator" }, async (inner) => await inner.execute<{ approved: boolean }>(sql`select app.complete_phone_verification(${businessId}::uuid, ${userId}::uuid, ${attemptId}::uuid, ${"approved"}) as approved`))).rows[0]!.approved);
+      const reserve = (userId: string, phone: string) => asSession(tx, "callcenter_app", async () => (await withBusinessTransaction(acme.context.db, { userId, businessId, actorType: "operator" }, async (inner) => await inner.execute<{ id: string }>(sql`select app.reserve_phone_verification_attempt(${businessId}::uuid, ${userId}::uuid, ${phone}, ${"CA"}, ${null}, ${randomUUID()}) as id`))).rows[0]!.id);
+      const complete = (userId: string, attemptId: string) => asSession(tx, "callcenter_app", async () => (await withBusinessTransaction(acme.context.db, { userId, businessId, actorType: "operator" }, async (inner) => await inner.execute<{ approved: boolean }>(sql`select app.complete_phone_verification(${businessId}::uuid, ${userId}::uuid, ${attemptId}::uuid, ${"approved"}) as approved`))).rows[0]!.approved);
       const pending = async (attemptId: string) => await asMigrator(tx, async () => await tx.update(onboardingPhoneVerifications).set({ status: "pending" }).where(eq(onboardingPhoneVerifications.id, attemptId)));
       const stage = async () => await asMigrator(tx, async () => (await tx.select({ stage: businesses.onboardingStage }).from(businesses).where(eq(businesses.id, businessId)))[0]!.stage);
       const memberAttempt = await reserve(acme.member.userId, "+14165550123");
@@ -457,7 +457,7 @@ describe.skipIf(!client)("database functions that join memberships", () => {
     await rollbackTest(async (tx) => {
       const acme = await partner(tx, "Acme Reception");
       const { businessId } = await createPartnerBusiness(acme.context, acme.ownerActor, { name: "Harbor Dental", timezone: "America/Toronto", businessType: "dental", accessLevel: "activity", ownerEmail: "owner@example.invalid" });
-      const active = async () => (await asSession(tx, "lobbystack_dispatcher", async () => await listSchedulerBusinesses(tx as unknown as Database))).find((row) => row.id === businessId)?.active;
+      const active = async () => (await asSession(tx, "callcenter_dispatcher", async () => await listSchedulerBusinesses(tx as unknown as Database))).find((row) => row.id === businessId)?.active;
       expect(await active()).toBe(false);
       await openPartnerBusiness(acme.context, { userId: acme.member.userId, businessId });
       expect(await active()).toBe(true);

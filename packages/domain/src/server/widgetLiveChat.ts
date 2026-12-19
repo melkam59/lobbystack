@@ -1,8 +1,8 @@
 import { and, desc, eq, isNotNull } from "drizzle-orm";
 
-import { conversations, enqueueOutbox, messages, users, withBusinessTransaction } from "@lobbystack/db";
-import type { RuntimeLocale } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { conversations, enqueueOutbox, messages, users, withBusinessTransaction } from "@callcenter/db";
+import type { RuntimeLocale } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { insertMessageInTransaction } from "./conversations";

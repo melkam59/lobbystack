@@ -1,6 +1,6 @@
 ---
 title: "Receive webhooks"
-description: "Subscribe a URL to LobbyStack events, verify signatures, and handle retries."
+description: "Subscribe a URL to Digital Construct Call Center events, verify signatures, and handle retries."
 sidebarTitle: "Webhooks"
 contentType: "How-to"
 ---
@@ -11,7 +11,7 @@ Webhooks send an HTTPS `POST` to your URL when something happens in a business, 
 
 | Event | Sent when | `data` | Scope |
 | --- | --- | --- | --- |
-| `call.completed` | A call ended and LobbyStack saved its summary and outcome. A call your team took with [Staff answers first](/agent/calls-and-booking#staff-answers-first) has no summary, and its `outcome` and `end_reason` are `answered_by_team`. | Call | `calls:read` |
+| `call.completed` | A call ended and Digital Construct Call Center saved its summary and outcome. A call your team took with [Staff answers first](/agent/calls-and-booking#staff-answers-first) has no summary, and its `outcome` and `end_reason` are `answered_by_team`. | Call | `calls:read` |
 | `appointment.booked` | Anyone books an appointment: the receptionist, the dashboard or the API. | Appointment | `appointments:read` |
 | `appointment.rescheduled` | An appointment moves to a new time. | Appointment | `appointments:read` |
 | `appointment.cancelled` | An appointment is cancelled. | Appointment | `appointments:read` |
@@ -34,7 +34,7 @@ You can add endpoints in the dashboard or with the API.
         Click **Add endpoint**, enter the URL, and pick the events.
       </Step>
       <Step title="Copy the signing secret">
-        LobbyStack shows the `whsec_` secret once. Store it where your endpoint can read it.
+        Digital Construct Call Center shows the `whsec_` secret once. Store it where your endpoint can read it.
       </Step>
       <Step title="Send a test event">
         Click **Send test event**, then open **Delivery log** to see the response your endpoint returned.
@@ -45,10 +45,10 @@ You can add endpoints in the dashboard or with the API.
     Call `POST /webhooks` with a key that has `webhooks:manage` and the scope of each event you subscribe to:
 
     ```bash
-    curl https://app.lobbystack.com/api/v1/webhooks \
-      -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+    curl https://app.callcenter.srv1912542.hstgr.cloud/api/v1/webhooks \
+      -H "Authorization: Bearer $CALLCENTER_API_KEY" \
       -H "Content-Type: application/json" \
-      -d '{"url":"https://example.com/hooks/lobbystack","events":["appointment.booked","call.completed"]}'
+      -d '{"url":"https://example.com/hooks/callcenter","events":["appointment.booked","call.completed"]}'
     ```
 
     The response includes the endpoint `id` and the `secret`. `DELETE /webhooks/{webhook_id}` removes it. This pair works as the subscribe and unsubscribe calls for Zapier REST hooks.
@@ -90,12 +90,12 @@ You can add endpoints in the dashboard or with the API.
 
 ## Verify signatures
 
-LobbyStack signs each request with the [Standard Webhooks](https://www.standardwebhooks.com) scheme and sends three headers:
+Digital Construct Call Center signs each request with the [Standard Webhooks](https://www.standardwebhooks.com) scheme and sends three headers:
 
 | Header | Value |
 | --- | --- |
 | `webhook-id` | The event `id`. It stays the same on every retry and resend. |
-| `webhook-timestamp` | Unix time, in seconds, when LobbyStack signed this attempt. |
+| `webhook-timestamp` | Unix time, in seconds, when Digital Construct Call Center signed this attempt. |
 | `webhook-signature` | `v1,` followed by a base64 HMAC-SHA256 signature. |
 
 The signature covers `{webhook-id}.{webhook-timestamp}.{raw body}`, keyed with the base64-decoded part of the secret after `whsec_`. Use a Standard Webhooks library to check it against the raw request body, before you parse the JSON:
@@ -103,7 +103,7 @@ The signature covers `{webhook-id}.{webhook-timestamp}.{raw body}`, keyed with t
 ```ts
 import { Webhook } from "standardwebhooks";
 
-const webhook = new Webhook(process.env.LOBBYSTACK_WEBHOOK_SECRET!);
+const webhook = new Webhook(process.env.CALLCENTER_WEBHOOK_SECRET!);
 
 export async function POST(request: Request) {
   const body = await request.text();
@@ -118,15 +118,15 @@ Reject requests whose timestamp is more than a few minutes old to block replays.
 
 ## Respond and retry
 
-Return any `2xx` status within 10 seconds. LobbyStack treats anything else as a failure, including timeouts, redirects and connection errors. It doesn't follow redirects.
+Return any `2xx` status within 10 seconds. Digital Construct Call Center treats anything else as a failure, including timeouts, redirects and connection errors. It doesn't follow redirects.
 
-After a failure, LobbyStack retries after 30 seconds, 2 minutes, 10 minutes, 30 minutes, 1 hour, 3 hours, 6 hours and 12 hours, for 9 attempts over about 23 hours. Each attempt uses the same `webhook-id`, so deduplicate on it. Events can arrive out of order; compare `created_at` or fetch the resource if order matters.
+After a failure, Digital Construct Call Center retries after 30 seconds, 2 minutes, 10 minutes, 30 minutes, 1 hour, 3 hours, 6 hours and 12 hours, for 9 attempts over about 23 hours. Each attempt uses the same `webhook-id`, so deduplicate on it. Events can arrive out of order; compare `created_at` or fetch the resource if order matters.
 
-If an event fails every attempt and nothing reached the endpoint in that time, LobbyStack turns the endpoint off and alerts your team, following each person's **Settings** > **Notifications** choices. Fix the endpoint, turn it back on in the dashboard or with `PATCH /webhooks/{webhook_id}` and `{"status": "enabled"}`, then use **Resend** in the delivery log to send missed events.
+If an event fails every attempt and nothing reached the endpoint in that time, Digital Construct Call Center turns the endpoint off and alerts your team, following each person's **Settings** > **Notifications** choices. Fix the endpoint, turn it back on in the dashboard or with `PATCH /webhooks/{webhook_id}` and `{"status": "enabled"}`, then use **Resend** in the delivery log to send missed events.
 
 ## Delivery log
 
-The delivery log shows each event sent to an endpoint, its status, the last response code, the number of attempts, and when the next retry runs. **Resend** sends an event again. LobbyStack keeps 30 days of webhook history.
+The delivery log shows each event sent to an endpoint, its status, the last response code, the number of attempts, and when the next retry runs. **Resend** sends an event again. Digital Construct Call Center keeps 30 days of webhook history.
 
 ## Rotate the secret
 
@@ -134,4 +134,4 @@ Click **Rotate secret** on the endpoint. The old secret stops working right away
 
 ## Network rules
 
-Endpoints must use `https://` and resolve to a public address. LobbyStack refuses URLs that point to private, loopback, link-local or cloud metadata addresses, both when you save the endpoint and on every delivery. Self-hosted deployments follow the same rule.
+Endpoints must use `https://` and resolve to a public address. Digital Construct Call Center refuses URLs that point to private, loopback, link-local or cloud metadata addresses, both when you save the endpoint and on every delivery. Self-hosted deployments follow the same rule.

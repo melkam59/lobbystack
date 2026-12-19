@@ -4,27 +4,27 @@ export const salonsSpasFaqs: FaqItem[] = [
   {
     question: "What does an AI receptionist for a salon do?",
     answer:
-      "It answers your salon's phone when nobody at the desk can. LobbyStack books appointments into Google Calendar, Cal.com or Calendly, moves and cancels them, answers questions from your service menu and policies, and transfers callers to a person when they ask or your rules say so. Each call shows up in your dashboard with a summary and a transcript.",
+      "It answers your salon's phone when nobody at the desk can. Digital Construct books appointments into Google Calendar, Cal.com or Calendly, moves and cancels them, answers questions from your service menu and policies, and transfers callers to a person when they ask or your rules say so. Each call shows up in your dashboard with a summary and a transcript.",
   },
   {
     question: "Can clients book a specific stylist?",
     answer:
-      "Yes. Add your stylists on the Employees page with the services they do, their hours and their time off. LobbyStack asks whether the client wants someone in particular, offers that person's open times and tells the client who the appointment is with. With no preference, it books the first person free who does the service.",
+      "Yes. Add your stylists on the Employees page with the services they do, their hours and their time off. Digital Construct asks whether the client wants someone in particular, offers that person's open times and tells the client who the appointment is with. With no preference, it books the first person free who does the service.",
   },
   {
     question: "Does it work with my salon booking software?",
     answer:
-      "Not directly. LobbyStack books into Google Calendar, Cal.com or Calendly and doesn't connect to salon booking platforms. If your salon books in another app, set LobbyStack to take booking requests: it collects the service, stylist and time the client wants, and your team confirms the appointment. Webhooks and the LobbyStack API can send each request on to your other tools.",
+      "Not directly. Digital Construct books into Google Calendar, Cal.com or Calendly and doesn't connect to salon booking platforms. If your salon books in another app, set Digital Construct to take booking requests: it collects the service, stylist and time the client wants, and your team confirms the appointment. Webhooks and the Digital Construct API can send each request on to your other tools.",
   },
   {
     question: "Can clients cancel or reschedule by phone?",
     answer:
-      "Yes, when you turn on appointment changes. LobbyStack matches the booking to the caller's phone number, name and appointment time, reads the change back, then updates your calendar. You can also require a texted code or a keypad PIN. When it can't match the booking, it passes the request to your team.",
+      "Yes, when you turn on appointment changes. Digital Construct matches the booking to the caller's phone number, name and appointment time, reads the change back, then updates your calendar. You can also require a texted code or a keypad PIN. When it can't match the booking, it passes the request to your team.",
   },
   {
     question: "Does it send appointment reminders?",
     answer:
-      "Yes. Clients who agree to texts during the call get a booking confirmation, a reminder 24 hours before the appointment and a confirmation if they cancel. On LobbyStack Cloud, these texts reach US and Canadian numbers only, and you can't change their timing or wording.",
+      "Yes. Clients who agree to texts during the call get a booking confirmation, a reminder 24 hours before the appointment and a confirmation if they cancel. On Digital Construct Cloud, these texts reach US and Canadian numbers only, and you can't change their timing or wording.",
   },
   {
     question: "Can it answer questions about prices and services?",
@@ -39,12 +39,12 @@ export const salonsSpasFaqs: FaqItem[] = [
   {
     question: "What happens when a client wants to talk to a person?",
     answer:
-      "LobbyStack transfers the call. A client who asks for a stylist by name goes to that stylist's phone, if you added one, and everyone else goes to your default transfer number. You can also write rules for when it should take a message instead.",
+      "Digital Construct transfers the call. A client who asks for a stylist by name goes to that stylist's phone, if you added one, and everyone else goes to your default transfer number. You can also write rules for when it should take a message instead.",
   },
   {
     question: "Can I keep my salon's phone number?",
     answer:
-      "Yes. Forward your current number to LobbyStack, either every call or only the calls you miss. Clients keep dialing the number they know.",
+      "Yes. Forward your current number to Digital Construct, either every call or only the calls you miss. Clients keep dialing the number they know.",
   },
   {
     question: "How much does an AI receptionist for a salon cost?",

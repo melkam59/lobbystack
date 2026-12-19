@@ -4,7 +4,7 @@ seoTitle: "OpenAI voices and ChatGPT voices: full list, Dec 2026"
 description: "OpenAI voices as of December 2026: 29 GPT-Live voices, 5 of them Spanish, 10 for Realtime, 13 for text to speech, and ChatGPT's 9 voices plus 15 for Live."
 pubDate: 2026-10-16T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/openai-voices-hero.webp"
@@ -134,7 +134,7 @@ Pick by listening, with your own script. Some practical checks:
 - **Test on a phone.** Call audio sounds thinner than a laptop speaker, so judge the voice over a real call.
 - **Plan for one voice per call.** GPT-Live fixes the voice for the session, so it can't change mid-call.
 
-LobbyStack, our AI receptionist, runs every call on `gpt-live-1.1`. You pick your receptionist's voice from 22 GPT-Live voices on the **Name, greeting and voice** page of the dashboard, and `marin` is the default. The code is [open source under the MIT license](/solutions/open-source-ai-receptionist/), and a self-hosted install has the same voice picker.
+Digital Construct, our AI receptionist, runs every call on `gpt-live-1.1`. You pick your receptionist's voice from 22 GPT-Live voices on the **Name, greeting and voice** page of the dashboard, and `marin` is the default. The code is [open source under the MIT license](/solutions/open-source-ai-receptionist/), and a self-hosted install has the same voice picker.
 
 ## OpenAI voice questions
 
@@ -156,4 +156,4 @@ The clips use one of the ChatGPT app voices, and the API doesn't offer those nam
 
 ## Hear a GPT-Live voice on a call
 
-Press the call button on [our homepage](/) to talk to LobbyStack's receptionist on `gpt-live-1.1` and `marin`. To hear it answer for your own business, [create a free account](https://app.lobbystack.com/en/signup): the Free plan gives you 30 voice minutes a month with no card, and a phone number free for 14 days. See [pricing](/pricing/) for paid plans.
+Press the call button on [our homepage](/) to talk to Digital Construct's receptionist on `gpt-live-1.1` and `marin`. To hear it answer for your own business, [create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup): the Free plan gives you 30 voice minutes a month with no card, and a phone number free for 14 days. See [pricing](/pricing/) for paid plans.

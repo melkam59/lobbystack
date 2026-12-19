@@ -27,7 +27,7 @@ it("negotiates Spanish and Serbian from every source", () => {
   expect(negotiateLocale({ acceptLanguage: "es-419,es;q=0.9,en;q=0.5" })).toEqual({ locale: "es", source: "header" });
   expect(negotiateLocale({ acceptLanguage: "sr-Latn-RS,sr;q=0.9" })).toEqual({ locale: "sr", source: "header" });
   expect(localeFromAcceptLanguage("de,sr-Cyrl;q=0.8,en;q=0.5")).toBe("sr");
-  expect(localeFromCookieHeader("lobbystack.locale=es")).toBe("es");
+  expect(localeFromCookieHeader("callcenter.locale=es")).toBe("es");
 });
 
 it("picks the highest quality supported language from Accept-Language", () => {
@@ -47,9 +47,9 @@ it("reads the negotiated locale and source from the forwarded request headers", 
 });
 
 it("parses the locale out of a Cookie header without matching similarly named cookies", () => {
-  expect(localeFromCookieHeader("a=1; lobbystack.locale=fr; b=2")).toBe("fr");
-  expect(localeFromCookieHeader("lobbystack.locale=fr-CA")).toBe("fr");
-  expect(localeFromCookieHeader("lobbystack.locale-copy=fr")).toBeNull();
+  expect(localeFromCookieHeader("a=1; callcenter.locale=fr; b=2")).toBe("fr");
+  expect(localeFromCookieHeader("callcenter.locale=fr-CA")).toBe("fr");
+  expect(localeFromCookieHeader("callcenter.locale-copy=fr")).toBeNull();
   expect(localeFromCookieHeader(undefined)).toBeNull();
-  expect(localeFromCookieHeader("lobbystack.locale=%E0%A4%A")).toBeNull();
+  expect(localeFromCookieHeader("callcenter.locale=%E0%A4%A")).toBeNull();
 });

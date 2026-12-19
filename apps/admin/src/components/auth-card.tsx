@@ -1,6 +1,6 @@
 "use client";
 
-import { ONBOARDING_DOT_COUNT } from "@lobbystack/shared";
+import { ONBOARDING_DOT_COUNT } from "@callcenter/shared";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";

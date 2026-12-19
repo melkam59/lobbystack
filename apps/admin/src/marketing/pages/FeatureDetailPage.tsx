@@ -223,7 +223,7 @@ export function FeatureDetailPage({ locale, slug: rawSlug }: { locale: Locale; s
         {shot && (
           <div className={`${container} mt-12 md:mt-16`} id="product">
             <AppFrame>
-              <Screenshot shot={featureShot(shot, locale)} alt={`${page.name} · LobbyStack`} />
+              <Screenshot shot={featureShot(shot, locale)} alt={`${page.name} · Digital Construct`} />
             </AppFrame>
           </div>
         )}

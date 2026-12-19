@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 import {
   CalendarCheck,
   Database,
@@ -145,7 +145,7 @@ export function ForkScene({ locale }: SceneProps) {
     <Scene width={480} height={300} tilt="right">
       <Place x={0} y={0}>
         <Tile className="w-[14rem]" innerClassName="p-4">
-          <Row icon={<IconDot icon={Folder} />} title="lobbystack" detail={t.mitLicense} />
+          <Row icon={<IconDot icon={Folder} />} title="callcenter" detail={t.mitLicense} />
         </Tile>
       </Place>
       <Connector x={112} y={86} length={70} vertical />
@@ -220,14 +220,14 @@ export function ServerStackScene({ locale }: SceneProps) {
 /** The Docker Compose install: three commands, then the two app services running. */
 export function TerminalScene({ locale }: SceneProps) {
   const t = getSelfHostingScenesCopy(locale)
-  const commands = ["git clone …/lobbystack.git", "node scripts/generate-env.mjs", "docker compose up -d"]
+  const commands = ["git clone …/callcenter.git", "node scripts/generate-env.mjs", "docker compose up -d"]
   return (
     <Scene width={480} height={290} tilt="left">
       <Place x={0} y={0}>
         <Tile className="w-[18rem]" innerClassName="space-y-2 p-4">
           <span className="flex items-center gap-2 pb-1 text-muted-foreground">
             <Terminal className="size-4" strokeWidth={1.75} />
-            <Mono>lobbystack</Mono>
+            <Mono>callcenter</Mono>
           </span>
           {commands.map((command) => (
             <span key={command} className="block truncate">

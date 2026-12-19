@@ -28,5 +28,5 @@ DROP POLICY IF EXISTS contact_addresses_tenant_isolation ON public.contact_addre
 CREATE POLICY contact_addresses_tenant_isolation ON public.contact_addresses
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)));
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.contact_addresses TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.contact_addresses TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.contact_addresses TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.contact_addresses TO callcenter_readonly;

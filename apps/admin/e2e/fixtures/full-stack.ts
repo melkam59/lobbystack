@@ -2,7 +2,7 @@ import { expect, type Page, type TestInfo } from "@playwright/test";
 import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 
-import { billingAccounts, businesses, createDatabaseClient, phoneNumbers, defaultAgentIdOf } from "@lobbystack/db";
+import { billingAccounts, businesses, createDatabaseClient, phoneNumbers, defaultAgentIdOf } from "@callcenter/db";
 
 import onboardingEnglish from "../../public/locales/en/onboarding.json" with { type: "json" };
 import onboardingFrench from "../../public/locales/fr/onboarding.json" with { type: "json" };
@@ -18,7 +18,7 @@ export type SignUpLocale = "en" | "fr";
 export function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 export type Migrator = ReturnType<typeof migrator>;
 
@@ -26,7 +26,7 @@ export type Migrator = ReturnType<typeof migrator>;
 export async function signUp(page: Page, testInfo: TestInfo, prefix: string, options: { locale?: SignUpLocale } = {}): Promise<{ email: string; userId: string }> {
   const locale = options.locale ?? "en";
   const email = `${prefix}-${randomUUID()}@example.invalid`;
-  await page.addInitScript((value) => localStorage.setItem("lobbystack.locale", value), locale);
+  await page.addInitScript((value) => localStorage.setItem("callcenter.locale", value), locale);
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto(`/${locale}/signup`);
   await page.locator('input[type="email"]').fill(email);

@@ -1,8 +1,8 @@
 import type { StandardSchemaWithJSON } from "@modelcontextprotocol/server";
 
-import { apiJsonSchemaFor } from "@lobbystack/shared";
+import { apiJsonSchemaFor } from "@callcenter/shared";
 
-// Publishes a v1 contract schema from @lobbystack/shared as Standard Schema
+// Publishes a v1 contract schema from @callcenter/shared as Standard Schema
 // with JSON Schema attached, so tool output schemas are the same documents the
 // OpenAPI spec publishes, and results are checked against them.
 
@@ -13,7 +13,7 @@ export function contractSchema<T = Record<string, unknown>>(schema: ContractSche
   return {
     "~standard": {
       version: 1,
-      vendor: "lobbystack",
+      vendor: "callcenter",
       validate(value: unknown) {
         const result = schema.safeParse(value);
         if (result.success) return { value: result.data as T };

@@ -46,7 +46,7 @@ CREATE OR REPLACE FUNCTION app.reserve_trial_number_claim(target_business_id uui
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; user_phone text; user_phone_verified_at timestamptz; user_email_verified boolean; user_email text; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   -- An empty key is no key, and a version without a key records nothing.
   mark_user_key := NULLIF(btrim(mark_user_key), '');
   mark_phone_key := NULLIF(btrim(mark_phone_key), '');
@@ -102,7 +102,7 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text, smallint, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text, smallint, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text, smallint, text, text) TO callcenter_app;
 
 -- A release runs its migrations before it deploys the new admin, so the
 -- previous admin keeps claiming with the 9-argument call for a few minutes,
@@ -113,14 +113,14 @@ RETURNS uuid LANGUAGE sql SECURITY DEFINER SET search_path = public, app, pg_cat
   SELECT app.reserve_trial_number_claim(target_business_id, target_user_id, target_e164, selection, token_hash, request_key, request_ip_hash, request_device_hash, request_browser_timezone, NULL::smallint, NULL::text, NULL::text)
 $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) TO callcenter_app;
 
 -- Whether a phone already backed a free trial, in any workspace, including
 -- one deleted since, by its unsalted hash or by its key.
 CREATE OR REPLACE FUNCTION app.number_trial_phone_used(target_business_id uuid, target_user_id uuid, target_phone text, target_phone_key text)
 RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   IF target_phone IS NULL OR target_phone = '' THEN RETURN false; END IF;
   target_phone_key := NULLIF(btrim(target_phone_key), '');
   RETURN EXISTS (SELECT 1 FROM public.number_trials WHERE status <> 'failed' AND verified_phone = target_phone)
@@ -128,7 +128,7 @@ BEGIN
     OR (target_phone_key IS NOT NULL AND EXISTS (SELECT 1 FROM public.number_trial_marks WHERE NOT failed AND phone_key = target_phone_key));
 END $$;
 REVOKE ALL ON FUNCTION app.number_trial_phone_used(uuid, uuid, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_trial_phone_used(uuid, uuid, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_trial_phone_used(uuid, uuid, text, text) TO callcenter_app;
 
 -- The previous admin's call, without a key.
 CREATE OR REPLACE FUNCTION app.number_trial_phone_used(target_business_id uuid, target_user_id uuid, target_phone text)
@@ -136,7 +136,7 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, a
   SELECT app.number_trial_phone_used(target_business_id, target_user_id, target_phone, NULL::text)
 $$;
 REVOKE ALL ON FUNCTION app.number_trial_phone_used(uuid, uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_trial_phone_used(uuid, uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_trial_phone_used(uuid, uuid, text) TO callcenter_app;
 
 -- The number step's pre-check, as migration 0230 left it, reading the marks by
 -- their keys too. The admin computes the keys from the users row it reads in
@@ -145,7 +145,7 @@ CREATE OR REPLACE FUNCTION app.number_trial_used(target_business_id uuid, target
 RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE user_row public.users%ROWTYPE;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   target_user_key := NULLIF(btrim(target_user_key), '');
   target_phone_key := NULLIF(btrim(target_phone_key), '');
   SELECT * INTO user_row FROM public.users WHERE id = target_user_id;
@@ -155,7 +155,7 @@ BEGIN
     OR (target_phone_key IS NOT NULL AND user_row.phone_verified_at IS NOT NULL AND EXISTS (SELECT 1 FROM public.number_trial_marks WHERE NOT failed AND phone_key = target_phone_key));
 END $$;
 REVOKE ALL ON FUNCTION app.number_trial_used(uuid, uuid, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_trial_used(uuid, uuid, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_trial_used(uuid, uuid, text, text) TO callcenter_app;
 
 -- The previous admin's call, without keys.
 CREATE OR REPLACE FUNCTION app.number_trial_used(target_business_id uuid, target_user_id uuid)
@@ -163,7 +163,7 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, a
   SELECT app.number_trial_used(target_business_id, target_user_id, NULL::text, NULL::text)
 $$;
 REVOKE ALL ON FUNCTION app.number_trial_used(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_trial_used(uuid, uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_trial_used(uuid, uuid) TO callcenter_app;
 
 -- The worker's hourly sweep, as migration 0238 left it. The email's key goes
 -- with its hash after 12 months, and a mark with a phone, by hash or key,
@@ -184,4 +184,4 @@ BEGIN
   RETURN deleted;
 END $$;
 REVOKE ALL ON FUNCTION app.prune_number_trial_marks(timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.prune_number_trial_marks(timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.prune_number_trial_marks(timestamptz) TO callcenter_worker;

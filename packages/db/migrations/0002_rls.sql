@@ -1,6 +1,6 @@
 CREATE SCHEMA IF NOT EXISTS app;
 
-GRANT USAGE ON SCHEMA app TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
+GRANT USAGE ON SCHEMA app TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
 
 CREATE OR REPLACE FUNCTION app.current_user_id()
 RETURNS uuid
@@ -30,10 +30,10 @@ SECURITY INVOKER
 SET search_path = pg_catalog
 AS $$
   SELECT CASE COALESCE(NULLIF(current_setting('app.actor_type', true), ''), 'none')
-    WHEN 'operator' THEN CASE WHEN current_user = 'lobbystack_app' THEN 'operator' ELSE 'none' END
-    WHEN 'system' THEN CASE WHEN current_user = 'lobbystack_app' THEN 'system' ELSE 'none' END
-    WHEN 'worker' THEN CASE WHEN current_user = 'lobbystack_worker' THEN 'worker' ELSE 'none' END
-    WHEN 'dispatcher' THEN CASE WHEN current_user = 'lobbystack_dispatcher' THEN 'dispatcher' ELSE 'none' END
+    WHEN 'operator' THEN CASE WHEN current_user = 'callcenter_app' THEN 'operator' ELSE 'none' END
+    WHEN 'system' THEN CASE WHEN current_user = 'callcenter_app' THEN 'system' ELSE 'none' END
+    WHEN 'worker' THEN CASE WHEN current_user = 'callcenter_worker' THEN 'worker' ELSE 'none' END
+    WHEN 'dispatcher' THEN CASE WHEN current_user = 'callcenter_dispatcher' THEN 'dispatcher' ELSE 'none' END
     ELSE 'none'
   END
 $$;
@@ -70,11 +70,11 @@ REVOKE ALL ON FUNCTION app.current_business_id() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.current_actor_type() FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.has_business_membership(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.can_access_business(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.current_user_id() TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
-GRANT EXECUTE ON FUNCTION app.current_business_id() TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
-GRANT EXECUTE ON FUNCTION app.current_actor_type() TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
-GRANT EXECUTE ON FUNCTION app.has_business_membership(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
-GRANT EXECUTE ON FUNCTION app.can_access_business(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.current_user_id() TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
+GRANT EXECUTE ON FUNCTION app.current_business_id() TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
+GRANT EXECUTE ON FUNCTION app.current_actor_type() TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
+GRANT EXECUTE ON FUNCTION app.has_business_membership(uuid) TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
+GRANT EXECUTE ON FUNCTION app.can_access_business(uuid) TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
 
 DO $$
 DECLARE
@@ -100,29 +100,29 @@ BEGIN
     EXECUTE format('ALTER TABLE public.%I FORCE ROW LEVEL SECURITY', auth_table_name);
     EXECUTE format('DROP POLICY IF EXISTS %I_auth_access ON public.%I', auth_table_name, auth_table_name);
     EXECUTE format(
-      'CREATE POLICY %I_auth_access ON public.%I TO lobbystack_auth USING (true) WITH CHECK (true)',
+      'CREATE POLICY %I_auth_access ON public.%I TO callcenter_auth USING (true) WITH CHECK (true)',
       auth_table_name, auth_table_name
     );
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO lobbystack_auth', auth_table_name);
+    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO callcenter_auth', auth_table_name);
   END LOOP;
 
   ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
   ALTER TABLE public.users FORCE ROW LEVEL SECURITY;
   DROP POLICY IF EXISTS users_self_access ON public.users;
   CREATE POLICY users_self_access ON public.users
-    FOR ALL TO lobbystack_app
+    FOR ALL TO callcenter_app
     USING (id = app.current_user_id())
     WITH CHECK (id = app.current_user_id());
-  GRANT SELECT (id, platform_role, active_business_id), UPDATE (active_business_id, updated_at) ON public.users TO lobbystack_app;
+  GRANT SELECT (id, platform_role, active_business_id), UPDATE (active_business_id, updated_at) ON public.users TO callcenter_app;
 
   ALTER TABLE public.affiliate_profiles ENABLE ROW LEVEL SECURITY;
   ALTER TABLE public.affiliate_profiles FORCE ROW LEVEL SECURITY;
   DROP POLICY IF EXISTS affiliate_profiles_access ON public.affiliate_profiles;
   CREATE POLICY affiliate_profiles_access ON public.affiliate_profiles
-    FOR ALL TO lobbystack_app
+    FOR ALL TO callcenter_app
     USING (app.current_actor_type() = 'system' OR user_id = app.current_user_id())
     WITH CHECK (app.current_actor_type() = 'system' OR user_id = app.current_user_id());
-  GRANT SELECT, INSERT, UPDATE, DELETE ON public.affiliate_profiles TO lobbystack_app;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON public.affiliate_profiles TO callcenter_app;
 
   FOREACH table_name IN ARRAY tenant_tables LOOP
     IF to_regclass(format('public.%I', table_name)) IS NULL THEN
@@ -152,18 +152,18 @@ BEGIN
         table_name, table_name
       );
     END IF;
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO lobbystack_app, lobbystack_worker', table_name);
-    EXECUTE format('GRANT SELECT ON public.%I TO lobbystack_readonly', table_name);
+    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO callcenter_app, callcenter_worker', table_name);
+    EXECUTE format('GRANT SELECT ON public.%I TO callcenter_readonly', table_name);
   END LOOP;
 END
 $$;
 
 DROP POLICY IF EXISTS businesses_dispatcher_select ON public.businesses;
 CREATE POLICY businesses_dispatcher_select ON public.businesses
-  FOR SELECT TO lobbystack_dispatcher
+  FOR SELECT TO callcenter_dispatcher
   USING (app.current_actor_type() = 'dispatcher');
-GRANT SELECT ON public.businesses TO lobbystack_dispatcher;
+GRANT SELECT ON public.businesses TO callcenter_dispatcher;
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.users, public.accounts, public.sessions, public.verifications TO lobbystack_auth;
-GRANT SELECT (id, active_business_id), UPDATE (active_business_id) ON public.users TO lobbystack_app;
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO lobbystack_auth, lobbystack_app, lobbystack_worker, lobbystack_dispatcher;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.users, public.accounts, public.sessions, public.verifications TO callcenter_auth;
+GRANT SELECT (id, active_business_id), UPDATE (active_business_id) ON public.users TO callcenter_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO callcenter_auth, callcenter_app, callcenter_worker, callcenter_dispatcher;

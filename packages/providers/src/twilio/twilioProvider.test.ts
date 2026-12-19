@@ -30,8 +30,8 @@ describe("TwilioProvider phone provisioning", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("blocks unapproved sends and inventory mutations during certification", async () => {
-    vi.stubEnv("LOBBYSTACK_CERTIFICATION_MODE", "true");
-    vi.stubEnv("LOBBYSTACK_CERTIFICATION_PHONES", "+14165550123");
+    vi.stubEnv("CALLCENTER_CERTIFICATION_MODE", "true");
+    vi.stubEnv("CALLCENTER_CERTIFICATION_PHONES", "+14165550123");
     const client = provider();
     await expect(client.sendSms({ to: "+14165550999", from: "+14165550100", body: "fixture" })).rejects.toThrow("CERTIFICATION_RECIPIENT_BLOCKED");
     await expect(client.verifyPhone({ to: "+14165550999", serviceSid: "fixture" })).rejects.toThrow("CERTIFICATION_RECIPIENT_BLOCKED");
@@ -60,10 +60,10 @@ describe("TwilioProvider phone provisioning", () => {
 
   it("purchases and can reconcile an already-owned number", async () => {
     mocks.incomingPhoneNumbers.create.mockResolvedValue({ sid: "PN123", phoneNumber: "+14165550100", smsUrl: "https://app.test/sms", voiceUrl: "https://app.test/voice" });
-    mocks.incomingPhoneNumbers.list.mockResolvedValue([{ sid: "PN123", phoneNumber: "+14165550100", friendlyName: "LobbyStack" }]);
+    mocks.incomingPhoneNumbers.list.mockResolvedValue([{ sid: "PN123", phoneNumber: "+14165550100", friendlyName: "Digital Construct Call Center" }]);
     const twilio = provider();
-    expect(await twilio.purchasePhoneNumber({ e164: "+14165550100", friendlyName: "LobbyStack", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", smsUrl: "https://app.test/sms" });
-    expect(await twilio.findOwnedPhoneNumber({ e164: "+14165550100" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", friendlyName: "LobbyStack" });
+    expect(await twilio.purchasePhoneNumber({ e164: "+14165550100", friendlyName: "Digital Construct Call Center", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", smsUrl: "https://app.test/sms" });
+    expect(await twilio.findOwnedPhoneNumber({ e164: "+14165550100" })).toEqual({ providerPhoneId: "PN123", e164: "+14165550100", friendlyName: "Digital Construct Call Center" });
   });
 
   it("lists mobile inventory and buys a number under its regulatory bundle and address", async () => {
@@ -72,7 +72,7 @@ describe("TwilioProvider phone provisioning", () => {
     const twilio = provider();
     expect(await twilio.listAvailablePhoneNumbers({ countryCode: "AU", kind: "mobile", limit: 10 })).toEqual([{ phoneE164: "+61491570006", countryCode: "AU", capabilities: { sms: true, voice: true } }]);
     expect(mocks.localList).not.toHaveBeenCalled();
-    await twilio.purchasePhoneNumber({ e164: "+61491570006", friendlyName: "LobbyStack", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status", bundleSid: "BU123", addressSid: "AD123" });
+    await twilio.purchasePhoneNumber({ e164: "+61491570006", friendlyName: "Digital Construct Call Center", smsUrl: "https://app.test/sms", statusCallbackUrl: "https://app.test/status", bundleSid: "BU123", addressSid: "AD123" });
     expect(mocks.incomingPhoneNumbers.create).toHaveBeenCalledWith(expect.objectContaining({ phoneNumber: "+61491570006", bundleSid: "BU123", addressSid: "AD123" }));
   });
 

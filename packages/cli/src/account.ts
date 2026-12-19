@@ -8,9 +8,9 @@ import { userAgent } from "./version";
 // Logging in, and the profiles that hold a dashboard address and an API key.
 
 const loginUsage = [
-  "lobbystack login --url <dashboard URL> --key <API key> [--profile <name>] [--business <id>]",
-  "lobbystack login --url <dashboard URL> --key-stdin [--profile <name>] [--business <id>]",
-  "lobbystack login [--profile <name>] [--business <id>], with LOBBYSTACK_URL and LOBBYSTACK_API_KEY set",
+  "callcenter login --url <dashboard URL> --key <API key> [--profile <name>] [--business <id>]",
+  "callcenter login --url <dashboard URL> --key-stdin [--profile <name>] [--business <id>]",
+  "callcenter login [--profile <name>] [--business <id>], with CALLCENTER_URL and CALLCENTER_API_KEY set",
 ].join("\n");
 
 export const login: Command = {
@@ -26,8 +26,8 @@ export const login: Command = {
     // The address and the key come from one place, so a key is only ever checked against the server it's saved for.
     const flagged = values.url !== undefined || values.key !== undefined || values["key-stdin"] !== undefined;
     if (flagged && (values.url === undefined || (values.key === undefined) === (values["key-stdin"] !== true))) throw new CliError(`Pass --url with either --key or --key-stdin.\nUsage: ${loginUsage}`);
-    const url = flagged ? stringValue(values, "url") : io.env.LOBBYSTACK_URL?.trim();
-    const key = flagged ? (stringValue(values, "key") ?? await io.readStdin?.())?.trim() : io.env.LOBBYSTACK_API_KEY?.trim();
+    const url = flagged ? stringValue(values, "url") : io.env.CALLCENTER_URL?.trim();
+    const key = flagged ? (stringValue(values, "key") ?? await io.readStdin?.())?.trim() : io.env.CALLCENTER_API_KEY?.trim();
     if (!url || !key) throw new CliError(`Pass the dashboard's address and an API key.\nUsage: ${loginUsage}`);
     const name = assertProfileName(stringValue(values, "profile") ?? DEFAULT_PROFILE);
     const base = normalizeBaseUrl(url);
@@ -37,14 +37,14 @@ export const login: Command = {
     config.profiles[name] = { url: base, key, ...(business ? { business } : {}) };
     config.current = name;
     await writeConfig(path, config);
-    const pick = me.platform && !me.business ? " It's a platform key: pick a business with lobbystack business use <id>, or pass --business." : "";
+    const pick = me.platform && !me.business ? " It's a platform key: pick a business with callcenter business use <id>, or pass --business." : "";
     print(output, { profile: name, url: base, ...me }, () => `Logged in to ${base} with ${me.api_key.name} (${me.api_key.prefix}). Commands now use the ${name} profile.${me.business ? ` Business: ${me.business.name}.` : ""}${pick}`);
   },
 };
 
 export const logout: Command = {
   summary: "Forget a profile and the API key saved with it.",
-  usage: "lobbystack logout [--profile <name>]",
+  usage: "callcenter logout [--profile <name>]",
   async run({ output, values, configPath: path }) {
     const config = await readConfig(path);
     const name = stringValue(values, "profile") ?? config.current ?? DEFAULT_PROFILE;
@@ -58,13 +58,13 @@ export const logout: Command = {
 
 export const whoami: Command = {
   summary: "Show the API key in use, its business and its scopes.",
-  usage: "lobbystack whoami [--profile <name>] [--business <id>]",
+  usage: "callcenter whoami [--profile <name>] [--business <id>]",
   operations: ["getMe"],
   async run({ output, connect }) {
     const { client, connection } = await connect();
     const me = (await client.call("getMe")).data;
     print(output, { profile: connection.profile, url: connection.url, ...me }, () => formatFields([
-      ["Profile", connection.profile ? `${connection.profile} (${connection.url})` : `LOBBYSTACK_URL and LOBBYSTACK_API_KEY (${connection.url})`],
+      ["Profile", connection.profile ? `${connection.profile} (${connection.url})` : `CALLCENTER_URL and CALLCENTER_API_KEY (${connection.url})`],
       ["API key", `${me.api_key.name} (${me.api_key.prefix})`],
       // A server from before the renames sends only partner, the old name for group, and access, the old name for reach. A partner's key has the partner as its group.
       ...(me.platform?.partner_id ? [["Partner", `${me.platform.partner_id}, access to the partner's businesses`] as const] : me.platform ? [["Group", `${me.platform.group ?? me.platform.partner}, access to ${(me.platform.reach ?? me.platform.access) === "all" ? "every business" : "its own businesses"}`] as const] : []),
@@ -74,7 +74,7 @@ export const whoami: Command = {
   },
 };
 
-const profilesUsage = "lobbystack profiles\nlobbystack profiles use <name>";
+const profilesUsage = "callcenter profiles\ncallcenter profiles use <name>";
 
 export const profiles: Command = {
   summary: "List the saved profiles, or pick the one commands use.",

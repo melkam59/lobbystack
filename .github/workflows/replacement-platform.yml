@@ -44,12 +44,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
-      DATABASE_URL: postgres://postgres:lobbystack@127.0.0.1:5432/lobbystack
+      DATABASE_URL: postgres://postgres:callcenter@127.0.0.1:5432/callcenter
       REDIS_URL: redis://127.0.0.1:6379
-      LOBBYSTACK_APP_DATABASE_URL: postgres://lobbystack_app:app@127.0.0.1:5432/lobbystack
-      LOBBYSTACK_AUTH_DATABASE_URL: postgres://lobbystack_auth:auth@127.0.0.1:5432/lobbystack
-      LOBBYSTACK_WORKER_DATABASE_URL: postgres://lobbystack_worker:worker@127.0.0.1:5432/lobbystack
-      LOBBYSTACK_DISPATCHER_DATABASE_URL: postgres://lobbystack_dispatcher:dispatcher@127.0.0.1:5432/lobbystack
+      CALLCENTER_APP_DATABASE_URL: postgres://callcenter_app:app@127.0.0.1:5432/callcenter
+      CALLCENTER_AUTH_DATABASE_URL: postgres://callcenter_auth:auth@127.0.0.1:5432/callcenter
+      CALLCENTER_WORKER_DATABASE_URL: postgres://callcenter_worker:worker@127.0.0.1:5432/callcenter
+      CALLCENTER_DISPATCHER_DATABASE_URL: postgres://callcenter_dispatcher:dispatcher@127.0.0.1:5432/callcenter
       VERIFY_RLS_BEHAVIOR: "true"
       # The marketing site links to, and asks about the session on, the e2e server
       # (playwright.config.ts) rather than production. The build fixes it, as in
@@ -59,12 +59,12 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_PASSWORD: lobbystack
-          POSTGRES_DB: lobbystack
+          POSTGRES_PASSWORD: callcenter
+          POSTGRES_DB: callcenter
         ports:
           - 5432:5432
         options: >-
-          --health-cmd="pg_isready -U postgres -d lobbystack"
+          --health-cmd="pg_isready -U postgres -d callcenter"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20
@@ -100,7 +100,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - name: Initialize replacement runtime roles
-        run: PGPASSWORD=lobbystack PGHOST=127.0.0.1 PGPORT=5432 POSTGRES_USER=postgres POSTGRES_DB=lobbystack bash docker/postgres/init/roles.sh
+        run: PGPASSWORD=callcenter PGHOST=127.0.0.1 PGPORT=5432 POSTGRES_USER=postgres POSTGRES_DB=callcenter bash docker/postgres/init/roles.sh
       - run: pnpm db:migrate
       - name: Verify migration rerun safety
         run: pnpm db:migrate
@@ -131,7 +131,7 @@ jobs:
       - run: pnpm replacement:locale
       # Workspace packages resolve their main/subpath exports from dist/, and the
       # deterministic baseline below runs `pnpm test`. ci.yml builds before testing;
-      # this job must too, or package imports like @lobbystack/telemetry/node fail.
+      # this job must too, or package imports like @callcenter/telemetry/node fail.
       - name: Build workspace packages
         run: pnpm -r --filter "./packages/**" build
       - name: Run deterministic release baseline
@@ -143,8 +143,8 @@ jobs:
           name: replacement-deterministic-baseline-${{ github.sha }}
           path: certification-results/deterministic-baseline.json
           retention-days: 90
-      - run: pnpm --filter @lobbystack/admin exec playwright install --with-deps chromium
-      - run: pnpm --filter @lobbystack/admin e2e
+      - run: pnpm --filter @callcenter/admin exec playwright install --with-deps chromium
+      - run: pnpm --filter @callcenter/admin e2e
       - run: pnpm replacement:telemetry
       # By this step the workspace also holds installed packages, build output,
       # test reports and Trivy's own database cache (.cache/trivy). Scanning them

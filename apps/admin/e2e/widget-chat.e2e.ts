@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
-import { billingAccounts, businesses, conversations, createDatabaseClient, messages, outboxMessages, widgetKeys, defaultAgentIdOf } from "@lobbystack/db";
+import { billingAccounts, businesses, conversations, createDatabaseClient, messages, outboxMessages, widgetKeys, defaultAgentIdOf } from "@callcenter/db";
 import { startWidgetProvider } from "./fixtures/widget-provider";
 import english from "../public/locales/en/widget.json" with { type: "json" };
 import french from "../public/locales/fr/widget.json" with { type: "json" };
@@ -15,7 +15,7 @@ for (const locale of ["en", "fr"] as const) for (const viewport of [{ width: 144
     test.skip(process.env.WIDGET_E2E !== "1", "Requires the isolated local AI endpoint; never run against live provider keys.");
     const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
     if (!databaseUrl) throw new Error("Disposable E2E database required.");
-    const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+    const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
     const businessId = randomUUID(); const key = `widget-e2e-${randomUUID()}`;
     const context = await browser.newContext({ viewport, locale });
     const t = locale === "fr" ? french : english;

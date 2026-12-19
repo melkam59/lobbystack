@@ -3,9 +3,9 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { normalizeIP } from "@better-auth/core/utils/ip";
 import { and, eq, sql } from "drizzle-orm";
 
-import { businesses, widgetKeys as widgetKeysTable, withBusinessTransaction } from "@lobbystack/db";
-import { defaultWidgetConfig, normalizeInterfaceLocale, widgetConfigSchema, type WidgetAppearance, type WidgetConfig, type WidgetKeyConfig } from "@lobbystack/shared";
-import { hashWidgetKey } from "@lobbystack/domain";
+import { businesses, widgetKeys as widgetKeysTable, withBusinessTransaction } from "@callcenter/db";
+import { defaultWidgetConfig, normalizeInterfaceLocale, widgetConfigSchema, type WidgetAppearance, type WidgetConfig, type WidgetKeyConfig } from "@callcenter/shared";
+import { hashWidgetKey } from "@callcenter/domain";
 
 import { getWorkerDatabase } from "./api-helpers";
 import { trustedClientIp } from "./trusted-client-ip";

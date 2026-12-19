@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { ImageUp, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { MAX_APP_NAME_LENGTH, MAX_BRAND_LOGO_BYTES, brandLogoContentType, brandLogoContentTypes, normalizeAppName } from "@lobbystack/shared";
+import { MAX_APP_NAME_LENGTH, MAX_BRAND_LOGO_BYTES, brandLogoContentType, brandLogoContentTypes, normalizeAppName } from "@callcenter/shared";
 
 import { BrandLockup } from "@/components/brand-mark";
 import { useBranding } from "@/components/branding-provider";

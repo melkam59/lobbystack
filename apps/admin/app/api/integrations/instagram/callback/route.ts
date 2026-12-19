@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { connectInstagramAccount } from "@lobbystack/domain";
-import { SecretBox } from "@lobbystack/providers";
+import { connectInstagramAccount } from "@callcenter/domain";
+import { SecretBox } from "@callcenter/providers";
 import { asApiResponse, jsonError, requireApiSession } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 import { consumeInstagramOAuthState, enforceInstagramOAuthRateLimits, instagramProvider, verifyInstagramOAuthState } from "@/lib/instagram-oauth";

@@ -1,4 +1,4 @@
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { recordProductEventBestEffort } from "./productEvents";

@@ -1,22 +1,22 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businessMemberships, businesses, businessNotifications, createDatabaseClient, outboxMessages, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import type { AuthzRole } from "@lobbystack/contracts";
-import type { ProductUpdateEntry } from "@lobbystack/shared";
+import { businessMemberships, businesses, businessNotifications, createDatabaseClient, outboxMessages, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import type { AuthzRole } from "@callcenter/contracts";
+import type { ProductUpdateEntry } from "@callcenter/shared";
 
 import { listBusinessNotifications, markBusinessNotificationsRead, postBusinessNotificationInTransaction, postProductUpdates, resolveBusinessNotificationsInTransaction, type NotificationReader } from "./businessNotifications";
 import { capabilityNames, type Capability } from "./businessAccess";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Notification integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 /** The most queries one connection had sent and not yet finished at the same time. */
@@ -56,7 +56,7 @@ async function business(tx: DatabaseTransaction, team: Array<{ userId: string; r
 }
 
 /** Runs as a runtime role, so row-level security applies. */
-async function as<T>(tx: DatabaseTransaction, role: "lobbystack_worker" | "lobbystack_app", run: (db: Database) => Promise<T>): Promise<T> {
+async function as<T>(tx: DatabaseTransaction, role: "callcenter_worker" | "callcenter_app", run: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local session authorization ${role}`));
   try {
     return await run(tx as unknown as Database);
@@ -68,13 +68,13 @@ async function as<T>(tx: DatabaseTransaction, role: "lobbystack_worker" | "lobby
 const reader = (role: AuthzRole, capabilities: readonly Capability[] = capabilityNames): NotificationReader => ({ role, can: (capability) => capabilities.includes(capability) });
 const owner = reader("business_owner");
 
-const post = (tx: DatabaseTransaction, input: Parameters<typeof postBusinessNotificationInTransaction>[1]) => as(tx, "lobbystack_worker", (db) => withBusinessTransaction(db, { businessId: input.businessId, actorType: "worker" }, (inner) => postBusinessNotificationInTransaction(inner, input)));
-const resolve = (tx: DatabaseTransaction, input: Parameters<typeof resolveBusinessNotificationsInTransaction>[1]) => as(tx, "lobbystack_worker", (db) => withBusinessTransaction(db, { businessId: input.businessId, actorType: "worker" }, (inner) => resolveBusinessNotificationsInTransaction(inner, input)));
-const list = (tx: DatabaseTransaction, userId: string, businessId: string, who: NotificationReader = owner, now?: Date) => as(tx, "lobbystack_app", (db) => listBusinessNotifications({ db }, { userId, businessId, reader: who, ...(now ? { now } : {}) }));
-const markRead = (tx: DatabaseTransaction, userId: string, businessId: string, input: { ids?: string[]; all?: boolean }, now?: Date) => as(tx, "lobbystack_app", (db) => markBusinessNotificationsRead({ db }, { userId, businessId, reader: owner, ...input, ...(now ? { now } : {}) }));
+const post = (tx: DatabaseTransaction, input: Parameters<typeof postBusinessNotificationInTransaction>[1]) => as(tx, "callcenter_worker", (db) => withBusinessTransaction(db, { businessId: input.businessId, actorType: "worker" }, (inner) => postBusinessNotificationInTransaction(inner, input)));
+const resolve = (tx: DatabaseTransaction, input: Parameters<typeof resolveBusinessNotificationsInTransaction>[1]) => as(tx, "callcenter_worker", (db) => withBusinessTransaction(db, { businessId: input.businessId, actorType: "worker" }, (inner) => resolveBusinessNotificationsInTransaction(inner, input)));
+const list = (tx: DatabaseTransaction, userId: string, businessId: string, who: NotificationReader = owner, now?: Date) => as(tx, "callcenter_app", (db) => listBusinessNotifications({ db }, { userId, businessId, reader: who, ...(now ? { now } : {}) }));
+const markRead = (tx: DatabaseTransaction, userId: string, businessId: string, input: { ids?: string[]; all?: boolean }, now?: Date) => as(tx, "callcenter_app", (db) => markBusinessNotificationsRead({ db }, { userId, businessId, reader: owner, ...input, ...(now ? { now } : {}) }));
 
 /** The PostgreSQL error a statement failed with, or null when it ran. Runs in a savepoint so the test's transaction stays usable. */
-async function refused(tx: DatabaseTransaction, role: "lobbystack_app", context: { userId: string; businessId: string; actorType: string }, statement: ReturnType<typeof sql>): Promise<string | null> {
+async function refused(tx: DatabaseTransaction, role: "callcenter_app", context: { userId: string; businessId: string; actorType: string }, statement: ReturnType<typeof sql>): Promise<string | null> {
   try {
     await tx.transaction(async (inner) => {
       await inner.execute(sql.raw(`set local session authorization ${role}`));
@@ -163,14 +163,14 @@ describe.skipIf(!testUrl)("bell notifications against PostgreSQL roles", () => {
       const businessId = await business(tx, [{ userId: sam, role: "business_owner" }, { userId: viewer, role: "viewer" }]);
       await post(tx, { businessId, kind: "payment_failed", key: "payment_failed" });
       await post(tx, { businessId, kind: "invite_accepted", key: "invite_accepted:x", recipientUserId: sam, params: { email: "alex@example.com" } });
-      await post(tx, { businessId, kind: "product_update", key: "product_update:agents", params: { copy: { en: { title: "T", description: "D", href: "https://lobbystack.com/changelog/" } } } });
+      await post(tx, { businessId, kind: "product_update", key: "product_update:agents", params: { copy: { en: { title: "T", description: "D", href: "https://callcenter.srv1912542.hstgr.cloud/changelog/" } } } });
       expect((await list(tx, sam, businessId)).map((item) => item.kind).sort()).toEqual(["invite_accepted", "payment_failed", "product_update"]);
       expect((await list(tx, viewer, businessId, reader("viewer"))).map((item) => item.kind)).toEqual(["product_update"]);
       // A partner's business gives no billing, so its owner never sees the host's billing items.
       expect((await list(tx, sam, businessId, reader("business_owner", ["activity", "setup", "team"]))).map((item) => item.kind).sort()).toEqual(["invite_accepted", "product_update"]);
       // Marking an item you can't see changes nothing.
       const [billing] = await tx.select({ id: businessNotifications.id }).from(businessNotifications).where(and(eq(businessNotifications.businessId, businessId), eq(businessNotifications.kind, "payment_failed")));
-      expect(await as(tx, "lobbystack_app", (db) => markBusinessNotificationsRead({ db }, { userId: viewer, businessId, reader: reader("viewer"), ids: [billing!.id] }))).toBe(0);
+      expect(await as(tx, "callcenter_app", (db) => markBusinessNotificationsRead({ db }, { userId: viewer, businessId, reader: reader("viewer"), ids: [billing!.id] }))).toBe(0);
     });
   });
 
@@ -184,14 +184,14 @@ describe.skipIf(!testUrl)("bell notifications against PostgreSQL roles", () => {
       // Someone outside the team, in the business's context, sees nothing.
       expect(await list(tx, stranger, businessId)).toEqual([]);
       expect(await list(tx, stranger, other)).toEqual([]);
-      expect(await refused(tx, "lobbystack_app", { userId: stranger, businessId, actorType: "operator" }, sql`insert into public.business_notification_reads (notification_id, user_id, business_id) values (${id}, ${stranger}, ${businessId})`)).toBe("42501");
+      expect(await refused(tx, "callcenter_app", { userId: stranger, businessId, actorType: "operator" }, sql`insert into public.business_notification_reads (notification_id, user_id, business_id) values (${id}, ${stranger}, ${businessId})`)).toBe("42501");
       // A teammate can't write a read for someone else.
-      expect(await refused(tx, "lobbystack_app", { userId: sam, businessId, actorType: "operator" }, sql`insert into public.business_notification_reads (notification_id, user_id, business_id) values (${id}, ${stranger}, ${businessId})`)).toBe("42501");
-      expect(await refused(tx, "lobbystack_app", { userId: sam, businessId, actorType: "operator" }, sql`insert into public.business_notification_reads (notification_id, user_id, business_id) values (${id}, ${sam}, ${businessId})`)).toBeNull();
+      expect(await refused(tx, "callcenter_app", { userId: sam, businessId, actorType: "operator" }, sql`insert into public.business_notification_reads (notification_id, user_id, business_id) values (${id}, ${stranger}, ${businessId})`)).toBe("42501");
+      expect(await refused(tx, "callcenter_app", { userId: sam, businessId, actorType: "operator" }, sql`insert into public.business_notification_reads (notification_id, user_id, business_id) values (${id}, ${sam}, ${businessId})`)).toBeNull();
       // The app role can't delete a notification.
-      expect(await refused(tx, "lobbystack_app", { userId: sam, businessId, actorType: "operator" }, sql`delete from public.business_notifications where id = ${id}`)).toBe("42501");
+      expect(await refused(tx, "callcenter_app", { userId: sam, businessId, actorType: "operator" }, sql`delete from public.business_notifications where id = ${id}`)).toBe("42501");
       // A person reads only their own reads.
-      const rows = await as(tx, "lobbystack_app", (db) => withBusinessTransaction(db, { userId: stranger, businessId, actorType: "operator" }, (inner) => inner.execute(sql`select count(*)::int as count from public.business_notification_reads`)));
+      const rows = await as(tx, "callcenter_app", (db) => withBusinessTransaction(db, { userId: stranger, businessId, actorType: "operator" }, (inner) => inner.execute(sql`select count(*)::int as count from public.business_notification_reads`)));
       expect((rows.rows[0] as { count: number }).count).toBe(0);
     });
   });
@@ -200,7 +200,7 @@ describe.skipIf(!testUrl)("bell notifications against PostgreSQL roles", () => {
     await rollbackTest(async (tx) => {
       const sam = await user(tx);
       const businessId = await business(tx, [{ userId: sam, role: "business_owner" }]);
-      const kept = await as(tx, "lobbystack_app", (db) => withBusinessTransaction(db, { userId: randomUUID(), businessId, actorType: "operator" }, async (inner) => {
+      const kept = await as(tx, "callcenter_app", (db) => withBusinessTransaction(db, { userId: randomUUID(), businessId, actorType: "operator" }, async (inner) => {
         const id = await postBusinessNotificationInTransaction(inner, { businessId, kind: "payment_failed", key: "payment_failed" });
         const after = await inner.execute(sql`select 1 as one`);
         return { id, after: after.rows.length };
@@ -214,9 +214,9 @@ describe.skipIf(!testUrl)("bell notifications against PostgreSQL roles", () => {
       const sam = await user(tx);
       const businessId = await business(tx, [{ userId: sam, role: "business_owner" }], { createdAt: at("2026-11-01T15:00:00Z") });
       const selfHosted = await business(tx, [{ userId: sam, role: "business_owner" }], { createdAt: at("2026-11-01T15:00:00Z"), deploymentMode: "self_hosted_standard" });
-      const entry = (slug: string, pubDate: string): ProductUpdateEntry => ({ slug, pubDate, dashboardHref: "/agents", copy: { en: { title: slug, description: "Line", href: `https://lobbystack.com/changelog/#${slug}` } } });
+      const entry = (slug: string, pubDate: string): ProductUpdateEntry => ({ slug, pubDate, dashboardHref: "/agents", copy: { en: { title: slug, description: "Line", href: `https://callcenter.srv1912542.hstgr.cloud/changelog/#${slug}` } } });
       const entries = [entry("before-signup", "2026-10-20T00:00:00.000Z"), entry("same-day", "2026-11-01T00:00:00.000Z"), entry("released", "2026-11-05T00:00:00.000Z"), entry("tomorrow", "2026-11-11T00:00:00.000Z")];
-      const run = (id: string, now: string) => as(tx, "lobbystack_worker", (db) => postProductUpdates({ db }, { businessId: id, entries, now: at(now) }));
+      const run = (id: string, now: string) => as(tx, "callcenter_worker", (db) => postProductUpdates({ db }, { businessId: id, entries, now: at(now) }));
       expect(await run(businessId, "2026-11-10T12:00:00Z")).toEqual(["same-day", "released"]);
       expect(await run(businessId, "2026-11-10T13:00:00Z")).toEqual([]);
       expect(await run(businessId, "2026-11-11T01:00:00Z")).toEqual(["tomorrow"]);

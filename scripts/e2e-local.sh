@@ -114,18 +114,18 @@ echo "==> Starting isolated PostgreSQL, Redis, and Mailpit"
 # .env names a migrator URL pointing at their own database. Without this the
 # migrations and the seed land there instead of the container below, leaving
 # these containers empty and every spec failing on a missing `users` table.
-export LOBBYSTACK_SKIP_ENV_FILES=true
+export CALLCENTER_SKIP_ENV_FILES=true
 
-export DATABASE_URL="postgres://postgres:e2e-postgres@127.0.0.1:${POSTGRES_PORT}/lobbystack"
-export LOBBYSTACK_MIGRATOR_DATABASE_URL="postgres://postgres:e2e-postgres@127.0.0.1:${POSTGRES_PORT}/lobbystack"
-export LOBBYSTACK_APP_DATABASE_URL="postgres://lobbystack_app:app@127.0.0.1:${POSTGRES_PORT}/lobbystack"
-export LOBBYSTACK_AUTH_DATABASE_URL="postgres://lobbystack_auth:auth@127.0.0.1:${POSTGRES_PORT}/lobbystack"
-export LOBBYSTACK_WORKER_DATABASE_URL="postgres://lobbystack_worker:worker@127.0.0.1:${POSTGRES_PORT}/lobbystack"
-export LOBBYSTACK_DISPATCHER_DATABASE_URL="postgres://lobbystack_dispatcher:dispatcher@127.0.0.1:${POSTGRES_PORT}/lobbystack"
-export LOBBYSTACK_APP_PASSWORD=app
-export LOBBYSTACK_AUTH_PASSWORD=auth
-export LOBBYSTACK_WORKER_PASSWORD=worker
-export LOBBYSTACK_DISPATCHER_PASSWORD=dispatcher
+export DATABASE_URL="postgres://postgres:e2e-postgres@127.0.0.1:${POSTGRES_PORT}/callcenter"
+export CALLCENTER_MIGRATOR_DATABASE_URL="postgres://postgres:e2e-postgres@127.0.0.1:${POSTGRES_PORT}/callcenter"
+export CALLCENTER_APP_DATABASE_URL="postgres://callcenter_app:app@127.0.0.1:${POSTGRES_PORT}/callcenter"
+export CALLCENTER_AUTH_DATABASE_URL="postgres://callcenter_auth:auth@127.0.0.1:${POSTGRES_PORT}/callcenter"
+export CALLCENTER_WORKER_DATABASE_URL="postgres://callcenter_worker:worker@127.0.0.1:${POSTGRES_PORT}/callcenter"
+export CALLCENTER_DISPATCHER_DATABASE_URL="postgres://callcenter_dispatcher:dispatcher@127.0.0.1:${POSTGRES_PORT}/callcenter"
+export CALLCENTER_APP_PASSWORD=app
+export CALLCENTER_AUTH_PASSWORD=auth
+export CALLCENTER_WORKER_PASSWORD=worker
+export CALLCENTER_DISPATCHER_PASSWORD=dispatcher
 export REDIS_URL="redis://127.0.0.1:${REDIS_PORT}"
 export PLAYWRIGHT_BASE_URL="http://localhost:${ADMIN_PORT}"
 # The marketing site links to, and asks about the session on, this server rather than production.
@@ -133,26 +133,26 @@ export NEXT_PUBLIC_APP_URL="${NEXT_PUBLIC_APP_URL:-$PLAYWRIGHT_BASE_URL}"
 export SMTP_HOST=127.0.0.1
 export SMTP_PORT="$MAILPIT_SMTP_PORT"
 export SMTP_SECURE=false
-export EMAIL_FROM="LobbyStack <no-reply@example.test>"
+export EMAIL_FROM="Digital Construct Call Center <no-reply@example.test>"
 
 if [[ "$SKIP_BUILD" -eq 0 ]]; then
   echo "==> Building workspace packages and the admin standalone server"
   pnpm -r --filter "./packages/**" build
-  pnpm --filter @lobbystack/admin build
+  pnpm --filter @callcenter/admin build
 fi
 
 echo "==> Applying migrations and seed data with unprivileged roles"
-pnpm --filter @lobbystack/db exec tsx src/cli.ts migrate
-pnpm --filter @lobbystack/db exec tsx src/cli.ts seed
+pnpm --filter @callcenter/db exec tsx src/cli.ts migrate
+pnpm --filter @callcenter/db exec tsx src/cli.ts seed
 
 if [[ "${#TESTS[@]}" -gt 0 ]]; then
   echo "==> Running the supported browser journeys"
-  CI=1 pnpm --filter @lobbystack/admin exec playwright test "${TESTS[@]}"
+  CI=1 pnpm --filter @callcenter/admin exec playwright test "${TESTS[@]}"
 fi
 
 # After the others: the worker takes every queued job, and these specs own the fixed ports.
 if [[ "${#FULL_STACK_TESTS[@]}" -gt 0 ]]; then
   echo "==> Running the full-stack journeys against a worker and local fakes"
   export MAILPIT_API_URL="http://127.0.0.1:${MAILPIT_UI_PORT}"
-  FULL_STACK_E2E=1 CI=1 pnpm --filter @lobbystack/admin exec playwright test "${FULL_STACK_TESTS[@]}"
+  FULL_STACK_E2E=1 CI=1 pnpm --filter @callcenter/admin exec playwright test "${FULL_STACK_TESTS[@]}"
 fi

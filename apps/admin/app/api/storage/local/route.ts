@@ -1,6 +1,6 @@
 import { Readable } from "node:stream";
 
-import { LocalStorageProvider, LocalStorageValidationError } from "@lobbystack/providers/storage/local";
+import { LocalStorageProvider, LocalStorageValidationError } from "@callcenter/providers/storage/local";
 import { getStorageProvider } from "@/lib/storage";
 
 export const runtime = "nodejs";
@@ -40,7 +40,7 @@ export async function PUT(request: Request) {
     if (request.headers.get("content-type") !== claims.contentType) {
       return Response.json({ error: "Uploaded object metadata does not match the signed request." }, { status: 400 });
     }
-    if (claims.checksum && request.headers.get("x-lobbystack-checksum-sha256") !== claims.checksum) {
+    if (claims.checksum && request.headers.get("x-callcenter-checksum-sha256") !== claims.checksum) {
       return Response.json({ error: "Uploaded object checksum does not match the signed request." }, { status: 400 });
     }
     await storage.putObjectStream({

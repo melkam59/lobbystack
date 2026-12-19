@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import { billingAccounts, businesses, inOrder, partnerPackages, type DatabaseTransaction } from "@lobbystack/db";
-import { billedOutsideEntitlement, hasLiveEntitlement, hasLivePackageSubscription, isBillingPlanSlug, liveSubscriptionStates, packageEntitlement, partnerFeatures, planEntitlement, type BillingPlanSlug, type Entitlement } from "@lobbystack/shared";
+import { billingAccounts, businesses, inOrder, partnerPackages, type DatabaseTransaction } from "@callcenter/db";
+import { billedOutsideEntitlement, hasLiveEntitlement, hasLivePackageSubscription, isBillingPlanSlug, liveSubscriptionStates, packageEntitlement, partnerFeatures, planEntitlement, type BillingPlanSlug, type Entitlement } from "@callcenter/shared";
 
 import { partnerBusinessAnswersInTransaction } from "./partnerLifecycle";
 
@@ -33,7 +33,7 @@ type PartnerBusinessAccount = {
 
 /**
  * A partner's business's entitlement: its package's while it has one, live
- * while the package's Stripe subscription is, or billed outside LobbyStack
+ * while the package's Stripe subscription is, or billed outside Digital Construct Call Center
  * when it has none or the deployment has no Stripe Connect. A live business
  * on a package also gets the overage its partner set for it. A package the
  * transaction can't read gives no allowance rather than none's limits. While
@@ -57,7 +57,7 @@ async function partnerBusinessEntitlement(tx: DatabaseTransaction, businessId: s
  * its usage counts under the plan the host doesn't bill, which syncs nothing
  * to Polar and keeps content as long as paid plans do, against its package's
  * allowance and the overage its partner set, or with no limit when it's
- * billed outside LobbyStack, and with none while its partner's businesses are
+ * billed outside Digital Construct Call Center, and with none while its partner's businesses are
  * paused.
  */
 export async function loadBusinessBilling(tx: DatabaseTransaction, businessId: string): Promise<BusinessBilling> {
@@ -77,7 +77,7 @@ export async function loadBusinessBilling(tx: DatabaseTransaction, businessId: s
 /**
  * What the business may use right now. For a direct business, its `live` is
  * hasLiveEntitlement of its billing account; a partner's business is live
- * while it's billed outside LobbyStack or its package's Stripe subscription
+ * while it's billed outside Digital Construct Call Center or its package's Stripe subscription
  * is live, and its partner's businesses aren't paused. app.has_live_entitlement
  * says the same in SQL, except on a deployment without Stripe Connect, whose
  * configuration SQL can't read.

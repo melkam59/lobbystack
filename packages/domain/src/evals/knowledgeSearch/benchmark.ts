@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { inArray, sql } from "drizzle-orm";
 
-import { businesses, knowledgeDocuments, knowledgeSnippets, type Database } from "@lobbystack/db";
-import { cleanPageMarkdown } from "@lobbystack/providers/crawling/pageMarkdown";
+import { businesses, knowledgeDocuments, knowledgeSnippets, type Database } from "@callcenter/db";
+import { cleanPageMarkdown } from "@callcenter/providers/crawling/pageMarkdown";
 
 import type { DomainContext } from "../../server/context";
 import { chunkText, indexDocumentText, searchAgentKnowledge } from "../../server/knowledge";
@@ -118,7 +118,7 @@ export function summarize(cases: BenchmarkCaseResult[], knowledgeCases: Knowledg
 export async function indexBenchmarkCorpus(context: DomainContext, input: { owner: Database; pages: BenchmarkPage[]; entries: BenchmarkEntry[]; embedder?: CorpusEmbedder; cleanPages?: boolean }): Promise<{ businessId: string; entries: BenchmarkEntry[] }> {
   const businessId = randomUUID();
   // A self-hosted business has no knowledge storage limit, so the whole corpus fits.
-  await input.owner.insert(businesses).values({ id: businessId, slug: `knowledge-benchmark-${businessId}`, name: "LobbyStack", timezone: "America/Toronto", businessType: "other", telemetryEnabled: false, deploymentMode: "self_host" });
+  await input.owner.insert(businesses).values({ id: businessId, slug: `knowledge-benchmark-${businessId}`, name: "Digital Construct Call Center", timezone: "America/Toronto", businessType: "other", telemetryEnabled: false, deploymentMode: "self_host" });
   const pages = input.pages.map((page) => ({ ...page, text: input.cleanPages === false ? page.markdown.trim() : cleanPageMarkdown(page.markdown) })).filter((page) => page.text);
   const documents = await input.owner.insert(knowledgeDocuments).values(pages.map((page) => ({ businessId, sourceType: "website", title: page.title, sourceUrl: page.url, status: "processing" }))).returning({ id: knowledgeDocuments.id, sourceUrl: knowledgeDocuments.sourceUrl });
   const chunks = pages.map((page) => chunkText(page.text));

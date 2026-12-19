@@ -1,5 +1,5 @@
-import type { PartnerRole } from "@lobbystack/shared";
-import type { DeploymentMode } from "@lobbystack/telemetry";
+import type { PartnerRole } from "@callcenter/shared";
+import type { DeploymentMode } from "@callcenter/telemetry";
 
 import { requestJson } from "./request-json";
 

@@ -5,7 +5,7 @@ sidebarTitle: "Asistentes de IA"
 contentType: "How-to"
 ---
 
-Conecte un asistente de IA al [servidor MCP](/es/ai/mcp) de LobbyStack en nombre de su cuenta de socio, y hará el trabajo de la consola por usted desde el chat. Pídale "crea una demo para joesplumbing.com y luego configura el negocio de Joe con la plantilla de climatización y el paquete Pro": el asistente llama a las mismas operaciones que la consola, con las mismas reglas.
+Conecte un asistente de IA al [servidor MCP](/es/ai/mcp) de Digital Construct Call Center en nombre de su cuenta de socio, y hará el trabajo de la consola por usted desde el chat. Pídale "crea una demo para joesplumbing.com y luego configura el negocio de Joe con la plantilla de climatización y el paquete Pro": el asistente llama a las mismas operaciones que la consola, con las mismas reglas.
 
 Una conexión de socio llega a todos los negocios que gestiona, así que cada herramienta que trabaja dentro de un negocio pide su ID. No llega a ningún negocio de otro socio.
 
@@ -15,19 +15,19 @@ Use la misma URL de servidor que para la conexión de un negocio:
 
 | Ajuste | Valor |
 | --- | --- |
-| URL del servidor | `https://app.lobbystack.com/api/mcp` |
+| URL del servidor | `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp` |
 | Transporte | Streamable HTTP |
-| Autenticación | Iniciar sesión con LobbyStack (OAuth), o `Authorization: Bearer <clave de plataforma>` |
+| Autenticación | Iniciar sesión con Digital Construct Call Center (OAuth), o `Authorization: Bearer <clave de plataforma>` |
 
 Las implementaciones autoalojadas sirven la misma ruta en su propio dominio.
 
-### Inicie sesión con LobbyStack
+### Inicie sesión con Digital Construct Call Center
 
 Use esta opción para Claude, ChatGPT, Claude Code, Codex, Cursor y VS Code. Para agregar el servidor, siga los mismos pasos que para [Claude](/es/ai/connect-claude), [ChatGPT](/es/ai/connect-chatgpt) y [otros clientes](/es/ai/connect-other-clients).
 
 <Steps>
   <Step title="Agregue el servidor">
-    Agregue `https://app.lobbystack.com/api/mcp` a su asistente. El asistente abre una página de LobbyStack en su navegador.
+    Agregue `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp` a su asistente. El asistente abre una página de Digital Construct Call Center en su navegador.
   </Step>
   <Step title="Elija su cuenta de socio">
     Inicie sesión con la cuenta que usa para la consola de socios. En **Conectar a**, elija su cuenta de socio en **Sus agencias**. Cada socio aparece solo para las personas de su equipo.

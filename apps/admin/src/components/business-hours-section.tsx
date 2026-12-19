@@ -5,7 +5,7 @@ import { Clock, Copy, MoreHorizontal, Plus, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import type { BookingMode, HoursWindow } from "@lobbystack/shared";
+import type { BookingMode, HoursWindow } from "@callcenter/shared";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";

@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { processWebhookDelivery, pruneApiHistory, prunePartnerApiIdempotencyKeys, pruneNumberTrialMarks, recordProductEvent } from "@lobbystack/domain";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { processWebhookDelivery, pruneApiHistory, prunePartnerApiIdempotencyKeys, pruneNumberTrialMarks, recordProductEvent } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/domain")>()),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/domain")>()),
   processWebhookDelivery: vi.fn(),
   pruneApiHistory: vi.fn(),
   prunePartnerApiIdempotencyKeys: vi.fn(),

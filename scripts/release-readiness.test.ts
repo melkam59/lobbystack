@@ -14,10 +14,10 @@ const stagingEnvironment = {
   RELEASE_CERTIFICATION_TARGET: "isolated-staging",
   ADMIN_BASE_URL: "https://admin.certification.example",
   WORKER_BASE_URL: "https://worker.certification.example",
-  DATABASE_URL: "postgres://lobbystack_migrator:secret@db.certification.example/certification",
-  REPLACEMENT_MIGRATOR_DATABASE_URL: "postgres://lobbystack_migrator:secret@db.certification.example/certification",
-  REPLACEMENT_APP_DATABASE_URL: "postgres://lobbystack_app:secret@db.certification.example/certification",
-  REPLACEMENT_WORKER_DATABASE_URL: "postgres://lobbystack_worker:secret@db.certification.example/certification",
+  DATABASE_URL: "postgres://callcenter_migrator:secret@db.certification.example/certification",
+  REPLACEMENT_MIGRATOR_DATABASE_URL: "postgres://callcenter_migrator:secret@db.certification.example/certification",
+  REPLACEMENT_APP_DATABASE_URL: "postgres://callcenter_app:secret@db.certification.example/certification",
+  REPLACEMENT_WORKER_DATABASE_URL: "postgres://callcenter_worker:secret@db.certification.example/certification",
   REDIS_URL: "redis://redis.certification.example:6379",
   REPLACEMENT_REDIS_HOST: "redis.certification.example",
   REDIS_PORT: "6379",
@@ -59,11 +59,11 @@ describe("release readiness", () => {
   it("rejects local staging endpoints, non-certification databases, and role mismatches", () => {
     expect(stagingConfigurationProblems(stagingEnvironment)).toEqual([]);
     expect(stagingConfigurationProblems({ ...stagingEnvironment, ADMIN_BASE_URL: "http://127.0.0.1:13000" })).toContain("ADMIN_BASE_URL (must not be local)");
-    expect(stagingConfigurationProblems({ ...stagingEnvironment, REPLACEMENT_WORKER_DATABASE_URL: "postgres://lobbystack_app:secret@db.example/production" }))
-      .toEqual(expect.arrayContaining(["REPLACEMENT_WORKER_DATABASE_URL (must target a non-local certification database)", "REPLACEMENT_WORKER_DATABASE_URL (must use lobbystack_worker)"]));
+    expect(stagingConfigurationProblems({ ...stagingEnvironment, REPLACEMENT_WORKER_DATABASE_URL: "postgres://callcenter_app:secret@db.example/production" }))
+      .toEqual(expect.arrayContaining(["REPLACEMENT_WORKER_DATABASE_URL (must target a non-local certification database)", "REPLACEMENT_WORKER_DATABASE_URL (must use callcenter_worker)"]));
     expect(stagingConfigurationProblems({ ...stagingEnvironment, ADMIN_BASE_URL: "http://[::1]:13000" })).toContain("ADMIN_BASE_URL (must not be local)");
     expect(stagingConfigurationProblems({ ...stagingEnvironment, DATABASE_URL: "postgres://user:secret@db.example/production_certification" })).not.toEqual([]);
-    expect(stagingConfigurationProblems({ ...stagingEnvironment, REPLACEMENT_WORKER_DATABASE_URL: "postgres://lobbystack_worker:secret@other.example/certification" })).toContain("Staging role databases (must target the same disposable database)");
+    expect(stagingConfigurationProblems({ ...stagingEnvironment, REPLACEMENT_WORKER_DATABASE_URL: "postgres://callcenter_worker:secret@other.example/certification" })).toContain("Staging role databases (must target the same disposable database)");
   });
 
   it("passes the supplied environment to executors and redacts it from evidence", async () => {
@@ -97,11 +97,11 @@ describe("release readiness", () => {
     expect(e2eConfigurationProblems({
       RELEASE_E2E_WORKER_PAUSED: "1",
       PLAYWRIGHT_BASE_URL: "http://localhost:13000",
-      REPLACEMENT_E2E_DATABASE_URL: "postgres://lobbystack_migrator:secret@localhost/e2e",
-      LOBBYSTACK_APP_DATABASE_URL: "postgres://lobbystack_app:secret@localhost/e2e",
-      LOBBYSTACK_AUTH_DATABASE_URL: "postgres://lobbystack_auth:secret@localhost/e2e",
-      LOBBYSTACK_WORKER_DATABASE_URL: "postgres://lobbystack_worker:secret@localhost/other-e2e",
-      LOBBYSTACK_DISPATCHER_DATABASE_URL: "postgres://lobbystack_dispatcher:secret@localhost/e2e",
+      REPLACEMENT_E2E_DATABASE_URL: "postgres://callcenter_migrator:secret@localhost/e2e",
+      CALLCENTER_APP_DATABASE_URL: "postgres://callcenter_app:secret@localhost/e2e",
+      CALLCENTER_AUTH_DATABASE_URL: "postgres://callcenter_auth:secret@localhost/e2e",
+      CALLCENTER_WORKER_DATABASE_URL: "postgres://callcenter_worker:secret@localhost/other-e2e",
+      CALLCENTER_DISPATCHER_DATABASE_URL: "postgres://callcenter_dispatcher:secret@localhost/e2e",
       WIDGET_E2E: "1",
       PASSWORD_RECOVERY_E2E: "1",
       WEBSITE_IMPORT_E2E: "1",
@@ -117,9 +117,9 @@ describe("release readiness", () => {
   });
 
   it("forces the widget fixture provider instead of inheriting a live provider", () => {
-    const environment = fullE2eEnvironment({ REPLACEMENT_E2E_DATABASE_URL: "postgres://lobbystack_migrator:secret@localhost/e2e", AI_CHAT_BASE_URL: "https://paid.example/v1" }, "/tmp/results.json");
+    const environment = fullE2eEnvironment({ REPLACEMENT_E2E_DATABASE_URL: "postgres://callcenter_migrator:secret@localhost/e2e", AI_CHAT_BASE_URL: "https://paid.example/v1" }, "/tmp/results.json");
     expect(environment).toMatchObject({
-      DATABASE_URL: "postgres://lobbystack_migrator:secret@localhost/e2e",
+      DATABASE_URL: "postgres://callcenter_migrator:secret@localhost/e2e",
       PLAYWRIGHT_JSON_OUTPUT_FILE: "/tmp/results.json",
       AI_CHAT_API_KEY: "local-widget-certification",
       AI_CHAT_BASE_URL: "http://127.0.0.1:18090/v1",

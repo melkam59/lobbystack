@@ -40,7 +40,7 @@ export function initializeClientAnalytics(): void {
       capture_pageview: "history_change",
       capture_pageleave: "if_capture_pageview",
       capture_performance: { web_vitals: true, network_timing: false, web_vitals_attribution: false },
-      // Read and write the cookie lobbystack.com sets once a visitor consents, so
+      // Read and write the cookie callcenter.srv1912542.hstgr.cloud sets once a visitor consents, so
       // the anonymous id from the landing site reaches identify() and is merged
       // into the operator. Cookies are named per project token, so both sites
       // must use the same one.

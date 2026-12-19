@@ -4,11 +4,11 @@ import { I18nextProvider, useTranslation } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { createI18nInstance } from "@/i18n";
-import { BRANDING_API_PATH, DEFAULT_BRANDING_SNAPSHOT, brandLogoSrc, type BrandingSnapshot } from "@/lib/branding-snapshot";
+import { BRANDING_API_PATH, DEFAULT_BRANDING_SNAPSHOT, brandTabIconSrc, type BrandingSnapshot } from "@/lib/branding-snapshot";
 import { BrandMark } from "./brand-mark";
 import { BrandingProvider, useBranding } from "./branding-provider";
 
-const DEFAULT_ICON = brandLogoSrc(DEFAULT_BRANDING_SNAPSHOT)!;
+const DEFAULT_ICON = brandTabIconSrc(DEFAULT_BRANDING_SNAPSHOT)!;
 
 function Probe() {
   const { t } = useTranslation("fixture");
@@ -45,11 +45,11 @@ describe("deployment branding in the page", () => {
     let answer: ((response: Response) => void) | undefined;
     const fetchMock = vi.fn(() => new Promise<Response>((resolve) => { answer = resolve; }));
     vi.stubGlobal("fetch", fetchMock);
-    const icon = renderedHead("Sign in | LobbyStack", DEFAULT_ICON);
+    const icon = renderedHead("Sign in | Digital Construct Call Center", DEFAULT_ICON);
     renderWith({ ...DEFAULT_BRANDING_SNAPSHOT, final: false });
 
     // Nothing names the deployment until the server says what it's called.
-    expect(screen.queryByLabelText("LobbyStack")).toBeNull();
+    expect(screen.queryByLabelText("Digital Construct Call Center")).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith(BRANDING_API_PATH, expect.objectContaining({ cache: "no-store" }));
     await act(async () => answer!(Response.json({ appName: "Acme Desk", logoUrl: "/api/branding/logo?v=abc" })));
 
@@ -60,7 +60,7 @@ describe("deployment branding in the page", () => {
     expect(icon.getAttribute("href")).toBe("/api/branding/logo?v=abc");
 
     // Next.js rewrites the head on navigation; the name follows.
-    document.title = "Create an account | LobbyStack";
+    document.title = "Create an account | Digital Construct Call Center";
     await waitFor(() => expect(document.title).toBe("Create an account | Acme Desk"));
   });
 
@@ -75,16 +75,16 @@ describe("deployment branding in the page", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("drops LobbyStack's mark when a name is saved without a logo", async () => {
+  it("drops Digital Construct Call Center's mark when a name is saved without a logo", async () => {
     vi.stubGlobal("fetch", vi.fn());
-    const icon = renderedHead("Onboarding | LobbyStack", DEFAULT_ICON);
+    const icon = renderedHead("Onboarding | Digital Construct Call Center", DEFAULT_ICON);
     function Save() {
       const { setBranding } = useBranding();
       return <button onClick={() => setBranding({ appName: "Acme Desk", logoUrl: null })} type="button">save</button>;
     }
     const i18n = createI18nInstance({ locale: "en" });
     render(<I18nextProvider i18n={i18n}><BrandingProvider i18n={i18n} initial={DEFAULT_BRANDING_SNAPSHOT}><BrandMark /><Save /></BrandingProvider></I18nextProvider>);
-    expect(screen.getByLabelText("LobbyStack").querySelector("img")).not.toBeNull();
+    expect(screen.getByLabelText("Digital Construct Call Center").querySelector("img")).not.toBeNull();
     await act(async () => screen.getByRole("button", { name: "save" }).click());
     expect(screen.getByLabelText("Acme Desk").querySelector("img")).toBeNull();
     await waitFor(() => expect(document.title).toBe("Onboarding | Acme Desk"));
@@ -94,6 +94,6 @@ describe("deployment branding in the page", () => {
   it("falls back to the default when the server can't say", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 503 })));
     renderWith({ ...DEFAULT_BRANDING_SNAPSHOT, final: false });
-    expect(await screen.findByLabelText("LobbyStack")).toBeTruthy();
+    expect(await screen.findByLabelText("Digital Construct Call Center")).toBeTruthy();
   });
 });

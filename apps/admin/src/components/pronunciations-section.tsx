@@ -6,7 +6,7 @@ import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { normalizePronunciations, PRONUNCIATION_SAY_AS_MAX_LENGTH, PRONUNCIATION_WORD_MAX_LENGTH, type Pronunciation, type PronunciationError } from "@lobbystack/shared";
+import { normalizePronunciations, PRONUNCIATION_SAY_AS_MAX_LENGTH, PRONUNCIATION_WORD_MAX_LENGTH, type Pronunciation, type PronunciationError } from "@callcenter/shared";
 
 import { CredentialRowsSkeleton, HiddenTextSkeleton } from "@/components/loading-skeletons";
 import { CredentialList, CredentialRow } from "@/components/credential-list";

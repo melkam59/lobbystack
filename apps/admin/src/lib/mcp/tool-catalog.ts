@@ -1,4 +1,4 @@
-import { apiOperations, type ApiKeyScope, type ApiOperationId } from "@lobbystack/shared";
+import { apiOperations, type ApiKeyScope, type ApiOperationId } from "@callcenter/shared";
 
 import { mcpToolOptOuts, toolNameFor } from "./generated-tools";
 

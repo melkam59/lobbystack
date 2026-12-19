@@ -3,12 +3,12 @@ import { PgDialect } from "drizzle-orm/pg-core";
 import { afterEach, beforeEach, expect, it, vi, type MockInstance } from "vitest";
 
 const mocks = vi.hoisted(() => ({ lookup: vi.fn(), insert: vi.fn(), enqueue: vi.fn(), scope: vi.fn(), where: vi.fn(), recordPartner: vi.fn(), report: vi.fn(async () => undefined) }));
-vi.mock("@lobbystack/providers", () => import("../../../../../../packages/providers/src/polar/webhook"));
+vi.mock("@callcenter/providers", () => import("../../../../../../packages/providers/src/polar/webhook"));
 vi.mock("@/lib/error-reporting", () => ({ reportPolarWebhookError: mocks.report }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: "app" }), getDispatcherDatabase: () => ({ db: {} }), getWorkerDatabase: () => ({ db: {} }) }));
-vi.mock("@lobbystack/domain", () => ({ recordPartnerPolarEvent: mocks.recordPartner }));
-vi.mock("@lobbystack/db", async importOriginal => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/domain", () => ({ recordPartnerPolarEvent: mocks.recordPartner }));
+vi.mock("@callcenter/db", async importOriginal => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   withDispatcherTransaction: async (_db: unknown, callback: (tx: unknown) => unknown) => callback({ select: () => ({ from: () => ({ where: (condition: unknown) => { mocks.where(condition); return { limit: mocks.lookup }; } }) }) }),
   withBusinessTransaction: async (_db: unknown, scope: unknown, callback: (tx: unknown) => unknown) => {
     mocks.scope(scope);
@@ -17,7 +17,7 @@ vi.mock("@lobbystack/db", async importOriginal => ({
   enqueueOutbox: mocks.enqueue,
 }));
 
-import { selfHostedSupportCatalog } from "@lobbystack/shared";
+import { selfHostedSupportCatalog } from "@callcenter/shared";
 import { POST } from "./route";
 const businessId = "ed4f1b6f-a237-4c09-8e26-68c3b976b110";
 const secret = Buffer.from("polar-route-test-secret").toString("base64");
@@ -63,7 +63,7 @@ it("resolves legacy references by default, and not once the setting is false", a
 });
 
 it("leaves legacy references alone on staging unless the setting is true", async () => {
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.callcenter.srv1912542.hstgr.cloud");
   expect(await (await POST(request("legacy-business"))).json()).toEqual({ accepted: true, ignored: true });
   expect(mocks.lookup).not.toHaveBeenCalled();
   vi.stubEnv("POLAR_ACCEPT_LEGACY_BUSINESS_IDS", "true");
@@ -109,7 +109,7 @@ it("reports a 500 with the error, the event type and Polar's delivery id", async
 it("keeps only the log line for an unresolved delivery in staging", async () => {
   // Staging's own endpoint gets every production subscription event from the
   // shared Polar organization and can resolve none of them.
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.callcenter.srv1912542.hstgr.cloud");
   mocks.lookup.mockResolvedValue([]);
   expect(await (await POST(request())).json()).toEqual({ accepted: true, ignored: true });
   expect(await (await POST(request("legacy-business", { id: "delivery-2" }))).json()).toEqual({ accepted: true, ignored: true });
@@ -119,7 +119,7 @@ it("keeps only the log line for an unresolved delivery in staging", async () => 
 });
 
 it("reports a 500 in staging too", async () => {
-  vi.stubEnv("APP_BASE_URL", "https://staging.lobbystack.com");
+  vi.stubEnv("APP_BASE_URL", "https://staging.callcenter.srv1912542.hstgr.cloud");
   const failure = new Error("connection refused");
   mocks.lookup.mockRejectedValueOnce(failure);
   expect((await POST(request())).status).toBe(500);

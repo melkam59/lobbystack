@@ -1,4 +1,4 @@
-import type { HostedCheckoutPlanIntervals } from "@lobbystack/shared";
+import type { HostedCheckoutPlanIntervals } from "@callcenter/shared";
 
 /** The plans and billing intervals this deployment can sell, from its Polar products. Nothing for someone without checkout access. */
 export function hostedCheckoutOptions(hasCheckoutAccess: boolean): { availableCheckoutPlans: Array<"starter" | "pro">; availableCheckoutIntervals: HostedCheckoutPlanIntervals } {

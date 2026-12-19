@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { currentPartnerOpen, leavePartnerBusiness } from "@lobbystack/domain";
+import { currentPartnerOpen, leavePartnerBusiness } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { signedInRoute } from "@/lib/operator-request";
 

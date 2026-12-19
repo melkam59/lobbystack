@@ -15,7 +15,7 @@ function printUsage(): void {
 
   --group              The group the key belongs to: 1 to 40 lowercase letters, digits or hyphens. Keys in the same group
                        reach the same businesses. Audit rows and logs record it.
-  --owner-email        The LobbyStack account the key acts as. It must sign up and verify this email before the key works.
+  --owner-email        The Digital Construct Call Center account the key acts as. It must sign up and verify this email before the key works.
   --access             group (default): only businesses this group's keys onboard. all: every business, as the owner account,
                        which makes the key and that account root credentials.
   --create-businesses  Also grant businesses:create, so the key can make businesses with POST /businesses.

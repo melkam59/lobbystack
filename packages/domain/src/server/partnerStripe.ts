@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 
 import { and, asc, eq, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
 
-import { partnerPackages, partnerStripeAccounts, providerEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { PackageTerms, StripeConnectAccount, StripeConnectEvent } from "@lobbystack/providers";
-import { isPackageAllowance, isPackageAmount, isStripeAccountCountry, normalizePackageName, partnerStripeStatus, type PartnerRole, type PartnerStripeStatus } from "@lobbystack/shared";
+import { partnerPackages, partnerStripeAccounts, providerEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { PackageTerms, StripeConnectAccount, StripeConnectEvent } from "@callcenter/providers";
+import { isPackageAllowance, isPackageAmount, isStripeAccountCountry, normalizePackageName, partnerStripeStatus, type PartnerRole, type PartnerStripeStatus } from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import type { DomainContext } from "./context";
@@ -18,7 +18,7 @@ import type { PartnerActor } from "./partners";
 // and the host never holds their money. Only owners connect Stripe; owners
 // and admins manage packages; members see neither. Stripe itself comes in
 // as context.stripeConnect, which a deployment without Stripe Connect leaves
-// out: its partners' businesses are all billed outside LobbyStack.
+// out: its partners' businesses are all billed outside Digital Construct Call Center.
 
 /** A partner's Stripe connection as the console's Stripe page shows it. */
 export type PartnerStripeConnection = {
@@ -205,7 +205,7 @@ export async function startPartnerStripeOnboarding(
     idempotencyKey: partnerOnboardingIdempotencyKey(member.partnerId, existing?.stripeAccountId ?? null, country, new Date()),
     returnUrl: input.returnUrl,
     refreshUrl: input.refreshUrl,
-    metadata: { lobbystack_partner_id: member.partnerId },
+    metadata: { callcenter_partner_id: member.partnerId },
   });
   if (existing && !existing.disconnectedAt) return await link(existing.stripeAccountId, null);
 

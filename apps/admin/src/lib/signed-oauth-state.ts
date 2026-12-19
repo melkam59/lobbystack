@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 
-import { signPayload, verifySignedPayload } from "@lobbystack/providers/crypto/signedPayload";
+import { signPayload, verifySignedPayload } from "@callcenter/providers/crypto/signedPayload";
 
 /** The dashboard's auth secret, which signs OAuth states and connect links. */
 export function oauthSigningSecret(): string {

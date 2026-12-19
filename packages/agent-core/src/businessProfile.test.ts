@@ -1,4 +1,4 @@
-import { countKnowledgeTokens } from "@lobbystack/domain";
+import { countKnowledgeTokens } from "@callcenter/domain";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";
 

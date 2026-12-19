@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 
-import type { InterfaceLocale } from "@lobbystack/shared";
+import type { InterfaceLocale } from "@callcenter/shared";
 
 /** How long a code the application texts stays valid. */
 export const VERIFICATION_CODE_TTL_MS = 10 * 60_000;

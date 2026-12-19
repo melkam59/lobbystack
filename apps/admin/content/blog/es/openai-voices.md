@@ -4,7 +4,7 @@ seoTitle: "Voces de OpenAI y de ChatGPT: lista completa, dic. 2026"
 description: "Voces de OpenAI a diciembre de 2026: 29 voces de GPT-Live, 5 de ellas en español, 10 de Realtime, 13 de texto a voz, y las 9 voces de ChatGPT más 15 para Live."
 pubDate: 2026-10-16T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/openai-voices-hero.webp"
@@ -134,7 +134,7 @@ Elija escuchando, con su propio guion. Algunas pruebas útiles:
 - **Pruebe por teléfono.** El audio de una llamada suena más delgado que el altavoz de una computadora, así que juzgue la voz en una llamada real.
 - **Cuente con una voz por llamada.** GPT-Live fija la voz para la sesión; no cambia a mitad de la llamada.
 
-LobbyStack, nuestra recepcionista con IA, atiende cada llamada con `gpt-live-1.1`. Usted elige la voz de su recepcionista entre 22 voces de GPT-Live en la página **Nombre, saludo y voz** del panel, y `marin` es la predeterminada. El código es [de código abierto con licencia MIT](/es/solutions/open-source-ai-receptionist/), y una instalación en su propio servidor tiene el mismo selector de voz.
+Digital Construct, nuestra recepcionista con IA, atiende cada llamada con `gpt-live-1.1`. Usted elige la voz de su recepcionista entre 22 voces de GPT-Live en la página **Nombre, saludo y voz** del panel, y `marin` es la predeterminada. El código es [de código abierto con licencia MIT](/es/solutions/open-source-ai-receptionist/), y una instalación en su propio servidor tiene el mismo selector de voz.
 
 ## Preguntas sobre las voces de OpenAI
 
@@ -156,4 +156,4 @@ Los videos usan una de las voces de la aplicación ChatGPT, y la API no ofrece e
 
 ## Escuche una voz de GPT-Live en una llamada
 
-Pulse el botón de llamada de [nuestra página de inicio](/es/) para hablar con la recepcionista de LobbyStack, con `gpt-live-1.1` y `marin`. Para oírla atender su negocio, [cree una cuenta gratis](https://app.lobbystack.com/es/signup): el plan Free le da 30 minutos de voz al mes sin tarjeta, y un número de teléfono gratis durante 14 días. Vea los [precios](/es/pricing/) de los planes de pago.
+Pulse el botón de llamada de [nuestra página de inicio](/es/) para hablar con la recepcionista de Digital Construct, con `gpt-live-1.1` y `marin`. Para oírla atender su negocio, [cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup): el plan Free le da 30 minutos de voz al mes sin tarjeta, y un número de teléfono gratis durante 14 días. Vea los [precios](/es/pricing/) de los planes de pago.

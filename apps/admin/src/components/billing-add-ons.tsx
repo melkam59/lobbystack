@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslation } from "react-i18next";
-import { extraNumberPrices, planSellsExtraNumbers, type BillingPlanSlug } from "@lobbystack/shared";
+import { extraNumberPrices, planSellsExtraNumbers, type BillingPlanSlug } from "@callcenter/shared";
 
 import { useBusinessNumbers } from "@/hooks/use-business-numbers";
 import { intlLocale } from "@/lib/locale";

@@ -1,9 +1,9 @@
 import { and, eq, gt, inArray, isNull, lt, ne, or, sql, type SQL } from "drizzle-orm";
 
-import { businesses, contacts, conversationSessions, conversations, defaultAgentIdOf, enqueueOutbox, messages, providerEvents, smsConsentEvents, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import type { CarrierId } from "@lobbystack/providers/telephony/types";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
-import { DEFAULT_APP_NAME, brandLinks, contactEmailFor, isTerminalTwilioMessageStatus, mapTwilioStatusToMessageStatus, normalizeTwilioMessageStatus, shouldApplyMessageStatusTransition, smsRecipientRegion } from "@lobbystack/shared";
+import { businesses, contacts, conversationSessions, conversations, defaultAgentIdOf, enqueueOutbox, messages, providerEvents, smsConsentEvents, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import type { CarrierId } from "@callcenter/providers/telephony/types";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
+import { DEFAULT_APP_NAME, brandLinks, isTerminalTwilioMessageStatus, mapTwilioStatusToMessageStatus, normalizeTwilioMessageStatus, shouldApplyMessageStatusTransition, smsAppName, smsRecipientRegion } from "@callcenter/shared";
 
 import { deploymentAppName } from "./branding";
 import { findOrCreateContactByPhone } from "./contacts";
@@ -81,13 +81,14 @@ export function smsBusinessList(names: readonly string[]): string {
  * and website when it sets them (see docs/branding.md).
  */
 export function smsHelpReply(input: { appName?: string; businessName: string }): string {
-  const links = brandLinks();
-  return `${input.appName ?? DEFAULT_APP_NAME} sends appointment texts for ${input.businessName}. For help, contact ${contactEmailFor(links, "sms")} or visit ${links.siteUrl}. Reply STOP to opt out.`;
+  const { contactEmail, siteUrl } = brandLinks();
+  const help = [contactEmail && `contact ${contactEmail}`, siteUrl && `visit ${siteUrl}`].filter(Boolean).join(" or ") || `contact ${input.businessName}`;
+  return `${smsAppName(input.appName ?? DEFAULT_APP_NAME)} sends appointment texts for ${input.businessName}. For help, ${help}. Reply STOP to opt out.`;
 }
 
 /** The START reply from a business's own number. */
 export function smsStartReply(input: { appName?: string; businessName: string }): string {
-  return `${input.appName ?? DEFAULT_APP_NAME}: You can get appointment texts from ${input.businessName} again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.`;
+  return `${smsAppName(input.appName ?? DEFAULT_APP_NAME)}: You can get appointment texts from ${input.businessName} again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.`;
 }
 
 export function classifySmsKeywordReply(input: { body: string; optOutType?: string; optedOut?: boolean }): SmsKeywordReply | null {
@@ -107,16 +108,17 @@ const SHARED_SENDER_SOURCE = "shared_sender";
  * phone, most recent first, and only the host when none does.
  */
 export function sharedSenderHelpReply(input: { appName?: string; businessNames?: readonly string[] } = {}): string {
-  const appName = input.appName ?? DEFAULT_APP_NAME;
+  const appName = smsAppName(input.appName ?? DEFAULT_APP_NAME);
   const names = input.businessNames ?? [];
-  const email = contactEmailFor(brandLinks(), "sms");
-  if (!names.length) return `${appName}: For help with an appointment, call the business you booked with. For anything else, email ${email}. Reply STOP to opt out.`;
-  return `${appName} sends appointment texts for ${smsBusinessList(names)}. For help with an appointment, call ${names.length === 1 ? names[0] : "the business you booked with"}. For anything else, email ${email}. Reply STOP to opt out.`;
+  const { contactEmail } = brandLinks();
+  const anythingElse = contactEmail ? ` For anything else, email ${contactEmail}.` : "";
+  if (!names.length) return `${appName}: For help with an appointment, call the business you booked with.${anythingElse} Reply STOP to opt out.`;
+  return `${appName} sends appointment texts for ${smsBusinessList(names)}. For help with an appointment, call ${names.length === 1 ? names[0] : "the business you booked with"}.${anythingElse} Reply STOP to opt out.`;
 }
 
 /** The shared sender's START reply, naming the businesses that text this phone again. */
 export function sharedSenderStartReply(input: { appName?: string; businessNames?: readonly string[] } = {}): string {
-  const appName = input.appName ?? DEFAULT_APP_NAME;
+  const appName = smsAppName(input.appName ?? DEFAULT_APP_NAME);
   const names = input.businessNames ?? [];
   if (!names.length) return `${appName}: You can get texts from this number again. Reply HELP for help or STOP to opt out.`;
   return `${appName}: You can get appointment texts from ${smsBusinessList(names)} again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.`;

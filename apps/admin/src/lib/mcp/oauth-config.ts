@@ -1,4 +1,4 @@
-import { brandLinks, oauthGrantableScopes, oauthPartnerGrantableScopes } from "@lobbystack/shared";
+import { brandLinks, oauthGrantableScopes, oauthPartnerGrantableScopes } from "@callcenter/shared";
 
 // Where the MCP resource and its authorization server live. Everything is
 // derived from APP_BASE_URL, the public URL of the admin app, so metadata,
@@ -41,8 +41,8 @@ export function protectedResourceMetadata(environment?: Readonly<Record<string, 
     authorization_servers: [oauthIssuer(environment)],
     scopes_supported: [...MCP_OAUTH_SCOPES],
     bearer_methods_supported: ["header"],
-    resource_name: "LobbyStack",
-    resource_documentation: `${brandLinks().docsUrl}/ai/mcp`,
+    resource_name: "Digital Construct Call Center",
+    ...(brandLinks().docsUrl ? { resource_documentation: `${brandLinks().docsUrl}/ai/mcp` } : {}),
   };
 }
 
@@ -55,7 +55,7 @@ export function tokenAudienceMatches(resources: readonly string[], environment?:
 
 /** The WWW-Authenticate value that points OAuth clients at the metadata. */
 export function mcpBearerChallenge(error?: "invalid_token" | "insufficient_scope", environment?: Readonly<Record<string, string | undefined>>): string {
-  const parts = [`realm="LobbyStack MCP"`, `resource_metadata="${protectedResourceMetadataUrl(environment)}"`, `scope="${MCP_OAUTH_SCOPES.join(" ")}"`];
+  const parts = [`realm="Digital Construct Call Center MCP"`, `resource_metadata="${protectedResourceMetadataUrl(environment)}"`, `scope="${MCP_OAUTH_SCOPES.join(" ")}"`];
   if (error) parts.push(`error="${error}"`);
   return `Bearer ${parts.join(", ")}`;
 }

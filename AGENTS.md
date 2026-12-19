@@ -10,10 +10,10 @@
 - `packages/providers/`: provider adapters (carriers, embeddings, calendars, email). Carriers (Twilio, Telnyx) sit behind the capability interfaces in `src/telephony/`, and `createTelephony` routes each capability by the `TELEPHONY_*` settings. Text AI goes through the agent core: set `AI_CHAT_*` (`API_KEY`, `BASE_URL`, `MODEL`, `PROVIDER_NAME`, `REASONING_EFFORT`, `SERVICE_TIER`). On OpenAI the default is `gpt-6-luna` on high reasoning through the Responses API, except that GPT-Live delegation runs on low reasoning (`AI_DELEGATION_MODEL`, `AI_DELEGATION_REASONING_EFFORT`); other OpenAI-compatible endpoints use chat completions. `AI_EMBEDDING_*` configures embeddings. The key falls back to `OPENAI_API_KEY`.
 - `packages/embed/`: Vite bundle producing the IIFE widget loader (`dist/embed.js`, served at `/embed.js`, copied into `apps/admin/public/embed/` by `scripts/copy-widget-embed.mjs`).
 - `packages/web-voice/`: the React hook and voice orb behind the dashboard's browser test calls.
-- `packages/cli/`: the `lobbystack` command. It works only through the v1 HTTP API, never the database, and takes its request and response types from the operation registry in `packages/shared/src/publicApi/operations.ts`. `mintlify/api/cli.mdx`, with its `fr/` and `es/` copies, documents `lobbystack onboard` and its manifest, so change them along with `packages/cli/src/onboard.ts` and `manifest.ts`. The manifest schema and the steps that apply it live in `packages/shared/src/businessSetup.ts`, which partner templates use too.
+- `packages/cli/`: the `callcenter` command. It works only through the v1 HTTP API, never the database, and takes its request and response types from the operation registry in `packages/shared/src/publicApi/operations.ts`. `mintlify/api/cli.mdx`, with its `fr/` and `es/` copies, documents `callcenter onboard` and its manifest, so change them along with `packages/cli/src/onboard.ts` and `manifest.ts`. The manifest schema and the steps that apply it live in `packages/shared/src/businessSetup.ts`, which partner templates use too.
 - `packages/contracts/`, `jobs/`, `shared/`, and `telemetry/`: contracts, queue jobs, utilities, and the telemetry event registry shared across runtimes.
 - `integrations/zapier/`: the Zapier integration. It sits outside the pnpm workspace with its own `package-lock.json`; run `npm ci` and `npm test` inside it.
-- `mintlify/`: the public Help Center at docs.lobbystack.com. Follow `mintlify/AGENTS.md` when you edit it.
+- `mintlify/`: the public Help Center at docs.callcenter.srv1912542.hstgr.cloud. Follow `mintlify/AGENTS.md` when you edit it.
 - `docs/`: ADRs in `docs/adr/`, plus architecture, voice, deployment, operations, and telemetry notes. Specs go in `docs/specs/` and tickets in the gitignored `.scratch/`; `docs/agents/issue-tracker.md` gives the format.
 - `docker/`, `docker-compose.yml`, and `scripts/`: local infrastructure, operations, and certification tooling.
 
@@ -24,14 +24,14 @@
 - `pnpm install`: install workspace dependencies.
 - `docker compose up -d postgres redis`: start local infrastructure. Add `--profile minio` when testing the optional MinIO storage backend.
 - `pnpm db:migrate`: apply PostgreSQL migrations.
-- `pnpm dev`: run the admin and worker apps. Browser calls need `LIVE_PROTOTYPE_ENABLED=true` and `OPENAI_API_KEY` on admin and worker. The admin dev server reads `@lobbystack/telemetry` from its build through a Turbopack alias in `next.config.ts`. `pnpm dev:admin` rebuilds it on start, so restart the server after you change that package.
+- `pnpm dev`: run the admin and worker apps. Browser calls need `LIVE_PROTOTYPE_ENABLED=true` and `OPENAI_API_KEY` on admin and worker. The admin dev server reads `@callcenter/telemetry` from its build through a Turbopack alias in `next.config.ts`. `pnpm dev:admin` rebuilds it on start, so restart the server after you change that package.
 - `pnpm typecheck`: typecheck all active workspaces and scripts.
 - `pnpm lint`: ESLint in `apps/admin`; the other workspaces run `tsc` as their lint.
 - `pnpm test`: run all Vitest suites.
-- `pnpm --filter @lobbystack/<workspace> exec vitest run <path>`: run one test file. Workspaces import each other's `src` through tsconfig paths and Vitest aliases, so tests need no build first.
+- `pnpm --filter @callcenter/<workspace> exec vitest run <path>`: run one test file. Workspaces import each other's `src` through tsconfig paths and Vitest aliases, so tests need no build first.
 - `pnpm build`: build every workspace package and app (also copies the embed loader into the admin standalone output).
 - `pnpm widget:embed:build`: rebuild `packages/embed` and copy the loader into `apps/admin/public/embed/`. Commit the rebuilt `apps/admin/public/embed/embed.js`; CI fails when it differs from the build.
-- `pnpm lobbystack <command>`: run the CLI from source. `pnpm lobbystack login --url <dashboard URL> --key <API key>` saves a profile in `~/.config/lobbystack/config.json`. For a platform key, `pnpm platform-key:create --name <name> --group <group> --owner-email <email>` writes the key to `.platform-keys/<prefix>.json` and prints its `PLATFORM_API_KEYS` entry. The key gets an API key's scopes; add `--create-businesses` or `--create-users` for the platform-only ones.
+- `pnpm callcenter <command>`: run the CLI from source. `pnpm callcenter login --url <dashboard URL> --key <API key>` saves a profile in `~/.config/callcenter/config.json`. For a platform key, `pnpm platform-key:create --name <name> --group <group> --owner-email <email>` writes the key to `.platform-keys/<prefix>.json` and prints its `PLATFORM_API_KEYS` entry. The key gets an API key's scopes; add `--create-businesses` or `--create-users` for the platform-only ones.
 
 ## Next.js
 
@@ -81,7 +81,7 @@
 - Keep locale files in `apps/admin/public/locales/{lng}/{ns}.json`.
 - Avoid concatenating translated sentences; use interpolation.
 - Format dates, times, and numbers with the active locale through `Intl` or Luxon.
-- The interface languages are `en`, `fr`, `es`, and `sr`. Serbian uses Latin script only. Pass a locale through `intlLocale()` from `@lobbystack/shared` before you hand it to `Intl`, Luxon, `lang`, or `hreflang`, so `sr` becomes `sr-Latn`. A bare `sr` formats in Cyrillic.
+- The interface languages are `en`, `fr`, `es`, and `sr`. Serbian uses Latin script only. Pass a locale through `intlLocale()` from `@callcenter/shared` before you hand it to `Intl`, Luxon, `lang`, or `hreflang`, so `sr` becomes `sr-Latn`. A bare `sr` formats in Cyrillic.
 - A business's default caller language (`RuntimeLocale`) is `en`, `fr`, `es`, `sr` (Latin script), `de`, `pt` (Brazilian Portuguese), `it`, `nl`, `pl`, `tr`, `vi`, `tl` (Tagalog), `sv`, `ru`, or `uk`, and calls open in it. GPT-Live then switches to the caller's language when they ask or clearly speak another one. Keep business default languages and voice prompts on the `RuntimeLocale` list; name a language for a model with `runtimeLocaleName()`.
 
 ## Writing
@@ -108,7 +108,7 @@ Internal limits, ceilings and safety rules never appear in customer-facing copy,
 
 - Vitest is the default test runner; keep `*.test.ts` and `*.test.tsx` near their source.
 - Test database behavior against PostgreSQL with the correct runtime role and RLS context.
-- `*.integration.test.ts` files skip unless `LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL` points at a dedicated test database; they never read `DATABASE_URL`. A green `pnpm test` without it hasn't run them. `pnpm test:reliability` runs the main set, and the `database` job in `.github/workflows/ci.yml` lists the role URLs and other variables the rest need.
+- `*.integration.test.ts` files skip unless `CALLCENTER_RELIABILITY_TEST_DATABASE_URL` points at a dedicated test database; they never read `DATABASE_URL`. A green `pnpm test` without it hasn't run them. `pnpm test:reliability` runs the main set, and the `database` job in `.github/workflows/ci.yml` lists the role URLs and other variables the rest need.
 - Prioritize booking, authz, webhook, outbox, snapshot, privacy, and telemetry regressions.
 - Every new telemetry event must include a test that asserts it fires from its real production code path. `pnpm telemetry:coverage` fails when an event in the registry has no producer.
 - Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, and `pnpm build` before opening a PR.
@@ -120,6 +120,6 @@ Internal limits, ceilings and safety rules never appear in customer-facing copy,
 ## Database
 
 - PostgreSQL is the canonical runtime datastore.
-- Runtimes connect through `createDatabaseClient` as one of four roles: `lobbystack_app`, `lobbystack_auth`, `lobbystack_worker`, or `lobbystack_dispatcher`. Run tenant queries inside `withBusinessTransaction`, which sets the RLS context before your callback runs.
+- Runtimes connect through `createDatabaseClient` as one of four roles: `callcenter_app`, `callcenter_auth`, `callcenter_worker`, or `callcenter_dispatcher`. Run tenant queries inside `withBusinessTransaction`, which sets the RLS context before your callback runs.
 - Write each migration by hand as `packages/db/migrations/NNNN_name.sql` and add it to `SCHEMA_MIGRATIONS` in `packages/db/src/migrations/raw-migrations.ts`; a test fails when the two disagree. A new table's migration enables and forces row-level security and adds a policy, or `pnpm db:verify-rls` fails. Update the Drizzle schema in `packages/db/src/schema/` when tables change. `migrations/generated/` holds only the initial Drizzle baseline.
 - `legacy_convex_id` columns hold IDs from the previous Convex platform, which appears otherwise only in historical ADRs and blog posts. The Polar webhook business lookup, the finance export, and call and contact ID display still read them.

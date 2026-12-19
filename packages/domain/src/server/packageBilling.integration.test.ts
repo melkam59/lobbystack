@@ -2,8 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, billingAccounts, businesses, createDatabaseClient, outboxMessages, partnerBillingAccounts, productEvents, providerEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
+import { auditLogs, billingAccounts, businesses, createDatabaseClient, outboxMessages, partnerBillingAccounts, productEvents, providerEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
 
 import { forgetCachedBrands } from "./brands";
 import { openPartnerBusiness } from "./businessAccess";
@@ -18,14 +18,14 @@ import { acceptInvitation, createBusiness, inviteMember, previewInvitation } fro
 import { readVoiceSecondsLeftInTransaction, reserveUsageInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Package billing integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -71,7 +71,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -81,18 +81,18 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
 /** Runs as the worker role, as usage metering does during calls and chats, then goes back to the app role. */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -137,7 +137,7 @@ async function sellingPartner(tx: DatabaseTransaction, stripe = new FakeStripeCo
 
 type Seller = Awaited<ReturnType<typeof sellingPartner>>;
 
-/** A business the partner creates on a package, or billed outside LobbyStack, with the token of its owner's invitation. */
+/** A business the partner creates on a package, or billed outside Digital Construct Call Center, with the token of its owner's invitation. */
 async function soldBusiness(tx: DatabaseTransaction, seller: Seller, input: { packageId: string | null; owner?: Person }) {
   const [owner] = input.owner ? [input.owner] : await people(tx, 1);
   const { businessId, invitationId } = await createPartnerBusiness(seller.context, seller.admin, { name: "Harbor Dental", timezone: "America/Toronto", businessType: "dental", accessLevel: "full", ownerEmail: owner!.email, packageId: input.packageId });
@@ -169,10 +169,10 @@ async function entitlementOf(tx: DatabaseTransaction, seller: Seller, businessId
   return { entitlement, sqlLive: row?.live };
 }
 
-/** A subscription the partner starts in its own Stripe Dashboard, outside LobbyStack, naming a business in its metadata. */
+/** A subscription the partner starts in its own Stripe Dashboard, outside Digital Construct Call Center, naming a business in its metadata. */
 async function subscriptionMadeInStripe(seller: Seller, businessId: string) {
   const [priceId] = [...seller.stripe.prices].find(([, price]) => price.accountId === seller.accountId && price.recurring)!;
-  const checkout = await seller.stripe.createCheckout(seller.accountId, { priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: randomUUID(), clientReferenceId: businessId, metadata: { lobbystack_business_id: businessId } });
+  const checkout = await seller.stripe.createCheckout(seller.accountId, { priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: randomUUID(), clientReferenceId: businessId, metadata: { callcenter_business_id: businessId } });
   return { sessionId: checkout.sessionId, subscription: seller.stripe.completeCheckout(checkout.sessionId) };
 }
 
@@ -181,7 +181,7 @@ async function subscriptionStarts(tx: DatabaseTransaction, businessId: string) {
 }
 
 describe.skipIf(!client)("choosing how a partner's business is billed", () => {
-  it("bills a new business outside LobbyStack unless an owner or admin sells it one of the partner's packages", async () => {
+  it("bills a new business outside Digital Construct Call Center unless an owner or admin sells it one of the partner's packages", async () => {
     await rollbackTest(async (tx) => {
       const seller = await sellingPartner(tx);
       const outside = await soldBusiness(tx, seller, { packageId: null });
@@ -273,7 +273,7 @@ describe.skipIf(!client)("choosing how a partner's business is billed", () => {
       const asOwner = (change: Partial<typeof billingAccounts.$inferInsert>) => withBusinessTransaction(seller.context.db, { userId: sold.owner.userId, businessId: sold.businessId, actorType: "operator" }, async (inner) => await inner.update(billingAccounts).set(change).where(eq(billingAccounts.businessId, sold.businessId)));
       expect(await refusal(asOwner({ stripeSubscriptionState: "active" }))).toMatchObject({ code: "42501", message: "package_billing_locked" });
       expect(await refusal(asOwner({ packageId: null }))).toMatchObject({ code: "42501", message: "package_billing_locked" });
-      // Deleting the account would leave the business billed outside LobbyStack, with no limit.
+      // Deleting the account would leave the business billed outside Digital Construct Call Center, with no limit.
       const deleteAsOwner = withBusinessTransaction(seller.context.db, { userId: sold.owner.userId, businessId: sold.businessId, actorType: "operator" }, async (inner) => await inner.delete(billingAccounts).where(eq(billingAccounts.businessId, sold.businessId)));
       expect(await refusal(deleteAsOwner)).toMatchObject({ code: "42501", message: "package_billing_locked" });
       expect((await entitlementOf(tx, seller, sold.businessId)).entitlement.live).toBe(false);
@@ -288,7 +288,7 @@ describe.skipIf(!client)("paying for a package from the invitation link", () => 
       const sold = await soldBusiness(tx, seller, { packageId: seller.frontDesk.packageId });
       // It names no price: only Stripe's checkout shows the owner what they pay.
       expect((await previewInvitation(seller.context, { tokenHash: sold.tokenHash }))?.payment).toEqual({ packageName: "Front desk", allowance: { voiceMinutes: 300, chats: 1000 }, status: "awaiting_payment", canPay: true });
-      // Without Stripe Connect the business is billed outside LobbyStack, so the link only signs in.
+      // Without Stripe Connect the business is billed outside Digital Construct Call Center, so the link only signs in.
       expect((await previewInvitation({ db: seller.context.db }, { tokenHash: sold.tokenHash }))?.payment).toBeNull();
 
       const first = await startInvitationCheckout(seller.context, { tokenHash: sold.tokenHash, partnerId: seller.partnerId, ...returnUrls(sold.token) });
@@ -301,7 +301,7 @@ describe.skipIf(!client)("paying for a package from the invitation link", () => 
         customerId: null,
         customerEmail: sold.owner.email,
         clientReferenceId: sold.businessId,
-        metadata: { lobbystack_business_id: sold.businessId, lobbystack_package_id: seller.frontDesk.packageId },
+        metadata: { callcenter_business_id: sold.businessId, callcenter_package_id: seller.frontDesk.packageId },
         ...returnUrls(sold.token),
       });
       expect(prices).toEqual(expect.arrayContaining([checkout!.input.priceId, checkout!.input.setupPriceId]));
@@ -367,7 +367,7 @@ describe.skipIf(!client)("the package's subscription", () => {
       const stripe = new FakeStripeConnect();
       const seller = await sellingPartner(tx, stripe);
       const sold = await soldBusiness(tx, seller, { packageId: seller.frontDesk.packageId });
-      // The partner bills the business outside LobbyStack while Stripe makes the checkout.
+      // The partner bills the business outside Digital Construct Call Center while Stripe makes the checkout.
       const create = stripe.createCheckout.bind(stripe);
       let meanwhile: (() => Promise<unknown>) | null = async () => await setPartnerBusinessBilling(seller.context, seller.owner, { businessId: sold.businessId, packageId: null });
       stripe.createCheckout = async (accountId, input) => {
@@ -424,11 +424,11 @@ describe.skipIf(!client)("the package's subscription", () => {
       expect(inventory.listAvailablePhoneNumbers).not.toHaveBeenCalled();
 
       // The trial claim refuses it too.
-      await tx.execute(sql`set local session authorization lobbystack_app`);
+      await tx.execute(sql`set local session authorization callcenter_app`);
       const trialClaim = withBusinessTransaction(seller.context.db, { userId: sold.owner.userId, businessId: sold.businessId, actorType: "operator" }, async (inner) => await inner.execute(sql`select app.reserve_trial_number_claim(${sold.businessId}::uuid, ${sold.owner.userId}::uuid, ${phone}, ${JSON.stringify({ trial: true, verifiedPhone: phone })}::jsonb, ${randomUUID()}, ${randomUUID()}, null, null, null)`));
       expect(await refusal(trialClaim)).toMatchObject({ code: "P0001", message: "partner_numbers_unavailable" });
       await tx.execute(sql`reset session authorization`);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
     });
   });
 
@@ -510,7 +510,7 @@ describe.skipIf(!client)("the package's subscription", () => {
     });
   });
 
-  it("bills every partner business outside LobbyStack on a deployment without Stripe Connect", async () => {
+  it("bills every partner business outside Digital Construct Call Center on a deployment without Stripe Connect", async () => {
     await rollbackTest(async (tx) => {
       const seller = await sellingPartner(tx);
       const sold = await soldBusiness(tx, seller, { packageId: seller.frontDesk.packageId });
@@ -550,7 +550,7 @@ describe.skipIf(!client)("a partner's business's billing page", () => {
     });
   });
 
-  it("is only for owners and admins of a partner's business, and says when the partner bills it outside LobbyStack", async () => {
+  it("is only for owners and admins of a partner's business, and says when the partner bills it outside Digital Construct Call Center", async () => {
     await rollbackTest(async (tx) => {
       const seller = await sellingPartner(tx);
       const sold = await soldBusiness(tx, seller, { packageId: null });

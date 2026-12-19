@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, knowledgeDocuments, outboxMessages, users, websiteIngestionJobs, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, createDatabaseClient, knowledgeDocuments, outboxMessages, users, websiteIngestionJobs, withBusinessTransaction } from "@callcenter/db";
 import agent from "../public/locales/fr/agent.json" with { type: "json" };
 
 test("website imports expose queued progress, cancel, reimport and retry with tenant permissions", async ({ browser, baseURL }) => {
   const state = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_FR; const userId = process.env.PARITY_OPERATOR_USER_ID;
   test.skip(!state || !userId || process.env.WEBSITE_IMPORT_E2E !== "1", "Requires a disposable operator and an explicitly paused worker.");
-  const worker = createDatabaseClient("lobbystack_worker"); const auth = createDatabaseClient("lobbystack_auth");
+  const worker = createDatabaseClient("callcenter_worker"); const auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID(); const context = await browser.newContext({ storageState: state!, locale: "fr" });
   const original = (await auth.db.select({ activeBusinessId: users.activeBusinessId }).from(users).where(eq(users.id, userId!)))[0];
   const headers = { Origin: baseURL!, "Sec-Fetch-Site": "same-origin" };

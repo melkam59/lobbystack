@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
-import { bearerToken } from "@lobbystack/domain";
+import { bearerToken } from "@callcenter/domain";
 import { getFinanceExportDatabase } from "@/lib/api-helpers";
 
 export const runtime = "nodejs";

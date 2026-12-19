@@ -4,7 +4,7 @@ seoTitle: "Secrétaire virtuelle au Québec : tarifs et options en 2026"
 description: "Secrétaire virtuelle au Québec : ce qu'elle fait, ses tarifs horaires en novembre 2026, et quand un réceptionniste IA suffit pour vos appels. Prix et calculs inclus."
 pubDate: 2026-11-03T09:30:00-05:00
 updatedDate: 2026-11-03T09:30:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/virtual-secretary-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "virtual-secretary-quebec"
 
 Une **secrétaire virtuelle** travaille à distance pour votre entreprise : elle répond à vos appels, gère vos courriels et votre agenda, et s'occupe d'une partie de votre administration. Au Québec, les agences de placement qui publient leurs prix demandaient de 9,99 $ à 19,95 $ de l'heure en novembre 2026, plus des frais de recrutement. Si vous avez seulement besoin qu'on réponde au téléphone, un réceptionniste IA coûte moins cher.
 
-*Prix relevés le 3 novembre 2026 sur le site de chaque fournisseur, en dollars canadiens sauf mention contraire. LobbyStack a rédigé ce guide et vend un réceptionniste IA, présenté plus bas comme le nôtre.*
+*Prix relevés le 3 novembre 2026 sur le site de chaque fournisseur, en dollars canadiens sauf mention contraire. Digital Construct a rédigé ce guide et vend un réceptionniste IA, présenté plus bas comme le nôtre.*
 
 ## Que fait une secrétaire virtuelle ?
 
@@ -66,7 +66,7 @@ Pour une entreprise qui a surtout besoin qu'on réponde au téléphone pendant q
 
 Un réceptionniste IA suffit si la plupart de vos appels suivent le même chemin : une question sur vos heures ou vos prix, un rendez-vous à réserver, une urgence à faire suivre, un message à prendre. Il ne prépare pas vos factures et ne trie pas vos courriels. Pour ce travail, une adjointe reste utile, et elle peut travailler moins d'heures si l'IA prend les appels.
 
-Avec LobbyStack, par exemple :
+Avec Digital Construct, par exemple :
 
 - il parle plus de 70 langues, répond en français et passe à l'anglais si l'appelant le parle ;
 - il répond à partir de votre site web, de vos documents et des prix que vous lui donnez ;
@@ -95,7 +95,7 @@ Seulement si vous achetez ces heures. La plupart travaillent de jour. Pour les a
 
 ### Une secrétaire virtuelle peut-elle prendre mes rendez-vous ?
 
-Oui, si vous lui donnez accès à votre agenda. Un réceptionniste IA comme LobbyStack réserve aussi pendant l'appel, dans Google Calendar, Cal.com ou Calendly, et texte la confirmation au client qui accepte.
+Oui, si vous lui donnez accès à votre agenda. Un réceptionniste IA comme Digital Construct réserve aussi pendant l'appel, dans Google Calendar, Cal.com ou Calendly, et texte la confirmation au client qui accepte.
 
 ### Un réceptionniste IA peut-il remplacer une secrétaire virtuelle ?
 
@@ -103,4 +103,4 @@ Pour les appels courants, oui. Pour les courriels, les factures et les dossiers,
 
 ## Essayez un réceptionniste IA avant d'engager quelqu'un
 
-Le forfait gratuit de LobbyStack inclut 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Ajoutez vos services en français, appelez-le avec vos vraies questions, et voyez quelle part de vos appels il prend seul. [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) ou lisez notre page [réceptionniste IA au Québec](/fr/solutions/ai-receptionist-quebec/).
+Le forfait gratuit de Digital Construct inclut 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Ajoutez vos services en français, appelez-le avec vos vraies questions, et voyez quelle part de vos appels il prend seul. [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou lisez notre page [réceptionniste IA au Québec](/fr/solutions/ai-receptionist-quebec/).

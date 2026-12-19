@@ -1,4 +1,4 @@
-import { extraNumbersProductId, isUuid, partnerTierForProduct, selfHostedSupportProduct } from "@lobbystack/shared";
+import { extraNumbersProductId, isUuid, partnerTierForProduct, selfHostedSupportProduct } from "@callcenter/shared";
 
 type RecordValue = Record<string, unknown>;
 const record = (value: unknown): RecordValue => value && typeof value === "object" && !Array.isArray(value) ? value as RecordValue : {};

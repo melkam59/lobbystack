@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 import {
   AudioLines,
   CalendarCheck,
@@ -88,7 +88,7 @@ function Row({ icon, title, detail }: { icon: ReactNode; title: string; detail?:
   )
 }
 
-/** The hero: the caller's problem, joined to what LobbyStack did with it. */
+/** The hero: the caller's problem, joined to what Digital Construct did with it. */
 export function TradeMomentScene({ details, locale }: SceneProps) {
   const t = sceneCopy[locale]
   const { hero } = details

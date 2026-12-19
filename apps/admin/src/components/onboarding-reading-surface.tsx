@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { resolveOnboardingRoute, stageAfterWebsite } from "@lobbystack/shared";
+import { resolveOnboardingRoute, stageAfterWebsite } from "@callcenter/shared";
 
 import { ReadingStatusSkeleton } from "@/components/loading-skeletons";
 import { ImportWaitSlides, useImportWait } from "@/components/onboarding-import-wait";

@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 
-import { jobEnvelopeSchema, jobTypes, type JobEnvelope, type JobQueue, type JobType } from "@lobbystack/contracts";
+import { jobEnvelopeSchema, jobTypes, type JobEnvelope, type JobQueue, type JobType } from "@callcenter/contracts";
 import { Queue, type JobsOptions, type QueueOptions, type WorkerOptions } from "bullmq";
 import Redis from "ioredis";
 
 import { logRedisErrors } from "./redisErrors";
 
-export { jobEnvelopeSchema, jobQueues, jobTypes, queueForJobType } from "@lobbystack/contracts";
-export type { JobEnvelope, JobQueue, JobType } from "@lobbystack/contracts";
+export { jobEnvelopeSchema, jobQueues, jobTypes, queueForJobType } from "@callcenter/contracts";
+export type { JobEnvelope, JobQueue, JobType } from "@callcenter/contracts";
 
 export type JobPayload = Record<string, unknown>;
 
@@ -28,7 +28,7 @@ export type RedisClientOptions = {
 
 const DEFAULT_REDIS_URL = "redis://127.0.0.1:6379";
 export function createRedisConnection(options: RedisClientOptions = {}): Redis {
-  const connectionName = `${options.prefix ?? process.env.REDIS_PREFIX ?? "lobbystack"}:client`;
+  const connectionName = `${options.prefix ?? process.env.REDIS_PREFIX ?? "callcenter"}:client`;
   return logRedisErrors(new Redis(options.url ?? process.env.REDIS_URL ?? DEFAULT_REDIS_URL, {
     // ioredis 6 defaults to RESP3. BullMQ 6 still runs its own tests on
     // ioredis 5 over RESP2, so keep the protocol production already uses.
@@ -47,7 +47,7 @@ export function createQueue(
   const { url, prefix, ...queueOptions } = options;
   return new Queue<JobEnvelope>(queue, {
     ...queueOptions,
-    prefix: prefix ?? process.env.REDIS_PREFIX ?? "lobbystack",
+    prefix: prefix ?? process.env.REDIS_PREFIX ?? "callcenter",
     connection: createRedisConnection({ ...(url !== undefined ? { url } : {}), ...(prefix !== undefined ? { prefix } : {}) }),
     defaultJobOptions: {
       removeOnComplete: { age: 86_400, count: 1000 },
@@ -96,7 +96,7 @@ export function createWorkerOptions(
   const { url, prefix, ...workerOptions } = options;
   return {
     ...workerOptions,
-    prefix: prefix ?? process.env.REDIS_PREFIX ?? "lobbystack",
+    prefix: prefix ?? process.env.REDIS_PREFIX ?? "callcenter",
     connection: createRedisConnection({ ...(url !== undefined ? { url } : {}), ...(prefix !== undefined ? { prefix } : {}) }),
     concurrency: workerOptions.concurrency ?? (queue === "bulk" ? 2 : 8),
   };

@@ -1,6 +1,6 @@
 import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 
-export const replacementPasswordPrefix = "lobbystack-scrypt-v1:";
+export const replacementPasswordPrefix = "callcenter-scrypt-v1:";
 
 // Same key as Lucia's Scrypt (the salt is the hex string read as UTF-8), but on the libuv thread pool instead of the event loop.
 // N=16384, r=16 needs just over Node's default 32 MiB maxmem.

@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 
-import { hashPartnerToken, previewPartnerInvitation } from "@lobbystack/domain";
+import { hashPartnerToken, previewPartnerInvitation } from "@callcenter/domain";
 import { PartnerAcceptInviteSurface } from "@/components/partner-accept-invite-surface";
 import { PartnerSignedOutSurface } from "@/components/partner-signup-surface";
 import { getAppDatabase } from "@/lib/api-helpers";

@@ -29,7 +29,7 @@ export function createStorageProvider(source: NodeJS.ProcessEnv = process.env, o
   const provider = configuredStorageProvider(source);
   if (provider === "local") {
     return new LocalStorageProvider({
-      rootPath: localStorageRoot(source.LOCAL_STORAGE_PATH ?? ".lobbystack/storage"),
+      rootPath: localStorageRoot(source.LOCAL_STORAGE_PATH ?? ".callcenter/storage"),
       publicBaseUrl: source.APP_BASE_URL ?? "http://localhost:3000",
       signingSecret: source.LOCAL_STORAGE_SIGNING_SECRET ?? source.INTERNAL_SERVICE_SECRET ?? "",
     });
@@ -41,7 +41,7 @@ export function createStorageProvider(source: NodeJS.ProcessEnv = process.env, o
       throw new Error("S3_ACCESS_KEY_ID and S3_SECRET_ACCESS_KEY must be configured together.");
     }
     return new S3StorageProvider({
-      bucket: source.S3_BUCKET || "lobbystack",
+      bucket: source.S3_BUCKET || "callcenter",
       region: source.S3_REGION || "us-east-1",
       ...(source.S3_ENDPOINT ? { endpoint: source.S3_ENDPOINT } : {}),
       ...(accessKeyId && secretAccessKey ? { accessKeyId, secretAccessKey } : {}),

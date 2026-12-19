@@ -44,7 +44,7 @@ describe("dialAgentTwiml", () => {
   const dial = { sipAddress: sip, called: "+14165550123", locale: "en" as const, actionUrl: "https://app.test/result", referUrl: "https://app.test/refer" };
 
   it("sends the dialled number as a URI header over TLS and SRTP", () => {
-    expect(dialAgentTwiml(dial)).toContain(`<Sip>${sip}?X-LobbyStack-Called=tel:+14165550123</Sip>`);
+    expect(dialAgentTwiml(dial)).toContain(`<Sip>${sip}?X-CallCenter-Called=tel:+14165550123</Sip>`);
   });
 
   it("never uses the secure attribute, which gets the call refused", () => {

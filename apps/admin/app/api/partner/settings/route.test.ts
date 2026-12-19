@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), read: vi.fn(), save: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerSettings: fixture.read, savePartnerSettings: fixture.save }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerSettings: fixture.read, savePartnerSettings: fixture.save }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET, PATCH } from "./route";
@@ -34,7 +34,7 @@ it("reads the partner's settings as the signed-in person, with the mode the serv
 });
 
 it("acts only on the host's partner on a partner's host, and answers someone off the team with 404", async () => {
-  const headers = { "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "https://other.portal.example.test" };
+  const headers = { "x-callcenter-brand": `partner:${otherPartnerId}`, "x-callcenter-brand-origin": "https://other.portal.example.test" };
   expect((await GET(new Request(`http://localhost:3000/api/partner/settings?partnerId=${partnerId}`, { headers }))).status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   fixture.resolve.mockRejectedValueOnce(Object.assign(new Error("Partner not found."), { status: 404, code: "partner_not_found" }));

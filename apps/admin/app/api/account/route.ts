@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { listUserBusinesses } from "@lobbystack/domain";
+import { listUserBusinesses } from "@callcenter/domain";
 import { signedInRoute } from "@/lib/operator-request";
 import { requestBrandScope } from "@/lib/request-brand";
 

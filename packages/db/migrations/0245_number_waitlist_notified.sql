@@ -25,7 +25,7 @@ AS $$
   FROM public.number_waitlist w
   JOIN public.business_memberships m ON m.business_id = w.business_id AND m.user_id = w.user_id AND m.status = 'active' AND m.role IN ('business_owner', 'business_admin')
   JOIN public.users u ON u.id = w.user_id
-  WHERE session_user = 'lobbystack_worker'
+  WHERE session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND w.business_id = target_business_id
@@ -33,4 +33,4 @@ AS $$
   ORDER BY w.created_at
 $$;
 REVOKE ALL ON FUNCTION app.pending_number_waitlist_contacts(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.pending_number_waitlist_contacts(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.pending_number_waitlist_contacts(uuid) TO callcenter_worker;

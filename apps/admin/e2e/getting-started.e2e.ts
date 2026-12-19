@@ -2,7 +2,7 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 
-import { businesses, createDatabaseClient, defaultAgentIdOf, phoneNumbers, websiteIngestionJobs } from "@lobbystack/db";
+import { businesses, createDatabaseClient, defaultAgentIdOf, phoneNumbers, websiteIngestionJobs } from "@callcenter/db";
 
 import agent from "../public/locales/en/agent.json" with { type: "json" };
 import common from "../public/locales/en/common.json" with { type: "json" };
@@ -17,7 +17,7 @@ const prefix = "getting-started";
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 // Removes only this test's user and business, so copies running in parallel keep theirs.
@@ -29,7 +29,7 @@ async function removeFixtures(database: ReturnType<typeof migrator>, email: stri
 }
 
 async function newOwner(page: Page, testInfo: TestInfo, database: ReturnType<typeof migrator>, email: string): Promise<string> {
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto("/en/signup");
   await page.locator('input[type="email"]').fill(email);

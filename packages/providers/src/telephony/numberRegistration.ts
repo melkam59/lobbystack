@@ -43,7 +43,7 @@ export type RegistrationSubmission = {
   statusCallbackUrl?: string | undefined;
 };
 
-/** The carrier's IDs for what a submission created. LobbyStack keeps these and nothing else. */
+/** The carrier's IDs for what a submission created. Digital Construct Call Center keeps these and nothing else. */
 export type CarrierRegistration = { registrationId: string; endUserId?: string | undefined; addressId?: string | undefined; documentIds: string[] };
 
 export type CarrierRegistrationStatus = "in_review" | "approved" | "rejected";

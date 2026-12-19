@@ -1,7 +1,7 @@
 import { and, count, desc, eq, inArray, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
 
-import { businesses, calls, knowledgeDocuments, numberTrials, phoneNumbers, websiteIngestionJobs, type DatabaseTransaction } from "@lobbystack/db";
-import { DASHBOARD_TEST_CALL_WIDGET_ID } from "@lobbystack/shared";
+import { businesses, calls, knowledgeDocuments, numberTrials, phoneNumbers, websiteIngestionJobs, type DatabaseTransaction } from "@callcenter/db";
+import { DASHBOARD_TEST_CALL_WIDGET_ID } from "@callcenter/shared";
 
 import { callForwardingStatusInTransaction } from "./callForwarding";
 import { ONBOARDING_CRAWL_PAGE_LIMIT } from "./knowledge";

@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../../packages/domain/src/server/voiceRecovery", () => mocks);
-vi.mock("@lobbystack/db", () => ({ createDatabaseClient: vi.fn() }));
+vi.mock("@callcenter/db", () => ({ createDatabaseClient: vi.fn() }));
 
 import { parseVoiceRecoveryArgs, runVoiceRecovery } from "./voice-recovery";
 

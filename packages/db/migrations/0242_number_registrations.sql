@@ -50,6 +50,6 @@ CREATE POLICY number_registrations_tenant_isolation ON public.number_registratio
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker') OR app.has_business_membership(business_id)));
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.number_registrations TO lobbystack_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.number_registrations TO lobbystack_worker;
-GRANT SELECT ON public.number_registrations TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.number_registrations TO callcenter_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.number_registrations TO callcenter_worker;
+GRANT SELECT ON public.number_registrations TO callcenter_readonly;

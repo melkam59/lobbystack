@@ -1,7 +1,7 @@
 import { and, asc, eq, isNotNull, sql } from "drizzle-orm";
 
-import { billingUsageEvents, billingUsageMonths, calls, enqueueOutbox, type DatabaseTransaction } from "@lobbystack/db";
-import { billingErrorCodes, billingPlanSlugs, conversationCeilingFor, isBillingPlanSlug, MAX_PHONE_CALL_MS, PHONE_RESERVATION_SLICE_SECONDS, planEntitlement, type BillingPlanSlug, type Entitlement } from "@lobbystack/shared";
+import { billingUsageEvents, billingUsageMonths, calls, enqueueOutbox, type DatabaseTransaction } from "@callcenter/db";
+import { billingErrorCodes, billingPlanSlugs, conversationCeilingFor, isBillingPlanSlug, MAX_PHONE_CALL_MS, PHONE_RESERVATION_SLICE_SECONDS, planEntitlement, type BillingPlanSlug, type Entitlement } from "@callcenter/shared";
 
 import { queueBusinessAllowanceAlertsInTransaction, queuePlanConversationAlertInTransaction } from "./businessAllowanceAlerts";
 import { loadBusinessBilling, type BusinessBilling } from "./entitlement";
@@ -439,7 +439,7 @@ export async function readUsageStatusInTransaction(tx: DatabaseTransaction, inpu
  * dashboard shows them to every operator. It carries no prices or spend: a
  * partner's business sees prices only on its partner's invoices. A null
  * allowance has no limit, as for a partner's business billed outside
- * LobbyStack.
+ * Digital Construct Call Center.
  */
 export type AllowanceUsage = {
   periodKey: string;

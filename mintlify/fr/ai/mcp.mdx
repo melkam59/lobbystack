@@ -1,11 +1,11 @@
 ---
 title: "Gérer votre agent depuis un assistant IA"
-description: "Connectez Claude, ChatGPT et d'autres clients MCP à LobbyStack pour consulter les appels, réserver des rendez-vous et mettre à jour ce que sait votre agent."
+description: "Connectez Claude, ChatGPT et d'autres clients MCP à Digital Construct Call Center pour consulter les appels, réserver des rendez-vous et mettre à jour ce que sait votre agent."
 sidebarTitle: "Serveur MCP"
 contentType: "Reference"
 ---
 
-LobbyStack exploite un serveur Model Context Protocol (MCP). Connectez-y un assistant IA et posez vos questions en langage courant : « Qui a appelé hier sans réserver ? », « Réserve un nettoyage pour Dana Whitfield mardi matin » ou « Désormais, ferme le samedi ».
+Digital Construct Call Center exploite un serveur Model Context Protocol (MCP). Connectez-y un assistant IA et posez vos questions en langage courant : « Qui a appelé hier sans réserver ? », « Réserve un nettoyage pour Dana Whitfield mardi matin » ou « Désormais, ferme le samedi ».
 
 L'assistant suit les mêmes règles que l'[API REST](/fr/api/overview). Il voit une seule entreprise, il ne peut faire que ce que sa clé API autorise, et chaque modification qu'il fait est inscrite dans le journal d'audit de l'entreprise.
 
@@ -15,25 +15,25 @@ Les partenaires en marque blanche peuvent connecter un assistant à leur partena
 
 | Paramètre | Valeur |
 | --- | --- |
-| URL du serveur | `https://app.lobbystack.com/api/mcp` |
+| URL du serveur | `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp` |
 | Transport | Streamable HTTP |
-| Authentification | Connexion avec LobbyStack (OAuth), ou `Authorization: Bearer <API key>` |
-| Nom dans le registre | `io.github.lobbystack/lobbystack` dans le [registre MCP officiel](https://registry.modelcontextprotocol.io) |
+| Authentification | Connexion avec Digital Construct Call Center (OAuth), ou `Authorization: Bearer <API key>` |
+| Nom dans le registre | `io.github.callcenter/callcenter` dans le [registre MCP officiel](https://registry.modelcontextprotocol.io) |
 
-Les déploiements auto-hébergés servent le même chemin sur leur propre domaine, par exemple `https://lobbystack.example.com/api/mcp`.
+Les déploiements auto-hébergés servent le même chemin sur leur propre domaine, par exemple `https://callcenter.example.com/api/mcp`.
 
 Les assistants se connectent de deux façons :
 
-- **Connexion avec LobbyStack.** Ajoutez l'URL du serveur à l'assistant. Il ouvre une page LobbyStack où vous vous connectez, choisissez l'entreprise et décidez de ce que l'assistant peut faire. Utilisez cette méthode pour Claude, ChatGPT, Claude Code, Codex, Cursor et VS Code.
+- **Connexion avec Digital Construct Call Center.** Ajoutez l'URL du serveur à l'assistant. Il ouvre une page Digital Construct Call Center où vous vous connectez, choisissez l'entreprise et décidez de ce que l'assistant peut faire. Utilisez cette méthode pour Claude, ChatGPT, Claude Code, Codex, Cursor et VS Code.
 - **Clé API.** Créez une clé dans **Réglages** > **Clés API** et ajoutez-la à la configuration de l'assistant. Utilisez cette méthode pour les scripts, l'intégration continue et les clients qui ne savent pas se connecter avec OAuth mais permettent de définir des en-têtes de requête. Consultez [Authentification](/fr/api/authentication).
 
 Suivez le guide pour [Claude](/fr/ai/connect-claude), [ChatGPT](/fr/ai/connect-chatgpt) ou [un autre client MCP](/fr/ai/connect-other-clients).
 
-## Connexion avec LobbyStack
+## Connexion avec Digital Construct Call Center
 
-LobbyStack exploite un serveur d'autorisation OAuth 2.1 pour les clients MCP, comme le décrit la [spécification d'autorisation MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization). Votre assistant le trouve seul à partir de l'URL du serveur.
+Digital Construct Call Center exploite un serveur d'autorisation OAuth 2.1 pour les clients MCP, comme le décrit la [spécification d'autorisation MCP](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization). Votre assistant le trouve seul à partir de l'URL du serveur.
 
-Lors de la connexion, LobbyStack vous demande de :
+Lors de la connexion, Digital Construct Call Center vous demande de :
 
 1. Vous connecter, si ce n'est pas déjà fait.
 2. Choisir l'entreprise. Vous ne voyez que les entreprises dont vous êtes propriétaire ou administrateur. Si vous faites partie de l'équipe d'un partenaire en marque blanche, vous pouvez plutôt choisir ce partenaire sous **Vos agences**.
@@ -47,11 +47,11 @@ Les propriétaires et les administrateurs voient tous les assistants connectés 
   | Élément | Valeur |
   | --- | --- |
   | Métadonnées de la ressource protégée | `/.well-known/oauth-protected-resource/api/mcp` |
-  | Émetteur du serveur d'autorisation | `https://app.lobbystack.com/api/auth` |
+  | Émetteur du serveur d'autorisation | `https://app.callcenter.srv1912542.hstgr.cloud/api/auth` |
   | Métadonnées du serveur d'autorisation | `/.well-known/oauth-authorization-server/api/auth` |
   | Enregistrement du client | Client ID Metadata Documents (`client_id` en HTTPS) ou enregistrement dynamique du client à `/api/auth/oauth2/register` |
   | Types d'autorisation | `authorization_code` avec PKCE (`S256`, obligatoire), `refresh_token` |
-  | Indicateur de ressource | Envoyez `resource=https://app.lobbystack.com/api/mcp`. Les jetons destinés à d'autres ressources sont refusés. |
+  | Indicateur de ressource | Envoyez `resource=https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`. Les jetons destinés à d'autres ressources sont refusés. |
   | Portées | Les portées des outils du tableau ci-dessous, plus `offline_access` pour les jetons d'actualisation |
   | Révocation | `/api/auth/oauth2/revoke` (RFC 7009) |
 
@@ -164,10 +164,10 @@ Chaque appel d'outil compte dans une limite de 120 requêtes par minute. Une cl�
 
 ## Journal d'audit
 
-LobbyStack inscrit chaque modification faite par le serveur MCP dans le journal d'audit de l'entreprise, avec l'acteur `mcp` et l'identifiant de la clé API ou, pour OAuth, l'identifiant de la connexion et la personne qui l'a approuvée. Il n'enregistre jamais les clés ni les jetons. Pour couper l'accès d'un assistant, déconnectez-le sous **Connexions MCP**, dans **Réglages** > **Clés API**, ou révoquez sa clé sur la même page.
+Digital Construct Call Center inscrit chaque modification faite par le serveur MCP dans le journal d'audit de l'entreprise, avec l'acteur `mcp` et l'identifiant de la clé API ou, pour OAuth, l'identifiant de la connexion et la personne qui l'a approuvée. Il n'enregistre jamais les clés ni les jetons. Pour couper l'accès d'un assistant, déconnectez-le sous **Connexions MCP**, dans **Réglages** > **Clés API**, ou révoquez sa clé sur la même page.
 
 ## Guide pour les agents IA
 
-Le [skill LobbyStack](/ai/lobbystack-skill) explique les outils, les flux de travail courants et la gestion des erreurs sous une forme que vous pouvez donner à un agent comme instructions.
+Le [skill Digital Construct Call Center](/ai/callcenter-skill) explique les outils, les flux de travail courants et la gestion des erreurs sous une forme que vous pouvez donner à un agent comme instructions.
 
 Pour configurer une réceptionniste de zéro, collez un [prompt de configuration](/fr/ai/setup-prompts) dans votre assistant.

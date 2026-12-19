@@ -4,7 +4,7 @@ seoTitle: "Cena usluge odgovaranja na pozive u 2026: 16 usluga"
 description: "Cena usluge odgovaranja na pozive: $1 do $5 po minutu, $2 do $10 po pozivu ili $105 do $405 mesečno za 100 minuta. AI recepcioner od $25. Provereno 7. decembra 2026."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/how-much-does-an-answering-service-cost-hero.webp"
@@ -13,9 +13,9 @@ locale: "sr"
 canonicalSlug: "how-much-does-an-answering-service-cost"
 ---
 
-Usluga odgovaranja na pozive košta oko $1 do $5 po minutu na paketima sa naplatom po minutu, od $2 do $10 po pozivu na paketima sa naplatom po pozivu, ili od $105 do $405 mesečno za fiksni paket od 100 minuta, prema stranicama sa cenama 16 usluga uživo koje smo proverili 7. decembra 2026. AI recepcioner košta od $25 do $99 mesečno za 40 poziva od po tri minuta, naspram $105 do $497 kod usluga uživo (medijana $213), a LobbyStack AI recepcioner odgovara na te pozive za $30.
+Usluga odgovaranja na pozive košta oko $1 do $5 po minutu na paketima sa naplatom po minutu, od $2 do $10 po pozivu na paketima sa naplatom po pozivu, ili od $105 do $405 mesečno za fiksni paket od 100 minuta, prema stranicama sa cenama 16 usluga uživo koje smo proverili 7. decembra 2026. AI recepcioner košta od $25 do $99 mesečno za 40 poziva od po tri minuta, naspram $105 do $497 kod usluga uživo (medijana $213), a Digital Construct AI recepcioner odgovara na te pozive za $30.
 
-**Cene smo proverili 7. decembra 2026.** na stranici sa cenama, u uslovima korišćenja i u čestim pitanjima svakog dobavljača, u američkim dolarima bez poreza. Od naše provere u novembru, Ruby je podigao cene, Moneypenny je paket od 200 minuta zamenio paketom od 250 minuta, a Moneypenny po važećim uslovima naplaćuje u koracima od 30 sekundi. Posh je već objavio više cene koje važe od 1. januara 2027. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera, pa se pojavljuje kao jedan AI red, na kraju.
+**Cene smo proverili 7. decembra 2026.** na stranici sa cenama, u uslovima korišćenja i u čestim pitanjima svakog dobavljača, u američkim dolarima bez poreza. Od naše provere u novembru, Ruby je podigao cene, Moneypenny je paket od 200 minuta zamenio paketom od 250 minuta, a Moneypenny po važećim uslovima naplaćuje u koracima od 30 sekundi. Posh je već objavio više cene koje važe od 1. januara 2027. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera, pa se pojavljuje kao jedan AI red, na kraju.
 
 ## Koliko košta usluga odgovaranja na pozive mesečno?
 
@@ -27,7 +27,7 @@ Za svaki račun u ovom tekstu uzimamo najjeftiniji paket, ili paket sa prekorač
 
 Tabela računa sa 3 minuta po pozivu. To trajanje smo sami izabrali, bez spoljnog izvora, pa uzmite svoj prosek ako ga znate.
 
-| Poziva mesečno | Minuta | Uživo, naplata po minutu | Uživo, naplata po pozivu | Medijana računa uživo | LobbyStack (naš, AI) |
+| Poziva mesečno | Minuta | Uživo, naplata po minutu | Uživo, naplata po pozivu | Medijana računa uživo | Digital Construct (naš, AI) |
 | --- | --- | --- | --- | --- | --- |
 | 40 | 120 | Od $127 do $497 | Od $104.60 do $415 | $213 | $30 (Starter) |
 | 100 | 300 | Od $325 do $1,190 | Od $224 do $915 | $416.50 | $60 (Starter) |
@@ -103,9 +103,9 @@ Trinaest od 16 usluga prodaje minute. Prednost svake od njih:
 
 | Paket | Cena / uključeno | Prekoračenje | Efektivna cena, potpuno iskorišćen paket | Korak naplate | Naknada za aktivaciju |
 | --- | --- | --- | --- | --- | --- |
-| [LobbyStack Starter](/sr/pricing/) (naš) | $30 / 150 min | $0.20/min | $0.20 po minutu | U sekundama | Nema |
+| [Digital Construct Starter](/sr/pricing/) (naš) | $30 / 150 min | $0.20/min | $0.20 po minutu | U sekundama | Nema |
 
-Ovaj vodič poredi cene usluga uživo, pa je LobbyStack jedini AI red. Drugi AI recepcioneri koje smo proverili 7. decembra koštaju od $25.25 (AI-Receptionist.com) do $99 (Moneypenny AI paket) za 40 poziva od po tri minuta, a naš spisak [najboljih usluga odgovaranja na pozive za mala preduzeća](/sr/blog/best-answering-service-for-small-business/) vodi do svakog od njih. Za poređenje sa zapošljavanjem pročitajte [koliko koštaju AI recepcioneri i koliko štede](/sr/blog/ai-receptionist-savings/).
+Ovaj vodič poredi cene usluga uživo, pa je Digital Construct jedini AI red. Drugi AI recepcioneri koje smo proverili 7. decembra koštaju od $25.25 (AI-Receptionist.com) do $99 (Moneypenny AI paket) za 40 poziva od po tri minuta, a naš spisak [najboljih usluga odgovaranja na pozive za mala preduzeća](/sr/blog/best-answering-service-for-small-business/) vodi do svakog od njih. Za poređenje sa zapošljavanjem pročitajte [koliko koštaju AI recepcioneri i koliko štede](/sr/blog/ai-receptionist-savings/).
 
 ### Kako smo proverili cene
 
@@ -113,7 +113,7 @@ Ovaj vodič poredi cene usluga uživo, pa je LobbyStack jedini AI red. Drugi AI 
 - Izračunati računi pretpostavljaju 3 minuta po pozivu, što je naša pretpostavka. Efektivna cena je cena paketa podeljena sa uključenim minutima ili pozivima.
 - Računi obuhvataju paket i prekoračenje. Naknade za aktivaciju, praznike i telekom, porezi i zaokruživanje dolaze povrh toga, a navodi ih [tabela naknada](#koje-naknade-usluge-odgovaranja-naplaćuju-povrh-paketa).
 - Cene osvežavamo svakog kvartala i ažuriramo datum na vrhu.
-- LobbyStack je napisao ovaj vodič i prodaje AI recepcionera. Ako dobavljača birate i po nečemu osim cene, pročitajte naš izbor [najboljih usluga odgovaranja na pozive za male firme](/sr/blog/best-answering-service-for-small-business/). Izostavili smo medicinske usluge odgovaranja i usluge sa HIPAA usklađenošću.
+- Digital Construct je napisao ovaj vodič i prodaje AI recepcionera. Ako dobavljača birate i po nečemu osim cene, pročitajte naš izbor [najboljih usluga odgovaranja na pozive za male firme](/sr/blog/best-answering-service-for-small-business/). Izostavili smo medicinske usluge odgovaranja i usluge sa HIPAA usklađenošću.
 
 ## Da li je jeftinije plaćati po minutu ili po pozivu?
 
@@ -150,7 +150,7 @@ Dva dobavljača sa istom cenom mogu da pošalju različite račune jer svaki zao
 | Koraci od 30 sekundi | Abby Connect, Ambs, Moneypenny | 2.5 minuta | 100 minuta |
 | Koraci od 6 sekundi, najmanje jedan minut | PATLive | 2.2 minuta | 88 minuta |
 | Po sekundi | SAS, AnswerFirst, Davinci | Oko 2.17 minuta | Oko 87 minuta |
-| Sekunde, bez zaokruživanja | LobbyStack (naš) | Oko 2.17 minuta | Oko 87 minuta |
+| Sekunde, bez zaokruživanja | Digital Construct (naš) | Oko 2.17 minuta | Oko 87 minuta |
 | Po pozivu | Smith.ai, A Message Center, ReceptionHQ | 1 poziv | 40 poziva |
 | Nije navedeno | AnswerNet, Continental | Nije navedeno | Nije navedeno |
 
@@ -160,11 +160,11 @@ Neki dobavljači naplaćuju više od vremena razgovora. Ruby računa vreme čeka
 
 Dobavljači različito tretiraju i spam. Dva dobavljača ne naplaćuju spam: Smith.ai kada se prikazuje broj pozivaoca, i The Perfect Answer za spam pozive. Ambs kaže da pozivi prodavaca i prekinuti pozivi troše minute iz paketa. Ostali dobavljači to ne navode.
 
-LobbyStack računa potrošnju u sekundama i ne zaokružuje poziv na pun minut, pa poziv od 90 sekundi troši 1.5 minuta. LobbyStack ne računa pozive kraće od 10 sekundi ni pozive koje recepcioner završi kao spam, a poziv od 10 ili više sekundi računa u celosti.
+Digital Construct računa potrošnju u sekundama i ne zaokružuje poziv na pun minut, pa poziv od 90 sekundi troši 1.5 minuta. Digital Construct ne računa pozive kraće od 10 sekundi ni pozive koje recepcioner završi kao spam, a poziv od 10 ili više sekundi računa u celosti.
 
 ## Koliko košta usluga odgovaranja na pozive za malu firmu?
 
-Naša tri primera računa, za vodoinstalatera koji radi sam, frizerski salon i HVAC servis, iznose od $127 do $915 mesečno kod usluga uživo iz tabela ispod, u zavisnosti od trajanja poziva i modela naplate. Isti pozivi koštaju od $30 do $48 na LobbyStack AI paketu. Svaki račun koristi najjeftiniji paket koji pokriva minute, uz prekoračenje.
+Naša tri primera računa, za vodoinstalatera koji radi sam, frizerski salon i HVAC servis, iznose od $127 do $915 mesečno kod usluga uživo iz tabela ispod, u zavisnosti od trajanja poziva i modela naplate. Isti pozivi koštaju od $30 do $48 na Digital Construct AI paketu. Svaki račun koristi najjeftiniji paket koji pokriva minute, uz prekoračenje.
 
 ### Vodoinstalater koji radi sam: 40 poziva mesečno
 
@@ -179,7 +179,7 @@ Vodoinstalater koji leži ispod sudopere ne može da se javi, pa pozive preuzima
 | PATLive | 100 minuta: $189 + 20 po $2.09 | $230.80 |
 | Smith.ai Virtual Front Desk | Starter: $300 + 10 poziva po $11.50 | $415 |
 | Ruby | 100 minuta: $405 + 20 po $4.60 | $497 |
-| LobbyStack Starter (naš, AI) | 150 minuta uključeno | $30 |
+| Digital Construct Starter (naš, AI) | 150 minuta uključeno | $30 |
 
 ### Frizerski salon: 100 kratkih poziva za zakazivanje
 
@@ -194,7 +194,7 @@ Frizer sa klijentom u stolici pušta telefon da zvoni. Pretpostavke: 100 poziva 
 | PATLive | 200 minuta | $349 |
 | Ruby | 200 minuta | $740 |
 | Smith.ai Virtual Front Desk | Basic: $810 + 10 poziva po $10.50 | $915 |
-| LobbyStack Starter (naš, AI) | $30 + 50 minuta po $0.20 | $40 |
+| Digital Construct Starter (naš, AI) | $30 + 50 minuta po $0.20 | $40 |
 
 Uz ovako kratke pozive, cena od $10 po pozivu je najskuplja opcija u tabeli. Ako Smith.ai recepcioneri zakažu svaki termin, dodatak za zakazivanje od $1.50 košta još $150.
 
@@ -210,7 +210,7 @@ Klijent bez grejanja u zimskoj noći ne može da čeka jutro. Pretpostavke: 60 p
 | The Perfect Answer | Enterprise: $296 + 15 minuta po $1.28 | $315.20, plus $0.024 po pozivu za telekom naknade i praznična naknada za 7 praznika (iznos nije naveden) |
 | PATLive | 200 minuta: $349 + 40 po $1.99 | $428.60 |
 | Smith.ai Virtual Front Desk | Starter: $300 + 30 poziva po $11.50 | $645 |
-| LobbyStack Starter (naš, AI) | $30 + 90 minuta po $0.20 | $48 |
+| Digital Construct Starter (naš, AI) | $30 + 90 minuta po $0.20 | $48 |
 
 Uz 4 minuta po pozivu, A Message Center je jeftiniji od svakog paketa po minutu. Smith.ai i dalje košta više, jer su njegovi pozivi od $10 jeftiniji od PATLive cene tek posle oko 5.3 minuta. Česta pitanja o cenama kod A Message Center pominju moguće dodatne troškove za praznike, odlazne pozive i povezivanje poziva, bez iznosa.
 
@@ -231,7 +231,7 @@ Naknade za aktivaciju iznose od $0 do $95 kod dobavljača koji navode iznos. Osi
 | Dodaci po pozivu | Od $1.00 do $1.50 po pozivu | Smith.ai: zakazivanje $1.50, složeno usmeravanje $1.50, posebna linija na španskom $1.00 | Drugi ih ne navode |
 | Agenti koji govore španski | $0 kod većine | Smith.ai +$1.00 po pozivu; prevođenje uživo kod Answering Service Care $1 po minutu; AnswerConnect od $30 mesečno (cenovnik iz 2025) | Uključeno kod Ruby, PATLive, Abby Connect, Ambs, The Perfect Answer, MAP, Moneypenny |
 | Naplata na 28 dana | 13 računa godišnje | Continental Message Solution | Ostali dobavljači naplaćuju mesečno |
-| LobbyStack (naš) | $0.02 po dodatnom SMS segmentu ili pokušaju preusmeravanja | Potrošnja preko limita paketa | Bez naknade za aktivaciju ni na jednom paketu, bez naknada za otkazivanje, bez doplate za jezike u cenovniku |
+| Digital Construct (naš) | $0.02 po dodatnom SMS segmentu ili pokušaju preusmeravanja | Potrošnja preko limita paketa | Bez naknade za aktivaciju ni na jednom paketu, bez naknada za otkazivanje, bez doplate za jezike u cenovniku |
 
 ### Naknade za aktivaciju, ugovori i otkazni rokovi
 
@@ -245,13 +245,13 @@ Uslovi kod The Perfect Answer i MAP dodaju $0.024 na svaki poziv, ili $2.40 na 1
 
 Smith.ai naplaćuje dodatke po pozivu: $1.50 za zakazivanje, $1.50 za složeno usmeravanje i $1.00 za posebnu liniju na španskom. Sedam usluga sa naplatom po minutu uključuje agente koji govore španski u cenu paketa.
 
-Na LobbyStack-u svaki poziv počinje na podrazumevanom jeziku firme, a recepcioner prelazi na drugi jezik kada pozivalac govori drugim jezikom, među više od 70 jezika na OpenAI GPT-Live modelu. LobbyStack cenovnik ne navodi doplatu za jezike.
+Na CallCenter-u svaki poziv počinje na podrazumevanom jeziku firme, a recepcioner prelazi na drugi jezik kada pozivalac govori drugim jezikom, među više od 70 jezika na OpenAI GPT-Live modelu. Digital Construct cenovnik ne navodi doplatu za jezike.
 
 ### Obračunski ciklusi od 28 dana
 
 Continental Message Solution naplaćuje na svakih 28 dana, pa plaćate 13 računa godišnje. Njegov paket od $150 košta $1,950 godišnje, ili u proseku $162.50 mesečno.
 
-LobbyStack naplaćuje mesečno ili godišnje, bez naknade za aktivaciju ni na jednom paketu i bez naknada za otkazivanje. Pretplatu otkazujete u podešavanjima naplate. Vlasnici i administratori mogu da podese mesečni limit potrošnje na prekoračenje, koji podrazumevano nije uključen. Kada potrošnja dostigne limit, LobbyStack prosleđuje nove pozive na Vaš podrazumevani broj za preusmeravanje do sledećeg meseca ili dok ne podignete ili uklonite limit.
+Digital Construct naplaćuje mesečno ili godišnje, bez naknade za aktivaciju ni na jednom paketu i bez naknada za otkazivanje. Pretplatu otkazujete u podešavanjima naplate. Vlasnici i administratori mogu da podese mesečni limit potrošnje na prekoračenje, koji podrazumevano nije uključen. Kada potrošnja dostigne limit, Digital Construct prosleđuje nove pozive na Vaš podrazumevani broj za preusmeravanje do sledećeg meseca ili dok ne podignete ili uklonite limit.
 
 ## Kako da procenite svoj račun za uslugu odgovaranja?
 
@@ -275,22 +275,22 @@ Kod naplate po celom minutu, za grubu procenu dodajte oko pola minuta po pozivu.
 
 ## Da li je AI usluga odgovaranja jeftinija od usluge uživo?
 
-Po minutu, da. LobbyStack Starter izlazi $0.20 po minutu, koliko i njegova cena prekoračenja, naspram oko $1 do $5 po minutu na paketima uživo iz tabele. Odričete se osobe na liniji. AI odgovara na osnovu Vaše baze znanja, zakazuje termine, prima poruke i preusmerava pozivaoce na Vaš tim.
+Po minutu, da. Digital Construct Starter izlazi $0.20 po minutu, koliko i njegova cena prekoračenja, naspram oko $1 do $5 po minutu na paketima uživo iz tabele. Odričete se osobe na liniji. AI odgovara na osnovu Vaše baze znanja, zakazuje termine, prima poruke i preusmerava pozivaoce na Vaš tim.
 
 ### Isti pozivi na AI paketu
 
-LobbyStack košta $30 za 40 poziva, $60 za 100 poziva i $118 za 200 poziva (Pro, $100 za 500 minuta plus $0.18 po minutu). Tri primera računa iznose $30, $40 i $48. Uz godišnju naplatu, Starter košta $24 mesečno.
+Digital Construct košta $30 za 40 poziva, $60 za 100 poziva i $118 za 200 poziva (Pro, $100 za 500 minuta plus $0.18 po minutu). Tri primera računa iznose $30, $40 i $48. Uz godišnju naplatu, Starter košta $24 mesečno.
 
 Starter uključuje 150 minuta, jedan poslovni broj u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji ili na Novom Zelandu, zakazivanje u Google Calendar, Cal.com ili Calendly i SMS potvrde i podsetnike 24 sata unapred na brojeve iz SAD, Kanade i Portorika. Uključuje i 20 pokušaja preusmeravanja mesečno, zatim $0.02 po pokušaju.
 
-Recepcioner se javlja na 5 poziva istovremeno na Free paketu i na 10 na Starter paketu, bez ograničenja na Pro. Svaki poziv počinje na Vašem podrazumevanom jeziku, a recepcioner prelazi na drugi jezik kada pozivalac govori drugim jezikom (više od 70 jezika). Svoj broj zadržavate tako što ga prosledite, a pravilom prosleđivanja kod Vašeg operatera birate da li LobbyStack preuzima višak poziva, pozive van radnog vremena ili sve pozive.
+Recepcioner se javlja na 5 poziva istovremeno na Free paketu i na 10 na Starter paketu, bez ograničenja na Pro. Svaki poziv počinje na Vašem podrazumevanom jeziku, a recepcioner prelazi na drugi jezik kada pozivalac govori drugim jezikom (više od 70 jezika). Svoj broj zadržavate tako što ga prosledite, a pravilom prosleđivanja kod Vašeg operatera birate da li Digital Construct preuzima višak poziva, pozive van radnog vremena ili sve pozive.
 
 ### Čega se odričete bez agenta uživo
 
 - Preusmerenja su slepa. Idu na podrazumevani broj koji podesite, ili na broj zaposlenog kada pozivalac traži tu osobu. Bez broja, recepcioner prima poruku.
 - AI ne odgovara na SMS poruke.
 - Od kalendara podržava samo Google Calendar, Cal.com i Calendly. Za CRM ili softver za ordinacije koristite webhookove i REST API.
-- LobbyStack ne tvrdi da ispunjava HIPAA i prekida telefonski poziv posle 30 minuta.
+- Digital Construct ne tvrdi da ispunjava HIPAA i prekida telefonski poziv posle 30 minuta.
 - Paket Free uključuje broj telefona na 14 dana. Posle toga testirate u pregledaču.
 
 Usluga uživo je bolji izbor kada želite osobu na svakom pozivu ili Vaši pozivaoci neće da razgovaraju sa AI-jem. Agenti uživo odgovaraju i za nezadovoljne pozivaoce i osetljive teme, a neki dobavljači nude najavljena preusmerenja (Moneypenny) i slanje dežurnih na hitne slučajeve (PATLive). Cene drugih AI dobavljača i trošak zapošljavanja recepcionera poredi tekst [koliko možete da uštedite uz AI recepcionera](/sr/blog/ai-receptionist-savings/).
@@ -303,7 +303,7 @@ Usluga odgovaranja se isplati kada poslovi koje dobijete od odgovorenih poziva d
 
 **Propušteni pozivi × udeo koji bi zakazao × profit po poslu ≥ mesečni račun**
 
-U ovom primeru, svaki ulazni podatak je naša pretpostavka. Kada odgovorite na pozive koje sada propuštate, dobijate 2 dodatna posla mesečno sa po $300 profita, ukupno $600. To pokriva svaki račun uživo u redu za 40 poziva, a posle najvišeg, Ruby računa od $497, ostaje $103. LobbyStack Starter košta $30 za iste pozive. Unesite svoje brojke u [kalkulator prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/).
+U ovom primeru, svaki ulazni podatak je naša pretpostavka. Kada odgovorite na pozive koje sada propuštate, dobijate 2 dodatna posla mesečno sa po $300 profita, ukupno $600. To pokriva svaki račun uživo u redu za 40 poziva, a posle najvišeg, Ruby računa od $497, ostaje $103. Digital Construct Starter košta $30 za iste pozive. Unesite svoje brojke u [kalkulator prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/).
 
 ### Kada je usluga uživo bolji izbor
 
@@ -331,13 +331,13 @@ Za 40 poziva od po tri minuta mesečno, medijana računa kod 15 usluga uživo sa
 
 ### Koja je najjeftinija usluga odgovaranja na pozive?
 
-Najnižu objavljenu ulaznu cenu uživo ima ReceptionHQ: $25 mesečno plus $1.99 po pozivu, samo za primanje poruka. Među uslugama sa naplatom po minutu, najjeftiniji je AnswerNet sa $29 mesečno plus $1.15 po minutu, na sajtu AnsweringServicesUS.com, a sledi AnswerFirst sa $30 plus $1.60 do $1.95 po minutu. Za 40 poziva od po tri minuta, najjeftiniji računi uživo iznose $104.60 kod ReceptionHQ i $127 kod AnswerNet-a i A Message Center. AI recepcioner LobbyStack pokriva te pozive za $30.
+Najnižu objavljenu ulaznu cenu uživo ima ReceptionHQ: $25 mesečno plus $1.99 po pozivu, samo za primanje poruka. Među uslugama sa naplatom po minutu, najjeftiniji je AnswerNet sa $29 mesečno plus $1.15 po minutu, na sajtu AnsweringServicesUS.com, a sledi AnswerFirst sa $30 plus $1.60 do $1.95 po minutu. Za 40 poziva od po tri minuta, najjeftiniji računi uživo iznose $104.60 kod ReceptionHQ i $127 kod AnswerNet-a i A Message Center. AI recepcioner Digital Construct pokriva te pozive za $30.
 
 Pakete sa plaćanjem po korišćenju, jedan pored drugog, poredimo u tekstu o tome [koji je najjeftiniji način da se na telefon javi prava osoba](/sr/blog/best-answering-service-for-small-business/).
 
 ### Koliko košta usluga odgovaranja po pozivu?
 
-Smith.ai paketi sa ljudima izlaze od $7 do $10 po pozivu, a dodatni pozivi koštaju od $8.50 do $11.50. A Message Center naplaćuje $2 po pozivu na paketu sa plaćanjem po korišćenju od $47 i od $1.96 do $2.90 na paketima, a ReceptionHQ $1.99 po pozivu za primanje poruka. Uz 3 minuta po pozivu, paketi po minutu iz naše tabele izlaze oko $3 do $15 po pozivu. AI recepcioner je jeftiniji po pozivu. Na paketu LobbyStack Starter (naš), uz $0.20 po minutu, poziv od 3 minuta košta $0.60, a poziv od 10 minuta $2.
+Smith.ai paketi sa ljudima izlaze od $7 do $10 po pozivu, a dodatni pozivi koštaju od $8.50 do $11.50. A Message Center naplaćuje $2 po pozivu na paketu sa plaćanjem po korišćenju od $47 i od $1.96 do $2.90 na paketima, a ReceptionHQ $1.99 po pozivu za primanje poruka. Uz 3 minuta po pozivu, paketi po minutu iz naše tabele izlaze oko $3 do $15 po pozivu. AI recepcioner je jeftiniji po pozivu. Na paketu Digital Construct Starter (naš), uz $0.20 po minutu, poziv od 3 minuta košta $0.60, a poziv od 10 minuta $2.
 
 ### Koliko košta usluga odgovaranja van radnog vremena?
 
@@ -345,7 +345,7 @@ Većina dobavljača iz naše tabele naplaćuje istu cenu noću i vikendom, pa po
 
 ### Da li usluge odgovaranja naplaćuju spam pozive?
 
-Zavisi od dobavljača. Smith.ai ne naplaćuje spam kada se prikazuje broj pozivaoca, a The Perfect Answer ne naplaćuje spam pozive. Ambs Call Center kaže da pozivi prodavaca i prekinuti pozivi troše minute iz paketa. LobbyStack ne računa pozive kraće od 10 sekundi ni pozive koje završi kao spam.
+Zavisi od dobavljača. Smith.ai ne naplaćuje spam kada se prikazuje broj pozivaoca, a The Perfect Answer ne naplaćuje spam pozive. Ambs Call Center kaže da pozivi prodavaca i prekinuti pozivi troše minute iz paketa. Digital Construct ne računa pozive kraće od 10 sekundi ni pozive koje završi kao spam.
 
 ### Da li usluge odgovaranja traže ugovor?
 
@@ -355,4 +355,4 @@ Većina usluga uživo iz naše tabele naplaćuje iz meseca u mesec, sa otkaznim 
 
 Pomnožite broj poziva mesečno sa prosečnim trajanjem poziva, pa u tabeli po obimu nađite red sa najbližim brojem minuta. Taj red pokazuje cenu svakog modela naplate pre nego što pozovete dobavljača.
 
-Ako Vam odgovara AI red, [LobbyStack paketi](/sr/pricing/) počinju od $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Nijedan paket nema naknadu za aktivaciju. Paket Free Vam daje 30 minuta razgovora mesečno da isprobate najteže pozive i broj telefona besplatno 14 dana. Kartica nije potrebna. [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup).
+Ako Vam odgovara AI red, [Digital Construct paketi](/sr/pricing/) počinju od $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Nijedan paket nema naknadu za aktivaciju. Paket Free Vam daje 30 minuta razgovora mesečno da isprobate najteže pozive i broj telefona besplatno 14 dana. Kartica nije potrebna. [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup).

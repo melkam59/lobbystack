@@ -4,7 +4,7 @@ seoTitle: "Cena AI recepcionera u 2026: poređenje 17 ponuđača"
 description: "Koliko košta AI recepcioner u 2026: ulazne cene, uključena potrošnja i prekoračenja kod 17 ponuđača, uključujući nas, provereno 9. oktobra, i računi za 40 i 100 poziva."
 pubDate: 2026-06-03T12:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: true
 coverImage: "/illustrations/ai-receptionist-savings-hero.webp"
@@ -13,13 +13,13 @@ locale: "sr"
 canonicalSlug: "ai-receptionist-savings"
 ---
 
-AI recepcioner košta od $14 do $150 mesečno na većini ulaznih paketa, prema stranicama sa cenama 17 ponuđača, uključujući i naš, na dan 9. oktobra 2026. Ti paketi uključuju od 25 do 250 poziva, minuta ili pozivalaca, a većina naplaćuje svaki dodatni. Smith.ai paket Free se javlja na 25 stvarnih poziva mesečno, a LobbyStack paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana.
+AI recepcioner košta od $14 do $150 mesečno na većini ulaznih paketa, prema stranicama sa cenama 17 ponuđača, uključujući i naš, na dan 9. oktobra 2026. Ti paketi uključuju od 25 do 250 poziva, minuta ili pozivalaca, a većina naplaćuje svaki dodatni. Smith.ai paket Free se javlja na 25 stvarnih poziva mesečno, a Digital Construct paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana.
 
 **Cene smo proverili 9. oktobra 2026.** na stranici sa cenama svakog ponuđača, u američkim dolarima bez poreza. Mi smo napisali ovaj vodič i prodajemo AI recepcionera, pa naš red nosi oznaku „(naš)“.
 
 ## Koliko AI recepcioner košta mesečno?
 
-Većina ulaznih paketa košta od $14 do $150 mesečno, od AI-Receptionist.com paketa od $14 za 75 minuta do Smith.ai Pro paketa od $150 za 75 poziva. Smith.ai i LobbyStack nude besplatne pakete. Ako kupujete recepcionera kao dodatak, plaćate i telefonski paket ili licencu koju on zahteva.
+Većina ulaznih paketa košta od $14 do $150 mesečno, od AI-Receptionist.com paketa od $14 za 75 minuta do Smith.ai Pro paketa od $150 za 75 poziva. Smith.ai i Digital Construct nude besplatne pakete. Ako kupujete recepcionera kao dodatak, plaćate i telefonski paket ili licencu koju on zahteva.
 
 ### Ulazne cene 17 ponuđača, proverene 9. oktobra 2026.
 
@@ -33,7 +33,7 @@ Većina ulaznih paketa košta od $14 do $150 mesečno, od AI-Receptionist.com pa
 | [Dialzara](https://dialzara.com/pricing) | Business Lite $29 | 60 min | $0.48/min | Minut | Navodi da je nema | 7 dana |
 | [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing) | Basic $29 ($24 uz godišnju naplatu) | 75 kredita | $0.45 po kreditu | Kredit (1 min telefonom) | Nije navedeno | 14 dana, 30 kredita, bez kartice |
 | [Zoom AI Receptionist](https://zoom.us/pricing/virtual-agent) | $29.99 | 100 min | Nije objavljeno | Minut | Nije navedeno | „Try for free“, trajanje nije navedeno |
-| [LobbyStack](/sr/pricing/) (naš) | Starter $30 ($24 uz godišnju naplatu) | 150 min | $0.20/min | Sekunda, cena po minutu | Nema | Besplatan paket: 30 minuta razgovora mesečno, broj telefona besplatno 14 dana |
+| [Digital Construct](/sr/pricing/) (naš) | Starter $30 ($24 uz godišnju naplatu) | 150 min | $0.20/min | Sekunda, cena po minutu | Nema | Besplatan paket: 30 minuta razgovora mesečno, broj telefona besplatno 14 dana |
 | [RingCentral AIR](https://www.ringcentral.com/pricing/ai-receptionist.html) | $49 samostalno | 100 min | $0.50/min | Minut, koraci od 30 sekundi | Nije navedeno | 14 dana |
 | [Rosie](https://heyrosie.com/pricing) | Professional $49 ($41 uz godišnju naplatu) | 250 min | Prebacuje Vas na Scale ($149) | Minut | Nije navedeno | 7 dana |
 | [Allo](https://www.withallo.com/pricing) | $32 recepcioner + $32 licenca, godišnja naplata | Nije navedeno | Nije navedeno | Fiksno po agentu | Navodi da je nema | Nije navedena |
@@ -64,7 +64,7 @@ AI recepcioneri naplaćuju po minutu, po pozivu, po jedinstvenom pozivaocu ili p
 
 ### Po minutu
 
-LobbyStack, RingCentral AIR, Dialzara, Zoom, Rosie, CloudTalk i AI-Receptionist.com prodaju pakete minuta. ElevenLabs Reception prodaje kredite, jedan po minutu telefonskog razgovora. My AI Front Desk prodaje 200 minuta, a dodatne minute zatim uzima iz fonda kredita, po 25 kredita za minut.
+Digital Construct, RingCentral AIR, Dialzara, Zoom, Rosie, CloudTalk i AI-Receptionist.com prodaju pakete minuta. ElevenLabs Reception prodaje kredite, jedan po minutu telefonskog razgovora. My AI Front Desk prodaje 200 minuta, a dodatne minute zatim uzima iz fonda kredita, po 25 kredita za minut.
 
 ### Po pozivu
 
@@ -79,7 +79,7 @@ Goodcall računa svaki broj telefona jednom mesečno, koliko god puta zvao, i ne
 - Upfirst ne naplaćuje spam, pozive kraće od 15 sekundi ni pozivaoce koji ne progovore. Quo Sona preskače pozive kraće od 15 sekundi, a Nextiva XBert pozive kraće od 30 sekundi.
 - Smith.ai filtrira poznate spamere i dozvoljava Vam da do 10% poziva u jednom ciklusu uklonite kao spam. Goodcall ne računa spam ni pogrešne brojeve.
 - RingCentral AIR zaokružuje svaki poziv naviše, na sledećih 30 sekundi.
-- LobbyStack računa sekunde bez zaokruživanja, pa poziv od 90 sekundi troši 1.5 minuta. Pozive kraće od 10 sekundi i pozive koje recepcioner završi kao spam ne računa.
+- Digital Construct računa sekunde bez zaokruživanja, pa poziv od 90 sekundi troši 1.5 minuta. Pozive kraće od 10 sekundi i pozive koje recepcioner završi kao spam ne računa.
 
 Ostali ponuđači na stranicama koje smo pročitali ne navode nikakvo pravilo, pa pitajte pre nego što pretpostavite da je spam besplatan.
 
@@ -94,7 +94,7 @@ Pretpostavili smo da svaki poziv traje 3 minuta, da je svaki pozivalac druga oso
 | Ponuđač | 40 poziva (120 min) | 100 poziva (300 min) | Kako smo računali |
 | --- | --- | --- | --- |
 | AI-Receptionist.com | $25.25 | $70.25 | Essential $14 + 45 ili 225 Booster minuta po $0.25 |
-| LobbyStack (naš) | $30 | $60 | Starter $30; za 100 poziva + 150 min po $0.20 |
+| Digital Construct (naš) | $30 | $60 | Starter $30; za 100 poziva + 150 min po $0.20 |
 | Upfirst | $39.95 | $69.95 | Starter + 10 poziva po $1.50; Premium + 10 po $1 |
 | Aira | $39.95 | $69.95 | Isti nivoi kao Upfirst |
 | Quo Sona | $44 | $68 | Sona nivo od $25 ili $49 + Quo Starter od $19 |
@@ -114,7 +114,7 @@ Allo nema red jer ne objavljuje koliko korišćenja recepcioner uključuje. Izno
 
 ### Kada su paketi po pozivu jeftiniji
 
-Sa pozivima od 6 minuta, 100 poziva troši 600 minuta. LobbyStack tada košta $118 (Pro $100 + 100 minuta po $0.18), dok Upfirst i Aira Premium ostaju na $69.95, a Quo Sona na $68. Dodatni minut na LobbyStack Starter paketu košta $0.20, a dodatni poziv na Upfirst Premium paketu $1.00. Zato LobbyStack naplaćuje manje po dodatnom pozivu samo kada pozivi traju kraće od 5 minuta: dodatni poziv od 6 minuta košta $1.20 na Starter paketu i $1.00 na Upfirst Premium paketu.
+Sa pozivima od 6 minuta, 100 poziva troši 600 minuta. Digital Construct tada košta $118 (Pro $100 + 100 minuta po $0.18), dok Upfirst i Aira Premium ostaju na $69.95, a Quo Sona na $68. Dodatni minut na Digital Construct Starter paketu košta $0.20, a dodatni poziv na Upfirst Premium paketu $1.00. Zato Digital Construct naplaćuje manje po dodatnom pozivu samo kada pozivi traju kraće od 5 minuta: dodatni poziv od 6 minuta košta $1.20 na Starter paketu i $1.00 na Upfirst Premium paketu.
 
 Goodcall pozivaoca koji se vraća naplaćuje jednom mesečno, pa radnja sa stalnim klijentima plaća manje nego što tabela pokazuje.
 
@@ -124,16 +124,16 @@ Goodcall pozivaoca koji se vraća naplaćuje jednom mesečno, pa radnja sa staln
 - **AI-Receptionist.com** Essential se javlja na 2 poziva istovremeno, a SMS poruke dobijate tek od paketa od $39. U odeljku čestih pitanja piše da recepcioner prestaje da prima nove pozive kada potrošite minute, osim ako imate Booster minute.
 - **ElevenLabs Reception** Basic se javlja na 1 poziv istovremeno.
 - **Zoom** i **CloudTalk** ne objavljuju cenu dodatnih minuta, pa trošak meseca sa mnogo poziva ne možete da izračunate unapred.
-- **LobbyStack** Starter se javlja na 10 poziva istovremeno, a Pro nema ograničenje. Pozivi koji se preklapaju troše isti fond minuta.
+- **Digital Construct** Starter se javlja na 10 poziva istovremeno, a Pro nema ograničenje. Pozivi koji se preklapaju troše isti fond minuta.
 
 ## Možete li dobiti AI recepcionera besplatno?
 
-Da, uz ograničenja. Smith.ai paket Free se javlja na 25 stvarnih poziva mesečno i naplaćuje $3 za svaki dodatni poziv. LobbyStack paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Većina ostalih ponuđača nudi probu od 7 ili 14 dana. U vodiču o [besplatnim AI recepcionerima](/sr/blog/free-ai-receptionist/) poredimo šta uključuju besplatni paketi i probe i gde su im granice.
+Da, uz ograničenja. Smith.ai paket Free se javlja na 25 stvarnih poziva mesečno i naplaćuje $3 za svaki dodatni poziv. Digital Construct paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Većina ostalih ponuđača nudi probu od 7 ili 14 dana. U vodiču o [besplatnim AI recepcionerima](/sr/blog/free-ai-receptionist/) poredimo šta uključuju besplatni paketi i probe i gde su im granice.
 
 ### Besplatni paketi
 
 - **Smith.ai Free** radi na 25 stvarnih poziva mesečno, a zatim naplaćuje $3 po pozivu.
-- **LobbyStack Free** Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Tokom tih 14 dana broj odgovara na prave pozive, a preusmeravanja idu samo na mobilni broj koji ste potvrdili. Izaberite Starter ili Pro da biste zadržali broj.
+- **Digital Construct Free** Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Tokom tih 14 dana broj odgovara na prave pozive, a preusmeravanja idu samo na mobilni broj koji ste potvrdili. Izaberite Starter ili Pro da biste zadržali broj.
 - **CloudTalk** novim korisnicima daje 50 besplatnih minuta u prvom mesecu.
 - **ServiceAgent** ima Launch paket od $0 sa kreditima koje plaćate po korišćenju, unutar svog softvera za terenske usluge.
 - **Quo Sona** Tier 1 uključuje oko 10 poziva mesečno, uz plaćeni Quo paket.
@@ -164,17 +164,17 @@ Plaćeni ulazni paketi AI recepcionera ugrađenih u softver za terenske usluge i
 
 Ako već koristite Jobber, 40 razgovora mesečno na Jobber Receptionist košta $36.90 ($29 + 10 po $0.79), plus Jobber paket. Jobber Plus uključuje neograničeno korišćenje od $399 mesečno uz godišnju naplatu. Sameday AI zakazuje u ServiceTitan tokom samog poziva. Naše [poređenje usluga odgovaranja na pozive za HVAC firme](/sr/blog/best-hvac-answering-services/) pokriva raspoređivanje tehničara i usluge koje se sinhronizuju sa ServiceTitan, Housecall Pro ili Jobber sistemom.
 
-LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly, a do drugog softvera stiže samo preko webhookova i REST API-ja. Ako Vam poslovi moraju da se upisuju u Jobber, Housecall Pro ili ServiceTitan, počnite od alata iznad.
+Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly, a do drugog softvera stiže samo preko webhookova i REST API-ja. Ako Vam poslovi moraju da se upisuju u Jobber, Housecall Pro ili ServiceTitan, počnite od alata iznad.
 
 ### Stomatologija: Dentina, Viva i Peerlogic
 
 Dentina imenuje 11 sistema za ordinacije u koje zakazuje i ne naplaćuje aktivaciju. Njen Premium paket košta $399 po lokaciji mesečno uz godišnju naplatu. Vivinih 4,000 Gold kredita pokriva oko 400 minuta AI poziva ako ih trošite samo na pozive. Peerlogic Premium paket od $699 spaja AI recepcionera sa stomatološkim telefonskim sistemom.
 
-LobbyStack ne tvrdi da je usklađen sa HIPAA i zakazuje samo u Google Calendar, Cal.com ili Calendly. Ordinacija kojoj treba zakazivanje pravo u Dentrix neka počne od Dentine ili Peerlogica. Naša stranica o [AI recepcioneru za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/) objašnjava gde se LobbyStack uklapa, a naše poređenje [usluga za stomatološke ordinacije](/sr/blog/dental-answering-service/) daje cene opcija uživo i AI opcija.
+Digital Construct ne tvrdi da je usklađen sa HIPAA i zakazuje samo u Google Calendar, Cal.com ili Calendly. Ordinacija kojoj treba zakazivanje pravo u Dentrix neka počne od Dentine ili Peerlogica. Naša stranica o [AI recepcioneru za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/) objašnjava gde se Digital Construct uklapa, a naše poređenje [usluga za stomatološke ordinacije](/sr/blog/dental-answering-service/) daje cene opcija uživo i AI opcija.
 
 ## Da li AI recepcioner naplaćuje aktivaciju ili skrivene naknade?
 
-Nijedan od 17 ponuđača iz ovog vodiča ne objavljuje naknadu za aktivaciju. CloudTalk, Allo, AI-Receptionist.com, Dialzara i Smith.ai izričito navode da je ne naplaćuju, a LobbyStack nema naknadu za aktivaciju ni na jednom paketu. U budžet zato uračunajte naknade za registraciju, dodatne agente, dodatke i cene prekoračenja koje neki ponuđači ne objavljuju.
+Nijedan od 17 ponuđača iz ovog vodiča ne objavljuje naknadu za aktivaciju. CloudTalk, Allo, AI-Receptionist.com, Dialzara i Smith.ai izričito navode da je ne naplaćuju, a Digital Construct nema naknadu za aktivaciju ni na jednom paketu. U budžet zato uračunajte naknade za registraciju, dodatne agente, dodatke i cene prekoračenja koje neki ponuđači ne objavljuju.
 
 - **Quo:** jednokratna provera kod operatera od $19.50 za SMS poruke, plus Quo licenca.
 - **Allo:** jednokratna A2P registracija od $24 za SMS poruke.
@@ -183,7 +183,7 @@ Nijedan od 17 ponuđača iz ovog vodiča ne objavljuje naknadu za aktivaciju. Cl
 - **RingCentral AIR:** napomena u cenovniku da se mogu primeniti dodatni troškovi („Additional charges may apply“).
 - **CloudTalk i Zoom:** nema objavljene cene za dodatne minute.
 
-LobbyStack naplaćuje $0.02 za svako dodatno SMS obaveštenje ili pokušaj preusmeravanja i nema naknadu za otkazivanje. Na Starter i Pro paketima vlasnici i administratori mogu da podese mesečni limit prekoračenja u odeljku Podešavanja > Paket. LobbyStack podrazumevano nema limit, pa se prekoračenje sabira dok ga ne podesite. Kada potrošnja dostigne limit, novi pozivaoci čuju signal zauzeća do sledećeg meseca ili dok ne povećate limit.
+Digital Construct naplaćuje $0.02 za svako dodatno SMS obaveštenje ili pokušaj preusmeravanja i nema naknadu za otkazivanje. Na Starter i Pro paketima vlasnici i administratori mogu da podese mesečni limit prekoračenja u odeljku Podešavanja > Paket. Digital Construct podrazumevano nema limit, pa se prekoračenje sabira dok ga ne podesite. Kada potrošnja dostigne limit, novi pozivaoci čuju signal zauzeća do sledećeg meseca ili dok ne povećate limit.
 
 Usluge odgovaranja uživo naplaćuju aktivaciju od $0 do $95, a najviše traži Davinci Virtual. Te naknade navodi naš vodič o tome [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
@@ -213,7 +213,7 @@ Izbacite spam, pogrešne brojeve, dobavljače i postojeće klijente sa pitanjima
 
 ### Primenite formulu za propuštene pozive
 
-LobbyStack [kalkulator prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/) koristi ovu formulu:
+Digital Construct [kalkulator prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/) koristi ovu formulu:
 
 ```text
 mesečni prihod u riziku =
@@ -239,13 +239,13 @@ neto mesečni efekat =
 povraćeni prihod + izbegnut trošak odgovaranja na pozive - cena paketa AI recepcionera
 ```
 
-Recimo da povratite $450 prihoda mesečno, prestanete da plaćate $150 mesečno za spoljnu pomoć pri odgovaranju na pozive i plaćate $30 za LobbyStack Starter. Neto efekat je oko $570 mesečno.
+Recimo da povratite $450 prihoda mesečno, prestanete da plaćate $150 mesečno za spoljnu pomoć pri odgovaranju na pozive i plaćate $30 za Digital Construct Starter. Neto efekat je oko $570 mesečno.
 
 Pre odluke isprobajte tri stope povraćaja: 10%, 25% i 50%. Na primeru od $1,238 one daju $124, $310 i $619 mesečno. Ako se paket isplati tek uz povraćaj od 80%, Vaša procena je previše optimistična. Ako se isplati već na 10%, rizikujete malo.
 
 ## Kada se AI recepcioner isplati?
 
-AI recepcioner se isplati kada posao koji povrati vredi više od paketa. Ako jedan zakazan posao vredi $300, jedno povraćeno zakazivanje pokriva LobbyStack Starter ($30) ili Pro ($100) za taj mesec. Malo poziva, niske vrednosti posla ili pozivi kojima treba licencirani stručnjak smanjuju uštedu.
+AI recepcioner se isplati kada posao koji povrati vredi više od paketa. Ako jedan zakazan posao vredi $300, jedno povraćeno zakazivanje pokriva Digital Construct Starter ($30) ili Pro ($100) za taj mesec. Malo poziva, niske vrednosti posla ili pozivi kojima treba licencirani stručnjak smanjuju uštedu.
 
 ### Znaci da će se isplatiti
 
@@ -263,7 +263,7 @@ AI recepcioner se isplati kada posao koji povrati vredi više od paketa. Ako jed
 - Većina propuštenih poziva su spam, dobavljači ili postojeći klijenti.
 - Vaša računica radi samo uz povraćaj od 80%.
 
-## Koliko košta LobbyStack i gde zaostaje
+## Koliko košta Digital Construct i gde zaostaje
 
 Mi smo napisali ovaj vodič, pa naše pakete ocenjujemo po istim merilima kao ostalih 16.
 
@@ -274,17 +274,17 @@ Mi smo napisali ovaj vodič, pa naše pakete ocenjujemo po istim merilima kao os
 | Pro | $100 mesečno, ili $960 godišnje ($80 mesečno) | 500 minuta razgovora, 200 SMS obaveštenja, 100 pokušaja preusmeravanja, jedan poslovni broj, prioritetna podrška e-poštom | $0.18/min; $0.02 po dodatnom SMS-u ili pokušaju preusmeravanja |
 | Enterprise | Po dogovoru | Više brojeva, namenska podrška pri uvođenju | Po dogovoru |
 
-LobbyStack računa minute po sekundi, neiskorišćeni minuti se ne prenose, a recepcioner se javlja na 10 poziva istovremeno na Starter paketu, bez ograničenja na Pro. Nijedan paket nema naknadu za aktivaciju, a pretplatu otkazujete u podešavanjima naplate, bez naknade za otkazivanje.
+Digital Construct računa minute po sekundi, neiskorišćeni minuti se ne prenose, a recepcioner se javlja na 10 poziva istovremeno na Starter paketu, bez ograničenja na Pro. Nijedan paket nema naknadu za aktivaciju, a pretplatu otkazujete u podešavanjima naplate, bez naknade za otkazivanje.
 
-LobbyStack govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Recepcioner odgovara na jeziku pozivaoca. LobbyStack cenovnik ne navodi doplatu za jezike.
+Digital Construct govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Recepcioner odgovara na jeziku pozivaoca. Digital Construct cenovnik ne navodi doplatu za jezike.
 
-Ograničenja LobbyStack-a:
+Ograničenja CallCenter-a:
 
 - Free 14 dana odgovara na prave pozive na broju telefona. Da biste zadržali broj, izaberite Starter ili Pro.
 - Zakazuje samo u Google Calendar, Cal.com ili Calendly. CRM sistemi i softver za terenske usluge i ordinacije povezuju se samo preko webhookova i REST API-ja.
 - AI ne odgovara na SMS poruke. Na njih odgovara Vaš tim iz kontrolne table.
 - Preusmeravanje ide na Vaš broj za preusmeravanje, ili na zaposlenog koga pozivalac traži po imenu, a telefonski poziv se prekida posle 30 minuta.
-- SMS potvrde i podsetnici za termine stižu na brojeve u SAD, Kanadi i Portoriku, i na britanske ili australijske brojeve kada je Vaš LobbyStack broj iz te zemlje.
+- SMS potvrde i podsetnici za termine stižu na brojeve u SAD, Kanadi i Portoriku, i na britanske ili australijske brojeve kada je Vaš Digital Construct broj iz te zemlje.
 
 Izaberite drugog ponuđača u ovim slučajevima:
 
@@ -297,7 +297,7 @@ Izaberite drugog ponuđača u ovim slučajevima:
 
 Ostali odgovaraju užim potrebama. Rosie daje 250 minuta za $49 ako Vam ne trebaju zakazivanje u kalendar ni preusmeravanje. ElevenLabs Reception spaja telefon, čet i stranicu za zakazivanje u jednom agentu. My AI Front Desk u jednom paketu nudi čet-bota i slanje podataka u HubSpot ili Salesforce. Moneypenny AI može da prebaci poziv svojim recepcionerima uživo, a CloudTalk pokreće AI unutar telefonskog sistema koji Vaši agenti dele.
 
-Da čujete recepcionera pre nego što platite, [otvorite besplatan LobbyStack nalog](https://app.lobbystack.com/sr/signup) i pozovite ga iz pregledača. Kartica nije potrebna. Za poslovni broj uporedite Starter i Pro na stranici [LobbyStack cene](/sr/pricing/).
+Da čujete recepcionera pre nego što platite, [otvorite besplatan Digital Construct nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i pozovite ga iz pregledača. Kartica nije potrebna. Za poslovni broj uporedite Starter i Pro na stranici [Digital Construct cene](/sr/pricing/).
 
 ## Česta pitanja
 
@@ -307,19 +307,19 @@ Za većinu malih firmi jeste. Za 40 poziva od po tri minuta mesečno, AI paketi 
 
 ### Da li se spam pozivi računaju u moje minute?
 
-Zavisi od ponuđača. Upfirst ne naplaćuje spam ni pozive kraće od 15 sekundi, Goodcall ne računa spam ni pogrešne brojeve, a Smith.ai Vam dozvoljava da do 10% poziva uklonite kao spam. LobbyStack ne računa pozive kraće od 10 sekundi i pozive koje recepcioner završi kao spam, a ostale pozive računa.
+Zavisi od ponuđača. Upfirst ne naplaćuje spam ni pozive kraće od 15 sekundi, Goodcall ne računa spam ni pogrešne brojeve, a Smith.ai Vam dozvoljava da do 10% poziva uklonite kao spam. Digital Construct ne računa pozive kraće od 10 sekundi i pozive koje recepcioner završi kao spam, a ostale pozive računa.
 
 ### Da li se neiskorišćeni minuti prenose?
 
-Na LobbyStack-u ne. Uključeni minuti se resetuju svakog meseca, i uz mesečnu i uz godišnju naplatu. Quo Sona krediti se obnavljaju mesečno bez prenosa, a ni RingCentral AIR minuti se ne prenose. Smith.ai pominje šestomesečni paket sa prenosom neiskorišćenih poziva, ali ne objavljuje njegovu cenu, pa pitajte njihov prodajni tim.
+Na CallCenter-u ne. Uključeni minuti se resetuju svakog meseca, i uz mesečnu i uz godišnju naplatu. Quo Sona krediti se obnavljaju mesečno bez prenosa, a ni RingCentral AIR minuti se ne prenose. Smith.ai pominje šestomesečni paket sa prenosom neiskorišćenih poziva, ali ne objavljuje njegovu cenu, pa pitajte njihov prodajni tim.
 
 ### Može li AI recepcioner da se javlja na španskom?
 
-Mnogi mogu. Smith.ai, Rosie i Dialzara navode engleski i španski. Upfirst navodi 35+ jezika, My AI Front Desk 20+, Zoom 23, a CloudTalk i ElevenLabs Reception 70+. LobbyStack govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski.
+Mnogi mogu. Smith.ai, Rosie i Dialzara navode engleski i španski. Upfirst navodi 35+ jezika, My AI Front Desk 20+, Zoom 23, a CloudTalk i ElevenLabs Reception 70+. Digital Construct govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski.
 
 ### Posle koliko propuštenih poziva se isplati?
 
-Zavisi od toga koliko vredi jedan klijent. Ako jedan zakazan posao donosi $300, jedno povraćeno zakazivanje pokriva LobbyStack Starter ($30) ili Pro ($100). Ako svaka prodaja vredi $40, treba Vam jedna povraćena prodaja mesečno za Starter i tri za Pro, pre nego što uračunate vreme koje štedite na povratnim pozivima.
+Zavisi od toga koliko vredi jedan klijent. Ako jedan zakazan posao donosi $300, jedno povraćeno zakazivanje pokriva Digital Construct Starter ($30) ili Pro ($100). Ako svaka prodaja vredi $40, treba Vam jedna povraćena prodaja mesečno za Starter i tri za Pro, pre nego što uračunate vreme koje štedite na povratnim pozivima.
 
 ### Da li će pozivaocima smetati što je u pitanju AI?
 
@@ -327,4 +327,4 @@ Nekima hoće, ako poziv deluje izbegavajuće ili ne mogu da dođu do osobe. Pozi
 
 ## Ukratko
 
-Većina AI recepcionera košta od $14 do $150 mesečno za ulazni paket. Za 40 poziva od po tri minuta, potpuno izračunati paketi iz ovog vodiča koštaju od $25.25 do $99, a za 100 poziva od $60 do $212.50. Da li se račun isplati odlučuju Vaši propušteni pozivi i vrednost svakog od njih, pa ih provucite kroz [kalkulator prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/). Zatim uporedite pakete na stranici [LobbyStack cene](/sr/pricing/) ili počnite besplatno i poslušajte recepcionera u pregledaču.
+Većina AI recepcionera košta od $14 do $150 mesečno za ulazni paket. Za 40 poziva od po tri minuta, potpuno izračunati paketi iz ovog vodiča koštaju od $25.25 do $99, a za 100 poziva od $60 do $212.50. Da li se račun isplati odlučuju Vaši propušteni pozivi i vrednost svakog od njih, pa ih provucite kroz [kalkulator prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/). Zatim uporedite pakete na stranici [Digital Construct cene](/sr/pricing/) ili počnite besplatno i poslušajte recepcionera u pregledaču.

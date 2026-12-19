@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 
 import { and, eq, gt, inArray, like, ne, sql } from "drizzle-orm";
 
-import { agents, billingUsageEvents, calls, contacts, defaultAgentIdOf, defaultAgentOf, enqueueOutbox, numberTrials, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { sipAddress } from "@lobbystack/providers/telephony/config";
-import { CARRIERS_WITH_STAFF_FIRST, type CarrierId } from "@lobbystack/providers/telephony/types";
-import { includesStaffFirst, shouldRingStaffFirst, type RuntimeLocale, type StaffFirstMode } from "@lobbystack/shared";
+import { agents, billingUsageEvents, calls, contacts, defaultAgentIdOf, defaultAgentOf, enqueueOutbox, numberTrials, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { sipAddress } from "@callcenter/providers/telephony/config";
+import { CARRIERS_WITH_STAFF_FIRST, type CarrierId } from "@callcenter/providers/telephony/types";
+import { includesStaffFirst, shouldRingStaffFirst, type RuntimeLocale, type StaffFirstMode } from "@callcenter/shared";
 
 import { reserveOutboundCallAttempt } from "./billing";
 import { STAFF_ANSWERED_DISPOSITION } from "./callOutcome";
@@ -45,7 +45,7 @@ export async function assertStaffFirstChange(tx: DatabaseTransaction, input: { b
     await assertTransferNumberAllowed(tx, { businessId: input.businessId, phone });
     // Ringing the number the call came in on would loop.
     const own = await tx.select({ id: phoneNumbers.id }).from(phoneNumbers).where(and(eq(phoneNumbers.businessId, input.businessId), eq(phoneNumbers.e164, phone), inArray(phoneNumbers.status, ["active", "provisioning"]))).limit(1);
-    if (own.length) throw Object.assign(new Error("The staff phone can't be your LobbyStack number."), { status: 400, code: "staff_first_number_own_line" });
+    if (own.length) throw Object.assign(new Error("The staff phone can't be your Digital Construct Call Center number."), { status: 400, code: "staff_first_number_own_line" });
   }
   if (input.mode === undefined || input.mode === "never") return;
   const block = await staffFirstBlockInTransaction(tx, input.businessId, input.agentId);

@@ -2,11 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { websiteIngestionJobs } from "@lobbystack/db";
-import { applySiteLanguageInTransaction, websiteExcludedPageUrls, endFailedWebsiteRefresh, indexCrawledWebsitePage, markKnowledgeDocumentFailed, postWebsiteImportFinishedInTransaction, postWebsiteRefreshedInTransaction, queueDueWebsiteRefreshes, replaceWebsitePagesInTransaction, reuseUnchangedWebsitePage } from "@lobbystack/domain";
-import { WebsiteNotFoundError } from "@lobbystack/providers";
-import { WEBSITE_NOT_FOUND_ERROR } from "@lobbystack/shared";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { websiteIngestionJobs } from "@callcenter/db";
+import { applySiteLanguageInTransaction, websiteExcludedPageUrls, endFailedWebsiteRefresh, indexCrawledWebsitePage, markKnowledgeDocumentFailed, postWebsiteImportFinishedInTransaction, postWebsiteRefreshedInTransaction, queueDueWebsiteRefreshes, replaceWebsitePagesInTransaction, reuseUnchangedWebsitePage } from "@callcenter/domain";
+import { WebsiteNotFoundError } from "@callcenter/providers";
+import { WEBSITE_NOT_FOUND_ERROR } from "@callcenter/shared";
 
 const mocks = vi.hoisted(() => ({ updates: [] as Array<{ table: unknown; set: Record<string, unknown> }>, updatesMatchNothing: false }));
 
@@ -22,13 +22,13 @@ function query(table?: unknown): unknown {
   return chain;
 }
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   enqueueOutbox: vi.fn(),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => await callback({ select: () => query(), update: (table: unknown) => query(table) }),
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   enqueueKnowledgeDerivedRefresh: vi.fn(),
   indexCrawledWebsitePage: vi.fn(),
   applySiteLanguageInTransaction: vi.fn(async () => true),

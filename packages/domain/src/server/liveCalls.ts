@@ -1,7 +1,7 @@
 import { and, asc, eq, gt, isNotNull, isNull, lt, sql } from "drizzle-orm";
 
-import { billingUsageEvents, calls, contacts, enqueueOutbox, phoneNumbers, transcripts, withBusinessTransaction, type NewOutboxMessage } from "@lobbystack/db";
-import { LIVE_MODEL, MAX_PHONE_CALL_MS } from "@lobbystack/shared";
+import { billingUsageEvents, calls, contacts, enqueueOutbox, phoneNumbers, transcripts, withBusinessTransaction, type NewOutboxMessage } from "@callcenter/db";
+import { LIVE_MODEL, MAX_PHONE_CALL_MS } from "@callcenter/shared";
 
 import { reserveOutboundCallAttempt } from "./billing";
 import type { DomainContext } from "./context";

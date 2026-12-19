@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
-import { agentKnowledgeExclusions, enqueueOutbox, knowledgeDocuments, knowledgeSnippets, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { agentKnowledgeExclusions, enqueueOutbox, knowledgeDocuments, knowledgeSnippets, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { groupWebsiteDocuments, knowledgeSources, websitePages, websiteSource, type KnowledgeDocumentRow, type KnowledgeSnippetRow, type KnowledgeSource, type WebsiteGroup, type WebsiteImportSummary } from "../knowledgeSources";

@@ -15,7 +15,7 @@ import enLabels from "react-phone-number-input/locale/en";
 import esLabels from "react-phone-number-input/locale/es";
 import frLabels from "react-phone-number-input/locale/fr";
 
-import { isTransferCountry, normalizeInterfaceLocale } from "@lobbystack/shared";
+import { isTransferCountry, normalizeInterfaceLocale } from "@callcenter/shared";
 
 import type { SupportedLocale } from "./locale";
 

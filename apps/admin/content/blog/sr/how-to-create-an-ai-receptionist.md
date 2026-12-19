@@ -4,7 +4,7 @@ seoTitle: "Kako napraviti AI recepcionera bez kodiranja"
 description: "Napravite AI recepcionera, AI agenta za vaš telefon, bez koda: uvezite sajt, testirajte ga u pregledaču, a Claude ili ChatGPT neka dopune česta pitanja i radno vreme."
 pubDate: 2026-11-01T13:00:00-05:00
 updatedDate: 2026-11-01T13:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/how-to-create-an-ai-receptionist-hero.webp"
@@ -13,27 +13,27 @@ locale: "sr"
 canonicalSlug: "how-to-create-an-ai-receptionist"
 ---
 
-Da biste bez koda **napravili AI recepcionera**, AI agenta koji kao virtuelni asistent odgovara na vaše pozive, prijavite se na uslugu za recepcionere, dajte joj svoj sajt, testirajte recepcionera u pregledaču i povežite Claude ili ChatGPT da podešavanje završite običnim jezikom. Na LobbyStack-u prvi prolaz traje oko 10 minuta i za početak vam ne treba kartica.
+Da biste bez koda **napravili AI recepcionera**, AI agenta koji kao virtuelni asistent odgovara na vaše pozive, prijavite se na uslugu za recepcionere, dajte joj svoj sajt, testirajte recepcionera u pregledaču i povežite Claude ili ChatGPT da podešavanje završite običnim jezikom. Na CallCenter-u prvi prolaz traje oko 10 minuta i za početak vam ne treba kartica.
 
-Vaš asistent ne može sam da se javlja na vaš telefon. LobbyStack odgovara na pozive na GPT-Live modelu, onom iza ChatGPT Voice, a vaš asistent radi na podešavanju: čita vaše pozive, piše česta pitanja i menja radno vreme. Ako biste radije pravili od nule, pročitajte [kako napraviti AI recepcionera](/sr/blog/how-to-build-an-ai-receptionist/).
+Vaš asistent ne može sam da se javlja na vaš telefon. Digital Construct odgovara na pozive na GPT-Live modelu, onom iza ChatGPT Voice, a vaš asistent radi na podešavanju: čita vaše pozive, piše česta pitanja i menja radno vreme. Ako biste radije pravili od nule, pročitajte [kako napraviti AI recepcionera](/sr/blog/how-to-build-an-ai-receptionist/).
 
 ## Šta vam treba pre nego što napravite AI agenta?
 
 - adresa vašeg sajta, ako ga imate
-- mobilni telefon koji može da primi SMS, jer LobbyStack ne može da verifikuje internet (VoIP) brojeve
+- mobilni telefon koji može da primi SMS, jer Digital Construct ne može da verifikuje internet (VoIP) brojeve
 - Claude ili ChatGPT nalog za korake 5 i 6
 
 ## Korak 1: Napravite nalog i uvezite sajt
 
-[Prijavite se besplatno](/sr/pricing/) i unesite ime firme. Unesite adresu sajta, i LobbyStack počinje da čita vaše javne stranice, kao što su usluge, o nama, česta pitanja, radno vreme i kontakt. Čitanje radi u pozadini, pa možete da nastavite dok traje.
+[Prijavite se besplatno](/sr/pricing/) i unesite ime firme. Unesite adresu sajta, i Digital Construct počinje da čita vaše javne stranice, kao što su usluge, o nama, česta pitanja, radno vreme i kontakt. Čitanje radi u pozadini, pa možete da nastavite dok traje.
 
 Nemate sajt? Izaberite **Nemam sajt**, pa otpremite dokumente ili nalepite tekst o svojoj firmi.
 
 ## Korak 2: Podesite pozdrav i jezik
 
-Napišite prvu rečenicu koju pozivaoci čuju, na primer „Hvala što ste pozvali Northside Dental, kako mogu da pomognem?“ Izaberite jezik pozdrava. LobbyStack govori više od 70 jezika, a recepcioner menja jezik kada pozivalac to zatraži ili govori drugi jezik.
+Napišite prvu rečenicu koju pozivaoci čuju, na primer „Hvala što ste pozvali Northside Dental, kako mogu da pomognem?“ Izaberite jezik pozdrava. Digital Construct govori više od 70 jezika, a recepcioner menja jezik kada pozivalac to zatraži ili govori drugi jezik.
 
-Nove firme počinju sa glasom Marin, a kasnije možete da izaberete neki drugi od [GPT-Live glasova](/sr/blog/openai-voices/). LobbyStack ne klonira glasove.
+Nove firme počinju sa glasom Marin, a kasnije možete da izaberete neki drugi od [GPT-Live glasova](/sr/blog/openai-voices/). Digital Construct ne klonira glasove.
 
 ## Korak 3: Pozovite ga iz pregledača
 
@@ -43,22 +43,22 @@ Probni pozivi se računaju u 30 minuta razgovora mesečno iz paketa Free, pa nek
 
 ## Korak 4: Nabavite broj telefona
 
-Verifikujte svoj mobilni šestocifrenim kodom, pa izaberite broj. LobbyStack prodaje brojeve u Sjedinjenim Državama, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu. Bez plaćenog paketa vaš broj je besplatan 14 dana, osim u Australiji, gde brojeve dobijate samo uz plaćeni paket. Tokom probnog perioda recepcioner prebacuje pozive samo na mobilni koji ste verifikovali. Pozovite broj sa bilo kog telefona da čujete svoj pozdrav.
+Verifikujte svoj mobilni šestocifrenim kodom, pa izaberite broj. Digital Construct prodaje brojeve u Sjedinjenim Državama, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu. Bez plaćenog paketa vaš broj je besplatan 14 dana, osim u Australiji, gde brojeve dobijate samo uz plaćeni paket. Tokom probnog perioda recepcioner prebacuje pozive samo na mobilni koji ste verifikovali. Pozovite broj sa bilo kog telefona da čujete svoj pozdrav.
 
 ## Korak 5: Povežite Claude ili ChatGPT
 
-LobbyStack ima MCP server, standardan način na koji AI asistenti koriste spoljne alate. [Stranica o MCP-u](/sr/features/mcp/) navodi šta asistent može da uradi. Adresa servera je `https://app.lobbystack.com/api/mcp`. Za ova dva asistenta ne morate ništa da instalirate:
+Digital Construct ima MCP server, standardan način na koji AI asistenti koriste spoljne alate. [Stranica o MCP-u](/sr/features/mcp/) navodi šta asistent može da uradi. Adresa servera je `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`. Za ova dva asistenta ne morate ništa da instalirate:
 
-**Claude.** Idite na **Customize** > **Connectors**, kliknite **+ Add**, zatim **Add custom connector**. Nazovite ga LobbyStack, nalepite adresu i prođite kroz prijavu. Izaberite svoju firmu i isključite sve što Claude ne treba da radi. Claude paket Free dozvoljava jedan prilagođeni konektor. [Cela uputstva](https://docs.lobbystack.com/ai/connect-claude) pokrivaju pakete Team i Enterprise.
+**Claude.** Idite na **Customize** > **Connectors**, kliknite **+ Add**, zatim **Add custom connector**. Nazovite ga Digital Construct, nalepite adresu i prođite kroz prijavu. Izaberite svoju firmu i isključite sve što Claude ne treba da radi. Claude paket Free dozvoljava jedan prilagođeni konektor. [Cela uputstva](https://docs.callcenter.srv1912542.hstgr.cloud/ai/connect-claude) pokrivaju pakete Team i Enterprise.
 
-**ChatGPT.** Idite na **Plugins**, kliknite **+**, zatim **Add custom MCP server**. Nazovite ga LobbyStack, nalepite adresu i izaberite OAuth. ChatGPT može da menja vaše podatke na paketima Business, Enterprise i Edu. Na paketu Pro može samo da čita, pa ne može da dodaje česta pitanja. [Cela uputstva](https://docs.lobbystack.com/ai/connect-chatgpt) pokazuju svaki ekran.
+**ChatGPT.** Idite na **Plugins**, kliknite **+**, zatim **Add custom MCP server**. Nazovite ga Digital Construct, nalepite adresu i izaberite OAuth. ChatGPT može da menja vaše podatke na paketima Business, Enterprise i Edu. Na paketu Pro može samo da čita, pa ne može da dodaje česta pitanja. [Cela uputstva](https://docs.callcenter.srv1912542.hstgr.cloud/ai/connect-chatgpt) pokazuju svaki ekran.
 
 ## Korak 6: Neka asistent završi podešavanje
 
 Počnite ovim promptom. Kopirajte ga, popunite zagrade i pošaljite:
 
 ```text
-Pomažeš mi da podesim mog LobbyStack AI recepcionera. Prvo pozovi get_business
+Pomažeš mi da podesim mog Digital Construct AI recepcionera. Prvo pozovi get_business
 i reci mi šta vidiš, pa navedi moje usluge.
 
 Zatim me pitaj, jedno po jedno, 10 pitanja koja mi pozivaoci najčešće postavljaju.
@@ -84,7 +84,7 @@ Ko je juče zvao, a nije zakazao? Pokaži mi poruke na koje još dugujem odgovor
 Od sada ne radimo subotom. Pokaži mi novo radno vreme pre nego što ga promeniš.
 ```
 
-Vaš asistent radi sa dozvolama koje ste odobrili, a LobbyStack svaku njegovu promenu beleži u vašem dnevniku revizije. Možete da ga isključite u bilo kom trenutku u **Podešavanja** > **API ključevi**.
+Vaš asistent radi sa dozvolama koje ste odobrili, a Digital Construct svaku njegovu promenu beleži u vašem dnevniku revizije. Možete da ga isključite u bilo kom trenutku u **Podešavanja** > **API ključevi**.
 
 ## Šta asistent može da menja, a šta ostaje na vama?
 
@@ -101,7 +101,7 @@ Vaš asistent radi sa dozvolama koje ste odobrili, a LobbyStack svaku njegovu pr
 
 ## Korak 7: Pošaljite mu prave pozive
 
-Otvorite **Agent** na kontrolnoj tabli i poslednji put proverite **AI podešavanja**, **Znanje**, **Usluge** i **Pravila**. Da biste zadržali broj koji vaši kupci već biraju, [preusmerite poslovnu liniju](/sr/blog/how-to-forward-business-calls/) na svoj LobbyStack broj. Prvo preusmerite pozive koje propuštate, a na sve pozive pređite kada mu budete verovali.
+Otvorite **Agent** na kontrolnoj tabli i poslednji put proverite **AI podešavanja**, **Znanje**, **Usluge** i **Pravila**. Da biste zadržali broj koji vaši kupci već biraju, [preusmerite poslovnu liniju](/sr/blog/how-to-forward-business-calls/) na svoj Digital Construct broj. Prvo preusmerite pozive koje propuštate, a na sve pozive pređite kada mu budete verovali.
 
 ## Može li da koristi boje vašeg brenda?
 
@@ -124,15 +124,15 @@ Godišnja naplata je 20% jeftinija. Starter i Pro uključuju jedan broj. Cene su
 
 ### Koliko traje pravljenje AI recepcionera?
 
-Oko 10 minuta za prvi prolaz na LobbyStack-u. Veliki sajt se i dalje čita u pozadini, a česta pitanja iz koraka 6 traju koliko i vaši odgovori.
+Oko 10 minuta za prvi prolaz na CallCenter-u. Veliki sajt se i dalje čita u pozadini, a česta pitanja iz koraka 6 traju koliko i vaši odgovori.
 
 ### Može li ChatGPT da se javlja na telefon moje firme?
 
-Ne može sam. ChatGPT nema telefonsku liniju za vašu firmu. Usluga kao što je LobbyStack drži broj i odgovara na GPT-Live modelu, a vi možete da povežete ChatGPT ili Claude da njome upravljate.
+Ne može sam. ChatGPT nema telefonsku liniju za vašu firmu. Usluga kao što je Digital Construct drži broj i odgovara na GPT-Live modelu, a vi možete da povežete ChatGPT ili Claude da njome upravljate.
 
 ### Da li moram da znam programiranje?
 
-Ne morate. Svaki korak u ovom vodiču odvija se na sajtu ili u četu. Ako želite da asistent za kodiranje gradi na [API-ju](https://docs.lobbystack.com/api/overview), to možete da uradite kasnije.
+Ne morate. Svaki korak u ovom vodiču odvija se na sajtu ili u četu. Ako želite da asistent za kodiranje gradi na [API-ju](https://docs.callcenter.srv1912542.hstgr.cloud/api/overview), to možete da uradite kasnije.
 
 ### Može li da zakazuje termine?
 
@@ -140,8 +140,8 @@ Može. Dodajte svoje usluge, povežite Google Calendar, Cal.com ili Calendly i p
 
 ### Može li da odgovara na SMS poruke?
 
-Ne može. LobbyStack šalje upozorenja i SMS poruke o terminima, i ne odgovara AI-jem na dolazne SMS poruke.
+Ne može. Digital Construct šalje upozorenja i SMS poruke o terminima, i ne odgovara AI-jem na dolazne SMS poruke.
 
 ## Napravite svog sada
 
-[Počnite na paketu Free](/sr/pricing/) bez kartice, uvezite sajt i pozovite svog recepcionera iz pregledača. [Vodič za podešavanje](https://docs.lobbystack.com/quickstart) pokriva svaki ekran.
+[Počnite na paketu Free](/sr/pricing/) bez kartice, uvezite sajt i pozovite svog recepcionera iz pregledača. [Vodič za podešavanje](https://docs.callcenter.srv1912542.hstgr.cloud/quickstart) pokriva svaki ekran.

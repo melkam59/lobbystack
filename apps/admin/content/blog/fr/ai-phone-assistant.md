@@ -4,7 +4,7 @@ seoTitle: "Assistant téléphonique IA : le configurer en 6 étapes"
 description: "Un assistant téléphonique IA répond à vos appels, réserve et transfère l'urgent. Voici comment en configurer un en français pour une PME du Québec, en 6 étapes."
 pubDate: 2026-11-03T10:00:00-05:00
 updatedDate: 2026-11-03T10:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/ai-phone-assistant-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-phone-assistant"
 
 Un **assistant téléphonique IA** est un logiciel qui répond aux appels de votre entreprise avec une voix naturelle. Il répond aux questions à partir de vos renseignements, réserve des rendez-vous dans votre calendrier, transfère les appels urgents à une personne et vous envoie un résumé de chaque appel. Vous pouvez en configurer un en français en une soirée, puis le tester avant qu'un client l'appelle.
 
-*LobbyStack a rédigé ce guide et vend un assistant téléphonique IA. Les étapes suivent son tableau de bord, et les mêmes questions s'appliquent aux autres outils.*
+*Digital Construct a rédigé ce guide et vend un assistant téléphonique IA. Les étapes suivent son tableau de bord, et les mêmes questions s'appliquent aux autres outils.*
 
 ## Comment fonctionne un assistant téléphonique IA ?
 
@@ -34,17 +34,17 @@ Un assistant téléphonique IA sait seulement ce que vous lui donnez. Si vos pri
 
 ## Comment configurer un assistant téléphonique IA en français ?
 
-Les six étapes ci-dessous suivent LobbyStack. Comptez une soirée.
+Les six étapes ci-dessous suivent Digital Construct. Comptez une soirée.
 
 ### 1. Choisissez le français comme langue par défaut
 
-Dans les réglages de l'IA, la **langue client par défaut** décide de la langue dans laquelle chaque appel commence. Choisissez le français. Quand un appelant demande l'anglais ou parle clairement une autre langue, LobbyStack change de langue pour le reste de l'appel. La **langue de l'équipe** décide de la langue des résumés et des messages que vous recevez.
+Dans les réglages de l'IA, la **langue client par défaut** décide de la langue dans laquelle chaque appel commence. Choisissez le français. Quand un appelant demande l'anglais ou parle clairement une autre langue, Digital Construct change de langue pour le reste de l'appel. La **langue de l'équipe** décide de la langue des résumés et des messages que vous recevez.
 
 Au Québec, ce choix compte : depuis la loi 96, l'article 50.2 de la [Charte de la langue française](https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11) oblige l'entreprise qui sert des consommateurs à respecter leur droit d'être servis en français. Notre comparatif des [services de réponse téléphonique au Québec](/fr/blog/phone-answering-service-quebec/) explique ce que l'article prévoit pour votre ligne.
 
 ### 2. Donnez-lui votre site web et vos documents
 
-Collez l'adresse de votre site web : LobbyStack lit les pages et s'en sert pour répondre. Ajoutez ensuite ce que votre site ne dit pas : vos prix, vos heures, votre territoire, vos politiques d'annulation, en texte ou en PDF. Écrivez-les en français, avec les mots de vos clients.
+Collez l'adresse de votre site web : Digital Construct lit les pages et s'en sert pour répondre. Ajoutez ensuite ce que votre site ne dit pas : vos prix, vos heures, votre territoire, vos politiques d'annulation, en texte ou en PDF. Écrivez-les en français, avec les mots de vos clients.
 
 ### 3. Écrivez votre message d'accueil
 
@@ -62,7 +62,7 @@ Une règle dit à l'assistant quoi faire pour un type d'appel. Par exemple :
 - « Si l'appelant demande une soumission pour une salle de bain, demande la ville et réserve une visite. »
 - « Pour une question de facturation, prends un message pour Julie. »
 
-Entrez le numéro de transfert par défaut, celui qui sonne pour les urgences. Si personne ne répond, LobbyStack le dit à l'appelant et propose de prendre un message.
+Entrez le numéro de transfert par défaut, celui qui sonne pour les urgences. Si personne ne répond, Digital Construct le dit à l'appelant et propose de prendre un message.
 
 ### 6. Testez, puis renvoyez votre ligne
 
@@ -70,13 +70,13 @@ Appelez l'assistant depuis votre navigateur et jouez vos appels les plus diffici
 
 ## Combien coûte un assistant téléphonique IA ?
 
-Les prix se calculent à la minute ou à l'appel. Le 3 novembre 2026, LobbyStack Starter coûtait 30 $ US par mois pour 150 minutes, puis 0,20 $ US la minute, et Pro 100 $ US par mois pour 500 minutes. Les appels de moins de 10 secondes et les appels terminés comme indésirables ne comptent pas. Pour comparer avec d'autres offres, consultez notre guide sur [le coût d'un réceptionniste IA](/fr/blog/ai-receptionist-savings/).
+Les prix se calculent à la minute ou à l'appel. Le 3 novembre 2026, Digital Construct Starter coûtait 30 $ US par mois pour 150 minutes, puis 0,20 $ US la minute, et Pro 100 $ US par mois pour 500 minutes. Les appels de moins de 10 secondes et les appels terminés comme indésirables ne comptent pas. Pour comparer avec d'autres offres, consultez notre guide sur [le coût d'un réceptionniste IA](/fr/blog/ai-receptionist-savings/).
 
 ## Questions sur l'assistant téléphonique IA
 
 ### Un assistant téléphonique IA parle-t-il français ?
 
-Oui, s'il le permet. LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont le français. Nous ne promettons pas d'accent québécois : écoutez-le avec vos propres expressions avant de renvoyer votre ligne.
+Oui, s'il le permet. Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont le français. Nous ne promettons pas d'accent québécois : écoutez-le avec vos propres expressions avant de renvoyer votre ligne.
 
 ### Quelle est la différence entre un assistant téléphonique IA et un agent vocal IA ?
 
@@ -88,8 +88,8 @@ Oui. Vous activez un renvoi d'appel chez votre fournisseur de téléphonie vers 
 
 ### Puis-je l'essayer gratuitement ?
 
-Oui. Le forfait gratuit de LobbyStack inclut 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pendant l'essai, les transferts vont seulement au cellulaire que vous avez vérifié.
+Oui. Le forfait gratuit de Digital Construct inclut 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pendant l'essai, les transferts vont seulement au cellulaire que vous avez vérifié.
 
 ## Configurez le vôtre ce soir
 
-Commencez par les étapes 1 à 3 : la langue, votre site web et votre accueil. Appelez-le ensuite depuis votre navigateur avant de toucher à votre ligne. [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) ou lisez notre page [réceptionniste IA au Québec](/fr/solutions/ai-receptionist-quebec/).
+Commencez par les étapes 1 à 3 : la langue, votre site web et votre accueil. Appelez-le ensuite depuis votre navigateur avant de toucher à votre ligne. [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou lisez notre page [réceptionniste IA au Québec](/fr/solutions/ai-receptionist-quebec/).

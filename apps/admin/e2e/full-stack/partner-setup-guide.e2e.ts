@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 
-import { partners } from "@lobbystack/db";
+import { partners } from "@callcenter/db";
 
 import intros from "../../public/locales/en/intros.json" with { type: "json" };
 import partnerCopy from "../../public/locales/en/partner.json" with { type: "json" };
@@ -95,7 +95,7 @@ test("a new partner follows the setup guide from its first business to its tier,
     await page.goto(`/partner/${partner.partnerId}/packages`);
     const card = page.getByRole("dialog", { name: intros.pages.partner_packages.title });
     await expect(card).toBeVisible();
-    await expect(card.getByRole("link", { name: intros.actions.readGuide })).toHaveAttribute("href", "https://docs.lobbystack.com/white-label/packages");
+    await expect(card.getByRole("link", { name: intros.actions.readGuide })).toHaveAttribute("href", "https://docs.callcenter.srv1912542.hstgr.cloud/white-label/packages");
     await card.getByRole("button", { name: intros.actions.getStarted }).click();
     await expect(card).toBeHidden();
     const userId = (await database.db.execute<{ id: string }>(sql`select id from public.users where email = ${partner.email}`)).rows[0]!.id;

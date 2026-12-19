@@ -13,16 +13,16 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
     group: "solution",
     slug: "ai-phone-answering",
     path: "/solutions/ai-phone-answering/",
-    title: "Service de réponse téléphonique IA pour petites entreprises | LobbyStack",
+    title: "Service de réponse téléphonique IA pour petites entreprises | Digital Construct",
     description:
-      "Le service de réponse téléphonique IA de LobbyStack répond à vos appels, réserve dans Google Calendar, Cal.com ou Calendly et transfère l’urgent. Essai gratuit.",
+      "Le service de réponse téléphonique IA de Digital Construct répond à vos appels, réserve dans Google Calendar, Cal.com ou Calendly et transfère l’urgent. Essai gratuit.",
     eyebrow: "Réponse téléphonique IA",
     h1: "Un service de réponse téléphonique IA pour les appels que vous ne pouvez pas prendre",
     intro:
-      "Quand vous êtes sur un chantier ou avec un client, l’appelant qui tombe sur votre boîte vocale compose le numéro suivant sur sa liste. LobbyStack décroche sur votre numéro, réserve la visite dans Google Calendar, Cal.com ou Calendly et fait sonner votre téléphone quand un appel est urgent.",
+      "Quand vous êtes sur un chantier ou avec un client, l’appelant qui tombe sur votre boîte vocale compose le numéro suivant sur sa liste. Digital Construct décroche sur votre numéro, réserve la visite dans Google Calendar, Cal.com ou Calendly et fait sonner votre téléphone quand un appel est urgent.",
     image: "/illustrations/call-capture.webp",
     imageAlt:
-      "Le service de réponse téléphonique IA de LobbyStack prend un appel pendant que l’équipe est occupée",
+      "Le service de réponse téléphonique IA de Digital Construct prend un appel pendant que l’équipe est occupée",
     proofPoints: [
       "Fonctionne sur le numéro d’entreprise que vous avez déjà",
       "Réserve dans Google Calendar, Cal.com ou Calendly pendant l’appel",
@@ -33,7 +33,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         title:
           "Notre service de réponse téléphonique IA s’appuie sur vos renseignements et réserve la visite",
-        body: "Les appelants parlent comme ils le feraient à votre réception. LobbyStack répond aux questions à partir des services, des prix, des heures et des politiques que vous ajoutez, et réserve la visite avant que l’appelant raccroche.",
+        body: "Les appelants parlent comme ils le feraient à votre réception. Digital Construct répond aux questions à partir des services, des prix, des heures et des politiques que vous ajoutez, et réserve la visite avant que l’appelant raccroche.",
         points: [
           "Répond à partir de texte, de PDF ou de pages de votre site web",
           "Propose les plages libres de votre Google Calendar, Cal.com ou Calendly et, si l’appelant accepte, envoie par texto une confirmation et un rappel",
@@ -41,7 +41,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Les appels urgents arrivent à une personne",
-        body: "Écrivez en mots simples ce qui compte comme urgent, par exemple de l’eau qui coule du plafond ou un client qui demande à parler au propriétaire. LobbyStack pose les questions dont votre règle a besoin, puis transfère l’appel à votre numéro de garde ou à l’employé que l’appelant demande.",
+        body: "Écrivez en mots simples ce qui compte comme urgent, par exemple de l’eau qui coule du plafond ou un client qui demande à parler au propriétaire. Digital Construct pose les questions dont votre règle a besoin, puis transfère l’appel à votre numéro de garde ou à l’employé que l’appelant demande.",
         points: [
           "Si personne ne répond, il le dit à l’appelant et propose de prendre un message",
           "Votre équipe peut recevoir une alerte quand un transfert ne passe pas",
@@ -67,7 +67,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Lisez le code qui répond à votre téléphone",
-        body: "LobbyStack est open source sous licence MIT. Utilisez LobbyStack Cloud, ou installez-le sur votre propre serveur avec vos propres comptes Twilio et OpenAI.",
+        body: "Digital Construct est open source sous licence MIT. Utilisez Digital Construct Cloud, ou installez-le sur votre propre serveur avec vos propres comptes Twilio et OpenAI.",
         points: [
           "Starter et Pro incluent un numéro aux États-Unis, au Canada, au Royaume-Uni, en Australie ou en Nouvelle-Zélande",
           "Un appel à 2 h du matin coûte le même prix qu’un appel à midi",
@@ -78,13 +78,13 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         question: "Qu’est-ce qu’un service de réponse téléphonique IA ?",
         answer:
-          "Un service de réponse téléphonique IA prend les appels de votre entreprise avec une IA vocale plutôt qu’avec une personne. LobbyStack parle avec l’appelant, répond aux questions à partir des renseignements que vous ajoutez, réserve les rendez-vous dans Google Calendar, Cal.com ou Calendly, prend des messages et transfère les appels urgents à votre équipe, en suivant les règles que vous écrivez.",
+          "Un service de réponse téléphonique IA prend les appels de votre entreprise avec une IA vocale plutôt qu’avec une personne. Digital Construct parle avec l’appelant, répond aux questions à partir des renseignements que vous ajoutez, réserve les rendez-vous dans Google Calendar, Cal.com ou Calendly, prend des messages et transfère les appels urgents à votre équipe, en suivant les règles que vous écrivez.",
       },
       {
         question:
           "Est-ce un bon service de réponse IA pour une petite entreprise ?",
         answer:
-          "Oui. LobbyStack est fait pour les commerces tenus par leur propriétaire, les gens de métier, les cliniques et les salons dont le téléphone sonne pendant que tout le monde est occupé. Le forfait gratuit inclut 30 minutes vocales par mois. Starter coûte 30 $ par mois pour 150 minutes et Pro, 100 $ par mois pour 500, sans frais de mise en service.",
+          "Oui. Digital Construct est fait pour les commerces tenus par leur propriétaire, les gens de métier, les cliniques et les salons dont le téléphone sonne pendant que tout le monde est occupé. Le forfait gratuit inclut 30 minutes vocales par mois. Starter coûte 30 $ par mois pour 150 minutes et Pro, 100 $ par mois pour 500, sans frais de mise en service.",
       },
       {
         question: "Combien de temps faut-il pour la configuration ?",
@@ -94,18 +94,18 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         question: "Puis-je garder mon numéro d’entreprise ?",
         answer:
-          "Oui. Renvoyez votre numéro actuel vers LobbyStack chez votre opérateur, et les appelants composent le numéro qu’ils connaissent déjà. Starter et Pro incluent aussi un numéro à vous aux États-Unis, au Canada, au Royaume-Uni, en Australie ou en Nouvelle-Zélande.",
+          "Oui. Renvoyez votre numéro actuel vers Digital Construct chez votre opérateur, et les appelants composent le numéro qu’ils connaissent déjà. Starter et Pro incluent aussi un numéro à vous aux États-Unis, au Canada, au Royaume-Uni, en Australie ou en Nouvelle-Zélande.",
       },
       {
         question:
           "Peut-il répondre seulement quand nous sommes occupés ou fermés ?",
         answer:
-          "Oui. Les réglages de renvoi de votre opérateur décident quels appels arrivent à LobbyStack : les appels quand la ligne est occupée, ceux auxquels personne ne répond, ceux après la fermeture, ou tous les appels. Vous pouvez changer ce réglage quand vous voulez, pour un jour férié ou une semaine tranquille.",
+          "Oui. Les réglages de renvoi de votre opérateur décident quels appels arrivent à Digital Construct : les appels quand la ligne est occupée, ceux auxquels personne ne répond, ceux après la fermeture, ou tous les appels. Vous pouvez changer ce réglage quand vous voulez, pour un jour férié ou une semaine tranquille.",
       },
       {
         question: "Peut-il réserver des rendez-vous pendant l’appel ?",
         answer:
-          "Oui. Connectez Google Calendar, Cal.com ou Calendly et ajoutez vos services. LobbyStack propose les plages libres pendant vos heures d’ouverture, réserve celle que l’appelant choisit et, si l’appelant accepte, envoie par texto une confirmation et un rappel 24 heures avant. Sur LobbyStack Cloud, les textos vont aux numéros américains et canadiens.",
+          "Oui. Connectez Google Calendar, Cal.com ou Calendly et ajoutez vos services. Digital Construct propose les plages libres pendant vos heures d’ouverture, réserve celle que l’appelant choisit et, si l’appelant accepte, envoie par texto une confirmation et un rappel 24 heures avant. Sur Digital Construct Cloud, les textos vont aux numéros américains et canadiens.",
       },
       {
         question:
@@ -154,7 +154,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       },
       { label: "Tarifs", href: "/pricing/" },
     ],
-    ctaHeading: "Laissez LobbyStack prendre le prochain appel qui vous échappe",
+    ctaHeading: "Laissez Digital Construct prendre le prochain appel qui vous échappe",
     ctaBody:
       "Ajoutez vos renseignements, renvoyez votre numéro et appelez-le vous-même. Le forfait gratuit inclut 30 minutes vocales par mois.",
     ctaPrimaryLabel: "Essayer gratuitement",
@@ -164,16 +164,16 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
     group: "solution",
     slug: "ai-appointment-scheduler",
     path: "/solutions/ai-appointment-scheduler/",
-    title: "Agent de prise de rendez-vous IA pour appels entrants | LobbyStack",
+    title: "Agent de prise de rendez-vous IA pour appels entrants | Digital Construct",
     description:
-      "Agent de rendez-vous IA pour appels entrants : LobbyStack propose les plages libres de Google Calendar, Cal.com ou Calendly, réserve et confirme par texto.",
+      "Agent de rendez-vous IA pour appels entrants : Digital Construct propose les plages libres de Google Calendar, Cal.com ou Calendly, réserve et confirme par texto.",
     eyebrow: "Prise de rendez-vous par IA",
     h1: "Un agent de prise de rendez-vous IA qui réserve les appelants avant qu’ils raccrochent",
     intro:
-      "Si un appelant tombe sur votre boîte vocale, l’entreprise suivante qu’il appelle peut lui donner un rendez-vous avant que vous le rappeliez. LobbyStack répond, propose les plages libres de votre Google Calendar, Cal.com ou Calendly, réserve celle que la personne choisit et lui envoie une confirmation par texto.",
+      "Si un appelant tombe sur votre boîte vocale, l’entreprise suivante qu’il appelle peut lui donner un rendez-vous avant que vous le rappeliez. Digital Construct répond, propose les plages libres de votre Google Calendar, Cal.com ou Calendly, réserve celle que la personne choisit et lui envoie une confirmation par texto.",
     image: "/illustrations/booking-flow.webp",
     imageAlt:
-      "L’agent de prise de rendez-vous IA de LobbyStack réserve une plage libre pour un appelant",
+      "L’agent de prise de rendez-vous IA de Digital Construct réserve une plage libre pour un appelant",
     proofPoints: [
       "Réserve dans Google Calendar, Cal.com ou Calendly pendant l’appel",
       "Propose seulement des heures comprises dans vos heures d’ouverture",
@@ -186,7 +186,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
         body: "Il détermine le service dont l’appelant a besoin, trouve des plages assez longues pour ce travail et lui laisse le choix. L’appelant en prend une, et le rendez-vous apparaît dans votre Google Calendar, Cal.com ou Calendly.",
         points: [
           "Si l’appelant accepte, il envoie tout de suite une confirmation par texto et un rappel 24 heures avant",
-          "Sur LobbyStack Cloud, les textos vont aux numéros américains et canadiens",
+          "Sur Digital Construct Cloud, les textos vont aux numéros américains et canadiens",
         ],
       },
       {
@@ -216,8 +216,8 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
         ],
       },
       {
-        title: "La place de LobbyStack comme agent de prise de rendez-vous IA",
-        body: "LobbyStack s’occupe de la prise de rendez-vous par IA pour les appels qui vous arrivent. Il ne compose pas de listes de prospects et ne relance pas de prospects froids. Les seuls appels sortants qu’il passe sont des transferts.",
+        title: "La place de Digital Construct comme agent de prise de rendez-vous IA",
+        body: "Digital Construct s’occupe de la prise de rendez-vous par IA pour les appels qui vous arrivent. Il ne compose pas de listes de prospects et ne relance pas de prospects froids. Les seuls appels sortants qu’il passe sont des transferts.",
         points: [
           "Les nouveaux clients, les clients réguliers et les appelants hors heures peuvent réserver dès le premier appel",
           "Vous préférez approuver chaque visite ? Faites-lui enregistrer l’heure souhaitée par l’appelant comme une demande pour votre équipe",
@@ -229,18 +229,18 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         question: "Qu’est-ce qu’un agent de prise de rendez-vous IA ?",
         answer:
-          "Un agent de prise de rendez-vous IA est une IA vocale qui réserve des rendez-vous par téléphone. LobbyStack répond à vos appels entrants, demande ce dont l’appelant a besoin, propose les plages libres de votre Google Calendar, Cal.com ou Calendly et réserve celle qu’il choisit. Il ne fait pas d’appels de vente sortants.",
+          "Un agent de prise de rendez-vous IA est une IA vocale qui réserve des rendez-vous par téléphone. Digital Construct répond à vos appels entrants, demande ce dont l’appelant a besoin, propose les plages libres de votre Google Calendar, Cal.com ou Calendly et réserve celle qu’il choisit. Il ne fait pas d’appels de vente sortants.",
       },
       {
         question:
           "Quelle est la différence entre un agent de prise de rendez-vous IA et un planificateur de rendez-vous IA ?",
         answer:
-          "Un agent de prise de rendez-vous désigne souvent des appels sortants qui réservent des rencontres de vente, alors qu’un planificateur de rendez-vous IA réserve les appels qui vous arrivent. Les gens utilisent les deux noms. LobbyStack est un planificateur : il réserve, déplace et annule les rendez-vous pendant que l’appelant est en ligne.",
+          "Un agent de prise de rendez-vous désigne souvent des appels sortants qui réservent des rencontres de vente, alors qu’un planificateur de rendez-vous IA réserve les appels qui vous arrivent. Les gens utilisent les deux noms. Digital Construct est un planificateur : il réserve, déplace et annule les rendez-vous pendant que l’appelant est en ligne.",
       },
       {
         question: "Dans quel calendrier réserve-t-il ?",
         answer:
-          "Google Calendar, Cal.com ou Calendly. Vous connectez votre compte et choisissez le calendrier ou le type d’événement qui reçoit les réservations. LobbyStack y lit vos périodes occupées, donc il ne propose pas une plage déjà prise.",
+          "Google Calendar, Cal.com ou Calendly. Vous connectez votre compte et choisissez le calendrier ou le type d’événement qui reçoit les réservations. Digital Construct y lit vos périodes occupées, donc il ne propose pas une plage déjà prise.",
       },
       {
         question:
@@ -257,7 +257,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       {
         question: "Envoie-t-il des confirmations et des rappels ?",
         answer:
-          "Oui, quand l’appelant accepte pendant l’appel. LobbyStack envoie par texto une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation d’annulation. Sur LobbyStack Cloud, les textos vont aux numéros américains et canadiens.",
+          "Oui, quand l’appelant accepte pendant l’appel. Digital Construct envoie par texto une confirmation de réservation, un rappel 24 heures avant le rendez-vous et une confirmation d’annulation. Sur Digital Construct Cloud, les textos vont aux numéros américains et canadiens.",
       },
       {
         question: "Peut-il réserver des rendez-vous hors heures ?",
@@ -311,16 +311,16 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
     group: "solution",
     slug: "ai-receptionist-for-home-services",
     path: "/solutions/ai-receptionist-for-home-services/",
-    title: "Réceptionniste IA pour services à domicile | LobbyStack",
+    title: "Réceptionniste IA pour services à domicile | Digital Construct",
     description:
-      "Réceptionniste IA pour services à domicile : LobbyStack répond pendant vos travaux, réserve dans Google Calendar, Cal.com ou Calendly et transfère les urgences.",
+      "Réceptionniste IA pour services à domicile : Digital Construct répond pendant vos travaux, réserve dans Google Calendar, Cal.com ou Calendly et transfère les urgences.",
     eyebrow: "Services à domicile",
     h1: "Un réceptionniste IA pour services à domicile qui réserve vos interventions pendant que vous travaillez",
     intro:
-      "Vous ne pouvez pas répondre quand vous êtes sous un évier ou sur un toit. LobbyStack décroche, recueille l’adresse et le problème, réserve la visite dans Google Calendar, Cal.com ou Calendly et transfère à votre téléphone de garde les urgences que vous avez définies.",
+      "Vous ne pouvez pas répondre quand vous êtes sous un évier ou sur un toit. Digital Construct décroche, recueille l’adresse et le problème, réserve la visite dans Google Calendar, Cal.com ou Calendly et transfère à votre téléphone de garde les urgences que vous avez définies.",
     image: "/illustrations/industry-bookings.webp",
     imageAlt:
-      "Le réceptionniste IA pour services à domicile de LobbyStack réserve une intervention à partir d’un appel",
+      "Le réceptionniste IA pour services à domicile de Digital Construct réserve une intervention à partir d’un appel",
     proofPoints: [
       "Répond sur le numéro que vos clients composent déjà",
       "Transfère les urgences à votre téléphone de garde",
@@ -339,7 +339,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Une demande de prix devient une visite d’estimation",
-        body: "LobbyStack donne seulement les prix que vous inscrivez. Quand un prix dépend du travail, il le dit et réserve une visite.",
+        body: "Digital Construct donne seulement les prix que vous inscrivez. Quand un prix dépend du travail, il le dit et réserve une visite.",
         points: [
           "Il recueille l’adresse et les détails que vos règles demandent",
           "L’appelant reçoit une confirmation de la visite par texto",
@@ -347,7 +347,7 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
       },
       {
         title: "Gardez le numéro inscrit sur votre camion",
-        body: "Renvoyez la ligne de votre entreprise vers LobbyStack chez votre opérateur. Choisissez quand il répond : quand la ligne est occupée, quand personne ne décroche, après la fermeture ou à chaque appel. Changez ce réglage quand vous voulez, par exemple pour une longue fin de semaine.",
+        body: "Renvoyez la ligne de votre entreprise vers Digital Construct chez votre opérateur. Choisissez quand il répond : quand la ligne est occupée, quand personne ne décroche, après la fermeture ou à chaque appel. Changez ce réglage quand vous voulez, par exemple pour une longue fin de semaine.",
         points: [
           "Starter et Pro incluent aussi un numéro à vous",
           "Les appelants composent le numéro qu’ils ont déjà",
@@ -369,18 +369,18 @@ const bespokeSolutionPagesFr: Record<string, SeoLandingPage> = {
         question:
           "Qu’est-ce qu’un réceptionniste IA pour services à domicile ?",
         answer:
-          "C’est une IA vocale qui répond au téléphone d’une entreprise de plomberie, de CVC, d’électricité, de toiture ou d’un autre métier. LobbyStack décroche quand votre équipe ne peut pas, recueille l’adresse et le problème, réserve les visites dans Google Calendar, Cal.com ou Calendly, répond aux questions à partir de vos renseignements et transfère les urgences à votre numéro de garde.",
+          "C’est une IA vocale qui répond au téléphone d’une entreprise de plomberie, de CVC, d’électricité, de toiture ou d’un autre métier. Digital Construct décroche quand votre équipe ne peut pas, recueille l’adresse et le problème, réserve les visites dans Google Calendar, Cal.com ou Calendly, répond aux questions à partir de vos renseignements et transfère les urgences à votre numéro de garde.",
       },
       {
         question:
           "En quoi est-ce différent d’un service de réponse pour services à domicile ?",
         answer:
-          "LobbyStack réserve la visite pendant l’appel, alors qu’avec un service de réponse traditionnel, une personne lit votre script et prend un message. Il transfère aussi les urgences pendant que l’appelant est en ligne et conserve un résumé, une transcription et un enregistrement de chaque appel. Vous payez les minutes que vous utilisez, et un appel la nuit coûte le même prix qu’un appel à midi.",
+          "Digital Construct réserve la visite pendant l’appel, alors qu’avec un service de réponse traditionnel, une personne lit votre script et prend un message. Il transfère aussi les urgences pendant que l’appelant est en ligne et conserve un résumé, une transcription et un enregistrement de chaque appel. Vous payez les minutes que vous utilisez, et un appel la nuit coûte le même prix qu’un appel à midi.",
       },
       {
         question: "Peut-il gérer les appels d’urgence la nuit ?",
         answer:
-          "Oui. Vous écrivez ce qui compte comme une urgence, comme une panne de chauffage, une fuite active ou un refoulement d’égout. LobbyStack pose les questions dont votre règle a besoin, puis transfère l’appel à votre numéro de garde. Si le transfert ne passe pas, il propose de prendre un message et votre équipe peut recevoir une alerte.",
+          "Oui. Vous écrivez ce qui compte comme une urgence, comme une panne de chauffage, une fuite active ou un refoulement d’égout. Digital Construct pose les questions dont votre règle a besoin, puis transfère l’appel à votre numéro de garde. Si le transfert ne passe pas, il propose de prendre un message et votre équipe peut recevoir une alerte.",
       },
       {
         question:

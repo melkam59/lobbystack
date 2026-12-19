@@ -2,12 +2,12 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { listAllBusinessIds, reconcileCarrierNumbers, type CarrierReconciliation } from "@lobbystack/domain";
-import type { CarrierAdapters, CarrierId, NumberInventory } from "@lobbystack/providers/telephony/types";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { listAllBusinessIds, reconcileCarrierNumbers, type CarrierReconciliation } from "@callcenter/domain";
+import type { CarrierAdapters, CarrierId, NumberInventory } from "@callcenter/providers/telephony/types";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   reconcileCarrierNumbers: vi.fn(),
   listAllBusinessIds: vi.fn(async () => ["biz-a"]),
 }));

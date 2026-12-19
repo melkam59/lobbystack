@@ -2,8 +2,8 @@ import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 
-import { auditLogs, contactPasscodes, contacts, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { CONTACT_PASSCODE_LOCK_ATTEMPTS, isContactPasscode, isGuessableContactPasscode } from "@lobbystack/shared";
+import { auditLogs, contactPasscodes, contacts, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { CONTACT_PASSCODE_LOCK_ATTEMPTS, isContactPasscode, isGuessableContactPasscode } from "@callcenter/shared";
 
 import { requireBusinessAdmin } from "../authz";
 import type { DomainContext } from "./context";

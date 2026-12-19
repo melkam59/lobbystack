@@ -4,7 +4,7 @@ seoTitle: "Real estate answering service: 2026 prices compared"
 description: "Compare real estate answering services, live and AI, priced in December 2026: showing requests, transfers to the agent on duty, CRM handoff and after-hours calls."
 pubDate: 2026-12-03T09:00:00-05:00
 updatedDate: 2026-12-03T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/real-estate-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "real-estate-answering-service"
 
 A real estate answering service picks up when you can't: during a showing, at a closing table, or at 9 p.m. when someone calls from your yard sign. In December 2026, live services such as PATLive, Posh and Smith.ai cost $230.80 to $415 for 40 calls a month. The four AI receptionists here, Upfirst, Rosie, Smith.ai's and ours, cost $30 to $150 for the same calls.
 
-LobbyStack publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It has no Follow Up Boss, kvCORE or MLS connection, and no person backs it up.
+Digital Construct publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It has no Follow Up Boss, kvCORE or MLS connection, and no person backs it up.
 
 **Prices checked December 3, 2026.** We read every price on the vendor's own website that day, in US dollars before tax. For answering service prices outside real estate, see [how much an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Decide two things first: should a person answer your buyers and sellers, and mus
 - **Upfirst, best low-cost AI with warm transfers:** two-way texting, warm transfers and booking on every plan, from $24.95 a month for 30 calls.
 - **Rosie, best AI for minute-heavy months:** $149 a month for 1,000 minutes on the plan that books and transfers.
 - **Smith.ai AI Receptionist, best AI with live backup:** 25 calls a month free, $150 for 75 calls, and a hand-off to Smith.ai's live receptionists for hard calls.
-- **LobbyStack (ours), best for teams that want callers routed to each agent by name:** $30 a month for 150 minutes with no setup fee, if you can do without a CRM integration.
+- **Digital Construct (ours), best for teams that want callers routed to each agent by name:** $30 a month for 150 minutes with no setup fee, if you can do without a CRM integration.
 
 ## How do real estate answering services compare?
 
@@ -45,7 +45,7 @@ The table covers three live services and four AI ones. They bill per minute or p
 | [Upfirst](https://upfirst.ai/pricing) | AI | $24.95/mo for 30 calls | Per call | Yes | Warm transfers | $39.95 | $69.95 |
 | [Rosie](https://heyrosie.com/pricing) | AI | $49/mo for 250 min | Minutes | From $149 | From $149 | $149 | $149 |
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI | Free for 25 calls | Per call | Not on its pricing page | To Smith.ai live staff | $150 | $212.50 |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | Yes, or as a request | Yes, to each agent's number | $30 | $60 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | Yes, or as a request | Yes, to each agent's number | $30 | $60 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -87,13 +87,13 @@ Rosie's [pricing page](https://heyrosie.com/pricing) starts at $49 a month for 2
 
 Smith.ai's [AI Receptionist](https://smith.ai/pricing/ai-receptionist) answers 25 calls a month free. Pro costs $150 for 75 calls, with extra calls at $2.50, and larger plans run $270 for 150 calls and $500 for 300. Each plan includes call recordings, transcripts and summaries, lead qualification and call routing. When a call gets complicated, the AI can transfer it to a North America-based Smith.ai receptionist, day or night.
 
-### LobbyStack (ours): best for teams that want callers routed to each agent by name
+### Digital Construct (ours): best for teams that want callers routed to each agent by name
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds.
 
 It answers every call or only the ones your carrier forwards, such as overflow during showings and calls after hours. Add each agent as an employee with their phone number, and a caller who asks for Maria by name goes to Maria's phone, while other calls go to your default transfer number. Upload listing sheets as PDFs or import pages from your website, and it answers price, bedroom and open house questions from them. It books showings into Google Calendar, Cal.com or Calendly, or saves each one as a request your team confirms after checking access with the seller's agent. When the caller agrees, it texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers. The receptionist speaks 70+ languages on OpenAI GPT-Live.
 
-The limits matter in real estate. LobbyStack has no Follow Up Boss, kvCORE, BoomTown or MLS integration; it sends calls, bookings and new contacts to your own tools through webhooks and a REST API. Its answers are only as current as the listing sheets you load, so remove a home when it goes pending. It doesn't brief an agent before a transfer, doesn't reply to texts, and no human receptionist backs it up. Starter takes 10 calls at once, which can matter on an open house weekend; Pro has no limit. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card.
+The limits matter in real estate. Digital Construct has no Follow Up Boss, kvCORE, BoomTown or MLS integration; it sends calls, bookings and new contacts to your own tools through webhooks and a REST API. Its answers are only as current as the listing sheets you load, so remove a home when it goes pending. It doesn't brief an agent before a transfer, doesn't reply to texts, and no human receptionist backs it up. Starter takes 10 calls at once, which can matter on an open house weekend; Pro has no limit. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card.
 
 ## How much does a real estate answering service cost?
 
@@ -109,13 +109,13 @@ Each line shows the cheapest option for 40 calls (120 minutes), then for 100 cal
 - **Upfirst:** $24.95 + 10 x $1.50 = $39.95; $59.95 + 10 x $1 = $69.95
 - **Rosie:** $149 at both volumes, on Scale, the plan that books and transfers
 - **Smith.ai AI Receptionist:** $150 on Pro; $150 + 25 x $2.50 = $212.50. Its free plan covers 25 calls a month.
-- **LobbyStack (ours):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (ours):** $30; $30 + 150 x $0.20 = $60
 
 ### Fees that change the bill
 
 A listing launch can double your calls in a week. Per-minute plans charge for long seller calls, and per-call plans charge as much for a 40-second "is it still available?" as for a 10-minute seller consultation. On Smith.ai's live plans, 20 booked showings add $30 and a Spanish line adds $1.00 a call. Rosie's $49 plan can't book or transfer, so the comparison uses Scale.
 
-LobbyStack has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and LobbyStack sets none by default. Once spending reaches the cap, calls forward to your default transfer number.
+Digital Construct has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and Digital Construct sets none by default. Once spending reaches the cap, calls forward to your default transfer number.
 
 ## What should a real estate answering service do on each call?
 
@@ -134,7 +134,7 @@ Write your instructions before the trial, call type by call type, in the words y
 
 The neighborhood rule comes from the [Fair Housing Act](https://www.hud.gov/helping-americans/fair-housing-act-overview), which bars treating buyers differently because of race, color, religion, sex, national origin, familial status or disability. Have your broker review your script. This post isn't legal advice.
 
-On LobbyStack, each row becomes a plain-language rule on your agent, with no flowchart to build. Our [phone answering scripts](/blog/phone-answering-script/) give wording you can adapt for the greeting and the message-taking lines.
+On Digital Construct, each row becomes a plain-language rule on your agent, with no flowchart to build. Our [phone answering scripts](/blog/phone-answering-script/) give wording you can adapt for the greeting and the message-taking lines.
 
 ## How do you set up a real estate answering service?
 
@@ -144,7 +144,7 @@ Pull a month of call logs from your phone or carrier and count the calls that ra
 
 ### 2. Decide who answers first
 
-You can keep answering yourself and send only unanswered calls to the service, or send every call. LobbyStack's Staff answers first setting rings your phone before the receptionist answers, and you press 1 to take the call. It needs a paid plan.
+You can keep answering yourself and send only unanswered calls to the service, or send every call. Digital Construct's Staff answers first setting rings your phone before the receptionist answers, and you press 1 to take the call. It needs a paid plan.
 
 ### 3. Keep your number
 
@@ -152,7 +152,7 @@ Forward your existing number from your carrier, so buyers keep calling the numbe
 
 ### 4. Place three test calls
 
-Call each finalist three times: a buyer asking about a listing, a seller asking what their home is worth, and a client under contract asking for their agent at 8 p.m. Make one in Spanish if your buyers speak it. Check the summary, where the showing landed, and whether the right phone rang. Trials: PATLive 14 days, Upfirst 14 days or 100 calls, Rosie 7 days, Smith.ai AI 25 free calls a month, and LobbyStack Free, with 30 minutes a month and a phone number free for 14 days.
+Call each finalist three times: a buyer asking about a listing, a seller asking what their home is worth, and a client under contract asking for their agent at 8 p.m. Make one in Spanish if your buyers speak it. Check the summary, where the showing landed, and whether the right phone rang. Trials: PATLive 14 days, Upfirst 14 days or 100 calls, Rosie 7 days, Smith.ai AI 25 free calls a month, and Digital Construct Free, with 30 minutes a month and a phone number free for 14 days.
 
 ## Questions about real estate answering services
 
@@ -162,7 +162,7 @@ For 40 three-minute calls, the live services in this list cost $230.80 to $415 a
 
 ### Can a real estate answering service book showings?
 
-Yes. PATLive and Posh book on your calendar, and Smith.ai charges $1.50 a booking. Upfirst books on every plan, and Rosie from its $149 plan. LobbyStack books into Google Calendar, Cal.com or Calendly, or saves a request your team confirms.
+Yes. PATLive and Posh book on your calendar, and Smith.ai charges $1.50 a booking. Upfirst books on every plan, and Rosie from its $149 plan. Digital Construct books into Google Calendar, Cal.com or Calendly, or saves a request your team confirms.
 
 ### Can an AI receptionist answer questions about my listings?
 
@@ -170,19 +170,19 @@ Yes, from the facts you give it. Load each listing's price, status, rooms and op
 
 ### Will a real estate answering service work with my CRM?
 
-Smith.ai sends call details to one CRM free and to each extra CRM for $0.50 a call. PATLive names native integrations such as AppFolio, plus Zapier, and Upfirst pushes caller details to your CRM through Zapier. LobbyStack connects through webhooks and its REST API, with no Follow Up Boss or kvCORE integration.
+Smith.ai sends call details to one CRM free and to each extra CRM for $0.50 a call. PATLive names native integrations such as AppFolio, plus Zapier, and Upfirst pushes caller details to your CRM through Zapier. Digital Construct connects through webhooks and its REST API, with no Follow Up Boss or kvCORE integration.
 
 ### Can I use an answering service only during showings and after hours?
 
-Yes. Set your carrier to forward unanswered calls during the day and every call after hours. PATLive and Upfirst describe overflow and after-hours coverage, and LobbyStack answers whatever your carrier forwards, so your forwarding rule sets its hours.
+Yes. Set your carrier to forward unanswered calls during the day and every call after hours. PATLive and Upfirst describe overflow and after-hours coverage, and Digital Construct answers whatever your carrier forwards, so your forwarding rule sets its hours.
 
 ### Can a real estate answering service answer in Spanish?
 
-Yes. PATLive's Spanish-speaking receptionists answer from 8 a.m. to 10 p.m. Eastern at no extra charge, and Smith.ai offers a dedicated Spanish line for $1.00 a call. Upfirst lists 35+ languages, and LobbyStack 70+. For Spanish hours and fees across more services, see our guide to [bilingual answering services](/blog/bilingual-answering-service/).
+Yes. PATLive's Spanish-speaking receptionists answer from 8 a.m. to 10 p.m. Eastern at no extra charge, and Smith.ai offers a dedicated Spanish line for $1.00 a call. Upfirst lists 35+ languages, and Digital Construct 70+. For Spanish hours and fees across more services, see our guide to [bilingual answering services](/blog/bilingual-answering-service/).
 
 ## How we checked these services
 
-We read every price and claim on December 3, 2026, on the vendor's own site. We compare different billing units only at the call pattern above and didn't test call quality. LobbyStack's figures come from its [pricing page](/pricing/). Our next price check is March 2027.
+We read every price and claim on December 3, 2026, on the vendor's own site. We compare different billing units only at the call pattern above and didn't test call quality. Digital Construct's figures come from its [pricing page](/pricing/). Our next price check is March 2027.
 
 Sources:
 
@@ -199,6 +199,6 @@ Sources:
 - **Call details written into your CRM by live staff:** Smith.ai.
 - **AI with warm transfers and two-way texting for under $70 a month:** Upfirst.
 - **AI first, with Smith.ai's people for hard calls:** Smith.ai AI Receptionist.
-- **Overflow and after-hours calls routed to each agent by name and showings booked into Google Calendar, Cal.com or Calendly for $30 to $100 a month:** LobbyStack.
+- **Overflow and after-hours calls routed to each agent by name and showings booked into Google Calendar, Cal.com or Calendly for $30 to $100 a month:** Digital Construct.
 
-Want to hear LobbyStack take a showing request before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Then compare plans on [LobbyStack pricing](/pricing/), or see how it handles a call on the [AI phone answering](/solutions/ai-phone-answering/) page.
+Want to hear Digital Construct take a showing request before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Then compare plans on [Digital Construct pricing](/pricing/), or see how it handles a call on the [AI phone answering](/solutions/ai-phone-answering/) page.

@@ -1,4 +1,4 @@
-import { MAX_PHONE_CALL_MS } from "@lobbystack/shared";
+import { MAX_PHONE_CALL_MS } from "@callcenter/shared";
 
 export type RecordingState = "available" | "pending" | "expired" | "missing";
 

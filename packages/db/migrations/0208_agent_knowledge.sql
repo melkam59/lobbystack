@@ -148,5 +148,5 @@ DROP POLICY IF EXISTS agent_knowledge_exclusions_tenant_isolation ON public.agen
 CREATE POLICY agent_knowledge_exclusions_tenant_isolation ON public.agent_knowledge_exclusions
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)));
-GRANT SELECT, INSERT, DELETE ON public.agent_knowledge_exclusions TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.agent_knowledge_exclusions TO lobbystack_readonly;
+GRANT SELECT, INSERT, DELETE ON public.agent_knowledge_exclusions TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.agent_knowledge_exclusions TO callcenter_readonly;

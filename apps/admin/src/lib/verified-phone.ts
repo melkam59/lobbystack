@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 
-import { users } from "@lobbystack/db";
+import { users } from "@callcenter/db";
 import { getAuthDatabase } from "./auth";
 
 /** Whether the account has a verified mobile number, which alert texts need. Only the auth database role can read it. */

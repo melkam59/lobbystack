@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { isUuid } from "@lobbystack/shared";
+import { isUuid } from "@callcenter/shared";
 
-import { sendWebhookTestEvent } from "@lobbystack/domain";
+import { sendWebhookTestEvent } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

@@ -12,8 +12,8 @@ vi.mock("../phone-number-search-limit", () => ({ checkPhoneNumberSearchLimit: vi
 const idempotency = vi.hoisted(() => ({ store: new Map<string, { hash: string; response: { status: number; body: unknown } }>() }));
 // REST routes call these directly; the MCP tools get fakes through dependencies.
 const rest = vi.hoisted(() => ({ resolveApiKey: vi.fn(), createAppointmentForApi: vi.fn(), createContactForApi: vi.fn(), searchKnowledgeForApi: vi.fn(), completeMessageForApi: vi.fn(), answerKnowledgeQuestionForApi: vi.fn() }));
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     ...actual,
     ...rest,
@@ -36,12 +36,12 @@ vi.mock("@lobbystack/domain", async (importOriginal) => {
 
 import { randomUUID } from "node:crypto";
 
-import { PublicApiError, type ApiCaller, type PartnerPlatformKey, type ResolvedApiKey, type ResolvedOAuthGrant, type ResolvedPartnerOAuthGrant } from "@lobbystack/domain";
-import { apiKeyScopes, apiOperations, CURRENT_MCP_TOOLS_VERSION, MCP_TOOLS_VERSIONS, type ApiKeyScope, type McpToolsVersion } from "@lobbystack/shared";
+import { PublicApiError, type ApiCaller, type PartnerPlatformKey, type ResolvedApiKey, type ResolvedOAuthGrant, type ResolvedPartnerOAuthGrant } from "@callcenter/domain";
+import { apiKeyScopes, apiOperations, CURRENT_MCP_TOOLS_VERSION, MCP_TOOLS_VERSIONS, type ApiKeyScope, type McpToolsVersion } from "@callcenter/shared";
 
 import type { RateLimitDecision } from "../public-api/rate-limit";
 import { v1 } from "../public-api/routes";
-import { createLobbyStackMcpHttpHandler } from "./handler";
+import { createCallCenterMcpHttpHandler } from "./handler";
 import { partnerMcpOperations, partnerMcpTools, type PartnerMcpOperations } from "./partner-tools";
 import type { McpPartnerPrincipal } from "./server";
 import { handWrittenMcpTools, mcpTools, type McpOperations } from "./tools";
@@ -165,7 +165,7 @@ beforeEach(() => {
   rateLimit = vi.fn(allow);
   logs = [];
   touchedGrants = [];
-  handler = createLobbyStackMcpHttpHandler({
+  handler = createCallCenterMcpHttpHandler({
     resolveKey: async (secret) => secrets[secret] ?? null,
     touchKey: async () => undefined,
     resolveGrant: async (token) => grants[token] ?? null,
@@ -195,7 +195,7 @@ async function connect(secret: string, mode: "legacy" | "auto" = "legacy"): Prom
     requestInit: { headers: { authorization: `Bearer ${secret}` } },
     fetch: async (input, init) => await handler(new Request(input, init)),
   });
-  const client = new Client({ name: "lobbystack-test", version: "1.0.0" }, { versionNegotiation: { mode } });
+  const client = new Client({ name: "callcenter-test", version: "1.0.0" }, { versionNegotiation: { mode } });
   await client.connect(transport);
   clients.push(client);
   return client;
@@ -234,7 +234,7 @@ describe("MCP authentication", () => {
     vi.stubEnv("PLATFORM_API_KEYS", JSON.stringify([entry]));
     try {
       // The real resolvers: PLATFORM_API_KEYS answers first, so no database lookup happens.
-      const realHandler = createLobbyStackMcpHttpHandler({ resolveKey: async (value) => await resolveApiKey({ db: {} } as never, value), touchKey: async () => undefined, rateLimit, operations });
+      const realHandler = createCallCenterMcpHttpHandler({ resolveKey: async (value) => await resolveApiKey({ db: {} } as never, value), touchKey: async () => undefined, rateLimit, operations });
       const response = await realHandler(post({ authorization: `Bearer ${key}` }));
       expect(response.status).toBe(403);
       expect(await response.json()).toMatchObject({ error: { code: "forbidden" } });
@@ -680,7 +680,7 @@ describe("MCP with OAuth access tokens", () => {
 
   it("never sends an lsa_ token to the API key resolver", async () => {
     const resolveKey = vi.fn(async () => null);
-    const oauthOnly = createLobbyStackMcpHttpHandler({ resolveKey, resolveGrant: async () => null, resolvePartnerGrant: async () => null, rateLimit, operations });
+    const oauthOnly = createCallCenterMcpHttpHandler({ resolveKey, resolveGrant: async () => null, resolvePartnerGrant: async () => null, rateLimit, operations });
     await oauthOnly(post({ authorization: "Bearer lsa_abc" }));
     expect(resolveKey).not.toHaveBeenCalled();
   });
@@ -775,7 +775,7 @@ describe("MCP for partner connections", () => {
 
   it("creates a business from a template and package, counting against the person's limit", async () => {
     const limit = vi.fn(async () => undefined);
-    handler = createLobbyStackMcpHttpHandler({ resolveKey: async () => null, resolveGrant: async () => null, resolvePartnerGrant: async (token) => partnerGrants[token] ?? null, touchGrant: async () => undefined, rateLimit, operations, partnerOperations, partnerBusinessCaller, partnerLimit: limit, partnerContext: () => ({ db: {} }) as never, storage: () => ({}) as never, log: () => undefined });
+    handler = createCallCenterMcpHttpHandler({ resolveKey: async () => null, resolveGrant: async () => null, resolvePartnerGrant: async (token) => partnerGrants[token] ?? null, touchGrant: async () => undefined, rateLimit, operations, partnerOperations, partnerBusinessCaller, partnerLimit: limit, partnerContext: () => ({ db: {} }) as never, storage: () => ({}) as never, log: () => undefined });
     const client = await connect(agencyToken(["businesses:create", "partner:read", "partner.businesses:write"]));
     const templateId = randomUUID();
     const packageId = randomUUID();

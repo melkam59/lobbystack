@@ -21,7 +21,7 @@ const arrowButton =
 
 /**
  * A run of calls in time order, as a sideways row of picture cards: the time,
- * the caller's reason, a scene of what LobbyStack did and the same in words.
+ * the caller's reason, a scene of what Digital Construct did and the same in words.
  */
 export function CallTimeline({ title, intro, calls, className }: CallTimelineProps) {
   const id = `timeline-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`

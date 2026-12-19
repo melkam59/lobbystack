@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ register: vi.fn(), businessNumber: undefined as string | undefined }));
-vi.mock("@lobbystack/db", () => ({ phoneNumbers: {}, withBusinessTransaction: async () => mocks.businessNumber }));
+vi.mock("@callcenter/db", () => ({ phoneNumbers: {}, withBusinessTransaction: async () => mocks.businessNumber }));
 vi.mock("@/lib/api-helpers", () => ({ readJson: (request: Request) => request.json() }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({ db: {} }) }));
 vi.mock("@/lib/widget-access", () => ({ resolveWidgetSessionAccess: async () => ({ ok: true, session: { businessId: "business", widgetKeyId: "key", visitorId } }) }));
 vi.mock("@/lib/widget-keys", () => ({ requestIpHash: () => undefined }));
 vi.mock("@/lib/widget-policy", () => ({ enforceWidgetRateLimits: async () => ({ allowed: true }) }));
-vi.mock("@lobbystack/domain", () => ({ registerWidgetVisitor: mocks.register }));
+vi.mock("@callcenter/domain", () => ({ registerWidgetVisitor: mocks.register }));
 import { POST } from "./route";
 
 const visitorId = "5ef3b4ef-720d-47a7-8320-e6f4707a64e2";

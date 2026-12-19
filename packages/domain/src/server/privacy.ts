@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNotNull, lt, sql } from "drizzle-orm";
 
-import { calls, conversations, conversationSessions, enqueueOutbox, inboxItems, messages, operatorNotificationDeliveries, storageObjects, transcripts, unansweredQuestions, withBusinessTransaction } from "@lobbystack/db";
+import { calls, conversations, conversationSessions, enqueueOutbox, inboxItems, messages, operatorNotificationDeliveries, storageObjects, transcripts, unansweredQuestions, withBusinessTransaction } from "@callcenter/db";
 
 import { EXPIRED_FOLLOW_UP_BODY, EXPIRED_FOLLOW_UP_TITLE } from "./followUpRetention";
 import type { DomainContext } from "./context";

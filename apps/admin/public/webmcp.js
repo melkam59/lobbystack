@@ -1,11 +1,11 @@
-;(function registerLobbyStackWebMcp() {
+;(function registerCallCenterWebMcp() {
   const modelContext = navigator.modelContext
 
   if (!modelContext) {
     return
   }
 
-  const siteUrl = "https://lobbystack.com"
+  const siteUrl = "https://callcenter.srv1912542.hstgr.cloud"
   const urls = {
     home: `${siteUrl}/`,
     features: `${siteUrl}/features/`,
@@ -14,26 +14,26 @@
     pricingMarkdown: `${siteUrl}/pricing.md`,
     mcpServer: `${siteUrl}/features/mcp/`,
     mcpServerMarkdown: `${siteUrl}/features/mcp.md`,
-    docs: "https://docs.lobbystack.com/introduction",
+    docs: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
     apiCatalog: `${siteUrl}/.well-known/api-catalog`,
     openApi: `${siteUrl}/openapi.json`,
     skills: `${siteUrl}/.well-known/agent-skills/index.json`,
     llms: `${siteUrl}/llms.txt`,
-    github: "https://github.com/lobbystack/lobbystack",
+    github: "https://github.com/melkam59/callcenter",
   }
 
   const tools = [
     {
       name: "get-site-summary",
       description:
-        "Return a concise overview of LobbyStack and the most useful public links for agents.",
+        "Return a concise overview of Digital Construct Call Center and the most useful public links for agents.",
       inputSchema: {
         type: "object",
         properties: {},
         additionalProperties: false,
       },
       execute: async () => ({
-        name: "LobbyStack",
+        name: "Digital Construct Call Center",
         description:
           "Open-source AI receptionist for answering calls, qualifying leads, booking appointments, and transferring urgent calls.",
         urls,
@@ -42,7 +42,7 @@
     {
       name: "get-navigation-links",
       description:
-        "Return public LobbyStack navigation links grouped by features, pricing, documentation, or legal pages.",
+        "Return public Digital Construct Call Center navigation links grouped by features, pricing, documentation, or legal pages.",
       inputSchema: {
         type: "object",
         properties: {
@@ -91,7 +91,7 @@
     {
       name: "get-pricing",
       description:
-        "Return public LobbyStack pricing plan names, starting prices, included limits, overage rates, and the pricing page URL.",
+        "Return public Digital Construct Call Center pricing plan names, starting prices, included limits, overage rates, and the pricing page URL.",
       inputSchema: {
         type: "object",
         properties: {},
@@ -171,7 +171,7 @@
     {
       name: "get-features",
       description:
-        "Return key public LobbyStack features, including call answering, booking, workflows, transfers, dashboard, and reporting.",
+        "Return key public Digital Construct Call Center features, including call answering, booking, workflows, transfers, dashboard, and reporting.",
       inputSchema: {
         type: "object",
         properties: {},
@@ -198,7 +198,7 @@
     {
       name: "get-agent-discovery",
       description:
-        "Return machine-readable discovery resources exposed by lobbystack.com.",
+        "Return machine-readable discovery resources exposed by callcenter.srv1912542.hstgr.cloud.",
       inputSchema: {
         type: "object",
         properties: {},
@@ -234,6 +234,6 @@
       })
     }
   } catch (error) {
-    console.warn("Unable to register LobbyStack WebMCP tools", error)
+    console.warn("Unable to register Digital Construct Call Center WebMCP tools", error)
   }
 })()

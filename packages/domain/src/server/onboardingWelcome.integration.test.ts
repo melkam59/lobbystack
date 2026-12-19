@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, businessMemberships, businesses, createDatabaseClient, enqueueOutbox, firstRealConversations, numberTrials, onboardingNumberClaimEvents, outboxMessages, partners, phoneNumbers, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { billingAccounts, businessMemberships, businesses, createDatabaseClient, enqueueOutbox, firstRealConversations, numberTrials, onboardingNumberClaimEvents, outboxMessages, partners, phoneNumbers, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 import { createBusiness } from "./tenancy";
 import { advanceOnboardingStage, queueWelcomeEmail, welcomeEmailDedupeKey } from "./onboarding";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -32,7 +32,7 @@ async function completedWorkspace(tx: DatabaseTransaction, options: { goal?: str
   const userId = randomUUID();
   const email = `${randomUUID()}@example.invalid`;
   await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner", preferredLocale: "fr" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "complete", ...(options.goal ? { onboardingGoal: options.goal } : {}) }).where(eq(businesses.id, businessId));
@@ -41,7 +41,7 @@ async function completedWorkspace(tx: DatabaseTransaction, options: { goal?: str
 
 // The resolver trusts only the worker's login identity, so switch session_user rather than the current role.
 async function queueAsWorker(tx: DatabaseTransaction, businessId: string, now?: Date) {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   const result = await queueWelcomeEmail({ db: tx as unknown as Database }, { businessId, ...(now ? { now } : {}) });
   await tx.execute(sql`reset session authorization`);
   return result.status;
@@ -62,7 +62,7 @@ async function sentWelcomes(tx: DatabaseTransaction, businessId: string) {
 }
 
 async function advance(tx: DatabaseTransaction, input: { userId: string; businessId: string }) {
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   try {
     return await advanceOnboardingStage({ db: tx as unknown as Database }, { ...input, to: "complete" });
   } finally {
@@ -83,7 +83,7 @@ describe.skipIf(!testUrl)("welcome email against dedicated PostgreSQL roles", ()
     await rollbackTest(async tx => {
       const { userId, businessId } = await completedWorkspace(tx);
       await tx.update(businesses).set({ onboardingStage: "meet" }).where(eq(businesses.id, businessId));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const before = Date.now();
       await advanceOnboardingStage({ db: tx as unknown as Database }, { userId, businessId, to: "complete" });
       await advanceOnboardingStage({ db: tx as unknown as Database }, { userId, businessId, to: "complete" });
@@ -156,7 +156,7 @@ describe.skipIf(!testUrl)("welcome email against dedicated PostgreSQL roles", ()
     });
   });
 
-  it("queues one welcome in the owner's language, from LobbyStack, with a button to get a number", async () => {
+  it("queues one welcome in the owner's language, from Digital Construct Call Center, with a button to get a number", async () => {
     await rollbackTest(async tx => {
       const { businessId, email } = await completedWorkspace(tx, { goal: "book_appointments" });
       expect(await queueAsWorker(tx, businessId)).toBe("queued");
@@ -166,7 +166,7 @@ describe.skipIf(!testUrl)("welcome email against dedicated PostgreSQL roles", ()
       expect(emails[0]!.payload).toMatchObject({
         template: "welcome",
         to: email,
-        subject: "Bienvenue chez LobbyStack, Sam",
+        subject: "Bienvenue chez Digital Construct Call Center, Sam",
         variables: { locale: "fr", firstName: "Sam", goal: "book_appointments", number: "", url: expect.stringMatching(/\/\?setup=phoneNumber$/) },
         brand: { kind: "host" },
         replyTo: null,
@@ -209,7 +209,7 @@ describe.skipIf(!testUrl)("welcome email against dedicated PostgreSQL roles", ()
       const { businessId } = await completedWorkspace(tx);
       const other = await completedWorkspace(tx);
       const resolve = async () => (await tx.execute(sql`select email from app.resolve_onboarding_welcome_recipient(${businessId}::uuid)`)).rows;
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       expect(await resolve()).toHaveLength(0);
       await tx.execute(sql`select set_config('app.actor_type', 'worker', true), set_config('app.business_id', ${other.businessId}, true)`);
       expect(await resolve()).toHaveLength(0);

@@ -30,13 +30,13 @@ type TurnstileApi = {
 declare global {
   interface Window {
     turnstile?: TurnstileApi;
-    __lobbystackTurnstileLoaded?: () => void;
+    __callcenterTurnstileLoaded?: () => void;
   }
 }
 
-const TURNSTILE_SCRIPT_ID = "lobbystack-turnstile-script";
+const TURNSTILE_SCRIPT_ID = "callcenter-turnstile-script";
 const TURNSTILE_SCRIPT_SRC =
-  "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__lobbystackTurnstileLoaded&render=explicit";
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=__callcenterTurnstileLoaded&render=explicit";
 
 let scriptPromise: Promise<void> | null = null;
 
@@ -82,7 +82,7 @@ function loadTurnstileScript(): Promise<void> {
     script.id = TURNSTILE_SCRIPT_ID;
     script.src = TURNSTILE_SCRIPT_SRC;
     script.async = false;
-    window.__lobbystackTurnstileLoaded = () => {
+    window.__callcenterTurnstileLoaded = () => {
       waitForTurnstileApi().then(resolve).catch((error) => {
         scriptPromise = null;
         reject(error);

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { businesses, businessHours, closures } from "@lobbystack/db";
+import { businesses, businessHours, closures } from "@callcenter/db";
 
 const mocks = vi.hoisted(() => ({ withBusinessTransaction: vi.fn(), enqueueOutbox: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.withBusinessTransaction, enqueueOutbox: mocks.enqueueOutbox }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.withBusinessTransaction, enqueueOutbox: mocks.enqueueOutbox }));
 
 import { enqueueKnowledgeDerivedRefresh, hoursSignalScore, markBusinessHoursChecked, saveGeneratedBusinessHours, selectHoursPassages } from "./businessHours";
 import { replaceBusinessHoursInTransaction } from "./catalog";

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { markPageIntroSeen } from "@lobbystack/domain";
-import { isPageIntroKey, PAGE_INTRO_KEYS } from "@lobbystack/shared";
+import { markPageIntroSeen } from "@callcenter/domain";
+import { isPageIntroKey, PAGE_INTRO_KEYS } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { signedInRoute } from "@/lib/operator-request";
 

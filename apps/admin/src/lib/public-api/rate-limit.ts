@@ -1,4 +1,4 @@
-import { PUBLIC_API_DEFAULT_RATE_LIMIT_PER_MINUTE } from "@lobbystack/shared";
+import { PUBLIC_API_DEFAULT_RATE_LIMIT_PER_MINUTE } from "@callcenter/shared";
 
 import { getRedis, waitForRedis } from "../redis";
 
@@ -25,7 +25,7 @@ export async function checkApiRateLimit(store: RateLimitStore, input: { apiKeyId
   const window = Math.floor(now / (WINDOW_SECONDS * 1000));
   const resetAt = (window + 1) * WINDOW_SECONDS;
   // apiKeyId is the key's database id (a UUID), never the secret, so it names the counter directly.
-  const key = `${input.prefix ?? process.env.REDIS_PREFIX ?? "lobbystack"}:public-api:rate:${input.apiKeyId}:${window}`;
+  const key = `${input.prefix ?? process.env.REDIS_PREFIX ?? "callcenter"}:public-api:rate:${input.apiKeyId}:${window}`;
   try {
     const count = await store.increment(key, WINDOW_SECONDS + 1);
     if (count > input.limit) return { allowed: false, reason: "limited", limit: input.limit, remaining: 0, resetAt, retryAfterSeconds: Math.max(1, resetAt - Math.floor(now / 1000)) };

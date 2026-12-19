@@ -34,7 +34,7 @@ const durationMs = positive(config.durationSeconds ?? 300, "duration") * 1000;
 const soakMs = positive(config.soakSeconds ?? 1800, "soak") * 1000;
 const timeoutMs = positive(config.timeoutMs ?? 15000, "timeout");
 if (!durationMs || !timeoutMs) throw new Error("Duration and timeout must be positive.");
-const output = resolve(process.argv[3] ?? `/tmp/lobbystack-performance/${Date.now()}`);
+const output = resolve(process.argv[3] ?? `/tmp/callcenter-performance/${Date.now()}`);
 await mkdir(output, { recursive: true });
 const metadata = {
   ...await benchmarkMetadata(config.environment), origin: base.origin,

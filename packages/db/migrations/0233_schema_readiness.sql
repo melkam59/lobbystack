@@ -15,8 +15,8 @@ AS $$
   SELECT count(DISTINCT expected.name)::integer
   FROM unnest(p_expected) AS expected(name)
   WHERE NOT EXISTS (
-    SELECT 1 FROM public.__lobbystack_migrations applied WHERE applied.name = expected.name
+    SELECT 1 FROM public.__callcenter_migrations applied WHERE applied.name = expected.name
   )
 $$;
 REVOKE ALL ON FUNCTION app.missing_schema_migrations(text[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.missing_schema_migrations(text[]) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.missing_schema_migrations(text[]) TO callcenter_app, callcenter_worker;

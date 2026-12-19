@@ -1,4 +1,4 @@
-import { DEFAULT_APP_NAME, normalizeLogoUrl, normalizePartnerName } from "@lobbystack/shared";
+import { DEFAULT_APP_NAME, normalizeLogoUrl, normalizePartnerName } from "@callcenter/shared";
 
 import { versionedAssetUrl } from "./versioned-assets";
 
@@ -31,17 +31,28 @@ export const BRANDING_API_PATH = "/api/branding";
 
 /**
  * The image the logo and the browser tab show: the deployment's own, the
- * LobbyStack mark while the name is still LobbyStack, or none, so a renamed
- * deployment never shows LobbyStack's mark beside its own name.
+ * Digital Construct Call Center mark while the name is still Digital Construct Call Center, or none, so a renamed
+ * deployment never shows Digital Construct Call Center's mark beside its own name.
  */
 export function brandLogoSrc(branding: { appName: string; logoUrl: string | null; partner?: PartnerBranding | boolean | null | undefined }): string | null {
   if (branding.logoUrl) return branding.logoUrl;
   return branding.appName === DEFAULT_APP_NAME && !branding.partner ? versionedAssetUrl("/brand/logo-icon.svg") : null;
 }
 
+/** The built-in mark for a dark page: it has two colors, so inverting it would change them. */
+export function brandLogoDarkSrc(): string {
+  return versionedAssetUrl("/brand/logo-icon-dark.svg");
+}
+
+/** The image the tab shows for the host: the logo, or for the built-in mark one that follows the browser's own theme. */
+export function brandTabIconSrc(branding: Parameters<typeof brandLogoSrc>[0]): string | null {
+  const logo = brandLogoSrc(branding);
+  return logo && !branding.logoUrl ? versionedAssetUrl("/brand/favicon.svg") : logo;
+}
+
 /** The tab's icon: a partner's favicon, else the image the logo shows. */
 export function brandIconSrc(branding: Pick<BrandingSnapshot, "appName" | "logoUrl" | "partner">): string | null {
-  return branding.partner ? branding.partner.faviconUrl ?? branding.logoUrl : brandLogoSrc(branding);
+  return branding.partner ? branding.partner.faviconUrl ?? branding.logoUrl : brandTabIconSrc(branding);
 }
 
 /**

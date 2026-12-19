@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { appointments, businessHours, businessMemberships, businesses, closures, contacts, createDatabaseClient, services, staff, users } from "@lobbystack/db";
+import { appointments, businessHours, businessMemberships, businesses, closures, contacts, createDatabaseClient, services, staff, users } from "@callcenter/db";
 
 import common from "../public/locales/en/common.json" with { type: "json" };
 
@@ -17,7 +17,7 @@ const copy = common.appointments;
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 // Removes only this test's user and business, so copies running in parallel keep theirs.
@@ -29,7 +29,7 @@ async function removeFixtures(database: ReturnType<typeof migrator>, email: stri
 }
 
 async function signUp(page: Page, email: string, testInfo: Parameters<typeof isolateAuthRateLimit>[2]) {
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
   await isolateAuthRateLimit(page, email, testInfo);
   await page.goto("/en/signup");
   await page.locator('input[type="email"]').fill(email);

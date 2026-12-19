@@ -1,9 +1,9 @@
 import { eq, sql } from "drizzle-orm";
 
-import { businesses, checkInAnswers, withBusinessTransaction } from "@lobbystack/db";
-import { signPayload, verifySignedPayload } from "@lobbystack/providers/crypto/signedPayload";
-import { CHECK_IN_ANSWERS, checkInTokenVariable, isCheckInAnswer, isUuid, type CheckInAnswer } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@lobbystack/telemetry";
+import { businesses, checkInAnswers, withBusinessTransaction } from "@callcenter/db";
+import { signPayload, verifySignedPayload } from "@callcenter/providers/crypto/signedPayload";
+import { CHECK_IN_ANSWERS, checkInTokenVariable, isCheckInAnswer, isUuid, type CheckInAnswer } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { recordProductEventInTransaction } from "./productEvents";
@@ -21,7 +21,7 @@ function signingSecret(environment: Readonly<Record<string, string | undefined>>
 
 /**
  * The email variables holding one signed token per answer, as the founder's
- * check-in carried them. LobbyStack no longer sends that email; its tests mint
+ * check-in carried them. Digital Construct Call Center no longer sends that email; its tests mint
  * links with this to check the answer page, which stays while sent links last.
  */
 export function checkInTokenVariables(businessId: string, now = Date.now()): Record<string, string> {

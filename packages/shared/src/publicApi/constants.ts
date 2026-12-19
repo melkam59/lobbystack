@@ -11,7 +11,7 @@ export const API_KEY_PREFIX = "lsk_";
 export const PLATFORM_API_KEY_PREFIX = "lsp_";
 
 /** The request header a platform key uses to name the business it acts on. Per-business keys may omit it. */
-export const BUSINESS_HEADER = "LobbyStack-Business";
+export const BUSINESS_HEADER = "CallCenter-Business";
 
 export const apiKeyScopes = [
   "business:read",

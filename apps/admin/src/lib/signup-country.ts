@@ -1,4 +1,4 @@
-import { isBlockedBrowserTimezone } from "@lobbystack/domain";
+import { isBlockedBrowserTimezone } from "@callcenter/domain";
 
 import { BROWSER_TIMEZONE_HEADER } from "./browser-timezone";
 import { runtimeDeploymentMode } from "./deployment-mode";

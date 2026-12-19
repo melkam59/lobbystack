@@ -6,30 +6,30 @@ const updatedAt = "26. septembar 2026."
 const cookieRows = [
   {
     category: "Neophodni",
-    source: "LobbyStack",
-    name: "lobbystack.cookieConsent.v1",
+    source: "Digital Construct",
+    name: "callcenter.cookieConsent.v1",
     duration: "Dok ih korisnik ne obriše",
     purpose:
       "Čuva informaciju o tome da li ste prihvatili ili odbili opcione analitičke kolačiće.",
-    storage: "Lokalno skladište na lobbystack.com",
+    storage: "Lokalno skladište na callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Neophodni",
-    source: "LobbyStack",
-    name: "lobbystack.webVoiceVisitorId",
+    source: "Digital Construct",
+    name: "callcenter.webVoiceVisitorId",
     duration: "Dok ih korisnik ne obriše",
     purpose:
       "Pomaže u povezivanju sesija veb demonstracije glasa kada odlučite da započnete poziv iz pregledača.",
-    storage: "Lokalno skladište na lobbystack.com",
+    storage: "Lokalno skladište na callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Neophodni",
-    source: "LobbyStack",
-    name: "lobbystack.locale",
+    source: "Digital Construct",
+    name: "callcenter.locale",
     duration: "1 godina",
     purpose:
       "Pamti jezik koji izaberete u podnožju stranice, da bismo vam ga prikazali pri sledećoj poseti.",
-    storage: "Kolačić na lobbystack.com",
+    storage: "Kolačić na callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Neophodni",
@@ -38,7 +38,7 @@ const cookieRows = [
     duration: "Od trajanja sesije do 1 godine, u zavisnosti od kolačića",
     purpose:
       "Podržava bezbednost, otkrivanje botova, usmeravanje saobraćaja i sprečavanje zloupotreba.",
-    storage: "Kolačić na lobbystack.com ili domenima kojima upravlja Cloudflare",
+    storage: "Kolačić na callcenter.srv1912542.hstgr.cloud ili domenima kojima upravlja Cloudflare",
   },
   {
     category: "Analitika i performanse",
@@ -47,7 +47,7 @@ const cookieRows = [
     duration: "Zavisi od identifikatora i podešavanja pregledača",
     purpose:
       "Meri preglede stranica, klikove na pozive na akciju, korišćenje funkcija, greške i performanse sajta nakon što prihvatite opcione kolačiće.",
-    storage: "Kolačić ili lokalno skladište na lobbystack.com",
+    storage: "Kolačić ili lokalno skladište na callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Analitika i performanse",
@@ -62,9 +62,9 @@ const cookieRows = [
 
 export function cookiePolicySeoSr(): MarketingPageSeo {
   return {
-    title: "Politika kolačića - LobbyStack",
+    title: "Politika kolačića - Digital Construct",
     description:
-      "Politika kolačića kompanije LobbyStack, uključujući neophodne kolačiće, analitičko skladištenje, kontrole u pregledaču i podešavanja kolačića.",
+      "Politika kolačića kompanije Digital Construct, uključujući neophodne kolačiće, analitičko skladištenje, kontrole u pregledaču i podešavanja kolačića.",
     canonicalPath: "/sr/cookie-policy/",
     locale: "sr",
     noindex: true,
@@ -78,10 +78,10 @@ export function cookiePolicySeoSr(): MarketingPageSeo {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": absoluteUrl("/sr/cookie-policy/#webpage"),
-        name: "Politika kolačića - LobbyStack",
+        name: "Politika kolačića - Digital Construct",
         url: absoluteUrl("/sr/cookie-policy/"),
         description:
-          "Politika kolačića kompanije LobbyStack, uključujući neophodne kolačiće, analitičko skladištenje, kontrole u pregledaču i podešavanja kolačića.",
+          "Politika kolačića kompanije Digital Construct, uključujući neophodne kolačiće, analitičko skladištenje, kontrole u pregledaču i podešavanja kolačića.",
       },
     ],
   }
@@ -102,9 +102,9 @@ export function CookiePolicyMainSr() {
           <p
             className="mt-6 max-w-3xl text-lg leading-[1.6] text-muted-foreground"
           >
-            Ova Politika kolačića objašnjava kako Lobbystack Inc. („LobbyStack“,
+            Ova Politika kolačića objašnjava kako Digital Construct Inc. („Digital Construct“,
             „mi“, „naš“ ili „nas“) koristi kolačiće i slične tehnologije kada
-            posećujete naš sajt ili koristite usluge LobbyStack.
+            posećujete naš sajt ili koristite usluge Digital Construct.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
             Ova stranica služi radi transparentnosti i treba je čitati zajedno sa
@@ -153,7 +153,7 @@ export function CookiePolicyMainSr() {
             <h2>2. Vrste kolačića i sličnih tehnologija</h2>
             <h3>Tehnologije prve strane</h3>
             <p>
-              Kolačiće prve strane i lokalno skladište postavlja LobbyStack na
+              Kolačiće prve strane i lokalno skladište postavlja Digital Construct na
               sopstvenim domenima. Oni mogu da zapamte Vaš izbor u vezi sa
               kolačićima, podrže osnovne funkcije sajta i omoguće rad funkcija
               koje odlučite da koristite.
@@ -211,7 +211,7 @@ export function CookiePolicyMainSr() {
               funkcije sajta, bezbednost, sprečavanje zloupotreba, pamćenje Vašeg
               izbora u vezi sa privatnošću i rad funkcija koje odlučite da
               koristite. Ne mogu se isključiti putem banera za kolačiće
-              kompanije LobbyStack.
+              kompanije Digital Construct.
             </p>
           </section>
 
@@ -241,16 +241,16 @@ export function CookiePolicyMainSr() {
           <section id="dashboard">
             <h2>6. Kontrolna tabla i vidžet za sajt</h2>
             <p>
-              Kada se prijavite na kontrolnu tablu LobbyStack, postavljamo
+              Kada se prijavite na kontrolnu tablu Digital Construct, postavljamo
               neophodne kolačiće koji Vas održavaju prijavljenim i štite Vaš
               nalog. Kontrolna tabla koristi PostHog analitiku proizvoda samo dok
               je analitika proizvoda uključena u Vašim podešavanjima, i nikada na
               stranicama označenim kao osetljive.
             </p>
             <p>
-              Kada firma postavi LobbyStack vidžet za čet i pozive na svoj sajt,
+              Kada firma postavi Digital Construct vidžet za čet i pozive na svoj sajt,
               vidžet čuva nasumični identifikator posetioca u lokalnom skladištu
-              (<strong>lobbystack.visitorId.*</strong>) kako bi se razgovor mogao
+              (<strong>callcenter.visitorId.*</strong>) kako bi se razgovor mogao
               nastaviti na drugim stranicama. Ta firma je odgovorna za sva
               obaveštenja ili pristanke u vezi sa kolačićima koje njen sajt
               zahteva.
@@ -287,8 +287,8 @@ export function CookiePolicyMainSr() {
             <h2>9. Kontaktirajte nas</h2>
             <p>
               Pitanja o ovoj Politici kolačića ili našoj praksi zaštite privatnosti
-              pošaljite kompaniji Lobbystack Inc. na
-              <a href="mailto:support@lobbystack.com">support@lobbystack.com</a>.
+              pošaljite kompaniji Digital Construct Inc. na
+              <a href="mailto:support@callcenter.srv1912542.hstgr.cloud">support@callcenter.srv1912542.hstgr.cloud</a>.
             </p>
           </section>
         </article>

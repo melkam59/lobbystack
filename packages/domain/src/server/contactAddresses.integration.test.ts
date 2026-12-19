@@ -2,21 +2,21 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { apiKeys, auditLogs, businesses, businessMemberships, contactAddresses, contacts, createDatabaseClient, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { apiKeys, auditLogs, businesses, businessMemberships, contactAddresses, contacts, createDatabaseClient, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { deleteContact, getContactDetail, updateContactDetails } from "./contacts";
 import { generateApiKey } from "./publicApi/apiKeys";
 import { createContactForApi, getContactForApi, listContactsForApi, updateContactForApi, type ApiKeyCaller } from "./publicApi/operations";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Contact address integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -47,10 +47,10 @@ async function seed(tx: DatabaseTransaction) {
   const generated = generateApiKey();
   const [key] = await tx.insert(apiKeys).values({ businessId, name: "Addresses", prefix: generated.prefix, keyHash: generated.keyHash, scopes: ["contacts:read", "contacts:write"], createdByUserId: adminId }).returning({ id: apiKeys.id });
   const db = tx as unknown as Database;
-  const asApp = async () => { await tx.execute(sql`set local role lobbystack_app`); };
+  const asApp = async () => { await tx.execute(sql`set local role callcenter_app`); };
   const asOwner = async () => { await tx.execute(sql`reset role`); };
   // The admin serves /api/v1 as the worker role.
-  const asWorker = async () => { await tx.execute(sql`set local role lobbystack_worker`); };
+  const asWorker = async () => { await tx.execute(sql`set local role callcenter_worker`); };
   return { tx, db, businessId, otherBusinessId, adminId, otherAdminId, contactId: contact!.id, caller: { businessId, apiKeyId: key!.id } satisfies ApiKeyCaller, asApp, asOwner, asWorker };
 }
 

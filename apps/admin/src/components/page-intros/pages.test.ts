@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { expect, it } from "vitest";
-import { PAGE_INTRO_IDS } from "@lobbystack/shared";
+import { PAGE_INTRO_IDS } from "@callcenter/shared";
 
 import { PAGE_INTROS } from "./pages";
 

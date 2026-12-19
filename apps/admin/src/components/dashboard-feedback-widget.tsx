@@ -2,7 +2,7 @@
 
 import { type FormEvent, useState } from "react";
 
-import { brandLinks, contactEmailFor } from "@lobbystack/shared";
+import { brandLinks } from "@callcenter/shared";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -31,7 +31,7 @@ export function DashboardFeedbackDialog({ businessId, onOpenChange, open }: Feed
   // On a partner's pages, the partner's support link. A partner that set none
   // gets no help line, and none gets the host's docs, which partners don't have.
   const { partner } = useBranding();
-  const supportHref = partner ? partner.links.support : `mailto:${contactEmailFor(links, "support")}`;
+  const supportHref = partner ? partner.links.support : links.contactEmail ? `mailto:${links.contactEmail}` : null;
   const docsHref = partner ? null : links.docsUrl;
   async function submitFeedback(payload: { businessId?: string; message: string; pagePath: string; userAgent: string }) {
     const response = await fetch("/api/feedback", {

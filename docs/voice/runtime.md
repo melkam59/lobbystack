@@ -1,10 +1,10 @@
 # Understand the voice runtime
 
-LobbyStack uses OpenAI's `gpt-live-1.1` for SIP phone calls and WebRTC browser calls. OpenAI hosts the audio. The admin app starts each call and the worker runs it.
+Digital Construct Call Center uses OpenAI's `gpt-live-1.1` for SIP phone calls and WebRTC browser calls. OpenAI hosts the audio. The admin app starts each call and the worker runs it.
 
 ## How a GPT-Live call works
 
-GPT-Live talks with the caller and hands anything that needs business data to LobbyStack. OpenAI calls this client delegation. The worker holds a sideband WebSocket to each session, receives the delegated request, and answers it with the agent core.
+GPT-Live talks with the caller and hands anything that needs business data to Digital Construct Call Center. OpenAI calls this client delegation. The worker holds a sideband WebSocket to each session, receives the delegated request, and answers it with the agent core.
 
 The agent core (`packages/agent-core`) is an AI SDK `ToolLoopAgent`. Its tools cover:
 
@@ -93,14 +93,14 @@ The two calls whose greeting command was never acknowledged had no audio at all:
 
 To check whether audio reaches GPT-Live while a phone caller is silent, compare `inputAudioMs` on the call's `live.greeting` steps with `sinceAttachMs`, and `inputAudio.coveredMs` on `live.closed` with `durationMs`. Coverage close to the elapsed time means audio flowed through the silence. Coverage that grows only while the caller talks means the trunk or the carrier stops sending audio in silence. Zero on browser calls too means OpenAI isn't reflecting the caller's audio.
 
-OpenAI's [Live conversations guide](https://developers.openai.com/api/docs/guides/live-conversations) recommends a recorded or rendered clip for exact wording and a known end. On phone calls, Twilio sends the audio straight to OpenAI, so LobbyStack has no way to play one. Twilio would have to play the clip before it connects the call to OpenAI, or LobbyStack would have to relay the call's audio itself. The browser controls its own playback, so a browser call could play a clip while it holds back GPT-Live's audio.
+OpenAI's [Live conversations guide](https://developers.openai.com/api/docs/guides/live-conversations) recommends a recorded or rendered clip for exact wording and a known end. On phone calls, Twilio sends the audio straight to OpenAI, so Digital Construct Call Center has no way to play one. Twilio would have to play the clip before it connects the call to OpenAI, or Digital Construct Call Center would have to relay the call's audio itself. The browser controls its own playback, so a browser call could play a clip while it holds back GPT-Live's audio.
 
 ## Follow a phone call
 
 The number's carrier sends its calls to your OpenAI project's SIP address: a Twilio Elastic SIP trunk, or a Telnyx FQDN connection (see [Use Telnyx](#use-telnyx)). The call then goes through these steps:
 
 1. OpenAI sends a `live.transport.incoming` webhook to `/api/webhooks/openai/live` on the admin app.
-2. The admin finds the business from the dialled number. It tries each number in the SIP `Diversion` headers in order, then `To`, `P-Called-Party-ID`, `History-Info` and `X-LobbyStack-Called`, and uses the first one that belongs to a business. A voice webhook that hands a call to OpenAI with `<Dial><Sip>` has to set `X-LobbyStack-Called` to `tel:<dialled number>`, because `To` holds the project there and Twilio refused `P-Called-Party-ID` on that leg in testing. On a forwarded call, the first `Diversion` can hold the business's old line.
+2. The admin finds the business from the dialled number. It tries each number in the SIP `Diversion` headers in order, then `To`, `P-Called-Party-ID`, `History-Info` and `X-CallCenter-Called`, and uses the first one that belongs to a business. A voice webhook that hands a call to OpenAI with `<Dial><Sip>` has to set `X-CallCenter-Called` to `tel:<dialled number>`, because `To` holds the project there and Twilio refused `P-Called-Party-ID` on that leg in testing. On a forwarded call, the first `Diversion` can hold the business's old line.
 3. The admin records the call and reserves minutes for it while it loads the business snapshot. The write that records the call also reads the dialled number's agent, so a moved number answers as its new agent on the next call, and the agent's id goes on the call and its conversation. A call reserves 5 minutes, or what the plan has left when that's less, and the worker adds more as the call runs. Calls share what's left, so the free plan's 30 minutes let six calls start at once. An unlimited plan reserves nothing. The admin rejects the call with SIP 503 when the plan is out of minutes, at its overage cap, or already on as many calls as it takes at once, so the trunk forwards it (see [Calls the agent can't take](#calls-the-agent-cant-take)). It rejects with 603 when the caller is blocked, and 486 (busy) when the number's trial ended.
 4. The admin projects the snapshot for that agent and accepts the call with the agent's voice and instructions, then asks the worker to attach. It passes the agent and the reserved length as the call's limit, or no limit on an unlimited plan.
 5. The worker opens the sideband, then loads the business, speaks the greeting, and handles the call until it ends.
@@ -114,7 +114,7 @@ OpenAI's [SIP guide](https://developers.openai.com/api/docs/guides/voice-sip) tr
 - `carrier`: `twilio` or `telnyx` from their `X-Twilio-` or `X-Telnyx-` header names, otherwise `unknown`
 - `routedBy`: the header that picked the business, in lowercase
 - `headers`: which names from a fixed list the call carried, and `otherHeaderCount` for the rest
-- `diversionNumbers`, `toNumbers`, `pCalledPartyIdNumbers`, `historyInfoNumbers` and `lobbystackCalledNumbers`: how many numbers each routing header held
+- `diversionNumbers`, `toNumbers`, `pCalledPartyIdNumbers`, `historyInfoNumbers` and `callcenterCalledNumbers`: how many numbers each routing header held
 - `twilioCallSid` and `telnyxConnection`: whether `X-Twilio-CallSid` and `X-Telnyx-Connection-id` were present
 - `telnyxConnectionMatches`: whether that connection is the routed number's own, or null without the header
 - `routedOutsideTo`: whether a header other than `To` picked the number
@@ -133,7 +133,7 @@ A business out of minutes, on Free or at a Starter or Pro overage cap, still get
 2. Otherwise, the owner's verified mobile. During a number trial, that's the trial's verified phone.
 3. With neither, `<Reject reason="busy"/>`, and the caller hears a busy signal.
 
-The route skips a forward to the dialled number itself, and to the line in Twilio's `ForwardedFrom`, because a line that forwards its missed calls to LobbyStack would send the call straight back. Each candidate also has to pass `transferNumberRefusal`, the rule every number calls leave for follows: transfer numbers, staff phones and live transfers too. It refuses a country Twilio can't call, including one that shares an allowed calling code such as Jersey on +44, and a premium-rate, shared-cost or personal number, which libphonenumber reads from the number. During a trial without a verified mobile, it allows only US, Canadian and Puerto Rican numbers and mobiles verified in the business. Each forward the route makes records `voice.call_forwarded`, and a forward turned down at the forward limit records nothing. A trial number that runs out also moves off the trunk, so later calls reach the same route as its voice URL.
+The route skips a forward to the dialled number itself, and to the line in Twilio's `ForwardedFrom`, because a line that forwards its missed calls to Digital Construct Call Center would send the call straight back. Each candidate also has to pass `transferNumberRefusal`, the rule every number calls leave for follows: transfer numbers, staff phones and live transfers too. It refuses a country Twilio can't call, including one that shares an allowed calling code such as Jersey on +44, and a premium-rate, shared-cost or personal number, which libphonenumber reads from the number. During a trial without a verified mobile, it allows only US, Canadian and Puerto Rican numbers and mobiles verified in the business. Each forward the route makes records `voice.call_forwarded`, and a forward turned down at the forward limit records nothing. A trial number that runs out also moves off the trunk, so later calls reach the same route as its voice URL.
 
 Free takes 5 calls at once and Starter 10, phone and browser calls together, and Pro, Enterprise, self-hosted servers and partners' businesses have no limit (`concurrentCalls` in `billingPlanCatalog`). The admin checks the limit in the transaction that records the call. That transaction first takes a per-business advisory lock, so two calls racing for the last slot queue on it, and the second counts the first once the first commits.
 
@@ -149,11 +149,11 @@ Forwarding never accepts the GPT-Live session, so it uses no OpenAI audio and no
 
 ### Time limits and counts the carrier sets
 
-These calls run outside a `<Dial>` from LobbyStack, so no `timeLimit` ends them:
+These calls run outside a `<Dial>` from Digital Construct Call Center, so no `timeLimit` ends them:
 
-- **Live transfers on the Twilio trunk**: a REFER makes Twilio dial the transfer number as a child call of the trunk call, and the trunk call ends as the child starts. Twilio's call logs show the child with direction `trunking-originating`, `ParentCallSid` set to the trunk call, and the trunk call's trunk and number; on 2026-11-14 one child ran 454 seconds after a 210-second parent. Only the carrier's maximum call duration ends the child: four hours, or 24 with the account's **24-Hour Maximum Call Duration** setting on ([Twilio](https://www.twilio.com/docs/sip-trunking/extended-call-duration)). LobbyStack ends it sooner, as [End transferred calls](#end-transferred-calls) describes. The call stops counting toward calls at once when GPT-Live's session closes. A transfer from a staff-first number goes through the `refer` step, whose `<Dial>` stops at 30 minutes.
-- **Live transfers on Telnyx**: OpenAI's REFER on a Telnyx connection dials the transfer number with no time limit, and LobbyStack stores no Telnyx call id to end it with.
-- **Refused calls on Telnyx**: Telnyx forwards a call the agent refused to the number stored on the Telnyx number, with no time limit and no callback when it ends. LobbyStack can't tell when such a forward is over, so it limits forwards on Twilio only.
+- **Live transfers on the Twilio trunk**: a REFER makes Twilio dial the transfer number as a child call of the trunk call, and the trunk call ends as the child starts. Twilio's call logs show the child with direction `trunking-originating`, `ParentCallSid` set to the trunk call, and the trunk call's trunk and number; on 2026-11-14 one child ran 454 seconds after a 210-second parent. Only the carrier's maximum call duration ends the child: four hours, or 24 with the account's **24-Hour Maximum Call Duration** setting on ([Twilio](https://www.twilio.com/docs/sip-trunking/extended-call-duration)). Digital Construct Call Center ends it sooner, as [End transferred calls](#end-transferred-calls) describes. The call stops counting toward calls at once when GPT-Live's session closes. A transfer from a staff-first number goes through the `refer` step, whose `<Dial>` stops at 30 minutes.
+- **Live transfers on Telnyx**: OpenAI's REFER on a Telnyx connection dials the transfer number with no time limit, and Digital Construct Call Center stores no Telnyx call id to end it with.
+- **Refused calls on Telnyx**: Telnyx forwards a call the agent refused to the number stored on the Telnyx number, with no time limit and no callback when it ends. Digital Construct Call Center can't tell when such a forward is over, so it limits forwards on Twilio only.
 
 Telnyx offers no setting that ends these calls. The number's call forwarding has no time field ([Telnyx call forwarding](https://apispec.telnyx.com/callforwarding-7389943d0)). The outbound voice profile limits calls at once, the price per minute, destinations and daily spend, and the daily spend limit refuses new calls without ending one under way ([Telnyx outbound voice profiles](https://developers.telnyx.com/api-reference/outbound-voice-profiles/create-an-outbound-voice-profile)). Call Control's `time_limit_secs` applies only to calls it dials itself.
 
@@ -163,7 +163,7 @@ The OpenAI webhook stores the trunk call's CallSid from the `X-Twilio-CallSid` S
 
 The job lists the trunk call's children by `ParentCallSid` and ends each one that has run 30 minutes: `Status=completed` for a call in progress, `Status=canceled` for one still queued or ringing. It ends a leg only when the parent and the leg both ran on `TWILIO_SIP_TRUNK_SID` with direction `trunking-originating` and a number SID among the business's own Twilio numbers. Otherwise it logs `call.transfer_cap_not_ours` and touches nothing. A leg that hasn't run 30 minutes, such as one from a later transfer in the same call, sends the job back to wait until it has. A Twilio error fails the job, and the queue retries it for about three hours. Each ended leg appears in a `call.transfer_capped` log line with our call id and Twilio's CallSids.
 
-LobbyStack doesn't end a transfer on a call without the header, on a Telnyx call, or on a deployment without `TWILIO_SIP_TRUNK_SID`.
+Digital Construct Call Center doesn't end a transfer on a call without the header, on a Telnyx call, or on a deployment without `TWILIO_SIP_TRUNK_SID`.
 
 ### Ring a staff phone first
 
@@ -178,7 +178,7 @@ One route, `/api/webhooks/twilio/staff-first/[step]`, checks Twilio's signature 
 5. `refer` dials the target in `ReferTransferTarget` for at most 30 minutes, after checking `isAllowedTransferPhone`. `<Dial>` needs `referUrl`, or Twilio refuses the REFER with error 13802.
 6. `fallback` is the number's voice fallback URL. It dials GPT-Live without reading the database, so a failed `incoming` still reaches the agent.
 
-The `<Sip>` address is `sip:<project>@sip.api.openai.com;transport=tls;secure=true?X-LobbyStack-Called=tel:<dialled number>`. Keep SRTP in the URI: the `secure="true"` attribute gets the call refused with `Live SIP calls require SRTP`. Staging and production share an OpenAI project, so a new header has to reach production before staging can use it.
+The `<Sip>` address is `sip:<project>@sip.api.openai.com;transport=tls;secure=true?X-CallCenter-Called=tel:<dialled number>`. Keep SRTP in the URI: the `secure="true"` attribute gets the call refused with `Live SIP calls require SRTP`. Staging and production share an OpenAI project, so a new header has to reach production before staging can use it.
 
 A staff-answered call has a `calls` row with the provider `staff_answered`, keyed on Twilio's `CallSid`, and `billing_excluded` set. It has no session, minutes or conversation, and it stays out of analytics, the finance export and the trial's call count. `call.syncPrice` adds up the parent call and each connected child leg. For a call that went on to GPT-Live, it finds the inbound call by caller, the business's numbers and start time. Twilio bills these calls at Programmable Voice rates rather than trunking rates.
 
@@ -193,11 +193,11 @@ Dashboard test calls, the website widget, prospect demos, and the landing site d
 3. creates the GPT-Live session, records the call, and asks the worker to attach
 4. returns OpenAI's answer so the browser connects its audio
 
-On the cloud, the landing site's demo, LobbyStack's own chat on lobbystack.com, dashboard test calls and prospect demos start only from a country where LobbyStack sells numbers, the union of `numberCountries()` and `numberRegistrationCountries()`. `browserCallAllowed` in `packages/domain` decides from Cloudflare's `cf-ipcountry` (`trustedClientCountry`). It allows the call when no trusted country arrives, as on a self-hosted server, refuses `XX` and `T1`, and allows a dashboard test call from anywhere once the business has a number. Customers' own widgets and phone calls aren't covered. A refused call gets 403 `voice_unavailable` with the usual message and records `voice.browser_call_refused` with the call's kind and the country. The pages hide the call instead: the cached landing page and the dashboard ask `GET /api/voice/live/availability`, the widget's config sets `voiceEnabled`, the prospect demo's preview sets `browserCalls`, and the setup guide drops its call step.
+On the cloud, the landing site's demo, Digital Construct Call Center's own chat on callcenter.srv1912542.hstgr.cloud, dashboard test calls and prospect demos start only from a country where Digital Construct Call Center sells numbers, the union of `numberCountries()` and `numberRegistrationCountries()`. `browserCallAllowed` in `packages/domain` decides from Cloudflare's `cf-ipcountry` (`trustedClientCountry`). It allows the call when no trusted country arrives, as on a self-hosted server, refuses `XX` and `T1`, and allows a dashboard test call from anywhere once the business has a number. Customers' own widgets and phone calls aren't covered. A refused call gets 403 `voice_unavailable` with the usual message and records `voice.browser_call_refused` with the call's kind and the country. The pages hide the call instead: the cached landing page and the dashboard ask `GET /api/voice/live/availability`, the widget's config sets `voiceEnabled`, the prospect demo's preview sets `browserCalls`, and the setup guide drops its call step.
 
 A dashboard test call can name an `agentId`. The admin checks it under the operator's own access and answers 404 `agent_not_found` for an archived agent or one outside their business. Widget calls answer as the widget key's agent, and every other caller gets the default agent, whatever the browser sends.
 
-The landing site demo can send a `language`, one of the `RuntimeLocale` values. It sends the page's language, except that the English page sends the visitor's browser language when the site has no pages in it, such as German (`callLanguage` in `LobbyStackAuraVoiceDemo.tsx`). The admin ignores it from every other caller and when it isn't one of them. A language that differs from the business's default replaces the snapshot's default locale and its greeting, which becomes the standard greeting in that language (`defaultGreeting`), so the agent speaks it from the first word. The admin passes the same `language` to the worker on attach, which applies it to the snapshot it loads, so the greeting command matches the session. A call the worker recovers after a restart loses the choice and falls back to the business's default language.
+The landing site demo can send a `language`, one of the `RuntimeLocale` values. It sends the page's language, except that the English page sends the visitor's browser language when the site has no pages in it, such as German (`callLanguage` in `CallCenterAuraVoiceDemo.tsx`). The admin ignores it from every other caller and when it isn't one of them. A language that differs from the business's default replaces the snapshot's default locale and its greeting, which becomes the standard greeting in that language (`defaultGreeting`), so the agent speaks it from the first word. The admin passes the same `language` to the worker on attach, which applies it to the snapshot it loads, so the greeting command matches the session. A call the worker recovers after a restart loses the choice and falls back to the business's default language.
 
 The browser shows the call as connecting until the agent starts speaking, so the animation ends on the greeting. GPT-Live's audio track runs through silence and its data channel has no speech event, so `useWebVoiceCall` takes the first of these:
 
@@ -222,7 +222,7 @@ Once attached, the worker owns the call until OpenAI closes the session. It:
 - asks whether the caller is still there after 8 seconds without speech or keypad presses from either side, asks once more 8 seconds later, and ends the call with a goodbye after another 8 seconds. Its own questions don't start the count over; the caller speaking or pressing a key does. The count starts once the caller has heard the agent's first words, and runs from when the agent's audio finishes playing. If the caller speaks first, or the greeting commands go unspoken, it starts then. It doesn't ask while the caller waits on a transfer, types a PIN or is about to be hung up on, or once the call starts ending. On November 2, a silent browser call with 10-second gaps heard both questions and the goodbye, and ended 46 seconds in.
 - ends the call at the duration limit. The limit is the minutes the call has reserved, and at most 30 minutes. When the admin sends no limit, as on an unlimited plan, the call stops at 30 minutes. A request still being answered pauses the silence timer.
 - records the final call state, billed seconds, and estimated cost
-- queues a copy of OpenAI's stored recording into LobbyStack storage, where the copy follows the plan's retention (see [Recordings](#recordings))
+- queues a copy of OpenAI's stored recording into Digital Construct Call Center storage, where the copy follows the plan's retention (see [Recordings](#recordings))
 - reports the call to the dashboard's live-call count
 
 When the caller is done, GPT-Live hands the call to the backend and says nothing while it waits. The caller is done when they say goodbye, "that's it" or "nothing else". Only the backend can hang up, so GPT-Live hands it every ending, even one it could answer itself. The agent then calls `endCall` with the reason `caller_finished` and writes no reply.
@@ -282,7 +282,7 @@ When the worker gets SIGTERM or SIGINT, it drains instead of hanging up:
 3. At the drain timeout, GPT-Live tells each remaining caller that the service is restarting, apologizes and asks them to call back. The worker hangs up once that goodbye has played. The call record gets the disposition `service_restart`, and billing counts the call like any other. An attach that was still taking its lock at the timeout becomes active after it, and gets the same goodbye. The recovery job takes no calls while the worker drains.
 4. The worker waits until every call record is finalized, then closes its database pools and exits.
 
-LobbyStack's own worker runs on Dokploy, which runs it as a Docker Swarm service. Swarm starts the new worker before it sends SIGTERM to the old one, and sends SIGKILL when the service's stop grace period runs out. Production sets that period to 31 minutes and `LIVE_DRAIN_TIMEOUT_MS=1825000`, so a 30-minute call can finish on its own. Staging uses 2 minutes and `85000`. Change both together, and enter the grace period in nanoseconds. See [Deploy LobbyStack on Dokploy](../deployment/dokploy.md).
+Digital Construct Call Center's own worker runs on Dokploy, which runs it as a Docker Swarm service. Swarm starts the new worker before it sends SIGTERM to the old one, and sends SIGKILL when the service's stop grace period runs out. Production sets that period to 31 minutes and `LIVE_DRAIN_TIMEOUT_MS=1825000`, so a 30-minute call can finish on its own. Staging uses 2 minutes and `85000`. Change both together, and enter the grace period in nanoseconds. See [Deploy Digital Construct Call Center on Dokploy](../deployment/dokploy.md).
 
 On Railway, such as a deployment from the self-hosting template, Railway sends SIGKILL `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` after SIGTERM. The default is 0, so every deploy cuts calls off. Add `RAILWAY_DEPLOYMENT_DRAINING_SECONDS` to the worker as a service variable set to `1860` (31 minutes). Add it as a variable rather than only in the service settings: the worker reads it and drains for that long minus 35 seconds, which leaves time for the goodbyes and finalization. The new deployment takes new calls while the old one drains.
 
@@ -312,7 +312,7 @@ The worker logs `live.recovered` when a session answers, with `gapMs`, the time 
 
 ## Recordings
 
-Sessions run with `store: true` (see `packages/agent-core/src/live/session.ts`), so OpenAI keeps each call's recording and the worker can download it. The database write that finishes a call also queues a `call.saveRecording` outbox job. The job downloads the stereo WAV from OpenAI and saves it in LobbyStack storage, where it follows the plan's retention. As an outbox job, the copy survives a worker restart.
+Sessions run with `store: true` (see `packages/agent-core/src/live/session.ts`), so OpenAI keeps each call's recording and the worker can download it. The database write that finishes a call also queues a `call.saveRecording` outbox job. The job downloads the stereo WAV from OpenAI and saves it in Digital Construct Call Center storage, where it follows the plan's retention. As an outbox job, the copy survives a worker restart.
 
 OpenAI finishes the recording after the session closes and answers 404 or 409 until it's ready. The job first runs 5 seconds after the call ends. After each 404 or 409 it queues another attempt with twice the delay: 10, 20, 40, 80 and 160 seconds, about 5 minutes over 6 attempts. Any other error from OpenAI ends the copy. A storage or database error fails the job, and the queue retries it.
 
@@ -395,17 +395,17 @@ pnpm exec tsx scripts/operations/move-number-to-gpt-live.ts \
 
 Keep every number on the trunk, unless its business turned on [staff answers first](#ring-a-staff-phone-first). A number off the trunk has no other way to reach GPT-Live.
 
-To take calls and texts on a local stack while a deployment keeps its numbers, see [Run and debug LobbyStack on your desktop](./local-debugging.md).
+To take calls and texts on a local stack while a deployment keeps its numbers, see [Run and debug Digital Construct Call Center on your desktop](./local-debugging.md).
 
 ### Sell numbers in the UK, Australia and New Zealand
 
 Puerto Rico needs no bundle, like the US and Canada. Its local numbers take calls and texts, and the shared toll-free sender can text Puerto Rican numbers. Twilio voice dialing permissions and Messaging geo permissions must both allow Puerto Rico.
 
-Twilio sells numbers in these countries only under a regulatory bundle it has approved. Create one bundle per country with LobbyStack as the business, and the worker buys every number in that country under it. UK and Australian businesses get mobile numbers, because local numbers there need a local address. New Zealand businesses get local numbers, which take calls but not texts.
+Twilio sells numbers in these countries only under a regulatory bundle it has approved. Create one bundle per country with Digital Construct Call Center as the business, and the worker buys every number in that country under it. UK and Australian businesses get mobile numbers, because local numbers there need a local address. New Zealand businesses get local numbers, which take calls but not texts.
 
 The shared sender is toll-free and can text only +1 numbers. A hosted business with its own SMS number outside +1, such as a UK or Australian mobile, texts from that number instead, so its callers and team get texts (`resolveSmsSender` in `packages/domain/src/server/smsSender.ts`). A New Zealand business has no SMS number, so its New Zealand callers and team get no texts. Messaging geo permissions in Twilio must allow the UK, Australia and New Zealand.
 
-LobbyStack submitted these bundles on 2026-10-28:
+Digital Construct Call Center submitted these bundles on 2026-10-28:
 
 | Country | Bundle | Address |
 | --- | --- | --- |
@@ -429,7 +429,7 @@ Until you set a country's bundle, number claims there fail with an error that in
 
 ### Let businesses register for their own numbers
 
-In France, Germany, Mexico, Spain and Italy, the regulator wants the business that answers the number on the paperwork, so LobbyStack can't buy those numbers under a bundle of its own. The business sends what the carrier asks for from the dashboard instead, and the worker buys its number once the carrier approves. [International numbers](../specs/international-numbers.md) has the research and the flow.
+In France, Germany, Mexico, Spain and Italy, the regulator wants the business that answers the number on the paperwork, so Digital Construct Call Center can't buy those numbers under a bundle of its own. The business sends what the carrier asks for from the dashboard instead, and the worker buys its number once the carrier approves. [International numbers](../specs/international-numbers.md) has the research and the flow.
 
 1. Set `NUMBER_REGISTRATION_COUNTRIES` on the admin and the worker, such as `FR,DE,MX`. Open one country at a time.
 2. Route Spain and Italy to Telnyx with `TELEPHONY_NUMBERS`, such as `ES:telnyx,IT:telnyx,*:twilio`, because Twilio sells no numbers there that take calls.
@@ -474,7 +474,7 @@ The hourly `phoneNumber.reclaim` sweep also picks up a number a release left `re
 
 A Telnyx number reaches GPT-Live through an FQDN connection of its own, texts through a messaging profile, and falls back to a TeXML application. Telnyx's [GPT-Live configuration guide](https://developers.telnyx.com/docs/voice/sip-trunking/gpt-live-configuration-guide) covers the connection. To set it up:
 
-1. You don't create the SIP connection. The worker creates an FQDN connection for each Telnyx number when it buys or routes it, named `LobbyStack <number>` and tagged `lobbystack-number`: TLS, mandatory SRTP, Opus with PCMU and PCMA, and the FQDN `sip.api.openai.com` on port `5061`. With `TELNYX_OUTBOUND_VOICE_PROFILE_ID` set, the worker also switches the connection to IP authentication and attaches the profile, because Telnyx refuses a profile on a connection that expects credentials. Releasing the number deletes its connection.
+1. You don't create the SIP connection. The worker creates an FQDN connection for each Telnyx number when it buys or routes it, named `Digital Construct Call Center <number>` and tagged `callcenter-number`: TLS, mandatory SRTP, Opus with PCMU and PCMA, and the FQDN `sip.api.openai.com` on port `5061`. With `TELNYX_OUTBOUND_VOICE_PROFILE_ID` set, the worker also switches the connection to IP authentication and attaches the profile, because Telnyx refuses a profile on a connection that expects credentials. Releasing the number deletes its connection.
 2. Set your OpenAI project ID, with its `proj_` prefix, as `OPENAI_PROJECT_ID` on the worker. The worker sets it as each number's translated number, which puts the project in the SIP Request-URI.
 3. Create an outbound voice profile and set its ID as `TELNYX_OUTBOUND_VOICE_PROFILE_ID` on the worker. Create a TeXML application whose voice URL is `https://your_app_domain/api/webhooks/telnyx/voice?key=your_texml_secret` with `POST`, and give it the same profile. Without one, its `<Dial>` fails and the caller is cut off after a second. Set its ID as `TELNYX_TEXML_APPLICATION_ID` on the worker and the secret as `TELNYX_TEXML_WEBHOOK_SECRET` on the admin.
 4. Create a messaging profile whose webhook URL is `https://your_app_domain/api/webhooks/telnyx/sms`. Set its ID as `TELNYX_MESSAGING_PROFILE_ID` on the worker. Each text also carries its own status webhook, `/api/webhooks/telnyx/status`.

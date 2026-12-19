@@ -4,7 +4,7 @@ seoTitle: "Secrétariat téléphonique : rôle, fonctionnement, usages"
 description: "Un secrétariat téléphonique répond aux appels de votre entreprise quand vous ne pouvez pas, avec des humains, une IA ou les deux. Fonctionnement, types, pour qui et prix."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/what-is-a-phone-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "what-is-a-phone-answering-service"
 
 Un **secrétariat téléphonique** est un prestataire ou un logiciel qui répond aux appels de votre entreprise, en son nom, quand vous ne pouvez pas décrocher. Des réceptionnistes humains, une IA ou les deux accueillent l'appelant, répondent à ses questions, prennent des messages, fixent des rendez-vous et vous transfèrent les appels urgents. Vous renvoyez votre numéro vers le service et vous choisissez les appels qu'il reçoit : tous, le débordement ou ceux hors horaires. Les artisans, les cabinets et les petites entreprises y font appel quand ils sont en intervention, avec un client ou fermés.
 
-*Prix relevés le 7 décembre 2026 sur la page tarifaire de chaque fournisseur, en dollars américains hors taxes. Ce sont des fournisseurs nord-américains : en France, demandez des prix en euros à des secrétariats locaux et servez-vous de ce guide pour comparer les modes de facturation. LobbyStack propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. LobbyStack a rédigé ce guide et vend un réceptionniste IA : notre forfait apparaît comme un exemple parmi d'autres, signalé comme le nôtre.*
+*Prix relevés le 7 décembre 2026 sur la page tarifaire de chaque fournisseur, en dollars américains hors taxes. Ce sont des fournisseurs nord-américains : en France, demandez des prix en euros à des secrétariats locaux et servez-vous de ce guide pour comparer les modes de facturation. Digital Construct propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Digital Construct a rédigé ce guide et vend un réceptionniste IA : notre forfait apparaît comme un exemple parmi d'autres, signalé comme le nôtre.*
 
 ## Que fait un secrétariat téléphonique ?
 
@@ -81,11 +81,11 @@ Des réceptionnistes formés, dans une entreprise extérieure, répondent avec u
 
 Un logiciel d'IA vocale prend l'appel, parle avec l'appelant en langage courant et peut fixer un rendez-vous dans un agenda connecté. Il applique vos règles de la même façon à chaque appel et coûte une fraction du tarif à la minute d'un service humain (voir le tableau des prix plus bas). Il ne lit pas les émotions comme une personne formée. Les fournisseurs facturent à la minute, à l'appel ou par appelant unique.
 
-La [réponse téléphonique IA](/fr/solutions/ai-phone-answering/) de LobbyStack est la nôtre. Elle fixe les rendez-vous dans Google Calendar, Cal.com ou Calendly, envoie par SMS une confirmation et un rappel 24 heures avant le rendez-vous aux appelants des États-Unis, du Canada et de Porto Rico qui l'acceptent, et garde un enregistrement, une transcription et un résumé de chaque appel. LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI. Ses limites : elle ne réserve que dans Google Calendar, Cal.com ou Calendly, les transferts vont vers votre numéro de transfert ou un employé nommé, sans présentation de l'appelant, et l'IA ne répond pas aux SMS.
+La [réponse téléphonique IA](/fr/solutions/ai-phone-answering/) de Digital Construct est la nôtre. Elle fixe les rendez-vous dans Google Calendar, Cal.com ou Calendly, envoie par SMS une confirmation et un rappel 24 heures avant le rendez-vous aux appelants des États-Unis, du Canada et de Porto Rico qui l'acceptent, et garde un enregistrement, une transcription et un résumé de chaque appel. Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI. Ses limites : elle ne réserve que dans Google Calendar, Cal.com ou Calendly, les transferts vont vers votre numéro de transfert ou un employé nommé, sans présentation de l'appelant, et l'IA ne répond pas aux SMS.
 
 ### Secrétariat hybride
 
-L'IA répond d'abord, et des personnes prennent les appels qu'elle ne doit pas traiter. Parfois, ces personnes travaillent pour le fournisseur. Les [forfaits IA de Moneypenny](https://www.moneypenny.com/us/pricing/) font remonter les appels à ses réceptionnistes humains, et [Abby Connect](https://www.abby.com/pricing/) mêle réponse humaine et IA dans un même forfait, où une minute d'IA compte pour une demi-minute Abby. Ailleurs, ces personnes sont votre propre équipe, jointe par un transfert. LobbyStack fonctionne ainsi.
+L'IA répond d'abord, et des personnes prennent les appels qu'elle ne doit pas traiter. Parfois, ces personnes travaillent pour le fournisseur. Les [forfaits IA de Moneypenny](https://www.moneypenny.com/us/pricing/) font remonter les appels à ses réceptionnistes humains, et [Abby Connect](https://www.abby.com/pricing/) mêle réponse humaine et IA dans un même forfait, où une minute d'IA compte pour une demi-minute Abby. Ailleurs, ces personnes sont votre propre équipe, jointe par un transfert. Digital Construct fonctionne ainsi.
 
 ### Secrétariat hors horaires
 
@@ -99,7 +99,7 @@ Le service prend les appels que votre équipe ne décroche pas, après un certai
 
 ## Combien coûte un secrétariat téléphonique ?
 
-Chez les services nord-américains, un secrétariat téléphonique humain coûte environ 1 $ à 5 $ la minute, ou 2 $ à 10 $ l'appel sur les forfaits à l'appel, au 7 décembre 2026. Une IA coûte moins cher par appel : LobbyStack Starter (le nôtre) revient à 0,20 $ la minute, soit 0,60 $ pour un appel de 3 minutes. Le tableau chiffre un mois de 40 appels de 3 minutes, un exemple que nous avons choisi, sur le forfait le moins cher qui le couvre, hors frais de mise en service et de jours fériés.
+Chez les services nord-américains, un secrétariat téléphonique humain coûte environ 1 $ à 5 $ la minute, ou 2 $ à 10 $ l'appel sur les forfaits à l'appel, au 7 décembre 2026. Une IA coûte moins cher par appel : Digital Construct Starter (le nôtre) revient à 0,20 $ la minute, soit 0,60 $ pour un appel de 3 minutes. Le tableau chiffre un mois de 40 appels de 3 minutes, un exemple que nous avons choisi, sur le forfait le moins cher qui le couvre, hors frais de mise en service et de jours fériés.
 
 | Type et facturation | Exemple de forfait | 40 appels de 3 minutes |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Chez les services nord-américains, un secrétariat téléphonique humain coûte
 | Humain, à la minute | [Ruby](https://www.ruby.com/plans-and-pricing/) : 405 $ pour 100 minutes, puis 4,60 $ la minute ([centre d'aide](https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan)) | 497 $ |
 | Humain, à l'appel | [Smith.ai Virtual Front Desk](https://smith.ai/pricing/receptionists) : 300 $ pour 30 appels, puis 11,50 $ l'appel | 415 $ |
 | Hybride, à l'appel | [Moneypenny AI](https://www.moneypenny.com/us/pricing/) : 99 $ pour 50 appels, avec relais vers des réceptionnistes humains | 99 $ |
-| IA, à la minute | [LobbyStack](/fr/pricing/) Starter (le nôtre) : 30 $ pour 150 minutes, puis 0,20 $ la minute | 30 $ |
+| IA, à la minute | [Digital Construct](/fr/pricing/) Starter (le nôtre) : 30 $ pour 150 minutes, puis 0,20 $ la minute | 30 $ |
 
 L'arrondi, les frais de mise en service et les jours fériés modifient aussi la facture. Pour les tarifs et les frais de chaque fournisseur, lisez **[combien coûte une permanence téléphonique](/fr/blog/how-much-does-an-answering-service-cost/)**.
 
@@ -133,7 +133,7 @@ Demandez où arrivent les messages et en combien de temps, ce qu'entend l'appela
 
 ### 5. Testez avec vos propres appels
 
-Profitez d'un essai ou d'un forfait gratuit pour passer les appels qui vous inquiètent le plus : une urgence, une prise de rendez-vous et un appelant qui parle une autre langue. [PATLive](https://www.patlive.com/pricing/) et [Upfirst](https://upfirst.ai/pricing) proposent un essai gratuit de 14 jours. Le forfait Free de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pour des noms précis, voyez notre comparatif de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/).
+Profitez d'un essai ou d'un forfait gratuit pour passer les appels qui vous inquiètent le plus : une urgence, une prise de rendez-vous et un appelant qui parle une autre langue. [PATLive](https://www.patlive.com/pricing/) et [Upfirst](https://upfirst.ai/pricing) proposent un essai gratuit de 14 jours. Le forfait Free de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pour des noms précis, voyez notre comparatif de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/).
 
 ## Questions sur le secrétariat téléphonique
 
@@ -143,11 +143,11 @@ Oui. PATLive, Ruby, Smith.ai et d'autres services humains affichaient tous des f
 
 ### Existe-t-il un secrétariat téléphonique gratuit ?
 
-Rarement. Le forfait Free de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone qui répond gratuitement à de vrais appels pendant 14 jours, sans carte. Les forfaits IA payants commencent bas : la [réceptionniste IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) coûte 50 $ par mois pour 25 appels. Voyez [les options de réceptionniste IA gratuit](/fr/blog/free-ai-receptionist/).
+Rarement. Le forfait Free de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone qui répond gratuitement à de vrais appels pendant 14 jours, sans carte. Les forfaits IA payants commencent bas : la [réceptionniste IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) coûte 50 $ par mois pour 25 appels. Voyez [les options de réceptionniste IA gratuit](/fr/blog/free-ai-receptionist/).
 
 ### Puis-je garder mon numéro professionnel ?
 
-Oui. Vous renvoyez votre numéro actuel vers le service et vous choisissez une règle de renvoi chez votre opérateur : tous les appels, le débordement ou les appels hors horaires. Certains services reprennent aussi votre numéro par portabilité, et [PATLive](https://www.patlive.com/pricing/) le fait gratuitement, à l'entrée comme à la sortie. Avec LobbyStack, vous renvoyez votre numéro vers un numéro LobbyStack aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie ou en Nouvelle-Zélande.
+Oui. Vous renvoyez votre numéro actuel vers le service et vous choisissez une règle de renvoi chez votre opérateur : tous les appels, le débordement ou les appels hors horaires. Certains services reprennent aussi votre numéro par portabilité, et [PATLive](https://www.patlive.com/pricing/) le fait gratuitement, à l'entrée comme à la sortie. Avec Digital Construct, vous renvoyez votre numéro vers un numéro Digital Construct aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie ou en Nouvelle-Zélande.
 
 ### Quelle différence entre un secrétariat téléphonique et un centre d'appels ?
 
@@ -161,4 +161,4 @@ Presque. Les fournisseurs parlent de réceptionniste virtuelle pour un service h
 
 Choisissez l'appel que vous voudriez le moins voir mal tourner, comme une urgence ou un nouveau client un peu perdu. Passez-le à chaque service de votre liste avant de renvoyer votre numéro, et lisez ce que chacun vous envoie ensuite.
 
-Si une solution IA ou hybride vous convient, vous pouvez faire ce test sur LobbyStack dès aujourd'hui. Le forfait Free vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Quand les appels sonnent juste, le forfait Starter coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute, et vous permet de garder le numéro, avec la prise de rendez-vous dans Google Calendar, Cal.com ou Calendly et les transferts vers votre équipe. Aucun forfait ne comporte de frais de mise en service. [Essayez LobbyStack gratuitement](https://app.lobbystack.com/fr/signup) ou comparez les forfaits sur la [page des tarifs](/fr/pricing/).
+Si une solution IA ou hybride vous convient, vous pouvez faire ce test sur Digital Construct dès aujourd'hui. Le forfait Free vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Quand les appels sonnent juste, le forfait Starter coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute, et vous permet de garder le numéro, avec la prise de rendez-vous dans Google Calendar, Cal.com ou Calendly et les transferts vers votre équipe. Aucun forfait ne comporte de frais de mise en service. [Essayez Digital Construct gratuitement](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou comparez les forfaits sur la [page des tarifs](/fr/pricing/).

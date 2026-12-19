@@ -4,7 +4,7 @@ seoTitle: "Recepcionista telefónica con IA de código abierto: opciones"
 description: "Recepcionista telefónica con IA de código abierto: opciones para crear una básica, de un agente para Asterisk a una plataforma completa, revisadas en diciembre de 2026."
 pubDate: 2026-07-08T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/best-open-source-ai-phone-answering-services-hero.webp"
@@ -12,7 +12,7 @@ locale: "es"
 canonicalSlug: "best-open-source-ai-phone-answering-services"
 ---
 
-Sí, hay opciones de código abierto para crear una recepcionista telefónica con IA básica. AIReceptionist (AGPL-3.0) conecta una línea telefónica con la voz Realtime de OpenAI a través de LiveKit, AVA (MIT) agrega un agente de voz a Asterisk, y LobbyStack (MIT) suma reservas, transcripciones y paneles alrededor de la llamada. La mayoría de los negocios que buscan un **servicio de código abierto para contestar llamadas con IA** quieren perder menos llamadas, traspasos de reservas más limpios y un stack que puedan inspeccionar, alojar y modificar sin esperar la hoja de ruta de un proveedor.
+Sí, hay opciones de código abierto para crear una recepcionista telefónica con IA básica. AIReceptionist (AGPL-3.0) conecta una línea telefónica con la voz Realtime de OpenAI a través de LiveKit, AVA (MIT) agrega un agente de voz a Asterisk, y Digital Construct (MIT) suma reservas, transcripciones y paneles alrededor de la llamada. La mayoría de los negocios que buscan un **servicio de código abierto para contestar llamadas con IA** quieren perder menos llamadas, traspasos de reservas más limpios y un stack que puedan inspeccionar, alojar y modificar sin esperar la hoja de ruta de un proveedor.
 
 El lado de código abierto de este mercado se divide en dos bandos. Algunos proyectos le dan un agente de voz que usted conecta a Asterisk o LiveKit. Otros se acercan más a una recepcionista virtual de código abierto: transcripciones, paneles, reservas, notificaciones y reglas del negocio. Elegir el bando equivocado es el error habitual. Descarga un repositorio de voz, consigue una demo decente y luego se da cuenta de que aún le faltan calendarios, registros de llamadas, revisión por parte del equipo y lógica de escalado antes de que alguien le confíe una línea telefónica real.
 
@@ -36,19 +36,19 @@ Haga una prueba de llamada real con cada finalista: solicitud de reserva, pregun
 
 ## Las mejores opciones de código abierto, por caso de uso
 
-### LobbyStack: la mejor plataforma de recepción completa (en la nube o autoalojada)
+### Digital Construct: la mejor plataforma de recepción completa (en la nube o autoalojada)
 
-**GitHub:** [lobbystack/lobbystack](https://github.com/lobbystack/lobbystack)
+**GitHub:** [callcenter/callcenter](https://github.com/melkam59/callcenter)
 
 **Licencia:** MIT
 
 **Ideal para:** Negocios de servicios y agencias que quieren llamadas, reservas, transcripciones, paneles, facturación y autoalojamiento sin ensamblar diez repositorios
 
-[LobbyStack](https://lobbystack.com/) es la opción de esta lista más cercana a un producto completo de **recepcionista con IA**. Cubre llamadas entrantes, reserva y cambio de citas, transcripciones y resúmenes, contexto del negocio y preguntas frecuentes, SMS de reserva, alertas por correo y SMS, traspaso a una persona, paneles para el equipo, seguimiento del uso y despliegues para clientes. Puede usar la nube alojada, usarlo como [recepcionista con IA de código abierto](/solutions/open-source-ai-receptionist/) o [autoalojarlo con Docker](/solutions/self-hosted-ai-receptionist/).
+[Digital Construct](https://callcenter.srv1912542.hstgr.cloud/) es la opción de esta lista más cercana a un producto completo de **recepcionista con IA**. Cubre llamadas entrantes, reserva y cambio de citas, transcripciones y resúmenes, contexto del negocio y preguntas frecuentes, SMS de reserva, alertas por correo y SMS, traspaso a una persona, paneles para el equipo, seguimiento del uso y despliegues para clientes. Puede usar la nube alojada, usarlo como [recepcionista con IA de código abierto](/solutions/open-source-ai-receptionist/) o [autoalojarlo con Docker](/solutions/self-hosted-ai-receptionist/).
 
 La contrapartida es el alcance. Obtiene una capa operativa real alrededor de la llamada, pero sigue aportando sus propias cuentas de proveedores (Twilio, OpenAI, calendario, correo y servicios relacionados) y se encarga del despliegue si lo autoaloja. Ese es el costo honesto de evitar la dependencia de un SaaS sin renunciar a un producto completo.
 
-Elija LobbyStack cuando su problema sea "contestar llamadas y terminar el trabajo", no "demostrar la IA de voz en un laboratorio".
+Elija Digital Construct cuando su problema sea "contestar llamadas y terminar el trabajo", no "demostrar la IA de voz en un laboratorio".
 
 ### AVA (Asterisk AI voice agent): la mejor para quienes ya usan Asterisk / FreePBX
 
@@ -110,7 +110,7 @@ Elija Hearthline cuando sus llamadas sean propias de un oficio y quiera código 
 
 | Proyecto | Entrada telefónica | Estilo de voz | Profundidad del producto | Señal de madurez |
 | --- | --- | --- | --- | --- |
-| LobbyStack | Twilio / pasarela de voz | Stack de voz en tiempo real | Plataforma de recepción completa | Monorepo orientado a producción |
+| Digital Construct | Twilio / pasarela de voz | Stack de voz en tiempo real | Plataforma de recepción completa | Monorepo orientado a producción |
 | AVA | Asterisk / FreePBX | STT/LLM/TTS modular o en tiempo real | Agente de voz + interfaz de administración | Comunidad grande, versiones frecuentes |
 | Helix | Asterisk ARI | STT/LLM/TTS local | Funciones de recepción + panel | Licencia de pago desde noviembre de 2026 |
 | AIReceptionist | LiveKit + troncal SIP | OpenAI Realtime de voz a voz | Configuración del agente de voz | Código pequeño y enfocado |
@@ -130,7 +130,7 @@ Si está decidiendo entre crear, comprar o autoalojar, combine esta lista con [c
 ## Próximos pasos prácticos
 
 1. **Anote sus cinco tipos de llamada principales** (reserva, presupuesto, urgencia, cliente actual, spam) y el resultado que necesita cada uno.
-2. **Empiece por la telefonía.** Si usa Asterisk → AVA, o Helix con licencia de pago. Si usa Twilio/LiveKit → AIReceptionist o LobbyStack. Servicios del hogar → incluya Hearthline en la lista corta.
+2. **Empiece por la telefonía.** Si usa Asterisk → AVA, o Helix con licencia de pago. Si usa Twilio/LiveKit → AIReceptionist o Digital Construct. Servicios del hogar → incluya Hearthline en la lista corta.
 3. **Haga la prueba de las cinco llamadas** con cada finalista antes de desviar un número en producción.
 4. **Decida quién se encarga de la operación.** El autoalojamiento necesita a alguien que aplique parches, vigile el sistema y revise las llamadas fallidas cada semana.
 
@@ -138,12 +138,12 @@ Si está decidiendo entre crear, comprar o autoalojar, combine esta lista con [c
 
 El mejor **servicio de código abierto para contestar llamadas con IA** para usted es el que encaja con su sistema telefónico y termina la llamada como lo haría su equipo.
 
-- Necesita un producto de recepción completo que pueda autoalojar o usar en la nube → **LobbyStack**
+- Necesita un producto de recepción completo que pueda autoalojar o usar en la nube → **Digital Construct**
 - Necesita la máxima flexibilidad con Asterisk → **AVA**
 - Necesita voz local en Asterisk sin depender de IA en la nube → **AVA** con su cadena local, o **Helix** con licencia de pago
 - Necesita un agente de voz Realtime ligero sobre LiveKit → **AIReceptionist**
 - Necesita una recepción para servicios del hogar → **Hearthline**
 
-Si quiere inspeccionar un stack completo antes de desviar su línea principal, empiece por el [repositorio de LobbyStack en GitHub](https://github.com/lobbystack/lobbystack) o por la [visión general del stack de recepcionista con IA de código abierto](/es/blog/open-source-ai-receptionist-stack/).
+Si quiere inspeccionar un stack completo antes de desviar su línea principal, empiece por el [repositorio de Digital Construct en GitHub](https://github.com/melkam59/callcenter) o por la [visión general del stack de recepcionista con IA de código abierto](/es/blog/open-source-ai-receptionist-stack/).
 
 Si también valora una plataforma alojada para desarrolladores, lea nuestra [comparativa de la alternativa a Vapi](/es/blog/vapi-alternative/).

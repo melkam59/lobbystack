@@ -20,7 +20,7 @@ import {
   shutdownTelemetry,
   withExtractedTraceContext,
   withSpan,
-} from "@lobbystack/telemetry/node";
+} from "@callcenter/telemetry/node";
 
 type CapturedRequest = {
   authorization?: string;
@@ -59,14 +59,14 @@ async function readRequestBody(request: IncomingMessage): Promise<Buffer> {
 async function emitDestination(traceparent: string): Promise<void> {
   if (!configuredEndpoint) throw new Error("Telemetry certification endpoint is required.");
   process.env.OTEL_EXPORTER_OTLP_HEADERS = `Authorization=${authorization}`;
-  await initializeTelemetry({ serviceName: "lobbystack-telemetry-destination", endpoint: configuredEndpoint });
+  await initializeTelemetry({ serviceName: "callcenter-telemetry-destination", endpoint: configuredEndpoint });
   await withExtractedTraceContext({ traceparent }, async () => {
     await withSpan("telemetry.certification.destination", {}, async (span) => {
       setSpanAttributes(span, {
         "certification.correlation_id": marker,
         "customer.email": email,
         "customer.phone": phone,
-        "lobbystack.prompt": marker,
+        "callcenter.prompt": marker,
       });
       getMeter("telemetry-certification").createCounter("telemetry.certification.count").add(1, redactOtelAttributes({
         "certification.correlation_id": marker,
@@ -88,7 +88,7 @@ async function emitDestination(traceparent: string): Promise<void> {
 async function emitOutage(): Promise<void> {
   if (!configuredEndpoint) throw new Error("Telemetry certification endpoint is required.");
   process.env.OTEL_EXPORTER_OTLP_HEADERS = `Authorization=${authorization}`;
-  await initializeTelemetry({ serviceName: "lobbystack-telemetry-outage", endpoint: configuredEndpoint });
+  await initializeTelemetry({ serviceName: "callcenter-telemetry-outage", endpoint: configuredEndpoint });
   await withSpan("telemetry.certification.exporter-outage", {}, async () => undefined);
   // The parent times the shutdown from this line, not from spawn, so a slow
   // tsx start on a busy runner doesn't count against it.
@@ -109,7 +109,7 @@ async function runChild(root: string, traceparent: string, endpoint: string): Pr
           ...process.env,
           OTEL_CERTIFICATION_ENDPOINT: endpoint,
           OTEL_EXPORTER_OTLP_HEADERS: `Authorization=${authorization}`,
-          OTEL_SERVICE_NAME: "lobbystack-telemetry-destination",
+          OTEL_SERVICE_NAME: "callcenter-telemetry-destination",
           TELEMETRY_CERTIFICATION_MARKER: marker,
         },
         stdio: ["ignore", "pipe", "pipe"],
@@ -134,7 +134,7 @@ async function runOutageChild(root: string, endpoint: string): Promise<void> {
           ...process.env,
           OTEL_CERTIFICATION_ENDPOINT: endpoint,
           OTEL_EXPORTER_OTLP_HEADERS: `Authorization=${authorization}`,
-          OTEL_SERVICE_NAME: "lobbystack-telemetry-outage",
+          OTEL_SERVICE_NAME: "callcenter-telemetry-outage",
           TELEMETRY_CERTIFICATION_MARKER: marker,
         },
         stdio: ["ignore", "pipe", "pipe"],
@@ -242,7 +242,7 @@ async function runCertification(): Promise<void> {
     registerStorageHttpEndpoint(storageOrigin);
 
     process.env.OTEL_EXPORTER_OTLP_HEADERS = `Authorization=${authorization}`;
-    await initializeTelemetry({ serviceName: "lobbystack-telemetry-source", endpoint });
+    await initializeTelemetry({ serviceName: "callcenter-telemetry-source", endpoint });
     let traceId = "";
     await withSpan("telemetry.certification.source", {}, async (span) => {
       traceId = span.spanContext().traceId;
@@ -252,7 +252,7 @@ async function runCertification(): Promise<void> {
         "customer.phone": phone,
         "db.statement": `select '${email}'`,
         "http.request.body": marker,
-        "lobbystack.transcript": marker,
+        "callcenter.transcript": marker,
         "storage.object_key": `business/uploads/${storageMarker}`,
         "storage.file_name": storageMarker,
         "storage.operation": "create_upload",
@@ -264,7 +264,7 @@ async function runCertification(): Promise<void> {
       const instrumentedResponse = await fetch(`${endpoint}/telemetry-auto-http-certification?token=${autoHttpMarker}`);
       if (!instrumentedResponse.ok) throw new Error("Automatic HTTP telemetry request failed.");
 
-      const ragMeter = getMeter("lobbystack-rag-certification");
+      const ragMeter = getMeter("callcenter-rag-certification");
       for (const metric of [
         "rag.extraction.duration_ms",
         "rag.ocr.duration_ms",
@@ -297,8 +297,8 @@ async function runCertification(): Promise<void> {
       "telemetry.certification.destination",
       "telemetry.certification.count",
       "telemetry certification destination",
-      "lobbystack-telemetry-source",
-      "lobbystack-telemetry-destination",
+      "callcenter-telemetry-source",
+      "callcenter-telemetry-destination",
       "rag.extraction.duration_ms",
       "rag.embedding.failures",
       "storage.operation",

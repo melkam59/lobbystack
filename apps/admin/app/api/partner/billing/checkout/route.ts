@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { createPartnerTierCheckout, getPartnerTierCheckout } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { createPartnerTierCheckout, getPartnerTierCheckout } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { configuredAppOrigins } from "@/lib/app-origins";
 import { partnerRoute } from "@/lib/partner-request";

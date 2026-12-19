@@ -1,8 +1,8 @@
 import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
 
-import { businesses, calls, contacts, conversations, conversationSessions, defaultAgentIdOf, enqueueOutbox, messages, transcripts, widgetVisitors, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { isTextChatChannel } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { businesses, calls, contacts, conversations, conversationSessions, defaultAgentIdOf, enqueueOutbox, messages, transcripts, widgetVisitors, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { isTextChatChannel } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { requireBusinessMembership } from "../authz";
 import { contentExpiryForPlan, isContentRetentionEnabled, resolveBusinessBillingPlan } from "./contentRetentionPolicy";

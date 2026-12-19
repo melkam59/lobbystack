@@ -4,7 +4,7 @@ seoTitle: "Virtuelni recepcioner, AI ili čovek: cene u 2026."
 description: "AI ili čovek na recepciji? Uporedite AI recepcionera, virtuelnog recepcionera uživo i zaposlenog po ceni, radnom vremenu i pozivima, uz cene iz novembra 2026."
 pubDate: 2026-07-30T09:50:00-04:00
 updatedDate: 2026-11-24T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/ai-receptionist-vs-virtual-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-receptionist-vs-virtual-receptionist"
 
 **AI recepcioner** košta manje od recepcionera uživo, javlja se u bilo koje doba i prima više poziva odjednom. **Recepcioner uživo** bolje izlazi na kraj sa uznemirenim pozivaocima i neobičnim zahtevima, bilo da radi na daljinu kao virtuelni recepcioner ili na Vašoj recepciji. U novembru 2026. AI je koštao oko $0.19 do $0.50 po minutu, virtuelni recepcioner uživo oko $1 do $5, a zaposleni sa punim radnim vremenom oko $4,610 mesečno sa beneficijama.
 
-*Cene smo proverili 24. novembra 2026. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera, pa u nastavku navodimo i svoj paket i označavamo ga kao naš.*
+*Cene smo proverili 24. novembra 2026. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera, pa u nastavku navodimo i svoj paket i označavamo ga kao naš.*
 
 Krenite od poziva koje dobijate. Rutinskim zakazivanjima i čestim pitanjima više odgovaraju brzina i stalna pravila, a osetljivim ili neobičnim pozivima osoba na vezi. Posao možete i da podelite: AI preuzima pozive koje Vaš tim ne stigne da primi i pozive posle radnog vremena, a osoba ostale.
 
@@ -61,7 +61,7 @@ Za svakog dobavljača uzeli smo najjeftiniji način da pokrije 120 minuta, sam p
 ### AI recepcioneri
 
 - [AI-Receptionist.com](https://ai-receptionist.com/pricing): $14 za 75 minuta + 45 Booster Pack minuta po $0.25 = $25.25
-- LobbyStack Starter (naš): $30 za 150 minuta
+- Digital Construct Starter (naš): $30 za 150 minuta
 - [Upfirst](https://upfirst.ai/pricing), koji naplaćuje po pozivu: $24.95 za 30 poziva + 10 × $1.50 = $39.95
 - [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing): $29 za 75 telefonskih minuta + 45 × $0.40 = $47
 - [Goodcall](https://www.goodcall.com/pricing): $79 za najviše 100 različitih pozivalaca
@@ -80,11 +80,11 @@ Jedan zaposleni pokriva i samo jednu liniju tokom jedne smene. Pozivi u vreme pa
 
 Paketi sa naplatom po pozivu ne zavise od trajanja poziva, a paketi po minutu zavise. Kratkim pozivima više odgovara naplata po minutu, a dugom prijemu podataka naplata po pozivu. Cenovnik svake usluge uživo naći ćete u tekstu [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
-Dve usluge sa istom cenom po minutu mogu i da naplate različit iznos za isti poziv. SAS naplaćuje po sekundi. [PATLive](https://www.patlive.com/faq/) prvi minut naplaćuje ceo, a zatim u koracima od 6 sekundi. LobbyStack računa vreme razgovora u sekundama i ne zaokružuje ga naviše, a pozive kraće od 10 sekundi i pozive koje recepcioner završi kao spam ne računa. Pre potpisivanja pitajte svaku drugu uslugu za korak naplate.
+Dve usluge sa istom cenom po minutu mogu i da naplate različit iznos za isti poziv. SAS naplaćuje po sekundi. [PATLive](https://www.patlive.com/faq/) prvi minut naplaćuje ceo, a zatim u koracima od 6 sekundi. Digital Construct računa vreme razgovora u sekundama i ne zaokružuje ga naviše, a pozive kraće od 10 sekundi i pozive koje recepcioner završi kao spam ne računa. Pre potpisivanja pitajte svaku drugu uslugu za korak naplate.
 
 ### Naknade za aktivaciju i drugi troškovi
 
-Ruby, SAS, Smith.ai i Abby Connect navode da nemaju naknadu za aktivaciju, a LobbyStack je nema ni na jednom paketu. Pitajte i za dodatke po pozivu, kao što je $1.50 koje Smith.ai Virtual Front Desk dodaje za svako zakazivanje.
+Ruby, SAS, Smith.ai i Abby Connect navode da nemaju naknadu za aktivaciju, a Digital Construct je nema ni na jednom paketu. Pitajte i za dodatke po pozivu, kao što je $1.50 koje Smith.ai Virtual Front Desk dodaje za svako zakazivanje.
 
 ## Koje pozive prepustiti AI, a koje osobi?
 
@@ -125,7 +125,7 @@ Za rutinski telefonski posao, da. AI recepcioner može da se javlja, zakazuje, p
 
 ### Hibridni model često najbolje odgovara
 
-U hibridnom modelu AI se javlja prvi, a ljudi preuzimaju pozive koje AI ne treba da vodi. [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) iza svog AI stavlja recepcionere uživo iz iste firme. Abby Connect prodaje ljudsko i AI javljanje u istom paketu, u kome AI minut troši pola Abby minuta. Uz LobbyStack te ljude čini Vaš tim: recepcioner im preusmerava pozive ili pre javljanja zvoni na telefon nekog iz tima.
+U hibridnom modelu AI se javlja prvi, a ljudi preuzimaju pozive koje AI ne treba da vodi. [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) iza svog AI stavlja recepcionere uživo iz iste firme. Abby Connect prodaje ljudsko i AI javljanje u istom paketu, u kome AI minut troši pola Abby minuta. Uz Digital Construct te ljude čini Vaš tim: recepcioner im preusmerava pozive ili pre javljanja zvoni na telefon nekog iz tima.
 
 Firma za kućne usluge može da prepusti AI prijem zahteva i zakazivanje van radnog vremena, da hitne slučajeve preusmeri dežurnom tehničaru i da za žalbe uzme poruku. Advokatska kancelarija može da prepusti AI zakazivanje konsultacija, dok recepcioner uživo vodi emotivno teške razgovore sa novim klijentima. Stomatološka ordinacija može da koristi [AI telefonsku službu za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/) za rutinsko zakazivanje, a klinička pitanja da šalje osoblju. Kancelarija sa recepcionerom može AI da prepusti samo pozive koje recepcioner ne stigne da primi i pozive posle radnog vremena, da bi se osoba na recepciji posvetila ljudima ispred sebe.
 
@@ -160,13 +160,13 @@ Postoje četiri vrste virtuelnog recepcionera: osoba u službi za odgovaranje na
 | Vrsta | Ko ili šta se javlja | Šta obavlja | Naplata | Primeri |
 | --- | --- | --- | --- | --- |
 | Virtuelni recepcioner uživo | Obučeni ljudi u službi za odgovaranje na pozive | Pozive koji traže procenu, poruke, preusmeravanja, zakazivanje uz pristup kalendaru | Po minutu ili po pozivu | Ruby, PATLive, Smith.ai Virtual Front Desk |
-| AI recepcioner | Softver zasnovan na glasovnom modelu | Pitanja, prijem podataka, poruke, zakazivanje, preusmeravanja | Po minutu, po pozivu ili po jedinstvenom pozivaocu | Goodcall, LobbyStack (naš), Rosie, Upfirst |
+| AI recepcioner | Softver zasnovan na glasovnom modelu | Pitanja, prijem podataka, poruke, zakazivanje, preusmeravanja | Po minutu, po pozivu ili po jedinstvenom pozivaocu | Goodcall, Digital Construct (naš), Rosie, Upfirst |
 | Automatski operater ili IVR | Snimljeni meni „pritisnite 1“ | Samo usmeravanje | Često dodatak koji se naplaćuje po minutu | IVR kod Specialty Answering Service |
-| Hibrid | Prvo AI, zatim ljudi | AI rutinske pozive, ljudi ostale | Kombinacija ta dva modela | Smith.ai AI Receptionist, Abby Connect, LobbyStack sa preusmeravanjem na Vaš tim |
+| Hibrid | Prvo AI, zatim ljudi | AI rutinske pozive, ljudi ostale | Kombinacija ta dva modela | Smith.ai AI Receptionist, Abby Connect, Digital Construct sa preusmeravanjem na Vaš tim |
 
 **Virtuelni recepcioner uživo.** Obučena osoba u firmi kao što su Ruby, PATLive ili Smith.ai prati skriptu koju joj date i sama procenjuje šta da radi kada razgovor skrene sa nje. Ruby i PATLive naplaćuju po minutu, a Smith.ai Virtual Front Desk po pozivu. Ruby se javlja na engleskom i španskom 24/7, a PATLive nudi dvojezične recepcionere bez doplate. Njegove pakete i cene dodatnih minuta navodimo u vodiču [Ruby cene i AI alternativa](/sr/blog/ruby-receptionists-alternative/).
 
-**AI recepcioner.** Softver se javlja na telefon i razgovara sa pozivaocima svakodnevnim jezikom. Neki dobavljači ga zovu AI virtuelni recepcioner. Odgovara na osnovu Vaše baze znanja i upisuje termine u povezani kalendar. Dobavljači naplaćuju po minutu (LobbyStack, Rosie), po pozivu (Upfirst) ili po jedinstvenom pozivaocu mesečno (Goodcall), pa ih uporedite prema svojim pozivima.
+**AI recepcioner.** Softver se javlja na telefon i razgovara sa pozivaocima svakodnevnim jezikom. Neki dobavljači ga zovu AI virtuelni recepcioner. Odgovara na osnovu Vaše baze znanja i upisuje termine u povezani kalendar. Dobavljači naplaćuju po minutu (Digital Construct, Rosie), po pozivu (Upfirst) ili po jedinstvenom pozivaocu mesečno (Goodcall), pa ih uporedite prema svojim pozivima.
 
 **Automatski operater ili IVR.** IVR (interaktivni glasovni odgovor) meni pušta snimak: pritisnite 1 za prodaju, 2 za servis. Usmerava pozive, ali ne može da vodi razgovor niti da zakaže termin. SAS naplaćuje [IVR $0.15 po minutu](https://www.specialtyansweringservice.net/pricing/). Naš vodič o [automatskom odgovaranju na pozive](/sr/blog/automated-answering-service/) poredi telefonske menije i AI javljanje.
 
@@ -174,7 +174,7 @@ Postoje četiri vrste virtuelnog recepcionera: osoba u službi za odgovaranje na
 
 Da, mnogi mogu. [Ruby](https://www.ruby.com/plans-and-pricing/) se javlja 24/7, uključujući noći, vikende i praznike, bez doplate za te sate. [Abby Connect](https://www.abby.com/pricing/) nudi opciju 24/7 bez doplate za vikend. AI recepcioner se javlja u bilo koje doba dok usluga radi. Usluge pokrivaju različite sate, pa pre potpisivanja tražite radno vreme u pisanom obliku. Neke usluge naplaćuju i praznike, kao AnswerNet koji na većini paketa naplaćuje [$10 po prazniku](https://answeringservicesus.com/pricing/).
 
-Uz LobbyStack Vi birate koji pozivi stižu do recepcionera, preko pravila prosleđivanja kod svog operatera: pozivi koje Vaš tim ne stigne da primi, pozivi posle radnog vremena ili svi pozivi. Recepcioner prima 10 poziva istovremeno na Starter paketu, bez ograničenja na Pro. Pogledajte kako [javljanje na pozive van radnog vremena](/sr/solutions/after-hours-answering-service/) radi uz LobbyStack.
+Uz Digital Construct Vi birate koji pozivi stižu do recepcionera, preko pravila prosleđivanja kod svog operatera: pozivi koje Vaš tim ne stigne da primi, pozivi posle radnog vremena ili svi pozivi. Recepcioner prima 10 poziva istovremeno na Starter paketu, bez ograničenja na Pro. Pogledajte kako [javljanje na pozive van radnog vremena](/sr/solutions/after-hours-answering-service/) radi uz Digital Construct.
 
 ## Da li se virtuelni recepcioner isplati?
 
@@ -233,15 +233,15 @@ Konkretne preporuke naći ćete na našem spisku [najboljih usluga odgovaranja n
 
 Više o testiranju piše u našem vodiču [kako da izaberete AI recepcionera](/sr/blog/how-to-choose-an-ai-receptionist/).
 
-## Gde se LobbyStack uklapa
+## Gde se Digital Construct uklapa
 
-LobbyStack je AI recepcioner za male firme. Zakazuje termine u Google Calendar, Cal.com ili Calendly na osnovu Vašeg radnog vremena, usluga i osoblja, a zatim na brojeve iz SAD, Kanade i Portorika šalje SMS potvrdu i podsetnik 24 sata pre termina. Pozive preusmerava po pravilima koja odredite, na podrazumevani broj za preusmeravanje ili na zaposlenog kojeg pozivalac traži. Bez broja za preusmeravanje uzima podatke pozivaoca, da bi ga Vaš tim pozvao. Kontrolna tabla čuva snimak, transkript i rezime od jednog reda za svaki poziv.
+Digital Construct je AI recepcioner za male firme. Zakazuje termine u Google Calendar, Cal.com ili Calendly na osnovu Vašeg radnog vremena, usluga i osoblja, a zatim na brojeve iz SAD, Kanade i Portorika šalje SMS potvrdu i podsetnik 24 sata pre termina. Pozive preusmerava po pravilima koja odredite, na podrazumevani broj za preusmeravanje ili na zaposlenog kojeg pozivalac traži. Bez broja za preusmeravanje uzima podatke pozivaoca, da bi ga Vaš tim pozvao. Kontrolna tabla čuva snimak, transkript i rezime od jednog reda za svaki poziv.
 
 Na plaćenim paketima opcija **Osoblje se javlja prvo** zvoni na jedan telefon Vašeg tima pre nego što se javi recepcioner. Ko se javi, pritisne 1 i preuzima poziv, a ako to niko ne uradi, javlja se recepcioner. Svako zvonjenje troši jedan pokušaj preusmeravanja, a pozivi koje Vaš tim primi ne troše minute razgovora.
 
 Svaki poziv počinje na podrazumevanom jeziku Vaše firme, a recepcioner prelazi na drugi jezik kada pozivalac govori njime, među 70+ jezika na OpenAI GPT-Live modelu.
 
-Paket [Starter](/sr/pricing/) košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, bez naknade za aktivaciju. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kod je [pod MIT licencom na GitHubu](https://github.com/lobbystack/lobbystack), a možete i da ga [sami hostujete](https://docs.lobbystack.com/self-hosting/overview) uz sopstvene OpenAI i Twilio naloge.
+Paket [Starter](/sr/pricing/) košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, bez naknade za aktivaciju. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kod je [pod MIT licencom na GitHubu](https://github.com/melkam59/callcenter), a možete i da ga [sami hostujete](https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview) uz sopstvene OpenAI i Twilio naloge.
 
 Upoznajte ograničenja pre nego što se prijavite:
 
@@ -272,10 +272,10 @@ Nije. Virtuelni asistent radi na daljinu i obavlja širi administrativni posao, 
 
 ### Da li je virtuelni recepcioner pouzdana usluga?
 
-Da. Virtuelni recepcioneri su ustaljena vrsta usluge, pa konkretnu firmu procenite po objavljenim cenama, uslovima ugovora i probnom periodu. [SAS](https://www.specialtyansweringservice.net/pricing/) i [PATLive](https://www.patlive.com/pricing/) nude besplatan probni period od 14 dana, [Abby Connect](https://www.abby.com/pricing/) nudi besplatan probni period na svakom paketu, a LobbyStack paket Free uključuje broj telefona na 14 dana.
+Da. Virtuelni recepcioneri su ustaljena vrsta usluge, pa konkretnu firmu procenite po objavljenim cenama, uslovima ugovora i probnom periodu. [SAS](https://www.specialtyansweringservice.net/pricing/) i [PATLive](https://www.patlive.com/pricing/) nude besplatan probni period od 14 dana, [Abby Connect](https://www.abby.com/pricing/) nudi besplatan probni period na svakom paketu, a Digital Construct paket Free uključuje broj telefona na 14 dana.
 
 ## Zaključak
 
 Izaberite recepcionera uživo kada Vaši pozivi zavise od empatije, improvizacije ili osobe na svakoj liniji. Virtuelni recepcioner pokriva samo telefon, a zaposleni pokriva i recepciju. Izaberite AI recepcionera kada je broj poziva predvidljiv, brzina je važna i posao prati jasna pravila.
 
-Ako niste sigurni, prvo testirajte hibrid. Prepustite AI pozive koje Vaš tim ne stigne da primi ili pozive posle radnog vremena, čitajte transkripte nekoliko nedelja, a zatim mu dajte više poziva. [Isprobajte LobbyStack besplatno](https://app.lobbystack.com/sr/signup) uz 30 minuta razgovora mesečno i broj telefona na 14 dana, bez kartice.
+Ako niste sigurni, prvo testirajte hibrid. Prepustite AI pozive koje Vaš tim ne stigne da primi ili pozive posle radnog vremena, čitajte transkripte nekoliko nedelja, a zatim mu dajte više poziva. [Isprobajte Digital Construct besplatno](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) uz 30 minuta razgovora mesečno i broj telefona na 14 dana, bez kartice.

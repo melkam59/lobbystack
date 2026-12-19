@@ -25,4 +25,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_phone_by_carrier_connection(text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_phone_by_carrier_connection(text, text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_phone_by_carrier_connection(text, text) TO callcenter_app, callcenter_worker;

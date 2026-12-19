@@ -86,13 +86,13 @@ CREATE POLICY partner_checkout_requests_update ON public.partner_checkout_reques
   USING (app.current_actor_type() IN ('system', 'worker'))
   WITH CHECK (app.current_actor_type() IN ('system', 'worker'));
 
-GRANT SELECT ON public.partner_billing_accounts TO lobbystack_app, lobbystack_readonly;
-GRANT SELECT, INSERT, UPDATE ON public.partner_billing_accounts TO lobbystack_worker;
-GRANT SELECT, INSERT ON public.partner_checkout_requests TO lobbystack_app;
-GRANT SELECT ON public.partner_checkout_requests TO lobbystack_worker, lobbystack_readonly;
+GRANT SELECT ON public.partner_billing_accounts TO callcenter_app, callcenter_readonly;
+GRANT SELECT, INSERT, UPDATE ON public.partner_billing_accounts TO callcenter_worker;
+GRANT SELECT, INSERT ON public.partner_checkout_requests TO callcenter_app;
+GRANT SELECT ON public.partner_checkout_requests TO callcenter_worker, callcenter_readonly;
 -- The app only supersedes a checkout; the worker claims it, fills in Polar's page and records failures.
-GRANT UPDATE (status, updated_at) ON public.partner_checkout_requests TO lobbystack_app;
-GRANT UPDATE (status, checkout_id, checkout_url, error, updated_at) ON public.partner_checkout_requests TO lobbystack_worker;
+GRANT UPDATE (status, updated_at) ON public.partner_checkout_requests TO callcenter_app;
+GRANT UPDATE (status, checkout_id, checkout_url, error, updated_at) ON public.partner_checkout_requests TO callcenter_worker;
 
 -- Polar's events that belong to a partner, not a business. The webhook route
 -- stores them as the system actor; the worker reconciles them with no
@@ -114,6 +114,6 @@ $$;
 
 DROP POLICY IF EXISTS provider_events_partner_worker ON public.provider_events;
 CREATE POLICY provider_events_partner_worker ON public.provider_events
-  TO lobbystack_worker
+  TO callcenter_worker
   USING (app.current_actor_type() = 'worker' AND business_id IS NULL AND partner_id IS NOT NULL)
   WITH CHECK (app.current_actor_type() = 'worker' AND business_id IS NULL AND partner_id IS NOT NULL);

@@ -9,7 +9,7 @@ function publicDir(translation: string): string {
   const root = mkdtempSync(join(tmpdir(), "asset-version-"));
   mkdirSync(join(root, "locales/en"), { recursive: true });
   writeFileSync(join(root, "locales/en/affiliate.json"), translation);
-  writeFileSync(join(root, "lobbystack-logo.svg"), "<svg />");
+  writeFileSync(join(root, "callcenter-logo.svg"), "<svg />");
   return root;
 }
 

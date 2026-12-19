@@ -56,7 +56,7 @@ it("confirms membership before consuming quota and creating OAuth state", async 
 
 it("signs a partner's host into the state, so Google's callback comes back to it", async () => {
   const partnerOrigin = "https://app.acme.example";
-  const response = await GET(new Request(`${partnerOrigin}/api/calendar/google/start?businessId=business-1`, { headers: { "x-lobbystack-brand": "partner:3c2b1a09-8f7e-4d6c-9b5a-4f3e2d1c0b9a", "x-lobbystack-brand-origin": partnerOrigin } }));
+  const response = await GET(new Request(`${partnerOrigin}/api/calendar/google/start?businessId=business-1`, { headers: { "x-callcenter-brand": "partner:3c2b1a09-8f7e-4d6c-9b5a-4f3e2d1c0b9a", "x-callcenter-brand-origin": partnerOrigin } }));
   expect(response.status).toBe(200);
   expect(mocks.state).toHaveBeenCalledWith({ userId: "user-1", businessId: "business-1", origin: partnerOrigin });
 });

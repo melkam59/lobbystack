@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { recordCheckInAnswer } from "@lobbystack/domain";
+import { recordCheckInAnswer } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 

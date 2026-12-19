@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { appointments, businesses, businessHours, calendarConnections, closures, contacts, notifications, services, staff, staffServiceAssignments } from "@lobbystack/db";
+import { appointments, businesses, businessHours, calendarConnections, closures, contacts, notifications, services, staff, staffServiceAssignments } from "@callcenter/db";
 
 const mocks = vi.hoisted(() => ({
   withBusinessTransaction: vi.fn(),
@@ -10,8 +10,8 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("./teamActivity", async (original) => ({ ...(await original<typeof import("./teamActivity")>()), notifyTeamInTransaction: mocks.notifyTeam }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
   enqueueOutbox: mocks.enqueueOutbox,
 }));

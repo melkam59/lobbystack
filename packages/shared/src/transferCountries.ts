@@ -25,7 +25,7 @@ export function isUsCanadaOrPuertoRicoPhone(phone: string): boolean {
  * Whether this E.164 number's calling code is one calls can transfer to. It
  * passes +44, +61 and +39 numbers in Jersey, Guernsey, the Isle of Man,
  * Australia's island territories and Vatican City, and premium-rate numbers;
- * the server checks with transferPhoneRefusal in @lobbystack/providers, which
+ * the server checks with transferPhoneRefusal in @callcenter/providers, which
  * parses the number.
  */
 export function isTransferPhone(phone: string): boolean {

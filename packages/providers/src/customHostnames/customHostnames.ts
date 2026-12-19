@@ -1,6 +1,6 @@
 import { lookup, resolveTxt } from "node:dns/promises";
 
-import { partnerFeatures, type CustomDomainDnsRecord } from "@lobbystack/shared";
+import { partnerFeatures, type CustomDomainDnsRecord } from "@callcenter/shared";
 
 // Partners' own domains, such as app.acmeagency.com, get a certificate from
 // whatever ends TLS in front of the admin. On the cloud that's Cloudflare for

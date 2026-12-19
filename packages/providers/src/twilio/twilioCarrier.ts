@@ -1,4 +1,4 @@
-import { permanentSmsErrorCode } from "@lobbystack/shared";
+import { permanentSmsErrorCode } from "@callcenter/shared";
 
 import { alertSmsFrom, appBaseUrl, sipAddress } from "../telephony/config";
 import { CarrierSettingMissingError, guardNumberMissing } from "../telephony/numberMissing";

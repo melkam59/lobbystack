@@ -1,10 +1,10 @@
-import { createEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
-import { createKnowledgeReranker } from "@lobbystack/providers/ai/knowledgeReranker";
-import { configuredStorageProvider } from "@lobbystack/providers/storage/provider";
-import { carrierConfigured, countryRegistration, numberCarriersConfigured, telephonyRoutes, type TelephonyRoutes } from "@lobbystack/providers/telephony/config";
-import { CARRIER_IDS, type CarrierId } from "@lobbystack/providers/telephony/types";
-import { parseDeploymentMode, partnerFeatures } from "@lobbystack/shared";
-import { emitInfoLog, emitWarnLog, telemetryRelease } from "@lobbystack/telemetry/node";
+import { createEmbeddingProvider } from "@callcenter/providers/ai/embeddingProvider";
+import { createKnowledgeReranker } from "@callcenter/providers/ai/knowledgeReranker";
+import { configuredStorageProvider } from "@callcenter/providers/storage/provider";
+import { carrierConfigured, countryRegistration, numberCarriersConfigured, telephonyRoutes, type TelephonyRoutes } from "@callcenter/providers/telephony/config";
+import { CARRIER_IDS, type CarrierId } from "@callcenter/providers/telephony/types";
+import { parseDeploymentMode, partnerFeatures } from "@callcenter/shared";
+import { emitInfoLog, emitWarnLog, telemetryRelease } from "@callcenter/telemetry/node";
 
 import { listedNumberRegistrationCountries } from "./numberRegistrationCountries";
 import { numberTrialMarkSecretWarning } from "./numberTrialMarks";
@@ -242,7 +242,7 @@ export function startupConfigAttributes(record: StartupConfigSummary | StartupCo
  * records have an exporter.
  */
 export function logStartupConfig(service: StartupService, env: Env = process.env): void {
-  const loggerName = `lobbystack-${service}`;
+  const loggerName = `callcenter-${service}`;
   try {
     const { summary, warning } = startupConfig(service, { version: telemetryRelease(env), env });
     console.info(JSON.stringify(summary));

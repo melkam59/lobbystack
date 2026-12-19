@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 
-import { agents, businesses, createDatabaseClient, outboxMessages, staff } from "@lobbystack/db";
+import { agents, businesses, createDatabaseClient, outboxMessages, staff } from "@callcenter/db";
 
 import agent from "../public/locales/en/agent.json" with { type: "json" };
 import onboarding from "../public/locales/en/onboarding.json" with { type: "json" };
@@ -15,7 +15,7 @@ const prefix = "business-timezone";
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 // Removes only this test's user and business, so copies running in parallel keep theirs.
@@ -39,7 +39,7 @@ test("the owner's browser zone becomes the business timezone, and Business detai
       staff: (await database.db.select({ timezone: staff.timezone }).from(staff).where(eq(staff.businessId, businessId))).map((row) => row.timezone),
     });
 
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

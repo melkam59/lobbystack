@@ -8,7 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { PARTNER_PACKAGE_ALLOWANCE_MAX, PARTNER_PACKAGE_NAME_MAX_LENGTH, formatPriceAmount, intlLocale, type PartnerRole, type PartnerStripeStatus } from "@lobbystack/shared";
+import { PARTNER_PACKAGE_ALLOWANCE_MAX, PARTNER_PACKAGE_NAME_MAX_LENGTH, formatPriceAmount, intlLocale, type PartnerRole, type PartnerStripeStatus } from "@callcenter/shared";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
 import { PageHeader } from "@/components/page-header";
 import { refreshPartnerSetup } from "@/components/partner-setup-guide";

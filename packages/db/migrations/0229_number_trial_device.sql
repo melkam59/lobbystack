@@ -11,12 +11,12 @@ CREATE INDEX number_trials_device_created_idx ON public.number_trials (device_ha
 CREATE OR REPLACE FUNCTION app.number_trial_device_used(target_business_id uuid, target_user_id uuid, request_device_hash text)
 RETURNS boolean LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   IF request_device_hash IS NULL THEN RETURN false; END IF;
   RETURN EXISTS (SELECT 1 FROM public.number_trials WHERE status <> 'failed' AND device_hash = request_device_hash AND created_at >= now() - interval '30 days');
 END $$;
 REVOKE ALL ON FUNCTION app.number_trial_device_used(uuid, uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_trial_device_used(uuid, uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_trial_device_used(uuid, uuid, text) TO callcenter_app;
 
 -- app.reserve_trial_number_claim as migration 0196 left it, with the device's
 -- hash and the browser's time zone, as a new overload. The 7-argument one
@@ -25,7 +25,7 @@ CREATE FUNCTION app.reserve_trial_number_claim(target_business_id uuid, target_u
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; user_phone text; user_phone_verified_at timestamptz; user_email_verified boolean; without_sms boolean; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   without_sms := COALESCE(selection->>'withoutSms', '') = 'true';
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
@@ -68,7 +68,7 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text, text, text) TO callcenter_app;
 
 -- A release runs its migrations before it deploys the new admin, so the
 -- previous admin keeps claiming trials with the 7-argument call for a few
@@ -79,4 +79,4 @@ RETURNS uuid LANGUAGE sql SECURITY DEFINER SET search_path = public, app, pg_cat
   SELECT app.reserve_trial_number_claim(target_business_id, target_user_id, target_e164, selection, token_hash, request_key, request_ip_hash, NULL::text, NULL::text)
 $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid, uuid, text, jsonb, text, text, text) TO callcenter_app;

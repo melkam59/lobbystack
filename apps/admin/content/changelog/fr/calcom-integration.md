@@ -9,6 +9,6 @@ category: "Produit"
 
 Vous pouvez maintenant connecter Cal.com depuis **Intégrations**. Choisissez un type d'événement, et chaque rendez-vous pris par votre réceptionniste IA apparaît dans Cal.com comme une réservation de ce type. Vos autres réservations Cal.com, ainsi que les calendriers que Cal.com vérifie, bloquent ces heures pour les appelants.
 
-Les changements faits dans Cal.com reviennent dans LobbyStack. Si vous y annulez une réservation, LobbyStack annule le rendez-vous. Si vous en déplacez une, LobbyStack déplace le rendez-vous et son rappel. Vous recevez une alerte dans les deux cas, et c'est à vous d'annoncer la nouvelle heure à l'appelant.
+Les changements faits dans Cal.com reviennent dans Digital Construct. Si vous y annulez une réservation, Digital Construct annule le rendez-vous. Si vous en déplacez une, Digital Construct déplace le rendez-vous et son rappel. Vous recevez une alerte dans les deux cas, et c'est à vous d'annoncer la nouvelle heure à l'appelant.
 
-Cal.com reçoit le nom et le numéro de téléphone de l'appelant, avec une adresse courriel de remplacement : il n'envoie donc aucun courriel aux appelants. Leur vraie adresse figure dans les notes de la réservation pour votre équipe. Pour connecter votre compte, commencez par le [guide des intégrations](https://docs.lobbystack.com/fr/integrations/overview).
+Cal.com reçoit le nom et le numéro de téléphone de l'appelant, avec une adresse courriel de remplacement : il n'envoie donc aucun courriel aux appelants. Leur vraie adresse figure dans les notes de la réservation pour votre équipe. Pour connecter votre compte, commencez par le [guide des intégrations](https://docs.callcenter.srv1912542.hstgr.cloud/fr/integrations/overview).

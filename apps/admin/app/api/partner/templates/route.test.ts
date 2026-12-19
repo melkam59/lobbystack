@@ -4,7 +4,7 @@ const fixture = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), save: vi.fn
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/fixed-window-limit", () => ({ enforceFixedWindow: fixture.limit, fixedWindowLimit: () => ({}) }));
 vi.mock("@/lib/storage", () => ({ getStorageProvider: () => fixture.storage }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, listBusinessTemplates: fixture.list, saveBusinessTemplate: fixture.save, deleteBusinessTemplate: fixture.remove }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, listBusinessTemplates: fixture.list, saveBusinessTemplate: fixture.save, deleteBusinessTemplate: fixture.remove }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE, GET, POST } from "./route";

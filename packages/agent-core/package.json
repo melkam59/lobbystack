@@ -1,5 +1,5 @@
 {
-  "name": "@lobbystack/agent-core",
+  "name": "@callcenter/agent-core",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -14,8 +14,8 @@
   "dependencies": {
     "@ai-sdk/openai": "4.0.130",
     "@ai-sdk/openai-compatible": "^3.0.100",
-    "@lobbystack/domain": "workspace:*",
-    "@lobbystack/shared": "workspace:*",
+    "@callcenter/domain": "workspace:*",
+    "@callcenter/shared": "workspace:*",
     "ai": "^7.1.1",
     "luxon": "^3.7.2",
     "openai": "^7.28.0",

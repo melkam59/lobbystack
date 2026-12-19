@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { parseTelnyxMessagingWebhook } from "@lobbystack/providers/telnyx/webhooks";
+import { parseTelnyxMessagingWebhook } from "@callcenter/providers/telnyx/webhooks";
 import { applyCarrierSmsStatus } from "@/lib/carrier-webhooks";
 import { readSignedTelnyxWebhook } from "@/lib/telnyx-webhook";
 

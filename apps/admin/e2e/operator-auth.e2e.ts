@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-import { createDatabaseClient } from "@lobbystack/db";
+import { createDatabaseClient } from "@callcenter/db";
 
 const password = "Replacement-E2E-Password-123!";
 const prefix = "replacement-e2e";
@@ -13,7 +13,7 @@ const prefix = "replacement-e2e";
 async function cleanupFixtures(): Promise<void> {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (databaseUrl) {
-    const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+    const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
     try {
       await database.db.execute(sql`delete from public.businesses where slug like ${`${prefix}-%`}`);
       await database.db.execute(sql`delete from public.outbox_messages where aggregate_id in (select id from public.users where email like ${`${prefix}-%@example.invalid`})`);
@@ -39,7 +39,7 @@ async function cleanupFixtures(): Promise<void> {
       "--username",
       "postgres",
       "--dbname",
-      "lobbystack",
+      "callcenter",
       "--set",
       "ON_ERROR_STOP=1",
       "--command",
@@ -76,7 +76,7 @@ async function signUp(page: Page, identity: string, testInfo: TestInfo, locale =
 async function readOnboardingState(identity: string): Promise<{ businessId: string | null; stage: string | null }> {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("REPLACEMENT_E2E_DATABASE_URL is required.");
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   try {
     const result = await database.db.execute<{ business_id: string | null; onboarding_stage: string | null }>(sql`
       select u.active_business_id as business_id, b.onboarding_stage
@@ -208,11 +208,11 @@ test("operator authentication, workspace access, isolation, and revocation", asy
 
 test("French signup retains the chosen locale through onboarding and reload", async ({ page }, testInfo) => {
   test.setTimeout(180_000);
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "fr"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "fr"));
   // A localized URL keeps its language over a stored one, so the French signup starts on /fr.
   await signUp(page, "french-owner", testInfo, "fr");
   expect(await page.evaluate(async () => (await (await fetch("/api/preferences/locale")).json()).locale)).toBe("fr");
   await page.reload();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("fr");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale"))).toBe("fr");
   await expect(page.locator('button[type="submit"]')).toHaveText("Continuer");
 });

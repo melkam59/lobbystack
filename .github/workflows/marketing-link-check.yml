@@ -41,8 +41,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Builds the admin and its marketing snapshot in apps/admin/.marketing-dist.
-      - run: pnpm --filter @lobbystack/admin... build
-      - run: pnpm --filter @lobbystack/admin marketing:validate
+      - run: pnpm --filter @callcenter/admin... build
+      - run: pnpm --filter @callcenter/admin marketing:validate
       - name: Serve the marketing snapshot
         run: |
           npx --yes serve apps/admin/.marketing-dist -l 4173 &
@@ -70,17 +70,17 @@ jobs:
             --no-progress
             --accept '100..=103,200..=299,429'
             --base-url http://127.0.0.1:4173
-            --remap '^https://lobbystack\.com(.*) http://127.0.0.1:4173$1'
-            --exclude '^https://app\.lobbystack\.com/'
+            --remap '^https://callcenter\.com(.*) http://127.0.0.1:4173$1'
+            --exclude '^https://app\.callcenter\.com/'
             --exclude '^http://localhost:3000/api/voice/live/'
-            --exclude '^https://theresanaiforthat\.com/ai/lobbystack/'
+            --exclude '^https://theresanaiforthat\.com/ai/callcenter/'
             --exclude '(?i)^https://www\.bls\.gov/ooh/office-and-administrative-support/receptionists\.htm$'
             --exclude '^https://www\.bls\.gov/news\.release/'
             --exclude '^https://www\.gartner\.com/en/newsroom/'
             --exclude '^https://answeringservicecare\.com/'
             --exclude '^https://answeringservicesus\.com/'
             --exclude '^https://www\.trustpilot\.com/review/'
-            --exclude '^https://github\.com/lobbystack/lobbystack(/|$)'
+            --exclude '^https://github\.com/callcenter/callcenter(/|$)'
             --exclude '^https://consumer\.ftc\.gov/'
             --exclude '^https://(help|www)\.getjobber\.com/'
             --exclude '^https://support\.grasshopper\.com/'

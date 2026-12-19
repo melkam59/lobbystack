@@ -4,7 +4,7 @@ seoTitle: "Asistente telefónico con IA en francés en 6 pasos"
 description: "Un asistente telefónico con IA contesta sus llamadas, reserva citas y transfiere lo urgente. Así se configura uno en francés para una pyme de Quebec, en 6 pasos."
 pubDate: 2026-11-03T10:00:00-05:00
 updatedDate: 2026-11-03T10:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/ai-phone-assistant-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-phone-assistant"
 
 Un **asistente telefónico con IA** es un software que contesta las llamadas de su empresa con una voz natural. Responde preguntas a partir de su información, reserva citas en su calendario, transfiere las llamadas urgentes a una persona y le envía un resumen de cada llamada. Puede configurar uno en francés en una tarde y probarlo antes de que lo llame un cliente.
 
-*LobbyStack escribió esta guía y vende un asistente telefónico con IA. Los pasos siguen su panel, y las mismas preguntas valen para otras herramientas.*
+*Digital Construct escribió esta guía y vende un asistente telefónico con IA. Los pasos siguen su panel, y las mismas preguntas valen para otras herramientas.*
 
 ## ¿Cómo funciona un asistente telefónico con IA?
 
@@ -34,17 +34,17 @@ Un asistente telefónico con IA solo sabe lo que usted le da. Si sus precios cam
 
 ## ¿Cómo configurar un asistente telefónico con IA en francés?
 
-Los seis pasos siguientes siguen LobbyStack. Calcule una tarde.
+Los seis pasos siguientes siguen Digital Construct. Calcule una tarde.
 
 ### 1. Elija el francés como idioma predeterminado
 
-En la configuración de IA, el **idioma predeterminado del cliente** define en qué idioma empieza cada llamada. Elija el francés. Cuando quien llama pide inglés o habla claramente otro idioma, LobbyStack cambia de idioma para el resto de la llamada. El **idioma del equipo** define el idioma de los resúmenes y los mensajes que usted recibe.
+En la configuración de IA, el **idioma predeterminado del cliente** define en qué idioma empieza cada llamada. Elija el francés. Cuando quien llama pide inglés o habla claramente otro idioma, Digital Construct cambia de idioma para el resto de la llamada. El **idioma del equipo** define el idioma de los resúmenes y los mensajes que usted recibe.
 
 En Quebec esta elección cuenta: desde la Ley 96 (loi 96), el artículo 50.2 de la [Carta de la Lengua Francesa](https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11) obliga a la empresa que atiende a consumidores a respetar su derecho a ser atendidos en francés. Nuestra comparativa de [servicios de atención telefónica en Quebec](/es/blog/phone-answering-service-quebec/) explica lo que el artículo prevé para su línea.
 
 ### 2. Dele su sitio web y sus documentos
 
-Pegue la dirección de su sitio web: LobbyStack lee las páginas y las usa para responder. Agregue después lo que su sitio no dice: sus precios, su horario, su zona de servicio y sus políticas de cancelación, en texto o en PDF. Escríbalos en francés, con las palabras de sus clientes.
+Pegue la dirección de su sitio web: Digital Construct lee las páginas y las usa para responder. Agregue después lo que su sitio no dice: sus precios, su horario, su zona de servicio y sus políticas de cancelación, en texto o en PDF. Escríbalos en francés, con las palabras de sus clientes.
 
 ### 3. Escriba su saludo
 
@@ -62,7 +62,7 @@ Una regla le dice al asistente qué hacer con un tipo de llamada. Por ejemplo:
 - «Si quien llama pide un presupuesto para un baño, pregunta la ciudad y reserva una visita.»
 - «Para una pregunta de facturación, toma un mensaje para Julie.»
 
-Ingrese el número de transferencia predeterminado, el que suena para las urgencias. Si nadie contesta, LobbyStack se lo dice a quien llama y ofrece tomar un mensaje.
+Ingrese el número de transferencia predeterminado, el que suena para las urgencias. Si nadie contesta, Digital Construct se lo dice a quien llama y ofrece tomar un mensaje.
 
 ### 6. Pruebe y luego desvíe su línea
 
@@ -70,13 +70,13 @@ Llame al asistente desde su navegador y simule sus llamadas más difíciles: un 
 
 ## ¿Cuánto cuesta un asistente telefónico con IA?
 
-Los precios se calculan por minuto o por llamada. El 3 de noviembre de 2026, LobbyStack Starter costaba USD 30 al mes por 150 minutos, luego USD 0.20 por minuto, y Pro USD 100 al mes por 500 minutos. Las llamadas de menos de 10 segundos y las terminadas como spam no cuentan. Para comparar con otras ofertas, consulte nuestra guía sobre [el costo de una recepcionista con IA](/es/blog/ai-receptionist-savings/).
+Los precios se calculan por minuto o por llamada. El 3 de noviembre de 2026, Digital Construct Starter costaba USD 30 al mes por 150 minutos, luego USD 0.20 por minuto, y Pro USD 100 al mes por 500 minutos. Las llamadas de menos de 10 segundos y las terminadas como spam no cuentan. Para comparar con otras ofertas, consulte nuestra guía sobre [el costo de una recepcionista con IA](/es/blog/ai-receptionist-savings/).
 
 ## Preguntas sobre el asistente telefónico con IA
 
 ### ¿Un asistente telefónico con IA habla francés?
 
-Sí, si la herramienta lo permite. LobbyStack habla más de 70 idiomas, incluido el francés, con GPT-Live de OpenAI. No prometemos acento quebequense: escúchelo con sus propias expresiones antes de desviar su línea.
+Sí, si la herramienta lo permite. Digital Construct habla más de 70 idiomas, incluido el francés, con GPT-Live de OpenAI. No prometemos acento quebequense: escúchelo con sus propias expresiones antes de desviar su línea.
 
 ### ¿Qué diferencia hay entre un asistente telefónico con IA y un agente de voz con IA?
 
@@ -88,8 +88,8 @@ Sí. Usted activa con su compañía telefónica un desvío de llamadas al númer
 
 ### ¿Puedo probarlo gratis?
 
-Sí. El plan gratuito de LobbyStack incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Durante la prueba, las transferencias van solo al celular que usted verificó.
+Sí. El plan gratuito de Digital Construct incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Durante la prueba, las transferencias van solo al celular que usted verificó.
 
 ## Configure el suyo esta tarde
 
-Empiece por los pasos 1 a 3: el idioma, su sitio web y su saludo. Después llámelo desde su navegador antes de tocar su línea. [Cree una cuenta gratuita](https://app.lobbystack.com/es/signup) o lea nuestra página de [recepcionista con IA en Quebec](/es/solutions/ai-receptionist-quebec/).
+Empiece por los pasos 1 a 3: el idioma, su sitio web y su saludo. Después llámelo desde su navegador antes de tocar su línea. [Cree una cuenta gratuita](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) o lea nuestra página de [recepcionista con IA en Quebec](/es/solutions/ai-receptionist-quebec/).

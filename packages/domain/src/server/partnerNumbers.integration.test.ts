@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { billingAccounts, businesses, createDatabaseClient, numberTrials, onboardingNumberClaimEvents, onboardingPhoneVerifications, outboxMessages, partnerBillingAccounts, partnerLifecycles, partnerNumberCharges, partners, partnerTierBilling, phoneNumbers, prospectDemos, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { billingAccounts, businesses, createDatabaseClient, numberTrials, onboardingNumberClaimEvents, onboardingPhoneVerifications, outboxMessages, partnerBillingAccounts, partnerLifecycles, partnerNumberCharges, partners, partnerTierBilling, phoneNumbers, prospectDemos, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 
 import { openPartnerBusiness } from "./businessAccess";
 import { forgetCachedBrands } from "./brands";
@@ -18,14 +18,14 @@ import { setManagedPlanForApi, type PlatformKeyCaller } from "./publicApi/operat
 import { acceptInvitation, createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner number integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -70,7 +70,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -80,7 +80,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -90,23 +90,23 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
  * switches it rather than the current role.
  */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
 /** Runs as the app's own session, as the admin does, which the dashboard's claim functions require. */
 async function asAppSession<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_app`);
+  await tx.execute(sql`set local session authorization callcenter_app`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -505,7 +505,7 @@ describe.skipIf(!client)("phone numbers across a partner's businesses", () => {
       await blocker.query("begin");
       await blocker.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [`partner-numbers:${partnerId}`]);
       pending = Promise.allSettled(businessIds.slice(2).map((businessId) => client!.db.transaction(async (tx) => {
-        await tx.execute(sql`set local session authorization lobbystack_worker`);
+        await tx.execute(sql`set local session authorization callcenter_worker`);
         return await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, async (inner) => await inner.execute(sql`select app.reserve_api_number_claim(${businessId}::uuid, ${userId}::uuid, 'onboarding', null, ${testNumber()}, '{"countryCode":"CA","kind":"local"}'::jsonb, ${randomUUID()}, ${randomUUID()}, null, true)`));
       })));
       await vi.waitFor(async () => {
@@ -1012,7 +1012,7 @@ describe.skipIf(!client)("a managed plan", () => {
     await rollbackTest(async (tx) => {
       const acme = await partner(tx, "Acme Reception");
       const harbor = await business(tx, acme, "Harbor Dental");
-      const caller: PlatformKeyCaller = { businessId: harbor.businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: harbor.owner.userId, actor: "platform_key" };
+      const caller: PlatformKeyCaller = { businessId: harbor.businessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: harbor.owner.userId, actor: "platform_key" };
       expect(await refusal(asWorker(tx, () => setManagedPlanForApi(acme.context, caller)))).toMatchObject({ status: 409, code: "conflict", message: "Its partner bills this business, so it can't have a managed plan." });
       expect(await asMigrator(tx, async () => await tx.select({ id: billingAccounts.id }).from(billingAccounts).where(and(eq(billingAccounts.businessId, harbor.businessId), eq(billingAccounts.source, "managed"))))).toEqual([]);
     });

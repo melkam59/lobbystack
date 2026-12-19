@@ -4,7 +4,7 @@ RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_c
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_business_by_message_id(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_message_id(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_message_id(uuid) TO callcenter_app, callcenter_worker;
 
 CREATE OR REPLACE FUNCTION app.resolve_business_by_notification_id(p_notification_id uuid)
 RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_catalog AS $$
@@ -18,8 +18,8 @@ $$;
 
 REVOKE ALL ON FUNCTION app.resolve_business_by_notification_id(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.resolve_business_by_operator_delivery_id(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_notification_id(uuid) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_operator_delivery_id(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_notification_id(uuid) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_operator_delivery_id(uuid) TO callcenter_app, callcenter_worker;
 
 CREATE OR REPLACE FUNCTION app.resolve_business_by_email_provider_id(p_email_provider_id text)
 RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_catalog AS $$
@@ -30,6 +30,6 @@ RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_c
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_business_by_email_provider_id(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_email_provider_id(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_email_provider_id(text) TO callcenter_app, callcenter_worker;
 
-GRANT SELECT, INSERT, UPDATE ON public.provider_events TO lobbystack_dispatcher;
+GRANT SELECT, INSERT, UPDATE ON public.provider_events TO callcenter_dispatcher;

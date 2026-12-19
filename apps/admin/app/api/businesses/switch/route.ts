@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { switchWorkspace } from "@lobbystack/domain";
+import { switchWorkspace } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { signedInRoute } from "@/lib/operator-request";
 import { requestBrandScope } from "@/lib/request-brand";

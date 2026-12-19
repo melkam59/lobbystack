@@ -2,10 +2,10 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, gt, ne, sql } from "drizzle-orm";
 
-import { auditLogs, billingAccounts, businesses, businessInvitations, businessMemberships, enqueueOutbox, partnerPackages, partnerStripeAccounts, prospectDemos, providerEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { StripeConnectEvent, StripeConnectProvider, StripeConnectSubscription } from "@lobbystack/providers";
-import { hasLivePackageSubscription, isPackageOverageAmount, isUuid, packageOverageIn, packageSubscriptionStatus, type PackageOverage, type PackageSubscriptionStatus, type PartnerRole } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { auditLogs, billingAccounts, businesses, businessInvitations, businessMemberships, enqueueOutbox, partnerPackages, partnerStripeAccounts, prospectDemos, providerEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { StripeConnectEvent, StripeConnectProvider, StripeConnectSubscription } from "@callcenter/providers";
+import { hasLivePackageSubscription, isPackageOverageAmount, isUuid, packageOverageIn, packageSubscriptionStatus, type PackageOverage, type PackageSubscriptionStatus, type PartnerRole } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { AuthorizationError, requireTeamMembership } from "../authz";
 import type { DomainContext } from "./context";
@@ -14,14 +14,14 @@ import type { PartnerActor } from "./partners";
 import { recordProductEventInTransaction } from "./productEvents";
 
 // Selling a package to a partner's business (ADR 0009). The partner picks a
-// package for each business, or bills it outside LobbyStack. The business's
+// package for each business, or bills it outside Digital Construct Call Center. The business's
 // owner pays at a Stripe Checkout on the partner's own account, opened from
 // the invitation link or from the business's billing page, so the
 // subscription and its payments are direct charges the host never holds.
 // The Connect webhook reads each subscription back from Stripe and keeps the
 // business's billing account current, which loadEntitlement reads. Without
 // Stripe Connect, context.stripeConnect is absent and every partner business
-// is billed outside LobbyStack.
+// is billed outside Digital Construct Call Center.
 
 /**
  * What a partner's business is sold, as the console's Businesses page shows
@@ -75,7 +75,7 @@ const notConfigured = () => failure("Stripe Connect isn't set up on this deploym
 const packageNotFound = () => failure("Package not found.", 404, "package_not_found");
 const businessNotFound = () => failure("Business not found.", 404, "business_not_found");
 const invitationInvalid = () => failure("This invitation link is invalid or expired.", 409, "invitation_invalid");
-const billedOutside = () => failure("This business is billed outside LobbyStack.", 409, "billed_outside");
+const billedOutside = () => failure("This business is billed outside Digital Construct Call Center.", 409, "billed_outside");
 const subscriptionActive = () => failure("This business already pays for its package.", 409, "subscription_active");
 const paymentsUnavailable = () => failure("This business's partner can't take payments right now.", 409, "payments_unavailable");
 
@@ -157,7 +157,7 @@ async function expireQuietly(stripe: StripeConnectProvider | null | undefined, c
 }
 
 /**
- * Sells the business a package, or bills it outside LobbyStack when
+ * Sells the business a package, or bills it outside Digital Construct Call Center when
  * packageId is null. The package must be the partner's own, for sale, and
  * on its connected account. A business whose subscription is live keeps its
  * package: the partner ends the subscription in Stripe first. That holds
@@ -289,7 +289,7 @@ async function someoneCanPayInTransaction(tx: DatabaseTransaction, businessId: s
 
 /**
  * Sells one of the partner's businesses a package, or bills it outside
- * LobbyStack with packageId null. Owners and admins can. A business nobody
+ * Digital Construct Call Center with packageId null. Owners and admins can. A business nobody
  * can own or pay for gets no package. The business's
  * audit log records the change, and a checkout the change leaves nobody to
  * pay closes.
@@ -326,7 +326,7 @@ export type PartnerBusinessOverageInput = { businessId: string; enabled: unknown
  * and the partner's pool has room. With it off or at the cap, calls forward
  * and chat shows its "can't reply" message, as when the pool runs out. Rates
  * and the cap stay when overage goes off, so turning it on again restores
- * them. A business billed outside LobbyStack has no overage, since nothing
+ * them. A business billed outside Digital Construct Call Center has no overage, since nothing
  * bills it there. Owners and admins can, and the business's audit log
  * records each change.
  */
@@ -375,7 +375,7 @@ export async function setPartnerBusinessOverage(context: DomainContext, actor: P
  * What each of the partner's businesses is sold, and whether it pays, by
  * business. Only an owner or admin acting as themselves gets any; members
  * get an empty map. A deployment without Stripe Connect bills them all
- * outside LobbyStack, which the caller shows when it has no client.
+ * outside Digital Construct Call Center, which the caller shows when it has no client.
  */
 export async function listPartnerBusinessBillingIn(tx: DatabaseTransaction, partnerId: string): Promise<Map<string, PartnerBusinessBilling>> {
   const rows = await tx.execute<{
@@ -407,7 +407,7 @@ export async function listPartnerBusinessBillingIn(tx: DatabaseTransaction, part
  * What an invitation's recipient pays before they sign in: the business's
  * package when the invitation makes them its owner, the business belongs to
  * a partner, and the deployment has Stripe Connect. Null for anything billed
- * outside LobbyStack. Its checkout opens only while the package sells, as
+ * outside Digital Construct Call Center. Its checkout opens only while the package sells, as
  * the checkout itself checks. The transaction acts as the system actor,
  * scoped to the business.
  */
@@ -431,7 +431,7 @@ type CheckoutReturn = { successUrl: string; cancelUrl: string };
  * Sends the business to a Stripe Checkout on its partner's account for its
  * package. An open checkout for the same package is reused, so two clicks
  * can't start two subscriptions; one for another package closes first.
- * Refused when the business is billed outside LobbyStack, already pays, or
+ * Refused when the business is billed outside Digital Construct Call Center, already pays, or
  * its partner can't take payments.
  */
 async function checkoutFor(
@@ -474,7 +474,7 @@ async function checkoutFor(
     // The same click retried gets the same checkout; one after it closed gets a new one.
     idempotencyKey: `package-checkout:${input.businessId}:${pkg.id}:${previous ?? "first"}:${asked}`,
     clientReferenceId: input.businessId,
-    metadata: { lobbystack_business_id: input.businessId, lobbystack_package_id: pkg.id },
+    metadata: { callcenter_business_id: input.businessId, callcenter_package_id: pkg.id },
   });
   const stored = await withBusinessTransaction(context.db, rls, async (tx) => {
     await lockBusinessBillingAccount(tx, input.businessId);
@@ -538,7 +538,7 @@ export async function startPackageCheckout(
 /**
  * A partner's business's billing page, for its owners and admins: its
  * package and whether it pays, or that its partner bills it outside
- * LobbyStack. A direct business has none; it pays the host on its plan page.
+ * Digital Construct Call Center. A direct business has none; it pays the host on its plan page.
  */
 export async function getPackageBilling(context: DomainContext, input: { userId: string; businessId: string }): Promise<PackageBillingPage> {
   return await withBusinessTransaction(context.db, { userId: input.userId, businessId: input.businessId, actorType: "operator" }, async (tx) => {
@@ -642,7 +642,7 @@ async function reconcilePackageSubscriptionIn(
   const account = await readAccount(tx, input.businessId);
   const live = hasLivePackageSubscription(subscription.status);
   const same = account?.stripeSubscriptionId === subscription.subscriptionId;
-  const forPackage = Boolean(account?.packageId) && subscription.metadata.lobbystack_package_id === account?.packageId;
+  const forPackage = Boolean(account?.packageId) && subscription.metadata.callcenter_package_id === account?.packageId;
   if (!forPackage && (live || !same)) return "other_package";
   if (account?.stripeSubscriptionId && !same) {
     // A subscription on an account the partner disconnected can't be reached any more, so a live one on its new account replaces it.
@@ -703,7 +703,7 @@ export async function reconcilePackageSubscription(
       if (!isNotFound(error)) throw error;
     }
   }
-  const named = subscription?.metadata.lobbystack_business_id;
+  const named = subscription?.metadata.callcenter_business_id;
   const businessId = isUuid(named) ? named.toLowerCase() : null;
   return await withBusinessTransaction(context.db, { actorType: "system", ...(businessId ? { businessId } : {}) }, async (tx) => {
     const [owner] = await tx.select({ partnerId: partnerStripeAccounts.partnerId }).from(partnerStripeAccounts).where(eq(partnerStripeAccounts.stripeAccountId, event.accountId)).limit(1);

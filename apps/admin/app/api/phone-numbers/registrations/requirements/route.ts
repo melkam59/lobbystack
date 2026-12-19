@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { assertNumberRegistrationCountry } from "@lobbystack/domain";
+import { assertNumberRegistrationCountry } from "@callcenter/domain";
 import { asApiResponse, jsonError } from "@/lib/api-helpers";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";
 import { registrarFor, registrationRequirements } from "@/lib/number-registrations";

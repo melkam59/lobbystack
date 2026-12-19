@@ -1,7 +1,7 @@
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-import { callerIsDone, callerIsLeaving, closeLiveSession, createAgentModel, createConversationAgent, LIVE_MODEL_ATTEMPT_TIMEOUT_MS, LiveCallController, liveDelegationEnvironment, liveLanguage, SessionEventIds, SILENCE_CHECK_IN_MS, SILENCE_TIMEOUT_MS, supportsStructuredLiveAnswers, WRAP_UP_MAX_MS, type AgentChannel, type CallControl, type KeypadPasscodeCheck, type LiveCallSetup, type LiveCallSummary, withCallLanguage, withSafetyIdentifier } from "@lobbystack/agent-core";
+import { callerIsDone, callerIsLeaving, closeLiveSession, createAgentModel, createConversationAgent, LIVE_MODEL_ATTEMPT_TIMEOUT_MS, LiveCallController, liveDelegationEnvironment, liveLanguage, SessionEventIds, SILENCE_CHECK_IN_MS, SILENCE_TIMEOUT_MS, supportsStructuredLiveAnswers, WRAP_UP_MAX_MS, type AgentChannel, type CallControl, type KeypadPasscodeCheck, type LiveCallSetup, type LiveCallSummary, withCallLanguage, withSafetyIdentifier } from "@callcenter/agent-core";
 import {
   blockLiveCaller,
   checkNumberTrialMinutes,
@@ -16,9 +16,9 @@ import {
   saveLiveCallTurn,
   type DomainContext,
   type OpenLiveCall,
-} from "@lobbystack/domain";
-import { renewVoicePresenceGateway, updateVoicePresence } from "@lobbystack/jobs";
-import { MAX_PHONE_CALL_MS, normalizeAppointmentChangePolicy, runtimeLocales, type RuntimeLocale } from "@lobbystack/shared";
+} from "@callcenter/domain";
+import { renewVoicePresenceGateway, updateVoicePresence } from "@callcenter/jobs";
+import { MAX_PHONE_CALL_MS, normalizeAppointmentChangePolicy, runtimeLocales, type RuntimeLocale } from "@callcenter/shared";
 import OpenAI from "openai";
 
 import { recordLiveCallLatency, recordLiveDelegation, recordLiveDelegationGeneration } from "./liveCallTelemetry";

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, calls, contacts, conversations, createDatabaseClient, inboxItems, users, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, calls, contacts, conversations, createDatabaseClient, inboxItems, users, withBusinessTransaction } from "@callcenter/db";
 import callCopy from "../public/locales/fr/calls.json" with { type: "json" };
 import navCopy from "../public/locales/fr/nav.json" with { type: "json" };
 import dashboardCopy from "../public/locales/fr/dashboard.json" with { type: "json" };
@@ -9,7 +9,7 @@ import dashboardCopy from "../public/locales/fr/dashboard.json" with { type: "js
 test("voice follow-up opens its call in the Inbox and completing it removes every duplicate from the dashboard", async ({ browser, baseURL }) => {
   const state = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_FR; const userId = process.env.PARITY_OPERATOR_USER_ID;
   test.skip(!state || !userId, "Requires a disposable authenticated operator fixture.");
-  const worker = createDatabaseClient("lobbystack_worker"), auth = createDatabaseClient("lobbystack_auth");
+  const worker = createDatabaseClient("callcenter_worker"), auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID(), contactId = randomUUID(), conversationId = randomUUID(), callId = randomUUID();
   const original = (await auth.db.select({ activeBusinessId: users.activeBusinessId }).from(users).where(eq(users.id, userId!)))[0];
   const context = await browser.newContext({ storageState: state!, locale: "fr" });

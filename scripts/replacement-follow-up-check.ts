@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { businesses, businessHours, businessMemberships, calls, contacts, conversations, conversationSessions, appointments, services, staff, createDatabaseClient, inboxItems, users, withBusinessTransaction } from "@lobbystack/db";
-import { recordCallSchedulingProgress, bookAppointment, finalizeConversationSession, listCalls, completeVoiceFollowUpTasks, createVoiceFollowUpTask, listOpenVoiceFollowUps, getCallDetail, runPrivacyRetentionSweep, startCall } from "@lobbystack/domain";
+import { businesses, businessHours, businessMemberships, calls, contacts, conversations, conversationSessions, appointments, services, staff, createDatabaseClient, inboxItems, users, withBusinessTransaction } from "@callcenter/db";
+import { recordCallSchedulingProgress, bookAppointment, finalizeConversationSession, listCalls, completeVoiceFollowUpTasks, createVoiceFollowUpTask, listOpenVoiceFollowUps, getCallDetail, runPrivacyRetentionSweep, startCall } from "@callcenter/domain";
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const auth = createDatabaseClient("lobbystack_auth");
-const worker = createDatabaseClient("lobbystack_worker");
-const app = createDatabaseClient("lobbystack_app");
+const auth = createDatabaseClient("callcenter_auth");
+const worker = createDatabaseClient("callcenter_worker");
+const app = createDatabaseClient("callcenter_app");
 const userId = randomUUID();
 const businessId = randomUUID();
 const foreignBusinessId = randomUUID();

@@ -9,7 +9,7 @@ const fixture = vi.hoisted(() => {
   return { create: vi.fn(), list: vi.fn(), ContactPhoneTakenError };
 });
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ createContact: fixture.create, listContacts: fixture.list, ContactPhoneTakenError: fixture.ContactPhoneTakenError }));
+vi.mock("@callcenter/domain", () => ({ createContact: fixture.create, listContacts: fixture.list, ContactPhoneTakenError: fixture.ContactPhoneTakenError }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

@@ -50,7 +50,7 @@ fi
 
 "${COMPOSE[@]}" exec -T postgres pg_dump \
   --username postgres \
-  --dbname lobbystack \
+  --dbname callcenter \
   --format custom \
   --compress 9 \
   --no-owner > "$BACKUP_DIR/postgres.dump"
@@ -63,11 +63,11 @@ if [[ "$STORAGE_PROVIDER" == "local" ]]; then
     -v "$BACKUP_DIR:/backup" \
     admin -eu -c '
       find /backup/storage -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
-      cp -a /var/lib/lobbystack/storage/. /backup/storage/
+      cp -a /var/lib/callcenter/storage/. /backup/storage/
     '
   STORAGE_DIRECTORY=storage
   STORAGE_CHECKSUMS=storage.sha256
-  STORAGE_LOCATION=/var/lib/lobbystack/storage
+  STORAGE_LOCATION=/var/lib/callcenter/storage
   BACKUP_FORMAT=postgres-custom-plus-local-storage-v1
 else
   mkdir -p "$BACKUP_DIR/minio"
@@ -95,7 +95,7 @@ fi
 
 cat > "$BACKUP_DIR/manifest.txt" <<EOF
 created_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-database=lobbystack
+database=callcenter
 storage_provider=$STORAGE_PROVIDER
 storage_location=$STORAGE_LOCATION
 format=$BACKUP_FORMAT

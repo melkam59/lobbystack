@@ -50,30 +50,30 @@ export type GeneralScenesCopy = {
 
 const layout: Record<Locale, GeneralLayoutCopy> = {
   en: {
-    reassurance: "No credit card required. Keep your business number and forward calls to LobbyStack.",
+    reassurance: "No credit card required. Keep your business number and forward calls to Digital Construct.",
     faqHeading: "Common questions",
-    ctaHeading: "Let LobbyStack take the next call",
+    ctaHeading: "Let Digital Construct take the next call",
     ctaBody:
       "The free plan includes 30 voice minutes a month. Add your services, hours and rules, then test a call in your browser before you forward your number.",
   },
   fr: {
-    reassurance: "Aucune carte de crédit requise. Gardez votre numéro et transférez vos appels vers LobbyStack.",
+    reassurance: "Aucune carte de crédit requise. Gardez votre numéro et transférez vos appels vers Digital Construct.",
     faqHeading: "Questions fréquentes",
-    ctaHeading: "Laissez LobbyStack prendre le prochain appel",
+    ctaHeading: "Laissez Digital Construct prendre le prochain appel",
     ctaBody:
       "Le forfait gratuit comprend 30 minutes vocales par mois. Ajoutez vos services, vos heures et vos règles, puis testez un appel dans votre navigateur avant de transférer votre numéro.",
   },
   es: {
-    reassurance: "No necesita tarjeta de crédito. Conserve su número y desvíe las llamadas a LobbyStack.",
+    reassurance: "No necesita tarjeta de crédito. Conserve su número y desvíe las llamadas a Digital Construct.",
     faqHeading: "Preguntas frecuentes",
-    ctaHeading: "Deje que LobbyStack conteste la próxima llamada",
+    ctaHeading: "Deje que Digital Construct conteste la próxima llamada",
     ctaBody:
       "El plan gratuito incluye 30 minutos de voz al mes. Agregue sus servicios, su horario y sus reglas, y pruebe una llamada en el navegador antes de desviar su número.",
   },
   sr: {
-    reassurance: "Nije potrebna platna kartica. Zadržite svoj broj i preusmerite pozive na LobbyStack.",
+    reassurance: "Nije potrebna platna kartica. Zadržite svoj broj i preusmerite pozive na Digital Construct.",
     faqHeading: "Česta pitanja",
-    ctaHeading: "Neka LobbyStack primi sledeći poziv",
+    ctaHeading: "Neka Digital Construct primi sledeći poziv",
     ctaBody:
       "Besplatni paket uključuje 30 minuta razgovora mesečno. Dodajte usluge, radno vreme i pravila, pa isprobajte poziv u pregledaču pre nego što preusmerite svoj broj.",
   },
@@ -112,10 +112,10 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Booked", rescheduled: "Rescheduled", message: "Message for the team" },
     },
     about: {
-      repo: "lobbystack/lobbystack",
+      repo: "callcenter/callcenter",
       repoBlurb: "Open-source AI receptionist",
       license: "MIT License",
-      cloud: "LobbyStack Cloud",
+      cloud: "Digital Construct Cloud",
       yourServer: "Your server",
       sameCode: "Same code",
       businessTypes: ["Salons and spas", "Dental offices", "Home services", "Property managers"],
@@ -154,10 +154,10 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Réservé", rescheduled: "Reporté", message: "Message pour l'équipe" },
     },
     about: {
-      repo: "lobbystack/lobbystack",
+      repo: "callcenter/callcenter",
       repoBlurb: "Réceptionniste IA open source",
       license: "Licence MIT",
-      cloud: "LobbyStack Cloud",
+      cloud: "Digital Construct Cloud",
       yourServer: "Votre serveur",
       sameCode: "Même code",
       businessTypes: ["Salons et spas", "Cliniques dentaires", "Services à domicile", "Gestion immobilière"],
@@ -196,10 +196,10 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Reservada", rescheduled: "Cambiada", message: "Mensaje para el equipo" },
     },
     about: {
-      repo: "lobbystack/lobbystack",
+      repo: "callcenter/callcenter",
       repoBlurb: "Recepcionista con IA de código abierto",
       license: "Licencia MIT",
-      cloud: "LobbyStack Cloud",
+      cloud: "Digital Construct Cloud",
       yourServer: "Su servidor",
       sameCode: "El mismo código",
       businessTypes: ["Salones y spas", "Consultorios dentales", "Servicios del hogar", "Administración de inmuebles"],
@@ -238,10 +238,10 @@ const scenes: Record<Locale, GeneralScenesCopy> = {
       outcomes: { booked: "Zakazano", rescheduled: "Pomereno", message: "Poruka za tim" },
     },
     about: {
-      repo: "lobbystack/lobbystack",
+      repo: "callcenter/callcenter",
       repoBlurb: "AI recepcioner otvorenog koda",
       license: "MIT licenca",
-      cloud: "LobbyStack Cloud",
+      cloud: "Digital Construct Cloud",
       yourServer: "Vaš server",
       sameCode: "Isti kod",
       businessTypes: ["Saloni i spa centri", "Stomatološke ordinacije", "Usluge u domu", "Upravljanje nekretninama"],

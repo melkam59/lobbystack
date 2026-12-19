@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { billingAccounts, billingUsageEvents, businesses, businessMemberships, businessNotifications, createDatabaseClient, outboxMessages, partnerMembers, partnerPackages, partners, partnerStripeAccounts, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
+import { billingAccounts, billingUsageEvents, businesses, businessMemberships, businessNotifications, createDatabaseClient, outboxMessages, partnerMembers, partnerPackages, partners, partnerStripeAccounts, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
 
 import { reserveWidgetChatUsageInTransaction } from "./billing";
 import { syncBusinessOverage } from "./businessOverageSync";
@@ -12,14 +12,14 @@ import type { PartnerMemberActor } from "./partners";
 import { correctUsageInTransaction, enqueueUsageSyncInTransaction, readAllowanceUsageInTransaction, reserveUsageInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Business overage integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -41,7 +41,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 
 /** Runs one step as the worker role, as calls, chats and the worker do. Security-definer functions trust session_user, so this switches it. */
 async function asWorkerRole<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -56,7 +56,7 @@ async function asWorker<T>(tx: DatabaseTransaction, businessId: string, run: (in
 
 /** Runs one step as the app's own session, as the admin does. */
 async function asApp<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_app`);
+  await tx.execute(sql`set local session authorization callcenter_app`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -104,7 +104,7 @@ async function seedPartner(db: DatabaseTransaction, stripe: FakeStripeConnect): 
   const packageId = randomUUID();
   const prices = await stripe.upsertPackagePrice(accountId, { packageId, name: "Front desk", currency: "CAD", monthlyPriceMinor: 4_900, setupFeeMinor: null, active: true, prices: null });
   await db.insert(partnerPackages).values({ id: packageId, partnerId, name: "Front desk", currency: "CAD", monthlyPriceMinor: 4_900, voiceMinutes: 10, chats: 3, stripeAccountId: accountId, stripeProductId: prices.productId, stripePriceId: prices.priceId });
-  const checkout = await stripe.createCheckout(accountId, { priceId: prices.priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: `checkout:${cedar}`, clientReferenceId: cedar, metadata: { lobbystack_business_id: cedar, lobbystack_package_id: packageId } });
+  const checkout = await stripe.createCheckout(accountId, { priceId: prices.priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: `checkout:${cedar}`, clientReferenceId: cedar, metadata: { callcenter_business_id: cedar, callcenter_package_id: packageId } });
   const subscription = stripe.completeCheckout(checkout.sessionId);
   await db.insert(billingAccounts).values({ businessId: cedar, billingKey: `business:${cedar}`, packageId, stripeAccountId: accountId, stripeCustomerId: subscription.customerId, stripeSubscriptionId: subscription.subscriptionId, stripeSubscriptionState: "active" });
   return { partnerId, admin: { kind: "member", partnerId, userId: adminId, role: "admin" }, accountId, cedar, customerId: subscription.customerId, subscriptionId: subscription.subscriptionId, team };
@@ -176,7 +176,7 @@ describe.skipIf(!client)("a business's overage on its partner's Stripe", () => {
       expect(await usageEvent(tx, acme.cedar, past)).toMatchObject({ businessOverageMinor: 60, stripeSyncStatus: "pending", syncStatus: "skipped" });
       expect(await syncsQueued(tx, pastId)).toBe(1);
       expect(await sync(tx, stripe, acme.cedar, pastId)).toBe("synced");
-      expect(stripe.meterEvents).toEqual([{ accountId: acme.accountId, eventName: "lobbystack_call_overage", identifier: past, customerId: acme.customerId, value: "0.6" }]);
+      expect(stripe.meterEvents).toEqual([{ accountId: acme.accountId, eventName: "callcenter_call_overage", identifier: past, customerId: acme.customerId, value: "0.6" }]);
       expect(await usageEvent(tx, acme.cedar, past)).toMatchObject({ stripeSyncStatus: "synced", stripeOverageReportedMinor: 60, stripeOverageSendingMinor: null, stripeOverageReports: 1 });
 
       // The first report put the meter's price on the subscription, which the business's billing account remembers.
@@ -196,7 +196,7 @@ describe.skipIf(!client)("a business's overage on its partner's Stripe", () => {
       expect(chatEvent).toMatchObject({ businessOverageMinor: 10, stripeSyncStatus: "pending" });
       expect(await syncsQueued(tx, chatEvent.id)).toBe(1);
       expect(await sync(tx, stripe, acme.cedar, chatEvent.id)).toBe("synced");
-      expect(stripe.meterEvents.at(-1)).toEqual({ accountId: acme.accountId, eventName: "lobbystack_chat_overage", identifier: chat.sourceKey, customerId: acme.customerId, value: "0.1" });
+      expect(stripe.meterEvents.at(-1)).toEqual({ accountId: acme.accountId, eventName: "callcenter_chat_overage", identifier: chat.sourceKey, customerId: acme.customerId, value: "0.1" });
       expect(stripe.subscriptions.get(acme.subscriptionId)!.items).toHaveLength(3);
 
       // Cedar's next invoice charges exactly what its overage cost.

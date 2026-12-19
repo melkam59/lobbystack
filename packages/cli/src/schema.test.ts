@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { apiComponentSchemas, runtimeLocales } from "@lobbystack/shared";
+import { apiComponentSchemas, runtimeLocales } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { fieldValue, flagName, objectFields, type Field } from "./schema";

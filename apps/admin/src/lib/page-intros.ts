@@ -1,5 +1,5 @@
-import { listSeenPageIntros, type DomainContext } from "@lobbystack/domain";
-import { PAGE_INTROS_E2E_COOKIE, type PageIntroKey } from "@lobbystack/shared";
+import { listSeenPageIntros, type DomainContext } from "@callcenter/domain";
+import { PAGE_INTROS_E2E_COOKIE, type PageIntroKey } from "@callcenter/shared";
 
 type Cookies = { get(name: string): { value: string } | undefined };
 

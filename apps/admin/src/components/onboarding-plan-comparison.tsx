@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { planCards, planComparison, type ComparisonValue } from "@lobbystack/shared";
+import { planCards, planComparison, type ComparisonValue } from "@callcenter/shared";
 import { useTranslation } from "react-i18next";
 import { Check, Minus } from "lucide-react";
 

@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 
-import { currencyFractionDigits, isCertificationMode, partnerFeatures } from "@lobbystack/shared";
+import { currencyFractionDigits, isCertificationMode, partnerFeatures } from "@callcenter/shared";
 
 // Stripe Connect for partners (ADR 0009). Each partner connects its own
 // Stripe account, and everything it sells is created on that account: the
@@ -26,7 +26,7 @@ export type StripeConnectAccount = {
 /** A package's prices on the partner's account. */
 export type PackagePrices = { productId: string; priceId: string; setupPriceId: string | null };
 
-/** A package as Stripe sells it. Amounts are in the currency's smallest unit, as LobbyStack stores them. */
+/** A package as Stripe sells it. Amounts are in the currency's smallest unit, as Digital Construct Call Center stores them. */
 export type PackageTerms = {
   packageId: string;
   name: string;
@@ -113,7 +113,7 @@ export type OverageReport = {
   /** The business's customer on the partner's account. */
   customerId: string;
   meter: OverageMeter;
-  /** What the overage costs, in the smallest unit of `currency`, as LobbyStack stores amounts, fractions included. Below 0 when a correction lowered it. */
+  /** What the overage costs, in the smallest unit of `currency`, as Digital Construct Call Center stores amounts, fractions included. Below 0 when a correction lowered it. */
   amountMinor: number;
   /** ISO 4217, uppercase: the currency of the business's subscription. */
   currency: string;
@@ -160,11 +160,11 @@ export type StripeConnectConfig = {
 };
 
 // Stripe takes ISK and UGX with two decimals that are always 00, and MGA with
-// none, unlike ISO 4217, which LobbyStack's amounts follow.
+// none, unlike ISO 4217, which Digital Construct Call Center's amounts follow.
 const STRIPE_TWO_DECIMAL_FORMAT = new Set(["ISK", "UGX"]);
 const STRIPE_ZERO_DECIMAL = new Set(["MGA"]);
 
-/** An amount in LobbyStack's smallest unit as Stripe's API takes it. */
+/** An amount in Digital Construct Call Center's smallest unit as Stripe's API takes it. */
 export function stripeUnitAmount(amountMinor: number, currency: string): number {
   const ours = currencyFractionDigits(currency);
   const stripe = STRIPE_TWO_DECIMAL_FORMAT.has(currency) ? 2 : STRIPE_ZERO_DECIMAL.has(currency) ? 0 : ours;
@@ -177,18 +177,18 @@ export function stripeUnitAmount(amountMinor: number, currency: string): number 
  * The meter each kind of overage goes to on a partner's account, and the
  * product its price sells, whose name the business's invoices show. A meter
  * sums what the overage costs in the currency's major unit, and its price
- * charges one major unit for each, so an invoice charges what LobbyStack
+ * charges one major unit for each, so an invoice charges what Digital Construct Call Center
  * priced at the rates each usage event recorded, whatever the partner's
  * rates are now. Partners can rename the products in their Stripe Dashboard.
  */
 export const OVERAGE_METERS: Record<OverageMeter, { eventName: string; productName: string }> = {
-  voice: { eventName: "lobbystack_call_overage", productName: "Call overage" },
-  chat: { eventName: "lobbystack_chat_overage", productName: "Chat overage" },
+  voice: { eventName: "callcenter_call_overage", productName: "Call overage" },
+  chat: { eventName: "callcenter_chat_overage", productName: "Chat overage" },
 };
 
 /** The lookup key of a meter's price in a currency, which finds the price again on the account. */
 export function overagePriceLookupKey(meter: OverageMeter, currency: string): string {
-  return `lobbystack_${meter}_overage_${currency.toLowerCase()}`;
+  return `callcenter_${meter}_overage_${currency.toLowerCase()}`;
 }
 
 /** An overage's cost as its meter counts it: in the currency's major unit, as a decimal, to a ten-thousandth of the smallest unit. */
@@ -224,7 +224,7 @@ export function eventSubscriptionId(type: string, object: Record<string, unknown
   return null;
 }
 
-/** A subscription as LobbyStack keeps it, from Stripe's subscription object. Its period end lives on its items. */
+/** A subscription as Digital Construct Call Center keeps it, from Stripe's subscription object. Its period end lives on its items. */
 export function subscriptionFromStripe(subscription: Stripe.Subscription): StripeConnectSubscription {
   const periodEnds = subscription.items.data.map((item) => item.current_period_end).filter((value): value is number => typeof value === "number");
   return {
@@ -237,9 +237,9 @@ export function subscriptionFromStripe(subscription: Stripe.Subscription): Strip
 }
 
 // Tags these checkouts in the partner's Dashboard, so it can tell them from its own.
-const CHECKOUT_INTEGRATION_IDENTIFIER = "lobbystack_package_checkout_qvkrmhwt";
+const CHECKOUT_INTEGRATION_IDENTIFIER = "callcenter_package_checkout_qvkrmhwt";
 
-/** The connected account as LobbyStack keeps it, from Stripe's account object. */
+/** The connected account as Digital Construct Call Center keeps it, from Stripe's account object. */
 export function connectAccountFromStripe(account: Stripe.Account): StripeConnectAccount {
   return {
     accountId: account.id,
@@ -296,7 +296,7 @@ export class StripeConnectAdapter implements StripeConnectProvider {
     this.stripe = new Stripe(config.secretKey, {
       maxNetworkRetries: 2,
       timeout: 15_000,
-      appInfo: { name: "LobbyStack" },
+      appInfo: { name: "Digital Construct Call Center" },
       ...(config.httpClient ? { httpClient: config.httpClient } : {}),
     });
   }
@@ -334,7 +334,7 @@ export class StripeConnectAdapter implements StripeConnectProvider {
 
   async upsertPackagePrice(accountId: string, terms: PackageTerms): Promise<PackagePrices> {
     const onAccount = { stripeAccount: accountId };
-    const metadata = { lobbystack_package_id: terms.packageId };
+    const metadata = { callcenter_package_id: terms.packageId };
     if (terms.prices) {
       const { productId, priceId, setupPriceId } = terms.prices;
       // A price that stops selling first, so its product is never for sale without one.
@@ -352,14 +352,14 @@ export class StripeConnectAdapter implements StripeConnectProvider {
       currency,
       unit_amount: stripeUnitAmount(terms.monthlyPriceMinor, terms.currency),
       recurring: { interval: "month" },
-      metadata: { ...metadata, lobbystack_price: "monthly" },
+      metadata: { ...metadata, callcenter_price: "monthly" },
     }, { ...onAccount, idempotencyKey: `package:${terms.packageId}:monthly` });
     // The setup fee is a one-time price on the same product, which checkout charges with the first month.
     const setup = terms.setupFeeMinor === null ? null : await this.stripe.prices.create({
       product: product.id,
       currency,
       unit_amount: stripeUnitAmount(terms.setupFeeMinor, terms.currency),
-      metadata: { ...metadata, lobbystack_price: "setup_fee" },
+      metadata: { ...metadata, callcenter_price: "setup_fee" },
     }, { ...onAccount, idempotencyKey: `package:${terms.packageId}:setup` });
     return { productId: product.id, priceId: price.id, setupPriceId: setup?.id ?? null };
   }
@@ -459,7 +459,7 @@ export class StripeConnectAdapter implements StripeConnectProvider {
       if (!found.active) await this.stripe.prices.update(found.id, { active: true }, onAccount);
       return found.id;
     }
-    const metadata = { lobbystack_overage: meter };
+    const metadata = { callcenter_overage: meter };
     const price = await this.stripe.prices.create({
       currency: currency.toLowerCase(),
       unit_amount: overageUnitAmount(currency),

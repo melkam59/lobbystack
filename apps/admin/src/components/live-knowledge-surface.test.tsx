@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { WEBSITE_NOT_FOUND_ERROR } from "@lobbystack/shared";
+import { WEBSITE_NOT_FOUND_ERROR } from "@callcenter/shared";
 import type { KnowledgeSource } from "@/hooks/use-knowledge-sources";
 import { LiveKnowledgeSurface, websiteImportProgress, type WebsiteImport } from "./live-knowledge-surface";
 import { createRecordedBrowserTelemetry } from "@/lib/telemetry-testing";

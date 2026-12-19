@@ -2,15 +2,15 @@ import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 
 import { and, desc, eq, gt, inArray, isNotNull, lt, ne, or, sql } from "drizzle-orm";
 
-import { businesses, calls, contacts, conversations, enqueueOutbox, webCallPhoneChecks, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { canTextNumber, normalizeInterfaceLocale, type InterfaceLocale } from "@lobbystack/shared";
+import { businesses, calls, contacts, conversations, enqueueOutbox, webCallPhoneChecks, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { canTextNumber, normalizeInterfaceLocale, type InterfaceLocale } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 import { countSmsCodeSend } from "./smsCodeLimits";
 import { resolveSmsSender } from "./smsSender";
 import { VERIFICATION_CODE_TTL_MS, verificationCodeSecret } from "./verificationCode";
 
-// A website caller says or types the number to text, so before LobbyStack
+// A website caller says or types the number to text, so before Digital Construct Call Center
 // records their yes to texts or texts it, it sends a 4-digit code there and
 // the caller reads it back. The limits keep a call, a visitor or a number
 // from being used to send many texts. The visitor id comes from the browser,

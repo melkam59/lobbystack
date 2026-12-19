@@ -2,7 +2,7 @@
 -- streets and products. Each entry is {"word": ..., "sayAs": ...}, in the
 -- order the operator added them. The domain trims each field, rejects empty
 -- ones and keeps one entry per word whatever its case
--- (normalizePronunciations in @lobbystack/shared), and readers skip any
+-- (normalizePronunciations in @callcenter/shared), and readers skip any
 -- entry without both strings, so a malformed row never fails a call.
 --
 -- A constant default adds the column without rewriting the table, and every

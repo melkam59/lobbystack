@@ -19,7 +19,7 @@ vi.mock("@/lib/widget-policy", () => ({ enforceWidgetRateLimits: async () => ({ 
 vi.mock("@/lib/widget-keys", () => ({ requestIpHash: () => "ip-hash" }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({}) }));
 vi.mock("@/lib/api-helpers", () => ({ asApiResponse: (error: unknown) => { throw error; } }));
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   registerWidgetVisitor: mocks.registerWidgetVisitor,
   findCurrentWidgetConversationId: mocks.findCurrentWidgetConversationId,
   getOrCreateWidgetConversation: mocks.getOrCreateWidgetConversation,

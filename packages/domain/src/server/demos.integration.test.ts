@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { agents, businessMemberships, businesses, createDatabaseClient, prospectDemos, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, businessMemberships, businesses, createDatabaseClient, prospectDemos, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { HOST_BRAND_SCOPE } from "./businessAccess";
 import { claimProspectDemo, createProspectDemo, expireProspectDemos, getProspectDemoStatus, listProspectDemos, revokeProspectDemo } from "./demos";
@@ -12,14 +12,14 @@ import { getActiveOnboardingState } from "./onboarding";
 import { createBusiness, listUserBusinesses, switchWorkspace } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const cleanupMigration = fileURLToPath(new URL("../../../db/migrations/0072_detach_closed_prospect_demo_operators.sql", import.meta.url));
@@ -40,7 +40,7 @@ const asDb = (tx: DatabaseTransaction) => tx as unknown as Database;
 
 // Runs a domain call as the admin runtime role, then returns to the fixture owner.
 async function asApp<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const result = await run();
   await tx.execute(sql`reset role`);
   return result;
@@ -129,7 +129,7 @@ describe.skipIf(!testUrl)("prospect demo operator membership against dedicated P
       // Past expiry but not yet swept, the demo already drops out of the switcher.
       expect(await switcherBusinessIds(tx, operatorUserId)).not.toContain(expiring.businessId);
 
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const expired = await expireProspectDemos({ db: asDb(tx) });
       await tx.execute(sql`reset role`);
 

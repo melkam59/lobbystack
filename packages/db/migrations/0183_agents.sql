@@ -54,7 +54,7 @@ ALTER TABLE public.agents
   ADD COLUMN IF NOT EXISTS archived_at timestamptz;
 
 -- "Agent" in a business's language, for all eight caller languages. Callers
--- never hear it. defaultAgentName in @lobbystack/shared is the same list. A
+-- never hear it. defaultAgentName in @callcenter/shared is the same list. A
 -- tag such as pt-BR counts as its language, and any other value as English,
 -- as normalizeRuntimeLocale does.
 CREATE OR REPLACE FUNCTION app.default_agent_name(p_locale text)
@@ -76,7 +76,7 @@ AS $$
   END
 $$;
 REVOKE ALL ON FUNCTION app.default_agent_name(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.default_agent_name(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.default_agent_name(text) TO callcenter_app, callcenter_worker;
 
 -- Old code can't name an agent, and a column default can't read the business,
 -- so this gives its inserts through the view the translated name. A row that
@@ -154,8 +154,8 @@ CREATE OR REPLACE VIEW public.receptionist_profiles WITH (security_invoker = tru
   FROM public.agents
   WHERE is_default;
 REVOKE ALL ON public.receptionist_profiles FROM PUBLIC;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.receptionist_profiles TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.receptionist_profiles TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.receptionist_profiles TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.receptionist_profiles TO callcenter_readonly;
 
 -- From 0097, reading the renamed table.
 CREATE OR REPLACE FUNCTION app.list_summary_backfill_businesses()
@@ -173,6 +173,6 @@ AS $$
       EXISTS (SELECT 1 FROM public.knowledge_snippets s WHERE s.business_id = a.business_id AND s.active)
       OR EXISTS (SELECT 1 FROM public.knowledge_documents d WHERE d.business_id = a.business_id AND d.active AND d.status = 'indexed')
     )
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;

@@ -32,104 +32,104 @@ export const en = {
   routes: {
     ...featurePageRoutes("en"),
     "/": {
-      title: "AI Receptionist Software for Small Businesses | LobbyStack",
+      title: "AI Receptionist Software for Small Businesses | Digital Construct",
       description:
-        "LobbyStack answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan.",
+        "Digital Construct answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan.",
     },
     "/features/": {
       title: "AI receptionist features for calls, booking, and alerts",
       description:
-        "Explore LobbyStack features for phone answering, appointment booking, call transfers, owner alerts, and call summaries.",
+        "Explore Digital Construct features for phone answering, appointment booking, call transfers, owner alerts, and call summaries.",
     },
     "/pricing/": {
       title: "AI Receptionist Pricing for Small Businesses",
       description:
-        "Compare LobbyStack AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
+        "Compare Digital Construct AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
     },
     "/pricing/self-hosted/": {
-      title: "Self-Hosted AI Receptionist Pricing and Support | LobbyStack",
+      title: "Self-Hosted AI Receptionist Pricing and Support | Digital Construct",
       description:
-        "Self-host LobbyStack's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
+        "Self-host Digital Construct's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
     },
     "/solutions/": {
-      title: "AI Receptionist Solutions | LobbyStack",
+      title: "AI Receptionist Solutions | Digital Construct",
       description:
-        "Find a LobbyStack AI receptionist for phone answering, booking, after-hours coverage, home services, dental offices, salons, or self-hosting.",
+        "Find a Digital Construct AI receptionist for phone answering, booking, after-hours coverage, home services, dental offices, salons, or self-hosting.",
     },
     "/solutions/ai-phone-answering/": {
-      title: "AI Phone Answering Service for Small Businesses | LobbyStack",
+      title: "AI Phone Answering Service for Small Businesses | Digital Construct",
       description:
-        "Answer business calls 24/7 with LobbyStack. Qualify callers, capture details, book appointments, and route urgent requests to the right person.",
+        "Answer business calls 24/7 with Digital Construct. Qualify callers, capture details, book appointments, and route urgent requests to the right person.",
     },
     "/solutions/ai-appointment-scheduler/": {
-      title: "AI Appointment Scheduler and Answering Service | LobbyStack",
+      title: "AI Appointment Scheduler and Answering Service | Digital Construct",
       description:
-        "LobbyStack is an answering service with appointment scheduling built in. It books appointments during calls, captures caller details, sends confirmations, and routes urgent requests.",
+        "Digital Construct is an answering service with appointment scheduling built in. It books appointments during calls, captures caller details, sends confirmations, and routes urgent requests.",
     },
     "/solutions/ai-receptionist-for-home-services/": {
-      title: "Home Services Answering Service with AI | LobbyStack",
+      title: "Home Services Answering Service with AI | Digital Construct",
       description:
-        "LobbyStack is an AI answering service for home services teams. It answers HVAC, plumbing, electrical, roofing, and landscaping calls while crews are on the job.",
+        "Digital Construct is an AI answering service for home services teams. It answers HVAC, plumbing, electrical, roofing, and landscaping calls while crews are on the job.",
     },
     "/missed-call-revenue-calculator/": {
-      title: "Missed Call Revenue Calculator | LobbyStack",
+      title: "Missed Call Revenue Calculator | Digital Construct",
       description:
         "Estimate weekly, monthly, and annual revenue at risk from missed contractor calls. Calculate how much you could recover with a 24/7 receptionist.",
     },
     "/blog/": {
       title: "AI Receptionist Blog and Product Updates",
       description:
-        "Read LobbyStack product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
+        "Read Digital Construct product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
     },
     "/changelog/": {
-      title: "LobbyStack AI Receptionist Changelog",
+      title: "Digital Construct AI Receptionist Changelog",
       description:
-        "Follow LobbyStack releases, including AI receptionist improvements, dashboard changes, booking and telephony integrations, and newly shipped workflows.",
+        "Follow Digital Construct releases, including AI receptionist improvements, dashboard changes, booking and telephony integrations, and newly shipped workflows.",
     },
     "/docs/api/": {
-      title: "LobbyStack Public API Documentation",
+      title: "Digital Construct Public API Documentation",
       description:
-        "Explore LobbyStack public discovery endpoints, OpenAPI metadata, service status, JSON-LD graphs, RSS, Markdown resources, and integration documentation.",
+        "Explore Digital Construct public discovery endpoints, OpenAPI metadata, service status, JSON-LD graphs, RSS, Markdown resources, and integration documentation.",
     },
     "/privacy/": {
-      title: "Privacy Policy - LobbyStack",
+      title: "Privacy Policy - Digital Construct",
       description:
-        "Privacy Policy for LobbyStack, including call, SMS, consent, appointment, account, billing, analytics, and support data.",
+        "Privacy Policy for Digital Construct, including call, SMS, consent, appointment, account, billing, analytics, and support data.",
     },
     "/cookie-policy/": {
-      title: "Cookie Policy - LobbyStack",
+      title: "Cookie Policy - Digital Construct",
       description:
-        "Cookie Policy for LobbyStack, including necessary cookies, analytics storage, browser controls, and cookie preferences.",
+        "Cookie Policy for Digital Construct, including necessary cookies, analytics storage, browser controls, and cookie preferences.",
     },
     "/terms/": {
-      title: "Terms of Service - LobbyStack",
+      title: "Terms of Service - Digital Construct",
       description:
-        "Terms of Service for LobbyStack, the business AI receptionist platform for calls, SMS alerts, booking, and call transfers.",
+        "Terms of Service for Digital Construct, the business AI receptionist platform for calls, SMS alerts, booking, and call transfers.",
     },
     "/search/": {
-      title: "Search - LobbyStack",
+      title: "Search - Digital Construct",
       description:
-        "Search LobbyStack pages, blog posts, product resources, pricing details, and public agent-discovery documentation.",
+        "Search Digital Construct pages, blog posts, product resources, pricing details, and public agent-discovery documentation.",
     },
     "/features/mcp/": {
-      title: "AI Receptionist MCP Server for Claude and ChatGPT | LobbyStack",
+      title: "AI Receptionist MCP Server for Claude and ChatGPT | Digital Construct",
       description:
-        "Connect Claude, ChatGPT, Cursor or VS Code to the LobbyStack AI receptionist MCP server. Review calls, book appointments, edit contacts and change your hours.",
+        "Connect Claude, ChatGPT, Cursor or VS Code to the Digital Construct AI receptionist MCP server. Review calls, book appointments, edit contacts and change your hours.",
     },
     "/white-label/": {
-      title: "Open-source white-label AI receptionist | LobbyStack",
+      title: "Open-source white-label AI receptionist | Digital Construct",
       description:
         "Resell a white-label AI receptionist under your agency's brand and domain. Bill clients on your own Stripe, share one pool of minutes, and start free.",
     },
     "/affiliate-program/": {
-      title: "LobbyStack Affiliate Program | Earn 20% Commission",
+      title: "Digital Construct Affiliate Program | Earn 20% Commission",
       description:
-        "Refer businesses to hosted LobbyStack plans and earn 20% of their payments for 12 months. Referrals save 5% at signup. PayPal payouts monthly.",
+        "Refer businesses to hosted Digital Construct plans and earn 20% of their payments for 12 months. Referrals save 5% at signup. PayPal payouts monthly.",
     },
     "/404/": {
-      title: "Page not found - LobbyStack",
+      title: "Page not found - Digital Construct",
       description:
-        "The LobbyStack page you requested could not be found. Search or return to the homepage.",
+        "The Digital Construct page you requested could not be found. Search or return to the homepage.",
     },
   },
 } satisfies LandingMessages

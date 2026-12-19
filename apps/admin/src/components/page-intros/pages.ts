@@ -36,7 +36,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import type { PageIntroId } from "@lobbystack/shared";
+import type { PageIntroId } from "@callcenter/shared";
 
 import {
   AgentsIllustration,

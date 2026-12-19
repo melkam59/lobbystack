@@ -9,7 +9,7 @@ RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg
 DECLARE new_claim_id uuid; claim_reserved_at timestamptz; old_number_e164 text; business_row public.businesses%ROWTYPE; account_plan text; account_state text; is_paid boolean; is_trial boolean; user_phone text; user_phone_verified_at timestamptz;
 BEGIN
   -- Inside SECURITY DEFINER current_user is the owner, so read the caller's
-  -- settings. Only lobbystack_worker, which serves /api/v1, may execute this.
+  -- settings. Only callcenter_worker, which serves /api/v1, may execute this.
   IF NULLIF(current_setting('app.actor_type', true), '') IS DISTINCT FROM 'worker'
     OR target_business_id IS DISTINCT FROM NULLIF(current_setting('app.business_id', true), '')::uuid
     OR target_user_id IS NULL
@@ -82,4 +82,4 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean) TO callcenter_worker;

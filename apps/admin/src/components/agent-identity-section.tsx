@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { agentTones, normalizeAgentVoice, AGENT_TEXT_MAX_LENGTH, type AgentTone, type AgentVoice } from "@lobbystack/shared";
+import { agentTones, normalizeAgentVoice, AGENT_TEXT_MAX_LENGTH, type AgentTone, type AgentVoice } from "@callcenter/shared";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 

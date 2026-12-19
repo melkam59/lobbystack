@@ -89,15 +89,15 @@ if [[ ${#RUNNING_WRITERS[@]} -gt 0 ]]; then
 fi
 
 "${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname postgres --set ON_ERROR_STOP=1 \
-  --command "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'lobbystack' AND pid <> pg_backend_pid();" >/dev/null
+  --command "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'callcenter' AND pid <> pg_backend_pid();" >/dev/null
 # From here a failure leaves a dropped or partial restore, so keep the writers
 # stopped: a restarted app would take writes that the next restore attempt drops.
 trap 'echo "Restore failed partway. admin and worker stay stopped. Fix the error above and run the restore again." >&2' EXIT
-"${COMPOSE[@]}" exec -T postgres dropdb --username postgres --if-exists lobbystack
-"${COMPOSE[@]}" exec -T postgres createdb --username postgres lobbystack
+"${COMPOSE[@]}" exec -T postgres dropdb --username postgres --if-exists callcenter
+"${COMPOSE[@]}" exec -T postgres createdb --username postgres callcenter
 "${COMPOSE[@]}" exec -T postgres pg_restore \
   --username postgres \
-  --dbname lobbystack \
+  --dbname callcenter \
   --exit-on-error \
   --no-owner < "$BACKUP_DIR/postgres.dump"
 
@@ -108,9 +108,9 @@ if [[ "$BACKUP_STORAGE_PROVIDER" == "local" ]]; then
     --entrypoint /bin/sh \
     -v "$BACKUP_DIR:/backup:ro" \
     admin -eu -c '
-      find /var/lib/lobbystack/storage -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
-      cp -a /backup/storage/. /var/lib/lobbystack/storage/
-      chown -R 1001:1001 /var/lib/lobbystack/storage
+      find /var/lib/callcenter/storage -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+      cp -a /backup/storage/. /var/lib/callcenter/storage/
+      chown -R 1001:1001 /var/lib/callcenter/storage
     '
 else
   "${COMPOSE[@]}" run --rm --no-deps \

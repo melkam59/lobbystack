@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { BRAND_LOGO_PATH, isMaintenanceMode, normalizeInterfaceLocale } from "@lobbystack/shared";
+import { BRAND_LOGO_PATH, isMaintenanceMode, normalizeInterfaceLocale } from "@callcenter/shared";
 
 import { configuredAppOrigins } from "@/lib/app-origins";
 import { resolveRequestHost } from "@/lib/host-resolution";
@@ -325,5 +325,5 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Ordinary public assets keep the headers configured in next.config.ts without
   // paying for a proxy execution on every request.
-  matcher: ["/((?!_next/static|_next/image|locales/|brand/|lobbystack-logo\\.svg$).*)"],
+  matcher: ["/((?!_next/static|_next/image|locales/|brand/|callcenter-logo\\.svg$).*)"],
 };

@@ -65,7 +65,7 @@ describe("the plan the picker opens on", () => {
   });
 
   it("opens on the plan picked on the pricing page", async () => {
-    localStorage.setItem("lobbystack.pricing.plan", "pro");
+    localStorage.setItem("callcenter.pricing.plan", "pro");
     await openPicker();
     expect(selectedPlans()).toEqual(["Pro"]);
   });

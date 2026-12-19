@@ -9,9 +9,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 export const GET = async () => {
   const entries = await getChangelogEntries("fr")
 
-  const markdown = `# Quoi de neuf avec LobbyStack?
+  const markdown = `# Quoi de neuf avec Digital Construct?
 
-Mises à jour produit, intégrations et améliorations de l'équipe LobbyStack.
+Mises à jour produit, intégrations et améliorations de l'équipe Digital Construct.
 
 ## Mises à jour
 
@@ -26,8 +26,8 @@ ${entries
   return markdownResponse({
     markdown,
     canonical: absoluteUrl("/fr/changelog/"),
-    title: "Journal des changements LobbyStack",
+    title: "Journal des changements Digital Construct",
     description:
-      "Suivez les mises à jour produit, améliorations, intégrations et nouveautés de LobbyStack.",
+      "Suivez les mises à jour produit, améliorations, intégrations et nouveautés de Digital Construct.",
   })
 }

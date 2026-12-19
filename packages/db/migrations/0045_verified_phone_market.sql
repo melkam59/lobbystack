@@ -6,7 +6,7 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, app
   SELECT jsonb_build_object('phoneE164', u.phone, 'countryCode', v.country_code)
   FROM public.users u
   JOIN public.onboarding_phone_verifications v ON v.user_id = u.id AND v.phone_e164 = u.phone
-  WHERE session_user = 'lobbystack_app'
+  WHERE session_user = 'callcenter_app'
     AND target_user_id = NULLIF(current_setting('app.user_id', true), '')::uuid
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND app.has_business_membership(target_business_id)
@@ -15,4 +15,4 @@ RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, app
   ORDER BY v.approved_at DESC LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.resolve_verified_phone_market(uuid,uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_verified_phone_market(uuid,uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.resolve_verified_phone_market(uuid,uuid) TO callcenter_app;

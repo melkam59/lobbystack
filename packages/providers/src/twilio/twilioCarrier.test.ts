@@ -39,9 +39,9 @@ describe("createTwilioCarrier", () => {
   it("buys a number with the Twilio SMS webhooks and the country's bundle", async () => {
     const twilio = fakeTwilio();
     const carrier = createTwilioCarrier({ ...env, TWILIO_AU_BUNDLE_SID: "BUAU", TWILIO_AU_ADDRESS_SID: "ADAU" }, twilio as unknown as TwilioProvider)!;
-    await carrier.inventory!.purchasePhoneNumber({ e164: "+14165550199", countryCode: "CA", kind: "local", label: "LobbyStack b1" });
-    expect(twilio.purchasePhoneNumber).toHaveBeenLastCalledWith({ e164: "+14165550199", friendlyName: "LobbyStack b1", smsUrl: "https://app.example.test/api/webhooks/twilio/sms", statusCallbackUrl: "https://app.example.test/api/webhooks/twilio/status" });
-    await carrier.inventory!.purchasePhoneNumber({ e164: "+61491570006", countryCode: "AU", kind: "mobile", label: "LobbyStack b1" });
+    await carrier.inventory!.purchasePhoneNumber({ e164: "+14165550199", countryCode: "CA", kind: "local", label: "Digital Construct Call Center b1" });
+    expect(twilio.purchasePhoneNumber).toHaveBeenLastCalledWith({ e164: "+14165550199", friendlyName: "Digital Construct Call Center b1", smsUrl: "https://app.example.test/api/webhooks/twilio/sms", statusCallbackUrl: "https://app.example.test/api/webhooks/twilio/status" });
+    await carrier.inventory!.purchasePhoneNumber({ e164: "+61491570006", countryCode: "AU", kind: "mobile", label: "Digital Construct Call Center b1" });
     expect(twilio.purchasePhoneNumber).toHaveBeenLastCalledWith(expect.objectContaining({ bundleSid: "BUAU", addressSid: "ADAU" }));
     await expect(carrier.inventory!.purchasePhoneNumber({ e164: "+447700900123", countryCode: "GB", kind: "mobile", label: "x" })).rejects.toThrow("TWILIO_GB_BUNDLE_SID is required to buy a number in GB");
   });

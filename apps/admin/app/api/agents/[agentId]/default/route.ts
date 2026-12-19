@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { setDefaultAgent } from "@lobbystack/domain";
+import { setDefaultAgent } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const runtime = "nodejs";

@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, createDatabaseClient, numberTrials, onboardingNumberClaimEvents, onboardingPhoneVerifications, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, createDatabaseClient, numberTrials, onboardingNumberClaimEvents, onboardingPhoneVerifications, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { reserveOnboardingNumberClaim, searchBusinessNumberInventory } from "./phoneNumbers";
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const claimTokenSecret = "number-claim-test-secret";
@@ -36,7 +36,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 async function workspaceWithProvisioningClaim(tx: DatabaseTransaction, idleMinutes: number) {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam", emailVerified: true });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Claim workspace", timezone: "America/Toronto", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "phone_number", deploymentMode: "self_hosted_standard" }).where(eq(businesses.id, businessId));
@@ -49,7 +49,7 @@ async function workspaceWithProvisioningClaim(tx: DatabaseTransaction, idleMinut
 async function noTextTrialWorkspace(tx: DatabaseTransaction) {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam", emailVerified: true });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "No-text workspace", timezone: "America/Toronto", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "phone_number", deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
@@ -61,7 +61,7 @@ async function trialWorkspace(tx: DatabaseTransaction, input: { phone: string; u
   const userId = input.userId ?? randomUUID();
   if (!input.userId) await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam", emailVerified: true });
   await tx.update(users).set({ phone: input.phone, phoneVerifiedAt: new Date() }).where(eq(users.id, userId));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Trial workspace", timezone: "America/Toronto", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "phone_number", deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
@@ -72,7 +72,7 @@ async function trialWorkspace(tx: DatabaseTransaction, input: { phone: string; u
 
 // The reservation function trusts only the app's login identity, so switch session_user rather than the current role.
 async function reserveAsApp(tx: DatabaseTransaction, input: { userId: string; businessId: string; ipCountry?: string }) {
-  await tx.execute(sql`set local session authorization lobbystack_app`);
+  await tx.execute(sql`set local session authorization callcenter_app`);
   try {
     const db = tx as unknown as Database;
     // The dashboard sends the browser's time zone, in Canada like these owners.

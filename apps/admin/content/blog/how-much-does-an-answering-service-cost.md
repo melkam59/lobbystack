@@ -4,7 +4,7 @@ seoTitle: "Answering service cost and pricing in 2026: 16 providers"
 description: "Answering service cost in 2026: $1 to $5 a minute, $2 to $10 a call, or $105 to $405 a month for 100 minutes. AI receptionists from $25. Checked December 7."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/how-much-does-an-answering-service-cost-hero.webp"
@@ -13,9 +13,9 @@ locale: "en"
 canonicalSlug: "how-much-does-an-answering-service-cost"
 ---
 
-An answering service costs about $1 to $5 a minute on per-minute plans, $2 to $10 a call on per-call plans, or $105 to $405 a month for a flat 100-minute bundle, based on 16 live services' pricing pages checked December 7, 2026. An AI receptionist costs $25 to $99 a month for 40 three-minute calls, against $105 to $497 at the live services (median $213), and LobbyStack's AI receptionist covers those calls for $30.
+An answering service costs about $1 to $5 a minute on per-minute plans, $2 to $10 a call on per-call plans, or $105 to $405 a month for a flat 100-minute bundle, based on 16 live services' pricing pages checked December 7, 2026. An AI receptionist costs $25 to $99 a month for 40 three-minute calls, against $105 to $497 at the live services (median $213), and Digital Construct's AI receptionist covers those calls for $30.
 
-**Prices checked December 7, 2026** on each vendor's own pricing page, terms and FAQ, in US dollars before tax. Since our November check, Ruby raised its rates, Moneypenny replaced its 200-minute plan with a 250-minute one, and Moneypenny's current terms bill in 30-second steps. Posh has posted higher rates that start January 1, 2027. LobbyStack wrote this guide and sells an AI receptionist, so it appears as one AI row, listed last.
+**Prices checked December 7, 2026** on each vendor's own pricing page, terms and FAQ, in US dollars before tax. Since our November check, Ruby raised its rates, Moneypenny replaced its 200-minute plan with a 250-minute one, and Moneypenny's current terms bill in 30-second steps. Posh has posted higher rates that start January 1, 2027. Digital Construct wrote this guide and sells an AI receptionist, so it appears as one AI row, listed last.
 
 ## How much does an answering service cost per month?
 
@@ -27,7 +27,7 @@ For every bill on this page, we take the cheapest plan, or plan plus overage, th
 
 The table assumes 3 minutes a call. We chose that length ourselves, with no outside source, so use your own average if you know it.
 
-| Calls a month | Minutes | Live, billed per minute | Live, billed per call | Median live bill | LobbyStack (ours, AI) |
+| Calls a month | Minutes | Live, billed per minute | Live, billed per call | Median live bill | Digital Construct (ours, AI) |
 | --- | --- | --- | --- | --- | --- |
 | 40 | 120 | $127 to $497 | $104.60 to $415 | $213 | $30 (Starter) |
 | 100 | 300 | $325 to $1,190 | $224 to $915 | $416.50 | $60 (Starter) |
@@ -103,9 +103,9 @@ Thirteen of the 16 services sell minutes. Each has a point in its favor:
 
 | Plan | Price / included | Overage | Effective rate, fully used | Billing increment | Setup fee |
 | --- | --- | --- | --- | --- | --- |
-| [LobbyStack Starter](/pricing/) (ours) | $30 / 150 min | $0.20/min | $0.20 a minute | Counted in seconds | None |
+| [Digital Construct Starter](/pricing/) (ours) | $30 / 150 min | $0.20/min | $0.20 a minute | Counted in seconds | None |
 
-This guide prices live services, so LobbyStack is the only AI row. Other AI receptionists we checked on December 7 cost $25.25 (AI-Receptionist.com) to $99 (Moneypenny's AI plan) at 40 three-minute calls; our list of the [best answering services for small business](/blog/best-answering-service-for-small-business/) links each one. For the cost of hiring, see [what AI receptionists cost and save](/blog/ai-receptionist-savings/).
+This guide prices live services, so Digital Construct is the only AI row. Other AI receptionists we checked on December 7 cost $25.25 (AI-Receptionist.com) to $99 (Moneypenny's AI plan) at 40 three-minute calls; our list of the [best answering services for small business](/blog/best-answering-service-for-small-business/) links each one. For the cost of hiring, see [what AI receptionists cost and save](/blog/ai-receptionist-savings/).
 
 ### How we checked these prices
 
@@ -113,7 +113,7 @@ This guide prices live services, so LobbyStack is the only AI row. Other AI rece
 - Computed bills assume 3 minutes a call, which is our assumption. Effective rate means plan price divided by included minutes or calls.
 - Bills cover plan and overage. Setup, holiday and telecom fees, taxes and rounding come on top, and the [fees table](#what-fees-do-answering-services-charge-on-top-of-the-plan) lists them.
 - We refresh the prices each quarter and update the date at the top.
-- LobbyStack wrote this guide and sells an AI receptionist. To choose a provider on more than price, read our ranked list of the [best answering services for small business](/blog/best-answering-service-for-small-business/). We left out medical and HIPAA answering services.
+- Digital Construct wrote this guide and sells an AI receptionist. To choose a provider on more than price, read our ranked list of the [best answering services for small business](/blog/best-answering-service-for-small-business/). We left out medical and HIPAA answering services.
 
 ## Is it cheaper to pay per minute or per call?
 
@@ -150,7 +150,7 @@ Two vendors with the same rate can send different bills because each rounds call
 | 30-second steps | Abby Connect, Ambs, Moneypenny | 2.5 minutes | 100 minutes |
 | 6-second steps, one-minute minimum | PATLive | 2.2 minutes | 88 minutes |
 | Per second | SAS, AnswerFirst, Davinci | About 2.17 minutes | About 87 minutes |
-| Seconds, no round-up | LobbyStack (ours) | About 2.17 minutes | About 87 minutes |
+| Seconds, no round-up | Digital Construct (ours) | About 2.17 minutes | About 87 minutes |
 | Per call | Smith.ai, A Message Center, ReceptionHQ | 1 call | 40 calls |
 | Not stated | AnswerNet, Continental | Not stated | Not stated |
 
@@ -160,11 +160,11 @@ Some vendors bill more than talk time. Ruby counts hold time and after-call note
 
 Spam varies too. Two vendors keep spam off the bill: Smith.ai when Caller ID passes, and The Perfect Answer for spam calls. Ambs says solicitor calls and hang-ups use plan minutes. The other vendors don't say.
 
-LobbyStack counts usage in seconds and doesn't round a call up to a minute, so a 90-second call uses 1.5 minutes. Calls under 10 seconds and calls the receptionist ends as spam don't count; a call of 10 seconds or more counts in full.
+Digital Construct counts usage in seconds and doesn't round a call up to a minute, so a 90-second call uses 1.5 minutes. Calls under 10 seconds and calls the receptionist ends as spam don't count; a call of 10 seconds or more counts in full.
 
 ## How much does an answering service cost for a small business?
 
-Our three worked bills, for a solo plumber, a salon and an HVAC shop, come to $127 to $915 a month at the live services below, depending on call length and billing model. The same calls cost $30 to $48 on LobbyStack's AI plan. Each bill uses the cheapest plan that covers the minutes, overage included.
+Our three worked bills, for a solo plumber, a salon and an HVAC shop, come to $127 to $915 a month at the live services below, depending on call length and billing model. The same calls cost $30 to $48 on Digital Construct's AI plan. Each bill uses the cheapest plan that covers the minutes, overage included.
 
 ### A solo plumber: 40 calls a month
 
@@ -179,7 +179,7 @@ A solo plumber can't answer from under a sink, so the service takes the calls. A
 | PATLive | 100 minutes: $189 + 20 at $2.09 | $230.80 |
 | Smith.ai Virtual Front Desk | Starter: $300 + 10 calls at $11.50 | $415 |
 | Ruby | 100 minutes: $405 + 20 at $4.60 | $497 |
-| LobbyStack Starter (ours, AI) | 150 minutes included | $30 |
+| Digital Construct Starter (ours, AI) | 150 minutes included | $30 |
 
 ### A salon: 100 short booking calls
 
@@ -194,7 +194,7 @@ A stylist with a client in the chair lets the phone ring. Assumptions: 100 calls
 | PATLive | 200 minutes | $349 |
 | Ruby | 200 minutes | $740 |
 | Smith.ai Virtual Front Desk | Basic: $810 + 10 calls at $10.50 | $915 |
-| LobbyStack Starter (ours, AI) | $30 + 50 minutes at $0.20 | $40 |
+| Digital Construct Starter (ours, AI) | $30 + 50 minutes at $0.20 | $40 |
 
 Short calls make $10-a-call pricing the most expensive option here. If Smith.ai's receptionists book every appointment, the $1.50 booking add-on costs another $150.
 
@@ -210,7 +210,7 @@ A no-heat call on a winter night can't wait for morning. Assumptions: 60 calls a
 | The Perfect Answer | Enterprise: $296 + 15 minutes at $1.28 | $315.20, plus $0.024 a call in telecom fees and a holiday fee on 7 holidays (amount not stated) |
 | PATLive | 200 minutes: $349 + 40 at $1.99 | $428.60 |
 | Smith.ai Virtual Front Desk | Starter: $300 + 30 calls at $11.50 | $645 |
-| LobbyStack Starter (ours, AI) | $30 + 90 minutes at $0.20 | $48 |
+| Digital Construct Starter (ours, AI) | $30 + 90 minutes at $0.20 | $48 |
 
 At 4 minutes a call, A Message Center beats every per-minute plan. Smith.ai still costs more, since its $10 calls beat PATLive's rate only past about 5.3 minutes. A Message Center's pricing FAQ mentions possible extra charges for holidays, outcalls and call patching, with no amounts.
 
@@ -231,7 +231,7 @@ Setup fees run $0 to $95 among the vendors that state an amount. On top of setup
 | Per-call add-ons | $1.00 to $1.50 a call | Smith.ai: booking $1.50, complex routing $1.50, dedicated Spanish line $1.00 | Not listed elsewhere |
 | Spanish-speaking agents | $0 at most | Smith.ai +$1.00 a call; Answering Service Care's live translation $1 a minute; AnswerConnect from $30 a month (2025 sheet) | Included at Ruby, PATLive, Abby Connect, Ambs, The Perfect Answer, MAP, Moneypenny |
 | 28-day billing | 13 bills a year | Continental Message Solution | The other vendors price by the month |
-| LobbyStack (ours) | $0.02 per extra SMS segment or transfer attempt | Usage beyond the plan's allowances | No setup fee on any plan, no cancellation fees, no language add-on in its pricing |
+| Digital Construct (ours) | $0.02 per extra SMS segment or transfer attempt | Usage beyond the plan's allowances | No setup fee on any plan, no cancellation fees, no language add-on in its pricing |
 
 ### Setup fees, contracts and notice periods
 
@@ -245,13 +245,13 @@ The Perfect Answer's and MAP's terms add $0.024 to every call, or $2.40 on 100 c
 
 Smith.ai prices extras per call: $1.50 for booking, $1.50 for complex routing and $1.00 for a dedicated Spanish line. Seven of the per-minute services include Spanish-speaking agents in the plan price.
 
-On LobbyStack, each call opens in the business's default language, and the receptionist switches when a caller speaks another one, across 70+ languages on OpenAI GPT-Live. LobbyStack's pricing lists no language add-on.
+On Digital Construct, each call opens in the business's default language, and the receptionist switches when a caller speaks another one, across 70+ languages on OpenAI GPT-Live. Digital Construct's pricing lists no language add-on.
 
 ### 28-day billing cycles
 
 Continental Message Solution bills every 28 days, so you pay 13 bills a year. Its $150 plan costs $1,950 a year, or $162.50 a month on average.
 
-LobbyStack bills monthly or yearly, with no setup fee on any plan and no cancellation fees. You cancel from billing settings. Owners and admins can set an optional monthly spending cap on overage; there's none by default. Once spending hits the cap, LobbyStack forwards new calls to your default transfer number until the next month or until you raise or remove the cap.
+Digital Construct bills monthly or yearly, with no setup fee on any plan and no cancellation fees. You cancel from billing settings. Owners and admins can set an optional monthly spending cap on overage; there's none by default. Once spending hits the cap, Digital Construct forwards new calls to your default transfer number until the next month or until you raise or remove the cap.
 
 ## How do you estimate your own answering service bill?
 
@@ -275,22 +275,22 @@ Under whole-minute billing, add about half a minute per call as a rough estimate
 
 ## Is an AI answering service cheaper than a live one?
 
-Per minute, yes. LobbyStack Starter works out to $0.20 a minute, the same as its overage rate, against about $1 to $5 a minute on the live plans above. You give up a person on the line. The AI answers from your knowledge base, books appointments, takes messages and transfers callers to your team.
+Per minute, yes. Digital Construct Starter works out to $0.20 a minute, the same as its overage rate, against about $1 to $5 a minute on the live plans above. You give up a person on the line. The AI answers from your knowledge base, books appointments, takes messages and transfers callers to your team.
 
 ### The same calls on an AI plan
 
-LobbyStack costs $30 at 40 calls, $60 at 100 calls and $118 at 200 calls (Pro, $100 for 500 minutes plus $0.18 a minute). The three worked bills come to $30, $40 and $48. On annual billing, Starter costs $24 a month.
+Digital Construct costs $30 at 40 calls, $60 at 100 calls and $118 at 200 calls (Pro, $100 for 500 minutes plus $0.18 a minute). The three worked bills come to $30, $40 and $48. On annual billing, Starter costs $24 a month.
 
 Starter includes 150 minutes, one business number in the US, Canada, Puerto Rico, the UK, Australia or New Zealand, booking into Google Calendar, Cal.com or Calendly, and confirmation and 24-hour reminder texts to US, Canadian and Puerto Rican numbers. It also includes 20 transfer attempts a month, then $0.02 each.
 
-The receptionist answers 5 calls at once on Free and 10 on Starter, with no limit on Pro. Each call opens in your default language, and the receptionist switches when a caller speaks another one (70+ languages). You keep your number by forwarding it, and your carrier's forwarding rule decides whether LobbyStack takes overflow, after-hours or every call.
+The receptionist answers 5 calls at once on Free and 10 on Starter, with no limit on Pro. Each call opens in your default language, and the receptionist switches when a caller speaks another one (70+ languages). You keep your number by forwarding it, and your carrier's forwarding rule decides whether Digital Construct takes overflow, after-hours or every call.
 
 ### What you give up without a live agent
 
 - Transfers are blind. They go to the default number you set, or to an employee's number when a caller asks for that person. Without a number, the receptionist takes a message.
 - The AI doesn't reply to texts.
 - Google Calendar, Cal.com and Calendly are the only calendars. For a CRM or practice software, you use webhooks and the REST API.
-- LobbyStack makes no HIPAA claim, and a phone call ends at 30 minutes.
+- Digital Construct makes no HIPAA claim, and a phone call ends at 30 minutes.
 - The Free plan includes a phone number for 14 days. After that, you test in the browser.
 
 A live service is the better buy when you want a person on every call or your callers won't talk to an AI. Live agents also suit upset callers and sensitive subjects, and some vendors offer warm transfers (Moneypenny) and emergency dispatch (PATLive). For other AI vendors' prices and the cost of hiring, see [what AI receptionists cost and save](/blog/ai-receptionist-savings/).
@@ -303,7 +303,7 @@ An answering service is worth it when the jobs you win from answered calls bring
 
 **Missed calls × share that would book × profit per job ≥ monthly bill**
 
-In this example, every input is our assumption. Answering the calls you now miss wins you 2 extra jobs a month at $300 profit each, or $600. That covers every live bill in the 40-call row, and Ruby's $497, the highest, leaves $103. LobbyStack Starter costs $30 for the same calls. Try your own numbers in the [missed call revenue calculator](/missed-call-revenue-calculator/).
+In this example, every input is our assumption. Answering the calls you now miss wins you 2 extra jobs a month at $300 profit each, or $600. That covers every live bill in the 40-call row, and Ruby's $497, the highest, leaves $103. Digital Construct Starter costs $30 for the same calls. Try your own numbers in the [missed call revenue calculator](/missed-call-revenue-calculator/).
 
 ### When a live service is the better buy
 
@@ -331,13 +331,13 @@ For 40 three-minute calls a month, the median bill across 15 live services with 
 
 ### What is the cheapest answering service?
 
-The lowest published live entry price is ReceptionHQ's $25 a month plus $1.99 a call, for message taking only. Among per-minute services, AnswerNet is lowest at $29 a month plus $1.15 a minute, sold on AnsweringServicesUS.com, and AnswerFirst follows at $30 plus $1.60 to $1.95. At 40 three-minute calls, the cheapest live bills are $104.60 at ReceptionHQ and $127 at AnswerNet and A Message Center. LobbyStack's AI receptionist covers those calls for $30.
+The lowest published live entry price is ReceptionHQ's $25 a month plus $1.99 a call, for message taking only. Among per-minute services, AnswerNet is lowest at $29 a month plus $1.15 a minute, sold on AnsweringServicesUS.com, and AnswerFirst follows at $30 plus $1.60 to $1.95. At 40 three-minute calls, the cheapest live bills are $104.60 at ReceptionHQ and $127 at AnswerNet and A Message Center. Digital Construct's AI receptionist covers those calls for $30.
 
 For pay-as-you-go plans side by side, see the [cheapest way to have a real person answer the phone](/blog/best-answering-service-for-small-business/).
 
 ### How much does an answering service cost per call?
 
-Smith.ai's human plans work out to $7 to $10 a call, with extra calls at $8.50 to $11.50. A Message Center charges $2 a call on its $47 pay-as-you-go plan and $1.96 to $2.90 on its bundles, and ReceptionHQ charges $1.99 a call for message taking. At 3 minutes a call, the per-minute plans in our table come to about $3 to $15 a call. An AI receptionist costs less per call. On LobbyStack Starter (ours), at $0.20 a minute, a 3-minute call costs $0.60 and a 10-minute call $2.
+Smith.ai's human plans work out to $7 to $10 a call, with extra calls at $8.50 to $11.50. A Message Center charges $2 a call on its $47 pay-as-you-go plan and $1.96 to $2.90 on its bundles, and ReceptionHQ charges $1.99 a call for message taking. At 3 minutes a call, the per-minute plans in our table come to about $3 to $15 a call. An AI receptionist costs less per call. On Digital Construct Starter (ours), at $0.20 a minute, a 3-minute call costs $0.60 and a 10-minute call $2.
 
 ### How much does an after-hours answering service cost?
 
@@ -345,7 +345,7 @@ Most vendors in our table charge the same rate at night and on weekends, so an a
 
 ### Do answering services charge for spam calls?
 
-It depends on the vendor. Smith.ai leaves spam off the bill when Caller ID passes, and The Perfect Answer doesn't charge for spam calls. Ambs Call Center says solicitor calls and hang-ups use plan minutes. LobbyStack doesn't count calls under 10 seconds or calls it ends as spam.
+It depends on the vendor. Smith.ai leaves spam off the bill when Caller ID passes, and The Perfect Answer doesn't charge for spam calls. Ambs Call Center says solicitor calls and hang-ups use plan minutes. Digital Construct doesn't count calls under 10 seconds or calls it ends as spam.
 
 ### Do answering services require a contract?
 
@@ -355,4 +355,4 @@ Most live services in our table bill month to month, with a notice period in pla
 
 Multiply your monthly calls by your average call length, then find the closest minutes row in the volume table. That row shows each billing model's cost before you call a vendor.
 
-If the AI row fits, [LobbyStack pricing](/pricing/) starts at $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. No plan has a setup fee. The Free plan gives you 30 voice minutes a month to test your hardest calls, and a phone number free for 14 days. It needs no card. [Create a free account](https://app.lobbystack.com/en/signup).
+If the AI row fits, [Digital Construct pricing](/pricing/) starts at $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. No plan has a setup fee. The Free plan gives you 30 voice minutes a month to test your hardest calls, and a phone number free for 14 days. It needs no card. [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup).

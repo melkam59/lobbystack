@@ -1,4 +1,4 @@
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 
 // What each operator route needs a business to give the person, so the server
 // enforces a partner business's access level whatever the dashboard shows.

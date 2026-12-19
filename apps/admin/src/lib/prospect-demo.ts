@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { eq, sql } from "drizzle-orm";
 
-import { prospectDemos, withBusinessTransaction } from "@lobbystack/db";
+import { prospectDemos, withBusinessTransaction } from "@callcenter/db";
 import { getAppDatabase, getWorkerDatabase } from "./api-helpers";
 
 type WebVoiceAccess =

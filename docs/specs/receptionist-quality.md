@@ -6,7 +6,7 @@ This spec fixes the gaps that kept an agent from quoting prices, saving messages
 
 ## Why
 
-LobbyStack's own agent answers calls on lobbystack.com and on its phone number. A review of its calls from September 17 to November 28, 2026 found:
+Digital Construct Call Center's own agent answers calls on callcenter.srv1912542.hstgr.cloud and on its phone number. A review of its calls from September 17 to November 28, 2026 found:
 
 - about 240 calls since October 1, with 0 messages saved and 0 consultations booked
 - about 10 callers asked about pricing, and none heard a price until someone re-read the website on November 28. The agent said there was no public price list, pitched the partner program, or made up minute counts and billing rules
@@ -132,13 +132,13 @@ The profile and the event-type link add their own v1 fields in their own section
 
 Owner: `packages/providers/src/calendar.ts`, `packages/providers/src/calcom`, `packages/providers/src/calendly`, `packages/domain`, `packages/agent-core`, `apps/worker`.
 
-Today a connection books into one event type (`calendar_connections.selected_calendar_id`), sends no service name, and computes availability from LobbyStack's hours, employees and busy blocks. Cal.com bookings use a stand-in attendee email (`CALCOM_PLACEHOLDER_EMAIL_DOMAIN`) with the real email in notes. Website voice callers get no confirmation, because `bookAppointment` needs a phone.
+Today a connection books into one event type (`calendar_connections.selected_calendar_id`), sends no service name, and computes availability from Digital Construct Call Center's hours, employees and busy blocks. Cal.com bookings use a stand-in attendee email (`CALCOM_PLACEHOLDER_EMAIL_DOMAIN`) with the real email in notes. Website voice callers get no confirmation, because `bookAppointment` needs a phone.
 
 - **Provider interface**: add optional `listEventTypes`, `listSlots(eventTypeId, range)` and a booking write that takes an event type. Cal.com and Calendly implement them. Google Calendar has no event types and stays unchanged.
 - **Import and sync**: the 15-minute `calendar.reconcileBusiness` job imports the connection's event types as services and keeps name, length, description and price in sync. A service with the same name links instead of duplicating. A removed event type unlinks its service and turns it off.
 - **Linked services**: the calendar is the source of truth. Availability comes from the event type's slots, which already apply its schedule, buffers, minimum notice and limits. The event type's hosts decide who takes the meeting, so the agent skips the "which employee?" question. Unlinked services keep today's behavior.
 - **Attendee email**: the caller's confirmed email (decision 7) becomes the attendee, so Cal.com or Calendly sends its own confirmation, invite and meeting link. The agent asks for an email when it books a service with a meeting link, and on every website call.
-- **Website callers**: they confirm by email. The agent asks for a phone number only when they want a text, and then asks the texting-consent question. Phone callers with text consent still get LobbyStack's text with the link.
+- **Website callers**: they confirm by email. The agent asks for a phone number only when they want a text, and then asks the texting-consent question. Phone callers with text consent still get Digital Construct Call Center's text with the link.
 - **API**: v1 services expose read-only `calendar_event_type_id` and `sync_source`, `calendar` or `manual`.
 - **Docs**: `mintlify/integrations/calcom.mdx` and `calendly.mdx` in en, fr and es, and a changelog entry in four languages.
 

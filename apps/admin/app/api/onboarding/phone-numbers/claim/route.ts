@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
-import { reserveOnboardingNumberClaim } from "@lobbystack/domain";
+import { reserveOnboardingNumberClaim } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 import { getNumberClaimTokenSecret } from "@/lib/telephony";

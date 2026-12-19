@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { billingAccounts, businesses, businessNotifications, calls, contacts, createDatabaseClient, productEvents, refusedCallForwards } from "@lobbystack/db";
+import { billingAccounts, businesses, businessNotifications, calls, contacts, createDatabaseClient, productEvents, refusedCallForwards } from "@callcenter/db";
 
 import { CONCURRENT_CALL_STALE_MS, REFUSED_CALL_FORWARD_STALE_MS, admitRefusedCallForward, checkWebCallRoom, endRefusedCallForward, sipCallKey } from "./concurrentCalls";
 import { blockLiveCaller, finishLiveCall, startLivePhoneCall, startLiveWebCall } from "./liveCalls";
@@ -12,7 +12,7 @@ import { blockLiveCaller, finishLiveCall, startLivePhoneCall, startLiveWebCall }
 // two admissions can race for real.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -24,8 +24,8 @@ const roleUrl = (role: string) => {
   withRole.searchParams.set("options", `-c role=${role}`);
   return withRole.toString();
 };
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-const worker = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 const context = { db: worker?.db as NonNullable<typeof worker>["db"] };
 const created: string[] = [];
 afterAll(async () => {
@@ -50,7 +50,7 @@ async function openCall(businessId: string, ageMs = 60_000) {
 }
 
 const ring = (businessId: string, from?: string) => startLivePhoneCall(context, { businessId, sessionId: `live_${randomUUID()}`, ...(from ? { from } : {}), to: "+15815550100" });
-const browserCall = (businessId: string, billable = true) => startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "lobbystack-dashboard-test-call", billable });
+const browserCall = (businessId: string, billable = true) => startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "callcenter-dashboard-test-call", billable });
 const callSid = () => `CA${randomUUID().replace(/-/g, "")}`;
 const forward = (businessId: string, providerCallId: string, now?: Date) => admitRefusedCallForward(context, { businessId, providerCallId, ...(now ? { now } : {}) });
 /** Forwards in progress, as earlier admissions left them, each started `ageMs` ago. */
@@ -158,7 +158,7 @@ describe.skipIf(!testUrl)("calls at once against PostgreSQL", () => {
 
   it("leaves the landing site's demo unlimited while it still counts its minutes", async () => {
     const businessId = await business({ plan: "free_cloud", open: 5 });
-    const demo = await startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "lobbystack-landing", billable: true, limitCallsAtOnce: false });
+    const demo = await startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "callcenter-landing", billable: true, limitCallsAtOnce: false });
     const [row] = await admin!.db.select({ billingExcluded: calls.billingExcluded }).from(calls).where(eq(calls.id, demo.callId));
     expect(row).toEqual({ billingExcluded: false });
     // Its call still takes a slot from the business's own callers.
@@ -167,7 +167,7 @@ describe.skipIf(!testUrl)("calls at once against PostgreSQL", () => {
 
   it("records a refused dashboard test call without telling the admins, who already see the error", async () => {
     const businessId = await business({ plan: "free_cloud", open: 5 });
-    await expect(startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "lobbystack-dashboard-test-call", billable: true, notifyCallsAtLimit: false })).rejects.toMatchObject({ code: "concurrent_call_limit_reached" });
+    await expect(startLiveWebCall(context, { businessId, sessionId: `live_${randomUUID()}`, widgetId: "callcenter-dashboard-test-call", billable: true, notifyCallsAtLimit: false })).rejects.toMatchObject({ code: "concurrent_call_limit_reached" });
     await expect(checkWebCallRoom(context, { businessId, provider: "openai_live", notify: false })).resolves.toEqual({ limit: 5, plan: "free_cloud" });
     const events = await admin!.db.select({ id: productEvents.id }).from(productEvents).where(and(eq(productEvents.businessId, businessId), eq(productEvents.name, "voice.concurrent_limit_reached")));
     expect(events).toHaveLength(2);

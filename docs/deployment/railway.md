@@ -1,16 +1,16 @@
-# Deploy LobbyStack on Railway
+# Deploy Digital Construct Call Center on Railway
 
-LobbyStack's own production and staging moved to Dokploy on 2026-10-21; see [Deploy LobbyStack on Dokploy](dokploy.md). The Railway project stays frozen as a rollback until 2026-11-04: its admin runs in maintenance mode and its worker and staging services are stopped. Don't deploy to it or apply `.railway/railway.ts` in that time. This page still describes a Railway deployment for self-hosters and for that rollback.
+Digital Construct Call Center's own production and staging moved to Dokploy on 2026-10-21; see [Deploy Digital Construct Call Center on Dokploy](dokploy.md). The Railway project stays frozen as a rollback until 2026-11-04: its admin runs in maintenance mode and its worker and staging services are stopped. Don't deploy to it or apply `.railway/railway.ts` in that time. This page still describes a Railway deployment for self-hosters and for that rollback.
 
 ## Self-hosting template images
 
-The [LobbyStack Railway template](https://railway.com/deploy/lobbystack) runs the `latest` images that `.github/workflows/public-images.yml` pushes to `ghcr.io/lobbystack/lobbystack-{migrator,admin,worker}` after each commit to `main` that passes CI. A new deploy gets the image from the latest merge, with no publishing step. An existing deployment updates when its owner redeploys, or by itself through Railway's image auto-updates (**Settings > Source > Configure Auto Updates**), which the template turns on for `migrate`, `admin` and `worker` between 02:00 and 06:00 UTC.
+The [Digital Construct Call Center Railway template](https://railway.com/deploy/callcenter) runs the `latest` images that `.github/workflows/public-images.yml` pushes to `localhost/callcenter-{migrator,admin,worker}` after each commit to `main` that passes CI. A new deploy gets the image from the latest merge, with no publishing step. An existing deployment updates when its owner redeploys, or by itself through Railway's image auto-updates (**Settings > Source > Configure Auto Updates**), which the template turns on for `migrate`, `admin` and `worker` between 02:00 and 06:00 UTC.
 
 Railway updates each service on its own, so a new admin or worker can start before `migrate` has applied the migrations its image needs. Until then, the admin's `/api/health/ready` and the worker's `/health/ready` answer 503 and report the schema as `behind`. The new worker takes no jobs and no calls, and Railway keeps the previous admin and worker serving. The new admin and worker check the database again every 5 seconds, and take over once `migrate` finishes.
 
 The template sets a 300-second health check timeout. If `migrate` hasn't run by then, Railway marks the new admin or worker deployment failed and the previous one keeps serving. The next image pushed to `latest` tries again, or you can redeploy admin and worker after `migrate` finishes. Railway caps the timeout at 3,600 seconds in its settings, which can't cover a gap of several hours between services, so the template keeps 300 seconds. See [Railway's health checks](https://docs.railway.com/reference/healthchecks).
 
-Deployments made before 2026-12-01 still point at the `morencyr/lobbystack-*` images on Docker Hub, which no longer get updates. On each of the three services, change **Settings > Source** to the matching `ghcr.io/lobbystack/lobbystack-*:latest` image, turn on auto-updates, and deploy the staged changes. `.railway/README.md` covers how to change the template itself.
+Deployments made before 2026-12-01 still point at the `morencyr/callcenter-*` images on Docker Hub, which no longer get updates. On each of the three services, change **Settings > Source** to the matching `localhost/callcenter-*:latest` image, turn on auto-updates, and deploy the staged changes. `.railway/README.md` covers how to change the template itself.
 
 ## Infrastructure as Code
 
@@ -22,7 +22,7 @@ The admin reaches the worker's private hostname through `WORKER_INTERNAL_URL` to
 
 ## Configure shared variables
 
-- Database: `DATABASE_URL` for the service's main role, plus a `LOBBYSTACK_<ROLE>_PASSWORD` for each other role the service uses. Services build those role URLs from `DATABASE_URL`'s host. Set `LOBBYSTACK_<ROLE>_DATABASE_URL` only to point a role at a different host. The migrator connects with `DATABASE_URL` as given.
+- Database: `DATABASE_URL` for the service's main role, plus a `CALLCENTER_<ROLE>_PASSWORD` for each other role the service uses. Services build those role URLs from `DATABASE_URL`'s host. Set `CALLCENTER_<ROLE>_DATABASE_URL` only to point a role at a different host. The migrator connects with `DATABASE_URL` as given.
 - Redis: `REDIS_URL` and an environment-specific `REDIS_PREFIX`.
 - Security: `BETTER_AUTH_SECRET`, `INTERNAL_SERVICE_SECRET`, `INTERNAL_SERVICE_TOKEN`, `ENCRYPTION_KEY`, and `OTP_HASH_SECRET`. Admin and worker both need `INTERNAL_SERVICE_TOKEN` for call handoff.
 - GPT-Live: `LIVE_PROTOTYPE_ENABLED=true` and `OPENAI_API_KEY` on admin and worker, `OPENAI_WEBHOOK_SECRET` and `WORKER_INTERNAL_URL` on admin, and `TWILIO_SIP_TRUNK_SID` on worker. See [the voice runtime](../voice/runtime.md).

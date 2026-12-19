@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { chatLocale, initWidget, loaderLabels, readableOn } from "./index";
 
-afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.innerHTML = ""; delete (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance; });
+afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); document.body.innerHTML = ""; delete (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance; });
 
 function mountWidget(baseUrl: string | null = "https://admin.example.test"): HTMLIFrameElement {
   vi.useFakeTimers();
@@ -30,7 +30,7 @@ async function start(response: Response) {
   expect(fetchMock).not.toHaveBeenCalled();
   // Only the chat iframe is deferred: no src until the visitor opens.
   expect(frame.hasAttribute("src")).toBe(false);
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(frame.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
   expect(fetchMock).toHaveBeenCalledTimes(1);
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
@@ -44,16 +44,16 @@ it("does not issue a session request before the visitor opens the chat", () => {
   const frame = mountWidget();
   expect(fetchMock).not.toHaveBeenCalled();
   expect(frame.hasAttribute("src")).toBe(false);
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
 it("issues exactly one session request across successful repeated opens", async () => {
   const { frame, fetchMock } = await start(Response.json({ token: "fixture-session", expiresAt: "2099-01-01T00:00:00Z" }));
-  window.LobbyStack!.close();
-  window.LobbyStack!.open();
-  window.LobbyStack!.close();
-  window.LobbyStack!.open();
+  window.CallCenter!.close();
+  window.CallCenter!.open();
+  window.CallCenter!.close();
+  window.CallCenter!.open();
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(1);
   expect(frame.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
@@ -82,7 +82,7 @@ it("delivers the session to a lazily opened iframe that reports ready before the
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
   expect(fetchMock).not.toHaveBeenCalled();
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(fetchMock).toHaveBeenCalledTimes(1);
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "ready" } }));
@@ -99,12 +99,12 @@ it("retries the session request on a later open after a failure", async () => {
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
   expect(fetchMock).not.toHaveBeenCalled();
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(1);
-  window.LobbyStack!.close();
-  window.LobbyStack!.open();
+  window.CallCenter!.close();
+  window.CallCenter!.open();
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(2);
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "ready" } }));
@@ -150,8 +150,8 @@ it("keeps the sandbox and supports external links without exposing unsupported A
   const { frame } = await start(Response.json({ token: "fixture-session" }));
   expect(frame.getAttribute("sandbox")?.split(" ")).toEqual(expect.arrayContaining(["allow-scripts", "allow-same-origin", "allow-popups", "allow-popups-to-escape-sandbox"]));
   expect(frame.getAttribute("sandbox")).not.toContain("allow-top-navigation");
-  expect(Object.keys(window.LobbyStack!)).toEqual(["open", "close", "toggle"]);
-  window.LobbyStack!.close();
+  expect(Object.keys(window.CallCenter!)).toEqual(["open", "close", "toggle"]);
+  window.CallCenter!.close();
   expect((frame.parentElement as HTMLElement).inert).toBe(true);
 });
 
@@ -159,7 +159,7 @@ it("loads the chat from the loader's own origin when the snippet has no data-bas
   const fetchMock = vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" }));
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget(null);
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(frame.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
   expect(fetchMock).toHaveBeenCalledWith("https://admin.example.test/api/widget/session", expect.anything());
 });
@@ -170,12 +170,12 @@ it("sends a UUID visitor id on http pages without crypto.randomUUID and replaces
   const realCrypto = globalThis.crypto;
   // http pages expose getRandomValues but not randomUUID.
   vi.stubGlobal("crypto", { getRandomValues: realCrypto.getRandomValues.bind(realCrypto) });
-  window.localStorage.setItem("lobbystack.visitorId.fixture-key", "v-1760000000000-abc");
+  window.localStorage.setItem("callcenter.visitorId.fixture-key", "v-1760000000000-abc");
   mountWidget();
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   const { visitorId } = JSON.parse(fetchMock.mock.calls[0]![1].body as string) as { visitorId: string };
   expect(visitorId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-  expect(window.localStorage.getItem("lobbystack.visitorId.fixture-key")).toBe(visitorId);
+  expect(window.localStorage.getItem("callcenter.visitorId.fixture-key")).toBe(visitorId);
 });
 
 function mountTag(attributes: Record<string, string>, src = "https://admin.example.test/embed.js?key=fixture-key"): void {
@@ -187,32 +187,32 @@ function mountTag(attributes: Record<string, string>, src = "https://admin.examp
 }
 
 function bubble(): HTMLButtonElement {
-  return document.querySelector(".lobby-widget-bubble")!;
+  return document.querySelector(".callcenter-widget-bubble")!;
 }
 
 it("draws the bubble with the look saved in the dashboard over the script tag's attributes", () => {
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { color: "#112233", position: "bottom-left" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { color: "#112233", position: "bottom-left" } };
   mountTag({ "data-widget-key": "fixture-key", "data-color": "#ff0000", "data-position": "bottom-right" });
   expect(bubble().style.backgroundColor).toBe("rgb(17, 34, 51)");
   expect(bubble().getAttribute("data-position")).toBe("bottom-left");
-  expect(document.querySelector(".lobby-widget-frame-holder")!.getAttribute("data-position")).toBe("bottom-left");
+  expect(document.querySelector(".callcenter-widget-frame-holder")!.getAttribute("data-position")).toBe("bottom-left");
 });
 
 it("keeps the script tag's look for fields the dashboard did not save, and ignores invalid saved values", () => {
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { color: "red;background:url(x)", position: "top" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { color: "red;background:url(x)", position: "top" } };
   mountTag({ "data-widget-key": "fixture-key", "data-color": "#ff0000", "data-position": "bottom-left" });
   expect(bubble().style.backgroundColor).toBe("rgb(255, 0, 0)");
   expect(bubble().getAttribute("data-position")).toBe("bottom-left");
 });
 
 it("opens an older snippet that still asks for bottom center at bottom right", () => {
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { position: "bottom-center" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { position: "bottom-center" } };
   mountTag({ "data-widget-key": "fixture-key", "data-position": "bottom-center" });
   expect(bubble().getAttribute("data-position")).toBe("bottom-right");
 });
 
 it("ignores a look saved for another key", () => {
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "other-key": { color: "#112233", position: "bottom-left" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "other-key": { color: "#112233", position: "bottom-left" } };
   mountTag({ "data-widget-key": "fixture-key" });
   expect(bubble().style.backgroundColor).toBe("rgb(24, 24, 27)");
   expect(bubble().getAttribute("data-position")).toBe("bottom-right");
@@ -221,31 +221,31 @@ it("ignores a look saved for another key", () => {
 it("takes the widget key from the loader URL when the tag has no data-widget-key", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
   mountTag({});
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
 });
 
 it("tells the chat page the bubble's color, so it loads in that color", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { color: "#ffd100" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { color: "#ffd100" } };
   mountTag({ "data-widget-key": "fixture-key", "data-color": "#ff0000" });
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%23ffd100");
 });
 
 it("opens the chat in the business's language that the dashboard sent with the loader", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { color: "#ffd100", locale: "fr" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { color: "#ffd100", locale: "fr" } };
   mountTag({ "data-widget-key": "fixture-key" });
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%23ffd100&locale=fr");
 });
 
 it("leaves out a saved language the chat doesn't offer", () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { locale: "de" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { locale: "de" } };
   mountTag({ "data-widget-key": "fixture-key" });
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b");
 });
 
@@ -255,9 +255,9 @@ describe("the chat's language on a host page", () => {
   function chatLocaleOn(pageLang: string, appearance: Record<string, string>): string | null {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
     document.documentElement.lang = pageLang;
-    (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": appearance };
+    (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": appearance };
     mountTag({ "data-widget-key": "fixture-key" });
-    window.LobbyStack!.open();
+    window.CallCenter!.open();
     return new URL(document.querySelector("iframe")!.getAttribute("src")!).searchParams.get("locale");
   }
 
@@ -285,7 +285,7 @@ describe("the chat's language on a host page", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ token: "fixture-session" })));
     document.documentElement.lang = "fr";
     mountTag({ "data-widget-key": "fixture-key" }, "https://admin.example.test/embed.js");
-    window.LobbyStack!.open();
+    window.CallCenter!.open();
     expect(document.querySelector("iframe")!.getAttribute("src")).toBe("https://admin.example.test/embed/fixture-key?color=%2318181b&locale=fr");
   });
 
@@ -300,7 +300,7 @@ describe("the chat's language on a host page", () => {
 
 it("stacks the panel above the site's own fixed elements, with the bubble above the panel", () => {
   mountTag({ "data-widget-key": "fixture-key" });
-  const root = document.querySelector<HTMLElement>(".lobby-widget-root")!;
+  const root = document.querySelector<HTMLElement>(".callcenter-widget-root")!;
   // A fixed element is a stacking context. Without a z-index of its own, the
   // root kept the panel under any fixed element with one, such as a cookie bar.
   expect(Number(getComputedStyle(root).zIndex)).toBeGreaterThanOrEqual(2147483000);
@@ -314,11 +314,11 @@ it("waits for the page's body when the snippet runs in the head without defer", 
   try {
     expect(document.body).toBeNull();
     mountTag({ "data-widget-key": "fixture-key" });
-    expect(document.querySelector(".lobby-widget-bubble")).toBeNull();
+    expect(document.querySelector(".callcenter-widget-bubble")).toBeNull();
     document.documentElement.append(body);
     document.dispatchEvent(new Event("DOMContentLoaded"));
-    expect(body.querySelector(".lobby-widget-bubble")).not.toBeNull();
-    expect(body.querySelector(".lobby-widget-root iframe")).not.toBeNull();
+    expect(body.querySelector(".callcenter-widget-bubble")).not.toBeNull();
+    expect(body.querySelector(".callcenter-widget-root iframe")).not.toBeNull();
   } finally {
     if (!document.body) document.documentElement.append(body);
   }
@@ -327,7 +327,7 @@ it("waits for the page's body when the snippet runs in the head without defer", 
 it("draws the bubble's icon in near-black on a light color and in white on a dark one", () => {
   expect(readableOn("#ffd100")).toBe("#18181b");
   expect(readableOn("#0f766e")).toBe("#ffffff");
-  (window as unknown as Record<string, unknown>).__lobbyStackWidgetAppearance = { "fixture-key": { color: "#ffd100" } };
+  (window as unknown as Record<string, unknown>).__callCenterWidgetAppearance = { "fixture-key": { color: "#ffd100" } };
   mountTag({ "data-widget-key": "fixture-key" });
   expect(bubble().style.color).toBe("rgb(24, 24, 27)");
   expect(bubble().querySelectorAll("svg[stroke=currentColor]")).toHaveLength(2);
@@ -351,7 +351,7 @@ it("has the chat page solve a bot check when the server asks for one, then asks 
     .mockResolvedValueOnce(Response.json({ token: "checked-session", expiresAt: "2099-01-01T00:00:00Z" }));
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   await flush();
   // The chat page hasn't loaded yet, so it gets the request once it does.
@@ -373,7 +373,7 @@ it("renews a session with the live one, so the visitor solves no second check", 
   const fetchMock = vi.fn().mockImplementation(async () => Response.json({ token: `session-${fetchMock.mock.calls.length}`, expiresAt: new Date(Date.now() + 120_000).toISOString() }));
   vi.stubGlobal("fetch", fetchMock);
   mountWidget();
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   await flush();
   expect(JSON.parse(fetchMock.mock.calls[0]![1].body as string)).not.toHaveProperty("sessionToken");
   await vi.advanceTimersByTimeAsync(60_000);
@@ -386,15 +386,15 @@ it("tells the chat page the session failed when the bot check can't be solved", 
   const fetchMock = vi.fn().mockResolvedValue(Response.json({ code: "widget_challenge_required" }, { status: 403 }));
   vi.stubGlobal("fetch", fetchMock);
   const frame = mountWidget();
-  window.LobbyStack!.open();
+  window.CallCenter!.open();
   const post = vi.spyOn(frame.contentWindow!, "postMessage");
   await flush();
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "ready" } }));
   window.dispatchEvent(new MessageEvent("message", { origin: "https://admin.example.test", source: frame.contentWindow, data: { type: "challenge-failed" } }));
   expect(post).toHaveBeenCalledWith({ type: "session-error", code: "widget_session_failed" }, "https://admin.example.test");
   // A later open asks again.
-  window.LobbyStack!.close();
-  window.LobbyStack!.open();
+  window.CallCenter!.close();
+  window.CallCenter!.open();
   await flush();
   expect(fetchMock).toHaveBeenCalledTimes(2);
 });

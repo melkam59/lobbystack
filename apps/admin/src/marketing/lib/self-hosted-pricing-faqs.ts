@@ -5,14 +5,14 @@ import type { FaqItem } from "@/marketing/lib/seo"
 
 const en: FaqItem[] = [
   {
-    question: "Do I need a support plan to self-host LobbyStack?",
+    question: "Do I need a support plan to self-host Digital Construct?",
     answer:
       "No. The Complete edition is free under the MIT license and includes every feature. You pay your hosting provider, Twilio and OpenAI on your own accounts. A support plan adds help from our team.",
   },
   {
     question: "What does a support plan cover?",
     answer:
-      "Questions about installing, configuring and upgrading the LobbyStack releases we publish, and bugs you find in them. That includes Docker, the Twilio SIP trunk, OpenAI, and your email and calendar providers. Enterprise support adds a guided install call, upgrades with you on a call and a monthly check-in.",
+      "Questions about installing, configuring and upgrading the Digital Construct releases we publish, and bugs you find in them. That includes Docker, the Twilio SIP trunk, OpenAI, and your email and calendar providers. Enterprise support adds a guided install call, upgrades with you on a call and a monthly check-in.",
   },
   {
     question: "What isn't covered?",
@@ -27,10 +27,10 @@ const en: FaqItem[] = [
   {
     question: "How do I reach support after I buy?",
     answer:
-      "Your Polar receipt explains it. Email support@lobbystack.com from the address you bought with, and we answer Monday to Friday, 9:00 to 17:00 Eastern. With Enterprise support, your named engineer emails you within 1 business day to set up your Slack channel and book your install call.",
+      "Your Polar receipt explains it. Email support@callcenter.srv1912542.hstgr.cloud from the address you bought with, and we answer Monday to Friday, 9:00 to 17:00 Eastern. With Enterprise support, your named engineer emails you within 1 business day to set up your Slack channel and book your install call.",
   },
   {
-    question: "Can you help me move from LobbyStack Cloud to my own servers?",
+    question: "Can you help me move from Digital Construct Cloud to my own servers?",
     answer:
       "Yes, with Enterprise support. We plan the move with you and walk through each step on a call. On Premium support, you can ask us questions about the move by email.",
   },
@@ -43,14 +43,14 @@ const en: FaqItem[] = [
 
 const fr: FaqItem[] = [
   {
-    question: "Faut-il un forfait de support pour auto-héberger LobbyStack ?",
+    question: "Faut-il un forfait de support pour auto-héberger Digital Construct ?",
     answer:
       "Non. L'Édition complète est gratuite sous licence MIT et comprend toutes les fonctionnalités. Vous payez votre hébergeur, Twilio et OpenAI avec vos propres comptes. Un forfait de support ajoute l'aide de notre équipe.",
   },
   {
     question: "Que couvre un forfait de support ?",
     answer:
-      "Les questions sur l'installation, la configuration et la mise à jour des versions de LobbyStack que nous publions, et les bogues que vous y trouvez. Cela comprend Docker, le trunk SIP Twilio, OpenAI et vos fournisseurs de courriel et d'agenda. Le Support Enterprise ajoute un appel d'installation guidée, des mises à jour faites avec vous en appel et un suivi mensuel.",
+      "Les questions sur l'installation, la configuration et la mise à jour des versions de Digital Construct que nous publions, et les bogues que vous y trouvez. Cela comprend Docker, le trunk SIP Twilio, OpenAI et vos fournisseurs de courriel et d'agenda. Le Support Enterprise ajoute un appel d'installation guidée, des mises à jour faites avec vous en appel et un suivi mensuel.",
   },
   {
     question: "Qu'est-ce qui n'est pas couvert ?",
@@ -65,10 +65,10 @@ const fr: FaqItem[] = [
   {
     question: "Comment joindre le support après l'achat ?",
     answer:
-      "Votre reçu Polar l'explique. Écrivez à support@lobbystack.com depuis l'adresse utilisée pour l'achat. Nous répondons du lundi au vendredi, de 9 h à 17 h, heure de l'Est. Avec le Support Enterprise, votre ingénieur attitré vous écrit en 1 jour ouvrable pour ouvrir votre canal Slack et fixer votre appel d'installation.",
+      "Votre reçu Polar l'explique. Écrivez à support@callcenter.srv1912542.hstgr.cloud depuis l'adresse utilisée pour l'achat. Nous répondons du lundi au vendredi, de 9 h à 17 h, heure de l'Est. Avec le Support Enterprise, votre ingénieur attitré vous écrit en 1 jour ouvrable pour ouvrir votre canal Slack et fixer votre appel d'installation.",
   },
   {
-    question: "Pouvez-vous m'aider à passer de LobbyStack Cloud à mes propres serveurs ?",
+    question: "Pouvez-vous m'aider à passer de Digital Construct Cloud à mes propres serveurs ?",
     answer:
       "Oui, avec le Support Enterprise. Nous planifions le passage avec vous et parcourons chaque étape en appel. Avec le Support Premium, vous pouvez nous poser vos questions sur le passage par courriel.",
   },
@@ -81,14 +81,14 @@ const fr: FaqItem[] = [
 
 const es: FaqItem[] = [
   {
-    question: "¿Necesito un plan de soporte para autoalojar LobbyStack?",
+    question: "¿Necesito un plan de soporte para autoalojar Digital Construct?",
     answer:
       "No. La Edición completa es gratuita con licencia MIT e incluye todas las funciones. Usted paga su hosting, Twilio y OpenAI con sus propias cuentas. Un plan de soporte suma la ayuda de nuestro equipo.",
   },
   {
     question: "¿Qué cubre un plan de soporte?",
     answer:
-      "Preguntas sobre la instalación, la configuración y la actualización de las versiones de LobbyStack que publicamos, y los errores que encuentre en ellas. Eso incluye Docker, el trunk SIP de Twilio, OpenAI y sus proveedores de correo y calendario. El Soporte Enterprise añade una llamada de instalación guiada, actualizaciones hechas con usted en una llamada y un seguimiento mensual.",
+      "Preguntas sobre la instalación, la configuración y la actualización de las versiones de Digital Construct que publicamos, y los errores que encuentre en ellas. Eso incluye Docker, el trunk SIP de Twilio, OpenAI y sus proveedores de correo y calendario. El Soporte Enterprise añade una llamada de instalación guiada, actualizaciones hechas con usted en una llamada y un seguimiento mensual.",
   },
   {
     question: "¿Qué no cubre?",
@@ -103,10 +103,10 @@ const es: FaqItem[] = [
   {
     question: "¿Cómo contacto al soporte después de comprar?",
     answer:
-      "Su recibo de Polar lo explica. Escriba a support@lobbystack.com desde la dirección con la que compró. Respondemos de lunes a viernes, de 9:00 a 17:00, hora del Este. Con el Soporte Enterprise, su ingeniero asignado le escribe en 1 día hábil para abrir su canal de Slack y agendar su llamada de instalación.",
+      "Su recibo de Polar lo explica. Escriba a support@callcenter.srv1912542.hstgr.cloud desde la dirección con la que compró. Respondemos de lunes a viernes, de 9:00 a 17:00, hora del Este. Con el Soporte Enterprise, su ingeniero asignado le escribe en 1 día hábil para abrir su canal de Slack y agendar su llamada de instalación.",
   },
   {
-    question: "¿Pueden ayudarme a pasar de LobbyStack Cloud a mis propios servidores?",
+    question: "¿Pueden ayudarme a pasar de Digital Construct Cloud a mis propios servidores?",
     answer:
       "Sí, con el Soporte Enterprise. Planificamos el paso con usted y recorremos cada etapa en una llamada. Con el Soporte Premium, puede hacernos preguntas sobre el paso por correo.",
   },
@@ -119,14 +119,14 @@ const es: FaqItem[] = [
 
 const sr: FaqItem[] = [
   {
-    question: "Da li mi treba paket podrške da bih sam hostovao LobbyStack?",
+    question: "Da li mi treba paket podrške da bih sam hostovao Digital Construct?",
     answer:
       "Ne. Kompletno izdanje je besplatno pod MIT licencom i ima sve funkcije. Hosting, Twilio i OpenAI plaćate preko svojih naloga. Paket podrške Vam daje pomoć našeg tima.",
   },
   {
     question: "Šta pokriva paket podrške?",
     answer:
-      "Pitanja o instalaciji, podešavanju i ažuriranju LobbyStack izdanja koja objavljujemo, i greške koje u njima pronađete. To uključuje Docker, Twilio SIP trunk, OpenAI i Vaše dobavljače e-pošte i kalendara. Enterprise podrška dodaje poziv za vođenu instalaciju, ažuriranja koja radimo zajedno u pozivu i mesečnu proveru.",
+      "Pitanja o instalaciji, podešavanju i ažuriranju Digital Construct izdanja koja objavljujemo, i greške koje u njima pronađete. To uključuje Docker, Twilio SIP trunk, OpenAI i Vaše dobavljače e-pošte i kalendara. Enterprise podrška dodaje poziv za vođenu instalaciju, ažuriranja koja radimo zajedno u pozivu i mesečnu proveru.",
   },
   {
     question: "Šta nije pokriveno?",
@@ -141,10 +141,10 @@ const sr: FaqItem[] = [
   {
     question: "Kako da dobijem podršku posle kupovine?",
     answer:
-      "Polarov račun to objašnjava. Pišite na support@lobbystack.com sa adrese sa koje ste kupili. Odgovaramo od ponedeljka do petka, od 9:00 do 17:00 po istočnom vremenu (ET). Uz Enterprise podršku, Vaš zaduženi inženjer Vam piše u roku od 1 radnog dana da otvori Slack kanal i zakaže poziv za instalaciju.",
+      "Polarov račun to objašnjava. Pišite na support@callcenter.srv1912542.hstgr.cloud sa adrese sa koje ste kupili. Odgovaramo od ponedeljka do petka, od 9:00 do 17:00 po istočnom vremenu (ET). Uz Enterprise podršku, Vaš zaduženi inženjer Vam piše u roku od 1 radnog dana da otvori Slack kanal i zakaže poziv za instalaciju.",
   },
   {
-    question: "Možete li da mi pomognete da pređem sa LobbyStack Cloud-a na svoje servere?",
+    question: "Možete li da mi pomognete da pređem sa Digital Construct Cloud-a na svoje servere?",
     answer:
       "Da, uz Enterprise podršku. Prelazak planiramo zajedno i prolazimo kroz svaki korak u pozivu. Uz Premium podršku, pitanja o prelasku možete da nam pošaljete e-poštom.",
   },

@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ArrowRight, Bot, CircleHelp, FileText, Globe, MessageCircle, MessageSquare, MessagesSquare, MoreHorizontal, Phone, Plus, type LucideIcon } from "lucide-react";
-import { intlLocale } from "@lobbystack/shared";
+import { intlLocale } from "@callcenter/shared";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";

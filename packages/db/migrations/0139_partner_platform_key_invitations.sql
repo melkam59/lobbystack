@@ -25,7 +25,7 @@ $$;
 -- stays the partner's either way. The partner's owners and admins aren't on
 -- its businesses' teams, so this reads every business's invitations, and only
 -- for an owner or admin of the key's partner once the key is revoked. Returns
--- the invitations it revoked. Only lobbystack_app, which the console uses,
+-- the invitations it revoked. Only callcenter_app, which the console uses,
 -- may call it.
 CREATE OR REPLACE FUNCTION app.revoke_partner_platform_key_invitations(p_key_id uuid)
 RETURNS TABLE (invitation_id uuid, business_id uuid)
@@ -60,4 +60,4 @@ BEGIN
   SELECT audited.entity_id, audited.business_id FROM audited;
 END $$;
 REVOKE ALL ON FUNCTION app.revoke_partner_platform_key_invitations(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.revoke_partner_platform_key_invitations(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.revoke_partner_platform_key_invitations(uuid) TO callcenter_app;

@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, gt, gte, isNull, lt, ne, notInArray, sql } from "drizzle-orm";
 
-import { agentOfRow, agents, appointments, calls, contacts, phoneNumbers, services, staff, type DatabaseTransaction } from "@lobbystack/db";
-import { normalizeStaffFirstMode, type StaffFirstMode } from "@lobbystack/shared";
+import { agentOfRow, agents, appointments, calls, contacts, phoneNumbers, services, staff, type DatabaseTransaction } from "@callcenter/db";
+import { normalizeStaffFirstMode, type StaffFirstMode } from "@callcenter/shared";
 
 /**
  * Lists for the operator dashboard. Each row carries the contact's name, phone,

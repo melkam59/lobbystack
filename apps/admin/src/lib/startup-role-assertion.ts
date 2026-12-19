@@ -1,13 +1,13 @@
-import { assertDatabaseRole, type DatabaseClient, type DatabaseRole } from "@lobbystack/db";
-import { isMaintenanceMode } from "@lobbystack/shared";
+import { assertDatabaseRole, type DatabaseClient, type DatabaseRole } from "@callcenter/db";
+import { isMaintenanceMode } from "@callcenter/shared";
 
 import { getDatabase } from "./databases";
 
 export const ADMIN_RUNTIME_DATABASE_ROLES = [
-  "lobbystack_app",
-  "lobbystack_auth",
-  "lobbystack_worker",
-  "lobbystack_dispatcher",
+  "callcenter_app",
+  "callcenter_auth",
+  "callcenter_worker",
+  "callcenter_dispatcher",
 ] as const satisfies readonly DatabaseRole[];
 
 export type AdminStartupContext = {

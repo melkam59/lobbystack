@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { hasMinimumRole } from "@lobbystack/domain";
-import { businesses } from "@lobbystack/db";
+import { hasMinimumRole } from "@callcenter/domain";
+import { businesses } from "@callcenter/db";
 import { jsonError } from "@/lib/api-helpers";
 import { runtimeDeploymentMode } from "@/lib/deployment-mode";
 import { operatorRoute } from "@/lib/operator-request";

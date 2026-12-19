@@ -1,4 +1,4 @@
--- Platform API keys onboard and manage businesses for LobbyStack and its
+-- Platform API keys onboard and manage businesses for Digital Construct Call Center and its
 -- partners. The keys live in the admin's PLATFORM_API_KEYS environment
 -- variable. A key whose access is "partner" reaches only the businesses linked
 -- to its partner here; a key whose access is "all" reaches every business.
@@ -22,8 +22,8 @@ DROP POLICY IF EXISTS platform_partner_businesses_tenant_isolation ON public.pla
 CREATE POLICY platform_partner_businesses_tenant_isolation ON public.platform_partner_businesses
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND app.current_actor_type() IN ('system', 'worker'));
-GRANT SELECT ON public.platform_partner_businesses TO lobbystack_app, lobbystack_readonly;
-GRANT SELECT, INSERT, DELETE ON public.platform_partner_businesses TO lobbystack_worker;
+GRANT SELECT ON public.platform_partner_businesses TO callcenter_app, callcenter_readonly;
+GRANT SELECT, INSERT, DELETE ON public.platform_partner_businesses TO callcenter_worker;
 
 -- A platform key acts as the account named by its owner_email. API requests
 -- arrive with no user context, so this resolver maps that email to the user
@@ -45,4 +45,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_platform_key_owner(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_platform_key_owner(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_platform_key_owner(text) TO callcenter_worker;

@@ -20,8 +20,8 @@ Les points de terminaison de liste renvoient jusqu'à 25 éléments par page, du
 Les filtres de liste, comme `status`, `starts_after`, `starts_before` et `contact_id` sur `GET /appointments`, se combinent entre eux et avec la pagination. Pour obtenir la page suivante, envoyez la même requête, filtres compris, avec `cursor` égal à `next_cursor`. Sur la dernière page, `next_cursor` vaut `null` et `has_more` vaut `false`. Traitez le curseur comme une chaîne opaque, car son format peut changer.
 
 ```bash
-curl "https://app.lobbystack.com/api/v1/contacts?limit=50&cursor=your_next_cursor" \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+curl "https://app.callcenter.srv1912542.hstgr.cloud/api/v1/contacts?limit=50&cursor=your_next_cursor" \
+  -H "Authorization: Bearer $CALLCENTER_API_KEY"
 ```
 
 `GET /services`, `GET /staff`, `GET /availability` et `GET /webhooks` renvoient tous les éléments sur une seule page.
@@ -42,8 +42,8 @@ Certains points de terminaison de liste acceptent des filtres en paramètres de 
 Pour lister les appels d'hier d'une entreprise située à Toronto :
 
 ```bash
-curl "https://app.lobbystack.com/api/v1/calls?started_after=2026-09-26T00:00:00-04:00&started_before=2026-09-27T00:00:00-04:00" \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY"
+curl "https://app.callcenter.srv1912542.hstgr.cloud/api/v1/calls?started_after=2026-09-26T00:00:00-04:00&started_before=2026-09-27T00:00:00-04:00" \
+  -H "Authorization: Bearer $CALLCENTER_API_KEY"
 ```
 
 Encodez le `+` d'un décalage comme `+01:00` sous la forme `%2B01:00` dans l'URL.
@@ -62,26 +62,26 @@ Une erreur réseau peut vous laisser dans le doute : la requête a-t-elle foncti
 - `POST /phone-numbers/claims`, `POST /phone-numbers/extra/claims` et `POST /phone-numbers/{phone_number_id}/replace`, qui l'exigent
 - `POST /team/invitations`, qui l'exige
 
-`POST /webhooks` ignore cet en-tête, pour que LobbyStack ne garde jamais de copie du secret de signature. Si une création échoue à cause d'une erreur réseau, vérifiez `GET /webhooks` avant de relancer.
+`POST /webhooks` ignore cet en-tête, pour que Digital Construct Call Center ne garde jamais de copie du secret de signature. Si une création échoue à cause d'une erreur réseau, vérifiez `GET /webhooks` avant de relancer.
 
-`POST /contacts/passcodes` et `POST /contacts/passcodes/generate` l'ignorent aussi, pour que LobbyStack ne garde jamais de copie d'un code PIN. Renvoyer les mêmes codes PIN à `POST /contacts/passcodes` les définit simplement de nouveau. Si `POST /contacts/passcodes/generate` échoue à cause d'une erreur réseau, cherchez les contacts dont `passcode.set_at` date de cette requête, et donnez-leur de nouveaux codes PIN avec `contact_ids`.
+`POST /contacts/passcodes` et `POST /contacts/passcodes/generate` l'ignorent aussi, pour que Digital Construct Call Center ne garde jamais de copie d'un code PIN. Renvoyer les mêmes codes PIN à `POST /contacts/passcodes` les définit simplement de nouveau. Si `POST /contacts/passcodes/generate` échoue à cause d'une erreur réseau, cherchez les contacts dont `passcode.set_at` date de cette requête, et donnez-leur de nouveaux codes PIN avec `contact_ids`.
 
-`POST /team/claim-link` l'ignore aussi, pour que LobbyStack ne garde jamais de copie du lien qui remet l'entreprise. Chaque requête envoie un nouveau lien et révoque le précédent : après une erreur réseau, cherchez dans `GET /team` une invitation en attente avec `transfers_ownership` avant de relancer.
+`POST /team/claim-link` l'ignore aussi, pour que Digital Construct Call Center ne garde jamais de copie du lien qui remet l'entreprise. Chaque requête envoie un nouveau lien et révoque le précédent : après une erreur réseau, cherchez dans `GET /team` une invitation en attente avec `transfers_ownership` avant de relancer.
 
 ```bash
-curl https://app.lobbystack.com/api/v1/appointments \
-  -H "Authorization: Bearer $LOBBYSTACK_API_KEY" \
+curl https://app.callcenter.srv1912542.hstgr.cloud/api/v1/appointments \
+  -H "Authorization: Bearer $CALLCENTER_API_KEY" \
   -H "Idempotency-Key: 7d4a6c6e-booking-for-order-1182" \
   -H "Content-Type: application/json" \
   -d '{"service_id":"df8a2c34-d306-4292-a055-1b739ef74991","starts_at":"2026-09-29T09:30:00-04:00","contact_phone":"+14165550134"}'
 ```
 
-LobbyStack mémorise chaque clé pendant 24 heures, par clé API et par opération. Le [serveur MCP](/fr/ai/mcp) partage ces clés : `book_appointment`, `create_contact` et `add_knowledge` comptent comme `POST /appointments`, `POST /contacts` et `POST /knowledge`.
+Digital Construct Call Center mémorise chaque clé pendant 24 heures, par clé API et par opération. Le [serveur MCP](/fr/ai/mcp) partage ces clés : `book_appointment`, `create_contact` et `add_knowledge` comptent comme `POST /appointments`, `POST /contacts` et `POST /knowledge`.
 
-- Une nouvelle tentative avec le même corps reçoit de nouveau la première réponse, avec l'en-tête `Idempotent-Replayed: true`. L'API ne crée pas de deuxième rendez-vous. LobbyStack compare les valeurs JSON, donc l'ordre des clés et les espaces n'ont pas d'importance.
+- Une nouvelle tentative avec le même corps reçoit de nouveau la première réponse, avec l'en-tête `Idempotent-Replayed: true`. L'API ne crée pas de deuxième rendez-vous. Digital Construct Call Center compare les valeurs JSON, donc l'ordre des clés et les espaces n'ont pas d'importance.
 - La même clé avec un corps différent renvoie `422` avec le code `idempotency_key_reused`.
 - Une nouvelle tentative qui arrive pendant que la première requête est encore en cours attend sa fin, puis reçoit sa réponse.
-- LobbyStack enregistre la clé et le changement ensemble. Si la première requête a échoué avec une erreur, rien n'a été enregistré, donc votre nouvelle tentative s'exécute de nouveau.
+- Digital Construct Call Center enregistre la clé et le changement ensemble. Si la première requête a échoué avec une erreur, rien n'a été enregistré, donc votre nouvelle tentative s'exécute de nouveau.
 
 Utilisez une valeur unique par opération, comme un UUID ou votre propre numéro de commande.
 
@@ -115,21 +115,21 @@ Les erreurs ont toutes la même forme :
 | 409 | `idempotency_request_in_progress` | Une requête avec la même `Idempotency-Key` est encore en cours. Réessayez dans un instant. |
 | 422 | `idempotency_key_reused` | La `Idempotency-Key` a déjà servi avec un corps différent. |
 | 429 | `rate_limited` | La clé a fait trop de requêtes. Attendez le nombre de secondes indiqué par `Retry-After`. |
-| 503 | `rate_limit_unavailable` | LobbyStack ne peut pas vérifier la limite de débit pour le moment. Réessayez dans un instant. |
+| 503 | `rate_limit_unavailable` | Digital Construct Call Center ne peut pas vérifier la limite de débit pour le moment. Réessayez dans un instant. |
 | 503 | `phone_numbers_unavailable` | Le déploiement n'a pas de fournisseur de téléphonie : il ne peut ni chercher ni acheter de numéros. |
-| 500 | `internal_error` | Une erreur s'est produite du côté de LobbyStack. Le message contient une référence à transmettre au soutien. |
+| 500 | `internal_error` | Une erreur s'est produite du côté de Digital Construct Call Center. Le message contient une référence à transmettre au soutien. |
 
 ## Réserver par l'API
 
 L'API suit les mêmes règles que l'agent IA :
 
 - `POST /appointments` et `POST /appointments/{appointment_id}/reschedule` fonctionnent seulement quand le `booking_mode` de l'entreprise vaut `instant`. Lisez-le avec `GET /business`.
-- L'heure demandée doit être dans les heures d'ouverture, éviter les fermetures et les autres rendez-vous, et être libre dans un Google Calendar connecté. Quand LobbyStack ne peut pas confirmer que le calendrier est à jour, il considère ce créneau comme occupé.
+- L'heure demandée doit être dans les heures d'ouverture, éviter les fermetures et les autres rendez-vous, et être libre dans un Google Calendar connecté. Quand Digital Construct Call Center ne peut pas confirmer que le calendrier est à jour, il considère ce créneau comme occupé.
 - Un jour peut avoir plusieurs plages d'ouverture, comme de 09:00 à 12:00 et de 13:00 à 17:00. Envoyez chacune comme une entrée distincte dans `hours`. Une entreprise sans heures d'ouverture n'a aucun créneau réservable.
-- Les nouvelles réservations se synchronisent avec le calendrier connecté et mettent en file d'attente les textos habituels de confirmation et de rappel. LobbyStack ne les envoie qu'aux contacts qui ont accepté de recevoir des textos. Sur une instance auto-hébergée, passez `"sms_consent": true` quand le client a donné son accord pendant la réservation. Sur LobbyStack Cloud, les textos partent du numéro partagé de LobbyStack, et seul l'agent peut recueillir ce consentement, pendant un appel : `sms_consent` n'a donc aucun effet.
-- Si vous changez le `phone` d'un contact avec `PATCH /contacts/{contact_id}`, LobbyStack retire son accord pour recevoir des textos, puisqu'il l'avait donné pour l'ancien numéro. Un contact qui s'est désabonné le reste.
-- Pour réserver avec une personne précise, passez `staff_id`. Sans ce champ, LobbyStack choisit un membre du personnel libre qui offre le service.
-- L'annulation fonctionne dans tous les modes de réservation. Annuler un rendez-vous déjà annulé le renvoie sans changement. Quand vous annulez un rendez-vous à venir et que le client a accepté de recevoir des textos, LobbyStack lui envoie un texto pour le prévenir.
+- Les nouvelles réservations se synchronisent avec le calendrier connecté et mettent en file d'attente les textos habituels de confirmation et de rappel. Digital Construct Call Center ne les envoie qu'aux contacts qui ont accepté de recevoir des textos. Sur une instance auto-hébergée, passez `"sms_consent": true` quand le client a donné son accord pendant la réservation. Sur Digital Construct Call Center Cloud, les textos partent du numéro partagé de Digital Construct Call Center, et seul l'agent peut recueillir ce consentement, pendant un appel : `sms_consent` n'a donc aucun effet.
+- Si vous changez le `phone` d'un contact avec `PATCH /contacts/{contact_id}`, Digital Construct Call Center retire son accord pour recevoir des textos, puisqu'il l'avait donné pour l'ancien numéro. Un contact qui s'est désabonné le reste.
+- Pour réserver avec une personne précise, passez `staff_id`. Sans ce champ, Digital Construct Call Center choisit un membre du personnel libre qui offre le service.
+- L'annulation fonctionne dans tous les modes de réservation. Annuler un rendez-vous déjà annulé le renvoie sans changement. Quand vous annulez un rendez-vous à venir et que le client a accepté de recevoir des textos, Digital Construct Call Center lui envoie un texto pour le prévenir.
 
 Les clés API agissent au nom de l'entreprise, donc l'API saute la vérification de l'appelant que l'agent fait au téléphone.
 

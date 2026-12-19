@@ -1,4 +1,4 @@
-import { runtimeLocaleName, type AiUsage, type RuntimeLocale } from "@lobbystack/shared";
+import { runtimeLocaleName, type AiUsage, type RuntimeLocale } from "@callcenter/shared";
 import type { LanguageModel } from "ai";
 import { z } from "zod";
 

@@ -1,5 +1,5 @@
-const AFFILIATE_REFERRAL_STORAGE_KEY = "lobbystack.affiliate.referralCode";
-const AFFILIATE_VISITOR_STORAGE_KEY = "lobbystack.affiliate.visitorId";
+const AFFILIATE_REFERRAL_STORAGE_KEY = "callcenter.affiliate.referralCode";
+const AFFILIATE_VISITOR_STORAGE_KEY = "callcenter.affiliate.visitorId";
 
 // Storage can be missing or throw (blocked site data, some private windows).
 // Referral tracking is best effort and must never break signup or onboarding.

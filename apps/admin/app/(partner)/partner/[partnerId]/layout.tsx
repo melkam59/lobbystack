@@ -1,8 +1,8 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { getPartnerSetupGuide, listUserBusinesses, listUserPartners, partnerHasBillingPage } from "@lobbystack/domain";
-import { isUuid, partnerFeatures } from "@lobbystack/shared";
+import { getPartnerSetupGuide, listUserBusinesses, listUserPartners, partnerHasBillingPage } from "@callcenter/domain";
+import { isUuid, partnerFeatures } from "@callcenter/shared";
 import { PartnerShell } from "@/components/partner-shell";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { getSession } from "@/lib/auth";

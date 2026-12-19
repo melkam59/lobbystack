@@ -4,7 +4,7 @@ seoTitle: "Recepcionista virtual, con IA o humana: costos en 2026"
 description: "¿Recepcionista con IA o humana? Compare una recepcionista con IA, una virtual y una en nómina por costo, horario y llamadas, con precios de noviembre de 2026."
 pubDate: 2026-07-30T09:50:00-04:00
 updatedDate: 2026-11-24T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/ai-receptionist-vs-virtual-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-receptionist-vs-virtual-receptionist"
 
 Una **recepcionista con IA** cuesta menos que una recepcionista humana, contesta a cualquier hora y atiende varias llamadas a la vez. Una **recepcionista humana** maneja mejor a quien llama molesto y las peticiones fuera de lo común, ya trabaje a distancia como recepcionista virtual o en su recepción. En noviembre de 2026, la IA costaba entre $0.19 y $0.50 por minuto, una recepcionista virtual humana entre $1 y $5, y una contratación a tiempo completo unos $4,610 al mes con prestaciones.
 
-*Precios revisados el 24 de noviembre de 2026. LobbyStack escribió esta guía y vende una recepcionista con IA, así que incluimos nuestro propio plan más abajo y lo señalamos como nuestro.*
+*Precios revisados el 24 de noviembre de 2026. Digital Construct escribió esta guía y vende una recepcionista con IA, así que incluimos nuestro propio plan más abajo y lo señalamos como nuestro.*
 
 Empiece por las llamadas que recibe. Las reservas rutinarias y las preguntas frecuentes premian la rapidez y las reglas fijas. Las llamadas delicadas o fuera de lo común piden una persona al teléfono. También puede repartir el trabajo: la IA atiende el exceso de llamadas y las de fuera de horario, y una persona atiende el resto.
 
@@ -61,7 +61,7 @@ Para cada proveedor tomamos la forma más barata de cubrir 120 minutos, ya sea u
 ### Recepcionistas con IA
 
 - [AI-Receptionist.com](https://ai-receptionist.com/pricing): $14 por 75 minutos + 45 minutos de Booster Pack a $0.25 = $25.25
-- LobbyStack Starter (nuestro): $30 por 150 minutos
+- Digital Construct Starter (nuestro): $30 por 150 minutos
 - [Upfirst](https://upfirst.ai/pricing), que cobra por llamada: $24.95 por 30 llamadas + 10 × $1.50 = $39.95
 - [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing): $29 por 75 minutos telefónicos + 45 × $0.40 = $47
 - [Goodcall](https://www.goodcall.com/pricing): $79 por hasta 100 personas distintas que llaman
@@ -80,11 +80,11 @@ Una empleada, además, cubre una sola línea durante un solo turno. Las llamadas
 
 Un plan por llamada cobra lo mismo sin importar la duración, y un plan por minuto cobra según los minutos. Las llamadas cortas favorecen el cobro por minuto, y las tomas de datos largas, el cobro por llamada. Las tarifas de cada servicio con personas están en [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
-Dos servicios con la misma tarifa por minuto también pueden cobrarle importes distintos por la misma llamada. SAS factura por segundo. [PATLive](https://www.patlive.com/faq/) cobra el primer minuto completo y después tramos de 6 segundos. LobbyStack cuenta el uso de voz en segundos, sin redondear hacia arriba, y no le cobra las llamadas de menos de 10 segundos ni las que la recepcionista corta por spam. Pregunte a cualquier otro servicio en qué tramos factura antes de firmar.
+Dos servicios con la misma tarifa por minuto también pueden cobrarle importes distintos por la misma llamada. SAS factura por segundo. [PATLive](https://www.patlive.com/faq/) cobra el primer minuto completo y después tramos de 6 segundos. Digital Construct cuenta el uso de voz en segundos, sin redondear hacia arriba, y no le cobra las llamadas de menos de 10 segundos ni las que la recepcionista corta por spam. Pregunte a cualquier otro servicio en qué tramos factura antes de firmar.
 
 ### Tarifas de configuración y otros cargos
 
-Ruby, SAS, Smith.ai y Abby Connect declaran que no cobran tarifa de configuración, y LobbyStack no la cobra en ningún plan. Pregunte también por los cargos adicionales por llamada, como los $1.50 que Smith.ai Virtual Front Desk suma por cada reserva.
+Ruby, SAS, Smith.ai y Abby Connect declaran que no cobran tarifa de configuración, y Digital Construct no la cobra en ningún plan. Pregunte también por los cargos adicionales por llamada, como los $1.50 que Smith.ai Virtual Front Desk suma por cada reserva.
 
 ## ¿Qué llamadas dejar a la IA y cuáles a una persona?
 
@@ -123,7 +123,7 @@ Para el trabajo telefónico rutinario, sí. Una recepcionista con IA puede conte
 
 ### Un modelo híbrido suele encajar mejor
 
-En un modelo híbrido, la IA contesta primero y las personas toman las llamadas que la IA no debería resolver. [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) pone a las recepcionistas humanas de la empresa detrás de su IA. Abby Connect vende la atención humana y la de IA en un mismo plan, en el que un minuto de IA consume medio Abby Minute. Con LobbyStack, esas personas son su propio equipo: la recepcionista les transfiere las llamadas, o hace sonar un teléfono del equipo antes de contestar.
+En un modelo híbrido, la IA contesta primero y las personas toman las llamadas que la IA no debería resolver. [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) pone a las recepcionistas humanas de la empresa detrás de su IA. Abby Connect vende la atención humana y la de IA en un mismo plan, en el que un minuto de IA consume medio Abby Minute. Con Digital Construct, esas personas son su propio equipo: la recepcionista les transfiere las llamadas, o hace sonar un teléfono del equipo antes de contestar.
 
 Una empresa de servicios para el hogar podría dejar a la IA la toma de datos y las reservas fuera de horario, con transferencia de las emergencias al técnico de guardia y mensajes para las quejas. Un despacho de abogados podría dejar que la IA programe las consultas mientras una recepcionista humana atiende las llamadas de toma de datos con carga emocional. Una clínica dental podría usar una [recepcionista con IA para consultorios dentales](/es/solutions/ai-receptionist-for-dental-offices/) para las reservas rutinarias y pasar las preguntas clínicas al personal. Una oficina con recepcionista podría dejar a la IA solo el exceso de llamadas y las de fuera de horario, para que la persona en recepción atienda a quien tiene delante.
 
@@ -158,13 +158,13 @@ Hay cuatro tipos de recepcionista virtual: una persona de un servicio de atenci�
 | Tipo | Quién o qué contesta | Qué atiende | Cómo cobra | Ejemplos |
 | --- | --- | --- | --- | --- |
 | Recepcionista virtual humana | Personas formadas de un servicio de atención telefónica | Llamadas que exigen criterio, mensajes, transferencias, reservas con acceso al calendario | Por minuto o por llamada | Ruby, PATLive, Smith.ai Virtual Front Desk |
-| Recepcionista con IA | Software basado en un modelo de voz | Preguntas, toma de datos, mensajes, reservas, transferencias | Por minuto, por llamada o por persona distinta que llama | Goodcall, LobbyStack (nuestro), Rosie, Upfirst |
+| Recepcionista con IA | Software basado en un modelo de voz | Preguntas, toma de datos, mensajes, reservas, transferencias | Por minuto, por llamada o por persona distinta que llama | Goodcall, Digital Construct (nuestro), Rosie, Upfirst |
 | Operadora automática o IVR | Un menú grabado de "pulse 1" | Solo dirige llamadas | A menudo un complemento que se cobra por minuto | El IVR de Specialty Answering Service |
-| Híbrida | Primero la IA, luego personas | La IA atiende las llamadas rutinarias y las personas, el resto | Una combinación de los dos modelos | Smith.ai AI Receptionist, Abby Connect, LobbyStack con transferencias a su equipo |
+| Híbrida | Primero la IA, luego personas | La IA atiende las llamadas rutinarias y las personas, el resto | Una combinación de los dos modelos | Smith.ai AI Receptionist, Abby Connect, Digital Construct con transferencias a su equipo |
 
 **Recepcionista virtual humana.** Una persona formada de una empresa como Ruby, PATLive o Smith.ai sigue el guion que usted le da y puede usar su criterio cuando la llamada se sale de él. Ruby y PATLive cobran por minuto, y Smith.ai Virtual Front Desk cobra por llamada. Ruby atiende en inglés y en español las 24 horas, y PATLive ofrece recepcionistas bilingües sin costo adicional. Nuestra guía de [precios de Ruby y una alternativa con IA](/es/blog/ruby-receptionists-alternative/) detalla sus planes y sus tarifas por minuto adicional.
 
-**Recepcionista con IA.** Un software contesta el teléfono y habla con quien llama en lenguaje cotidiano. Algunos proveedores la llaman recepcionista virtual con IA. Responde con su base de conocimiento y reserva en un calendario conectado. Los proveedores cobran por minuto (LobbyStack, Rosie), por llamada (Upfirst) o por persona distinta que llama cada mes (Goodcall), así que compárelos con su propio patrón de llamadas.
+**Recepcionista con IA.** Un software contesta el teléfono y habla con quien llama en lenguaje cotidiano. Algunos proveedores la llaman recepcionista virtual con IA. Responde con su base de conocimiento y reserva en un calendario conectado. Los proveedores cobran por minuto (Digital Construct, Rosie), por llamada (Upfirst) o por persona distinta que llama cada mes (Goodcall), así que compárelos con su propio patrón de llamadas.
 
 **Operadora automática o IVR.** Un menú IVR (respuesta de voz interactiva) reproduce una grabación: pulse 1 para ventas, pulse 2 para servicio técnico. Muchos conmutadores virtuales traen esta función. Dirige las llamadas, pero no puede mantener una conversación ni reservar una cita. SAS cobra [$0.15 por minuto por el IVR](https://www.specialtyansweringservice.net/pricing/). Nuestra guía de [atención telefónica automatizada](/es/blog/automated-answering-service/) compara los menús telefónicos con la atención con IA.
 
@@ -172,7 +172,7 @@ Hay cuatro tipos de recepcionista virtual: una persona de un servicio de atenci�
 
 Sí, muchas pueden. [Ruby](https://www.ruby.com/plans-and-pricing/) contesta 24/7, incluidas las noches, los fines de semana y los festivos, sin cargos extra por esas horas. [Abby Connect](https://www.abby.com/pricing/) ofrece una opción 24/7 sin recargo de fin de semana. Una recepcionista con IA contesta a cualquier hora mientras el servicio funcione. El horario de cobertura cambia de un servicio a otro, así que pídalo por escrito antes de firmar. Algunos servicios cobran recargos en días festivos, como los [$10 por festivo](https://answeringservicesus.com/pricing/) de AnswerNet en la mayoría de sus planes.
 
-Con LobbyStack, usted elige qué llamadas llegan a la recepcionista con la regla de desvío de su operador: el exceso de llamadas cuando su equipo está ocupado, las de fuera de horario cuando cierra, o todas. La recepcionista atiende 10 llamadas a la vez en Starter, sin límite en Pro. Vea cómo funciona la [atención de llamadas fuera de horario](/es/solutions/after-hours-answering-service/) con LobbyStack.
+Con Digital Construct, usted elige qué llamadas llegan a la recepcionista con la regla de desvío de su operador: el exceso de llamadas cuando su equipo está ocupado, las de fuera de horario cuando cierra, o todas. La recepcionista atiende 10 llamadas a la vez en Starter, sin límite en Pro. Vea cómo funciona la [atención de llamadas fuera de horario](/es/solutions/after-hours-answering-service/) con Digital Construct.
 
 ## ¿Vale la pena una recepcionista virtual?
 
@@ -231,15 +231,15 @@ Si busca nombres concretos, vea nuestra lista de los [mejores servicios de atenc
 
 Nuestra guía sobre [cómo elegir una recepcionista con IA](/es/blog/how-to-choose-an-ai-receptionist/) explica las pruebas con más detalle.
 
-## Cómo encaja LobbyStack
+## Cómo encaja Digital Construct
 
-LobbyStack es una recepcionista con IA para pequeñas empresas. Reserva citas en Google Calendar, Cal.com o Calendly según sus horarios, servicios y personal, y luego envía por SMS una confirmación y un recordatorio 24 horas antes de la cita a números de Estados Unidos, Canadá y Puerto Rico. Transfiere las llamadas según las reglas que usted fije, a su número de transferencia predeterminado o al empleado que pida quien llama. Sin número de transferencia, toma los datos de quien llama para que su equipo le devuelva la llamada. El panel guarda una grabación, una transcripción y un resumen de una línea de cada llamada.
+Digital Construct es una recepcionista con IA para pequeñas empresas. Reserva citas en Google Calendar, Cal.com o Calendly según sus horarios, servicios y personal, y luego envía por SMS una confirmación y un recordatorio 24 horas antes de la cita a números de Estados Unidos, Canadá y Puerto Rico. Transfiere las llamadas según las reglas que usted fije, a su número de transferencia predeterminado o al empleado que pida quien llama. Sin número de transferencia, toma los datos de quien llama para que su equipo le devuelva la llamada. El panel guarda una grabación, una transcripción y un resumen de una línea de cada llamada.
 
 En los planes de pago, **El personal responde primero** hace sonar un teléfono de su equipo antes de que conteste la recepcionista. Quien contesta pulsa 1 para tomar la llamada, y si nadie lo hace, contesta la recepcionista. Cada timbrado usa un intento de transferencia, y las llamadas que toma su equipo no consumen minutos de voz.
 
 Cada llamada empieza en el idioma predeterminado de su negocio, y la recepcionista cambia de idioma cuando quien llama habla otro, entre más de 70 idiomas con OpenAI GPT-Live.
 
-[Starter](/es/pricing/) cuesta $30 al mes por 150 minutos, y después $0.20 por minuto, sin tarifa de configuración. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. El código tiene [licencia MIT en GitHub](https://github.com/lobbystack/lobbystack), y usted puede [autoalojarlo](https://docs.lobbystack.com/self-hosting/overview) con sus propias cuentas de OpenAI y Twilio.
+[Starter](/es/pricing/) cuesta $30 al mes por 150 minutos, y después $0.20 por minuto, sin tarifa de configuración. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. El código tiene [licencia MIT en GitHub](https://github.com/melkam59/callcenter), y usted puede [autoalojarlo](https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview) con sus propias cuentas de OpenAI y Twilio.
 
 Conozca los límites antes de registrarse:
 
@@ -270,10 +270,10 @@ No. Un asistente virtual trabaja a distancia en tareas administrativas más ampl
 
 ### ¿Es confiable una recepcionista virtual?
 
-Sí. Las recepcionistas virtuales son una categoría de servicio consolidada, así que juzgue a cada empresa por sus precios publicados, sus condiciones de contrato y su periodo de prueba. [SAS](https://www.specialtyansweringservice.net/pricing/) y [PATLive](https://www.patlive.com/pricing/) ofrecen pruebas gratis de 14 días, [Abby Connect](https://www.abby.com/pricing/) ofrece una prueba gratis en cada plan, y el plan Free de LobbyStack incluye un número de teléfono durante 14 días.
+Sí. Las recepcionistas virtuales son una categoría de servicio consolidada, así que juzgue a cada empresa por sus precios publicados, sus condiciones de contrato y su periodo de prueba. [SAS](https://www.specialtyansweringservice.net/pricing/) y [PATLive](https://www.patlive.com/pricing/) ofrecen pruebas gratis de 14 días, [Abby Connect](https://www.abby.com/pricing/) ofrece una prueba gratis en cada plan, y el plan Free de Digital Construct incluye un número de teléfono durante 14 días.
 
 ## Veredicto
 
 Elija una recepcionista humana cuando sus llamadas dependan de la empatía, de la improvisación o de tener una persona en cada línea. Una recepcionista virtual cubre solo el teléfono, y una en nómina cubre también la recepción. Elija una recepcionista con IA cuando el volumen de llamadas sea previsible, la rapidez importe y el trabajo siga reglas claras.
 
-Si tiene dudas, pruebe primero un modelo híbrido. Ponga la IA en el exceso de llamadas o en las de fuera de horario, lea las transcripciones durante unas semanas y después amplíe lo que atiende. [Pruebe LobbyStack gratis](https://app.lobbystack.com/es/signup) con 30 minutos de voz al mes y un número de teléfono durante 14 días, sin tarjeta.
+Si tiene dudas, pruebe primero un modelo híbrido. Ponga la IA en el exceso de llamadas o en las de fuera de horario, lea las transcripciones durante unas semanas y después amplíe lo que atiende. [Pruebe Digital Construct gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) con 30 minutos de voz al mes y un número de teléfono durante 14 días, sin tarjeta.

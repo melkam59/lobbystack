@@ -1,4 +1,4 @@
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 
 // What each dashboard page needs the active business to give the person, so
 // the dashboard hides what a partner business's access level leaves out:

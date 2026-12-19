@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 import {
   Bot,
   CalendarCheck,
@@ -18,7 +18,7 @@ import { Badge, Chip, Connector, Initials, Place, Scene, Tile } from "@/marketin
 import type { Locale } from "@/marketing/i18n"
 import type { McpCopy } from "@/marketing/lib/mcp-page-copy"
 
-// The MCP page's scenes: an assistant working on LobbyStack through the
+// The MCP page's scenes: an assistant working on Digital Construct through the
 // server's tools, drawn with the site's illustration kit. Tool names stay in
 // English because the assistant sees them that way.
 
@@ -65,7 +65,7 @@ function ToolChip({ name }: { name: string }) {
   )
 }
 
-/** The hero: LobbyStack's server in the middle, the assistants that connect to it around it. */
+/** The hero: Digital Construct's server in the middle, the assistants that connect to it around it. */
 export function HubScene({ art }: { art: Art }) {
   const clients: { name: string; icon: LucideIcon; x: number; y: number }[] = [
     { name: "Claude", icon: Bot, x: 202, y: 0 },
@@ -90,7 +90,7 @@ export function HubScene({ art }: { art: Art }) {
       <Place x={194} y={140}>
         <div className="relative">
           <Tile accent className="w-[10.75rem]" innerClassName="space-y-1 px-4 py-3.5">
-            <span className="block font-heading text-[1.25rem] leading-tight font-medium tracking-[-0.02em]">LobbyStack</span>
+            <span className="block font-heading text-[1.25rem] leading-tight font-medium tracking-[-0.02em]">Digital Construct</span>
             <span className="block font-mono text-[0.75rem] text-muted-foreground">{art.endpoint}</span>
           </Tile>
           <Badge className="absolute -top-4 -right-4 size-9">

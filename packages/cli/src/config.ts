@@ -12,11 +12,11 @@ export type Connection = { profile: string | null; url: string; key: string; bus
 
 export const DEFAULT_PROFILE = "default";
 const PROFILE_NAME = /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/;
-const LOGIN_HINT = "lobbystack login --url <dashboard URL> --key <API key>";
+const LOGIN_HINT = "callcenter login --url <dashboard URL> --key <API key>";
 
-/** ~/.config/lobbystack/config.json, or under XDG_CONFIG_HOME when that is set. */
+/** ~/.config/callcenter/config.json, or under XDG_CONFIG_HOME when that is set. */
 export function configPath(env: NodeJS.ProcessEnv): string {
-  return join(env.XDG_CONFIG_HOME?.trim() || join(homedir(), ".config"), "lobbystack", "config.json");
+  return join(env.XDG_CONFIG_HOME?.trim() || join(homedir(), ".config"), "callcenter", "config.json");
 }
 
 export function assertProfileName(name: string): string {
@@ -93,21 +93,21 @@ export async function writeConfig(path: string, config: Config): Promise<void> {
 /**
  * The connection a command uses. The address and the key always come from
  * one place, so a key never goes to a server it wasn't saved for: --profile
- * first, then LOBBYSTACK_URL with LOBBYSTACK_API_KEY, then the profile in use.
- * The business comes from --business, then LOBBYSTACK_BUSINESS, then the profile.
+ * first, then CALLCENTER_URL with CALLCENTER_API_KEY, then the profile in use.
+ * The business comes from --business, then CALLCENTER_BUSINESS, then the profile.
  */
 export function resolveConnection(config: Config, env: NodeJS.ProcessEnv, options: { profile?: string | undefined; business?: string | undefined } = {}): Connection {
-  const business = options.business ?? (env.LOBBYSTACK_BUSINESS?.trim() || undefined);
-  const envUrl = env.LOBBYSTACK_URL?.trim();
-  const envKey = env.LOBBYSTACK_API_KEY?.trim();
+  const business = options.business ?? (env.CALLCENTER_BUSINESS?.trim() || undefined);
+  const envUrl = env.CALLCENTER_URL?.trim();
+  const envKey = env.CALLCENTER_API_KEY?.trim();
   if (options.profile === undefined && (envUrl || envKey)) {
-    if (!envUrl || !envKey) throw new CliError("Set both LOBBYSTACK_URL and LOBBYSTACK_API_KEY, or neither.", exitCodes.auth);
+    if (!envUrl || !envKey) throw new CliError("Set both CALLCENTER_URL and CALLCENTER_API_KEY, or neither.", exitCodes.auth);
     return { profile: null, url: normalizeBaseUrl(envUrl), key: envKey, ...(business ? { business } : {}) };
   }
   const name = options.profile ?? config.current ?? DEFAULT_PROFILE;
   const profile = config.profiles[name];
   if (!profile) {
-    throw new CliError(options.profile !== undefined || config.current !== undefined ? `There's no profile named ${name}. Log in with: ${LOGIN_HINT} --profile ${name}` : `Log in first with: ${LOGIN_HINT}. Or set LOBBYSTACK_URL and LOBBYSTACK_API_KEY.`, exitCodes.auth);
+    throw new CliError(options.profile !== undefined || config.current !== undefined ? `There's no profile named ${name}. Log in with: ${LOGIN_HINT} --profile ${name}` : `Log in first with: ${LOGIN_HINT}. Or set CALLCENTER_URL and CALLCENTER_API_KEY.`, exitCodes.auth);
   }
   const chosen = business ?? profile.business;
   return { profile: name, url: normalizeBaseUrl(profile.url), key: profile.key, ...(chosen ? { business: chosen } : {}) };

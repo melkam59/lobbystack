@@ -4,7 +4,7 @@ seoTitle: "Free AI receptionist: 2026 free plans and trials compared"
 description: "Is there a free AI receptionist? We compared 20 options in October 2026: which free plans answer real calls, which are trials, and what you pay after."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/free-ai-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "free-ai-receptionist"
 
 A free AI receptionist means one of four things: a free plan with a small monthly cap, a trial that ends after 7 to 30 days, starter credit on a build-it-yourself platform, or open-source code you host yourself. As of October 2026, we found two free plans that answer real calls at no cost: Smith.ai (25 calls a month) and HireJosie (15 minutes a month).
 
-**Checked October 9 and 10, 2026** on each vendor's own pricing, FAQ or signup page, in US dollars. LobbyStack wrote this guide and sells an AI receptionist. Our Free plan gives you 30 voice minutes a month and a phone number free for 14 days. After 14 days, the number stops answering unless you choose a paid plan.
+**Checked October 9 and 10, 2026** on each vendor's own pricing, FAQ or signup page, in US dollars. Digital Construct wrote this guide and sells an AI receptionist. Our Free plan gives you 30 voice minutes a month and a phone number free for 14 days. After 14 days, the number stops answering unless you choose a paid plan.
 
 ## What does "free" mean for an AI receptionist?
 
@@ -23,10 +23,10 @@ Vendors use "free" for four different offers. For each one, ask two questions: c
 
 | Kind of free | What you get | What ends it | Examples (October 2026) |
 | --- | --- | --- | --- |
-| Free plan | A small allowance every month, with no end date | Using up the month's calls or minutes | Smith.ai, HireJosie, LobbyStack |
+| Free plan | A small allowance every month, with no end date | Using up the month's calls or minutes | Smith.ai, HireJosie, Digital Construct |
 | Free trial | A paid plan for a set number of days | The trial clock, or the trial's minutes | Upfirst, ElevenLabs Reception, ModPhone |
 | Starter credit | A few dollars of usage on a voice AI platform | The credit balance | Vapi ($5), Retell AI ($10) |
-| Open source | Code you run on your own server | Nothing, but your providers bill you | LobbyStack (MIT license) |
+| Open source | Code you run on your own server | Nothing, but your providers bill you | Digital Construct (MIT license) |
 
 A fifth kind comes bundled with software you already pay for. Quo's Sona agent includes 1,000 credits a month, about 10 calls, but only on a [paid Quo plan](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing), which starts at $19 per user a month ($15 billed annually).
 
@@ -40,13 +40,13 @@ Five vendors we checked let you start at $0 without a trial clock. Two of them, 
 | [HireJosie](https://hirejosie.ai/pricing/) | 15 AI minutes a month and 1 number, no card | Yes, then voicemail after 15 minutes | Pro is $49 for 500 minutes, then $0.25 a minute |
 | [ServiceAgent](https://serviceagent.ai/pricing) | Launch plan: $0 a month, no included credits | Yes, paid per credit | About $0.30 to $0.60 per AI voice minute; Core is $49 |
 | [Goodcall](https://www.goodcall.com/pricing) | A demo agent you build and test for free | No; you start paying when you connect a number | Starter is $79 for 100 unique callers |
-| [LobbyStack](/pricing/) (ours) | 30 voice minutes a month, no card | Yes, for 14 days on a free phone number | Starter is $30 for 150 minutes, then $0.20 a minute |
+| [Digital Construct](/pricing/) (ours) | 30 voice minutes a month, no card | Yes, for 14 days on a free phone number | Starter is $30 for 150 minutes, then $0.20 a minute |
 
 - **Smith.ai** has the largest ongoing free allowance we found. Its free plan includes scheduling through tools like Calendly, call routing, recordings, transcripts and summaries. It leaves out live phone, email and chat support and dedicated onboarding. Each call past 25 costs $3.00.
 - **HireJosie** puts a dedicated number, Google Calendar booking and warm transfers on its free plan. Fifteen minutes covers about five 3-minute calls, and then calls switch to voicemail mode. You keep the number only if it gets at least 3 unique customer calls a month, and the free plan carries HireJosie branding.
 - **ServiceAgent** sells field-service software with a receptionist inside, alongside CRM, booking, invoicing and reviews. Its Launch plan has no monthly fee, but each AI voice minute uses 15 credits, and credits cost $0.02 to $0.04 each.
 - **Goodcall** has no free trial. You build and test a demo agent for free and pay once you connect a phone number.
-- **LobbyStack** Free answers real calls on a phone number for 14 days. [Details below](#what-does-lobbystacks-free-plan-include).
+- **Digital Construct** Free answers real calls on a phone number for 14 days. [Details below](#what-does-callcenters-free-plan-include).
 
 Some lists and chatbot answers name other free plans. We included only offers we could confirm on the vendor's own site. RingCentral's pages, for example, show a 14-day trial and a $49 plan, with no free tier.
 
@@ -91,7 +91,7 @@ These platforms give you a voice agent. You build the rest: prompts, calendar bo
 
 ## Is an open-source AI receptionist free?
 
-You get the code for free and pay the running costs yourself. LobbyStack's code is MIT-licensed, so you can self-host it with Docker Compose or a Railway template and pay LobbyStack nothing. A self-hosted install has no LobbyStack plan limits on minutes.
+You get the code for free and pay the running costs yourself. Digital Construct's code is MIT-licensed, so you can self-host it with Docker Compose or a Railway template and pay Digital Construct nothing. A self-hosted install has no Digital Construct plan limits on minutes.
 
 You still pay for:
 
@@ -102,9 +102,9 @@ You still pay for:
 
 Twilio and OpenAI process the call audio while a call is live, on a self-hosted install too. Self-hosting suits a business with a technical person on staff, or an agency that wants to run receptionists for clients. The [self-hosted AI receptionist](/solutions/self-hosted-ai-receptionist/) page walks through the setup, and our list of [open-source AI phone answering services](/blog/best-open-source-ai-phone-answering-services/) compares other projects.
 
-## What does LobbyStack's Free plan include?
+## What does Digital Construct's Free plan include?
 
-LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days. It needs no card. For those 14 days, the number answers real calls, and transfers go only to the mobile number you verified. After that, the number stops answering unless you choose Starter or Pro, and you keep testing in your browser. The plan itself doesn't expire.
+Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days. It needs no card. For those 14 days, the number answers real calls, and transfers go only to the mobile number you verified. After that, the number stops answering unless you choose Starter or Pro, and you keep testing in your browser. The plan itself doesn't expire.
 
 Use the 30 minutes to:
 
@@ -114,7 +114,7 @@ Use the 30 minutes to:
 
 After you use the 30 minutes, test calls stop until the next month or until you upgrade. Free keeps call records for 30 days.
 
-| LobbyStack plan | Price per month | Included | After that |
+| Digital Construct plan | Price per month | Included | After that |
 | --- | --- | --- | --- |
 | Free | $0 | 30 voice minutes a month, phone number free for 14 days | Calls forward to your transfer number until next month |
 | Starter | $30, or $24 billed annually | 150 minutes, one business number | $0.20 a minute |
@@ -126,7 +126,7 @@ No plan has a setup fee. Starter and Pro answer calls on a number in the US, Can
 
 A free option stops being enough when it can't take the calls you'd otherwise miss. One of four limits decides it:
 
-1. **It can't answer your real number, or not for long.** Demo agents, such as Goodcall's, prove the voice and the rules but don't cover your line. LobbyStack Free covers it for 14 days.
+1. **It can't answer your real number, or not for long.** Demo agents, such as Goodcall's, prove the voice and the rules but don't cover your line. Digital Construct Free covers it for 14 days.
 2. **The cap is smaller than your missed calls.** Fifteen minutes covers about five 3-minute calls. Twenty-five calls is less than one a day.
 3. **The trial ends.** A 7-day trial may not include your busiest day.
 4. **You need booking, transfers or texts.** Check which plan includes them. Rosie's $49 plan texts callers a booking link instead of booking into your calendar and doesn't transfer calls. Both start on its $149 plan.
@@ -142,27 +142,27 @@ This table assumes 60 calls a month at 3 minutes each, or 180 minutes. We chose 
 | Upfirst | Premium: 90 calls | $59.95 |
 | HireJosie | Pro: 500 minutes | $49.00 |
 | AI-Receptionist.com | Essential: 75 minutes, plus 105 Booster minutes at $0.25 | $40.25 |
-| LobbyStack (ours) | Starter: 150 minutes, plus 30 at $0.20 | $36.00 |
+| Digital Construct (ours) | Starter: 150 minutes, plus 30 at $0.20 | $36.00 |
 
-Plans also differ in how they bill and what they include. Smith.ai and Upfirst bill per call, so a longer call costs you nothing extra. AI-Receptionist.com's Essential plan lists no texting. At higher volume HireJosie costs less: its Pro plan is $49 for 500 minutes, and LobbyStack Pro is $100 for the same minutes. For paid plans across more vendors, see [what an AI receptionist costs](/blog/ai-receptionist-savings/).
+Plans also differ in how they bill and what they include. Smith.ai and Upfirst bill per call, so a longer call costs you nothing extra. AI-Receptionist.com's Essential plan lists no texting. At higher volume HireJosie costs less: its Pro plan is $49 for 500 minutes, and Digital Construct Pro is $100 for the same minutes. For paid plans across more vendors, see [what an AI receptionist costs](/blog/ai-receptionist-savings/).
 
 ## Questions about free AI receptionists
 
 ### Is there a free AI answering service?
 
-Yes, though few answer real calls for free. As of October 2026, Smith.ai's free plan covers 25 real calls a month, and HireJosie's covers 15 minutes with a dedicated number. Most other AI answering services offer 7- to 30-day trials. Some free plans are browser tests with no phone number. LobbyStack's adds a phone number for 14 days.
+Yes, though few answer real calls for free. As of October 2026, Smith.ai's free plan covers 25 real calls a month, and HireJosie's covers 15 minutes with a dedicated number. Most other AI answering services offer 7- to 30-day trials. Some free plans are browser tests with no phone number. Digital Construct's adds a phone number for 14 days.
 
 ### Can a free AI receptionist answer my business number?
 
-Some can. Smith.ai's and HireJosie's free plans take real calls, and the trials from Upfirst, ElevenLabs Reception and ModPhone take real calls while they last. You keep your existing number and set your carrier to forward calls to the AI's number. LobbyStack Free answers real calls on a phone number for 14 days. Goodcall's demo agent can't answer a phone line.
+Some can. Smith.ai's and HireJosie's free plans take real calls, and the trials from Upfirst, ElevenLabs Reception and ModPhone take real calls while they last. You keep your existing number and set your carrier to forward calls to the AI's number. Digital Construct Free answers real calls on a phone number for 14 days. Goodcall's demo agent can't answer a phone line.
 
 ### Do free AI receptionists need a credit card?
 
-Many don't. HireJosie's free plan and the trials from ModPhone, Upfirst, ElevenLabs Reception, CloudTalk, PhoneFlow, AI-Receptionist.com and Rosie say you don't need a card, and LobbyStack Free doesn't ask for one either. Smith.ai, RingCentral, Nextiva, Dialzara, My AI Front Desk and Zoom didn't say on the pages we checked.
+Many don't. HireJosie's free plan and the trials from ModPhone, Upfirst, ElevenLabs Reception, CloudTalk, PhoneFlow, AI-Receptionist.com and Rosie say you don't need a card, and Digital Construct Free doesn't ask for one either. Smith.ai, RingCentral, Nextiva, Dialzara, My AI Front Desk and Zoom didn't say on the pages we checked.
 
 ### What happens when the free minutes run out?
 
-It depends on the vendor. HireJosie's free plan switches calls to voicemail mode, ElevenLabs Reception's trial stops answering, and LobbyStack Free stops test calls until the next month. Smith.ai charges $3.00 for each call past 25. Before you rely on a free tier, find out whether it stops, charges you or moves you to a bigger plan.
+It depends on the vendor. HireJosie's free plan switches calls to voicemail mode, ElevenLabs Reception's trial stops answering, and Digital Construct Free stops test calls until the next month. Smith.ai charges $3.00 for each call past 25. Before you rely on a free tier, find out whether it stops, charges you or moves you to a bigger plan.
 
 ### Is a free AI receptionist enough for a small business?
 
@@ -172,4 +172,4 @@ Usually only for testing. A business that misses five calls a week misses about 
 
 Use a free plan to hear the voice and check your rules, and run a trial on real forwarded calls. Then pick the plan that covers the calls you miss today.
 
-LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Write your rules, load your website and call it with your hardest questions. When it sounds right, Starter keeps your number answering at $30 a month for 150 minutes, with no setup fee. [Create a free account](https://app.lobbystack.com/en/signup) or compare [LobbyStack plans](/pricing/).
+Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Write your rules, load your website and call it with your hardest questions. When it sounds right, Starter keeps your number answering at $30 a month for 150 minutes, with no setup fee. [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or compare [Digital Construct plans](/pricing/).

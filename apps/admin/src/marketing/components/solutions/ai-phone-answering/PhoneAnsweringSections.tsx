@@ -27,7 +27,7 @@ export function PhoneAnsweringSections() {
       <SolutionHero
         eyebrow="AI phone answering"
         title="An AI phone answering service for the calls you can't take"
-        intro="When you're on a job or with a customer, the caller you can't answer dials the next business on their list. LobbyStack picks up on your number, and rings your phone when a call is urgent."
+        intro="When you're on a job or with a customer, the caller you can't answer dials the next business on their list. Digital Construct picks up on your number, and rings your phone when a call is urgent."
         primary={signupLink("Try for free", signup, "phone_answering_hero")}
         secondary={{ label: "View pricing", href: "/pricing/" }}
         footnote="Free plan with 30 voice minutes a month. No credit card required."
@@ -46,12 +46,12 @@ export function PhoneAnsweringSections() {
       <MediaPair
         id="on-a-call"
         title="Our AI phone answering service replies from your details and books the visit"
-        intro="Callers talk the way they would to your front desk. LobbyStack answers what it knows, books what it can and passes the rest to you."
+        intro="Callers talk the way they would to your front desk. Digital Construct answers what it knows, books what it can and passes the rest to you."
         cards={[
           {
             eyebrow: "Questions",
             title: "Answers from your own details",
-            body: "A caller asks whether you cover their town or what a first visit costs. LobbyStack answers from the services, prices, hours and policies you added. Add a rule, and it takes a message whenever it isn't sure.",
+            body: "A caller asks whether you cover their town or what a first visit costs. Digital Construct answers from the services, prices, hours and policies you added. Add a rule, and it takes a message whenever it isn't sure.",
             media: <SceneArt scene={{ product: "knowledge" }} locale={locale} fit="card" />,
           },
           {
@@ -67,7 +67,7 @@ export function PhoneAnsweringSections() {
         id="transfers"
         eyebrow="Transfers"
         title="Urgent calls reach a person"
-        body="Write what counts as urgent in plain words, such as water coming through a ceiling or a customer asking for the owner. LobbyStack asks the questions your rule needs, then transfers the call to your on-call number or to the employee the caller asks for."
+        body="Write what counts as urgent in plain words, such as water coming through a ceiling or a customer asking for the owner. Digital Construct asks the questions your rule needs, then transfers the call to your on-call number or to the employee the caller asks for."
         points={[
           "If nobody picks up, it tells the caller and offers to take a message",
           "Your team can get an alert when a transfer doesn't connect",
@@ -137,7 +137,7 @@ export function PhoneAnsweringSections() {
           },
           {
             icon: AudioLines,
-            title: "LobbyStack",
+            title: "Digital Construct",
             body: "Answers, books and transfers by your rules, and a call at 2 a.m. costs the same as one at noon. Calls that need judgment still go to your team.",
           },
         ]}
@@ -147,11 +147,11 @@ export function PhoneAnsweringSections() {
         id="open-source"
         eyebrow="Open source"
         title="Read the code that answers your phone"
-        body="LobbyStack is open source under the MIT License. Use LobbyStack Cloud, or run it on your own server with your own Twilio and OpenAI accounts."
+        body="Digital Construct is open source under the MIT License. Use Digital Construct Cloud, or run it on your own server with your own Twilio and OpenAI accounts."
         media={<TileFieldArt />}
         action={
           <>
-            <ButtonLink href="https://github.com/lobbystack/lobbystack" target="_blank" rel="noopener noreferrer">
+            <ButtonLink href="https://github.com/melkam59/callcenter" target="_blank" rel="noopener noreferrer">
               View on GitHub
             </ButtonLink>
             <ButtonLink href="/solutions/self-hosted-ai-receptionist/" variant="secondary">
@@ -175,7 +175,7 @@ export function PhoneAnsweringSections() {
       />
 
       <SolutionClosing
-        title="Let LobbyStack answer the next call you can't take"
+        title="Let Digital Construct answer the next call you can't take"
         body="Add your details, forward your number and call it yourself. The free plan includes 30 voice minutes a month."
         primary={signupLink("Try for free", signup, "phone_answering_closing")}
         secondary={{ label: "View pricing", href: "/pricing/" }}

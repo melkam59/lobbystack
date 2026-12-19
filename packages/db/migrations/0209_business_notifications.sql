@@ -45,9 +45,9 @@ CREATE POLICY business_notifications_tenant_isolation ON public.business_notific
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker') OR app.has_business_membership(business_id)));
 
-GRANT SELECT, INSERT, UPDATE ON public.business_notifications TO lobbystack_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.business_notifications TO lobbystack_worker;
-GRANT SELECT ON public.business_notifications TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE ON public.business_notifications TO callcenter_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.business_notifications TO callcenter_worker;
+GRANT SELECT ON public.business_notifications TO callcenter_readonly;
 
 -- When each person last read each row. Read state belongs to the person, not
 -- the business: one teammate reading an item leaves it unread for the rest.
@@ -72,5 +72,5 @@ CREATE POLICY business_notification_reads_self ON public.business_notification_r
   USING (business_id = app.current_business_id() AND app.current_actor_type() = 'operator' AND user_id = app.current_user_id() AND app.has_business_membership(business_id))
   WITH CHECK (business_id = app.current_business_id() AND app.current_actor_type() = 'operator' AND user_id = app.current_user_id() AND app.has_business_membership(business_id));
 
-GRANT SELECT, INSERT, UPDATE ON public.business_notification_reads TO lobbystack_app;
-GRANT SELECT ON public.business_notification_reads TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE ON public.business_notification_reads TO callcenter_app;
+GRANT SELECT ON public.business_notification_reads TO callcenter_readonly;

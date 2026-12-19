@@ -4,7 +4,7 @@ seoTitle: "AI receptionist cost in 2026: 17 vendors compared"
 description: "AI receptionist cost in 2026: entry prices, included usage and overage for 17 vendors checked October 9, ours included, plus monthly bills at 40 and 100 calls."
 pubDate: 2026-06-03T12:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: true
 coverImage: "/illustrations/ai-receptionist-savings-hero.webp"
@@ -13,13 +13,13 @@ locale: "en"
 canonicalSlug: "ai-receptionist-savings"
 ---
 
-An AI receptionist costs $14 to $150 a month on most entry plans, going by 17 vendors' pricing pages, ours included, on October 9, 2026. Those plans include 25 to 250 calls, minutes or callers, and most charge for each extra one. Smith.ai's free plan answers 25 real calls a month, and LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days.
+An AI receptionist costs $14 to $150 a month on most entry plans, going by 17 vendors' pricing pages, ours included, on October 9, 2026. Those plans include 25 to 250 calls, minutes or callers, and most charge for each extra one. Smith.ai's free plan answers 25 real calls a month, and Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days.
 
 **Prices checked October 9, 2026**, in US dollars before tax, on each vendor's own pricing page. We wrote this guide and sell an AI receptionist, so our row carries the label "(ours)".
 
 ## How much does an AI receptionist cost per month?
 
-Most entry plans cost $14 to $150 a month, from AI-Receptionist.com's $14 for 75 minutes to Smith.ai Pro's $150 for 75 calls. Smith.ai and LobbyStack offer free plans. For an add-on receptionist, you also pay for the phone or seat plan it needs.
+Most entry plans cost $14 to $150 a month, from AI-Receptionist.com's $14 for 75 minutes to Smith.ai Pro's $150 for 75 calls. Smith.ai and Digital Construct offer free plans. For an add-on receptionist, you also pay for the phone or seat plan it needs.
 
 ### Entry prices from 17 vendors, checked October 9, 2026
 
@@ -33,7 +33,7 @@ Most entry plans cost $14 to $150 a month, from AI-Receptionist.com's $14 for 75
 | [Dialzara](https://dialzara.com/pricing) | Business Lite $29 | 60 min | $0.48/min | Minute | Says none | 7 days |
 | [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing) | Basic $29 ($24 annual) | 75 credits | $0.45 a credit | Credit (1 phone min) | Not mentioned | 14 days, 30 credits, no card |
 | [Zoom AI Receptionist](https://zoom.us/pricing/virtual-agent) | $29.99 | 100 min | Not published | Minute | Not mentioned | "Try for free", length not stated |
-| [LobbyStack](/pricing/) (ours) | Starter $30 ($24 annual) | 150 min | $0.20/min | Second, priced per minute | None | Free plan: 30 voice minutes a month, phone number free for 14 days |
+| [Digital Construct](/pricing/) (ours) | Starter $30 ($24 annual) | 150 min | $0.20/min | Second, priced per minute | None | Free plan: 30 voice minutes a month, phone number free for 14 days |
 | [RingCentral AIR](https://www.ringcentral.com/pricing/ai-receptionist.html) | $49 standalone | 100 min | $0.50/min | Minute, 30-second increments | Not mentioned | 14 days |
 | [Rosie](https://heyrosie.com/pricing) | Professional $49 ($41 annual) | 250 min | Moves you to Scale ($149) | Minute | Not mentioned | 7 days |
 | [Allo](https://www.withallo.com/pricing) | $32 receptionist + $32 seat, billed yearly | Not stated | Not stated | Flat per agent | Says none | None mentioned |
@@ -64,7 +64,7 @@ AI receptionists bill by the minute, the call, the unique caller or the interact
 
 ### Per minute
 
-LobbyStack, RingCentral AIR, Dialzara, Zoom, Rosie, CloudTalk and AI-Receptionist.com sell bundles of minutes. ElevenLabs Reception sells credits at 1 per phone minute. My AI Front Desk sells 200 minutes, then draws extra minutes from a credit pool at 25 credits a minute.
+Digital Construct, RingCentral AIR, Dialzara, Zoom, Rosie, CloudTalk and AI-Receptionist.com sell bundles of minutes. ElevenLabs Reception sells credits at 1 per phone minute. My AI Front Desk sells 200 minutes, then draws extra minutes from a credit pool at 25 credits a minute.
 
 ### Per call
 
@@ -79,7 +79,7 @@ Goodcall counts each phone number once a month, however often it calls, and does
 - Upfirst doesn't bill spam, calls under 15 seconds or callers who never speak. Quo Sona skips calls under 15 seconds, and Nextiva XBert skips calls under 30 seconds.
 - Smith.ai filters known spammers and lets you remove up to 10% of a cycle's calls as spam. Goodcall doesn't count spam or wrong numbers.
 - RingCentral AIR rounds each call up to the next 30 seconds.
-- LobbyStack counts seconds without rounding up, so a 90-second call uses 1.5 minutes. Calls under 10 seconds and calls the receptionist ends as spam don't count.
+- Digital Construct counts seconds without rounding up, so a 90-second call uses 1.5 minutes. Calls under 10 seconds and calls the receptionist ends as spam don't count.
 
 The other vendors state no rule on the pages we read, so ask before you assume spam is free.
 
@@ -94,7 +94,7 @@ We assumed every call lasts 3 minutes, every caller is a different person, no ca
 | Vendor | 40 calls (120 min) | 100 calls (300 min) | How we priced it |
 | --- | --- | --- | --- |
 | AI-Receptionist.com | $25.25 | $70.25 | Essential $14 + 45 or 225 Booster minutes at $0.25 |
-| LobbyStack (ours) | $30 | $60 | Starter $30; at 100 calls, + 150 min at $0.20 |
+| Digital Construct (ours) | $30 | $60 | Starter $30; at 100 calls, + 150 min at $0.20 |
 | Upfirst | $39.95 | $69.95 | Starter + 10 calls at $1.50; Premium + 10 at $1 |
 | Aira | $39.95 | $69.95 | Same tiers as Upfirst |
 | Quo Sona | $44 | $68 | $25 or $49 Sona tier + $19 Quo Starter |
@@ -114,7 +114,7 @@ Allo has no row because it doesn't publish how much usage a receptionist include
 
 ### When per-call plans cost less
 
-With 6-minute calls, 100 calls use 600 minutes. LobbyStack then costs $118 (Pro $100 + 100 minutes at $0.18), while Upfirst and Aira Premium stay at $69.95 and Quo Sona at $68. An extra minute on LobbyStack Starter costs $0.20 and an extra call on Upfirst Premium costs $1.00, so LobbyStack charges less per extra call only when calls last under 5 minutes. An extra 6-minute call costs $1.20 on Starter and $1.00 on Upfirst Premium.
+With 6-minute calls, 100 calls use 600 minutes. Digital Construct then costs $118 (Pro $100 + 100 minutes at $0.18), while Upfirst and Aira Premium stay at $69.95 and Quo Sona at $68. An extra minute on Digital Construct Starter costs $0.20 and an extra call on Upfirst Premium costs $1.00, so Digital Construct charges less per extra call only when calls last under 5 minutes. An extra 6-minute call costs $1.20 on Starter and $1.00 on Upfirst Premium.
 
 Goodcall bills a repeat caller once a month, so a shop with regulars pays less than the table shows.
 
@@ -124,16 +124,16 @@ Goodcall bills a repeat caller once a month, so a shop with regulars pays less t
 - **AI-Receptionist.com** Essential answers 2 calls at once and texting starts on its $39 plan. Its FAQ says the receptionist stops taking new calls when minutes run out unless you hold Booster minutes.
 - **ElevenLabs Reception** Basic answers 1 call at once.
 - **Zoom** and **CloudTalk** publish no price for extra minutes, so you can't price a busy month in advance.
-- **LobbyStack** Starter answers 10 calls at once, and Pro has no limit. Overlapping calls draw from the same pool of minutes.
+- **Digital Construct** Starter answers 10 calls at once, and Pro has no limit. Overlapping calls draw from the same pool of minutes.
 
 ## Can you get an AI receptionist for free?
 
-Yes, with limits. Smith.ai's Free plan answers 25 real calls a month and charges $3 for each extra call. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Most other vendors offer a 7-day or 14-day trial. For what each free plan includes and where it stops, see our guide to [free AI receptionist plans and trials](/blog/free-ai-receptionist/).
+Yes, with limits. Smith.ai's Free plan answers 25 real calls a month and charges $3 for each extra call. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Most other vendors offer a 7-day or 14-day trial. For what each free plan includes and where it stops, see our guide to [free AI receptionist plans and trials](/blog/free-ai-receptionist/).
 
 ### Free plans
 
 - **Smith.ai Free** goes live on 25 real calls a month, then charges $3 a call.
-- **LobbyStack Free** gives you 30 voice minutes a month and a phone number free for 14 days, with no card. The number answers real calls for those 14 days, and transfers go only to the mobile number you verified. To keep the number, choose Starter or Pro.
+- **Digital Construct Free** gives you 30 voice minutes a month and a phone number free for 14 days, with no card. The number answers real calls for those 14 days, and transfers go only to the mobile number you verified. To keep the number, choose Starter or Pro.
 - **CloudTalk** gives new users 50 free minutes in their first month.
 - **ServiceAgent** has a $0 Launch plan with pay-as-you-go credits inside its field-service software.
 - **Quo Sona** Tier 1 includes about 10 calls a month, on top of a paid Quo plan.
@@ -164,17 +164,17 @@ Paid entry plans for AI receptionists built into field-service or dental softwar
 
 For a shop already on Jobber, 40 conversations a month on Jobber Receptionist cost $36.90 ($29 + 10 at $0.79) plus the Jobber plan. Jobber Plus includes unlimited use from $399 a month billed annually. Sameday AI books into ServiceTitan during the call. Our [comparison of HVAC answering services](/blog/best-hvac-answering-services/) covers dispatch and which services sync with ServiceTitan, Housecall Pro or Jobber.
 
-LobbyStack books into Google Calendar, Cal.com or Calendly and reaches other software only through webhooks and the REST API. A shop that needs jobs written into Jobber, Housecall Pro or ServiceTitan should start with the tools above.
+Digital Construct books into Google Calendar, Cal.com or Calendly and reaches other software only through webhooks and the REST API. A shop that needs jobs written into Jobber, Housecall Pro or ServiceTitan should start with the tools above.
 
 ### Dental: Dentina, Viva and Peerlogic
 
 Dentina names 11 practice systems it books into and charges no setup fee; Premium costs $399 per location a month billed annually. Viva's 4,000 Gold credits cover about 400 AI call minutes if you spend them only on calls. Peerlogic's $699 Premium plan bundles the AI receptionist with a dental phone system.
 
-LobbyStack makes no HIPAA claim and books only into Google Calendar, Cal.com or Calendly. A practice that needs booking straight into Dentrix should start with Dentina or Peerlogic. Our page on the [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) covers where LobbyStack fits, and our comparison of [dental answering services](/blog/dental-answering-service/) prices live and AI options side by side.
+Digital Construct makes no HIPAA claim and books only into Google Calendar, Cal.com or Calendly. A practice that needs booking straight into Dentrix should start with Dentina or Peerlogic. Our page on the [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) covers where Digital Construct fits, and our comparison of [dental answering services](/blog/dental-answering-service/) prices live and AI options side by side.
 
 ## Does an AI receptionist charge setup or hidden fees?
 
-None of the 17 vendors in this guide publishes a setup fee. CloudTalk, Allo, AI-Receptionist.com, Dialzara and Smith.ai state outright that they charge none, and LobbyStack has no setup fee on any plan. Budget instead for registration fees, extra agents, add-ons and overage rates that some vendors don't publish.
+None of the 17 vendors in this guide publishes a setup fee. CloudTalk, Allo, AI-Receptionist.com, Dialzara and Smith.ai state outright that they charge none, and Digital Construct has no setup fee on any plan. Budget instead for registration fees, extra agents, add-ons and overage rates that some vendors don't publish.
 
 - **Quo:** a one-time $19.50 carrier review for texting, plus the Quo seat.
 - **Allo:** a one-time $24 A2P registration for texting.
@@ -183,7 +183,7 @@ None of the 17 vendors in this guide publishes a setup fee. CloudTalk, Allo, AI-
 - **RingCentral AIR:** a pricing footnote that says "Additional charges may apply."
 - **CloudTalk and Zoom:** no published price for extra minutes.
 
-LobbyStack charges $0.02 for each extra alert text or transfer attempt and has no cancellation fee. On Starter and Pro, owners and admins can set a monthly overage cap under Settings > Plan. LobbyStack sets no cap by default, so overage keeps accruing until you set one. Once spending reaches the cap, new calls get a busy signal until the next month or until you raise the cap.
+Digital Construct charges $0.02 for each extra alert text or transfer attempt and has no cancellation fee. On Starter and Pro, owners and admins can set a monthly overage cap under Settings > Plan. Digital Construct sets no cap by default, so overage keeps accruing until you set one. Once spending reaches the cap, new calls get a busy signal until the next month or until you raise the cap.
 
 Live answering services charge setup fees of $0 to $95, with Davinci Virtual at the top. Our guide to [how much an answering service costs](/blog/how-much-does-an-answering-service-cost/) lists them.
 
@@ -213,7 +213,7 @@ Remove spam, wrong numbers, vendors and existing customers with questions that c
 
 ### Run the missed call formula
 
-LobbyStack's [missed call revenue calculator](/missed-call-revenue-calculator/) uses this formula:
+Digital Construct's [missed call revenue calculator](/missed-call-revenue-calculator/) uses this formula:
 
 ```text
 monthly revenue at risk =
@@ -239,13 +239,13 @@ net monthly impact =
 recovered revenue + avoided answering cost - AI receptionist plan cost
 ```
 
-Say you recover $450 a month in revenue, stop paying $150 a month for outside answering help, and pay $30 for LobbyStack Starter. The net impact is about $570 a month.
+Say you recover $450 a month in revenue, stop paying $150 a month for outside answering help, and pay $30 for Digital Construct Starter. The net impact is about $570 a month.
 
 Before you decide, test three recovery rates: 10%, 25% and 50%. On the $1,238 example, those give $124, $310 and $619 a month. If the plan only pays off at 80% recovery, your estimate is too optimistic. If it pays off at 10%, you risk little.
 
 ## When does an AI receptionist pay for itself?
 
-An AI receptionist pays for itself when the work it recovers is worth more than the plan. If one booked job is worth $300, one recovered booking covers LobbyStack Starter ($30) or Pro ($100) for the month. Few calls, low ticket values or calls that need a licensed professional shrink the savings.
+An AI receptionist pays for itself when the work it recovers is worth more than the plan. If one booked job is worth $300, one recovered booking covers Digital Construct Starter ($30) or Pro ($100) for the month. Few calls, low ticket values or calls that need a licensed professional shrink the savings.
 
 ### Signs it will pay off
 
@@ -263,7 +263,7 @@ An AI receptionist pays for itself when the work it recovers is worth more than 
 - Most of your missed calls are spam, vendors or existing customers.
 - Your numbers only work at 80% recovery.
 
-## What LobbyStack costs, and where it falls short
+## What Digital Construct costs, and where it falls short
 
 We wrote this guide, so our own plans get the same treatment as the other 16.
 
@@ -274,17 +274,17 @@ We wrote this guide, so our own plans get the same treatment as the other 16.
 | Pro | $100/mo, or $960/yr ($80/mo) | 500 voice minutes, 200 alert SMS, 100 transfer attempts, one business number, priority email support | $0.18/min; $0.02 per extra text or transfer attempt |
 | Enterprise | Custom | Multiple numbers, dedicated implementation support | Custom |
 
-LobbyStack counts minutes by the second, unused minutes don't roll over, and the receptionist answers 10 calls at once on Starter, with no limit on Pro. No plan has a setup fee, and you can cancel from billing settings with no cancellation fee.
+Digital Construct counts minutes by the second, unused minutes don't roll over, and the receptionist answers 10 calls at once on Starter, with no limit on Pro. No plan has a setup fee, and you can cancel from billing settings with no cancellation fee.
 
-The receptionist speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. LobbyStack's pricing lists no language add-on.
+The receptionist speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. Digital Construct's pricing lists no language add-on.
 
-LobbyStack's limits:
+Digital Construct's limits:
 
 - Free answers real calls on a phone number for 14 days. To keep the number, choose Starter or Pro.
 - It books only into Google Calendar, Cal.com or Calendly. CRMs, field-service and dental software connect only through webhooks and the REST API.
 - The AI doesn't reply to texts. Your team replies from the dashboard.
 - Transfers go to your transfer number, or to an employee the caller asks for by name, and a phone call ends at 30 minutes.
-- Booking confirmation and reminder texts reach numbers in the US, Canada and Puerto Rico, and UK and Australian numbers from a LobbyStack mobile in that country.
+- Booking confirmation and reminder texts reach numbers in the US, Canada and Puerto Rico, and UK and Australian numbers from a Digital Construct mobile in that country.
 
 Pick another vendor in these cases:
 
@@ -297,7 +297,7 @@ Pick another vendor in these cases:
 
 Others fit narrower needs. Rosie gives you 250 minutes at $49 if you don't need calendar booking or transfers. ElevenLabs Reception puts phone, chat and a booking page on one agent. My AI Front Desk bundles a chatbot and HubSpot or Salesforce push in one plan. Moneypenny AI can escalate calls to its human receptionists, and CloudTalk runs the AI inside a phone system your agents share.
 
-To hear the receptionist before you pay, [create a free LobbyStack account](https://app.lobbystack.com/en/signup) and call it from your browser. No card needed. To get a business number, compare Starter and Pro on [LobbyStack pricing](/pricing/).
+To hear the receptionist before you pay, [create a free Digital Construct account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and call it from your browser. No card needed. To get a business number, compare Starter and Pro on [Digital Construct pricing](/pricing/).
 
 ## FAQ
 
@@ -307,19 +307,19 @@ For most small businesses, yes. At 40 three-minute calls a month, the AI plans w
 
 ### Do spam calls count toward my minutes?
 
-It depends on the vendor. Upfirst doesn't bill spam or calls under 15 seconds, Goodcall doesn't count spam or wrong numbers, and Smith.ai lets you remove up to 10% of calls as spam. On LobbyStack, calls under 10 seconds and calls the receptionist ends as spam don't count, and other calls do.
+It depends on the vendor. Upfirst doesn't bill spam or calls under 15 seconds, Goodcall doesn't count spam or wrong numbers, and Smith.ai lets you remove up to 10% of calls as spam. On Digital Construct, calls under 10 seconds and calls the receptionist ends as spam don't count, and other calls do.
 
 ### Do unused minutes roll over?
 
-Not on LobbyStack. Included minutes reset each month, on monthly and annual billing alike. Quo Sona credits refresh monthly without rolling over, and RingCentral AIR minutes don't roll over either. Smith.ai mentions a 6-month plan with rollover calls but publishes no price for it, so ask its sales team.
+Not on Digital Construct. Included minutes reset each month, on monthly and annual billing alike. Quo Sona credits refresh monthly without rolling over, and RingCentral AIR minutes don't roll over either. Smith.ai mentions a 6-month plan with rollover calls but publishes no price for it, so ask its sales team.
 
 ### Can an AI receptionist answer calls in Spanish?
 
-Many can. Smith.ai, Rosie and Dialzara list English and Spanish. Upfirst lists 35+ languages, My AI Front Desk 20+, Zoom 23, and CloudTalk and ElevenLabs Reception 70+. LobbyStack speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian.
+Many can. Smith.ai, Rosie and Dialzara list English and Spanish. Upfirst lists 35+ languages, My AI Front Desk 20+, Zoom 23, and CloudTalk and ElevenLabs Reception 70+. Digital Construct speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian.
 
 ### How many missed calls before it pays for itself?
 
-It depends on what a customer is worth. If one booked job brings in $300, one recovered booking covers LobbyStack Starter ($30) or Pro ($100). If each sale is worth $40, you need one recovered sale a month for Starter and three for Pro, before counting the time you save on callbacks.
+It depends on what a customer is worth. If one booked job brings in $300, one recovered booking covers Digital Construct Starter ($30) or Pro ($100). If each sale is worth $40, you need one recovered sale a month for Starter and three for Pro, before counting the time you save on callbacks.
 
 ### Will callers care that it is AI?
 
@@ -327,4 +327,4 @@ Some will, if the call feels evasive or they can't reach a person. Callers who w
 
 ## The short answer
 
-Most AI receptionists cost $14 to $150 a month at entry. At 40 three-minute calls, the fully priced plans here run $25.25 to $99, and at 100 calls, $60 to $212.50. Your missed calls and what each one is worth decide whether the bill pays for itself, so run them through the [missed call revenue calculator](/missed-call-revenue-calculator/). Then compare plans on [LobbyStack pricing](/pricing/), or start free and hear the receptionist in your browser.
+Most AI receptionists cost $14 to $150 a month at entry. At 40 three-minute calls, the fully priced plans here run $25.25 to $99, and at 100 calls, $60 to $212.50. Your missed calls and what each one is worth decide whether the bill pays for itself, so run them through the [missed call revenue calculator](/missed-call-revenue-calculator/). Then compare plans on [Digital Construct pricing](/pricing/), or start free and hear the receptionist in your browser.

@@ -30,7 +30,7 @@ if [[ "$service" == "admin" ]]; then
   [[ -n "$matches" ]] && fail "the admin build holds an analytics or Turnstile key: $matches"
 
   # next.config.ts writes these into the build. A public image leaves each one
-  # empty, so the dashboard links to LobbyStack's site and docs and starts no
+  # empty, so the dashboard links to Digital Construct Call Center's site and docs and starts no
   # analytics, and it leaves the marketing site out.
   baked="$(docker run --rm --entrypoint node "$image" -e '
     const env = require("/app/apps/admin/.next/required-server-files.json").config.env ?? {};

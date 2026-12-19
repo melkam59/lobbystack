@@ -9,7 +9,7 @@ notify: true
 dashboardHref: "/appointments"
 ---
 
-The **Appointments** page now shows your bookings on a day, week or month calendar. Click an empty slot to book a customer at that time. LobbyStack checks availability and sends the same confirmation texts as when your agent books.
+The **Appointments** page now shows your bookings on a day, week or month calendar. Click an empty slot to book a customer at that time. Digital Construct checks availability and sends the same confirmation texts as when your agent books.
 
 Each appointment has two kinds of notes. Your agent can read **Notes** to a caller once it has verified them. **Internal notes** stay with your team, and the agent, the customer and the API never see them.
 

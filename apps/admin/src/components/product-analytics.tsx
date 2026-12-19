@@ -4,9 +4,9 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import posthog from "posthog-js";
-import { createBrowserTelemetry, type BrowserTelemetry } from "@lobbystack/telemetry/browser";
-import type { DeploymentMode, TelemetryEventName } from "@lobbystack/telemetry";
-import { isUuid } from "@lobbystack/shared";
+import { createBrowserTelemetry, type BrowserTelemetry } from "@callcenter/telemetry/browser";
+import type { DeploymentMode, TelemetryEventName } from "@callcenter/telemetry";
+import { isUuid } from "@callcenter/shared";
 import { useBranding } from "@/components/branding-provider";
 import { selectActiveBusiness } from "@/lib/active-business";
 import { consumeAuthSuccess } from "@/lib/auth-success-analytics";
@@ -118,7 +118,7 @@ export function ProductAnalytics({ children }: { children?: ReactNode }) {
     if (!allowed) {
       // Drop an operator identity carried in from the previous page before
       // opting out, so a sensitive route cannot be attributed to the operator.
-      // An anonymous id, such as one carried over from lobbystack.com, stays
+      // An anonymous id, such as one carried over from callcenter.srv1912542.hstgr.cloud, stays
       // through signup so identify() can merge the landing visit.
       if (sensitive && posthog.get_property("$user_state") === "identified") telemetry.reset();
       if (deadClicksOnRef.current) {

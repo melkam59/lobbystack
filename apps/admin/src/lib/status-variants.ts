@@ -1,4 +1,4 @@
-import type { CustomDomainStatus, PackageSubscriptionStatus, PartnerStripeStatus } from "@lobbystack/shared";
+import type { CustomDomainStatus, PackageSubscriptionStatus, PartnerStripeStatus } from "@callcenter/shared";
 
 import type { StatusVariant } from "@/components/ui/status";
 

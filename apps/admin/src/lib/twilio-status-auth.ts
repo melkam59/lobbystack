@@ -1,5 +1,5 @@
-import { alertSmsFrom } from "@lobbystack/providers/telephony/config";
-import { isUuid } from "@lobbystack/shared";
+import { alertSmsFrom } from "@callcenter/providers/telephony/config";
+import { isUuid } from "@callcenter/shared";
 
 /**
  * The shared alert account may only authenticate callbacks for texts its

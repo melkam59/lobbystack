@@ -4,7 +4,7 @@ import posthog from "posthog-js";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { createBrowserTelemetry } from "@lobbystack/telemetry/browser";
+import { createBrowserTelemetry } from "@callcenter/telemetry/browser";
 import { resolveLocale } from "@/lib/locale";
 import { localizePublicPath } from "@/lib/locale-path";
 

@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { planEntitlement } from "@lobbystack/shared";
+import { planEntitlement } from "@callcenter/shared";
 
 import { BusinessHoursSection, closuresForSave, windowsForSave } from "./business-hours-section";
 import { LiveSetupGuideSurface } from "./live-setup-guide-surface";

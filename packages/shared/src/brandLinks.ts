@@ -3,7 +3,8 @@
 //
 // Each one comes from a NEXT_PUBLIC_ variable, which Next.js writes into the
 // admin's build, so a change takes a rebuild. Whatever a deployment leaves
-// unset, or sets to something unusable, links to LobbyStack's own.
+// unset, or sets to something unusable, has no link, and pages leave it out:
+// this white-label build never sends anyone to Digital Construct Call Center.
 
 /** The variables that point the app's outside links at a deployment's own pages and inbox. */
 export const BRAND_LINK_ENVIRONMENT = {
@@ -18,31 +19,19 @@ export type BrandLinkVariable = (typeof BRAND_LINK_ENVIRONMENT)[keyof typeof BRA
 
 export type BrandLinkEnvironment = Partial<Record<BrandLinkVariable, string | undefined>>;
 
-export const LOBBYSTACK_SITE_URL = "https://lobbystack.com";
-export const LOBBYSTACK_DOCS_URL = "https://docs.lobbystack.com";
-
-/** LobbyStack's address for each place the app gives one. NEXT_PUBLIC_CONTACT_EMAIL replaces all three. */
-export const LOBBYSTACK_CONTACT_EMAILS = {
-  /** The dashboard's feedback form. */
-  support: "support@lobbystack.com",
-  /** The Enterprise plan's contact button. */
-  sales: "hello@lobbystack.ai",
-  /** The SMS HELP replies, worded as LobbyStack registered them with carriers. */
-  sms: "hello@lobbystack.com",
-} as const;
-
-export type ContactPurpose = keyof typeof LOBBYSTACK_CONTACT_EMAILS;
+export const CALLCENTER_SITE_URL = "https://callcenter.srv1912542.hstgr.cloud";
+export const CALLCENTER_DOCS_URL = "https://docs.callcenter.srv1912542.hstgr.cloud";
 
 export type BrandLinks = {
-  /** The website, without a trailing slash. */
-  siteUrl: string;
-  /** The terms of service, or null for the website's /terms page. */
+  /** The website, without a trailing slash, or null for none. */
+  siteUrl: string | null;
+  /** The terms of service, or null for none. */
   termsUrl: string | null;
-  /** The privacy policy, or null for the website's /privacy page. */
+  /** The privacy policy, or null for none. */
   privacyUrl: string | null;
-  /** The docs, without a trailing slash. */
-  docsUrl: string;
-  /** The one address for everything, or null for LobbyStack's address for each purpose. */
+  /** The docs, without a trailing slash, or null for none. */
+  docsUrl: string | null;
+  /** The one address for everything, or null for none. */
   contactEmail: string | null;
 };
 
@@ -85,18 +74,18 @@ const normalizers: Record<BrandLinkVariable, (value: unknown) => string | null> 
   NEXT_PUBLIC_CONTACT_EMAIL: normalizeEmailAddress,
 };
 
-/** Each link from the environment, else LobbyStack's. */
+/** Each link from the environment, else null. */
 export function resolveBrandLinks(environment: BrandLinkEnvironment): BrandLinks {
   return {
-    siteUrl: normalizeSiteUrl(environment.NEXT_PUBLIC_LANDING_SITE_URL) ?? LOBBYSTACK_SITE_URL,
+    siteUrl: normalizeSiteUrl(environment.NEXT_PUBLIC_LANDING_SITE_URL),
     termsUrl: normalizePageUrl(environment.NEXT_PUBLIC_TERMS_URL),
     privacyUrl: normalizePageUrl(environment.NEXT_PUBLIC_PRIVACY_URL),
-    docsUrl: normalizeSiteUrl(environment.NEXT_PUBLIC_DOCS_SITE_URL) ?? LOBBYSTACK_DOCS_URL,
+    docsUrl: normalizeSiteUrl(environment.NEXT_PUBLIC_DOCS_SITE_URL),
     contactEmail: normalizeEmailAddress(environment.NEXT_PUBLIC_CONTACT_EMAIL),
   };
 }
 
-/** The variables that are set but hold nothing usable, so LobbyStack's link stands in for them. */
+/** The variables that are set but hold nothing usable, so they count as unset. */
 export function invalidBrandLinkVariables(environment: BrandLinkEnvironment): BrandLinkVariable[] {
   return (Object.keys(normalizers) as BrandLinkVariable[]).filter((name) => Boolean(environment[name]?.trim()) && normalizers[name](environment[name]) === null);
 }
@@ -119,9 +108,4 @@ export function brandLinkEnvironment(): BrandLinkEnvironment {
 /** Where this deployment's outside links go. */
 export function brandLinks(): BrandLinks {
   return resolveBrandLinks(brandLinkEnvironment());
-}
-
-/** The address to give for one purpose: the deployment's own, else LobbyStack's for that purpose. */
-export function contactEmailFor(links: Pick<BrandLinks, "contactEmail">, purpose: ContactPurpose): string {
-  return links.contactEmail ?? LOBBYSTACK_CONTACT_EMAILS[purpose];
 }

@@ -1,6 +1,6 @@
 ---
 title: "Run white label on your own servers"
-description: "Turn on white label on a self-hosted LobbyStack: partner subdomains and wildcard DNS, partners' own domains through Caddy, Traefik or Cloudflare for SaaS, Stripe Connect, Polar tiers, partner signup and Turnstile."
+description: "Turn on white label on a self-hosted Digital Construct Call Center: partner subdomains and wildcard DNS, partners' own domains through Caddy, Traefik or Cloudflare for SaaS, Stripe Connect, Polar tiers, partner signup and Turnstile."
 sidebarTitle: "White label"
 contentType: "How-to"
 ---
@@ -77,7 +77,7 @@ Partners point their CNAME at the fallback origin. With both Cloudflare for SaaS
 
 ### Traefik
 
-Traefik routes only the hostnames it has a router for, so partners' hostnames need one more router that catches every other hostname. Traefik doesn't issue certificates for hostnames it hasn't seen, so pair it with Cloudflare for SaaS, which serves partners' certificates in front of it. This is how LobbyStack's cloud runs on Dokploy. Add a dynamic configuration file, such as `partner-hosts.yml` in Traefik's watched directory:
+Traefik routes only the hostnames it has a router for, so partners' hostnames need one more router that catches every other hostname. Traefik doesn't issue certificates for hostnames it hasn't seen, so pair it with Cloudflare for SaaS, which serves partners' certificates in front of it. This is how Digital Construct Call Center's cloud runs on Dokploy. Add a dynamic configuration file, such as `partner-hosts.yml` in Traefik's watched directory:
 
 ```yaml partner-hosts.yml
 http:
@@ -141,14 +141,14 @@ The **Billing** page shows these prices from the code, so give your products the
 
 1. Set the six product IDs: `POLAR_PARTNER_STARTER_MONTHLY_PRODUCT_ID`, `POLAR_PARTNER_STARTER_ANNUAL_PRODUCT_ID`, and the same pair for `GROWTH` and `SCALE`. Each must be its own product.
 2. Keep `POLAR_ACCESS_TOKEN`, `POLAR_ORGANIZATION_ID` and `POLAR_WEBHOOK_SECRET` set, as your own plans use them.
-3. Add the meters and metered prices that bill pool overage and extra phone numbers, as the [Polar billing guide](https://github.com/lobbystack/lobbystack/blob/main/docs/providers/polar.md#create-the-partner-tier-products) describes.
+3. Add the meters and metered prices that bill pool overage and extra phone numbers, as the [Polar billing guide](https://github.com/melkam59/callcenter/blob/main/docs/providers/polar.md#create-the-partner-tier-products) describes.
 4. Restart the admin and the worker. The worker records whether you sell tiers when it starts.
 
 Tier billing turns on only when all six products are set. Partners then need a paid tier to connect their own domain, and each partner's tier sets its pool and phone numbers.
 
 ### Run partners without tiers
 
-Leave the `POLAR_PARTNER_*` products empty, and partners pay you nothing through LobbyStack. Their consoles show no **Billing** page, and nothing limits their businesses' minutes, chats or phone numbers.
+Leave the `POLAR_PARTNER_*` products empty, and partners pay you nothing through Digital Construct Call Center. Their consoles show no **Billing** page, and nothing limits their businesses' minutes, chats or phone numbers.
 
 To limit what one partner's businesses share each month, set its pool from a checkout of the repository, with `DATABASE_URL` pointing at your database:
 

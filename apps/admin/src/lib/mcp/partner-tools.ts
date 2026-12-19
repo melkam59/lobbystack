@@ -52,7 +52,7 @@ import {
   type PartnerPlatformKey,
   type PartnerSubject,
   type TemplateStorage,
-} from "@lobbystack/domain";
+} from "@callcenter/domain";
 import {
   apiBusinessCreateSchema,
   apiBusinessSchema,
@@ -104,7 +104,7 @@ import {
   runtimeLocales,
   type ApiKeyScope,
   type ApiOperationId,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import type { PartnerLimit } from "../partner-limits";
 import { contractSchema } from "./contract-schema";
@@ -264,7 +264,7 @@ export const partnerMcpTools: PartnerMcpTool[] = [
   partnerTool({
     name: "create_business",
     title: "Create a business",
-    description: "Creates a business for a client, with no owner yet, and emails owner_email an invitation to own it under the partner's brand. A platform key can leave owner_email out for a business it runs itself: nobody is invited, and the business can't be sold a package or released. template_id sets it up from one of the partner's saved templates, and package_id sells it one of the partner's packages; without a package, it's billed outside LobbyStack. template_id also needs the partner:read scope and package_id the partner.businesses:write scope.",
+    description: "Creates a business for a client, with no owner yet, and emails owner_email an invitation to own it under the partner's brand. A platform key can leave owner_email out for a business it runs itself: nobody is invited, and the business can't be sold a package or released. template_id sets it up from one of the partner's saved templates, and package_id sells it one of the partner's packages; without a package, it's billed outside Digital Construct Call Center. template_id also needs the partner:read scope and package_id the partner.businesses:write scope.",
     operation: "createBusiness",
     annotations: creates,
     inputSchema: z.object({
@@ -381,7 +381,7 @@ export const partnerMcpTools: PartnerMcpTool[] = [
   partnerTool({
     name: "get_business_billing",
     title: "Get how a business is billed",
-    description: "Returns the package a business is sold and its subscription status, or kind outside when it's billed outside LobbyStack, with its overage. Members of the partner's team can't read billing.",
+    description: "Returns the package a business is sold and its subscription status, or kind outside when it's billed outside Digital Construct Call Center, with its overage. Members of the partner's team can't read billing.",
     operation: "getPartnerBusinessBilling",
     annotations: readOnly,
     inputSchema: z.object({ business_id: uuid("business") }),
@@ -391,12 +391,12 @@ export const partnerMcpTools: PartnerMcpTool[] = [
   partnerTool({
     name: "set_business_billing",
     title: "Set a business's package and overage",
-    description: "Sells a business one of the partner's packages (package_id), or bills it outside LobbyStack (package_id null), and sets its overage. A business whose subscription is live fails with conflict until it's cancelled in Stripe. Rates and caps are whole numbers of the package currency's smallest unit, such as cents.",
+    description: "Sells a business one of the partner's packages (package_id), or bills it outside Digital Construct Call Center (package_id null), and sets its overage. A business whose subscription is live fails with conflict until it's cancelled in Stripe. Rates and caps are whole numbers of the package currency's smallest unit, such as cents.",
     operation: "updatePartnerBusinessBilling",
     annotations: updates,
     inputSchema: z.object({
       business_id: uuid("business"),
-      package_id: z.uuid().nullable().optional().describe("The package to sell, or null to bill the business outside LobbyStack."),
+      package_id: z.uuid().nullable().optional().describe("The package to sell, or null to bill the business outside Digital Construct Call Center."),
       overage: z.object({
         enabled: z.boolean(),
         voice_minute_rate_minor: z.number().int().min(0),
@@ -598,7 +598,7 @@ export const partnerMcpTools: PartnerMcpTool[] = [
   partnerTool({
     name: "add_domain",
     title: "Connect the agency's own domain",
-    description: "Adds the partner's own domain, such as app.youragency.com, for its clients' dashboards. Returns the DNS records to add; LobbyStack checks them on its own. A partner has one domain of its own.",
+    description: "Adds the partner's own domain, such as app.youragency.com, for its clients' dashboards. Returns the DNS records to add; Digital Construct Call Center checks them on its own. A partner has one domain of its own.",
     operation: "addPartnerDomain",
     annotations: creates,
     inputSchema: z.object({ hostname: z.string().describe("A subdomain of the agency's own domain, such as app.youragency.com.") }),

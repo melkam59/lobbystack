@@ -1,4 +1,4 @@
-import type { BillingPlanSlug, Entitlement } from "@lobbystack/shared";
+import type { BillingPlanSlug, Entitlement } from "@callcenter/shared";
 import type { AnalyticsChannelCounts } from "./analytics-channels";
 
 export type WorkspaceViewModel = {

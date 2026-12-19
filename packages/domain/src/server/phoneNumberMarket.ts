@@ -19,7 +19,7 @@ const zoneCountries = new Map<string, string>([
 
 /**
  * The ISO country an IANA time zone belongs to, such as RS for
- * Europe/Belgrade, whether or not LobbyStack sells numbers there. Zones with
+ * Europe/Belgrade, whether or not Digital Construct Call Center sells numbers there. Zones with
  * no country, such as UTC, give undefined.
  */
 export function countryCodeForTimezone(timezone: string | null | undefined): string | undefined {
@@ -43,7 +43,7 @@ export function numberCountryOf(country: string | null): string | null {
   return country;
 }
 
-/** The country whose numbers the time zone's place uses, when LobbyStack sells numbers there. */
+/** The country whose numbers the time zone's place uses, when Digital Construct Call Center sells numbers there. */
 export function countryCodeForBusinessTimezone(
   timezone: string | null | undefined,
 ): SupportedNumberMarketCountry | undefined {

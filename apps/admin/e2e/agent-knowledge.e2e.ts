@@ -4,8 +4,8 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { and, eq } from "drizzle-orm";
 
-import { agentKnowledgeExclusions, agents, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, websiteIngestionJobs } from "@lobbystack/db";
-import { WEBSITE_NOT_FOUND_ERROR } from "@lobbystack/shared";
+import { agentKnowledgeExclusions, agents, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, websiteIngestionJobs } from "@callcenter/db";
+import { WEBSITE_NOT_FOUND_ERROR } from "@callcenter/shared";
 
 import agentCopy from "../public/locales/en/agent.json" with { type: "json" };
 import navCopy from "../public/locales/en/nav.json" with { type: "json" };

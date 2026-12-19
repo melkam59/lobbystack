@@ -49,5 +49,5 @@ CREATE POLICY unanswered_questions_tenant_isolation ON public.unanswered_questio
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)));
 -- The dashboard reads and resolves questions; calls and chats record them.
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.unanswered_questions TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.unanswered_questions TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.unanswered_questions TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.unanswered_questions TO callcenter_readonly;

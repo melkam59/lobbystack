@@ -1,4 +1,4 @@
-import type { ComparisonValue } from "@lobbystack/shared/plan-comparison"
+import type { ComparisonValue } from "@callcenter/shared/plan-comparison"
 import { Check, Minus } from "lucide-react"
 
 /**

@@ -4,7 +4,7 @@ seoTitle: "Ruby receptionist pricing 2026 and a cheaper AI alternative"
 description: "Ruby receptionist pricing runs from $250 for 50 minutes to $1,725 for 500 as of October 2026. See overage, rounding and contract rules, plus a $30 AI alternative."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/ruby-receptionists-alternative-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ruby-receptionists-alternative"
 
 **Ruby receptionist pricing** starts at $250 a month for 50 minutes, then $395 for 100, $720 for 200 and $1,725 for 500, as of October 10, 2026. Ruby's help center lists extra minutes at $5.40 to $4.00 on those plans. Ruby rounds each call up to the next minute and counts hold time.
 
-LobbyStack wrote this page, and we sell an AI receptionist that competes with Ruby Receptionists. The two answer your phone in different ways: Ruby puts a trained person on the line, and LobbyStack puts an AI on it. Our [Starter plan](/pricing/) costs $30 a month for 150 minutes, with booking and transfers. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. No LobbyStack plan has a setup fee. We read Ruby's pricing page, FAQ, terms and help center on October 10, 2026, and link them under Sources.
+Digital Construct wrote this page, and we sell an AI receptionist that competes with Ruby Receptionists. The two answer your phone in different ways: Ruby puts a trained person on the line, and Digital Construct puts an AI on it. Our [Starter plan](/pricing/) costs $30 a month for 150 minutes, with booking and transfers. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. No Digital Construct plan has a setup fee. We read Ruby's pricing page, FAQ, terms and help center on October 10, 2026, and link them under Sources.
 
 ## What is a Ruby receptionist?
 
@@ -83,9 +83,9 @@ Ruby's own answering-service page still said plans "start at $245/month for 50 m
 
 For other live services' rates, see [what an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
-## Ruby Receptionists vs LobbyStack at a glance
+## Ruby Receptionists vs Digital Construct at a glance
 
-| | Ruby | LobbyStack (ours) |
+| | Ruby | Digital Construct (ours) |
 | --- | --- | --- |
 | Who answers | Trained US-based receptionists, helped by AI tools | An AI receptionist running on OpenAI GPT-Live |
 | Entry paid plan | $250 for 50 minutes | $30 for 150 minutes (Starter) |
@@ -111,11 +111,11 @@ Prices and features checked October 10, 2026. For the wider trade-off between a 
 
 ## What will Ruby cost at your call volume?
 
-For 120 minutes a month, about 40 three-minute calls, Ruby costs $485 and LobbyStack Starter costs $30. LobbyStack costs less at every volume in the table below, by $220 to $3,160 a month. That gap pays for a trained person on every call, which LobbyStack doesn't offer.
+For 120 minutes a month, about 40 three-minute calls, Ruby costs $485 and Digital Construct Starter costs $30. Digital Construct costs less at every volume in the table below, by $220 to $3,160 a month. That gap pays for a trained person on every call, which Digital Construct doesn't offer.
 
-The table assumes monthly billing in US dollars before taxes, the same volume every month, and the overage rates in Ruby's help center. Ruby's price is its cheapest plan for that volume, overage included. LobbyStack's price is the cheaper of Starter or Pro with per-minute overage. It leaves out alert texts and transfer attempts beyond the included ones, which cost $0.02 each.
+The table assumes monthly billing in US dollars before taxes, the same volume every month, and the overage rates in Ruby's help center. Ruby's price is its cheapest plan for that volume, overage included. Digital Construct's price is the cheaper of Starter or Pro with per-minute overage. It leaves out alert texts and transfer attempts beyond the included ones, which cost $0.02 each.
 
-| Minutes a month | Ruby | LobbyStack (ours) |
+| Minutes a month | Ruby | Digital Construct (ours) |
 | --- | --- | --- |
 | 50 | $250 (Call Ruby 50) | $30 (Starter) |
 | 100 | $395 (Call Ruby 100) | $30 (Starter) |
@@ -125,61 +125,61 @@ The table assumes monthly billing in US dollars before taxes, the same volume ev
 | 500 | $1,725 (Call Ruby 500) | $100 (Starter + 350 × $0.20, or Pro) |
 | 1,000 | $3,350 (Call Ruby 1,000) | $190 (Pro + 500 × $0.18) |
 
-On annual billing, LobbyStack Starter costs $24 a month and Pro $80, plus the same overage. The Ruby pages we read list monthly prices only.
+On annual billing, Digital Construct Starter costs $24 a month and Pro $80, plus the same overage. The Ruby pages we read list monthly prices only.
 
 ### A plumber with 100 calls a month
 
 Assume a plumbing company gets 100 calls a month. Fifty are quick questions about hours, service areas or "can you come today?", at 1 minute 30 seconds each. The other 50 are bookings and emergencies at 4 minutes 30 seconds each.
 
 - **Ruby** rounds the quick calls up to 2 minutes and the long ones to 5, for 350 minutes before hold time or after-call work. Call Ruby 350, a help center plan, costs $1,210. Call Ruby 200 plus 150 minutes at $4.40 costs $1,380.
-- **LobbyStack** counts 300 minutes (75 + 225). Starter costs $60: $30 plus 150 extra minutes at $0.20.
+- **Digital Construct** counts 300 minutes (75 + 225). Starter costs $60: $30 plus 150 extra minutes at $0.20.
 
-The two products handle the emergencies in different ways. A Ruby receptionist speaks with the caller, then transfers the call or takes a message. LobbyStack follows your written rules and sends a blind transfer to your on-call number. If that transfer doesn't connect, it tells the caller, offers to take a message, and your team can get a "Live call transfer failed" alert.
+The two products handle the emergencies in different ways. A Ruby receptionist speaks with the caller, then transfers the call or takes a message. Digital Construct follows your written rules and sends a blind transfer to your on-call number. If that transfer doesn't connect, it tells the caller, offers to take a message, and your team can get a "Live call transfer failed" alert.
 
 ## Where Ruby is the better choice
 
-Ruby puts a trained person on every call it answers, and LobbyStack can't match that. A person can calm an upset caller, judge an odd request and handle a conversation your written rules didn't foresee. Legal intake, billing disputes and sensitive calls are where Ruby earns its price. Ruby also offers:
+Ruby puts a trained person on every call it answers, and Digital Construct can't match that. A person can calm an upset caller, judge an odd request and handle a conversation your written rules didn't foresee. Legal intake, billing disputes and sensitive calls are where Ruby earns its price. Ruby also offers:
 
 - Spanish-speaking receptionists on every plan at no extra cost. One FAQ answer calls the service 24/7; another lists bilingual service Monday to Friday, 8am to 9pm Eastern, so ask which applies.
 - Payment collection, intake forms and outbound call assists.
-- Transfers to any number you choose. LobbyStack sends a blind transfer to your number, or to an employee the caller names.
+- Transfers to any number you choose. Digital Construct sends a blind transfer to your number, or to an employee the caller names.
 - Website chat in the same account, and calls and texts from your business number.
 - Number hosting that can replace your phone service.
-- HIPAA-compliant services, per its pricing page. LobbyStack makes no HIPAA claim.
+- HIPAA-compliant services, per its pricing page. Digital Construct makes no HIPAA claim.
 - More than 20 years of serving small businesses, per Ruby's homepage.
 
-LobbyStack has gaps that might rule it out. No person ever picks up. Its AI doesn't reply to texts, so your team answers them by hand from the dashboard. It books only into Google Calendar, Cal.com or Calendly, transfers only to your number or a named employee, offers no website chat, and reaches CRMs and practice software through webhooks and the API, with no native integration.
+Digital Construct has gaps that might rule it out. No person ever picks up. Its AI doesn't reply to texts, so your team answers them by hand from the dashboard. It books only into Google Calendar, Cal.com or Calendly, transfers only to your number or a named employee, offers no website chat, and reaches CRMs and practice software through webhooks and the API, with no native integration.
 
-## Where LobbyStack is the better choice
+## Where Digital Construct is the better choice
 
-LobbyStack costs less at every volume we priced, and its extra minutes cost $0.18 to $0.20 against Ruby's $3.30 to $5.40. It answers routine calls about hours, prices, service areas and bookings, and it hands urgent calls to your team. See how [AI phone answering](/solutions/ai-phone-answering/) works.
+Digital Construct costs less at every volume we priced, and its extra minutes cost $0.18 to $0.20 against Ruby's $3.30 to $5.40. It answers routine calls about hours, prices, service areas and bookings, and it hands urgent calls to your team. See how [AI phone answering](/solutions/ai-phone-answering/) works.
 
-- **Booking on the call.** With Google Calendar, Cal.com or Calendly connected and opening hours set, LobbyStack books into open slots. With the caller's consent, it texts a confirmation and a reminder 24 hours before the appointment.
+- **Booking on the call.** With Google Calendar, Cal.com or Calendly connected and opening hours set, Digital Construct books into open slots. With the caller's consent, it texts a confirmation and a reminder 24 hours before the appointment.
 - **Billing by the second.** Calls under 10 seconds and calls the receptionist ends as spam don't count toward your minutes.
 - **10 calls at once on Starter, no limit on Pro.** If you set an overage spending cap and reach it, new callers get a busy signal until the next month or until you raise the cap.
 - **A record of every call.** The dashboard keeps a recording, transcript and summary, and your team gets an email alert when the receptionist takes a message.
-- **More caller languages.** LobbyStack speaks 70+ languages.
+- **More caller languages.** Digital Construct speaks 70+ languages.
 - **Coverage you choose.** It can answer every call, or only overflow or after-hours calls, depending on your carrier's forwarding rule. Our guide on [how to forward business calls](/blog/how-to-forward-business-calls/) covers the setup.
-- **Open code.** LobbyStack is MIT-licensed. You can self-host it, and you can connect other tools through the REST API and signed webhooks.
+- **Open code.** Digital Construct is MIT-licensed. You can self-host it, and you can connect other tools through the REST API and signed webhooks.
 
-## How do you test LobbyStack as a Ruby Receptionists alternative?
+## How do you test Digital Construct as a Ruby Receptionists alternative?
 
-1. Sign up at [app.lobbystack.com](https://app.lobbystack.com/en/signup). Free gives you 30 voice minutes a month and a phone number free for 14 days, without a card.
+1. Sign up at [app.callcenter.srv1912542.hstgr.cloud](https://app.callcenter.srv1912542.hstgr.cloud/en/signup). Free gives you 30 voice minutes a month and a phone number free for 14 days, without a card.
 2. Setup walks you through your business details, a website import, your knowledge, the greeting and a plan.
 3. Write your call rules in plain language and pick a booking mode: book the appointment, take a request for your team to confirm, or take a message. Connect Google Calendar, Cal.com or Calendly and set your opening hours, because booking needs them.
 4. From your browser, run the five calls Ruby handles most for you: a price question, a booking, an urgent request, a caller who asks for a person and a wrong number. Read each transcript with whoever handles the follow-up.
-5. On Starter or Pro, pick a number, or forward your existing business number to LobbyStack when you're busy, when you're closed or all the time. Add a transfer number and choose when transfers happen.
-6. Keep Ruby on your line until LobbyStack passes your test calls. A Ruby cancellation takes effect at the end of the current 30-day period. If Ruby hosts your business number, ask Ruby how to move it out before you cancel, and contact the LobbyStack team to port it.
+5. On Starter or Pro, pick a number, or forward your existing business number to Digital Construct when you're busy, when you're closed or all the time. Add a transfer number and choose when transfers happen.
+6. Keep Ruby on your line until Digital Construct passes your test calls. A Ruby cancellation takes effect at the end of the current 30-day period. If Ruby hosts your business number, ask Ruby how to move it out before you cancel, and contact the Digital Construct team to port it.
 
 ## Questions about Ruby receptionist pricing
 
 ### Does Ruby offer a free trial?
 
-The Ruby pages we read list no free trial. First-time users get a money-back guarantee instead: cancel within 21 days of buying, or before you pass 500 receptionist minutes, whichever comes first, and Ruby refunds the cancelled service. LobbyStack's Free plan doesn't expire. It gives you 30 voice minutes a month without a card, and a phone number free for 14 days.
+The Ruby pages we read list no free trial. First-time users get a money-back guarantee instead: cancel within 21 days of buying, or before you pass 500 receptionist minutes, whichever comes first, and Ruby refunds the cancelled service. Digital Construct's Free plan doesn't expire. It gives you 30 voice minutes a month without a card, and a phone number free for 14 days.
 
 ### Does Ruby charge for spam calls?
 
-Ruby sends robocalls its filter catches to your Ruby voicemail box and says it doesn't answer or charge for them. Its pages don't say how it bills a wrong number or spam that reaches a receptionist, and its terms bill any answered call as at least one minute. LobbyStack doesn't count calls under 10 seconds or calls its receptionist ends as spam.
+Ruby sends robocalls its filter catches to your Ruby voicemail box and says it doesn't answer or charge for them. Its pages don't say how it bills a wrong number or spam that reaches a receptionist, and its terms bill any answered call as at least one minute. Digital Construct doesn't count calls under 10 seconds or calls its receptionist ends as spam.
 
 ### Is Ruby cheaper than hiring a receptionist?
 
@@ -187,7 +187,7 @@ At low call volumes, yes. The [Bureau of Labor Statistics](https://www.bls.gov/o
 
 ### What is the cheapest AI answering service?
 
-The lowest paid entry we found in October 2026 was [AI-Receptionist.com](https://ai-receptionist.com/pricing) at $14 a month for 75 minutes. [Smith.ai's AI Receptionist](https://smith.ai/pricing/ai-receptionist) has a $0 plan for 25 calls a month, then $3 a call. LobbyStack Starter costs $30 for 150 minutes, and our Free plan includes a phone number for 14 days. Our [free AI receptionist guide](/blog/free-ai-receptionist/) compares the free options.
+The lowest paid entry we found in October 2026 was [AI-Receptionist.com](https://ai-receptionist.com/pricing) at $14 a month for 75 minutes. [Smith.ai's AI Receptionist](https://smith.ai/pricing/ai-receptionist) has a $0 plan for 25 calls a month, then $3 a call. Digital Construct Starter costs $30 for 150 minutes, and our Free plan includes a phone number for 14 days. Our [free AI receptionist guide](/blog/free-ai-receptionist/) compares the free options.
 
 ### Does Ruby use AI to answer calls?
 
@@ -195,7 +195,7 @@ No. Ruby's receptionists answer, and its AI works behind the scenes. A tool call
 
 ### Can I keep my business number if I leave Ruby?
 
-If your carrier holds the number and forwards calls to Ruby, change the forwarding rule to point at LobbyStack. If Ruby hosts the number, ask Ruby how to transfer it out before you cancel, and contact the LobbyStack team to port it. LobbyStack offers numbers in the US, Canada, Puerto Rico, the UK, Australia and New Zealand.
+If your carrier holds the number and forwards calls to Ruby, change the forwarding rule to point at Digital Construct. If Ruby hosts the number, ask Ruby how to transfer it out before you cancel, and contact the Digital Construct team to port it. Digital Construct offers numbers in the US, Canada, Puerto Rico, the UK, Australia and New Zealand.
 
 ## Choose Ruby when
 
@@ -206,7 +206,7 @@ If your carrier holds the number and forwards calls to Ruby, change the forwardi
 - You need a vendor that lists HIPAA-compliant services.
 - Your call volume stays low enough that Ruby's minutes fit your budget.
 
-## Choose LobbyStack when
+## Choose Digital Construct when
 
 - Most of your calls are routine: hours, prices, service areas and bookings.
 - You want appointments booked into Google Calendar, Cal.com or Calendly during the call, with confirmation texts.
@@ -229,10 +229,10 @@ Checked October 10, 2026, unless noted:
 - [Ruby homepage](https://www.ruby.com/)
 - [Bureau of Labor Statistics: Receptionists](https://www.bls.gov/ooh/office-and-administrative-support/receptionists.htm)
 - [AI-Receptionist.com pricing](https://ai-receptionist.com/pricing) and [Smith.ai AI Receptionist pricing](https://smith.ai/pricing/ai-receptionist), checked October 9, 2026
-- [LobbyStack pricing](/pricing/)
+- [Digital Construct pricing](/pricing/)
 
 ## Verdict
 
-Ruby is the stronger choice when a trained person has to handle the call: intake that needs judgment, payments, Spanish-speaking staff or upset callers. You pay $3.15 to $5.00 per included minute for that person, depending on plan size. LobbyStack is the stronger choice when most of your calls are routine questions and bookings. It answers 150 minutes for $30, books into Google Calendar, Cal.com or Calendly and transfers urgent calls to your team.
+Ruby is the stronger choice when a trained person has to handle the call: intake that needs judgment, payments, Spanish-speaking staff or upset callers. You pay $3.15 to $5.00 per included minute for that person, depending on plan size. Digital Construct is the stronger choice when most of your calls are routine questions and bookings. It answers 150 minutes for $30, books into Google Calendar, Cal.com or Calendly and transfers urgent calls to your team.
 
-To hear how LobbyStack handles your callers' questions, [start on the free plan](https://app.lobbystack.com/en/signup). You get 30 voice minutes a month and a phone number for 14 days, with your own greeting and rules, and you don't need a card.
+To hear how Digital Construct handles your callers' questions, [start on the free plan](https://app.callcenter.srv1912542.hstgr.cloud/en/signup). You get 30 voice minutes a month and a phone number for 14 days, with your own greeting and rules, and you don't need a card.

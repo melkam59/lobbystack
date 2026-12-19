@@ -26,27 +26,27 @@ import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
 const pageCopy = {
   en: {
-    h1: "LobbyStack changelog: AI receptionist product updates",
+    h1: "Digital Construct changelog: AI receptionist product updates",
     intro:
-      "Follow new AI receptionist features, dashboard improvements, integrations, and shipped changes from the LobbyStack team.",
+      "Follow new AI receptionist features, dashboard improvements, integrations, and shipped changes from the Digital Construct team.",
     breadcrumb: "Changelog",
   },
   fr: {
-    h1: "Journal LobbyStack: mises à jour du réceptionniste IA",
+    h1: "Journal Digital Construct: mises à jour du réceptionniste IA",
     intro:
-      "Suivez les nouveautés du réceptionniste IA, les améliorations du tableau de bord, les intégrations et les changements publiés par l'équipe LobbyStack.",
+      "Suivez les nouveautés du réceptionniste IA, les améliorations du tableau de bord, les intégrations et les changements publiés par l'équipe Digital Construct.",
     breadcrumb: "Journal des changements",
   },
   es: {
-    h1: "Registro de cambios de LobbyStack: novedades de la recepcionista con IA",
+    h1: "Registro de cambios de Digital Construct: novedades de la recepcionista con IA",
     intro:
-      "Siga las nuevas funciones de la recepcionista con IA, las mejoras del panel, las integraciones y los cambios que publica el equipo de LobbyStack.",
+      "Siga las nuevas funciones de la recepcionista con IA, las mejoras del panel, las integraciones y los cambios que publica el equipo de Digital Construct.",
     breadcrumb: "Registro de cambios",
   },
   sr: {
-    h1: "LobbyStack dnevnik izmena: novosti o AI recepcioneru",
+    h1: "Digital Construct dnevnik izmena: novosti o AI recepcioneru",
     intro:
-      "Pratite nove funkcije AI recepcionera, poboljšanja kontrolne table, integracije i izmene koje objavljuje LobbyStack tim.",
+      "Pratite nove funkcije AI recepcionera, poboljšanja kontrolne table, integracije i izmene koje objavljuje Digital Construct tim.",
     breadcrumb: "Dnevnik izmena",
   },
 } satisfies Record<

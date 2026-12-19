@@ -1,26 +1,26 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { agents, businesses, businessMemberships, createDatabaseClient, rlsContextStatement, users, type Database, type DatabaseTransaction, type RlsContext } from "@lobbystack/db";
-import { defaultAgentName, defaultGreeting, runtimeLocales } from "@lobbystack/shared";
+import { agents, businesses, businessMemberships, createDatabaseClient, rlsContextStatement, users, type Database, type DatabaseTransaction, type RlsContext } from "@callcenter/db";
+import { defaultAgentName, defaultGreeting, runtimeLocales } from "@callcenter/shared";
 
 import { saveAgentSettingsInTransaction } from "./agentSettings";
 import { insertOwnerlessBusinessInTransaction, updateBusinessInTransaction } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const agentRow = (businessId: string, extra: Partial<typeof agents.$inferInsert> = {}) => ({ businessId, greeting: "Hello", tone: "warm", summary: "Summary", bookingPolicy: "Book", transferMode: "on_request", ...extra });
 
-type Role = "lobbystack_app" | "lobbystack_worker" | "lobbystack_dispatcher" | "lobbystack_readonly";
+type Role = "callcenter_app" | "callcenter_worker" | "callcenter_dispatcher" | "callcenter_readonly";
 
 /** Runs in a transaction that ends before it returns, so another connection sees what it commits. */
 async function as<T>(role: Role, context: RlsContext, run: (tx: DatabaseTransaction) => Promise<T>): Promise<T> {
@@ -65,8 +65,8 @@ describe.skipIf(!client)("several agents in a business", () => {
   });
 
   it.each([
-    { role: "lobbystack_app" as const, context: () => ({ businessId, userId, actorType: "operator" as const }) },
-    { role: "lobbystack_worker" as const, context: () => ({ businessId, actorType: "worker" as const }) },
+    { role: "callcenter_app" as const, context: () => ({ businessId, userId, actorType: "operator" as const }) },
+    { role: "callcenter_worker" as const, context: () => ({ businessId, actorType: "worker" as const }) },
   ])("keeps another business's agents out of reach as $role", async ({ role, context }) => {
     await client!.db.insert(agents).values(agentRow(otherBusinessId, { isDefault: true }));
     await as(role, context(), async (tx) => {
@@ -79,8 +79,8 @@ describe.skipIf(!client)("several agents in a business", () => {
   it("gives the read-only role reads and the dispatcher nothing", async () => {
     await client!.db.insert(agents).values(agentRow(businessId, { isDefault: true }));
     const worker: RlsContext = { businessId, actorType: "worker" };
-    expect(await failure(async () => await as("lobbystack_readonly", worker, async (tx) => await tx.update(agents).set({ greeting: "No" })))).toBe("42501");
-    expect(await failure(async () => await as("lobbystack_dispatcher", { businessId, actorType: "dispatcher" }, async (tx) => await tx.select({ id: agents.id }).from(agents)))).toBe("42501");
+    expect(await failure(async () => await as("callcenter_readonly", worker, async (tx) => await tx.update(agents).set({ greeting: "No" })))).toBe("42501");
+    expect(await failure(async () => await as("callcenter_dispatcher", { businessId, actorType: "dispatcher" }, async (tx) => await tx.select({ id: agents.id }).from(agents)))).toBe("42501");
   });
 
   it("has no view for code from before the rename", async () => {
@@ -88,7 +88,7 @@ describe.skipIf(!client)("several agents in a business", () => {
     expect(rows).toEqual([{ view: null }]);
   });
 
-  it("names each language's agent as @lobbystack/shared does", async () => {
+  it("names each language's agent as @callcenter/shared does", async () => {
     const { rows } = await client!.db.execute<{ locale: string; name: string }>(sql`select locale, app.default_agent_name(locale) as name from unnest(${sql.raw(`array[${runtimeLocales.map((locale) => `'${locale}'`).join(",")}]::text[]`)}) locale`);
     expect(Object.fromEntries(rows.map((row) => [row.locale, row.name]))).toEqual(Object.fromEntries(runtimeLocales.map((locale) => [locale, defaultAgentName(locale)])));
   });
@@ -109,7 +109,7 @@ describe.skipIf(!client)("a business's default agent", () => {
   async function newBusiness(defaultLocale?: string): Promise<string> {
     const businessId = randomUUID();
     created.push(businessId);
-    await as("lobbystack_app", { businessId, actorType: "system" }, async (tx) => await insertOwnerlessBusinessInTransaction(tx, { businessId, name: "Sol", timezone: "UTC", businessType: "test", ...(defaultLocale !== undefined ? { defaultLocale } : {}) }));
+    await as("callcenter_app", { businessId, actorType: "system" }, async (tx) => await insertOwnerlessBusinessInTransaction(tx, { businessId, name: "Sol", timezone: "UTC", businessType: "test", ...(defaultLocale !== undefined ? { defaultLocale } : {}) }));
     return businessId;
   }
   const agentOf = async (businessId: string) => await client!.db.select({ name: agents.name, isDefault: agents.isDefault, greeting: agents.greeting }).from(agents).where(eq(agents.businessId, businessId));
@@ -121,7 +121,7 @@ describe.skipIf(!client)("a business's default agent", () => {
 
   it("follows a change of language until someone renames it", async () => {
     const businessId = await newBusiness();
-    const change = async (defaultLocale: string) => await as("lobbystack_app", { businessId, actorType: "system" }, async (tx) => await updateBusinessInTransaction(tx, { businessId, defaultLocale }));
+    const change = async (defaultLocale: string) => await as("callcenter_app", { businessId, actorType: "system" }, async (tx) => await updateBusinessInTransaction(tx, { businessId, defaultLocale }));
     await change("es");
     expect((await agentOf(businessId))[0]?.name).toBe("Agente predeterminado");
     await change("de");
@@ -134,7 +134,7 @@ describe.skipIf(!client)("a business's default agent", () => {
   it("leaves updated_at alone when only the name follows the language", async () => {
     const businessId = await newBusiness();
     await client!.db.update(agents).set({ greeting: "Our own words", updatedAt: new Date("2026-01-01T00:00:00Z") }).where(eq(agents.businessId, businessId));
-    await as("lobbystack_app", { businessId, actorType: "system" }, async (tx) => await updateBusinessInTransaction(tx, { businessId, defaultLocale: "it" }));
+    await as("callcenter_app", { businessId, actorType: "system" }, async (tx) => await updateBusinessInTransaction(tx, { businessId, defaultLocale: "it" }));
     expect((await client!.db.select({ name: agents.name, greeting: agents.greeting, updatedAt: agents.updatedAt }).from(agents).where(eq(agents.businessId, businessId)))[0])
       .toEqual({ name: "Agente predefinito", greeting: "Our own words", updatedAt: new Date("2026-01-01T00:00:00Z") });
   });
@@ -143,7 +143,7 @@ describe.skipIf(!client)("a business's default agent", () => {
     const businessId = randomUUID();
     created.push(businessId);
     await client!.db.insert(businesses).values({ id: businessId, slug: `first-${businessId}`, name: "Roma", timezone: "UTC", businessType: "test", defaultLocale: "it" });
-    await as("lobbystack_worker", { businessId, actorType: "worker" }, async (tx) => await saveAgentSettingsInTransaction(tx, { businessId, businessName: "Roma", locale: "it", patch: { tone: "warm" } }));
+    await as("callcenter_worker", { businessId, actorType: "worker" }, async (tx) => await saveAgentSettingsInTransaction(tx, { businessId, businessName: "Roma", locale: "it", patch: { tone: "warm" } }));
     expect(await agentOf(businessId)).toEqual([{ name: "Agente predefinito", isDefault: true, greeting: defaultGreeting("Roma", "it") }]);
   });
 });

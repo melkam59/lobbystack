@@ -3,7 +3,7 @@
 // on the console's Branding & domain page. packages/domain resolves which
 // brand applies (brands.ts).
 
-import { brandLinks, contactEmailFor, type BrandLinks } from "./brandLinks";
+import { brandLinks, type BrandLinks } from "./brandLinks";
 import { BRAND_LOGO_PATH, readBrandingEnvironment, resolveBranding, type SavedBranding } from "./branding";
 import { partnerSubdomainLabel } from "./hosts";
 import { partnerFeatures } from "./partnerFeatures";
@@ -77,12 +77,12 @@ function formatEmailSender(name: string, address: string): string {
 }
 
 /** The sender the worker uses when EMAIL_FROM is unset. */
-export const DEFAULT_EMAIL_FROM = "LobbyStack <no-reply@localhost>";
+export const DEFAULT_EMAIL_FROM = "Digital Construct Call Center <no-reply@localhost>";
 
 /** Where links point when APP_BASE_URL is unset, as auth and the worker already assume. */
 const DEFAULT_ORIGIN = "http://localhost:3000";
 
-/** The display name and address of a sender such as `LobbyStack <no-reply@example.com>`, or of a bare address. */
+/** The display name and address of a sender such as `Digital Construct Call Center <no-reply@example.com>`, or of a bare address. */
 export function parseEmailSender(value: string): { name: string; address: string } {
   // Split on the angle brackets instead of one regex, which backtracks on long runs of spaces.
   const trimmed = value.trim();
@@ -97,7 +97,7 @@ export function parseEmailSender(value: string): { name: string; address: string
 
 /**
  * The host brand: the name and logo from deployment branding (the
- * environment, then the saved choice, then LobbyStack), the links from the
+ * environment, then the saved choice, then Digital Construct Call Center), the links from the
  * NEXT_PUBLIC_ link variables, the origin from APP_BASE_URL, and the sender
  * from EMAIL_FROM and EMAIL_REPLY_TO.
  */
@@ -117,9 +117,9 @@ export function hostBrand(input: { environment: Record<string, string | undefine
     origin: (environment.APP_BASE_URL?.trim() || DEFAULT_ORIGIN).replace(/\/$/, ""),
     links: {
       website: links.siteUrl,
-      terms: links.termsUrl ?? `${links.siteUrl}/terms`,
-      privacy: links.privacyUrl ?? `${links.siteUrl}/privacy`,
-      support: `mailto:${contactEmailFor(links, "support")}`,
+      terms: links.termsUrl,
+      privacy: links.privacyUrl,
+      support: links.contactEmail ? `mailto:${links.contactEmail}` : null,
     },
     email: { fromName: sender.name || branding.appName, fromAddress: sender.address, replyTo: environment.EMAIL_REPLY_TO?.trim() || null },
   };

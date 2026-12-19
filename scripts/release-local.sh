@@ -47,16 +47,16 @@ echo "Checking ${SHA:0:12} in $WORK"
 git -C "$ROOT" worktree add --detach "$WORK" "$SHA" >/dev/null
 cd "$WORK"
 
-docker run -d --name "$PG" -e POSTGRES_PASSWORD=lobbystack -e POSTGRES_DB=lobbystack -p "127.0.0.1:$PG_PORT:5432" pgvector/pgvector:pg16 >/dev/null
+docker run -d --name "$PG" -e POSTGRES_PASSWORD=callcenter -e POSTGRES_DB=callcenter -p "127.0.0.1:$PG_PORT:5432" pgvector/pgvector:pg16 >/dev/null
 docker run -d --name "$REDIS" -p "127.0.0.1:$REDIS_PORT:6379" redis:7.4-alpine >/dev/null
-wait_for_postgres "$PG" lobbystack
-docker exec "$PG" psql -U postgres -qc "create database lobbystack_test"
+wait_for_postgres "$PG" callcenter
+docker exec "$PG" psql -U postgres -qc "create database callcenter_test"
 
 # --- ci.yml: checks -----------------------------------------------------------
 step pnpm install --frozen-lockfile
 step pnpm test:build-config
 step pnpm typecheck
-step pnpm --filter @lobbystack/admin lint
+step pnpm --filter @callcenter/admin lint
 step pnpm telemetry:coverage
 step pnpm build
 step git diff --exit-code -- apps/admin/public/embed/embed.js
@@ -69,55 +69,55 @@ step docker compose --env-file .env.example -f docker-compose.yml config --quiet
 
 # --- ci.yml: database ---------------------------------------------------------
 (
-  url() { echo "postgres://$1@127.0.0.1:$PG_PORT/lobbystack_test"; }
-  export NODE_ENV=test LOBBYSTACK_SKIP_ENV_FILES=true VERIFY_RLS_BEHAVIOR=true
-  export DATABASE_URL="$(url postgres:lobbystack)"
-  export LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL="$DATABASE_URL" LOBBYSTACK_AUTH_TEST_DATABASE_URL="$DATABASE_URL"
-  export LOBBYSTACK_APP_DATABASE_URL="$(url lobbystack_app:app)" LOBBYSTACK_AUTH_DATABASE_URL="$(url lobbystack_auth:auth)"
-  export LOBBYSTACK_WORKER_DATABASE_URL="$(url lobbystack_worker:worker)" LOBBYSTACK_DISPATCHER_DATABASE_URL="$(url lobbystack_dispatcher:dispatcher)"
-  export LOBBYSTACK_APP_PASSWORD=app LOBBYSTACK_AUTH_PASSWORD=auth LOBBYSTACK_WORKER_PASSWORD=worker LOBBYSTACK_DISPATCHER_PASSWORD=dispatcher
+  url() { echo "postgres://$1@127.0.0.1:$PG_PORT/callcenter_test"; }
+  export NODE_ENV=test CALLCENTER_SKIP_ENV_FILES=true VERIFY_RLS_BEHAVIOR=true
+  export DATABASE_URL="$(url postgres:callcenter)"
+  export CALLCENTER_RELIABILITY_TEST_DATABASE_URL="$DATABASE_URL" CALLCENTER_AUTH_TEST_DATABASE_URL="$DATABASE_URL"
+  export CALLCENTER_APP_DATABASE_URL="$(url callcenter_app:app)" CALLCENTER_AUTH_DATABASE_URL="$(url callcenter_auth:auth)"
+  export CALLCENTER_WORKER_DATABASE_URL="$(url callcenter_worker:worker)" CALLCENTER_DISPATCHER_DATABASE_URL="$(url callcenter_dispatcher:dispatcher)"
+  export CALLCENTER_APP_PASSWORD=app CALLCENTER_AUTH_PASSWORD=auth CALLCENTER_WORKER_PASSWORD=worker CALLCENTER_DISPATCHER_PASSWORD=dispatcher
   export REDIS_URL="redis://127.0.0.1:$REDIS_PORT" REDIS_TEST_URL="redis://127.0.0.1:$REDIS_PORT"
   step pnpm -r --filter "./packages/**" build
   for _ in 1 2; do
     step pnpm db:migrate
-    step pnpm --filter @lobbystack/db exec tsx src/cli.ts bootstrap
+    step pnpm --filter @callcenter/db exec tsx src/cli.ts bootstrap
   done
   step pnpm db:check
   step pnpm db:verify-rls
   step pnpm test:reliability
-  step pnpm --filter @lobbystack/admin exec vitest run src/lib/auth-issuance.integration.test.ts src/lib/email-verification-policy.test.ts
-  step pnpm --filter @lobbystack/admin exec vitest run src/lib/voice-presence.integration.test.ts
+  step pnpm --filter @callcenter/admin exec vitest run src/lib/auth-issuance.integration.test.ts src/lib/email-verification-policy.test.ts
+  step pnpm --filter @callcenter/admin exec vitest run src/lib/voice-presence.integration.test.ts
 )
 
 # --- ci.yml: e2e --------------------------------------------------------------
-step pnpm --filter @lobbystack/admin exec playwright install chromium
+step pnpm --filter @callcenter/admin exec playwright install chromium
 step bash scripts/e2e-local.sh
 
 # --- runtime-images.yml -------------------------------------------------------
 docker network create "$NET" >/dev/null
 for service in admin worker migrator; do
-  step docker build -f "Dockerfile.$service" --build-arg "SERVICE_VERSION=$SHA" -t "lobbystack/$service:release-check" .
+  step docker build -f "Dockerfile.$service" --build-arg "SERVICE_VERSION=$SHA" -t "callcenter/$service:release-check" .
   echo "==> no source maps in the $service image"
-  docker run --rm --entrypoint node "lobbystack/$service:release-check" -e 'const fs = require("node:fs"); const walk = dir => { for (const entry of fs.readdirSync(dir, { withFileTypes: true })) { const path = `${dir}/${entry.name}`; if (entry.isDirectory()) walk(path); else if (entry.isFile() && entry.name.endsWith(".map")) throw new Error(`Runtime source map: ${path}`); } }; walk("/app");'
+  docker run --rm --entrypoint node "callcenter/$service:release-check" -e 'const fs = require("node:fs"); const walk = dir => { for (const entry of fs.readdirSync(dir, { withFileTypes: true })) { const path = `${dir}/${entry.name}`; if (entry.isDirectory()) walk(path); else if (entry.isFile() && entry.name.endsWith(".map")) throw new Error(`Runtime source map: ${path}`); } }; walk("/app");'
   if [[ "$service" == migrator ]]; then
-    docker run -d --name "$NET-pg" --network "$NET" -e POSTGRES_PASSWORD=test -e POSTGRES_DB=lobbystack_test pgvector/pgvector:pg16 >/dev/null
-    wait_for_postgres "$NET-pg" lobbystack_test
+    docker run -d --name "$NET-pg" --network "$NET" -e POSTGRES_PASSWORD=test -e POSTGRES_DB=callcenter_test pgvector/pgvector:pg16 >/dev/null
+    wait_for_postgres "$NET-pg" callcenter_test
     for _ in 1 2; do
-      step docker run --rm --network "$NET" -e "DATABASE_URL=postgres://postgres:test@$NET-pg:5432/lobbystack_test" lobbystack/migrator:release-check
+      step docker run --rm --network "$NET" -e "DATABASE_URL=postgres://postgres:test@$NET-pg:5432/callcenter_test" callcenter/migrator:release-check
     done
   fi
-  step docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY" image --quiet --scanners vuln --pkg-types os,library --severity CRITICAL --ignore-unfixed --exit-code 1 "lobbystack/$service:release-check"
+  step docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY" image --quiet --scanners vuln --pkg-types os,library --severity CRITICAL --ignore-unfixed --exit-code 1 "callcenter/$service:release-check"
 done
 
 # --- replacement-platform.yml: replacement-validate ---------------------------
 (
-  url() { echo "postgres://$1@127.0.0.1:$PG_PORT/lobbystack"; }
-  export DATABASE_URL="$(url postgres:lobbystack)" REDIS_URL="redis://127.0.0.1:$REDIS_PORT" VERIFY_RLS_BEHAVIOR=true
-  export LOBBYSTACK_APP_DATABASE_URL="$(url lobbystack_app:app)" LOBBYSTACK_AUTH_DATABASE_URL="$(url lobbystack_auth:auth)"
-  export LOBBYSTACK_WORKER_DATABASE_URL="$(url lobbystack_worker:worker)" LOBBYSTACK_DISPATCHER_DATABASE_URL="$(url lobbystack_dispatcher:dispatcher)"
+  url() { echo "postgres://$1@127.0.0.1:$PG_PORT/callcenter"; }
+  export DATABASE_URL="$(url postgres:callcenter)" REDIS_URL="redis://127.0.0.1:$REDIS_PORT" VERIFY_RLS_BEHAVIOR=true
+  export CALLCENTER_APP_DATABASE_URL="$(url callcenter_app:app)" CALLCENTER_AUTH_DATABASE_URL="$(url callcenter_auth:auth)"
+  export CALLCENTER_WORKER_DATABASE_URL="$(url callcenter_worker:worker)" CALLCENTER_DISPATCHER_DATABASE_URL="$(url callcenter_dispatcher:dispatcher)"
   step pnpm lint
   echo "==> replacement runtime roles"
-  docker exec -i -e POSTGRES_USER=postgres -e POSTGRES_DB=lobbystack "$PG" bash < docker/postgres/init/roles.sh
+  docker exec -i -e POSTGRES_USER=postgres -e POSTGRES_DB=callcenter "$PG" bash < docker/postgres/init/roles.sh
   step pnpm db:migrate
   step pnpm db:migrate
   step pnpm db:check
@@ -128,7 +128,7 @@ done
   done
   step pnpm -r --filter "./packages/**" build
   step pnpm exec tsx --tsconfig scripts/tsconfig.json scripts/release-readiness.ts --evidence certification-results/deterministic-baseline.json
-  step env CI=true pnpm --filter @lobbystack/admin e2e
+  step env CI=true pnpm --filter @callcenter/admin e2e
   step pnpm replacement:telemetry
 )
 # The repository scan, its skips and its package floor match the steps in

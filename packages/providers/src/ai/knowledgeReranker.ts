@@ -1,4 +1,4 @@
-import { trimTrailingSlashes } from "@lobbystack/shared";
+import { trimTrailingSlashes } from "@callcenter/shared";
 
 /** One passage or entry a search found, as the reranker reads it. */
 export type RerankCandidate = { title: string; text: string };

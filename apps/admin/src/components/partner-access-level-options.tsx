@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { PartnerAccessLevel } from "@lobbystack/shared";
+import type { PartnerAccessLevel } from "@callcenter/shared";
 import { cn } from "@/lib/utils";
 
 const ACCESS_LEVELS: PartnerAccessLevel[] = ["full", "activity"];

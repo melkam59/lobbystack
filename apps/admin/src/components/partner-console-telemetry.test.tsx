@@ -116,7 +116,7 @@ describe("web.partner.signup_succeeded", () => {
     const fetchMock = serve(false);
     await signUp();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith(`/api/partner/settings?partnerId=${partnerId}`, expect.anything()));
-    await waitFor(() => expect(window.sessionStorage.getItem("lobbystack.pending-partner-signup")).toBeNull());
+    await waitFor(() => expect(window.sessionStorage.getItem("callcenter.pending-partner-signup")).toBeNull());
     expect(mocks.posthog.opt_in_capturing).not.toHaveBeenCalled();
     expect(mocks.posthog.capture).not.toHaveBeenCalled();
   });

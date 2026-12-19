@@ -2,7 +2,7 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 
-import { agents, calls, contacts, conversations, phoneNumbers } from "@lobbystack/db";
+import { agents, calls, contacts, conversations, phoneNumbers } from "@callcenter/db";
 
 import commonCopy from "../../public/locales/en/common.json" with { type: "json" };
 import inboxCopy from "../../public/locales/en/inbox.json" with { type: "json" };

@@ -1,6 +1,6 @@
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  const { assertProductionSecrets, brandLinkEnvironment, invalidBrandLinkVariables, partnerFeatureWarnings } = await import("@lobbystack/shared");
+  const { assertProductionSecrets, brandLinkEnvironment, invalidBrandLinkVariables, partnerFeatureWarnings } = await import("@callcenter/shared");
   assertProductionSecrets(process.env, [
     "BETTER_AUTH_SECRET",
     "INTERNAL_SERVICE_SECRET",
@@ -12,16 +12,16 @@ export async function register(): Promise<void> {
   ]);
   const invalidLinks = invalidBrandLinkVariables(brandLinkEnvironment());
   if (invalidLinks.length) {
-    console.warn(`[branding] Ignoring ${invalidLinks.join(", ")}: a site or page must be an http or https URL and the contact address a plain email address, so the app links to LobbyStack's instead.`);
+    console.warn(`[branding] Ignoring ${invalidLinks.join(", ")}: a site or page must be an http or https URL and the contact address a plain email address, so the app links to Digital Construct Call Center's instead.`);
   }
   for (const warning of partnerFeatureWarnings(process.env)) console.warn(`[partners] ${warning}`);
-  const { numberCarriersConfigured } = await import("@lobbystack/providers/telephony/config");
-  const { numberTrialMarkSecretWarning } = await import("@lobbystack/domain");
+  const { numberCarriersConfigured } = await import("@callcenter/providers/telephony/config");
+  const { numberTrialMarkSecretWarning } = await import("@callcenter/domain");
   const trialMarkWarning = numberTrialMarkSecretWarning(process.env, numberCarriersConfigured(process.env));
   if (trialMarkWarning) console.warn(`[number-trials] ${trialMarkWarning}`);
-  const { initializeTelemetry } = await import("@lobbystack/telemetry/node");
-  await initializeTelemetry({ serviceName: "lobbystack-admin" });
-  const { logStartupConfig } = await import("@lobbystack/domain");
+  const { initializeTelemetry } = await import("@callcenter/telemetry/node");
+  await initializeTelemetry({ serviceName: "callcenter-admin" });
+  const { logStartupConfig } = await import("@callcenter/domain");
   logStartupConfig("admin");
   const { assertAdminDatabaseRoles } = await import("./src/lib/startup-role-assertion");
   await assertAdminDatabaseRoles();
@@ -51,6 +51,6 @@ export const onRequestError: import("next").Instrumentation.onRequestError = asy
 
 export async function shutdownTelemetry(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
-  const { shutdownTelemetry: shutdown } = await import("@lobbystack/telemetry/node");
+  const { shutdownTelemetry: shutdown } = await import("@callcenter/telemetry/node");
   await shutdown();
 }

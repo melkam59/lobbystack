@@ -1,6 +1,6 @@
-// LobbyStack's own staging admin. Its APP_BASE_URL names this host, so no
+// Digital Construct Call Center's own staging admin. Its APP_BASE_URL names this host, so no
 // separate setting has to tell staging from production.
-const STAGING_HOSTNAME = "staging.lobbystack.com";
+const STAGING_HOSTNAME = "staging.callcenter.srv1912542.hstgr.cloud";
 
 function hostname(url: string | undefined): string | undefined {
   if (!url) return undefined;
@@ -14,7 +14,7 @@ function hostname(url: string | undefined): string | undefined {
 /**
  * Names the deployment, such as `production` or `staging`, for error reports.
  * Railway sets `RAILWAY_ENVIRONMENT_NAME`. On Dokploy, staging is the admin at
- * staging.lobbystack.com. Any other deployment falls back to `NODE_ENV`, which
+ * staging.callcenter.srv1912542.hstgr.cloud. Any other deployment falls back to `NODE_ENV`, which
  * a production build sets to `production`.
  */
 export function deploymentEnvironment(env: Record<string, string | undefined> = process.env): string {

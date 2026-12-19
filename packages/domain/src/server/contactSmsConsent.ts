@@ -1,6 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { contacts, smsConsentEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { contacts, smsConsentEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 

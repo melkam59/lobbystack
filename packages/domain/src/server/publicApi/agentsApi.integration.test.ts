@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { agentRules, agents, billingAccounts, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems } from "@lobbystack/db";
-import { apiAgentSchema, apiCallSchema, apiMessageSchema } from "@lobbystack/shared";
+import { agentRules, agents, billingAccounts, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems } from "@callcenter/db";
+import { apiAgentSchema, apiCallSchema, apiMessageSchema } from "@callcenter/shared";
 
 import { runPrivacyRetentionSweep } from "../privacy";
 import { takeMessageForStaff } from "../agentActions";
@@ -13,7 +13,7 @@ import { PublicApiError } from "./errors";
 import { getAgentForApi, getCallForApi, getReceptionistForApi, listAgentsForApi, listCallsForApi, listMessagesForApi, type ApiKeyCaller } from "./operations";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -21,15 +21,15 @@ if (testUrl) {
   }
 }
 
-// The admin serves /api/v1 with the lobbystack_worker role; run the same role here.
+// The admin serves /api/v1 with the callcenter_worker role; run the same role here.
 function roleUrl(role: string): string {
   const url = new URL(testUrl!);
   url.searchParams.set("options", `-c role=${role}`);
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 
 const agentRow = (businessId: string, extra: Partial<typeof agents.$inferInsert> = {}) => ({ businessId, greeting: "Hi", tone: "warm", bookingPolicy: "Book", transferMode: "never", bookingMode: "instant", ...extra });
 

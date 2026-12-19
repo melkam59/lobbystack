@@ -9,7 +9,7 @@ export function isCalendarProviderName(value: unknown): value is CalendarProvide
 /** How people see each provider named, in the API, the dashboard and errors. */
 export const CALENDAR_PROVIDER_LABELS: Record<CalendarProviderName, string> = { google: "Google Calendar", calcom: "Cal.com", calendly: "Calendly" };
 
-/** The provider's display name, or its stored name when it isn't one LobbyStack knows. */
+/** The provider's display name, or its stored name when it isn't one Digital Construct Call Center knows. */
 export function calendarProviderLabel(provider: string): string {
   return isCalendarProviderName(provider) ? CALENDAR_PROVIDER_LABELS[provider] : provider;
 }
@@ -32,7 +32,7 @@ export type CalendarBookingChanges = { cancelled: string[]; moved: Array<{ event
 export type CalendarAttendee = { name?: string | null; phone?: string | null; email?: string | null };
 
 /**
- * A kind of meeting people book on Cal.com or Calendly. LobbyStack keeps a
+ * A kind of meeting people book on Cal.com or Calendly. Digital Construct Call Center keeps a
  * service for each, linked to it, and books that service as this event type.
  */
 export type CalendarEventType = {

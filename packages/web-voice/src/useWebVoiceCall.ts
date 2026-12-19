@@ -96,7 +96,7 @@ function getErrorMessage(error: unknown): string {
 
 function getVisitorId(): string | undefined {
   try {
-    const key = "lobbystack.webVoiceVisitorId";
+    const key = "callcenter.webVoiceVisitorId";
     const existing = window.localStorage.getItem(key);
     if (existing) {
       return existing;

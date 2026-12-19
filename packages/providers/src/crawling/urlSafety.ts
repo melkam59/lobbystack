@@ -2,7 +2,7 @@ import { lookup as dnsLookup, type LookupAddress } from "node:dns";
 import { lookup } from "node:dns/promises";
 import { BlockList, isIP } from "node:net";
 
-import { websiteHostProblem } from "@lobbystack/shared";
+import { websiteHostProblem } from "@callcenter/shared";
 
 type Resolver = (hostname: string) => Promise<Array<{ address: string }>>;
 

@@ -1,7 +1,7 @@
 import { and, eq, isNotNull, sql } from "drizzle-orm";
 
-import { billingAccounts, billingUsageEvents, partnerPackages, partnerStripeAccounts, withBusinessTransaction, type DatabaseTransaction, type StripeOverageItems } from "@lobbystack/db";
-import type { OverageMeter } from "@lobbystack/providers";
+import { billingAccounts, billingUsageEvents, partnerPackages, partnerStripeAccounts, withBusinessTransaction, type DatabaseTransaction, type StripeOverageItems } from "@callcenter/db";
+import type { OverageMeter } from "@callcenter/providers";
 
 import type { DomainContext } from "./context";
 import { lockBusinessBillingAccount } from "./packageBilling";

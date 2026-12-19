@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
-import { appointmentChangeVerifications, businessHours, businesses, businessMemberships, calendarBusyBlocks, calendarConnections, createDatabaseClient, outboxMessages, services, staff, staffServiceAssignments, users } from "@lobbystack/db";
-import { bookAppointment, cancelAppointment, connectCalendar, disconnectCalendar, findAvailability, listCalendarConnections, MAX_CALENDAR_SYNC_AGE_MS, rescheduleAppointmentForCaller, resolveCalendarAccessToken, selectCalendar, upsertBusyBlocks } from "@lobbystack/domain";
-import { SecretBox } from "@lobbystack/providers";
+import { appointmentChangeVerifications, businessHours, businesses, businessMemberships, calendarBusyBlocks, calendarConnections, createDatabaseClient, outboxMessages, services, staff, staffServiceAssignments, users } from "@callcenter/db";
+import { bookAppointment, cancelAppointment, connectCalendar, disconnectCalendar, findAvailability, listCalendarConnections, MAX_CALENDAR_SYNC_AGE_MS, rescheduleAppointmentForCaller, resolveCalendarAccessToken, selectCalendar, upsertBusyBlocks } from "@callcenter/domain";
+import { SecretBox } from "@callcenter/providers";
 import { reconcileBusinessCalendar, syncAppointmentCalendar, type CalendarOperations } from "../apps/worker/src/calendarJobs";
 let phase = "configuration";
 
@@ -16,14 +16,14 @@ function target(name: string, role: string): string {
 }
 
 async function main(): Promise<void> {
-  const migratorUrl = target("REPLACEMENT_E2E_DATABASE_URL", "lobbystack_migrator");
-  const appUrl = target("LOBBYSTACK_APP_DATABASE_URL", "lobbystack_app");
-  const workerUrl = target("LOBBYSTACK_WORKER_DATABASE_URL", "lobbystack_worker");
+  const migratorUrl = target("REPLACEMENT_E2E_DATABASE_URL", "callcenter_migrator");
+  const appUrl = target("CALLCENTER_APP_DATABASE_URL", "callcenter_app");
+  const workerUrl = target("CALLCENTER_WORKER_DATABASE_URL", "callcenter_worker");
   const identity = (value: string) => { const url = new URL(value); return `${url.host}${url.pathname}`; };
   if (new Set([migratorUrl, appUrl, workerUrl].map(identity)).size !== 1 || process.env.RELEASE_E2E_WORKER_PAUSED !== "1") throw new Error("One isolated database and a paused worker are required.");
-  const admin = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: migratorUrl });
-  const app = createDatabaseClient("lobbystack_app", { DATABASE_URL: appUrl });
-  const worker = createDatabaseClient("lobbystack_worker", { DATABASE_URL: workerUrl });
+  const admin = createDatabaseClient("callcenter_migrator", { DATABASE_URL: migratorUrl });
+  const app = createDatabaseClient("callcenter_app", { DATABASE_URL: appUrl });
+  const worker = createDatabaseClient("callcenter_worker", { DATABASE_URL: workerUrl });
   const operator = { db: app.db };
   const context = { db: worker.db };
   const businessId = randomUUID(), userId = randomUUID(), staffId = randomUUID(), otherStaffId = randomUUID(), serviceId = randomUUID();

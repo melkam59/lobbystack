@@ -4,7 +4,7 @@ seoTitle: "Agente de IA de marca blanca: véndalo con su propia marca"
 description: "Un agente de IA de marca blanca le permite vender IA con su marca. Vea tres formas de hacerlo con una recepcionista: panel con su marca, su interfaz o sus servidores."
 pubDate: 2026-11-01T11:00:00-05:00
 updatedDate: 2026-11-01T11:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/white-label-ai-agent-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "white-label-ai-agent"
 
 Un **agente de IA de marca blanca** es un agente de IA que una empresa construye y otra vende con su propio nombre, logotipo y precios. Su cliente ve su marca, y el proveedor gestiona el modelo y la infraestructura. Una recepcionista telefónica es uno de los agentes más fáciles de vender así, porque todo negocio local ya entiende el trabajo.
 
-Esta guía cubre tres formas de venderlo en LobbyStack, desde un panel con su marca que puede configurar hoy hasta una recepcionista dentro de su propio producto. Si aún compara proveedores, empiece por nuestra [comparativa de plataformas de agente de voz IA de marca blanca](/es/blog/white-label-ai-voice-agent-platforms/).
+Esta guía cubre tres formas de venderlo en Digital Construct, desde un panel con su marca que puede configurar hoy hasta una recepcionista dentro de su propio producto. Si aún compara proveedores, empiece por nuestra [comparativa de plataformas de agente de voz IA de marca blanca](/es/blog/white-label-ai-voice-agent-platforms/).
 
 ## ¿Qué ruta de marca blanca le conviene?
 
@@ -27,23 +27,23 @@ Elija la ruta según dónde iniciará sesión su cliente.
 | Ideal para | Agencias y revendedores | Empresas SaaS | Equipos que necesitan controlar datos y costos |
 | Quién cobra al cliente | Usted, con su cuenta de Stripe | Usted, con su propia facturación | Usted |
 | Requiere programar | No | Sí, con la API | Administración de servidores |
-| Lo que paga a LobbyStack | Un nivel, desde $0 | Un nivel de pago para los números | Sus propios proveedores, más soporte opcional |
+| Lo que paga a Digital Construct | Un nivel, desde $0 | Un nivel de pago para los números | Sus propios proveedores, más soporte opcional |
 
 ## Ruta 1: venda un panel con su marca
 
-Sus clientes inician sesión en su dirección, ven su logotipo y le pagan a usted. LobbyStack queda detrás de su marca. La configuración lleva [cinco pasos](https://docs.lobbystack.com/es/white-label/overview), y puede cobrar a su primer cliente por su cuenta antes de conectar los pagos:
+Sus clientes inician sesión en su dirección, ven su logotipo y le pagan a usted. Digital Construct queda detrás de su marca. La configuración lleva [cinco pasos](https://docs.callcenter.srv1912542.hstgr.cloud/es/white-label/overview), y puede cobrar a su primer cliente por su cuenta antes de conectar los pagos:
 
 1. **Regístrese como socio.** Elija un nombre de empresa y un subdominio como `acme.receptionistportal.com`. Después no podrá cambiar el subdominio en la consola.
 2. **Añada su marca.** Defina su nombre, logotipo, favicon y color de marca, además de sus enlaces de términos, privacidad y soporte. Sus páginas muestran los cambios en menos de un minuto.
-3. **Haga una demo.** Escriba el nombre del negocio y el sitio web de un cliente potencial, y LobbyStack crea una recepcionista a la que ese cliente puede llamar desde un enlace seguro en su dirección.
-4. **Cree un paquete.** Conecte su cuenta de Stripe y fije un precio mensual, una cuota de alta opcional y los minutos que incluye cada mes. LobbyStack no se queda con ninguna parte de esos pagos.
+3. **Haga una demo.** Escriba el nombre del negocio y el sitio web de un cliente potencial, y Digital Construct crea una recepcionista a la que ese cliente puede llamar desde un enlace seguro en su dirección.
+4. **Cree un paquete.** Conecte su cuenta de Stripe y fije un precio mensual, una cuota de alta opcional y los minutos que incluye cada mes. Digital Construct no se queda con ninguna parte de esos pagos.
 5. **Añada un nivel de pago cuando esté listo.** Los niveles de pago añaden números de teléfono, más minutos en la bolsa y un subdominio de su propio sitio web, como `app.acmeagency.com`.
 
 Nuestra guía para [crear una agencia de recepcionistas IA](/es/blog/start-ai-receptionist-business/) cubre nichos, precios y soporte cuando esto ya funcione.
 
 ### ¿Puede hacerlo un asistente de IA?
 
-Sí, en la mayor parte del trabajo de la consola. Después de registrarse, [conecte Claude o ChatGPT a su cuenta de socio](https://docs.lobbystack.com/es/white-label/mcp-for-agencies) a través del servidor MCP de LobbyStack y pida en lenguaje sencillo:
+Sí, en la mayor parte del trabajo de la consola. Después de registrarse, [conecte Claude o ChatGPT a su cuenta de socio](https://docs.callcenter.srv1912542.hstgr.cloud/es/white-label/mcp-for-agencies) a través del servidor MCP de Digital Construct y pida en lenguaje sencillo:
 
 ```text
 Cambia nuestro color de marca a #0f766e y nuestro correo de soporte a help@acmeagency.example.
@@ -59,7 +59,7 @@ El asistente llama a las mismas operaciones que usa la consola, con los mismos p
 
 ## Ruta 2: ponga la recepcionista dentro de su propia interfaz
 
-Las empresas SaaS suelen querer la recepcionista como una función, sin un segundo inicio de sesión. Una [clave de plataforma](https://docs.lobbystack.com/es/white-label/api-keys#gestione-negocios-desde-su-propio-producto) lo hace posible. Omita `owner_email` en `POST /businesses`, y nadie recibe una invitación. Su clave configura el negocio, compra su número en un nivel de pago y lee las llamadas a través de la API y los webhooks.
+Las empresas SaaS suelen querer la recepcionista como una función, sin un segundo inicio de sesión. Una [clave de plataforma](https://docs.callcenter.srv1912542.hstgr.cloud/es/white-label/api-keys#gestione-negocios-desde-su-propio-producto) lo hace posible. Omita `owner_email` en `POST /businesses`, y nadie recibe una invitación. Su clave configura el negocio, compra su número en un nivel de pago y lee las llamadas a través de la API y los webhooks.
 
 Usted construye las pantallas. Su cliente ve su página de ajustes, su registro de llamadas y su factura. Nuestra [guía de la API de recepcionista IA](/es/blog/ai-receptionist-api/) incluye cada solicitud en orden.
 
@@ -73,15 +73,15 @@ Use `owner_email` para cualquier cliente que quizá quiera su propio acceso. La 
 
 ## Ruta 3: ejecútela en sus propios servidores
 
-El [código fuente](https://github.com/lobbystack/lobbystack) de LobbyStack tiene licencia MIT, así que puede ejecutar todo el producto, funciones de socio incluidas. La [plantilla de Railway](https://docs.lobbystack.com/es/self-hosting/overview) despliega los servicios de admin, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio, y Railway genera los secretos.
+El [código fuente](https://github.com/melkam59/callcenter) de Digital Construct tiene licencia MIT, así que puede ejecutar todo el producto, funciones de socio incluidas. La [plantilla de Railway](https://docs.callcenter.srv1912542.hstgr.cloud/es/self-hosting/overview) despliega los servicios de admin, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio, y Railway genera los secretos.
 
-Las llamadas de prueba en el navegador funcionan al terminar el despliegue. El correo, las llamadas telefónicas y la importación del sitio web necesitan cada uno más configuración, que la guía enumera. Después, usted se ocupa de las copias de seguridad, las actualizaciones y la supervisión, y paga directamente a OpenAI y Twilio. [Ejecutar White Label por su cuenta](https://docs.lobbystack.com/es/self-hosting/white-label) añade DNS comodín y, de forma opcional, Stripe Connect y facturación de niveles.
+Las llamadas de prueba en el navegador funcionan al terminar el despliegue. El correo, las llamadas telefónicas y la importación del sitio web necesitan cada uno más configuración, que la guía enumera. Después, usted se ocupa de las copias de seguridad, las actualizaciones y la supervisión, y paga directamente a OpenAI y Twilio. [Ejecutar White Label por su cuenta](https://docs.callcenter.srv1912542.hstgr.cloud/es/self-hosting/white-label) añade DNS comodín y, de forma opcional, Stripe Connect y facturación de niveles.
 
-Nuestro [artículo sobre la licencia MIT](/es/blog/lobbystack-mit-license-ai-receptionist-resellers/) explica qué puede cambiar y vender. La [página de autoalojamiento](/es/solutions/self-hosted-ai-receptionist/) resume la instalación.
+Nuestro [artículo sobre la licencia MIT](/es/blog/callcenter-mit-license-ai-receptionist-resellers/) explica qué puede cambiar y vender. La [página de autoalojamiento](/es/solutions/self-hosted-ai-receptionist/) resume la instalación.
 
 ## ¿Cuánto cuesta un agente de IA de marca blanca?
 
-En la nube de LobbyStack, usted paga un nivel, y cada cliente consume de su bolsa compartida de minutos. Puede tener tantos negocios como quiera en cualquier nivel.
+En la nube de Digital Construct, usted paga un nivel, y cada cliente consume de su bolsa compartida de minutos. Puede tener tantos negocios como quiera en cualquier nivel.
 
 | Nivel | Precio mensual | Bolsa al mes | Números de teléfono | Minuto adicional |
 | --- | --- | --- | --- | --- |
@@ -98,11 +98,11 @@ Un cliente también consume su propio paquete, así que se detiene en el límite
 
 ## ¿Qué no puede llevar su marca?
 
-Algunos lugares nombran a LobbyStack porque funcionan con sus cuentas:
+Algunos lugares nombran a Digital Construct porque funcionan con sus cuentas:
 
 - Sus páginas de inicio de sesión ofrecen correo y contraseña, sin **Continuar con Google**.
-- La pantalla de consentimiento de Google Calendar nombra a LobbyStack cuando un negocio lo conecta.
-- Los SMS salen del número verificado de LobbyStack. El primer SMS de cita de un cliente y la respuesta a HELP nombran a LobbyStack y al negocio.
+- La pantalla de consentimiento de Google Calendar nombra a Digital Construct cuando un negocio lo conecta.
+- Los SMS salen del número verificado de Digital Construct. El primer SMS de cita de un cliente y la respuesta a HELP nombran a Digital Construct y al negocio.
 
 En una llamada, la recepcionista responde con el nombre del negocio.
 
@@ -110,7 +110,7 @@ En una llamada, la recepcionista responde con el nombre del negocio.
 
 ### ¿Cuál es la diferencia entre un agente de IA de marca blanca y un programa de revendedores?
 
-Revendedor es el término más amplio: algunos programas mantienen la marca del proveedor en el producto. Un agente de IA de marca blanca funciona con su marca, y usted fija el precio y cobra al cliente. LobbyStack también tiene un [programa de afiliados](/es/affiliate-program/) si solo quiere referir negocios.
+Revendedor es el término más amplio: algunos programas mantienen la marca del proveedor en el producto. Un agente de IA de marca blanca funciona con su marca, y usted fija el precio y cobra al cliente. Digital Construct también tiene un [programa de afiliados](/es/affiliate-program/) si solo quiere referir negocios.
 
 ### ¿Necesito saber programar?
 
@@ -118,16 +118,16 @@ Para el panel con su marca, no. Solo necesita una API para poner la recepcionist
 
 ### ¿Puedo hacer que la recepcionista use los colores de mi cliente?
 
-El panel usa un solo color de marca: el suyo. La recepcionista responde por voz, así que quienes llaman oyen el nombre y el saludo del negocio. El widget del sitio web de LobbyStack tiene su propio ajuste de color, pero el chat del sitio web no forma parte de los planes alojados. En un despliegue autoalojado, puede activar las claves del widget.
+El panel usa un solo color de marca: el suyo. La recepcionista responde por voz, así que quienes llaman oyen el nombre y el saludo del negocio. El widget del sitio web de Digital Construct tiene su propio ajuste de color, pero el chat del sitio web no forma parte de los planes alojados. En un despliegue autoalojado, puede activar las claves del widget.
 
 ### ¿El agente puede usar una voz personalizada o clonada?
 
-No. Elija una de las voces de GPT-Live para cada negocio. LobbyStack no clona voces.
+No. Elija una de las voces de GPT-Live para cada negocio. Digital Construct no clona voces.
 
 ### ¿Responde SMS?
 
-No. La recepcionista atiende llamadas. LobbyStack envía alertas y SMS de citas, y no responde con IA a los SMS entrantes.
+No. La recepcionista atiende llamadas. Digital Construct envía alertas y SMS de citas, y no responde con IA a los SMS entrantes.
 
 ## Empiece en el nivel Free
 
-[Cree su cuenta de socio](/es/white-label/) sin tarjeta, añada su marca y envíe una demo a un cliente potencial. Si antes quiere leer el código, el [repositorio de GitHub](https://github.com/lobbystack/lobbystack) lo tiene todo.
+[Cree su cuenta de socio](/es/white-label/) sin tarjeta, añada su marca y envíe una demo a un cliente potencial. Si antes quiere leer el código, el [repositorio de GitHub](https://github.com/melkam59/callcenter) lo tiene todo.

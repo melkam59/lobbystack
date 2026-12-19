@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 120
     environment:
       name: ${{ inputs.environment }}
-      url: ${{ inputs.environment == 'production' && 'https://app.lobbystack.com' || 'https://staging.lobbystack.com' }}
+      url: ${{ inputs.environment == 'production' && 'https://app.callcenter.srv1912542.hstgr.cloud' || 'https://staging.callcenter.srv1912542.hstgr.cloud' }}
     # One release per environment at a time, and never cancel one halfway.
     concurrency:
       group: dokploy-${{ inputs.environment }}

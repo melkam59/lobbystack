@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { loadSetupGuideInTransaction, setupGuideSkippableStepIds, updateSetupGuideSkippedStepsInTransaction } from "@lobbystack/domain";
+import { loadSetupGuideInTransaction, setupGuideSkippableStepIds, updateSetupGuideSkippedStepsInTransaction } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { dashboardTestCallAllowed } from "@/lib/browser-call-country";
 import { operatorRoute } from "@/lib/operator-request";

@@ -212,13 +212,13 @@ describe('signature verification', () => {
     expect(verifyDelivery(SECRET, { headers, content: rawRequest.content })).toEqual({ ok: true });
   });
 
-  it('can be switched off with LOBBYSTACK_SKIP_WEBHOOK_SIGNATURE', async () => {
-    process.env.LOBBYSTACK_SKIP_WEBHOOK_SIGNATURE = '1';
+  it('can be switched off with CALLCENTER_SKIP_WEBHOOK_SIGNATURE', async () => {
+    process.env.CALLCENTER_SKIP_WEBHOOK_SIGNATURE = '1';
     try {
       const results = await appTester(App.triggers.new_contact.operation.perform, bundleWith({ subscribeData: { id: WEBHOOK_ID, secret: SECRET }, cleanedRequest: payload }));
       expect(results).toEqual([samples.contact]);
     } finally {
-      delete process.env.LOBBYSTACK_SKIP_WEBHOOK_SIGNATURE;
+      delete process.env.CALLCENTER_SKIP_WEBHOOK_SIGNATURE;
     }
   });
 });

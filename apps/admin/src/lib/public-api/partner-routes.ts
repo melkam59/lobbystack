@@ -41,7 +41,7 @@ import {
   updatePartnerTeamMemberForApi,
   type DomainContext,
   type PartnerPlatformKey,
-} from "@lobbystack/domain";
+} from "@callcenter/domain";
 import {
   apiPartnerBrandUpdateSchema,
   apiPartnerBusinessBillingUpdateSchema,
@@ -57,7 +57,7 @@ import {
   apiPartnerTemplateCreateSchema,
   apiPartnerTierCheckoutCreateSchema,
   type ApiOperationId,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { createDomainContext } from "../domain-context";
 import { requirePartnerActionAllowed } from "../partner-limits";

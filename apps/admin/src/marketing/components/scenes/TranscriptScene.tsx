@@ -4,9 +4,9 @@ import { Badge, Connector, Place, Scene, Tile, type Tilt } from "@/marketing/com
 
 export type TranscriptLine = {
   at: string
-  speaker: "caller" | "lobbystack"
+  speaker: "caller" | "callcenter"
   text: string
-  /** What LobbyStack did on this line, shown as a done step. */
+  /** What Digital Construct did on this line, shown as a done step. */
   note?: string
 }
 
@@ -14,7 +14,7 @@ const lineHeight = 92
 
 /**
  * A call drawn as a chain of tiles stepping down the plane, like GitBook's
- * change-request card: the caller's opening line, then each step LobbyStack
+ * change-request card: the caller's opening line, then each step Digital Construct
  * took. Pass three or four lines; long calls belong in TranscriptText.
  */
 export function TranscriptScene({ lines, tilt = "right", width = 560 }: { lines: TranscriptLine[]; tilt?: Tilt; width?: number }) {
@@ -77,7 +77,7 @@ export function TranscriptText({
 }: {
   summary: string
   lines: TranscriptLine[]
-  speakerLabels: { caller: string; lobbystack: string }
+  speakerLabels: { caller: string; callcenter: string }
   outcome?: string
   footnote?: string
   className?: string

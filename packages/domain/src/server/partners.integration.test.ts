@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createDatabaseClient, outboxMessages, partnerDomains, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { createDatabaseClient, outboxMessages, partnerDomains, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { brandForEmail, brandLogo, forgetCachedBrands, resolveHostBrand, type BrandChange } from "./brands";
 import {
@@ -30,14 +30,14 @@ import {
 } from "./partners";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -71,7 +71,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -81,7 +81,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, read: () => Promise<T>): P
   try {
     return await read();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -398,7 +398,7 @@ describe.skipIf(!client)("partner emails", () => {
       const { context, partnerId, owner } = await partnerWithTeam(tx, []);
       const partnerName = (await listUserPartners(context, owner.userId))[0]!.name;
       // The worker sends emails with no person or business in its context.
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const brand = await brandForEmail(context, { kind: "partner", partnerId });
       expect(brand).toEqual({
         kind: "partner",

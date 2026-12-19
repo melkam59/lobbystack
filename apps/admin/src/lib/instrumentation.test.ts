@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { DatabaseClient, DatabaseRole } from "@lobbystack/db";
+import type { DatabaseClient, DatabaseRole } from "@callcenter/db";
 
 const mocks = vi.hoisted(() => ({ getDatabase: vi.fn(), disableRemovedPlatformKeyWebhooks: vi.fn(async (): Promise<number | null> => 0), reservePartnerSubdomains: vi.fn(async (): Promise<number | null> => 0), reportServerError: vi.fn(async () => undefined) }));
 
-vi.mock("@lobbystack/telemetry/node", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/telemetry/node")>(),
+vi.mock("@callcenter/telemetry/node", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/telemetry/node")>(),
   initializeTelemetry: vi.fn(),
   shutdownTelemetry: vi.fn(),
 }));
@@ -70,7 +70,7 @@ describe("production database role startup validation", () => {
   it("asserts every runtime role before startup completes", async () => {
     await expect(register()).resolves.toBeUndefined();
     expect(mocks.getDatabase).toHaveBeenCalledTimes(4);
-    for (const role of ["lobbystack_app", "lobbystack_auth", "lobbystack_worker", "lobbystack_dispatcher"]) {
+    for (const role of ["callcenter_app", "callcenter_auth", "callcenter_worker", "callcenter_dispatcher"]) {
       expect(mocks.getDatabase).toHaveBeenCalledWith(role);
     }
   });
@@ -95,7 +95,7 @@ describe("production database role startup validation", () => {
 
   it("rejects startup when a runtime role resolves to the privileged base role", async () => {
     mocks.getDatabase.mockImplementation((role: DatabaseRole) => (
-      role === "lobbystack_worker"
+      role === "callcenter_worker"
         ? runtimeClient(role, [{ role: "postgres", privileged: true }])
         : ownRole(role)
     ));
@@ -105,7 +105,7 @@ describe("production database role startup validation", () => {
   it.each([
     ["development", { NODE_ENV: "development" }],
     ["a production build", { NODE_ENV: "production", NEXT_PHASE: "phase-production-build" }],
-    ["maintenance mode", { NODE_ENV: "production", LOBBYSTACK_MAINTENANCE_MODE: "true" }],
+    ["maintenance mode", { NODE_ENV: "production", CALLCENTER_MAINTENANCE_MODE: "true" }],
   ] as const)("does not open database clients during %s", async (_label, environment) => {
     for (const [key, value] of Object.entries(environment)) vi.stubEnv(key, value);
     await expect(register()).resolves.toBeUndefined();

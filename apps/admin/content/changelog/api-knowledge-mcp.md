@@ -11,6 +11,6 @@ category: "Product"
 
 The unanswered questions from the **Knowledge** page are in the API too. `GET /v1/knowledge/questions` lists them, most asked first. Answering one saves a shared FAQ that every agent uses from then on, and you can dismiss the rest.
 
-Three more endpoints round it out. `POST /v1/messages/{message_id}/done` marks a message handled, with the new `messages:write` scope. `GET /v1/calls/{call_id}/recording` returns a link to the recording that works for 5 minutes. `GET /v1/knowledge/sources/{source_id}` now includes the text LobbyStack read, and each page names its website in `parent_id`.
+Three more endpoints round it out. `POST /v1/messages/{message_id}/done` marks a message handled, with the new `messages:write` scope. `GET /v1/calls/{call_id}/recording` returns a link to the recording that works for 5 minutes. `GET /v1/knowledge/sources/{source_id}` now includes the text Digital Construct read, and each page names its website in `parent_id`.
 
-The MCP server now builds its tools from the API, so an assistant can change rules, services and agent settings, manage websites and knowledge, and use everything above. Connections can be granted `knowledge:read` and `messages:write`. Every new endpoint also has a `lobbystack` command, such as `lobbystack knowledge search`.
+The MCP server now builds its tools from the API, so an assistant can change rules, services and agent settings, manage websites and knowledge, and use everything above. Connections can be granted `knowledge:read` and `messages:write`. Every new endpoint also has a `callcenter` command, such as `callcenter knowledge search`.

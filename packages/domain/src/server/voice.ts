@@ -1,8 +1,8 @@
 import { and, count, asc, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 
-import { appointments, billingUsageEvents, calls, contacts, conversations, conversationSessions, defaultAgentIdOf, enqueueOutbox, inboxItems, inOrder, phoneNumbers, services, staff, storageObjects, transcripts, withBusinessTransaction, type DatabaseTransaction, type NewOutboxMessage } from "@lobbystack/db";
-import { APPOINTMENT_REQUESTS, billableVoiceSeconds, CANCELLATION_REQUEST, isNonBillableCallDisposition, RESCHEDULE_REQUEST } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem, type TelemetryEventName, type TelemetryProperties } from "@lobbystack/telemetry";
+import { appointments, billingUsageEvents, calls, contacts, conversations, conversationSessions, defaultAgentIdOf, enqueueOutbox, inboxItems, inOrder, phoneNumbers, services, staff, storageObjects, transcripts, withBusinessTransaction, type DatabaseTransaction, type NewOutboxMessage } from "@callcenter/db";
+import { APPOINTMENT_REQUESTS, billableVoiceSeconds, CANCELLATION_REQUEST, isNonBillableCallDisposition, RESCHEDULE_REQUEST } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem, type TelemetryEventName, type TelemetryProperties } from "@callcenter/telemetry";
 
 import { requireBusinessMembership } from "../authz";
 import { findOrCreateContactByPhone } from "./contacts";

@@ -4,7 +4,7 @@ seoTitle: "Desvío de llamadas: códigos y ajustes por operador"
 description: "Desvío de llamadas en la línea de su negocio: códigos para desviar todas, si está ocupado o sin respuesta en AT&T, Verizon, T-Mobile, Comcast, Bell, Rogers y TELUS."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/how-to-forward-business-calls-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "how-to-forward-business-calls"
 
 **Para activar el desvío de llamadas en su negocio**, marque el código de su operador o active el desvío en los ajustes de su sistema telefónico. En muchas líneas de Estados Unidos, `*72` más un número desvía todas las llamadas y `*73` lo apaga. Para desviar solo las llamadas perdidas, use los códigos de ocupado y sin respuesta.
 
-Tomamos cada código, ruta de menú y tarifa de la página de soporte del propio operador el 10 de octubre de 2026, y enlazamos cada una. Los operadores cambian códigos y planes, así que abra la página de su línea antes de marcar. Esta guía cubre operadores de Estados Unidos y Canadá. LobbyStack la escribió y vende una recepcionista con IA a la que puede desviar sus llamadas.
+Tomamos cada código, ruta de menú y tarifa de la página de soporte del propio operador el 10 de octubre de 2026, y enlazamos cada una. Los operadores cambian códigos y planes, así que abra la página de su línea antes de marcar. Esta guía cubre operadores de Estados Unidos y Canadá. Digital Construct la escribió y vende una recepcionista con IA a la que puede desviar sus llamadas.
 
 ## ¿Qué tipos de desvío de llamadas hay?
 
@@ -125,7 +125,7 @@ En [el portal de administración de Grasshopper](https://support.grasshopper.com
 
 Active el desvío por ocupado y sin respuesta hacia el número del servicio, y deje apagado el desvío de todas las llamadas. Su teléfono suena primero y el servicio recibe las llamadas que su equipo no puede tomar. Agregue el desvío por fuera de alcance si también quiere cubrir un celular apagado o sin señal.
 
-1. **Consiga el número del servicio.** Con LobbyStack es su número de LobbyStack, disponible en Estados Unidos, Canadá, Puerto Rico, Reino Unido, Australia y Nueva Zelanda. Elija uno en el país de su línea: AT&T, Verizon, T-Mobile y Spectrum Mobile no desvían a números internacionales, y TELUS solo desvía dentro de Norteamérica.
+1. **Consiga el número del servicio.** Con Digital Construct es su número de Digital Construct, disponible en Estados Unidos, Canadá, Puerto Rico, Reino Unido, Australia y Nueva Zelanda. Elija uno en el país de su línea: AT&T, Verizon, T-Mobile y Spectrum Mobile no desvían a números internacionales, y TELUS solo desvía dentro de Norteamérica.
 2. **Active el desvío por ocupado y sin respuesta.** Use los códigos de arriba, o el ajuste Busy Line & Missed Calls o Missed calls de su portal. No use `*72` para el exceso de llamadas, porque desvía cada llamada antes de que suene su teléfono.
 3. **Ajuste el tiempo de timbrado.** T-Mobile permite de 5 a 30 segundos y TELUS 10, 20 o 30. Grasshopper usa 25 segundos por defecto y Ooma Office 12. El `*71` de Verizon desvía después de 3 a 6 timbres y el `*92` de Bell Business Phone después de 4. Una espera corta manda llamadas que su equipo pudo contestar; una larga hace esperar a quien llama.
 4. **Revise su buzón de voz.** AT&T dice que el desvío reemplaza el buzón, y Spectrum Mobile que las llamadas sin respuesta ya no llegan a él. Rogers dice que el desvío condicional no funciona mientras el buzón esté activo, así que pida a Rogers que lo apague en esa línea si sus códigos no funcionan.
@@ -135,11 +135,11 @@ Active el desvío por ocupado y sin respuesta hacia el número del servicio, y d
 
 Para cubrir el horario en que cierra, active el desvío de todas las llamadas al cerrar y apáguelo al abrir: en Verizon, `*72` y el número a las 6 p.m., y `*73` a las 8 a.m. Algunos sistemas le permiten fijar un horario, como las reglas After hours de RingCentral y los horarios de desvío de Grasshopper. Para atención de tiempo completo, deje activo el desvío de todas las llamadas. Nuestra página de [atención telefónica fuera de horario](/es/solutions/after-hours-answering-service/) explica las reglas de urgencia para noches y fines de semana.
 
-### Dónde entra LobbyStack
+### Dónde entra Digital Construct
 
-LobbyStack contesta las llamadas que su operador desvía a su número. No tiene un horario de exceso de llamadas integrado, así que su regla de desvío decide qué llamadas recibe. Un cliente al que usted no pudo contestar igual puede obtener respuestas con la información de su negocio y reservar una cita en su Google Calendar, Cal.com o Calendly. La recepcionista también toma recados, avisa a su equipo por correo y transfiere las llamadas urgentes a un número. Cada llamada deja un resumen, una transcripción y una grabación en el panel. La recepcionista habla más de 70 idiomas con OpenAI GPT-Live, incluido el español.
+Digital Construct contesta las llamadas que su operador desvía a su número. No tiene un horario de exceso de llamadas integrado, así que su regla de desvío decide qué llamadas recibe. Un cliente al que usted no pudo contestar igual puede obtener respuestas con la información de su negocio y reservar una cita en su Google Calendar, Cal.com o Calendly. La recepcionista también toma recados, avisa a su equipo por correo y transfiere las llamadas urgentes a un número. Cada llamada deja un resumen, una transcripción y una grabación en el panel. La recepcionista habla más de 70 idiomas con OpenAI GPT-Live, incluido el español.
 
-Use como número de transferencia un teléfono que no desvíe sus llamadas perdidas de vuelta a LobbyStack. Si no, una transferencia que nadie conteste puede regresar a la recepcionista. Para decidir qué debe decir en cada llamada, parta de estos [guiones telefónicos](/es/blog/phone-answering-script/). Si todavía compara una persona con un software, lea [qué es un servicio de atención telefónica](/es/blog/what-is-a-phone-answering-service/) y [cuándo basta el buzón de voz](/es/blog/ai-receptionist-vs-voicemail/).
+Use como número de transferencia un teléfono que no desvíe sus llamadas perdidas de vuelta a Digital Construct. Si no, una transferencia que nadie conteste puede regresar a la recepcionista. Para decidir qué debe decir en cada llamada, parta de estos [guiones telefónicos](/es/blog/phone-answering-script/). Si todavía compara una persona con un software, lea [qué es un servicio de atención telefónica](/es/blog/what-is-a-phone-answering-service/) y [cuándo basta el buzón de voz](/es/blog/ai-receptionist-vs-voicemail/).
 
 ## ¿El desvío de llamadas cuesta más?
 
@@ -153,7 +153,7 @@ Puede costar más. Algunos operadores cobran las llamadas desviadas como minutos
 | [TELUS celular](https://www.telus.com/en/support/article/call-forward-mobile) | Las funciones de desvío para Norteamérica incluyen 3,000 minutos al mes a números de Canadá o Estados Unidos, y luego 75 ¢ por minuto. Sin la función en su plan, TELUS cobra los minutos desviados por uso |
 | AT&T Phone for Business, T-Mobile, Comcast Business, Spectrum Mobile, Bell Business Phone, Rogers | Las páginas que revisamos no indican cargo por desvío. Consulte con su operador |
 
-Bell y TELUS dan sus precios en dólares canadienses. Con la tarifa de pago por uso de Bell, 40 llamadas perdidas de 3 minutos (120 minutos) sumarían C$30 a la factura del celular. En el plan Starter de LobbyStack, esos 120 minutos caben en los 150 incluidos por $30 al mes. LobbyStack cuenta el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos.
+Bell y TELUS dan sus precios en dólares canadienses. Con la tarifa de pago por uso de Bell, 40 llamadas perdidas de 3 minutos (120 minutos) sumarían C$30 a la factura del celular. En el plan Starter de Digital Construct, esos 120 minutos caben en los 150 incluidos por $30 al mes. Digital Construct cuenta el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos.
 
 ## Preguntas sobre el desvío de llamadas del negocio
 
@@ -175,8 +175,8 @@ Depende del operador. Verizon dice que el desvío se maneja desde el celular, y 
 
 ### ¿Puedo desviar las llamadas de mi negocio a una recepcionista con IA?
 
-Sí. Desvíe al número de la recepcionista con IA como a cualquier otro. Ooma Office pide una línea externa compartida (Pro Plus) para llegar a un número externo. Google Voice es la excepción: Google no admite el desvío a un sistema automatizado. Con LobbyStack, desvíe a su número de LobbyStack. El plan Free incluye un número de teléfono durante 14 días, y Starter o Pro lo conservan.
+Sí. Desvíe al número de la recepcionista con IA como a cualquier otro. Ooma Office pide una línea externa compartida (Pro Plus) para llegar a un número externo. Google Voice es la excepción: Google no admite el desvío a un sistema automatizado. Con Digital Construct, desvíe a su número de Digital Construct. El plan Free incluye un número de teléfono durante 14 días, y Starter o Pro lo conservan.
 
 ## Escuche a la recepcionista antes de desviar una línea
 
-El plan Free de LobbyStack le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Marque su código de desvío sin respuesta para mandarle solo las llamadas que pierde, y vea cómo las atiende. Para conservar el número, Starter cuesta $30 al mes ($24 al mes con facturación anual) por 150 minutos, sin tarifa de configuración, y puede cancelar sin cargo. [Empiece gratis](https://app.lobbystack.com/es/signup) o [compare los planes](/es/pricing/).
+El plan Free de Digital Construct le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Marque su código de desvío sin respuesta para mandarle solo las llamadas que pierde, y vea cómo las atiende. Para conservar el número, Starter cuesta $30 al mes ($24 al mes con facturación anual) por 150 minutos, sin tarifa de configuración, y puede cancelar sin cargo. [Empiece gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) o [compare los planes](/es/pricing/).

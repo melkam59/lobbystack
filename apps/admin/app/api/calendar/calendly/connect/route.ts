@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { calendlyCodeChallenge } from "@lobbystack/providers";
+import { calendlyCodeChallenge } from "@callcenter/providers";
 import { asApiResponse } from "@/lib/api-helpers";
 import { buildAuthPathWithReturnTo } from "@/lib/auth-return-to";
 import { calendlyCalendarProvider } from "@/lib/calendar-providers";

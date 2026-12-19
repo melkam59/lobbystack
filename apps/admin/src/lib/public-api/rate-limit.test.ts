@@ -37,15 +37,15 @@ describe("per-key rate limiting", () => {
     expect(apiRateLimitPerMinute({ PUBLIC_API_RATE_LIMIT_PER_MINUTE: "nope" })).toBe(120);
   });
 
-  // Opt-in: runs against a real Redis when LOBBYSTACK_TEST_REDIS_URL is set.
-  const redisUrl = process.env.LOBBYSTACK_TEST_REDIS_URL;
+  // Opt-in: runs against a real Redis when CALLCENTER_TEST_REDIS_URL is set.
+  const redisUrl = process.env.CALLCENTER_TEST_REDIS_URL;
   const redis = redisUrl ? new Redis(redisUrl, { lazyConnect: true }) : undefined;
   afterAll(async () => { await redis?.quit(); });
   it.skipIf(!redis)("enforces the limit with Redis", async () => {
     const store: RateLimitStore = { async increment(key, ttl) { const [[, count]] = (await redis!.multi().incr(key).expire(key, ttl).exec()) as [[null, number]]; return count; } };
     const apiKeyId = `test-${Date.now()}`;
     const results = [];
-    for (let index = 0; index < 4; index += 1) results.push(await checkApiRateLimit(store, { apiKeyId, limit: 3, prefix: "lobbystack-test" }));
+    for (let index = 0; index < 4; index += 1) results.push(await checkApiRateLimit(store, { apiKeyId, limit: 3, prefix: "callcenter-test" }));
     expect(results.map((result) => result.allowed)).toEqual([true, true, true, false]);
   });
 });

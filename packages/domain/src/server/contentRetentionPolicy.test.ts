@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { billingAccounts, type DatabaseTransaction } from "@lobbystack/db";
+import { billingAccounts, type DatabaseTransaction } from "@callcenter/db";
 
 import { contentExpiryForPlan, getContentRetentionPolicy, isContentRetentionEnabled, resolveBusinessBillingPlan } from "./contentRetentionPolicy";
 

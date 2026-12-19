@@ -3,15 +3,15 @@ import { describe, expect, it } from "vitest"
 import { findChangedPages, isKeyFileLive, pageSignature } from "./indexnow"
 
 const page = ({
-  title = "AI Receptionist for Plumbers | LobbyStack",
+  title = "AI Receptionist for Plumbers | Digital Construct",
   body = "<h1>Plumbers</h1><p>Answers burst pipe calls.</p>",
   image = '<img src="/illustrations/missed-calls-booked-work.webp?w=800" alt="Plumbing call">',
-  socialImage = "https://lobbystack.com/illustrations/missed-calls.webp",
+  socialImage = "https://callcenter.srv1912542.hstgr.cloud/illustrations/missed-calls.webp",
   extra = "",
 } = {}) => `<!doctype html><html><head><title>${title}</title>
 <meta name="description" content="Plumbing calls answered.">
 <meta property="og:image" content="${socialImage}">
-<link rel="canonical" href="https://lobbystack.com/solutions/ai-receptionist-for-plumbers/">
+<link rel="canonical" href="https://callcenter.srv1912542.hstgr.cloud/solutions/ai-receptionist-for-plumbers/">
 <script type="module" src="/_next/static/chunks/page.${Math.random()}.js"></script>
 </head><body><main>${body}${image}<a href="/pricing/">Pricing</a></main>${extra}</body></html>`
 
@@ -48,7 +48,7 @@ describe("pageSignature", () => {
       pageSignature(
         page({
           socialImage:
-            "https://lobbystack.com/illustrations/human-handoff.webp",
+            "https://callcenter.srv1912542.hstgr.cloud/illustrations/human-handoff.webp",
         })
       )
     ).not.toBe(pageSignature(page()))
@@ -61,7 +61,7 @@ describe("pageSignature", () => {
       pageSignature(page({ body: "<h1>Plumbers</h1><p>New copy.</p>" }))
     ).not.toBe(base)
     expect(
-      pageSignature(page({ title: "Plumbing answering | LobbyStack" }))
+      pageSignature(page({ title: "Plumbing answering | Digital Construct" }))
     ).not.toBe(base)
     expect(
       pageSignature(
@@ -74,13 +74,13 @@ describe("pageSignature", () => {
 })
 
 describe("findChangedPages", () => {
-  const url = "https://lobbystack.com/solutions/ai-receptionist-for-plumbers/"
+  const url = "https://callcenter.srv1912542.hstgr.cloud/solutions/ai-receptionist-for-plumbers/"
 
   it("submits pages whose rendered content differs from production", async () => {
     const changed = await findChangedPages(
       [
         { url, html: page({ body: "<h1>Plumbers</h1><p>New copy.</p>" }) },
-        { url: "https://lobbystack.com/pricing/", html: page() },
+        { url: "https://callcenter.srv1912542.hstgr.cloud/pricing/", html: page() },
       ],
       async (target) => response(target === url ? page() : page())
     )
@@ -110,13 +110,13 @@ describe("isKeyFileLive", () => {
 
   it("requires production to serve the exact key", async () => {
     expect(
-      await isKeyFileLive("https://lobbystack.com", key, async (target) => {
-        expect(target).toBe(`https://lobbystack.com/${key}.txt`)
+      await isKeyFileLive("https://callcenter.srv1912542.hstgr.cloud", key, async (target) => {
+        expect(target).toBe(`https://callcenter.srv1912542.hstgr.cloud/${key}.txt`)
         return response(`${key}\n`)
       })
     ).toBe(true)
     expect(
-      await isKeyFileLive("https://lobbystack.com", key, async () =>
+      await isKeyFileLive("https://callcenter.srv1912542.hstgr.cloud", key, async () =>
         response("Not found", false)
       )
     ).toBe(false)
@@ -124,7 +124,7 @@ describe("isKeyFileLive", () => {
 
   it("returns false when production is unreachable", async () => {
     expect(
-      await isKeyFileLive("https://lobbystack.com", key, async () => {
+      await isKeyFileLive("https://callcenter.srv1912542.hstgr.cloud", key, async () => {
         throw new Error("offline")
       })
     ).toBe(false)

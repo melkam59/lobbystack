@@ -1,6 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { enqueueOutbox, numberRegistrations, type DatabaseTransaction } from "@lobbystack/db";
+import { enqueueOutbox, numberRegistrations, type DatabaseTransaction } from "@callcenter/db";
 
 /**
  * Starts the monthly charges of a number bought under the business's own

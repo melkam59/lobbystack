@@ -39,8 +39,8 @@ CREATE POLICY prospect_demos_tenant_isolation ON public.prospect_demos
     AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id))
   );
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.prospect_demos TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.prospect_demos TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.prospect_demos TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.prospect_demos TO callcenter_readonly;
 
 CREATE OR REPLACE FUNCTION app.resolve_business_by_demo_token(p_token_hash text)
 RETURNS TABLE (business_id uuid, prospect_demo_id uuid)
@@ -60,4 +60,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_business_by_demo_token(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_demo_token(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_demo_token(text) TO callcenter_app, callcenter_worker;

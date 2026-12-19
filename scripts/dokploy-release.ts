@@ -33,13 +33,13 @@ export const SERVICES = ["migrator", "worker", "admin"] as const;
 export type Service = (typeof SERVICES)[number];
 
 export const HOST = {
-  dokployUrl: "https://deploy.lobbystack.com",
-  registry: "ghcr.io/lobbystack/lobbystack",
-  gitRemote: "https://github.com/lobbystack/lobbystack.git",
+  dokployUrl: "https://deploy.callcenter.srv1912542.hstgr.cloud",
+  registry: "localhost/callcenter",
+  gitRemote: "https://github.com/melkam59/callcenter.git",
   branch: "main",
 };
 
-/** The lobbystack.com zone, whose edge cache holds the marketing pages. */
+/** The callcenter.srv1912542.hstgr.cloud zone, whose edge cache holds the marketing pages. */
 export const CLOUDFLARE_ZONE_ID = "0ca4e71d1814f06e45487e766cba2bca";
 
 export type Target = {
@@ -52,7 +52,7 @@ export type Target = {
 
 export const ENVIRONMENTS: Record<string, Target> = {
   production: {
-    healthUrl: "https://app.lobbystack.com/api/health/ready",
+    healthUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/health/ready",
     migrateScheduleId: "CGDsS2xNHhoslxaO4DbHs",
     applicationIds: {
       migrator: "KNsXmLEpJfdZEI9exooki",
@@ -62,7 +62,7 @@ export const ENVIRONMENTS: Record<string, Target> = {
     requireMain: true,
   },
   staging: {
-    healthUrl: "https://staging.lobbystack.com/api/health/ready",
+    healthUrl: "https://staging.callcenter.srv1912542.hstgr.cloud/api/health/ready",
     migrateScheduleId: "-lvCeaCfj1-5BV1_gNHIP",
     applicationIds: {
       migrator: "JjpRnQG_KGgi1SpU0QhIT",
@@ -456,7 +456,7 @@ async function registryLacks(images: Record<Service, string>): Promise<Service[]
 }
 
 async function buildAndPush(root: string, sha: string, services: Service[], images: Record<Service, string>, adminArgs: Record<string, string>) {
-  const work = await mkdtemp(join(tmpdir(), "lobbystack-release-"));
+  const work = await mkdtemp(join(tmpdir(), "callcenter-release-"));
   const tree = join(work, "tree");
   await run("git", ["-C", root, "worktree", "add", "--detach", tree, sha], { capture: true });
   try {

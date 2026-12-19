@@ -13,7 +13,7 @@ if (!process.argv[2]) throw new Error("Usage: tsx scripts/performance/browser.ts
 const config = JSON.parse(await readFile(process.argv[2], "utf8")) as Config;
 if (!["local", "staging"].includes(config.environment)) throw new Error("Use a local or staging environment.");
 const base = new URL(config.baseUrl);
-const output = resolve(process.argv[3] ?? `/tmp/lobbystack-browser-${Date.now()}`);
+const output = resolve(process.argv[3] ?? `/tmp/callcenter-browser-${Date.now()}`);
 const metadata = await benchmarkMetadata(config.environment);
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });

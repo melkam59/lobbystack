@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 import {
   AudioLines,
   Building2,
@@ -27,7 +27,7 @@ import { getGeneralScenesCopy } from "./general-copy"
 // Scenes for the salons and about pages, which the shared product scenes
 // don't cover: a stylist's day, the people a client can book, a moved
 // appointment, a service menu, calls after closing, the code, and the
-// businesses LobbyStack answers for.
+// businesses Digital Construct answers for.
 
 export type GeneralSceneName =
   | "salonDay"
@@ -286,7 +286,7 @@ function EveningCallsScene({ locale }: SceneProps) {
   )
 }
 
-/** The open-source repository, running on LobbyStack Cloud or your own server. */
+/** The open-source repository, running on Digital Construct Cloud or your own server. */
 function RepoScene({ locale }: SceneProps) {
   const t = getGeneralScenesCopy(locale).about
   return (
@@ -322,7 +322,7 @@ function RepoScene({ locale }: SceneProps) {
   )
 }
 
-/** The kinds of business LobbyStack answers for, as a grid of tiles. */
+/** The kinds of business Digital Construct answers for, as a grid of tiles. */
 function BusinessTypesScene({ locale }: SceneProps) {
   const t = getGeneralScenesCopy(locale).about
   const icons = [Scissors, Stethoscope, House, Building2]

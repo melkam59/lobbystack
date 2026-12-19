@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 
-import { apiAgentSchema, apiAppointmentSchema, apiCalendarConnectionSchema, apiCallSchema, apiHoursWindowSchema, apiNotificationEvents, apiNotificationPreferencesSchema, apiContactSchema, apiKnowledgeEntrySchema, apiKnowledgeSourceSchema, apiMessageSchema, apiPhoneNumberClaimSchema, apiPhoneNumberSchema, apiWidgetKeySchema, normalizeWidgetOrigin, WEBHOOK_MAX_ATTEMPTS, WEBHOOK_RETRY_DELAYS_SECONDS, widgetEmbedSnippet } from "@lobbystack/shared";
+import { apiAgentSchema, apiAppointmentSchema, apiCalendarConnectionSchema, apiCallSchema, apiHoursWindowSchema, apiNotificationEvents, apiNotificationPreferencesSchema, apiContactSchema, apiKnowledgeEntrySchema, apiKnowledgeSourceSchema, apiMessageSchema, apiPhoneNumberClaimSchema, apiPhoneNumberSchema, apiWidgetKeySchema, normalizeWidgetOrigin, WEBHOOK_MAX_ATTEMPTS, WEBHOOK_RETRY_DELAYS_SECONDS, widgetEmbedSnippet } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { KnowledgeStorageLimitError } from "../knowledge";

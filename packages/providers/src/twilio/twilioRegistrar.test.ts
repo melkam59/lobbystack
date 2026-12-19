@@ -53,7 +53,7 @@ function fakeTwilio(answers: { evaluation?: unknown; bundleStatus?: string; hang
 const submission: RegistrationSubmission = {
   countryCode: "FR",
   kind: "local",
-  label: "LobbyStack registration-1",
+  label: "Digital Construct Call Center registration-1",
   businessName: "Boulangerie Martin",
   fields: { business_registration_number: "123456789", business_website: "https://example.invalid", first_name: "Claire", last_name: "Martin", email: "claire@example.invalid" },
   address: { street: "12 rue de la Paix", city: "Paris", postalCode: "75002", countryCode: "FR" },

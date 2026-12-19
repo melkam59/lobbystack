@@ -2,7 +2,7 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 
-import { agents, calls } from "@lobbystack/db";
+import { agents, calls } from "@callcenter/db";
 
 import agent from "../../public/locales/en/agent.json" with { type: "json" };
 import callsCopy from "../../public/locales/en/calls.json" with { type: "json" };

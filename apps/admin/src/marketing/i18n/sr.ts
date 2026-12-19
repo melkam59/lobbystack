@@ -33,44 +33,44 @@ export const sr = {
   routes: {
     ...featurePageRoutes("sr"),
     "/": {
-      title: "AI recepcioner za mala preduzeća | LobbyStack",
+      title: "AI recepcioner za mala preduzeća | Digital Construct",
       description:
-        "LobbyStack se javlja na pozive Vaše firme 24/7, zakazuje termine u Vaš kalendar i preusmerava hitne pozive Vašem timu. Otvoren kod, uz besplatan paket.",
+        "Digital Construct se javlja na pozive Vaše firme 24/7, zakazuje termine u Vaš kalendar i preusmerava hitne pozive Vašem timu. Otvoren kod, uz besplatan paket.",
     },
     "/features/": {
       title: "Funkcije AI recepcionera za pozive, termine i obaveštenja",
       description:
-        "Upoznajte funkcije LobbyStack-a za javljanje na telefon, zakazivanje termina, preusmeravanje poziva, obaveštenja za vlasnika i rezimee poziva.",
+        "Upoznajte funkcije CallCenter-a za javljanje na telefon, zakazivanje termina, preusmeravanje poziva, obaveštenja za vlasnika i rezimee poziva.",
     },
     "/pricing/": {
       title: "Cene AI recepcionera za mala preduzeća",
       description:
-        "Uporedite LobbyStack pakete Free, Starter, Pro i Enterprise: minuti razgovora, godišnja naplata, SMS obaveštenja i cene dodatne potrošnje.",
+        "Uporedite Digital Construct pakete Free, Starter, Pro i Enterprise: minuti razgovora, godišnja naplata, SMS obaveštenja i cene dodatne potrošnje.",
     },
     "/pricing/self-hosted/": {
-      title: "Cene AI recepcionera za samostalno hostovanje | LobbyStack",
+      title: "Cene AI recepcionera za samostalno hostovanje | Digital Construct",
       description:
-        "Hostujte LobbyStack AI recepcionera sami i besplatno, sa svim funkcijama, ili dodajte Premium ili Enterprise podršku putem e-pošte ili Slacka.",
+        "Hostujte Digital Construct AI recepcionera sami i besplatno, sa svim funkcijama, ili dodajte Premium ili Enterprise podršku putem e-pošte ili Slacka.",
     },
     "/solutions/": {
-      title: "Rešenja sa AI recepcionerom | LobbyStack",
+      title: "Rešenja sa AI recepcionerom | Digital Construct",
       description:
-        "Pronađite LobbyStack AI recepcionera za javljanje na pozive, zakazivanje, pozive van radnog vremena, kućne usluge, stomatološke ordinacije, salone ili samostalno hostovanje.",
+        "Pronađite Digital Construct AI recepcionera za javljanje na pozive, zakazivanje, pozive van radnog vremena, kućne usluge, stomatološke ordinacije, salone ili samostalno hostovanje.",
     },
     "/solutions/ai-phone-answering/": {
-      title: "AI javljanje na telefon za mala preduzeća | LobbyStack",
+      title: "AI javljanje na telefon za mala preduzeća | Digital Construct",
       description:
-        "Javljajte se na poslovne pozive 24/7 uz LobbyStack. Proverite pozivaoce, zabeležite podatke, zakažite termine i preusmerite hitne pozive pravoj osobi.",
+        "Javljajte se na poslovne pozive 24/7 uz Digital Construct. Proverite pozivaoce, zabeležite podatke, zakažite termine i preusmerite hitne pozive pravoj osobi.",
     },
     "/solutions/ai-appointment-scheduler/": {
-      title: "AI zakazivanje termina i javljanje na pozive | LobbyStack",
+      title: "AI zakazivanje termina i javljanje na pozive | Digital Construct",
       description:
-        "LobbyStack se javlja na telefon i zakazuje termine tokom poziva. Beleži podatke pozivalaca, šalje potvrde i preusmerava hitne zahteve.",
+        "Digital Construct se javlja na telefon i zakazuje termine tokom poziva. Beleži podatke pozivalaca, šalje potvrde i preusmerava hitne zahteve.",
     },
     "/solutions/ai-receptionist-for-home-services/": {
-      title: "AI javljanje na pozive za kućne usluge | LobbyStack",
+      title: "AI javljanje na pozive za kućne usluge | Digital Construct",
       description:
-        "LobbyStack je AI servis za javljanje na pozive za timove kućnih usluga. Prima pozive za klimatizaciju, vodoinstalacije, struju, krovove i baštu dok su ekipe na terenu.",
+        "Digital Construct je AI servis za javljanje na pozive za timove kućnih usluga. Prima pozive za klimatizaciju, vodoinstalacije, struju, krovove i baštu dok su ekipe na terenu.",
     },
     "/missed-call-revenue-calculator/": {
       title: "Kalkulator prihoda izgubljenog zbog propuštenih poziva",
@@ -78,59 +78,59 @@ export const sr = {
         "Procenite nedeljni, mesečni i godišnji prihod koji gubite zbog propuštenih poziva i koliko biste mogli da vratite uz recepcionera 24/7.",
     },
     "/blog/": {
-      title: "LobbyStack blog i novosti o proizvodu",
+      title: "Digital Construct blog i novosti o proizvodu",
       description:
-        "Novosti o LobbyStack-u i praktični vodiči o AI recepcionerima, javljanju na telefon, zakazivanju termina i automatizaciji poziva za mala preduzeća.",
+        "Novosti o CallCenter-u i praktični vodiči o AI recepcionerima, javljanju na telefon, zakazivanju termina i automatizaciji poziva za mala preduzeća.",
     },
     "/changelog/": {
-      title: "Dnevnik izmena LobbyStack AI recepcionera",
+      title: "Dnevnik izmena Digital Construct AI recepcionera",
       description:
-        "Pratite LobbyStack izdanja: poboljšanja AI recepcionera, izmene kontrolne table, integracije za zakazivanje i telefoniju i nove tokove rada.",
+        "Pratite Digital Construct izdanja: poboljšanja AI recepcionera, izmene kontrolne table, integracije za zakazivanje i telefoniju i nove tokove rada.",
     },
     "/docs/api/": {
-      title: "Dokumentacija javnog LobbyStack API-ja",
+      title: "Dokumentacija javnog Digital Construct API-ja",
       description:
-        "Pregledajte javne LobbyStack endpointe, OpenAPI metapodatke, status servisa, JSON-LD grafove, RSS, Markdown resurse i dokumentaciju za integracije.",
+        "Pregledajte javne Digital Construct endpointe, OpenAPI metapodatke, status servisa, JSON-LD grafove, RSS, Markdown resurse i dokumentaciju za integracije.",
     },
     "/privacy/": {
-      title: "Politika privatnosti - LobbyStack",
+      title: "Politika privatnosti - Digital Construct",
       description:
-        "Politika privatnosti LobbyStack-a: podaci o pozivima, SMS porukama, saglasnostima, terminima, nalozima, naplati, analitici i podršci.",
+        "Politika privatnosti CallCenter-a: podaci o pozivima, SMS porukama, saglasnostima, terminima, nalozima, naplati, analitici i podršci.",
     },
     "/cookie-policy/": {
-      title: "Politika kolačića - LobbyStack",
+      title: "Politika kolačića - Digital Construct",
       description:
-        "Politika kolačića LobbyStack-a: neophodni kolačići, skladištenje analitike, podešavanja pregledača i podešavanja kolačića.",
+        "Politika kolačića CallCenter-a: neophodni kolačići, skladištenje analitike, podešavanja pregledača i podešavanja kolačića.",
     },
     "/terms/": {
-      title: "Uslovi korišćenja - LobbyStack",
+      title: "Uslovi korišćenja - Digital Construct",
       description:
-        "Uslovi korišćenja LobbyStack-a, platforme sa AI recepcionerom za pozive, SMS obaveštenja, zakazivanje termina i preusmeravanje poziva.",
+        "Uslovi korišćenja CallCenter-a, platforme sa AI recepcionerom za pozive, SMS obaveštenja, zakazivanje termina i preusmeravanje poziva.",
     },
     "/search/": {
-      title: "Pretraga - LobbyStack",
+      title: "Pretraga - Digital Construct",
       description:
-        "Pretražite LobbyStack stranice, članke sa bloga, resurse o proizvodu, cene i javnu dokumentaciju za AI agente.",
+        "Pretražite Digital Construct stranice, članke sa bloga, resurse o proizvodu, cene i javnu dokumentaciju za AI agente.",
     },
     "/features/mcp/": {
-      title: "MCP server za AI recepcionera za Claude i ChatGPT | LobbyStack",
+      title: "MCP server za AI recepcionera za Claude i ChatGPT | Digital Construct",
       description:
-        "Povežite Claude, ChatGPT, Cursor ili VS Code sa LobbyStack MCP serverom za AI recepcionera. Pregledajte pozive, zakazujte i menjajte kontakte i radno vreme.",
+        "Povežite Claude, ChatGPT, Cursor ili VS Code sa Digital Construct MCP serverom za AI recepcionera. Pregledajte pozive, zakazujte i menjajte kontakte i radno vreme.",
     },
     "/white-label/": {
-      title: "White-label AI recepcioner otvorenog koda | LobbyStack",
+      title: "White-label AI recepcioner otvorenog koda | Digital Construct",
       description:
         "Prodajte white-label AI recepcionera pod brendom i domenom svoje agencije. Naplaćujte klijentima preko svog Stripe-a i počnite besplatno.",
     },
     "/affiliate-program/": {
-      title: "LobbyStack program preporuka | 20% provizije",
+      title: "Digital Construct program preporuka | 20% provizije",
       description:
-        "Preporučite hostovane LobbyStack pakete i zaradite 20% njihovih uplata tokom 12 meseci. Preporučeni klijenti štede 5% pri registraciji. Mesečne isplate preko PayPal-a.",
+        "Preporučite hostovane Digital Construct pakete i zaradite 20% njihovih uplata tokom 12 meseci. Preporučeni klijenti štede 5% pri registraciji. Mesečne isplate preko PayPal-a.",
     },
     "/404/": {
-      title: "Stranica nije pronađena - LobbyStack",
+      title: "Stranica nije pronađena - Digital Construct",
       description:
-        "Nismo pronašli LobbyStack stranicu koju ste tražili. Pretražite sajt ili se vratite na početnu stranicu.",
+        "Nismo pronašli Digital Construct stranicu koju ste tražili. Pretražite sajt ili se vratite na početnu stranicu.",
     },
   },
 } satisfies LandingMessages

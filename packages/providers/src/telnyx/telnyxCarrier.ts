@@ -1,4 +1,4 @@
-import { assertCertificationOperationAllowed, assertCertificationRecipient } from "@lobbystack/shared";
+import { assertCertificationOperationAllowed, assertCertificationRecipient } from "@callcenter/shared";
 
 import { alertSmsFrom, appBaseUrl } from "../telephony/config";
 import { guardNumberMissing } from "../telephony/numberMissing";
@@ -54,7 +54,7 @@ async function onNumber<T>(providerPhoneId: string, call: () => Promise<T>): Pro
 const digits = (phone: string) => phone.replace(/\D/g, "");
 const E164 = /^\+[1-9]\d{7,14}$/;
 /** Tags the SIP connections this adapter makes for one number each, so a release deletes only those. */
-export const TELNYX_NUMBER_CONNECTION_TAG = "lobbystack-number";
+export const TELNYX_NUMBER_CONNECTION_TAG = "callcenter-number";
 const detailRecordPageSize = 50;
 // 20 pages of 50 cover 1,000 calls on the account since the one being priced.
 const maxDetailRecordPages = 20;
@@ -160,7 +160,7 @@ export function createTelnyxCarrier(env: Env = process.env, options: TelnyxCarri
    */
   const createNumberConnection = async (e164: string): Promise<string> => {
     const connection = (await client.post<Data<{ id: string | number }>>("/fqdn_connections", {
-      connection_name: `LobbyStack ${e164}`,
+      connection_name: `Digital Construct Call Center ${e164}`,
       transport_protocol: "TLS",
       encrypted_media: "SRTP",
       inbound: { codecs: ["OPUS", "G711U", "G711A"], sip_compact_headers_enabled: false },
@@ -371,7 +371,7 @@ export function createTelnyxCarrier(env: Env = process.env, options: TelnyxCarri
         const oldest = near.getTime() - windowMs;
         type DetailRecord = { id?: string; started_at?: string; cost?: string | number; currency?: string; cli?: string; connection_id?: string | number; connection_name?: string };
         // Our calls arrive on a number's own connection, or the shared one numbers used before.
-        const ours = (record: DetailRecord) => (sipConnectionId !== undefined && String(record.connection_id ?? "") === sipConnectionId) || Boolean(record.connection_name?.startsWith("LobbyStack +"));
+        const ours = (record: DetailRecord) => (sipConnectionId !== undefined && String(record.connection_id ?? "") === sipConnectionId) || Boolean(record.connection_name?.startsWith("Digital Construct Call Center +"));
         let best: { record: DetailRecord; distance: number } | undefined;
         // Records come newest first for the whole account, so page back until they start before the call's window.
         for (let page = 1; page <= maxDetailRecordPages; page += 1) {

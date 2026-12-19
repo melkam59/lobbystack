@@ -12,10 +12,10 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({ db: "worker" }) }));
 vi.mock("@/lib/test-chat-policy", () => ({ enforceTestChatRateLimits: mocks.enforceTestChatRateLimits }));
-vi.mock("@lobbystack/agent-core/agent", () => ({ createConversationAgent: mocks.createConversationAgent }));
-vi.mock("@lobbystack/agent-core/model", () => ({ createAgentModel: mocks.createAgentModel, describeAgentUsage: () => ({ provider: "test", model: "test", latencyMs: 1 }) }));
+vi.mock("@callcenter/agent-core/agent", () => ({ createConversationAgent: mocks.createConversationAgent }));
+vi.mock("@callcenter/agent-core/model", () => ({ createAgentModel: mocks.createAgentModel, describeAgentUsage: () => ({ provider: "test", model: "test", latencyMs: 1 }) }));
 // Only what a test chat may touch: a real chat's writers aren't here to call.
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   activeAgentExistsInTransaction: mocks.activeAgentExistsInTransaction,
   getBusinessSnapshotForAgent: mocks.getBusinessSnapshotForAgent,
   recordAiGenerationEvent: mocks.recordAiGenerationEvent,

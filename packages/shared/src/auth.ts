@@ -17,7 +17,7 @@ export function isReservedEmailDomain(email: string): boolean {
 
 /**
  * Whether this deployment turns away a reserved address at sign-up and in
- * invitations: LobbyStack's cloud in production, whose mail provider rejects
+ * invitations: Digital Construct Call Center's cloud in production, whose mail provider rejects
  * them. Development and the e2e suite sign up with `.test` addresses. The
  * full-stack e2e run is a production cloud build that mails a local fake, so
  * it sets `E2E_ALLOW_RESERVED_EMAIL=true`.

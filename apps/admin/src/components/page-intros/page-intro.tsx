@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { Check, ExternalLink } from "lucide-react";
-import type { PageIntroId } from "@lobbystack/shared";
+import type { PageIntroId } from "@callcenter/shared";
 
 import { useBranding } from "@/components/branding-provider";
 import { useTelemetry } from "@/components/product-analytics";

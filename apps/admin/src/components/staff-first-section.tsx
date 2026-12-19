@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { normalizeStaffFirstMode, type RuntimeLocale } from "@lobbystack/shared";
+import { normalizeStaffFirstMode, type RuntimeLocale } from "@callcenter/shared";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";

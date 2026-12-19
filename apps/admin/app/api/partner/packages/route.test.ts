@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), create: vi.fn(), rename: vi.fn(), archive: vi.fn(), stripe: { name: "stripe connect" } as unknown }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerPackages: fixture.list, createPartnerPackage: fixture.create, renamePartnerPackage: fixture.rename, archivePartnerPackage: fixture.archive }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerPackages: fixture.list, createPartnerPackage: fixture.create, renamePartnerPackage: fixture.rename, archivePartnerPackage: fixture.archive }));
 vi.mock("@/lib/stripe-connect", () => ({ withStripeConnect: (context: object) => ({ ...context, stripeConnect: fixture.stripe }) }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";

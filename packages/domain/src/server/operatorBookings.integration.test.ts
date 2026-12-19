@@ -3,21 +3,21 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { appointments, auditLogs, businessHours, businessMemberships, businesses, contacts, createDatabaseClient, notifications, outboxMessages, services, staff, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, auditLogs, businessHours, businessMemberships, businesses, contacts, createDatabaseClient, notifications, outboxMessages, services, staff, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { BookingUnavailableError } from "../availability";
 import { ContactPhoneTakenError, createContact } from "./contacts";
 import { bookAppointmentForOperator, findBookingOpenings } from "./operatorBookings";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Operator booking integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -57,7 +57,7 @@ async function seed(tx: DatabaseTransaction) {
   const [consultation] = await tx.insert(services).values({ businessId, name: "Consultation", slug: "consultation", durationMinutes: 30 }).returning();
   await tx.insert(appointments).values({ businessId, contactId: ana!.id, staffId: employee!.id, serviceId: consultation!.id, startsAt: local(2, 10).toJSDate(), endsAt: local(2, 10, 30).toJSDate(), timezone, status: "confirmed", sourceChannel: "voice" });
   const context = { db: tx as unknown as Database };
-  const asApp = async () => { await tx.execute(sql.raw("set local role lobbystack_app")); };
+  const asApp = async () => { await tx.execute(sql.raw("set local role callcenter_app")); };
   return {
     businessId,
     userIds,

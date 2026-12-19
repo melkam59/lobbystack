@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ claim: vi.fn() }));
-vi.mock("@lobbystack/domain", () => ({ claimProspectDemo: fixture.claim }));
+vi.mock("@callcenter/domain", () => ({ claimProspectDemo: fixture.claim }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
 vi.mock("@/lib/api-helpers", async (original) => ({ ...(await original<typeof import("@/lib/api-helpers")>()), requireApiSession: async () => ({ user: { id: "prospect" } }) }));
 
@@ -16,15 +16,15 @@ beforeEach(() => {
 });
 
 it("claims a demo on the brand the proxy resolved, so a partner's demo stays on the partner's domain", async () => {
-  expect((await claim({ token: "token" }, { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" })).status).toBe(200);
+  expect((await claim({ token: "token" }, { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" })).status).toBe(200);
   expect(fixture.claim).toHaveBeenLastCalledWith({ db: "app" }, { userId: "prospect", token: "token", brand: { kind: "partner", partnerId } });
-  await claim({ token: "token" }, { "x-lobbystack-brand": "host" });
+  await claim({ token: "token" }, { "x-callcenter-brand": "host" });
   expect(fixture.claim).toHaveBeenLastCalledWith({ db: "app" }, { userId: "prospect", token: "token", brand: { kind: "host" } });
 });
 
 it("passes the domain's refusal through, such as someone on the partner's team", async () => {
   fixture.claim.mockRejectedValueOnce(Object.assign(new Error("People on the business's partner's team work in it from the partner's console, so they can't join its team."), { status: 409, code: "partner_member_not_on_team" }));
-  const refused = await claim({ token: "token" }, { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  const refused = await claim({ token: "token" }, { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" });
   expect(refused.status).toBe(409);
   expect(await refused.json()).toMatchObject({ code: "partner_member_not_on_team" });
 });

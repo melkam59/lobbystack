@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { partnerBillingPortalCustomer } from "@lobbystack/domain";
-import { PolarBillingProvider } from "@lobbystack/providers";
+import { partnerBillingPortalCustomer } from "@callcenter/domain";
+import { PolarBillingProvider } from "@callcenter/providers";
 import { configuredAppOrigins } from "@/lib/app-origins";
 import { partnerRoute } from "@/lib/partner-request";
 import { partnerRequestOrigin } from "@/lib/request-brand";

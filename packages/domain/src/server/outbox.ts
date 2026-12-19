@@ -1,6 +1,6 @@
 import { and, count, eq, isNull, lte } from "drizzle-orm";
 
-import { outboxMessages, withBusinessTransaction } from "@lobbystack/db";
+import { outboxMessages, withBusinessTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 

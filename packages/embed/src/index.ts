@@ -1,4 +1,4 @@
-type LobbyStackApi = {
+type CallCenterApi = {
   open: () => void;
   close: () => void;
   toggle: () => void;
@@ -14,28 +14,28 @@ const SHEET_QUERY = "(max-width: 480px)";
 // inside it. The bubble has the same z-index and comes later in the page, so it
 // stays above the panel's shadow.
 const WIDGET_STYLES = `
-.lobby-widget-root{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
-.lobby-widget-bubble{position:fixed;bottom:24px;right:24px;width:56px;height:56px;padding:0;border-radius:9999px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(24,24,27,.12),0 8px 24px rgba(24,24,27,.18);pointer-events:auto;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .16s ease-out,opacity .16s ease-out;z-index:2147483000}
-.lobby-widget-bubble:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #18181b,0 8px 24px rgba(24,24,27,.18)}
-.lobby-widget-bubble:active{transform:scale(.95)}
-@media (hover:hover) and (pointer:fine){.lobby-widget-bubble:hover{transform:scale(1.05)}.lobby-widget-bubble:hover:active{transform:scale(.95)}}
-.lobby-widget-bubble[data-position="bottom-left"]{left:24px;right:auto}
-.lobby-widget-bubble svg{position:absolute;width:26px;height:26px;transition:transform .2s ${EASE_OUT},opacity .2s ${EASE_OUT}}
-.lobby-widget-bubble .lobby-widget-icon-close{opacity:0;transform:rotate(-90deg) scale(.6)}
-.lobby-widget-bubble[aria-expanded="true"] .lobby-widget-icon-chat{opacity:0;transform:rotate(90deg) scale(.6)}
-.lobby-widget-bubble[aria-expanded="true"] .lobby-widget-icon-close{opacity:1;transform:none}
-.lobby-widget-frame-holder{position:fixed;bottom:92px;right:24px;width:min(380px,calc(100vw - 32px));height:min(640px,calc(100vh - 116px));opacity:0;transform:translateY(12px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .15s ease-out,transform .15s ease-out;z-index:2147483001}
-.lobby-widget-frame-holder[data-position="bottom-left"]{left:24px;right:auto;transform-origin:bottom left}
-.lobby-widget-frame-holder.lobby-widget-open{opacity:1;transform:none;pointer-events:auto;transition-duration:.24s;transition-timing-function:${EASE_OUT}}
-.lobby-widget-frame{display:block;width:100%;height:100%;border:0;border-radius:16px;background:#fff;color-scheme:light;box-shadow:0 0 0 1px rgba(24,24,27,.08),0 4px 8px rgba(24,24,27,.04),0 16px 48px rgba(24,24,27,.18)}
+.callcenter-widget-root{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
+.callcenter-widget-bubble{position:fixed;bottom:24px;right:24px;width:56px;height:56px;padding:0;border-radius:9999px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(24,24,27,.12),0 8px 24px rgba(24,24,27,.18);pointer-events:auto;outline:none;-webkit-tap-highlight-color:transparent;transition:transform .16s ease-out,opacity .16s ease-out;z-index:2147483000}
+.callcenter-widget-bubble:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #18181b,0 8px 24px rgba(24,24,27,.18)}
+.callcenter-widget-bubble:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.callcenter-widget-bubble:hover{transform:scale(1.05)}.callcenter-widget-bubble:hover:active{transform:scale(.95)}}
+.callcenter-widget-bubble[data-position="bottom-left"]{left:24px;right:auto}
+.callcenter-widget-bubble svg{position:absolute;width:26px;height:26px;transition:transform .2s ${EASE_OUT},opacity .2s ${EASE_OUT}}
+.callcenter-widget-bubble .callcenter-widget-icon-close{opacity:0;transform:rotate(-90deg) scale(.6)}
+.callcenter-widget-bubble[aria-expanded="true"] .callcenter-widget-icon-chat{opacity:0;transform:rotate(90deg) scale(.6)}
+.callcenter-widget-bubble[aria-expanded="true"] .callcenter-widget-icon-close{opacity:1;transform:none}
+.callcenter-widget-frame-holder{position:fixed;bottom:92px;right:24px;width:min(380px,calc(100vw - 32px));height:min(640px,calc(100vh - 116px));opacity:0;transform:translateY(12px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .15s ease-out,transform .15s ease-out;z-index:2147483001}
+.callcenter-widget-frame-holder[data-position="bottom-left"]{left:24px;right:auto;transform-origin:bottom left}
+.callcenter-widget-frame-holder.callcenter-widget-open{opacity:1;transform:none;pointer-events:auto;transition-duration:.24s;transition-timing-function:${EASE_OUT}}
+.callcenter-widget-frame{display:block;width:100%;height:100%;border:0;border-radius:16px;background:#fff;color-scheme:light;box-shadow:0 0 0 1px rgba(24,24,27,.08),0 4px 8px rgba(24,24,27,.04),0 16px 48px rgba(24,24,27,.18)}
 @media ${SHEET_QUERY}{
-.lobby-widget-frame-holder,.lobby-widget-frame-holder[data-position]{inset:0;width:100%;height:100%;translate:none;transform:translateY(24px);transform-origin:bottom center}
-.lobby-widget-frame-holder.lobby-widget-open{transform:none}
-.lobby-widget-frame{border-radius:0;box-shadow:none}
-.lobby-widget-bubble[aria-expanded="true"]{opacity:0;pointer-events:none;transform:scale(.8)}
+.callcenter-widget-frame-holder,.callcenter-widget-frame-holder[data-position]{inset:0;width:100%;height:100%;translate:none;transform:translateY(24px);transform-origin:bottom center}
+.callcenter-widget-frame-holder.callcenter-widget-open{transform:none}
+.callcenter-widget-frame{border-radius:0;box-shadow:none}
+.callcenter-widget-bubble[aria-expanded="true"]{opacity:0;pointer-events:none;transform:scale(.8)}
 }
-@media (prefers-reduced-motion:reduce){.lobby-widget-frame-holder,.lobby-widget-frame-holder[data-position]{transform:none}.lobby-widget-bubble,.lobby-widget-bubble svg{transition:opacity .15s ease}}
-.lobby-widget-hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){.callcenter-widget-frame-holder,.callcenter-widget-frame-holder[data-position]{transform:none}.callcenter-widget-bubble,.callcenter-widget-bubble svg{transition:opacity .15s ease}}
+.callcenter-widget-hidden{display:none!important}
 `;
 
 function injectStyles(): void {
@@ -69,7 +69,7 @@ const LOADER_LABELS: Record<"en" | "fr" | "es" | "sr", LoaderLabels> = {
 /**
  * The chat language a tag such as `fr-CA` or `sr_Latn` names, or null when the
  * chat isn't in that language. Matches normalizeInterfaceLocale in
- * @lobbystack/shared, which this bundle doesn't import.
+ * @callcenter/shared, which this bundle doesn't import.
  */
 export function chatLocale(language: string | null | undefined): WidgetLocale | null {
   const primary = (language ?? "").trim().toLowerCase().split(/[-_]/)[0] as WidgetLocale;
@@ -103,11 +103,11 @@ type WidgetLocale = "en" | "fr" | "es" | "sr";
 type WidgetAppearance = { color?: string; position?: WidgetPosition; locale?: WidgetLocale; defaultLocale?: WidgetLocale };
 
 // Filled by the dashboard's keyed loader (`/embed.js?key=…`) before this code
-// runs; the name matches WIDGET_APPEARANCE_GLOBAL in @lobbystack/shared.
-const APPEARANCE_GLOBAL = "__lobbyStackWidgetAppearance";
+// runs; the name matches WIDGET_APPEARANCE_GLOBAL in @callcenter/shared.
+const APPEARANCE_GLOBAL = "__callCenterWidgetAppearance";
 const POSITIONS: ReadonlyArray<WidgetPosition> = ["bottom-left", "bottom-right"];
 const LOCALES: ReadonlyArray<WidgetLocale> = ["en", "fr", "es", "sr"];
-// Matches WIDGET_COLOR_PATTERN in @lobbystack/shared, which this bundle doesn't import.
+// Matches WIDGET_COLOR_PATTERN in @callcenter/shared, which this bundle doesn't import.
 const COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
 /** Near-black or white, whichever reads better on the bubble color. Matches readableOn in the admin widget. */
@@ -145,7 +145,7 @@ function randomUuid(): string {
 }
 
 function makeVisitorId(widgetKey: string): string {
-  const storageKey = `lobbystack.visitorId.${widgetKey}`;
+  const storageKey = `callcenter.visitorId.${widgetKey}`;
   try {
     // Older loaders stored non-UUID ids on http pages, which the session API rejects.
     const existing = window.localStorage.getItem(storageKey);
@@ -184,19 +184,19 @@ export function initWidget(): boolean {
   injectStyles();
 
   const root = document.createElement("div");
-  root.className = "lobby-widget-root";
+  root.className = "callcenter-widget-root";
   const holder = document.createElement("div");
-  holder.className = "lobby-widget-frame-holder";
+  holder.className = "callcenter-widget-frame-holder";
   holder.setAttribute("data-position", position);
   const frame = document.createElement("iframe");
-  frame.className = "lobby-widget-frame";
+  frame.className = "callcenter-widget-frame";
   frame.setAttribute("title", labels.title);
   frame.setAttribute("allow", "microphone");
   frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox");
   frame.setAttribute("loading", "lazy");
   const bubble = document.createElement("button");
   bubble.type = "button";
-  bubble.className = "lobby-widget-bubble";
+  bubble.className = "callcenter-widget-bubble";
   bubble.setAttribute("aria-label", labels.open);
   bubble.setAttribute("aria-expanded", "false");
   holder.inert = true;
@@ -204,7 +204,7 @@ export function initWidget(): boolean {
   bubble.style.backgroundColor = color;
   bubble.style.color = readableOn(color);
   // Lucide's message-circle and chevron-down. Both stay in the bubble and cross-fade on open and close.
-  const icon = (name: string, paths: string) => `<svg class="lobby-widget-icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const icon = (name: string, paths: string) => `<svg class="callcenter-widget-icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   bubble.innerHTML = icon("chat", `<path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>`) + icon("close", `<path d="m6 9 6 6 6-6"></path>`);
 
   holder.appendChild(frame);
@@ -278,7 +278,7 @@ export function initWidget(): boolean {
       void refreshSession(visitorId);
     }
     // The panel keeps one height whatever the chat holds, so new messages never move the page.
-    holder.classList.toggle("lobby-widget-open", open);
+    holder.classList.toggle("callcenter-widget-open", open);
     bubble.setAttribute("aria-expanded", String(open));
     bubble.setAttribute("aria-label", open ? labels.close : labels.open);
     postToFrame({ type: open ? "open" : "close" });
@@ -349,7 +349,7 @@ export function initWidget(): boolean {
     }
   });
 
-  window.LobbyStack = {
+  window.CallCenter = {
     open: () => setOpen(true),
     close: () => setOpen(false),
     toggle: () => setOpen(!open),
@@ -360,7 +360,7 @@ export function initWidget(): boolean {
 
 declare global {
   interface Window {
-    LobbyStack?: LobbyStackApi;
+    CallCenter?: CallCenterApi;
   }
 }
 

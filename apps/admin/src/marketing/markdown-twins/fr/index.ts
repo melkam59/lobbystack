@@ -2,16 +2,16 @@ import { markdownResponse } from "@/marketing/lib/markdown-response"
 import { absoluteUrl } from "@/marketing/lib/seo"
 
 const markdown = `---
-title: LobbyStack | Réceptionniste IA open source
-description: LobbyStack est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.
+title: Digital Construct | Réceptionniste IA open source
+description: Digital Construct est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.
 url: ${absoluteUrl("/fr/")}
 ---
 
-# LobbyStack
+# Digital Construct
 
-LobbyStack est un réceptionniste IA open source pour les petites entreprises qui dépendent des appels, des rendez‑vous et d’une réponse rapide.
+Digital Construct est un réceptionniste IA open source pour les petites entreprises qui dépendent des appels, des rendez‑vous et d’une réponse rapide.
 
-## Ce que fait LobbyStack
+## Ce que fait Digital Construct
 
 - Répond aux appels entrants 24/7.
 - Utilise vos connaissances d’entreprise pour répondre aux questions courantes.
@@ -28,14 +28,14 @@ LobbyStack est un réceptionniste IA open source pour les petites entreprises qu
 - Solutions : ${absoluteUrl("/fr/solutions/")}
 - Calculateur : ${absoluteUrl("/fr/missed-call-revenue-calculator/")}
 - Blog : ${absoluteUrl("/fr/blog/")}
-- GitHub : https://github.com/lobbystack/lobbystack
+- GitHub : https://github.com/melkam59/callcenter
 `
 
 export const GET = () =>
   markdownResponse({
     markdown,
     canonical: absoluteUrl("/fr/"),
-    title: "LobbyStack | Réceptionniste IA open source",
+    title: "Digital Construct | Réceptionniste IA open source",
     description:
-      "LobbyStack est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.",
+      "Digital Construct est le réceptionniste IA open source qui répond aux appels, qualifie les demandes, planifie des rendez‑vous et transfère les urgences 24/7.",
   })

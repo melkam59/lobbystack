@@ -45,7 +45,7 @@ SECURITY INVOKER
 SET search_path = public, pg_catalog
 AS $$
 BEGIN
-  IF current_user = 'lobbystack_app' AND app.current_actor_type() <> 'system' THEN
+  IF current_user = 'callcenter_app' AND app.current_actor_type() <> 'system' THEN
     RAISE EXCEPTION 'extra_numbers_subscription_locked' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
@@ -98,14 +98,14 @@ AS $$
   ), false)
 $$;
 REVOKE ALL ON FUNCTION app.extra_numbers_subscription_live(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.extra_numbers_subscription_live(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.extra_numbers_subscription_live(uuid) TO callcenter_app, callcenter_worker, callcenter_readonly;
 
 -- 0216's, which now also needs the add-on live before it sells a priced number.
 CREATE OR REPLACE FUNCTION app.reserve_extra_number_claim(target_business_id uuid, target_user_id uuid, target_agent_id uuid, target_e164 text, selection jsonb, token_hash text, request_key text, price_cents integer)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE claim_id uuid; business_row public.businesses%ROWTYPE; included integer; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   SELECT id INTO claim_id FROM public.onboarding_number_claim_events WHERE business_id = target_business_id AND idempotency_key = request_key;
@@ -139,10 +139,10 @@ BEGIN
   RETURN claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer) TO callcenter_app;
 
 -- The public API's extra number claim (POST /phone-numbers/extra/claims).
--- /api/v1 runs as lobbystack_worker, which checked the key and the account it
+-- /api/v1 runs as callcenter_worker, which checked the key and the account it
 -- acts as, so this trusts the worker's business setting instead of the
 -- operator's membership. Otherwise it checks what reserve_extra_number_claim
 -- checks. A platform key's claims count against the business's quotas, as in
@@ -186,7 +186,7 @@ BEGIN
   RETURN claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_api_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer,boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_api_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer,boolean) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.reserve_api_extra_number_claim(uuid,uuid,uuid,text,jsonb,text,text,integer,boolean) TO callcenter_worker;
 
 -- 0216's, except that a month the add-on would charge waits while the add-on
 -- isn't live, instead of settling, so it's charged once the add-on bills
@@ -225,4 +225,4 @@ AS $$
   LIMIT GREATEST(max_rows, 0)
 $$;
 REVOKE ALL ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) TO callcenter_worker;

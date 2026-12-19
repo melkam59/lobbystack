@@ -80,7 +80,7 @@ AS $$
       EXISTS (SELECT 1 FROM public.knowledge_snippets s WHERE s.business_id = b.id AND s.active)
       OR EXISTS (SELECT 1 FROM public.knowledge_documents d WHERE d.business_id = b.id AND d.active AND d.status = 'indexed')
     )
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 

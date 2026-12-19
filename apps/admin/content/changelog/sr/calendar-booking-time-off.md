@@ -9,7 +9,7 @@ notify: true
 dashboardHref: "/appointments"
 ---
 
-Stranica **Termini** sada prikazuje Vaše rezervacije u kalendaru po danu, nedelji ili mesecu. Kliknite na slobodan termin da zakažete klijenta u to vreme. LobbyStack proverava dostupnost i šalje iste SMS potvrde kao kada zakazuje Vaš agent.
+Stranica **Termini** sada prikazuje Vaše rezervacije u kalendaru po danu, nedelji ili mesecu. Kliknite na slobodan termin da zakažete klijenta u to vreme. Digital Construct proverava dostupnost i šalje iste SMS potvrde kao kada zakazuje Vaš agent.
 
 Svaki termin ima dve vrste napomena. Agent može pozivaocu da pročita **Napomene** kada ga potvrdi. **Interne napomene** ostaju u Vašem timu: agent, klijent i API ih nikada ne vide.
 

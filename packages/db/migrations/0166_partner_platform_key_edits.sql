@@ -44,7 +44,7 @@ AS $$
   )
 $$;
 REVOKE ALL ON FUNCTION app.partner_key_has_scope(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_key_has_scope(uuid, text) TO lobbystack_app, lobbystack_worker, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.partner_key_has_scope(uuid, text) TO callcenter_app, callcenter_worker, callcenter_readonly;
 
 -- The owner a key's billing calls act for, such as the person a tier
 -- checkout is made out to: the owner who granted its billing scopes, while
@@ -63,7 +63,7 @@ AS $$
   WHERE key.id = p_key_id AND key.partner_id = p_partner_id AND key.revoked_at IS NULL
 $$;
 REVOKE ALL ON FUNCTION app.partner_platform_key_owner(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_platform_key_owner(uuid, uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.partner_platform_key_owner(uuid, uuid) TO callcenter_app;
 
 -- A new key with a billing scope names its maker as their granter, and only an owner may make one.
 DROP POLICY IF EXISTS partner_platform_keys_admin_insert ON public.partner_platform_keys;
@@ -127,4 +127,4 @@ CREATE TRIGGER partner_platform_keys_guard_edit
   BEFORE UPDATE ON public.partner_platform_keys
   FOR EACH ROW EXECUTE FUNCTION app.guard_partner_platform_key_edit();
 
-GRANT UPDATE (name, scopes, updated_by_user_id, billing_scopes_granted_by_user_id) ON public.partner_platform_keys TO lobbystack_app;
+GRANT UPDATE (name, scopes, updated_by_user_id, billing_scopes_granted_by_user_id) ON public.partner_platform_keys TO callcenter_app;

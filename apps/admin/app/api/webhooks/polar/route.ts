@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 
-import { polarWebhookSchema } from "@lobbystack/contracts";
-import { businesses, enqueueOutbox, providerEvents, withBusinessTransaction, withDispatcherTransaction } from "@lobbystack/db";
-import { recordPartnerPolarEvent } from "@lobbystack/domain";
-import type { SelfHostedSupportProduct } from "@lobbystack/shared";
-import { verifyPolarWebhookSignature } from "@lobbystack/providers";
+import { polarWebhookSchema } from "@callcenter/contracts";
+import { businesses, enqueueOutbox, providerEvents, withBusinessTransaction, withDispatcherTransaction } from "@callcenter/db";
+import { recordPartnerPolarEvent } from "@callcenter/domain";
+import type { SelfHostedSupportProduct } from "@callcenter/shared";
+import { verifyPolarWebhookSignature } from "@callcenter/providers";
 import { runAfterResponse } from "@/lib/after-response";
 import { getAppDatabase, getDispatcherDatabase, getWorkerDatabase } from "@/lib/api-helpers";
 import { deploymentEnvironment } from "@/lib/deployment-environment";

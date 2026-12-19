@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { createExtraNumbersCheckoutRequest, loadExtraNumbersCheckoutInTransaction } from "@lobbystack/domain";
-import { extraNumbersProductId, isUuid } from "@lobbystack/shared";
+import { createExtraNumbersCheckoutRequest, loadExtraNumbersCheckoutInTransaction } from "@callcenter/domain";
+import { extraNumbersProductId, isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { ContactPhoneTakenError, createContact, listContacts } from "@lobbystack/domain";
-import { apiContactCreateSchema } from "@lobbystack/shared";
+import { ContactPhoneTakenError, createContact, listContacts } from "@callcenter/domain";
+import { apiContactCreateSchema } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

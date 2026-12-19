@@ -1,5 +1,5 @@
-import { createStripeConnectProvider, type StripeConnectProvider } from "@lobbystack/providers/stripe/stripeConnect";
-import type { DomainContext } from "@lobbystack/domain";
+import { createStripeConnectProvider, type StripeConnectProvider } from "@callcenter/providers/stripe/stripeConnect";
+import type { DomainContext } from "@callcenter/domain";
 
 import { configuredAppOrigins } from "./app-origins";
 import { partnerRequestOrigin } from "./request-brand";
@@ -8,7 +8,7 @@ import { partnerRequestOrigin } from "./request-brand";
 // and Packages pages and the Connect webhook. It exists only when
 // STRIPE_CONNECT_SECRET_KEY and STRIPE_CONNECT_WEBHOOK_SECRET are both set,
 // as partnerFeatures reports; without it every partner business is billed
-// outside LobbyStack.
+// outside Digital Construct Call Center.
 
 let provider: { value: StripeConnectProvider | null } | undefined;
 

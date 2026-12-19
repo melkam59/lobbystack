@@ -4,7 +4,7 @@ seoTitle: "Dvojezični virtuelni asistent: cene 2026 i sati na španskom"
 description: "Dvojezična usluga odgovaranja na pozive, uživo ili AI virtuelni asistent: uporedite sate na španskom, doplate, jezike i cenu za 40 i 100 poziva. Novembar 2026."
 pubDate: 2026-11-26T09:00:00-05:00
 updatedDate: 2026-11-26T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/bilingual-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "bilingual-answering-service"
 
 **Dvojezična usluga odgovaranja na pozive** javlja se na pozive Vaše firme na engleskom i na drugom jeziku, u SAD skoro uvek na španskom. U novembru 2026, usluge uživo kao što su PATLive, Specialty Answering Service i Ruby koštaju od 188 do 485 dolara za 40 poziva mesečno, a nekoliko njih nudi španski samo danju. AI recepcioneri, odnosno AI **virtuelni asistenti**, odgovaraju na španskom u bilo koje doba i koštaju od 30 do 149 dolara za iste pozive.
 
-LobbyStack objavljuje ovo poređenje i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa jasno navedenim ograničenjima. Nema ljudske agente, pa pozivalac koji govori španski i traži osobu stiže do Vašeg tima.
+Digital Construct objavljuje ovo poređenje i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa jasno navedenim ograničenjima. Nema ljudske agente, pa pozivalac koji govori španski i traži osobu stiže do Vašeg tima.
 
 **Cene proverene 26. novembra 2026.** Tog dana smo svaku cenu pročitali na sajtu dobavljača, u američkim dolarima bez poreza, zajedno sa njegovom stranicom o dvojezičnom radu ili jezicima. Ove usluge su namenjene firmama u SAD koje primaju pozive na španskom. Za celo tržište pogledajte [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Birajte prema dva pitanja: kada Vas zovu klijenti koji govore španski i da li i
 - **Posh, najbolji za španski radnim danima:** dvojezični recepcioneri od ponedeljka do petka, od 8 do 18 časova po istočnom vremenu, od 130 dolara mesečno za 50 minuta.
 - **Smith.ai (recepcioneri), najbolji za duge prijemne razgovore:** agenti uživo 24/7 na engleskom ili španskom, sa naplatom po pozivu, plus 1,00 dolar po pozivu za liniju na španskom.
 - **Upfirst, najbolji jeftin AI za mnogo jezika:** više od 35 jezika i transkripti prevedeni na Vaš jezik, od 24,95 dolara mesečno za 30 poziva.
-- **LobbyStack (naš), najbolji za pozivaoce koji govore i druge jezike osim španskog:** više od 70 jezika, zakazivanje i prebacivanje poziva za 30 dolara mesečno i 150 minuta.
+- **Digital Construct (naš), najbolji za pozivaoce koji govore i druge jezike osim španskog:** više od 70 jezika, zakazivanje i prebacivanje poziva za 30 dolara mesečno i 150 minuta.
 
 ## Kako se dvojezične usluge odgovaranja na pozive porede?
 
@@ -48,7 +48,7 @@ Tabela obuhvata pet usluga uživo i pet AI usluga. Naplaćuju po minutu, po pozi
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI | Engleski, španski | 24/7 | Nema | 45 $ | 212,50 $ |
 | [Rosie](https://heyrosie.com/pricing) | AI | Engleski, španski | 24/7 | Nema | 49 $, ili 149 $ za zakazivanje | 149 $ |
 | [My AI Front Desk](https://www.myaifrontdesk.com/pricing) | AI | Više od 20 | 24/7 | Nema | 99 $ | Do 124 $ |
-| [LobbyStack](/sr/pricing/) (naš) | AI | Više od 70 | 24/7 | Nema | 30 $ | 60 $ |
+| [Digital Construct](/sr/pricing/) (naš) | AI | Više od 70 | 24/7 | Nema | 30 $ | 60 $ |
 
 Odeljak o troškovima ispod prikazuje paket i račun iza svake ćelije. Abby Connect nije u tabeli jer njegova stranica sa cenama ne navodi cenu prekoračenja.
 
@@ -100,9 +100,9 @@ Rosie košta 49 dolara mesečno za 250 minuta, 149 za 1.000 i 299 za 2.000, sa p
 
 My AI Front Desk košta 99 dolara mesečno, ili 79 uz godišnju naplatu, za 200 minuta razgovora, čet na sajtu, SMS poruke u oba smera i ugrađeni CRM ([stranica sa cenama](https://www.myaifrontdesk.com/pricing)). Stranica navodi više od 20 jezika i probni period od 7 dana. Posle 200 minuta, minut razgovora košta 25 kredita, odnosno 0,25 dolara. Paket uključuje i mesečnu kvotu kredita koja može da smanji taj iznos, zato tabela kaže "do 124 $" za 100 poziva.
 
-### LobbyStack (naš): najbolji za pozivaoce koji govore i druge jezike osim španskog
+### Digital Construct (naš): najbolji za pozivaoce koji govore i druge jezike osim španskog
 
-LobbyStack paket Starter košta 30 dolara mesečno za 150 minuta, zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, zatim 0,18 dolara. Uz godišnju naplatu koštaju 24 i 80 dolara mesečno, a nijedan paket nema naknadu za podešavanje. LobbyStack meri potrošnju u sekundama i ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
+Digital Construct paket Starter košta 30 dolara mesečno za 150 minuta, zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, zatim 0,18 dolara. Uz godišnju naplatu koštaju 24 i 80 dolara mesečno, a nijedan paket nema naknadu za podešavanje. Digital Construct meri potrošnju u sekundama i ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
 
 Svaki poziv počinje na podrazumevanom jeziku Vaše firme, koji može biti srpski, engleski ili španski, a recepcioner menja jezik kada pozivalac govori neki drugi, na više od 70 jezika preko OpenAI GPT-Live modela. Posebno podešavanje, jezik tima, određuje na kom jeziku piše poruke, beleške i zahteve za Vas, pa Vam poziv na vijetnamskom ili španskom stiže na srpskom. Zakazuje u Google Calendar, Cal.com ili Calendly, šalje SMS potvrde na brojeve iz SAD, Kanade i Portorika kada pozivalac pristane i prebacuje hitne pozive Vašem timu.
 
@@ -125,13 +125,13 @@ Svaki red prikazuje najjeftiniju opciju za 40 poziva (120 minuta), pa za 100 poz
 - **Smith.ai AI Receptionist:** 25 besplatnih + 15 x 3,00 $ = 45 $; 150 $ + 25 x 2,50 $ = 212,50 $
 - **Rosie:** 49 $ za poruke i linkove za zakazivanje, ili 149 $ za zakazivanje i prebacivanje; 149 $, jer 300 minuta prelazi 250 minuta paketa od 49 $
 - **My AI Front Desk:** 99 $; 99 $ + 100 x 0,25 $ = 124 $ pre mesečne kvote kredita
-- **LobbyStack (naš):** 30 $; 30 $ + 150 x 0,20 $ = 60 $
+- **Digital Construct (naš):** 30 $; 30 $ + 150 x 0,20 $ = 60 $
 
 ### Naknade koje menjaju račun
 
 Smith.ai naplaćuje 1,50 dolara po pozivu za zakazivanje i 1,00 dolar po pozivu za liniju na španskom, pa poziv na španskom sa zakazanim terminom košta 2,50 dolara više od samog poziva. SAS naplaćuje 0,10 dolara po minutu da Vam prebaci pozivaoca. Upfirst naplaćuje 9,95 dolara mesečno za svakog dodatnog agenta. Ruby i Posh naplaćuju po minutu, pa dug poziv na španskom u kom treba ponavljati ili sricati košta više kod njih nego kod Smith.ai.
 
-LobbyStack nema naknadu za podešavanje ni u jednom paketu. Na Starter i Pro paketu vlasnik može da postavi mesečnu granicu potrošnje za prekoračenje, a LobbyStack je podrazumevano ne postavlja. Kada potrošnja dostigne granicu, novi pozivi dobijaju signal zauzeća.
+Digital Construct nema naknadu za podešavanje ni u jednom paketu. Na Starter i Pro paketu vlasnik može da postavi mesečnu granicu potrošnje za prekoračenje, a Digital Construct je podrazumevano ne postavlja. Kada potrošnja dostigne granicu, novi pozivi dobijaju signal zauzeća.
 
 ## Šta se dešava sa pozivom na španskom van sati na španskom?
 
@@ -150,10 +150,10 @@ Osoba bolje vodi teške pozive: pozivaoca sa jakim regionalnim akcentom, poziv u
 | Šta pozivu treba | Usluga uživo | AI recepcioner |
 |---|---|---|
 | Španski u 2 ujutru | Ruby, Smith.ai, možda SAS | Svi |
-| Jezik koji nije španski | Nijedna od pet usluga uživo sa ove liste | Upfirst (više od 35), My AI Front Desk (više od 20), LobbyStack (više od 70) |
+| Jezik koji nije španski | Nijedna od pet usluga uživo sa ove liste | Upfirst (više od 35), My AI Front Desk (više od 20), Digital Construct (više od 70) |
 | Osoba koja procenjuje | Da | Prebacuje Vašem timu |
-| Zakazivanje na španskom | Da; Smith.ai naplaćuje 1,50 $ po pozivu | Rosie od 149 $, Upfirst, Smith.ai AI, LobbyStack |
-| Poruka napisana na Vašem jeziku | Ruby prenosi poruke na engleskom | Upfirst prevodi transkript; LobbyStack piše na jeziku Vašeg tima |
+| Zakazivanje na španskom | Da; Smith.ai naplaćuje 1,50 $ po pozivu | Rosie od 149 $, Upfirst, Smith.ai AI, Digital Construct |
+| Poruka napisana na Vašem jeziku | Ruby prenosi poruke na engleskom | Upfirst prevodi transkript; Digital Construct piše na jeziku Vašeg tima |
 | Predvidiv trošak za 100 poziva | Od 384 do 1.160 $ | Od 60 do 212,50 $ |
 
 Ako Vaša firma posluje u Kvebeku ili negde drugde u Kanadi, Vaš drugi jezik je verovatno francuski, a ne španski. Pet usluga uživo sa ove liste navodi samo engleski i španski na stranicama koje smo proverili, a Ruby centar za pomoć kaže da [ne nudi druge jezike](https://rubyhelpcenter.helpjuice.com/do-you-offer-receptionist-service-in-languages-other-than-english-or-spanish). Naš vodič za [usluge odgovaranja na pozive u Kvebeku](/sr/blog/phone-answering-service-quebec/) navodi usluge koje odgovaraju na francuskom i engleskom.
@@ -174,7 +174,7 @@ Pozovite kao novi klijent koji traži ponudu, kao postojeći klijent koji pomera
 
 ### 4. Zadržite broj firme
 
-Pitajte svakog kandidata da li odgovara preko preusmeravanja poziva sa Vašeg postojećeg broja. LobbyStack to radi, pa Vaši klijenti i dalje biraju broj sa Vašeg vozila, sajta i Google profila.
+Pitajte svakog kandidata da li odgovara preko preusmeravanja poziva sa Vašeg postojećeg broja. Digital Construct to radi, pa Vaši klijenti i dalje biraju broj sa Vašeg vozila, sajta i Google profila.
 
 ## Pitanja o dvojezičnim uslugama odgovaranja na pozive
 
@@ -192,15 +192,15 @@ Ruby i Smith.ai recepcioneri uživo navode da odgovaraju na španskom 24/7, a SA
 
 ### Može li usluga odgovaranja na pozive da radi na jezicima osim španskog?
 
-Pet usluga uživo sa ove liste navodi samo engleski i španski na stranicama koje smo proverili. AI recepcioneri idu dalje: My AI Front Desk navodi više od 20 jezika, Upfirst više od 35, a LobbyStack više od 70.
+Pet usluga uživo sa ove liste navodi samo engleski i španski na stranicama koje smo proverili. AI recepcioneri idu dalje: My AI Front Desk navodi više od 20 jezika, Upfirst više od 35, a Digital Construct više od 70.
 
 ### Može li AI recepcioner da promeni jezik usred poziva?
 
-Može. Upfirst kaže da njegov recepcioner sam menja jezik, a Smith.ai da njegov AI prepoznaje engleski ili španski i nastavlja na tom jeziku. LobbyStack menja jezik kada pozivalac to zatraži ili jasno govori drugi jezik. Isprobajte tako što ćete početi poziv na engleskom i preći na španski.
+Može. Upfirst kaže da njegov recepcioner sam menja jezik, a Smith.ai da njegov AI prepoznaje engleski ili španski i nastavlja na tom jeziku. Digital Construct menja jezik kada pozivalac to zatraži ili jasno govori drugi jezik. Isprobajte tako što ćete početi poziv na engleskom i preći na španski.
 
 ## Kako smo proverili ove usluge
 
-Svaku cenu i tvrdnju smo pročitali 26. novembra 2026. na sajtu dobavljača. Različite načine naplate poredimo samo za obim poziva naveden gore i izostavljamo dobavljače čiju cenu prekoračenja nismo našli. Jezik ili sati u tabeli znače da to tvrdi sajt dobavljača; nismo testirali španski svake usluge. Podaci o LobbyStack-u dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena radimo u februaru 2027.
+Svaku cenu i tvrdnju smo pročitali 26. novembra 2026. na sajtu dobavljača. Različite načine naplate poredimo samo za obim poziva naveden gore i izostavljamo dobavljače čiju cenu prekoračenja nismo našli. Jezik ili sati u tabeli znače da to tvrdi sajt dobavljača; nismo testirali španski svake usluge. Podaci o CallCenter-u dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena radimo u februaru 2027.
 
 Izvori:
 
@@ -218,7 +218,7 @@ Izvori:
 
 - **Osoba na svakom pozivu na španskom, danju i noću:** Ruby, ili Smith.ai ako su Vaši pozivi dugi prijemni razgovori.
 - **Osoba na pozivima na španskom danju, uz mali budžet:** PATLive ili Specialty Answering Service.
-- **Španski u bilo koje doba za najmanji račun:** Upfirst ili LobbyStack.
-- **Pozivaoci koji govore vijetnamski, portugalski, poljski ili drugi jezik osim španskog, sa zakazivanjem u Google Calendar, Cal.com ili Calendly za 30 do 100 dolara mesečno:** LobbyStack.
+- **Španski u bilo koje doba za najmanji račun:** Upfirst ili Digital Construct.
+- **Pozivaoci koji govore vijetnamski, portugalski, poljski ili drugi jezik osim španskog, sa zakazivanjem u Google Calendar, Cal.com ili Calendly za 30 do 100 dolara mesečno:** Digital Construct.
 
-Želite da čujete kako LobbyStack prelazi na španski pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [LobbyStack stranici sa cenama](/sr/pricing/) ili pogledajte celo tržište u vodiču za [najbolje usluge odgovaranja na pozive za male firme](/sr/blog/best-answering-service-for-small-business/).
+Želite da čujete kako Digital Construct prelazi na španski pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [Digital Construct stranici sa cenama](/sr/pricing/) ili pogledajte celo tržište u vodiču za [najbolje usluge odgovaranja na pozive za male firme](/sr/blog/best-answering-service-for-small-business/).

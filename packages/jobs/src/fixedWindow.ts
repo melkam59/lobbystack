@@ -11,7 +11,7 @@ export type FixedWindowCounter = {
 export function fixedWindowCounter(namespace: string, name: string, key: string, limit: number, windowSeconds: number, now = Date.now()): FixedWindowCounter {
   const bucket = Math.floor(now / (windowSeconds * 1_000));
   const digest = createHash("sha256").update(key).digest("hex");
-  return { name, key: `${process.env.REDIS_PREFIX ?? "lobbystack"}:${namespace}:${name}:${digest}:${bucket}`, limit, windowSeconds };
+  return { name, key: `${process.env.REDIS_PREFIX ?? "callcenter"}:${namespace}:${name}:${digest}:${bucket}`, limit, windowSeconds };
 }
 
 // Check every counter first, then count the request against all of them, so a

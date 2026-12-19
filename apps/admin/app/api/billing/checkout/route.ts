@@ -1,9 +1,9 @@
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { billingAccounts, billingCheckoutRequests } from "@lobbystack/db";
-import { createBillingCheckoutRequest, type BillingCheckoutTarget, type BillingInterval } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { billingAccounts, billingCheckoutRequests } from "@callcenter/db";
+import { createBillingCheckoutRequest, type BillingCheckoutTarget, type BillingInterval } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { openCheckoutInRequest } from "@/lib/billing-checkout-now";
 import { operatorRoute } from "@/lib/operator-request";

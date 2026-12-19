@@ -1,5 +1,5 @@
-import { isWrittenChannel, normalizeAgentVoice, normalizeRuntimeLocale, agentVoiceGenders, ruleChannelOf, runtimeLocaleName, type AgentRuleSummary, type BusinessContextSnapshot, type RuleChannel, type SnapshotEmployee } from "@lobbystack/shared";
-import { countKnowledgeTokens } from "@lobbystack/domain";
+import { isWrittenChannel, normalizeAgentVoice, normalizeRuntimeLocale, agentVoiceGenders, ruleChannelOf, runtimeLocaleName, type AgentRuleSummary, type BusinessContextSnapshot, type RuleChannel, type SnapshotEmployee } from "@callcenter/shared";
+import { countKnowledgeTokens } from "@callcenter/domain";
 import { DateTime } from "luxon";
 
 import { businessProfile, describeClosure, describeServices, serviceFacts, upcomingClosures, weeklyHours } from "./businessFacts";

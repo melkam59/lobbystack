@@ -2,9 +2,9 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { agents, auditLogs, billingAccounts, businesses, businessTemplates, calls, createDatabaseClient, onboardingNumberClaimEvents, outboxMessages, partnerLifecycleEvents, partnerLifecycles, partnerPackages, partnerStripeAccounts, partnerUsageMonths, phoneNumbers, prospectDemos, storageObjects, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { PROSPECT_DEMO_WIDGET_ID } from "@lobbystack/shared";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
+import { agents, auditLogs, billingAccounts, businesses, businessTemplates, calls, createDatabaseClient, onboardingNumberClaimEvents, outboxMessages, partnerLifecycleEvents, partnerLifecycles, partnerPackages, partnerStripeAccounts, partnerUsageMonths, phoneNumbers, prospectDemos, storageObjects, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { PROSPECT_DEMO_WIDGET_ID } from "@callcenter/shared";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
 
 import { getWebVoiceBillingAllowance, getWidgetChatAllowance, reserveWebVoiceUsageInTransaction, reserveWidgetChatUsageInTransaction } from "./billing";
 import { forgetCachedBrands } from "./brands";
@@ -21,14 +21,14 @@ import { POOL_ALERT_AGGREGATE } from "./partnerPoolAlerts";
 import { correctUsageInTransaction, periodKeyFor, reserveUsageInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner lifecycle integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -62,7 +62,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -72,7 +72,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -82,12 +82,12 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
  * rather than the current role.
  */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -118,7 +118,7 @@ async function partner(tx: DatabaseTransaction, name: string) {
 
 type Partner = Awaited<ReturnType<typeof partner>>;
 
-/** A business the partner bills outside LobbyStack, whose owner accepted the invitation. */
+/** A business the partner bills outside Digital Construct Call Center, whose owner accepted the invitation. */
 async function business(tx: DatabaseTransaction, seller: Partner, name: string): Promise<{ businessId: string; owner: Person }> {
   const [owner] = await people(tx, 1);
   // A name of its own, so its slug never waits on another suite's business of the same name.
@@ -446,7 +446,7 @@ async function connectStripe(tx: DatabaseTransaction, seller: Partner, stripe: F
 
 /** The business's owner pays for the package at a checkout on the partner's account and has another checkout open, as the Connect webhook records them. */
 async function payForPackage(tx: DatabaseTransaction, stripe: FakeStripeConnect, input: { accountId: string; packageId: string; priceId: string; businessId: string }) {
-  const checkout = async (key: string) => await stripe.createCheckout(input.accountId, { priceId: input.priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://desk.example.test/paid", cancelUrl: "https://desk.example.test/cancelled", idempotencyKey: `${input.businessId}:${key}`, clientReferenceId: input.businessId, metadata: { lobbystack_business_id: input.businessId } });
+  const checkout = async (key: string) => await stripe.createCheckout(input.accountId, { priceId: input.priceId, setupPriceId: null, customerId: null, customerEmail: null, successUrl: "https://desk.example.test/paid", cancelUrl: "https://desk.example.test/cancelled", idempotencyKey: `${input.businessId}:${key}`, clientReferenceId: input.businessId, metadata: { callcenter_business_id: input.businessId } });
   const paid = stripe.completeCheckout((await checkout("paid")).sessionId);
   const open = await checkout("open");
   const billing = { packageId: input.packageId, stripeAccountId: input.accountId, stripeCustomerId: paid.customerId, stripeSubscriptionId: paid.subscriptionId, stripeSubscriptionState: "active", stripeCheckoutSessionId: open.sessionId, stripeCheckoutUrl: open.url, stripeCheckoutExpiresAt: open.expiresAt };

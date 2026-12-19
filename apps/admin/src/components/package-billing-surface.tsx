@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import type { PackageSubscriptionStatus } from "@lobbystack/shared";
+import type { PackageSubscriptionStatus } from "@callcenter/shared";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { formatDateTime, intlLocale } from "@/lib/locale";
 import { requestJson } from "@/lib/request-json";
@@ -37,7 +37,7 @@ type PackageBillingPage =
  * price, which only Stripe shows. It opens the partner's customer
  * portal to update the card and download invoices, and opens a checkout when
  * the subscription isn't live. A business its partner bills outside
- * LobbyStack learns to ask the partner.
+ * Digital Construct Call Center learns to ask the partner.
  */
 export function PackageBillingSurface() {
   const { t, i18n } = useTranslation("settings");

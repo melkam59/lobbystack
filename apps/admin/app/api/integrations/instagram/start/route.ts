@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { requireActiveAgentInTransaction } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { requireActiveAgentInTransaction } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 
 import { jsonError } from "@/lib/api-helpers";
 import { createInstagramOAuthState, enforceInstagramOAuthRateLimits, instagramConfigured, instagramProvider, storeInstagramOAuthState } from "@/lib/instagram-oauth";

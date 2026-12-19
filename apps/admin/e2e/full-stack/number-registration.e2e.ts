@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { and, eq, like } from "drizzle-orm";
 
-import { billingAccounts, businesses, businessNumberCharges, numberRegistrations, numberTrials, phoneNumbers } from "@lobbystack/db";
+import { billingAccounts, businesses, businessNumberCharges, numberRegistrations, numberTrials, phoneNumbers } from "@callcenter/db";
 
 import settingsFrench from "../../public/locales/fr/settings.json" with { type: "json" };
 

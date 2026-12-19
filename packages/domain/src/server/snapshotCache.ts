@@ -1,5 +1,5 @@
-import { snapshotSchema } from "@lobbystack/contracts";
-import type { BusinessContextSnapshot } from "@lobbystack/shared";
+import { snapshotSchema } from "@callcenter/contracts";
+import type { BusinessContextSnapshot } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 import { isCurrentSnapshot, snapshotForAgent } from "../snapshot";
@@ -13,7 +13,7 @@ export type SnapshotCacheClient = {
 };
 
 export function snapshotCacheKey(businessId: string): string {
-  return `${process.env.REDIS_PREFIX ?? "lobbystack"}:widget:snapshot:${businessId}`;
+  return `${process.env.REDIS_PREFIX ?? "callcenter"}:widget:snapshot:${businessId}`;
 }
 
 export function deserializeSnapshot(raw: string | null | undefined): BusinessContextSnapshot | null {

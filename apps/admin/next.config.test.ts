@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 import { createRequire } from "node:module";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { MAX_REGISTRATION_DOCUMENTS, MAX_REGISTRATION_FILE_BYTES, type RegistrationRequirements } from "@lobbystack/providers/telephony/numberRegistration";
+import { MAX_REGISTRATION_DOCUMENTS, MAX_REGISTRATION_FILE_BYTES, type RegistrationRequirements } from "@callcenter/providers/telephony/numberRegistration";
 
 import { maxSubmissionBytes } from "./src/lib/number-registrations";
 
@@ -62,7 +62,7 @@ describe("admin build release", () => {
     const buildStage = dockerBuildStage();
     const commitArg = buildStage.indexOf("ARG RAILWAY_GIT_COMMIT_SHA\n");
     expect(commitArg).toBeGreaterThan(-1);
-    expect(commitArg).toBeLessThan(buildStage.indexOf("RUN pnpm --filter @lobbystack/admin... build"));
+    expect(commitArg).toBeLessThan(buildStage.indexOf("RUN pnpm --filter @callcenter/admin... build"));
   });
 });
 
@@ -92,11 +92,11 @@ describe("admin build links", () => {
     for (const name of BRAND_LINK_VARIABLES) expect(config.env?.[name]).toBe("");
   });
 
-  it("passes the deployment's links to the Docker build that runs next build, with LobbyStack's as the default", () => {
+  it("passes the deployment's links to the Docker build that runs next build, with Digital Construct Call Center's as the default", () => {
     const buildStage = dockerBuildStage();
-    const adminBuild = buildStage.indexOf("RUN pnpm --filter @lobbystack/admin... build");
+    const adminBuild = buildStage.indexOf("RUN pnpm --filter @callcenter/admin... build");
     for (const name of BRAND_LINK_VARIABLES) {
-      // No default value, so an image built without one links to LobbyStack's pages.
+      // No default value, so an image built without one links to Digital Construct Call Center's pages.
       const linkArg = buildStage.indexOf(`ARG ${name}\n`);
       expect(linkArg, name).toBeGreaterThan(-1);
       expect(linkArg, name).toBeLessThan(adminBuild);

@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "nod
 import { dirname, join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 
-const SITE_URL = "https://lobbystack.com"
+const SITE_URL = "https://callcenter.srv1912542.hstgr.cloud"
 const LOCALES = ["en", "fr", "es", "sr"]
 const PREFIXED_LOCALES = LOCALES.filter((locale) => locale !== "en")
 const HREFLANG = { en: "en", fr: "fr", es: "es", sr: "sr-Latn" }

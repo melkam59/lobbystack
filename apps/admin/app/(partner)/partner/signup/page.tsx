@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 
-import { hashPartnerToken, previewPartnerSignupInvitation } from "@lobbystack/domain";
-import { normalizeAuthEmail, partnerFeatures } from "@lobbystack/shared";
+import { hashPartnerToken, previewPartnerSignupInvitation } from "@callcenter/domain";
+import { normalizeAuthEmail, partnerFeatures } from "@callcenter/shared";
 import { GuestAuthCard } from "@/components/guest-auth-card";
 import { PartnerSignupSurface, type PartnerSignupBlock } from "@/components/partner-signup-surface";
 import { getAppDatabase } from "@/lib/api-helpers";

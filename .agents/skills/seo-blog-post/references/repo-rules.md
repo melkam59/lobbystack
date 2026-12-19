@@ -26,7 +26,7 @@ seoTitle: "…"         # optional, 18–60; the <title> when the H1 should diff
 description: "…"      # 70–200 by schema; aim for 140–160 and include the primary keyword
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00   # set it on a refresh; required on comparison posts
-author: "LobbyStack Team"                # fr "Équipe LobbyStack", es "Equipo de LobbyStack", sr "LobbyStack tim"
+author: "Digital Construct Call Center Team"                # fr "Équipe Digital Construct Call Center", es "Equipo de Digital Construct Call Center", sr "Digital Construct Call Center tim"
 category: "Guides"                       # in use: "Guides", "Comparisons", "Product updates"
 featured: false
 coverImage: "/illustrations/<slug>-hero.webp"
@@ -50,7 +50,7 @@ Wrap string values in double quotes. The comparison test reads frontmatter with 
   All four locales share one cover, so the title stays in English. Describe it in each locale's `coverImageAlt`.
 - Never fake a product screenshot. Use the script's cover or a real screenshot from `apps/admin/public/screenshots/`.
 
-## Competitor posts ("X alternative", "LobbyStack vs X")
+## Competitor posts ("X alternative", "Digital Construct Call Center vs X")
 
 Add the slug to `competitorSlugs` in `apps/admin/src/marketing/lib/comparison-blog.test.ts`. A post that compares categories or quotes many vendors' prices, without being about one competitor, goes in the `comparisonSlugs` extras instead. Those extras get every rule below except the required strings table, which applies to `competitorSlugs` only. The test then requires:
 
@@ -60,12 +60,12 @@ Add the slug to `competitorSlugs` in `apps/admin/src/marketing/lib/comparison-bl
 
 | Locale | Must contain |
 |---|---|
-| en | `30 voice minutes`, `phone number free for 14 days`, `## Choose LobbyStack`, `## Verdict` |
-| fr | `30 minutes vocales`, `numéro de téléphone gratuit pendant 14 jours`, `## Choisissez LobbyStack`, `## Verdict` |
-| es | `30 minutos de voz`, `número de teléfono gratis durante 14 días`, `## Elija LobbyStack`, `## Veredicto` |
-| sr | `30 minuta razgovora`, `broj telefona besplatno 14 dana`, `## Izaberite LobbyStack`, `## Zaključak` |
+| en | `30 voice minutes`, `phone number free for 14 days`, `## Choose Digital Construct Call Center`, `## Verdict` |
+| fr | `30 minutes vocales`, `numéro de téléphone gratuit pendant 14 jours`, `## Choisissez Digital Construct Call Center`, `## Verdict` |
+| es | `30 minutos de voz`, `número de teléfono gratis durante 14 días`, `## Elija Digital Construct Call Center`, `## Veredicto` |
+| sr | `30 minuta razgovora`, `broj telefona besplatno 14 dana`, `## Izaberite Digital Construct Call Center`, `## Zaključak` |
 
-- and none of these: "no telephone number" or "all features" in English, "LobbyStack includes fewer", "comparison is close", "Rosie wins", their French equivalents, or any Cyrillic character in Serbian
+- and none of these: "no telephone number" or "all features" in English, "Digital Construct Call Center includes fewer", "comparison is close", "Rosie wins", their French equivalents, or any Cyrillic character in Serbian
 
 Copy the section order from a recent competitor post, such as `upfirst-alternative.md`, and keep its tone: fair to the competitor, specific on price and limits, and dated.
 
@@ -89,10 +89,10 @@ The site also serves a markdown copy of each post for AI crawlers, and `scripts/
 From the repo root:
 
 ```bash
-pnpm --filter @lobbystack/admin exec vitest run src/marketing
-pnpm --filter @lobbystack/admin typecheck
-pnpm --filter @lobbystack/admin build
-pnpm --filter @lobbystack/admin marketing:validate
+pnpm --filter @callcenter/admin exec vitest run src/marketing
+pnpm --filter @callcenter/admin typecheck
+pnpm --filter @callcenter/admin build
+pnpm --filter @callcenter/admin marketing:validate
 ```
 
 `marketing:validate` reads `apps/admin/.marketing-dist`, which the build writes, so run it after the build.

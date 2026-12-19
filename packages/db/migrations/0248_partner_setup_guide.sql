@@ -4,7 +4,7 @@
 -- from what the partner already set up, so only the steps someone skipped
 -- are kept here. They're the partner's, so a step one owner skips stays
 -- skipped for the whole team. The ids match PARTNER_SETUP_STEP_IDS in
--- @lobbystack/domain.
+-- @callcenter/domain.
 --
 -- A constant default adds the column without rewriting the table.
 ALTER TABLE public.partners
@@ -12,4 +12,4 @@ ALTER TABLE public.partners
 
 -- Owners and admins skip steps under 0131's partners_admin_update policy,
 -- as they change the partner's other settings. Members only read them.
-GRANT UPDATE (setup_guide_skipped_steps) ON public.partners TO lobbystack_app;
+GRANT UPDATE (setup_guide_skipped_steps) ON public.partners TO callcenter_app;

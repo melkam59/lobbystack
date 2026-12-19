@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 
-import { businesses, createDatabaseClient } from "@lobbystack/db";
+import { businesses, createDatabaseClient } from "@callcenter/db";
 
 function printUsage(): void {
   console.log("Usage: pnpm dev:onboarding:website <businessId>");
@@ -20,7 +20,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const migrator = createDatabaseClient("lobbystack_migrator");
+  const migrator = createDatabaseClient("callcenter_migrator");
   try {
     const [business] = await migrator.db.update(businesses)
       .set({ onboardingStage: "website", updatedAt: new Date() })

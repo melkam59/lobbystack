@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { and, eq, isNotNull, sql } from "drizzle-orm";
 
-import { conversationSessions, operatorNotificationDeliveries } from "@lobbystack/db";
-import { finishLiveCall, markLiveCallMediaStarted, saveLiveCallTurn, startLivePhoneCall } from "@lobbystack/domain";
+import { conversationSessions, operatorNotificationDeliveries } from "@callcenter/db";
+import { finishLiveCall, markLiveCallMediaStarted, saveLiveCallTurn, startLivePhoneCall } from "@callcenter/domain";
 
 import settings from "../../public/locales/en/settings.json" with { type: "json" };
 
@@ -39,7 +39,7 @@ async function emailHtml(id: string): Promise<string> {
 /** A customer's phone call to the business that connects, where they speak, and that ends. */
 async function customerCall(businessId: string, to: string): Promise<string> {
   return await database.db.transaction(async (tx) => {
-    await tx.execute(sql`set local session authorization lobbystack_worker`);
+    await tx.execute(sql`set local session authorization callcenter_worker`);
     const context = { db: tx as unknown as Migrator["db"] };
     const call = await startLivePhoneCall(context, { businessId, sessionId: `rtc_${randomUUID()}`, from: randomE164(), to });
     await markLiveCallMediaStarted(context, { businessId, callId: call.callId });

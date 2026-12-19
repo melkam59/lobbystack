@@ -4,7 +4,7 @@ seoTitle: "OpenAI glasovi i ChatGPT glasovi: cela lista, dec. 2026"
 description: "OpenAI glasovi u decembru 2026: 29 glasova za GPT-Live, od toga 5 na španskom, 10 za Realtime, 13 za tekst u govor, i 9 glasova iz ChatGPT-a plus 15 za Live."
 pubDate: 2026-10-16T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/openai-voices-hero.webp"
@@ -134,7 +134,7 @@ Birajte slušanjem, sa sopstvenim tekstom. Nekoliko korisnih provera:
 - **Testirajte telefonom.** Zvuk poziva je tanji od zvučnika na laptopu, pa glas ocenite u pravom pozivu.
 - **Računajte na jedan glas po pozivu.** GPT-Live zaključava glas za sesiju; ne menja se usred poziva.
 
-LobbyStack, naš AI recepcioner, vodi svaki poziv na `gpt-live-1.1` modelu. Glas recepcionera birate među 22 GPT-Live glasa na stranici **Ime, pozdrav i glas** u panelu, a podrazumevani glas je `marin`. Kod je [otvoren, pod MIT licencom](/sr/solutions/open-source-ai-receptionist/), a instalacija na Vašem serveru ima isti izbor glasa.
+Digital Construct, naš AI recepcioner, vodi svaki poziv na `gpt-live-1.1` modelu. Glas recepcionera birate među 22 GPT-Live glasa na stranici **Ime, pozdrav i glas** u panelu, a podrazumevani glas je `marin`. Kod je [otvoren, pod MIT licencom](/sr/solutions/open-source-ai-receptionist/), a instalacija na Vašem serveru ima isti izbor glasa.
 
 ## Pitanja o OpenAI glasovima
 
@@ -156,4 +156,4 @@ Snimci koriste jedan od glasova iz ChatGPT aplikacije, a API ne nudi ta imena. P
 
 ## Čujte GPT-Live glas u pozivu
 
-Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i razgovarajte sa LobbyStack recepcionerom na `gpt-live-1.1` modelu sa glasom `marin`. Da ga čujete kako se javlja za Vašu firmu, [napravite besplatan nalog](https://app.lobbystack.com/sr/signup): paket Free Vam daje 30 minuta razgovora mesečno bez kartice, i broj telefona besplatno 14 dana. Pogledajte [cene](/sr/pricing/) plaćenih paketa.
+Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i razgovarajte sa Digital Construct recepcionerom na `gpt-live-1.1` modelu sa glasom `marin`. Da ga čujete kako se javlja za Vašu firmu, [napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup): paket Free Vam daje 30 minuta razgovora mesečno bez kartice, i broj telefona besplatno 14 dana. Pogledajte [cene](/sr/pricing/) plaćenih paketa.

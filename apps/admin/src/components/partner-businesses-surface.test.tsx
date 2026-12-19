@@ -206,7 +206,7 @@ describe("the partner console's Businesses page", () => {
     await waitFor(() => fixture.telemetry!.expectEvent("web.partner.business_created", { partnerId: "partner", businessId: "pier", accessLevel: "activity", pathname: "/partner/partner/businesses" }));
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
     expect(post?.[0]).toBe("/api/partner/businesses");
-    // Without Stripe Connect, the business is billed outside LobbyStack.
+    // Without Stripe Connect, the business is billed outside Digital Construct Call Center.
     expect(JSON.parse(String(post?.[1]?.body))).toEqual({ partnerId: "partner", name: "Pier Clinic", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC", accessLevel: "activity", ownerEmail: "owner@pier.test", packageId: null });
     expect(screen.queryByLabelText("businesses.create.billingLabel")).toBeNull();
     expect(fixture.toast.success).toHaveBeenCalledWith("businesses.create.created");
@@ -416,7 +416,7 @@ describe("the partner console's Businesses page", () => {
     fixture.packages = { stripe: { configured: true }, packages: [] };
     const capped = { enabled: true, currency: "CAD", voiceMinuteRateMinor: 25, chatRateMinor: 5, capMinor: null };
     const fetchMock = renderAs("owner", (_url, init) => init?.method === "PUT"
-      ? Response.json({ error: "This business is billed outside LobbyStack.", code: "billed_outside" }, { status: 409 })
+      ? Response.json({ error: "This business is billed outside Digital Construct Call Center.", code: "billed_outside" }, { status: 409 })
       : Response.json({ businesses: [{ ...harbor, billing: { kind: "package", packageId: "front-desk", packageName: "Front desk", status: "active", overage: capped } }] }));
     expect(await screen.findByText("businesses.overage.summary.noCap")).toBeTruthy();
     await userEvent.click(screen.getByRole("button", { name: "businesses.overage.changeFor" }));

@@ -4,7 +4,7 @@ seoTitle: "Best HVAC answering services 2026: prices compared"
 description: "Compare live and AI HVAC answering services on price, setup fees, on-call dispatch and ServiceTitan, Housecall Pro or Jobber sync. Prices checked October 2026."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/best-hvac-answering-services-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-hvac-answering-services"
 
 The best HVAC answering services in October 2026 split by who answers. A Message Center, AnswerForce and PATLive use live agents, dispatch on-call techs and name ServiceTitan, Housecall Pro and Jobber. Among these live services, MAP Communications and Specialty Answering Service charge the least per extra minute. Jobber and Housecall Pro shops can add their software's AI receptionist.
 
-LobbyStack publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out.
+Digital Construct publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out.
 
 **Prices checked October 9, 2026.** We read every price on the vendor's own site that day, in US dollars before tax. Outside HVAC, see the [best answering services for small businesses](/blog/best-answering-service-for-small-business/).
 
@@ -30,7 +30,7 @@ Pick by who should answer a 2 a.m. no-heat call and where your jobs get booked. 
 - **Jobber Receptionist, best for Jobber shops:** a $29 add-on with 30 conversations a month.
 - **Smith.ai, best AI with live receptionists behind it:** 25 free AI calls a month, plus setup guides for ServiceTitan, Housecall Pro and Jobber.
 - **Sameday AI, best for ServiceTitan shops with a budget:** a certified ServiceTitan app from $449 a month.
-- **LobbyStack (ours), best for shops on Google Calendar, Cal.com or Calendly with callers in many languages:** $30 a month for 150 minutes with no setup fee, and calls answered in the caller's language across 70+ languages.
+- **Digital Construct (ours), best for shops on Google Calendar, Cal.com or Calendly with callers in many languages:** $30 a month for 150 minutes with no setup fee, and calls answered in the caller's language across 70+ languages.
 
 ## How do these HVAC answering services compare?
 
@@ -54,7 +54,7 @@ The table covers seven live services and seven AI or hybrid ones. They bill per 
 | [Sameday AI](https://sameday.ai/pricing) | AI for home services | From $449/mo for 500 min | Not stated | Not stated | From $449 | From $449 |
 | [Goodcall](https://www.goodcall.com/pricing) | AI | $79/mo for 100 unique callers | Per unique caller | Not stated | $79 | $79 |
 | [Rosie](https://heyrosie.com/pricing) | AI | $49/mo for 250 min | 60 seconds, rounded up | Not listed | $49, or $149 with booking and transfers | $149 |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $30 | $60 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $30 | $60 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -92,7 +92,7 @@ Nexa sells 100, 300 and 500-minute plans and quotes prices on request ([plans pa
 
 ## Is there an AI answering service for HVAC technicians?
 
-Yes. Jobber and Housecall Pro sell AI receptionists inside their own software. Sameday AI and Avoca connect to ServiceTitan as certified apps. Smith.ai puts live receptionists behind its AI. Goodcall, Rosie and LobbyStack book into a calendar and transfer urgent calls to people you name, Rosie from its $149 plan.
+Yes. Jobber and Housecall Pro sell AI receptionists inside their own software. Sameday AI and Avoca connect to ServiceTitan as certified apps. Smith.ai puts live receptionists behind its AI. Goodcall, Rosie and Digital Construct book into a calendar and transfer urgent calls to people you name, Rosie from its $149 plan.
 
 Vendors sell these as an AI receptionist, an HVAC virtual receptionist or an AI CSR. [Avoca](https://www.avoca.ai/) quotes prices on request and aims at larger shops. It routes emergencies 24/7 and can hand calls to Avoca's human CSR team.
 
@@ -120,9 +120,9 @@ Goodcall bills per unique caller and doesn't meter minutes: $79 a month covers 1
 
 Rosie's $49 plan books only by texted link and has no transfers. The $149 plan adds calendar booking and live transfers, and the $299 plan adds waterfall transfers that try several numbers ([pricing page](https://heyrosie.com/pricing)). Going over moves you up a plan. Rosie speaks English and Spanish, and its [HVAC page](https://heyrosie.com/industries/hvac) says she "can't dispatch technicians directly". See [how Rosie's plans compare](/blog/rosie-ai-alternative/).
 
-### LobbyStack (ours): best for shops on Google Calendar, Cal.com or Calendly with callers in many languages
+### Digital Construct (ours): best for shops on Google Calendar, Cal.com or Calendly with callers in many languages
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds, and calls under 10 seconds or calls it ends as spam don't count. Starter answers up to 10 calls at once, Pro has no limit, and simultaneous calls share the same minutes.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds, and calls under 10 seconds or calls it ends as spam don't count. Starter answers up to 10 calls at once, Pro has no limit, and simultaneous calls share the same minutes.
 
 The receptionist speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. Your plain-language rules decide which calls are urgent, and it can transfer them to your transfer number. If the transfer doesn't go through, it offers to take a message, and your team can get a "Live call transfer failed" alert. It books into Google Calendar, Cal.com or Calendly and, when the caller agrees, texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers.
 
@@ -150,17 +150,17 @@ Each line shows the cheapest option for 40 calls (120 minutes), then for 100 cal
 - **Rosie:** $49, or $149 with booking and transfers; $149, because 300 minutes passes the $49 plan's 250
 - **Goodcall:** $79 at both volumes
 - **Sameday AI:** from $449 at both volumes
-- **LobbyStack (ours):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (ours):** $30; $30 + 150 x $0.20 = $60
 
 ### Fees that change the bill
 
 AnswerForce charges $75 setup on Intro, and Nexa charges a setup fee it doesn't publish. A Message Center may charge for holidays, outcalls and patching. MAP adds telecom and holiday fees, SAS charges $0.10 a minute to patch calls to you, and Smith.ai's live booking costs $1.50 a call. Jobber Receptionist also needs a Jobber plan, and Rosie moves you up a plan when you pass your minutes.
 
-LobbyStack has no setup fee on any plan. On Starter and Pro, owners and admins can set a monthly overage cap, and LobbyStack sets none by default. Once spending reaches the cap, new calls get a busy signal.
+Digital Construct has no setup fee on any plan. On Starter and Pro, owners and admins can set a monthly overage cap, and Digital Construct sets none by default. Once spending reaches the cap, new calls get a busy signal.
 
 ## Can an answering service dispatch your on-call tech?
 
-Yes, if it works from your on-call schedule. A Message Center, MAP and SAS describe following one, so they can reach whoever is on call that night. Most AI services send urgent calls to one escalation number, try a short list of contacts in turn, or ring a team queue. LobbyStack sends them to your transfer number. For nights and weekends only, see [after-hours answering for contractors](/solutions/after-hours-answering-service-for-contractors/).
+Yes, if it works from your on-call schedule. A Message Center, MAP and SAS describe following one, so they can reach whoever is on call that night. Most AI services send urgent calls to one escalation number, try a short list of contacts in turn, or ring a team queue. Digital Construct sends them to your transfer number. For nights and weekends only, see [after-hours answering for contractors](/solutions/after-hours-answering-service-for-contractors/).
 
 | Service | Urgent calls | On-call schedule | Languages |
 |---|---|---|---|
@@ -177,7 +177,7 @@ Yes, if it works from your on-call schedule. A Message Center, MAP and SAS descr
 | Sameday AI | Emergency line rings every member on nights and weekends | Round-robin queues | Multilingual on Enterprise |
 | Goodcall | Routing and dispatch flows; transfers to an escalation contact, trying up to three | Not described | Not published |
 | Rosie | Transfers from $149; waterfall on $299 | Waterfall tries several numbers | English, Spanish |
-| LobbyStack (ours) | Your rules decide what's urgent; transfer to your transfer number; message and alert if the transfer fails | No schedule; you change the transfer number in settings | Speaks 70+ languages |
+| Digital Construct (ours) | Your rules decide what's urgent; transfer to your transfer number; message and alert if the transfer fails | No schedule; you change the transfer number in settings | Speaks 70+ languages |
 
 ### Services that follow an on-call schedule
 
@@ -185,11 +185,11 @@ A Message Center, MAP and SAS say on their sites that they work from your on-cal
 
 ### Services that send urgent calls to one number
 
-Jobber Receptionist, Housecall Pro CSR AI and LobbyStack send urgent calls to a contact or number you choose. That works when one phone always reaches the person on call. With LobbyStack, you change that number in the receptionist settings when the on-call tech changes. The tech gets no briefing during the transfer and can read the call summary in the dashboard afterward.
+Jobber Receptionist, Housecall Pro CSR AI and Digital Construct send urgent calls to a contact or number you choose. That works when one phone always reaches the person on call. With Digital Construct, you change that number in the receptionist settings when the on-call tech changes. The tech gets no briefing during the transfer and can read the call summary in the dashboard afterward.
 
 ## Which HVAC answering services work with ServiceTitan, Housecall Pro and Jobber?
 
-A Message Center, AnswerForce and PATLive name all three on their HVAC pages, and Smith.ai has setup guides for all three. Sameday AI and Avoca are certified ServiceTitan apps that also connect to Housecall Pro. Jobber and Housecall Pro build their own AI receptionists. LobbyStack connects to none of the three.
+A Message Center, AnswerForce and PATLive name all three on their HVAC pages, and Smith.ai has setup guides for all three. Sameday AI and Avoca are certified ServiceTitan apps that also connect to Housecall Pro. Jobber and Housecall Pro build their own AI receptionists. Digital Construct connects to none of the three.
 
 | Service | ServiceTitan | Housecall Pro | Jobber | How |
 |---|---|---|---|---|
@@ -206,9 +206,9 @@ A Message Center, AnswerForce and PATLive name all three on their HVAC pages, an
 | Ruby | Not named | Not named | Not named | Zapier |
 | Nexa | Not named | Not named | Not named | CRM integration on Nexa 500 |
 | MAP Communications, SAS | Not named | Not named | Not named | None named |
-| LobbyStack (ours) | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks; REST API; Zapier through the webhooks and API; an MCP server |
+| Digital Construct (ours) | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks; REST API; Zapier through the webhooks and API; an MCP server |
 
-If your dispatchers work in ServiceTitan and you need the job written there during the call, pick Sameday AI, Avoca, Smith.ai or a live service that names ServiceTitan, and ask each one to write a test job there before you sign. LobbyStack fits shops that book in Google Calendar, Cal.com or Calendly, or that copy bookings into their software by hand or push them there with LobbyStack's webhooks.
+If your dispatchers work in ServiceTitan and you need the job written there during the call, pick Sameday AI, Avoca, Smith.ai or a live service that names ServiceTitan, and ask each one to write a test job there before you sign. Digital Construct fits shops that book in Google Calendar, Cal.com or Calendly, or that copy bookings into their software by hand or push them there with Digital Construct's webhooks.
 
 ## Is an HVAC answering service worth it?
 
@@ -216,7 +216,7 @@ It pays off when the jobs you'd save cover the bill. Multiply the calls you miss
 
 Take an example with made-up inputs: 20 missed calls, 1 in 4 of them booking and $300 of margin per job come to $1,500. A 100-call month costs $60 to $1,160 on the services with complete prices above. Try your own numbers in the [missed-call revenue calculator](/missed-call-revenue-calculator/).
 
-Most of a plan sized for July goes unused in April. Pay-as-you-go plans at A Message Center, SAS, MAP and PATLive keep the slow-month bill low. SAS and PATLive let you change plans for the next month, and LobbyStack lets you upgrade or downgrade from billing settings.
+Most of a plan sized for July goes unused in April. Pay-as-you-go plans at A Message Center, SAS, MAP and PATLive keep the slow-month bill low. SAS and PATLive let you change plans for the next month, and Digital Construct lets you upgrade or downgrade from billing settings.
 
 ## How do you choose an HVAC answering service?
 
@@ -226,37 +226,37 @@ Pull last July's and last April's call counts and average call length from your 
 
 ### 2. Place three test calls before you sign
 
-Call each finalist three times: a 2 a.m. no-heat call with a baby in the house, a tune-up booking, and a Spanish-speaking caller. Check who answered, what the summary said, and whether the on-call tech got the call. Trials: PATLive 14 days, SAS 14 days or 200 minutes, MAP and Housecall Pro free trials, Rosie 7 days, Smith.ai's AI Free plan, and LobbyStack Free, with 30 minutes a month and a phone number free for 14 days.
+Call each finalist three times: a 2 a.m. no-heat call with a baby in the house, a tune-up booking, and a Spanish-speaking caller. Check who answered, what the summary said, and whether the on-call tech got the call. Trials: PATLive 14 days, SAS 14 days or 200 minutes, MAP and Housecall Pro free trials, Rosie 7 days, Smith.ai's AI Free plan, and Digital Construct Free, with 30 minutes a month and a phone number free for 14 days.
 
 ### 3. Read the terms for billing and fees
 
-A 20-second wrong number bills as a full minute at MAP, PATLive, Ruby and Rosie, and at AnswerForce after its first 30 short calls each cycle. SAS bills it by the second, and LobbyStack counts 20 seconds. Then check holiday, telecom and setup fees, and notice periods: MAP wants written notice a month before your next invoice.
+A 20-second wrong number bills as a full minute at MAP, PATLive, Ruby and Rosie, and at AnswerForce after its first 30 short calls each cycle. SAS bills it by the second, and Digital Construct counts 20 seconds. Then check holiday, telecom and setup fees, and notice periods: MAP wants written notice a month before your next invoice.
 
 ### 4. Keep your number with call forwarding
 
-Forward your existing number from your carrier for overflow, after-hours or every call, so the number on your trucks stays the same. Jobber Receptionist needs a Jobber phone number. With LobbyStack, your carrier's forwarding rule decides which calls it answers, and you can ask the team to port your number instead.
+Forward your existing number from your carrier for overflow, after-hours or every call, so the number on your trucks stays the same. Jobber Receptionist needs a Jobber phone number. With Digital Construct, your carrier's forwarding rule decides which calls it answers, and you can ask the team to port your number instead.
 
 ## HVAC answering service FAQ
 
 ### Is there a free HVAC answering service?
 
-No live service in this list is free; trials come closest. Smith.ai's AI Free plan covers 25 real calls a month. LobbyStack Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer your business line for two weeks if you forward it.
+No live service in this list is free; trials come closest. Smith.ai's AI Free plan covers 25 real calls a month. Digital Construct Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer your business line for two weeks if you forward it.
 
 ### Can I use an HVAC answering service only after hours?
 
-Yes. Set your carrier to forward calls when you close. PATLive, Ruby and Smith.ai say they charge the same rate after hours. LobbyStack answers whatever your carrier forwards, so your forwarding rule sets its hours.
+Yes. Set your carrier to forward calls when you close. PATLive, Ruby and Smith.ai say they charge the same rate after hours. Digital Construct answers whatever your carrier forwards, so your forwarding rule sets its hours.
 
 ### Can an HVAC answering service answer in Spanish?
 
-Yes. AnswerForce, PATLive, MAP, Ruby, Nexa, Rosie and Smith.ai's AI plans list English and Spanish, and Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. SAS offers Spanish but quotes two prices for it. LobbyStack speaks 70+ languages, Spanish included.
+Yes. AnswerForce, PATLive, MAP, Ruby, Nexa, Rosie and Smith.ai's AI plans list English and Spanish, and Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. SAS offers Spanish but quotes two prices for it. Digital Construct speaks 70+ languages, Spanish included.
 
 ### What happens if the on-call tech doesn't pick up?
 
-Goodcall can try up to three escalation contacts, Rosie's $299 plan tries several numbers, Sameday AI's emergency line rings every member, and MAP's agents work from the roster you supply. LobbyStack's receptionist leaves the call once the tech's phone starts ringing. If the tech doesn't pick up, the caller reaches that phone's voicemail, if it has one. If the transfer doesn't go through, LobbyStack tells the caller, offers to take a message and can send your team a "Live call transfer failed" alert. We didn't find an answer on the other vendors' pages, so ask during the trial.
+Goodcall can try up to three escalation contacts, Rosie's $299 plan tries several numbers, Sameday AI's emergency line rings every member, and MAP's agents work from the roster you supply. Digital Construct's receptionist leaves the call once the tech's phone starts ringing. If the tech doesn't pick up, the caller reaches that phone's voicemail, if it has one. If the transfer doesn't go through, Digital Construct tells the caller, offers to take a message and can send your team a "Live call transfer failed" alert. We didn't find an answer on the other vendors' pages, so ask during the trial.
 
 ## How we checked these services
 
-Updated October 9, 2026. We read each price, billing unit and setup fee on the vendor's own pricing page, help center or terms that day. We mark quote-only services price on request, and we compare different billing units only at the call pattern above. We checked Ruby's overage rates in its help center on October 10, 2026. LobbyStack's figures come from its [pricing page](/pricing/). Some older lists quote prices that have since changed; Ruby's 50-minute plan costs $250 today. Our next price check is January 2027.
+Updated October 9, 2026. We read each price, billing unit and setup fee on the vendor's own pricing page, help center or terms that day. We mark quote-only services price on request, and we compare different billing units only at the call pattern above. We checked Ruby's overage rates in its help center on October 10, 2026. Digital Construct's figures come from its [pricing page](/pricing/). Some older lists quote prices that have since changed; Ruby's 50-minute plan costs $250 today. Our next price check is January 2027.
 
 Sources, all read October 9, 2026:
 
@@ -280,6 +280,6 @@ Sources, all read October 9, 2026:
 - **People on every call and an on-call roster:** A Message Center, MAP Communications or Specialty Answering Service.
 - **ServiceTitan, with the job written there:** AnswerForce or PATLive for live agents, Sameday AI or Smith.ai for AI.
 - **Jobber or Housecall Pro:** try the built-in receptionist first.
-- **Booking into Google Calendar, Cal.com or Calendly, overflow and after-hours calls for $30 to $100 a month, and callers in other languages:** LobbyStack.
+- **Booking into Google Calendar, Cal.com or Calendly, overflow and after-hours calls for $30 to $100 a month, and callers in other languages:** Digital Construct.
 
-Want to hear LobbyStack take a no-heat call before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Paid plans have no setup fee, and you can cancel from billing settings with no cancellation fees. Then see how urgent calls, bookings and transfers work on the [AI receptionist for HVAC companies](/solutions/ai-receptionist-for-hvac/) page.
+Want to hear Digital Construct take a no-heat call before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Paid plans have no setup fee, and you can cancel from billing settings with no cancellation fees. Then see how urgent calls, bookings and transfers work on the [AI receptionist for HVAC companies](/solutions/ai-receptionist-for-hvac/) page.

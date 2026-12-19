@@ -1,4 +1,4 @@
-import type { HoursWindow } from "@lobbystack/shared";
+import type { HoursWindow } from "@callcenter/shared";
 
 import { normalizePhoneNumber } from "./phone";
 

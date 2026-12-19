@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), create: vi.fn(), limit: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/fixed-window-limit", () => ({ enforceFixedWindow: fixture.limit, fixedWindowLimit: () => ({}) }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerDemos: fixture.list, createPartnerDemo: fixture.create }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerDemos: fixture.list, createPartnerDemo: fixture.create }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET, POST } from "./route";
@@ -56,7 +56,7 @@ it("passes the domain's refusals through, such as a partner without a domain", a
 });
 
 it("acts only on the partner of the host the request came from", async () => {
-  const response = await call(GET, "GET", undefined, { "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-lobbystack-brand-origin": "https://acme.portal.example.test" });
+  const response = await call(GET, "GET", undefined, { "x-callcenter-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-callcenter-brand-origin": "https://acme.portal.example.test" });
   expect(response.status).toBe(404);
   expect(fixture.list).not.toHaveBeenCalled();
 });

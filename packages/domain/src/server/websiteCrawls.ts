@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 
 import { and, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 
-import { businesses, knowledgeChunks, knowledgeDocuments, websiteIngestionJobs, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { normalizeRuntimeLocale, type RuntimeLocale } from "@lobbystack/shared";
+import { businesses, knowledgeChunks, knowledgeDocuments, websiteIngestionJobs, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { normalizeRuntimeLocale, type RuntimeLocale } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 import { hashContent, retryKnowledgeDocumentInTransaction, websiteHost } from "./knowledge";

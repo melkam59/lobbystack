@@ -32,4 +32,4 @@ BEGIN
   RETURN deleted;
 END $$;
 REVOKE ALL ON FUNCTION app.prune_number_trial_marks(timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.prune_number_trial_marks(timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.prune_number_trial_marks(timestamptz) TO callcenter_worker;

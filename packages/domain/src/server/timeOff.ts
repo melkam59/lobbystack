@@ -1,7 +1,7 @@
 import { and, asc, count, eq, gt, isNull, lt, ne, type SQL } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { businesses, closures, enqueueOutbox, staff, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, closures, enqueueOutbox, staff, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessAdmin } from "../authz";
 import { MAX_CLOSURES, normalizeClosures } from "../hours";

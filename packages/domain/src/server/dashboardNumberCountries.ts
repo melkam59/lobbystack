@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 
-import { businesses, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessMembership } from "../authz";
 import { numberCountries, type NumberCountry } from "./numberTrials";

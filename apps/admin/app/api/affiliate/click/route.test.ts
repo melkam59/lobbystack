@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ enforce: vi.fn(), record: vi.fn(), ip: vi.fn()
 vi.mock("@/lib/fixed-window-limit", async (original) => ({ ...await original<typeof import("@/lib/fixed-window-limit")>(), enforceFixedWindow: mocks.enforce }));
 vi.mock("@/lib/trusted-client-ip", () => ({ trustedClientIp: mocks.ip }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({}) }));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), recordAffiliateClick: mocks.record }));
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), recordAffiliateClick: mocks.record }));
 
 import { POST } from "./route";
 

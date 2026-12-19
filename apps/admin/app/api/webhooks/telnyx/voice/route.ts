@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { FORWARDED_CALL_LIMIT_SECONDS } from "@lobbystack/providers/telephony/transferPhone";
-import { telnyxUrlSecretMatches } from "@lobbystack/providers/telnyx/webhookSecurity";
-import { parseTelnyxTexmlCall } from "@lobbystack/providers/telnyx/webhooks";
+import { FORWARDED_CALL_LIMIT_SECONDS } from "@callcenter/providers/telephony/transferPhone";
+import { telnyxUrlSecretMatches } from "@callcenter/providers/telnyx/webhookSecurity";
+import { parseTelnyxTexmlCall } from "@callcenter/providers/telnyx/webhooks";
 import { fallbackForCall } from "@/lib/carrier-webhooks";
 import { readSignedTelnyxWebhook } from "@/lib/telnyx-webhook";
 

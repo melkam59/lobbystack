@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   sharedSmsSender: vi.fn(() => "+18885550100" as string | null),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.withBusinessTransaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.withBusinessTransaction }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: mocks.recordProductEventInTransaction }));
 vi.mock("./smsSender", () => ({ sharedSmsSender: mocks.sharedSmsSender }));
 

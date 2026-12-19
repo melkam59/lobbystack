@@ -4,7 +4,7 @@ seoTitle: "AI telefonski asistent na francuskom u 6 koraka"
 description: "AI telefonski asistent prima Vaše pozive, zakazuje termine i prebacuje hitne pozive. Evo kako da ga podesite na francuskom za malu firmu u Kvebeku, u 6 koraka."
 pubDate: 2026-11-03T10:00:00-05:00
 updatedDate: 2026-11-03T10:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/ai-phone-assistant-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-phone-assistant"
 
 **AI telefonski asistent** je softver koji se prirodnim glasom javlja na pozive Vaše firme. Odgovara na pitanja na osnovu Vaših podataka, zakazuje termine u Vaš kalendar, prebacuje hitne pozive osobi i šalje Vam rezime svakog poziva. Možete da ga podesite na francuskom za jedno veče i da ga testirate pre nego što ga pozove prvi klijent.
 
-*LobbyStack je napisao ovaj vodič i prodaje AI telefonskog asistenta. Koraci prate njegovu kontrolnu tablu, a ista pitanja važe i za druge alate.*
+*Digital Construct je napisao ovaj vodič i prodaje AI telefonskog asistenta. Koraci prate njegovu kontrolnu tablu, a ista pitanja važe i za druge alate.*
 
 ## Kako radi AI telefonski asistent?
 
@@ -34,17 +34,17 @@ AI telefonski asistent zna samo ono što mu date. Ako se Vaše cene promene, a n
 
 ## Kako da podesite AI telefonskog asistenta na francuskom?
 
-Šest koraka ispod prati LobbyStack. Odvojite jedno veče.
+Šest koraka ispod prati Digital Construct. Odvojite jedno veče.
 
 ### 1. Postavite francuski kao podrazumevani jezik
 
-U AI podešavanjima, **podrazumevani jezik klijenata** određuje na kom jeziku počinje svaki poziv. Izaberite francuski. Kada pozivalac zatraži engleski ili jasno govori neki drugi jezik, LobbyStack prelazi na taj jezik do kraja poziva. **Jezik tima** određuje jezik rezimea i poruka koje dobijate.
+U AI podešavanjima, **podrazumevani jezik klijenata** određuje na kom jeziku počinje svaki poziv. Izaberite francuski. Kada pozivalac zatraži engleski ili jasno govori neki drugi jezik, Digital Construct prelazi na taj jezik do kraja poziva. **Jezik tima** određuje jezik rezimea i poruka koje dobijate.
 
 U Kvebeku je ovaj izbor važan: od zakona 96 (loi 96), član 50.2 [Povelje o francuskom jeziku](https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11) obavezuje firmu koja prodaje potrošačima da poštuje njihovo pravo da budu usluženi na francuskom. Naše poređenje [usluga odgovaranja na pozive u Kvebeku](/sr/blog/phone-answering-service-quebec/) objašnjava šta taj član znači za Vašu liniju.
 
 ### 2. Dajte mu svoj sajt i dokumente
 
-Nalepite adresu svog sajta: LobbyStack čita stranice i odgovara na osnovu njih. Zatim dodajte ono što Vaš sajt ne kaže: cene, radno vreme, područje rada i pravila otkazivanja, kao tekst ili PDF. Napišite ih na francuskom, rečima Vaših klijenata.
+Nalepite adresu svog sajta: Digital Construct čita stranice i odgovara na osnovu njih. Zatim dodajte ono što Vaš sajt ne kaže: cene, radno vreme, područje rada i pravila otkazivanja, kao tekst ili PDF. Napišite ih na francuskom, rečima Vaših klijenata.
 
 ### 3. Napišite pozdrav
 
@@ -62,7 +62,7 @@ Pravilo kaže asistentu šta da radi sa jednom vrstom poziva. Na primer:
 - „Ako pozivalac traži ponudu za kupatilo, pitaj za grad i zakaži izlazak.”
 - „Za pitanje o fakturi, primi poruku za Julie.”
 
-Unesite podrazumevani broj za prebacivanje, onaj koji zvoni za hitne slučajeve. Ako se niko ne javi, LobbyStack to kaže pozivaocu i nudi da primi poruku.
+Unesite podrazumevani broj za prebacivanje, onaj koji zvoni za hitne slučajeve. Ako se niko ne javi, Digital Construct to kaže pozivaocu i nudi da primi poruku.
 
 ### 6. Testirajte ga, pa preusmerite liniju
 
@@ -70,13 +70,13 @@ Pozovite asistenta iz pregledača i odigrajte svoje najteže pozive: klijent u �
 
 ## Koliko košta AI telefonski asistent?
 
-Cene se računaju po minutu ili po pozivu. LobbyStack Starter je 3. novembra 2026. koštao US$30 mesečno za 150 minuta, zatim US$0.20 po minutu, a Pro US$100 mesečno za 500 minuta. Pozivi kraći od 10 sekundi i pozivi završeni kao neželjeni ne računaju se. Za poređenje sa drugim ponudama pogledajte naš vodič o tome [koliko košta AI recepcioner](/sr/blog/ai-receptionist-savings/).
+Cene se računaju po minutu ili po pozivu. Digital Construct Starter je 3. novembra 2026. koštao US$30 mesečno za 150 minuta, zatim US$0.20 po minutu, a Pro US$100 mesečno za 500 minuta. Pozivi kraći od 10 sekundi i pozivi završeni kao neželjeni ne računaju se. Za poređenje sa drugim ponudama pogledajte naš vodič o tome [koliko košta AI recepcioner](/sr/blog/ai-receptionist-savings/).
 
 ## Pitanja o AI telefonskim asistentima
 
 ### Da li AI telefonski asistent govori francuski?
 
-Da, ako proizvod to podržava. LobbyStack govori više od 70 jezika uz OpenAI GPT-Live, uključujući francuski. Ne obećavamo kvebečki akcenat, pa ga preslušajte sa svojim izrazima pre nego što preusmerite liniju.
+Da, ako proizvod to podržava. Digital Construct govori više od 70 jezika uz OpenAI GPT-Live, uključujući francuski. Ne obećavamo kvebečki akcenat, pa ga preslušajte sa svojim izrazima pre nego što preusmerite liniju.
 
 ### Koja je razlika između AI telefonskog asistenta i AI glasovnog agenta?
 
@@ -88,8 +88,8 @@ Da. Kod svog telefonskog operatera uključite preusmeravanje na broj asistenta. 
 
 ### Mogu li da ga isprobam besplatno?
 
-Da. Besplatni paket LobbyStacka uključuje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Tokom probe pozivi se prebacuju samo na mobilni broj koji ste potvrdili.
+Da. Besplatni paket CallCentera uključuje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Tokom probe pozivi se prebacuju samo na mobilni broj koji ste potvrdili.
 
 ## Podesite svoj još večeras
 
-Počnite od koraka 1 do 3: jezik, Vaš sajt i pozdrav. Zatim ga pozovite iz pregledača pre nego što dirate svoju liniju. [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) ili pročitajte našu stranicu o [AI recepcioneru za firme u Kvebeku](/sr/solutions/ai-receptionist-quebec/).
+Počnite od koraka 1 do 3: jezik, Vaš sajt i pozdrav. Zatim ga pozovite iz pregledača pre nego što dirate svoju liniju. [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) ili pročitajte našu stranicu o [AI recepcioneru za firme u Kvebeku](/sr/solutions/ai-receptionist-quebec/).

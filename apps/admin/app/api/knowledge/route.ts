@@ -1,9 +1,9 @@
 import { asc, eq, getTableColumns, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { knowledgeDocuments } from "@lobbystack/db";
-import { createKnowledgeDocument, websiteImportSummarySql, withWebsiteImportHealth, type WebsiteImportClock } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { knowledgeDocuments } from "@callcenter/db";
+import { createKnowledgeDocument, websiteImportSummarySql, withWebsiteImportHealth, type WebsiteImportClock } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

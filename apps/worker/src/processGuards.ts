@@ -1,4 +1,4 @@
-import { redactOtelExceptionText } from "@lobbystack/telemetry/node";
+import { redactOtelExceptionText } from "@callcenter/telemetry/node";
 
 type ProcessLike = Pick<NodeJS.Process, "on">;
 

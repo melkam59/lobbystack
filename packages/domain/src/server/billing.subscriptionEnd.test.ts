@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { DatabaseTransaction } from "@lobbystack/db";
+import type { DatabaseTransaction } from "@callcenter/db";
 
 import { scheduledSubscriptionEndInTransaction } from "./billing";
 

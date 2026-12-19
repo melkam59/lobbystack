@@ -8,9 +8,9 @@ import { z } from "zod";
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, isNotNull, sql } from "drizzle-orm";
 
-import { assertDatabaseRole, enqueueOutbox, withBusinessTransaction } from "@lobbystack/db";
-import { accounts, passkeys, sessions, users, verifications } from "@lobbystack/db";
-import { partnerFeatures, refusesReservedEmail } from "@lobbystack/shared";
+import { assertDatabaseRole, enqueueOutbox, withBusinessTransaction } from "@callcenter/db";
+import { accounts, passkeys, sessions, users, verifications } from "@callcenter/db";
+import { partnerFeatures, refusesReservedEmail } from "@callcenter/shared";
 
 import { configuredAppOrigins } from "./app-origins";
 import { isPasskeyPath, isPasskeyRegistrationPath, passkeyAllowed, passkeyRpId } from "./passkey";
@@ -186,7 +186,7 @@ export function authTrustedOrigins(request?: Request, env: Readonly<Record<strin
  */
 function resolvedOriginsOnly(): BetterAuthPlugin {
   return {
-    id: "lobbystack-resolved-origins",
+    id: "callcenter-resolved-origins",
     onRequest: async (request, ctx) => {
       ctx.trustedOrigins = authTrustedOrigins(request);
     },
@@ -203,18 +203,18 @@ function authLinkOrigin(request?: Request): string {
 }
 
 export function getAuthDatabase() {
-  return getDatabase("lobbystack_auth");
+  return getDatabase("callcenter_auth");
 }
 
 function getEmailDatabase() {
-  return getDatabase("lobbystack_app");
+  return getDatabase("callcenter_app");
 }
 
 function getAuthSecondaryStorage() {
   if (!process.env.REDIS_URL) {
     return undefined;
   }
-  const prefix = `${process.env.REDIS_PREFIX ?? "lobbystack"}:better-auth:`;
+  const prefix = `${process.env.REDIS_PREFIX ?? "callcenter"}:better-auth:`;
   const redis = async () => (await readyRedis())!;
   return {
     get: async (key: string) => await (await redis()).get(`${prefix}${key}`),
@@ -396,7 +396,7 @@ function createAuth(adapterDatabase?: Parameters<typeof drizzleAdapter>[0]) {
     },
     plugins: [resolvedOriginsOnly(), ...mcpOAuthPlugins(), passkey({
       rpID: passkeyRpId(),
-      rpName: "LobbyStack",
+      rpName: "Digital Construct Call Center",
       // Runs before the passkey is saved, so a passkey the owner wasn't told about can't exist.
       registration: { afterVerification: async ({ ctx, user }) => { await enqueuePasskeyAddedEmail(user.id, ctx.request); } },
     }), emailOTP({

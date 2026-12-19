@@ -24,7 +24,7 @@ vi.mock("@/lib/databases", async () => {
 });
 vi.mock("@/lib/error-reporting", () => ({ reportServerError: fixture.report }));
 
-const { forgetCachedBrands } = await import("@lobbystack/domain");
+const { forgetCachedBrands } = await import("@callcenter/domain");
 const { throughProxy } = await import("@/lib/proxy-pipeline.fake");
 const { GET } = await import("./route");
 
@@ -75,7 +75,7 @@ it("approves a partner's own domain only while the deployment issues partners' c
 });
 
 it("keeps answering during maintenance, and asks Caddy to try again when the database can't say", async () => {
-  vi.stubEnv("LOBBYSTACK_MAINTENANCE_MODE", "true");
+  vi.stubEnv("CALLCENTER_MAINTENANCE_MODE", "true");
   expect((await ask("app.bright.example")).status).toBe(200);
   forgetCachedBrands();
   fixture.databaseDown = true;

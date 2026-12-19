@@ -40,7 +40,7 @@ export const afterHoursRouting: Pick<TradeDetails, "noun" | "routing"> = {
   ],
 }
 
-/** What LobbyStack did on a call, drawn as a tile next to the call. */
+/** What Digital Construct did on a call, drawn as a tile next to the call. */
 export type CallOutcome = {
   kind: "booked" | "moved" | "answered" | "ended" | "transferred" | "message"
   title?: string
@@ -51,7 +51,7 @@ export type CallOutcome = {
   /** A moved appointment's old and new times. */
   from?: string
   to?: string
-  /** An answered question, and LobbyStack's reply. */
+  /** An answered question, and Digital Construct's reply. */
   question?: string
   answer?: string
 }
@@ -60,9 +60,9 @@ export type TimelineCall = {
   at: string
   reason: string
   action: CallAction
-  // The tile shows what LobbyStack did, and the summary says it in words.
+  // The tile shows what Digital Construct did, and the summary says it in words.
   outcome: CallOutcome
-  /** What LobbyStack did on the call, as a sentence under the tile. */
+  /** What Digital Construct did on the call, as a sentence under the tile. */
   summary: string
   imageAlt: string
 }
@@ -82,7 +82,7 @@ export const nightCalls: TimelineCall[] = [
     action: "Answers",
     outcome: { kind: "answered", question: "Do you come to Brookline?", answer: "Yes, Brookline is in our service area." },
     summary: "Answered from the service area the owner entered: Brookline is covered.",
-    imageAlt: "A caller asks if the business comes to Brookline, and LobbyStack replies that it does",
+    imageAlt: "A caller asks if the business comes to Brookline, and Digital Construct replies that it does",
   },
   {
     at: "10:40 p.m.",
@@ -165,17 +165,17 @@ export const afterHoursIndustries = [
 export const coverageModes = [
   {
     title: "After hours",
-    body: "Your team answers while you're open, and LobbyStack takes over when you close.",
+    body: "Your team answers while you're open, and Digital Construct takes over when you close.",
     setting: "Turn on call forwarding when you close",
   },
   {
     title: "Overflow",
-    body: "Your phone rings first. LobbyStack picks up only the calls your team misses.",
+    body: "Your phone rings first. Digital Construct picks up only the calls your team misses.",
     setting: "Forward calls when busy or unanswered",
   },
   {
     title: "Every call",
-    body: "LobbyStack answers first and sends your team the calls that need a person.",
+    body: "Digital Construct answers first and sends your team the calls that need a person.",
     setting: "Forward all calls",
   },
 ]
@@ -195,7 +195,7 @@ export const dentalCalls: TimelineCall[] = [
     action: "Answers",
     outcome: { kind: "answered", question: "Is my insurance accepted?", answer: "Yes, your plan is in network." },
     summary: "Answered from the list of accepted plans the practice entered.",
-    imageAlt: "A patient asks about insurance, and LobbyStack replies that the plan is in network",
+    imageAlt: "A patient asks about insurance, and Digital Construct replies that the plan is in network",
   },
   {
     at: "12:20 p.m.",

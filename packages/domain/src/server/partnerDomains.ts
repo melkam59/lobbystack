@@ -1,7 +1,7 @@
 import { and, asc, eq, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
 
-import { enqueueOutbox, partnerDomains, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { CustomHostnameProvider, TxtLookup } from "@lobbystack/providers";
+import { enqueueOutbox, partnerDomains, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { CustomHostnameProvider, TxtLookup } from "@callcenter/providers";
 import {
   currentPartnerSubdomain,
   customDomainOrigin,
@@ -13,7 +13,7 @@ import {
   type CustomDomainDnsRecord,
   type CustomDomainStatus,
   type PartnerRole,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import { announceBrandChange } from "./brands";

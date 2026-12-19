@@ -1,4 +1,4 @@
-import { canTextNumber, isWrittenChannel, normalizeAppointmentChangePolicy, normalizeBookingMode, type BookingMode, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { canTextNumber, isWrittenChannel, normalizeAppointmentChangePolicy, normalizeBookingMode, type BookingMode, type BusinessContextSnapshot } from "@callcenter/shared";
 
 import type { AgentChannel, AgentToolContext } from "./tools";
 

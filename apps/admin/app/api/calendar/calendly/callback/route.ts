@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { connectCalendar, switchWorkspace } from "@lobbystack/domain";
-import { SecretBox } from "@lobbystack/providers";
-import { assertCertificationRecipient } from "@lobbystack/shared";
+import { connectCalendar, switchWorkspace } from "@callcenter/domain";
+import { SecretBox } from "@callcenter/providers";
+import { assertCertificationRecipient } from "@callcenter/shared";
 import { asApiResponse, jsonError, requireApiSession } from "@/lib/api-helpers";
 import { calendlyCalendarProvider } from "@/lib/calendar-providers";
 import { createDomainContext } from "@/lib/domain-context";

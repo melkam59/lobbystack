@@ -1,7 +1,7 @@
-import { demoSnapshot, type AppointmentChangeVerificationMode, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, type AppointmentChangeVerificationMode, type BusinessContextSnapshot } from "@callcenter/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@lobbystack/domain", async () => ({
+vi.mock("@callcenter/domain", async () => ({
   countKnowledgeTokens: (await import("../../domain/src/knowledgeRanking")).countKnowledgeTokens,
   KNOWLEDGE_SEARCH_TOKEN_BUDGET: 3000,
   knowledgeQueryTerms: (await import("../../domain/src/knowledgeRanking")).knowledgeQueryTerms,
@@ -11,7 +11,7 @@ vi.mock("@lobbystack/domain", async () => ({
   issueAppointmentChangeOtp: vi.fn(),
 }));
 
-import { verifyCallerChangePasscode, verifyCallerForChange } from "@lobbystack/domain";
+import { verifyCallerChangePasscode, verifyCallerForChange } from "@callcenter/domain";
 import { agentCapabilities, type Conversation } from "./capabilities";
 import { createAgentTools, type CallControl, type KeypadPasscodeCheck } from "./tools";
 

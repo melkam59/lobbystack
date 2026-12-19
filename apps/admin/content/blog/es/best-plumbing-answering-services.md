@@ -4,7 +4,7 @@ seoTitle: "Recepcionista virtual para plomeros: precios 2026"
 description: "Atención telefónica para plomeros y empresas de plomería: compare servicios con personas y con IA, con precios de diciembre de 2026, tuberías reventadas y guardias."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/best-plumbing-answering-services-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-plumbing-answering-services"
 
 Un servicio de **atención telefónica para plomeros** contesta sus llamadas, separa las tuberías reventadas y los regresos de aguas negras de los trabajos de rutina, y hace llegar las urgencias al plomero de guardia. Al 7 de diciembre de 2026, los servicios con personas cuestan de $127 a $497 al mes por 40 llamadas de tres minutos, y una **recepcionista virtual** con IA de $30 a $149. A Message Center, MAP Communications y Specialty Answering Service ponen agentes en vivo y siguen su calendario de guardias. Si los trabajos deben quedar en ServiceTitan, Housecall Pro o Jobber, vea AnswerForce, PATLive, Smith.ai o la recepcionista con IA de su propio software.
 
-LobbyStack publica esta lista y vende una recepcionista con IA. Por eso la encontrará en la sección de IA, con sus límites a la vista. No se conecta a ningún software de gestión de servicios de campo.
+Digital Construct publica esta lista y vende una recepcionista con IA. Por eso la encontrará en la sección de IA, con sus límites a la vista. No se conecta a ningún software de gestión de servicios de campo.
 
 **Precios revisados el 7 de diciembre de 2026.** Ese día leímos cada precio en la página de precios del propio proveedor, en dólares estadounidenses y sin impuestos. La página de plomería de cada uno la leímos el 10 de octubre de 2026. Para otros oficios, vea los [mejores servicios para contratistas](/es/blog/best-answering-services-for-contractors/) o los [servicios para climatización](/es/blog/best-hvac-answering-services/).
 
@@ -31,7 +31,7 @@ Elija según quién debe contestar cuando el agua atraviesa un techo y en qué s
 - **Smith.ai, la mejor IA con recepcionistas en vivo detrás:** $50 al mes por 25 llamadas de IA, y las tuberías reventadas e inundaciones pasan a recepcionistas humanos.
 - **Jobber Receptionist y Housecall Pro CSR AI, los mejores para empresas que ya usan ese software:** Jobber cobra $99 al mes por 100 conversaciones, y Housecall Pro no publica su precio.
 - **Goodcall, el mejor para clientes que vuelven a llamar:** $79 al mes por 100 personas distintas que llaman, y enrutamiento por palabras clave como "burst pipe" (tubería reventada) y "sewer backup" (regreso de aguas negras).
-- **LobbyStack (nuestro), el mejor para empresas que reservan en Google Calendar, Cal.com o Calendly y reciben llamadas en muchos idiomas:** $30 al mes por 150 minutos, sin tarifa de configuración, y llamadas contestadas en el idioma de quien llama, en más de 70 idiomas.
+- **Digital Construct (nuestro), el mejor para empresas que reservan en Google Calendar, Cal.com o Calendly y reciben llamadas en muchos idiomas:** $30 al mes por 150 minutos, sin tarifa de configuración, y llamadas contestadas en el idioma de quien llama, en más de 70 idiomas.
 
 ## ¿Cómo se comparan estos servicios para plomeros?
 
@@ -55,7 +55,7 @@ La tabla cubre siete servicios con personas y ocho de IA o híbridos. Cobran por
 | [Avoca](https://www.avoca.ai/industries/plumbing) | IA, con un equipo humano | Precio a consultar | No publicada | No publicada | Precio a consultar | Precio a consultar |
 | [Goodcall](https://www.goodcall.com/pricing) | IA | $79/mes por 100 personas distintas | Por persona distinta | No indicada | $79 | $79 |
 | [Rosie](https://heyrosie.com/pricing) | IA | $49/mes por 250 min | 60 segundos, redondeado hacia arriba | No publicada | $49, o $149 con reservas y transferencias | $149 |
-| [LobbyStack](/es/pricing/) (nuestro) | IA | $30/mes por 150 min | Por segundo | Ninguna en ningún plan | $30 | $60 |
+| [Digital Construct](/es/pricing/) (nuestro) | IA | $30/mes por 150 min | Por segundo | Ninguna en ningún plan | $30 | $60 |
 
 La sección de costos, más abajo, muestra el plan y la cuenta detrás de cada celda.
 
@@ -99,7 +99,7 @@ Los planes de Ruby solo cambian en minutos, de $255 por 50 a $1,770 por 500 ([p�
 
 ## ¿Existe una recepcionista virtual con IA para plomeros?
 
-Sí. Jobber y Housecall Pro venden recepcionistas con IA dentro de su propio software. Sameday AI y Avoca crean IA para servicios del hogar que se conecta a ServiceTitan. Smith.ai pasa las urgencias de su IA a recepcionistas en vivo. Goodcall, Rosie y LobbyStack reservan en un calendario y transfieren las llamadas urgentes a las personas que usted elija, Rosie solo desde su plan de $149.
+Sí. Jobber y Housecall Pro venden recepcionistas con IA dentro de su propio software. Sameday AI y Avoca crean IA para servicios del hogar que se conecta a ServiceTitan. Smith.ai pasa las urgencias de su IA a recepcionistas en vivo. Goodcall, Rosie y Digital Construct reservan en un calendario y transfieren las llamadas urgentes a las personas que usted elija, Rosie solo desde su plan de $149.
 
 ### Smith.ai: la mejor IA con recepcionistas en vivo detrás
 
@@ -133,9 +133,9 @@ La página de plomería menciona "ServiceTitan-compatible workflows". Las pregun
 
 El plan de $49 de Rosie solo agenda con un enlace por mensaje de texto y no tiene transferencias. El plan de $149 agrega reservas en el calendario y transferencias en vivo, y el de $299 agrega transferencias en cascada que prueban varios números ([página de precios](https://heyrosie.com/pricing)). Si se pasa de sus minutos, Rosie lo sube de plan. Rosie habla inglés y español. Su [página de plomería](https://heyrosie.com/industries/plumbing) dice que Rosie "can't dispatch plumbers directly" (no puede enviar plomeros por su cuenta), pero puede decir a quien llama si hay servicio de urgencias, dar instrucciones fuera de horario y avisarle a usted.
 
-### LobbyStack (nuestro): el mejor para empresas que reservan en Google Calendar, Cal.com o Calendly y reciben llamadas en muchos idiomas
+### Digital Construct (nuestro): el mejor para empresas que reservan en Google Calendar, Cal.com o Calendly y reciben llamadas en muchos idiomas
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos, y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, y luego $0.18. Con pago anual cuestan $24 y $80 al mes, y ningún plan tiene tarifa de configuración. LobbyStack mide el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos. Starter contesta hasta 10 llamadas a la vez y Pro no tiene límite; las llamadas simultáneas comparten los mismos minutos.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos, y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, y luego $0.18. Con pago anual cuestan $24 y $80 al mes, y ningún plan tiene tarifa de configuración. Digital Construct mide el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos. Starter contesta hasta 10 llamadas a la vez y Pro no tiene límite; las llamadas simultáneas comparten los mismos minutos.
 
 La recepcionista habla más de 70 idiomas con OpenAI GPT-Live, entre ellos español y serbio. Usted le indica qué llamadas son urgentes, como agua que no se puede detener o aguas negras que salen por una coladera, y ella las transfiere a su número de transferencia. Si la transferencia no se completa, se lo dice a quien llama, ofrece tomar un mensaje y su equipo puede recibir una alerta "Live call transfer failed". Reserva en Google Calendar, Cal.com o Calendly y, si quien llama acepta, envía por mensaje de texto una confirmación y un recordatorio 24 horas antes a números de Estados Unidos, Canadá y Puerto Rico. Cada llamada deja un resumen, una transcripción y una grabación en el panel, y usted recibe un correo electrónico cuando la recepcionista toma un mensaje.
 
@@ -162,17 +162,17 @@ Cada línea muestra la opción más barata para 40 llamadas (120 minutos) y lueg
 - **Rosie:** $49, o $149 con reservas y transferencias; $149, porque 300 minutos superan los 250 del plan de $49
 - **Goodcall:** $79 en ambos volúmenes
 - **Sameday AI:** desde $449 en ambos volúmenes
-- **LobbyStack (nuestro):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (nuestro):** $30; $30 + 150 x $0.20 = $60
 
 ### Cargos que cambian la factura
 
 A Message Center puede cobrar días festivos, llamadas salientes y conexiones. MAP agrega cargos de telecomunicaciones y de días festivos, SAS cobra $0.10 por minuto para conectarle una llamada, y agendar con personas en Smith.ai cuesta $1.50 por llamada. Jobber Receptionist además requiere un plan de Jobber, y Rosie lo sube de plan cuando se pasa de sus minutos.
 
-LobbyStack no tiene tarifa de configuración en ningún plan. En Starter y Pro, los dueños pueden fijar un tope mensual de gasto en excedentes, y LobbyStack no fija ninguno por defecto. Cuando el gasto llega al tope, las llamadas nuevas reciben tono de ocupado.
+Digital Construct no tiene tarifa de configuración en ningún plan. En Starter y Pro, los dueños pueden fijar un tope mensual de gasto en excedentes, y Digital Construct no fija ninguno por defecto. Cuando el gasto llega al tope, las llamadas nuevas reciben tono de ocupado.
 
 ## ¿Quién atiende una tubería reventada o un regreso de aguas negras a las 2 a. m.?
 
-Un servicio que sigue su calendario de guardias puede localizar a quien esté de guardia esa noche. A Message Center, MAP y SAS dicen hacerlo. La mayoría de los servicios de IA envían las llamadas urgentes a un solo número de escalamiento, prueban una lista corta de contactos por turno o hacen sonar una cola del equipo. LobbyStack las envía a su número de transferencia.
+Un servicio que sigue su calendario de guardias puede localizar a quien esté de guardia esa noche. A Message Center, MAP y SAS dicen hacerlo. La mayoría de los servicios de IA envían las llamadas urgentes a un solo número de escalamiento, prueban una lista corta de contactos por turno o hacen sonar una cola del equipo. Digital Construct las envía a su número de transferencia.
 
 | Servicio | Qué dicen sus páginas sobre urgencias | Calendario de guardias | Idiomas |
 |---|---|---|---|
@@ -189,7 +189,7 @@ Un servicio que sigue su calendario de guardias puede localizar a quien esté de
 | Avoca | Un registro de ejemplo muestra una tubería reventada y un regreso de aguas negras "Routed to Tech" | No descrito | No indicado |
 | Goodcall | Dirige con "burst pipe, flooding, and sewer backup"; prueba hasta tres contactos | No descrito | No publicado |
 | Rosie | No puede enviar plomeros; da instrucciones fuera de horario y le avisa | Transferencias en cascada en $299 | Inglés, español |
-| LobbyStack (nuestro) | Usted fija qué llamadas son urgentes; transferencia a su número de transferencia; mensaje y alerta si la transferencia falla | Sin calendario; usted cambia el número de transferencia en la configuración | Habla más de 70 idiomas |
+| Digital Construct (nuestro) | Usted fija qué llamadas son urgentes; transferencia a su número de transferencia; mensaje y alerta si la transferencia falla | Sin calendario; usted cambia el número de transferencia en la configuración | Habla más de 70 idiomas |
 
 ### Servicios que siguen un calendario de guardias
 
@@ -197,11 +197,11 @@ A Message Center, MAP y SAS dicen trabajar con su calendario de guardias. Durant
 
 ### Servicios que mandan las llamadas urgentes a un solo número
 
-Jobber Receptionist, Housecall Pro CSR AI y LobbyStack mandan las llamadas urgentes a un contacto o número que usted elige. Funciona cuando un mismo teléfono siempre llega al plomero de guardia. Con LobbyStack, usted cambia ese número en la configuración cuando cambia el plomero de guardia. El plomero no recibe ningún resumen durante la transferencia y puede leer el resumen de la llamada en el panel después.
+Jobber Receptionist, Housecall Pro CSR AI y Digital Construct mandan las llamadas urgentes a un contacto o número que usted elige. Funciona cuando un mismo teléfono siempre llega al plomero de guardia. Con Digital Construct, usted cambia ese número en la configuración cuando cambia el plomero de guardia. El plomero no recibe ningún resumen durante la transferencia y puede leer el resumen de la llamada en el panel después.
 
 ## ¿Qué servicios para plomeros funcionan con ServiceTitan, Housecall Pro y Jobber?
 
-A Message Center, AnswerForce y PATLive nombran los tres en sus páginas de plomería, y Smith.ai tiene guías de configuración para los tres. Sameday AI y Avoca son apps certificadas de ServiceTitan que también se conectan a Housecall Pro. Jobber y Housecall Pro crean sus propias recepcionistas con IA. LobbyStack no se conecta a ninguno de los tres.
+A Message Center, AnswerForce y PATLive nombran los tres en sus páginas de plomería, y Smith.ai tiene guías de configuración para los tres. Sameday AI y Avoca son apps certificadas de ServiceTitan que también se conectan a Housecall Pro. Jobber y Housecall Pro crean sus propias recepcionistas con IA. Digital Construct no se conecta a ninguno de los tres.
 
 | Servicio | ServiceTitan | Housecall Pro | Jobber | Cómo |
 |---|---|---|---|---|
@@ -217,9 +217,9 @@ A Message Center, AnswerForce y PATLive nombran los tres en sus páginas de plom
 | Ruby | No nombrado | No nombrado | No nombrado | "Your existing scheduling software" |
 | MAP Communications, SAS | No nombrado | No nombrado | No nombrado | Ninguno nombrado |
 | Rosie | No nombrado | No nombrado | No nombrado | Zapier en todos los planes |
-| LobbyStack (nuestro) | No | No | No | Google Calendar, Cal.com, Calendly; webhooks firmados para 6 eventos; API REST |
+| Digital Construct (nuestro) | No | No | No | Google Calendar, Cal.com, Calendly; webhooks firmados para 6 eventos; API REST |
 
-Si sus despachadores trabajan en ServiceTitan y el trabajo debe quedar ahí durante la llamada, elija Sameday AI, Avoca, Smith.ai o un servicio con personas que nombre ServiceTitan. Pida a cada uno que cree un trabajo de prueba antes de firmar. LobbyStack sirve a empresas que reservan en Google Calendar, Cal.com o Calendly, o que copian las reservas a su software a mano o las envían ahí con sus webhooks y su API.
+Si sus despachadores trabajan en ServiceTitan y el trabajo debe quedar ahí durante la llamada, elija Sameday AI, Avoca, Smith.ai o un servicio con personas que nombre ServiceTitan. Pida a cada uno que cree un trabajo de prueba antes de firmar. Digital Construct sirve a empresas que reservan en Google Calendar, Cal.com o Calendly, o que copian las reservas a su software a mano o las envían ahí con sus webhooks y su API.
 
 ## ¿Cómo elegir un servicio de atención telefónica para una empresa de plomería?
 
@@ -229,41 +229,41 @@ Saque de su factura telefónica cuántas llamadas recibe y cuánto duran en su m
 
 ### 2. Haga tres llamadas de prueba antes de firmar
 
-Llame tres veces a cada finalista: una tubería reventada a las 2 a. m. con el agua todavía corriendo, un regreso de aguas negras en un sótano y una cotización de calentador de agua. Haga una de ellas en español si sus clientes lo hablan. Revise quién contestó, qué decía el resumen y si el plomero de guardia recibió la llamada. Pruebas: PATLive 14 días, SAS 14 días o 200 minutos, Rosie 7 días, pruebas gratis en MAP y Housecall Pro, la garantía de devolución de 30 días del plan AI Basic de Smith.ai, y el plan gratis de LobbyStack, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
+Llame tres veces a cada finalista: una tubería reventada a las 2 a. m. con el agua todavía corriendo, un regreso de aguas negras en un sótano y una cotización de calentador de agua. Haga una de ellas en español si sus clientes lo hablan. Revise quién contestó, qué decía el resumen y si el plomero de guardia recibió la llamada. Pruebas: PATLive 14 días, SAS 14 días o 200 minutos, Rosie 7 días, pruebas gratis en MAP y Housecall Pro, la garantía de devolución de 30 días del plan AI Basic de Smith.ai, y el plan gratis de Digital Construct, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
 
 ### 3. Lea los términos de cobro y los cargos
 
-Un número equivocado de 20 segundos se cobra como un minuto completo en MAP, PATLive, Ruby y Rosie. SAS lo cobra por segundo, y LobbyStack cuenta 20 segundos. Después revise los cargos por días festivos, telecomunicaciones y configuración, y el aviso previo. MAP pide aviso por escrito un mes antes de su próxima factura.
+Un número equivocado de 20 segundos se cobra como un minuto completo en MAP, PATLive, Ruby y Rosie. SAS lo cobra por segundo, y Digital Construct cuenta 20 segundos. Después revise los cargos por días festivos, telecomunicaciones y configuración, y el aviso previo. MAP pide aviso por escrito un mes antes de su próxima factura.
 
 ### 4. Conserve su número con el desvío de llamadas
 
-Desvíe su número actual desde su operador para el exceso de llamadas, fuera de horario o todas las llamadas, así el número pintado en sus camionetas no cambia. Jobber Receptionist requiere desviar a un número de Jobber. Con LobbyStack, la regla de desvío de su operador decide qué llamadas contesta. Nuestra guía para [desviar las llamadas de su negocio](/es/blog/how-to-forward-business-calls/) cubre los operadores más comunes.
+Desvíe su número actual desde su operador para el exceso de llamadas, fuera de horario o todas las llamadas, así el número pintado en sus camionetas no cambia. Jobber Receptionist requiere desviar a un número de Jobber. Con Digital Construct, la regla de desvío de su operador decide qué llamadas contesta. Nuestra guía para [desviar las llamadas de su negocio](/es/blog/how-to-forward-business-calls/) cubre los operadores más comunes.
 
 ## Preguntas sobre la atención telefónica para plomeros
 
 ### ¿Existe un servicio de atención telefónica gratis para plomeros?
 
-Ningún servicio con personas de esta lista es gratis; las pruebas son lo más cercano. Los planes de IA de Smith.ai empiezan en $50 al mes por 25 llamadas y luego cobran $3.00 por llamada. El plan gratis de LobbyStack da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, así que puede contestar su línea de negocio durante dos semanas si la desvía.
+Ningún servicio con personas de esta lista es gratis; las pruebas son lo más cercano. Los planes de IA de Smith.ai empiezan en $50 al mes por 25 llamadas y luego cobran $3.00 por llamada. El plan gratis de Digital Construct da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, así que puede contestar su línea de negocio durante dos semanas si la desvía.
 
 ### ¿Puedo usar un servicio de atención telefónica solo fuera de horario?
 
-Sí. Configure su operador para desviar las llamadas cuando cierra o cuando nadie contesta. PATLive, Ruby y Smith.ai dicen cobrar la misma tarifa de noche. LobbyStack contesta lo que su operador le desvía, así que su regla de desvío fija su horario, y puede tomar todas las llamadas, solo el exceso o solo fuera de horario.
+Sí. Configure su operador para desviar las llamadas cuando cierra o cuando nadie contesta. PATLive, Ruby y Smith.ai dicen cobrar la misma tarifa de noche. Digital Construct contesta lo que su operador le desvía, así que su regla de desvío fija su horario, y puede tomar todas las llamadas, solo el exceso o solo fuera de horario.
 
 ### ¿Qué debe preguntar un servicio de atención telefónica a quien llama a un plomero?
 
-Primero la dirección y un número para devolver la llamada. Luego, si el agua sigue corriendo, si es agua limpia o aguas negras, dónde está la fuga y si cerró la llave de paso principal. Sus reglas deciden después qué es urgente. SAS, Smith.ai, Jobber Receptionist y LobbyStack le dejan fijar esas reglas.
+Primero la dirección y un número para devolver la llamada. Luego, si el agua sigue corriendo, si es agua limpia o aguas negras, dónde está la fuga y si cerró la llave de paso principal. Sus reglas deciden después qué es urgente. SAS, Smith.ai, Jobber Receptionist y Digital Construct le dejan fijar esas reglas.
 
 ### ¿Qué pasa si el plomero de guardia no contesta?
 
-Goodcall prueba hasta tres contactos, el plan de $299 de Rosie prueba varios números y los agentes de MAP siguen su calendario. LobbyStack transfiere la llamada y no se queda en la línea: si nadie contesta, la llamada cae en el buzón de voz de ese teléfono, si lo tiene. Si la transferencia no se completa, LobbyStack ofrece tomar un mensaje y puede alertar a su equipo.
+Goodcall prueba hasta tres contactos, el plan de $299 de Rosie prueba varios números y los agentes de MAP siguen su calendario. Digital Construct transfiere la llamada y no se queda en la línea: si nadie contesta, la llamada cae en el buzón de voz de ese teléfono, si lo tiene. Si la transferencia no se completa, Digital Construct ofrece tomar un mensaje y puede alertar a su equipo.
 
 ### ¿Un servicio de atención telefónica para plomeros puede contestar en español?
 
-Sí. AnswerForce, PATLive, MAP, SAS, Ruby, Rosie, A Message Center y los planes de IA de Smith.ai incluyen inglés y español, y los planes con personas de Smith.ai cobran $1.00 por llamada por una línea dedicada en español. LobbyStack habla más de 70 idiomas, español incluido.
+Sí. AnswerForce, PATLive, MAP, SAS, Ruby, Rosie, A Message Center y los planes de IA de Smith.ai incluyen inglés y español, y los planes con personas de Smith.ai cobran $1.00 por llamada por una línea dedicada en español. Digital Construct habla más de 70 idiomas, español incluido.
 
 ## Cómo revisamos estos servicios
 
-Volvimos a leer todos los precios el 7 de diciembre de 2026, y las páginas de plomería el 10 de octubre de 2026, cada vez en el sitio del propio proveedor. Los servicios sin precio publicado aparecen como "precio a consultar", y solo comparamos unidades de facturación distintas con el patrón de llamadas de arriba. Revisamos las tarifas de excedente de Ruby en su centro de ayuda el 7 de diciembre de 2026. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). Algunas listas antiguas citan precios que ya cambiaron: el plan de 50 minutos de Ruby cuesta hoy $255. Nuestra próxima revisión de precios será en marzo de 2027.
+Volvimos a leer todos los precios el 7 de diciembre de 2026, y las páginas de plomería el 10 de octubre de 2026, cada vez en el sitio del propio proveedor. Los servicios sin precio publicado aparecen como "precio a consultar", y solo comparamos unidades de facturación distintas con el patrón de llamadas de arriba. Revisamos las tarifas de excedente de Ruby en su centro de ayuda el 7 de diciembre de 2026. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). Algunas listas antiguas citan precios que ya cambiaron: el plan de 50 minutos de Ruby cuesta hoy $255. Nuestra próxima revisión de precios será en marzo de 2027.
 
 Fuentes:
 
@@ -286,6 +286,6 @@ Fuentes:
 - **Personas en cada llamada y un calendario de guardias:** A Message Center, MAP Communications o Specialty Answering Service.
 - **ServiceTitan, con el trabajo registrado ahí:** AnswerForce o PATLive con agentes en vivo, Sameday AI o Smith.ai con IA.
 - **Jobber o Housecall Pro:** pruebe primero la recepcionista incluida.
-- **Reservas en Google Calendar, Cal.com o Calendly, exceso de llamadas y llamadas fuera de horario por $30 a $100 al mes, y clientes que hablan otros idiomas:** LobbyStack.
+- **Reservas en Google Calendar, Cal.com o Calendly, exceso de llamadas y llamadas fuera de horario por $30 a $100 al mes, y clientes que hablan otros idiomas:** Digital Construct.
 
-¿Quiere oír a LobbyStack contestar una llamada por una tubería reventada antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Los planes de pago no tienen tarifa de configuración. Después vea cómo funcionan las llamadas urgentes, las reservas y las transferencias en la página de [recepcionista con IA para plomeros](/es/solutions/ai-receptionist-for-plumbers/).
+¿Quiere oír a Digital Construct contestar una llamada por una tubería reventada antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Los planes de pago no tienen tarifa de configuración. Después vea cómo funcionan las llamadas urgentes, las reservas y las transferencias en la página de [recepcionista con IA para plomeros](/es/solutions/ai-receptionist-for-plumbers/).

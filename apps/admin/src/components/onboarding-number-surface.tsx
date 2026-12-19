@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { resolveOnboardingRoute } from "@lobbystack/shared";
+import { resolveOnboardingRoute } from "@callcenter/shared";
 import { useTranslation } from "react-i18next";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { NumberCountrySelect, PhoneNumberChooser, phoneNumberChooserApi } from "./phone-number-chooser";

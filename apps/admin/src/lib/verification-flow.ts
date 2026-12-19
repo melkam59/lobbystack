@@ -2,7 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 import { partnerRequestOrigin } from "./request-brand";
 
-const cookieName = "lobbystack.verification-flow";
+const cookieName = "callcenter.verification-flow";
 const lifetimeSeconds = 600;
 
 function secret(): string {

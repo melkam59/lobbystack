@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { advanceOnboardingStage, isOnboardingStage } from "@lobbystack/domain";
+import { advanceOnboardingStage, isOnboardingStage } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

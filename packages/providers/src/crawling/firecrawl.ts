@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { primaryLanguage } from "@lobbystack/shared";
+import { primaryLanguage } from "@callcenter/shared";
 
 import { normalizedPageUrl, pageExclusionKey, pagesInLanguage, selectWebsiteCandidates, selectWebsitePages, type CandidatePage } from "./pageSelection";
 import { createPublicTextFetcher, type PublicTextFetcher } from "./publicFetch";

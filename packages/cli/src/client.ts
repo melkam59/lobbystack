@@ -1,4 +1,4 @@
-import { BUSINESS_HEADER, apiOperations, isUuid, type ApiOperation, type ApiOperationId, type ApiRequestBody, type ApiResponseBody } from "@lobbystack/shared";
+import { BUSINESS_HEADER, apiOperations, isUuid, type ApiOperation, type ApiOperationId, type ApiRequestBody, type ApiResponseBody } from "@callcenter/shared";
 
 import { ApiError, CliError, exitCodes } from "./errors";
 
@@ -24,7 +24,7 @@ export type ClientOptions = {
   /** The dashboard's origin. The API lives under /api/v1 there. */
   url: string;
   key: string;
-  /** Sent as the LobbyStack-Business header, which a platform key needs to act on a business. */
+  /** Sent as the CallCenter-Business header, which a platform key needs to act on a business. */
   business?: string | undefined;
   fetch?: typeof fetch;
   timeoutMs?: number;
@@ -57,7 +57,7 @@ export function createClient(options: ClientOptions): Client {
       for (const [name, value] of Object.entries(input.query ?? {})) {
         if (value !== undefined) url.searchParams.set(name, String(value));
       }
-      const headers: Record<string, string> = { authorization: `Bearer ${options.key}`, accept: "application/json", "user-agent": options.userAgent ?? "lobbystack-cli" };
+      const headers: Record<string, string> = { authorization: `Bearer ${options.key}`, accept: "application/json", "user-agent": options.userAgent ?? "callcenter-cli" };
       // An operation that acts on no one business ignores the header, so it isn't sent.
       if (options.business && operation.business !== "none") headers[BUSINESS_HEADER] = options.business;
       if (input.idempotencyKey) headers["idempotency-key"] = input.idempotencyKey;
@@ -75,7 +75,7 @@ export function createClient(options: ClientOptions): Client {
       }
       const json = parseJson(await response.text());
       if (!response.ok) throw toApiError(response, json);
-      if (json === undefined) throw new CliError(`${options.url} answered without JSON. Check that it's a LobbyStack dashboard's address.`, exitCodes.failed);
+      if (json === undefined) throw new CliError(`${options.url} answered without JSON. Check that it's a Digital Construct Call Center dashboard's address.`, exitCodes.failed);
       return json as ApiResponseBody<Id>;
     },
   };

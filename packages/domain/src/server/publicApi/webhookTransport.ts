@@ -2,8 +2,8 @@ import { createHmac, randomBytes } from "node:crypto";
 import http from "node:http";
 import https from "node:https";
 
-import { SecretBox } from "@lobbystack/providers/crypto/secretBox";
-import { WEBHOOK_TIMEOUT_MS } from "@lobbystack/shared";
+import { SecretBox } from "@callcenter/providers/crypto/secretBox";
+import { WEBHOOK_TIMEOUT_MS } from "@callcenter/shared";
 
 import { assertWebhookUrlAllowed, createGuardedLookup, webhookUrlPolicy, type WebhookUrlPolicy } from "./webhookNetwork";
 
@@ -30,7 +30,7 @@ export function signWebhookPayload(input: { secret: string; id: string; timestam
 export function webhookHeaders(input: { secret: string; id: string; timestamp: number; body: string }): Record<string, string> {
   return {
     "content-type": "application/json",
-    "user-agent": "LobbyStack-Webhooks/1.0",
+    "user-agent": "DigitalConstruct-Webhooks/1.0",
     "webhook-id": input.id,
     "webhook-timestamp": String(input.timestamp),
     "webhook-signature": signWebhookPayload(input),

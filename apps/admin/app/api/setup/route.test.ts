@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ guide: vi.fn(), snapshot: vi.fn() }));
-vi.mock("@lobbystack/domain", async (original) => ({
-  ...(await original<typeof import("@lobbystack/domain")>()),
+vi.mock("@callcenter/domain", async (original) => ({
+  ...(await original<typeof import("@callcenter/domain")>()),
   loadSetupGuideInTransaction: mocks.guide,
   getBusinessSnapshotForAgent: mocks.snapshot,
 }));

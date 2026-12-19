@@ -4,7 +4,7 @@ seoTitle: "Virtual secretary in Quebec: 2026 rates and options"
 description: "A virtual secretary in Quebec: what one does, the hourly rates agencies published in November 2026, and when an AI receptionist is enough for your calls."
 pubDate: 2026-11-03T09:30:00-05:00
 updatedDate: 2026-11-03T09:30:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/virtual-secretary-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "virtual-secretary-quebec"
 
 A **virtual secretary** works remotely for your business: they answer your calls, handle your email and calendar, and take on part of your admin. In Quebec, the placement agencies that publish prices asked $9.99 to $19.95 an hour in November 2026, plus recruiting fees. If all you need is someone to answer the phone, an AI receptionist costs less.
 
-*Prices checked on November 3, 2026 on each provider's own website, in Canadian dollars unless noted. LobbyStack wrote this guide and sells an AI receptionist, shown below as ours.*
+*Prices checked on November 3, 2026 on each provider's own website, in Canadian dollars unless noted. Digital Construct wrote this guide and sells an AI receptionist, shown below as ours.*
 
 ## What does a virtual secretary do?
 
@@ -66,7 +66,7 @@ For a business that mostly needs someone to answer while it's on a job site, tha
 
 An AI receptionist is enough when most of your calls follow the same path: a question about hours or prices, an appointment to book, an emergency to pass on, a message to take. It won't prepare your invoices or sort your email. For that work an assistant still helps, and they can work fewer hours if the AI takes the calls.
 
-With LobbyStack, for example:
+With Digital Construct, for example:
 
 - it speaks 70+ languages, French and English included;
 - it answers from your website, your documents and the prices you give it;
@@ -95,7 +95,7 @@ Only if you buy those hours. Most work days. For evening and weekend calls, add 
 
 ### Can a virtual secretary book my appointments?
 
-Yes, if you give them access to your calendar. An AI receptionist like LobbyStack also books during the call, into Google Calendar, Cal.com or Calendly, and texts a confirmation to customers who agree.
+Yes, if you give them access to your calendar. An AI receptionist like Digital Construct also books during the call, into Google Calendar, Cal.com or Calendly, and texts a confirmation to customers who agree.
 
 ### Can an AI receptionist replace a virtual secretary?
 
@@ -103,4 +103,4 @@ For routine calls, yes. For email, invoices and files, no. Many businesses keep 
 
 ## Try an AI receptionist before you hire someone
 
-LobbyStack's free plan includes 30 voice minutes a month and a phone number free for 14 days, with no card. Add your services in French, call it with your real questions, and see what share of your calls it handles on its own. [Create a free account](https://app.lobbystack.com/en/signup) or read our page on the [AI receptionist for Quebec businesses](/solutions/ai-receptionist-quebec/).
+Digital Construct's free plan includes 30 voice minutes a month and a phone number free for 14 days, with no card. Add your services in French, call it with your real questions, and see what share of your calls it handles on its own. [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or read our page on the [AI receptionist for Quebec businesses](/solutions/ai-receptionist-quebec/).

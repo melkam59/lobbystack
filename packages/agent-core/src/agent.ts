@@ -1,6 +1,6 @@
 import { Output, ToolLoopAgent, wrapLanguageModel, type Agent, type LanguageModel, type OutputInterface, type StopCondition, type ToolSet } from "ai";
 
-import { isWrittenChannel } from "@lobbystack/shared";
+import { isWrittenChannel } from "@callcenter/shared";
 
 import { toolUse } from "./capabilities";
 import { completeSentencesMiddleware } from "./completeSentences";

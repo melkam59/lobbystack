@@ -1,6 +1,6 @@
 import { and, count, desc, eq, gt, sql } from "drizzle-orm";
 
-import { contacts, conversations, enqueueOutbox, messages, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { contacts, conversations, enqueueOutbox, messages, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 import { insertMessageInTransaction } from "./conversations";

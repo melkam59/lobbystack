@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { withPostHogConfig } from "@posthog/nextjs-config";
-import { MAX_REGISTRATION_BODY_BYTES } from "@lobbystack/providers/telephony/numberRegistration";
-import { partnerFeatures } from "@lobbystack/shared";
+import { MAX_REGISTRATION_BODY_BYTES } from "@callcenter/providers/telephony/numberRegistration";
+import { partnerFeatures } from "@callcenter/shared";
 
 import { resolve } from "node:path";
 
@@ -20,7 +20,12 @@ function partnerBaseDomainOrigins(): string | undefined {
   return baseDomain ? `*.${baseDomain}` : undefined;
 }
 
+// brand/build-on-server.sh sets this: the server shares 4 GB with other apps.
+const lowMemoryBuild = process.env.LOW_MEMORY_BUILD === "true";
+
 const nextConfig: NextConfig = {
+  // Type checks need more memory than that server has to spare. Run `pnpm typecheck` elsewhere.
+  ...(lowMemoryBuild ? { typescript: { ignoreBuildErrors: true } } : {}),
   // Hides the route indicator that `next dev` draws on the page. Compile and runtime errors still show.
   devIndicators: false,
   // PostHog's source map step writes the release ID into each JS chunk after
@@ -30,13 +35,14 @@ const nextConfig: NextConfig = {
   // asset URL, so each deploy's chunks are fetched fresh.
   ...(serviceVersion === "development" ? {} : { deploymentId: serviceVersion }),
   // Extra hosts (e.g. an ngrok tunnel) that may load dev-only resources such as HMR.
-  // The marketing hosts (lobbystack.localhost in development) count as extra hosts too,
+  // The marketing hosts (callcenter.localhost in development) count as extra hosts too,
   // and so do partners' subdomains of the partner base domain (partners.localhost in development).
   allowedDevOrigins: [process.env.ALLOWED_DEV_ORIGINS, process.env.MARKETING_HOSTS, partnerBaseDomainOrigins()]
     .flatMap((hosts) => (hosts ?? "").split(","))
     .map((host) => host.trim())
     .filter(Boolean),
   experimental: {
+    ...(lowMemoryBuild ? { turbopackMemoryEviction: "full" as const, cpus: 1 } : {}),
     // proxy.ts runs on /api/*, and Next buffers a request body for it only up
     // to this size, cutting the rest without an error. A number registration
     // carries the largest body the dashboard accepts.
@@ -81,18 +87,18 @@ const nextConfig: NextConfig = {
     "/*": ["../../node_modules/.pnpm/@swc+helpers@*/node_modules/@swc/helpers/esm/**/*"],
   },
   transpilePackages: [
-    "@lobbystack/agent-core",
-    "@lobbystack/contracts",
-    "@lobbystack/db",
-    "@lobbystack/domain",
-    "@lobbystack/jobs",
-    "@lobbystack/providers",
-    "@lobbystack/shared",
-    "@lobbystack/web-voice",
+    "@callcenter/agent-core",
+    "@callcenter/contracts",
+    "@callcenter/db",
+    "@callcenter/domain",
+    "@callcenter/jobs",
+    "@callcenter/providers",
+    "@callcenter/shared",
+    "@callcenter/web-voice",
   ],
   serverExternalPackages: process.env.NODE_ENV === "production"
     ? [
-        "@lobbystack/telemetry/node",
+        "@callcenter/telemetry/node",
         "@opentelemetry/sdk-node",
         "@opentelemetry/exporter-logs-otlp-grpc",
         "@grpc/grpc-js",
@@ -100,9 +106,9 @@ const nextConfig: NextConfig = {
     : [],
   turbopack: {
     resolveAlias: {
-      "@lobbystack/telemetry": "../../packages/telemetry/dist/index.js",
-      "@lobbystack/telemetry/node": "../../packages/telemetry/dist/node.js",
-      "@lobbystack/telemetry/browser": "../../packages/telemetry/dist/browser.js",
+      "@callcenter/telemetry": "../../packages/telemetry/dist/index.js",
+      "@callcenter/telemetry/node": "../../packages/telemetry/dist/node.js",
+      "@callcenter/telemetry/browser": "../../packages/telemetry/dist/browser.js",
     },
   },
   poweredByHeader: false,
@@ -119,7 +125,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/locales/:path*", headers: immutableAssetCache },
       { source: "/brand/:path*", headers: immutableAssetCache },
-      { source: "/lobbystack-logo.svg", headers: immutableAssetCache },
+      { source: "/callcenter-logo.svg", headers: immutableAssetCache },
       { source: "/embed/embed.js", headers: immutableAssetCache },
       { source: "/((?!embed\\.js|embed/|api/branding/logo$).*)", headers: toNextHeaderList(securityHeaders()) },
       { source: "/api/branding/logo", headers: toNextHeaderList(brandLogoSecurityHeaders()) },
@@ -141,6 +147,6 @@ export default process.env.POSTHOG_SOURCEMAP_API_KEY
       personalApiKey: process.env.POSTHOG_SOURCEMAP_API_KEY,
       projectId: process.env.POSTHOG_PROJECT_ID ?? "266281",
       host: "https://us.posthog.com",
-      sourcemaps: { enabled: true, releaseName: "lobbystack-admin", releaseVersion: serviceVersion, deleteAfterUpload: true },
+      sourcemaps: { enabled: true, releaseName: "callcenter-admin", releaseVersion: serviceVersion, deleteAfterUpload: true },
     })
   : nextConfig;

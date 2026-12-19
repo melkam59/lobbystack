@@ -25,7 +25,7 @@ $$;
 -- The dashboard moves a grant it just approved to the current set. The
 -- existing operator and partner policies keep it to grants the person
 -- manages.
-GRANT UPDATE (mcp_tools_version) ON public.oauth_consents TO lobbystack_app;
+GRANT UPDATE (mcp_tools_version) ON public.oauth_consents TO callcenter_app;
 
 -- The token lookups answer with the grant's set too. The return type
 -- changes, so each function is replaced, with the same access as before.
@@ -58,7 +58,7 @@ AS $$
   LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.resolve_oauth_access_token(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_oauth_access_token(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_oauth_access_token(text) TO callcenter_worker;
 
 DROP FUNCTION IF EXISTS app.resolve_partner_oauth_access_token(text);
 CREATE FUNCTION app.resolve_partner_oauth_access_token(p_token_hash text)
@@ -87,4 +87,4 @@ AS $$
   LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.resolve_partner_oauth_access_token(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_partner_oauth_access_token(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_partner_oauth_access_token(text) TO callcenter_worker;

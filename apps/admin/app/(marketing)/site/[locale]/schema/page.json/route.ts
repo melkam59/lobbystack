@@ -47,7 +47,7 @@ export const GET = createSchemaEndpoint({
           ? []
           : [
               {
-                name: page.title.replace(" - LobbyStack", ""),
+                name: page.title.replace(" - Digital Construct Call Center", ""),
                 path: page.path,
               },
             ]),

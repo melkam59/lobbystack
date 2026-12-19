@@ -1,4 +1,4 @@
-import { recordForwardedCall, type ForwardingSource } from "@lobbystack/domain";
+import { recordForwardedCall, type ForwardingSource } from "@callcenter/domain";
 
 import { createWorkerDomainContext } from "./domain-context";
 

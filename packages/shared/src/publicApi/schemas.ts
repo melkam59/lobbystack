@@ -80,7 +80,7 @@ export const apiMeSchema = z.object({
     scopes: z.array(z.enum(apiKeyScopes)),
     created_at: timestamp,
   }),
-  business: z.object({ id, name: z.string() }).nullable().describe("The business the key acts on. Always set for a per-business key. For a platform key, the business in the LobbyStack-Business header, or null when the request has none."),
+  business: z.object({ id, name: z.string() }).nullable().describe("The business the key acts on. Always set for a per-business key. For a platform key, the business in the CallCenter-Business header, or null when the request has none."),
   platform: z.object({
     group: z.string().describe("The group the platform key belongs to, as set in PLATFORM_API_KEYS. Keys in the same group reach the same businesses."),
     partner: z.string().meta({ deprecated: true, description: "Deprecated: the old name for group, with the same value. Read group instead." }),
@@ -227,7 +227,7 @@ const billingIntervals = ["monthly", "annual"] as const;
 
 export const apiBillingSchema = z.object({
   plan: z.enum(billingPlanSlugs).describe("The plan in force now. A Starter or Pro subscription that lapsed reads as free_cloud."),
-  managed: z.boolean().describe("true when the LobbyStack operator runs the plan outside Polar and bills the business directly."),
+  managed: z.boolean().describe("true when the Digital Construct Call Center operator runs the plan outside Polar and bills the business directly."),
   subscription_state: z.string().nullable().describe("The subscription's state, such as active, trialing, past_due or canceled. Null without a subscription."),
   billing_interval: z.enum(billingIntervals).nullable().describe("Null unless the plan is Starter or Pro."),
   current_period_end: nullableTimestamp.describe("When the paid period ends. Null unless the plan is Starter or Pro."),
@@ -267,8 +267,8 @@ const phoneNumberKinds = ["local", "mobile", "toll_free"] as const;
 export const apiPhoneNumberSchema = z.object({
   id,
   phone_number: e164,
-  status: z.enum(["active", "releasing", "released"]).describe("active: calls and texts to the number reach the receptionist, even while a release is scheduled. releasing: LobbyStack is giving the number back to the carrier. released: the business no longer has it."),
-  release_scheduled_at: nullableTimestamp.describe("When LobbyStack releases an active number: when DELETE asked for it, 30 days after a replacement went live, or 30 days after the extra phone numbers add-on ended. Null when no release is planned."),
+  status: z.enum(["active", "releasing", "released"]).describe("active: calls and texts to the number reach the receptionist, even while a release is scheduled. releasing: Digital Construct Call Center is giving the number back to the carrier. released: the business no longer has it."),
+  release_scheduled_at: nullableTimestamp.describe("When Digital Construct Call Center releases an active number: when DELETE asked for it, 30 days after a replacement went live, or 30 days after the extra phone numbers add-on ended. Null when no release is planned."),
   agent_id: z.uuid().nullable().describe("The agent whose calls the number takes."),
   monthly_price: z.object({ amount_cents: z.number().int(), currency: z.literal("USD") }).nullable().describe("What an extra number costs each month, billed monthly apart from the plan. Null for the number the plan includes and for numbers that cost nothing extra."),
   created_at: timestamp,
@@ -347,7 +347,7 @@ export const apiPhoneNumberClaimCreateSchema = z.strictObject({
 
 export const apiPhoneNumberClaimSchema = z.object({
   id,
-  status: z.enum(["pending", "provisioning", "claimed", "failed"]).describe("pending: waiting to be bought. provisioning: LobbyStack is buying the number and connecting it to the receptionist. claimed: the number is live and phone_number_id names it. failed: error says why; search again for another number."),
+  status: z.enum(["pending", "provisioning", "claimed", "failed"]).describe("pending: waiting to be bought. provisioning: Digital Construct Call Center is buying the number and connecting it to the receptionist. claimed: the number is live and phone_number_id names it. failed: error says why; search again for another number."),
   phone_number: e164.describe("The number being claimed."),
   phone_number_id: z.uuid().nullable().describe("The number's id once the claim is claimed."),
   replaces_phone_number_id: z.uuid().nullable().describe("For a replacement, the number it replaces. That number keeps working until 30 days after the new one goes live."),
@@ -408,7 +408,7 @@ export const apiCalendarConnectionSchema = z.object({
   id,
   provider: z.string().describe("google: Google Calendar."),
   account_id: z.string().describe("Google's id for the connected account."),
-  calendar_id: z.string().nullable().describe("The calendar LobbyStack reads busy times from and adds appointments to. null until one is picked with PATCH /calendars/{connection_id}; until then the connection changes nothing."),
+  calendar_id: z.string().nullable().describe("The calendar Digital Construct Call Center reads busy times from and adds appointments to. null until one is picked with PATCH /calendars/{connection_id}; until then the connection changes nothing."),
   staff_id: id.nullable().describe("The staff member whose calendar this is: its busy times block only them, and their appointments go to it. null: the business's calendar, whose busy times block everyone and which takes the appointments of staff without a calendar of their own."),
   status: z.enum(calendarStatuses).describe("connected: the busy times are up to date. syncing: reading the calendar after a change. error: the last sync failed, and sync_error says why. While a picked calendar is syncing or failing, the staff it covers can't be booked."),
   sync_error: z.string().nullable(),
@@ -426,12 +426,12 @@ export const apiAccountCalendarSchema = z.object({
   id: z.string().describe("Google's id for the calendar. Send it as calendar_id."),
   name: z.string(),
   primary: z.boolean().describe("true for the account's main calendar."),
-  writable: z.boolean().describe("true when LobbyStack can add appointments to it. Only a writable calendar can be picked."),
+  writable: z.boolean().describe("true when Digital Construct Call Center can add appointments to it. Only a writable calendar can be picked."),
   selected: z.boolean().describe("true for the calendar the connection uses."),
 }).describe("A calendar in a connected account.");
 
 export const apiCalendarConnectLinkSchema = z.object({
-  url: z.string().describe("The link to open in a browser. Whoever opens it signs in to LobbyStack as an owner or admin of the business, then agrees on Google's page."),
+  url: z.string().describe("The link to open in a browser. Whoever opens it signs in to Digital Construct Call Center as an owner or admin of the business, then agrees on Google's page."),
   expires_at: timestamp.describe("The link works until then."),
 }).describe("A link that connects a Google Calendar to the business.");
 
@@ -448,7 +448,7 @@ const notificationEventDescriptions = {
   website_chat: "A visitor wrote through the website chat widget. At most one alert per chat a day.",
   live_chat_request: "A website visitor asked to talk with someone from the team.",
   ai_reply_failed: "The agent stopped answering a text or Instagram conversation, or couldn't finish a reply.",
-  webhook_disabled: "LobbyStack stopped sending events to a webhook endpoint after its deliveries failed for about a day.",
+  webhook_disabled: "Digital Construct Call Center stopped sending events to a webhook endpoint after its deliveries failed for about a day.",
 } as const;
 export type ApiNotificationEvent = keyof typeof notificationEventDescriptions;
 export const apiNotificationEvents = Object.keys(notificationEventDescriptions) as ApiNotificationEvent[];
@@ -512,7 +512,7 @@ export const apiTeamSchema = z.object({
 }).describe("The business's team and its open invitations.");
 
 export const apiTeamInvitationCreateSchema = z.strictObject({
-  email: teamEmail.describe("One address. Only a LobbyStack account with this verified email can accept."),
+  email: teamEmail.describe("One address. Only a Digital Construct Call Center account with this verified email can accept."),
   role: z.enum(invitableRoles),
 });
 
@@ -521,12 +521,12 @@ export const apiTeamMemberUpdateSchema = z.strictObject({
 });
 
 export const apiClaimLinkCreateSchema = z.strictObject({
-  email: teamEmail.describe("The new owner's email. Only a LobbyStack account with this verified email can claim the business."),
+  email: teamEmail.describe("The new owner's email. Only a Digital Construct Call Center account with this verified email can claim the business."),
 });
 
 export const apiClaimLinkSchema = z.object({
   invitation: apiTeamInvitationSchema,
-  url: z.string().describe("The link that claims the business. LobbyStack emails it to the new owner; you can also send it yourself."),
+  url: z.string().describe("The link that claims the business. Digital Construct Call Center emails it to the new owner; you can also send it yourself."),
 }).describe("A link that hands the business over to its owner.");
 
 const onboardingItems = ["business_details", "knowledge", "greeting", "plan", "phone_number", "website", "full_site_read", "test_call"] as const;
@@ -548,7 +548,7 @@ export const apiOnboardingUpdateSchema = z.strictObject({
 });
 
 export const apiOnboardingCompleteSchema = z.strictObject({
-  source: z.string().trim().max(120).optional().describe("How the business heard about LobbyStack."),
+  source: z.string().trim().max(120).optional().describe("How the business heard about Digital Construct Call Center."),
   referral_code: z.string().trim().min(1).max(64).optional().describe("An affiliate's referral code. Not accepted from a platform key, or for a business a platform key onboarded."),
   skip_number: z.boolean().optional().describe("true finishes a paid plan's onboarding without a phone number."),
 });
@@ -560,10 +560,10 @@ export const apiBusinessCreateSchema = z.strictObject({
   slug: z.string().trim().min(2).max(120).optional().describe("Lowercase letters, digits and hyphens. Made from the name when left out. Another business already using it is a 409."),
   locale: locale.optional().describe("Default language for callers: en, fr, es, sr (Serbian, Latin script), de, pt (Brazilian Portuguese), it, nl, pl, tr, vi, tl (Tagalog), sv, ru or uk. Defaults to en."),
   website_url: z.url().max(2_000).optional(),
-  owner_email: teamEmail.optional().describe("Only with a partner's platform key. The partner emails this address an invitation to own the business and sign in on the partner's dashboard. Leave it out for a business you run from your own product: nobody hears from LobbyStack, and nobody can own the business later. It then can't be released and can't take package_id. Webhooks cover its calls and messages, and its other alerts email the partner's owners and admins. Set a transfer_number on the receptionist, or calls it can't take are refused."),
+  owner_email: teamEmail.optional().describe("Only with a partner's platform key. The partner emails this address an invitation to own the business and sign in on the partner's dashboard. Leave it out for a business you run from your own product: nobody hears from Digital Construct Call Center, and nobody can own the business later. It then can't be released and can't take package_id. Webhooks cover its calls and messages, and its other alerts email the partner's owners and admins. Set a transfer_number on the receptionist, or calls it can't take are refused."),
   access_level: z.enum(partnerAccessLevels).optional().describe("Only with a partner's platform key: what the business's own team can use. full, the default, lets them run the receptionist, its knowledge, hours, services and team, without billing, API keys or MCP. activity shows them calls, chats, appointments, contacts and messages, and the partner sets up the receptionist."),
   template_id: id.optional().describe("Only with a partner's platform key: one of the partner's templates, from GET /partner/templates, to start the business from. The key needs partner:read too. The business takes its setup and documents, apart from the name and time zone sent here, before the owner's invitation goes out. A template that can't be applied leaves no business behind and is a 409."),
-  package_id: id.optional().describe("Only with a partner's platform key: one of the partner's packages, from GET /partner/packages, to sell the business. The key needs partner.businesses:write too, and owner_email is required. The owner's invitation then opens a checkout on the partner's Stripe account. Left out, the business is billed outside LobbyStack."),
+  package_id: id.optional().describe("Only with a partner's platform key: one of the partner's packages, from GET /partner/packages, to sell the business. The key needs partner.businesses:write too, and owner_email is required. The owner's invitation then opens a checkout on the partner's Stripe account. Left out, the business is billed outside Digital Construct Call Center."),
 });
 
 export const apiBusinessSummarySchema = z.object({
@@ -584,7 +584,7 @@ export const apiUserCreateSchema = z.strictObject({
 export const apiUserInvitationSchema = z.object({
   email: z.string().describe("The address, lowercased."),
   locale: z.string().describe("The language you asked for."),
-}).describe("The address LobbyStack emailed. The answer looks the same whether or not the address has an account.");
+}).describe("The address Digital Construct Call Center emailed. The answer looks the same whether or not the address has an account.");
 
 export const apiServiceSchema = z.object({
   id,
@@ -732,7 +732,7 @@ export const apiContactPasscodesGenerateSchema = z.strictObject({
 
 export const apiGeneratedContactPasscodesSchema = z.object({
   contacts: z.array(apiContactSchema.extend({
-    new_passcode: z.string().describe("The PIN just set. LobbyStack keeps only a hash of it, so this is the only time it's shown: give it to the contact."),
+    new_passcode: z.string().describe("The PIN just set. Digital Construct Call Center keeps only a hash of it, so this is the only time it's shown: give it to the contact."),
   })).describe("The contacts that got a new PIN."),
   remaining: z.number().int().describe("Contacts that have a phone number and still no PIN. Without contact_ids, send the request again until this is 0."),
 });
@@ -763,9 +763,9 @@ export const apiAppointmentCreateSchema = z.strictObject({
   contact_id: id.optional().describe("An existing contact with a phone number. Provide contact_id or contact_phone."),
   contact_phone: e164.optional(),
   contact_name: z.string().trim().min(1).max(200).optional(),
-  staff_id: id.optional().describe("Book with this active staff member. Without it, LobbyStack picks one who is free."),
+  staff_id: id.optional().describe("Book with this active staff member. Without it, Digital Construct Call Center picks one who is free."),
   notes: z.string().trim().max(2000).optional().describe("Notes on the appointment. The receptionist can read them to a verified caller."),
-  sms_consent: z.boolean().optional().describe("True only if the customer agreed to receive confirmation and reminder texts. Self-hosted instances only: on LobbyStack Cloud, texts come from LobbyStack's shared number, and only the receptionist can collect that consent, on a call."),
+  sms_consent: z.boolean().optional().describe("True only if the customer agreed to receive confirmation and reminder texts. Self-hosted instances only: on Digital Construct Call Center Cloud, texts come from Digital Construct Call Center's shared number, and only the receptionist can collect that consent, on a call."),
 }).refine((value) => Boolean(value.contact_id || value.contact_phone), { error: "Provide contact_id or contact_phone.", path: ["contact_phone"] });
 
 export const apiAppointmentRescheduleSchema = z.strictObject({
@@ -849,7 +849,7 @@ export const apiKnowledgeSourceSchema = z.object({
 export const KNOWLEDGE_SOURCE_CONTENT_MAX_CHARACTERS = 100_000;
 
 export const apiKnowledgeSourceDetailSchema = apiKnowledgeSourceSchema.extend({
-  content: z.string().describe(`The text LobbyStack read from the source, up to ${KNOWLEDGE_SOURCE_CONTENT_MAX_CHARACTERS.toLocaleString("en")} characters. Empty while it hasn't been read.`),
+  content: z.string().describe(`The text Digital Construct Call Center read from the source, up to ${KNOWLEDGE_SOURCE_CONTENT_MAX_CHARACTERS.toLocaleString("en")} characters. Empty while it hasn't been read.`),
   content_truncated: z.boolean().describe("true when the source has more text than content holds."),
 }).describe("A website, page or file the receptionist learns from, with the text read from it.");
 

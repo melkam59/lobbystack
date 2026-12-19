@@ -17,9 +17,9 @@ it("records a text to a business's Telnyx number", async () => {
 });
 
 it("sends the shared sender's HELP reply through the API, since Telnyx takes no reply in the response", async () => {
-  mocks.receive.mockResolvedValue({ reply: "LobbyStack sends appointment texts." });
+  mocks.receive.mockResolvedValue({ reply: "Digital Construct Call Center sends appointment texts." });
   await POST(inbound(SHARED, "HELP"));
-  expect(mocks.alertSend).toHaveBeenCalledWith({ from: SHARED, to: "+14165550134", body: "LobbyStack sends appointment texts." });
+  expect(mocks.alertSend).toHaveBeenCalledWith({ from: SHARED, to: "+14165550134", body: "Digital Construct Call Center sends appointment texts." });
 });
 
 it("applies a status that came to the profile's webhook", async () => {

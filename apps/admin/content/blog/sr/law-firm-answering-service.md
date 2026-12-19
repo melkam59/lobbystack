@@ -4,7 +4,7 @@ seoTitle: "Usluga odgovaranja na pozive za advokate: cene 2026"
 description: "Uporedite usluge odgovaranja na pozive za advokate i kancelarije, uživo i AI: cene proverene u decembru 2026, prijem novih klijenata, sukob interesa i Clio."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/law-firm-answering-service-hero.webp"
@@ -15,9 +15,9 @@ canonicalSlug: "law-firm-answering-service"
 
 **Usluga odgovaranja na pozive za advokate** javlja se na pozive kancelarije, beleži podatke novih klijenata i hitne predmete prosleđuje advokatu. Za 40 poziva od po pet minuta mesečno, usluga uživo sa objavljenim cenama košta od $349 do $740, a AI recepcioner od $39.95 do $95, po cenama od 7. decembra 2026. Answering Legal, LEX Reception i Lexidesk daju cenu na upit, a Veza Reception počinje od $200 mesečno za 100 minuta.
 
-LobbyStack objavljuje ovaj vodič i prodaje AI recepcionera. Naći ćete ga u odeljku o AI uslugama, gde piše i šta ne radi za kancelariju, na primer sinhronizaciju sa Clio programom ili proveru sukoba interesa.
+Digital Construct objavljuje ovaj vodič i prodaje AI recepcionera. Naći ćete ga u odeljku o AI uslugama, gde piše i šta ne radi za kancelariju, na primer sinhronizaciju sa Clio programom ili proveru sukoba interesa.
 
-**Cene proverene 7. decembra 2026.** Svaku cenu smo pročitali na sajtu samog dobavljača, u američkim dolarima bez poreza. Ove usluge su uglavnom namenjene američkim kancelarijama, a LobbyStack nudi brojeve u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji i na Novom Zelandu. Ovaj vodič poredi usluge i nije pravni savet, pa pravila profesionalne etike proverite kod svoje advokatske komore.
+**Cene proverene 7. decembra 2026.** Svaku cenu smo pročitali na sajtu samog dobavljača, u američkim dolarima bez poreza. Ove usluge su uglavnom namenjene američkim kancelarijama, a Digital Construct nudi brojeve u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji i na Novom Zelandu. Ovaj vodič poredi usluge i nije pravni savet, pa pravila profesionalne etike proverite kod svoje advokatske komore.
 
 ## Šta usluga odgovaranja na pozive za advokate mora da pokrije?
 
@@ -44,7 +44,7 @@ To zavisi od toga ko treba da primi prvi poziv novog klijenta i gde vodite predm
 - **Lexidesk, najbolji AI napravljen samo za kancelarije:** AI prijem preko telefona i četa na sajtu, sa izvornim vezama ka Clio i Lawmatics programima. Cena na upit.
 - **Smith.ai AI Receptionist, najbolji AI sa ljudima u rezervi:** $50 mesečno za 25 poziva, garancija povraćaja novca od 30 dana i prebacivanje na operatere uživo.
 - **Upfirst, najniža AI cena po pozivu:** $24.95 mesečno za 30 poziva, sa zakazivanjem u Clio programu.
-- **LobbyStack (naš), najbolji jeftin AI za preliv i pozive van radnog vremena:** $30 mesečno za 150 minuta, konsultacije zakazane u Google Calendar, Cal.com ili Calendly i odgovori na više od 70 jezika, bez sinhronizacije sa softverom za vođenje kancelarije.
+- **Digital Construct (naš), najbolji jeftin AI za preliv i pozive van radnog vremena:** $30 mesečno za 150 minuta, konsultacije zakazane u Google Calendar, Cal.com ili Calendly i odgovori na više od 70 jezika, bez sinhronizacije sa softverom za vođenje kancelarije.
 
 ## Kako se ove usluge za advokatske kancelarije porede?
 
@@ -65,7 +65,7 @@ Tabela pokriva osam usluga uživo i četiri AI usluge. Naplaćuju po minutu, po 
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, uz prebacivanje na ljude | $50/mes. za 25 poziva | Po pozivu | $95 | $212.50 |
 | [Lexidesk](https://lexidesk.ai/pricing) | AI, pravne usluge | Cena na upit | Mesečna naknada prema obimu | Na upit | Na upit |
 | [Upfirst](https://upfirst.ai/pricing) | AI | $24.95/mes. za 30 poziva | Po pozivu | $39.95 | $69.95 |
-| [LobbyStack](/sr/pricing/) (naš) | AI | $30/mes. za 150 min | Po sekundi | $40 | $100 |
+| [Digital Construct](/sr/pricing/) (naš) | AI | $30/mes. za 150 min | Po sekundi | $40 | $100 |
 
 Odeljak o troškovima, niže, pokazuje paket i račun iza svake ćelije.
 
@@ -107,7 +107,7 @@ Abby Connect prodaje recepcionere uživo i AI na istom paketu: $164 za 50 Abby M
 
 ## Postoji li AI usluga odgovaranja na pozive za advokate?
 
-Postoji. Lexidesk pravi AI prijem samo za advokatske kancelarije. Smith.ai, Abby Connect i Upfirst nude AI recepcionere sa pravnim stranicama i vezama ka Clio programu. LobbyStack se javlja, beleži podatke iz prvog poziva i zakazuje konsultacije, bez veze sa softverom za vođenje kancelarije. Nijedna AI stranica koju smo pročitali ne pominje proveru sukoba interesa.
+Postoji. Lexidesk pravi AI prijem samo za advokatske kancelarije. Smith.ai, Abby Connect i Upfirst nude AI recepcionere sa pravnim stranicama i vezama ka Clio programu. Digital Construct se javlja, beleži podatke iz prvog poziva i zakazuje konsultacije, bez veze sa softverom za vođenje kancelarije. Nijedna AI stranica koju smo pročitali ne pominje proveru sukoba interesa.
 
 ### Smith.ai AI Receptionist: najbolji AI sa ljudima u rezervi
 
@@ -121,13 +121,13 @@ Lexidesk AI agent odgovara na telefonske pozive i čet na sajtu 24 sata, kvalifi
 
 Upfirst naplaćuje po pozivu: $24.95 mesečno za 30 poziva, $59.95 za 90, $159.95 za 300 i $299 za 600 ([stranica sa cenama](https://upfirst.ai/pricing)). Spam i pozivi kraći od 15 sekundi se ne računaju. Njihova [stranica za advokatske kancelarije](https://upfirst.ai/industries/law-firms) navodi da AI vodi pravni prijem i zakazuje konsultacije, povezuje se sa Clio programom za zakazivanje, a do MyCase, Lawmatics i Clio Grow programa stiže preko Zapiera. Upfirst podržava više od 35 jezika, uključujući španski, i nudi besplatan probni period od 14 dana ili 100 poziva, šta pre istekne, bez kartice.
 
-### LobbyStack (naš): najbolji jeftin AI za preliv i pozive van radnog vremena
+### Digital Construct (naš): najbolji jeftin AI za preliv i pozive van radnog vremena
 
-LobbyStack Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Uz godišnju naplatu izlaze $24 i $80 mesečno, a nijedan paket nema naknadu za aktivaciju. LobbyStack računa potrošnju u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi.
+Digital Construct Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Uz godišnju naplatu izlaze $24 i $80 mesečno, a nijedan paket nema naknadu za aktivaciju. Digital Construct računa potrošnju u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi.
 
-Javlja se na sve pozive, ili samo na preliv i pozive van radnog vremena, na broju u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji ili na Novom Zelandu, ili na Vašem postojećem broju preko preusmeravanja poziva. Postavlja pitanja za prijem koja Vi napišete, prima poruke i zakazuje konsultacije u Google Calendar, Cal.com ili Calendly. Kada pozivalac pristane, šalje SMS potvrdu i podsetnik 24 sata unapred na brojeve iz SAD, Kanade i Portorika. Hitne pozive, kao što su hapšenje ili ročište sutra, preusmerava na Vaš broj za preusmeravanje. LobbyStack govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Kontrolna tabla čuva rezime, transkript i snimak svakog poziva, a Vi dobijate obaveštenje e-poštom kada primi poruku.
+Javlja se na sve pozive, ili samo na preliv i pozive van radnog vremena, na broju u SAD, Kanadi, Portoriku, Velikoj Britaniji, Australiji ili na Novom Zelandu, ili na Vašem postojećem broju preko preusmeravanja poziva. Postavlja pitanja za prijem koja Vi napišete, prima poruke i zakazuje konsultacije u Google Calendar, Cal.com ili Calendly. Kada pozivalac pristane, šalje SMS potvrdu i podsetnik 24 sata unapred na brojeve iz SAD, Kanade i Portorika. Hitne pozive, kao što su hapšenje ili ročište sutra, preusmerava na Vaš broj za preusmeravanje. Digital Construct govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Kontrolna tabla čuva rezime, transkript i snimak svakog poziva, a Vi dobijate obaveštenje e-poštom kada primi poruku.
 
-Ova ograničenja su važna za advokatsku kancelariju. LobbyStack nema integraciju sa Clio, MyCase ni Lawmatics programom, a sa drugim alatima se povezuje preko potpisanih webhookova za 6 događaja i REST API-ja. Ne proverava sukob interesa, ne ocenjuje potencijalne klijente i ne daje pravne savete. Preusmeravanja su direktna i idu na Vaš broj za preusmeravanje, ili na advokata koga pozivalac traži po imenu, bez predstavljanja pozivaoca. Ako preusmeravanje ne uspe, kaže to pozivaocu, nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“. Nijedan recepcioner uživo ne preuzima poziv, a AI ne odgovara na SMS poruke. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Posle 14 dana za javljanje na liniju Vaše kancelarije treba Vam Starter ili Pro.
+Ova ograničenja su važna za advokatsku kancelariju. Digital Construct nema integraciju sa Clio, MyCase ni Lawmatics programom, a sa drugim alatima se povezuje preko potpisanih webhookova za 6 događaja i REST API-ja. Ne proverava sukob interesa, ne ocenjuje potencijalne klijente i ne daje pravne savete. Preusmeravanja su direktna i idu na Vaš broj za preusmeravanje, ili na advokata koga pozivalac traži po imenu, bez predstavljanja pozivaoca. Ako preusmeravanje ne uspe, kaže to pozivaocu, nudi da primi poruku, a Vaš tim može da dobije obaveštenje „Preusmeravanje poziva nije uspelo“. Nijedan recepcioner uživo ne preuzima poziv, a AI ne odgovara na SMS poruke. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Posle 14 dana za javljanje na liniju Vaše kancelarije treba Vam Starter ili Pro.
 
 ## Koliko košta usluga odgovaranja na pozive za advokate?
 
@@ -146,18 +146,18 @@ Svaki red prikazuje najjeftiniju opciju za 40 poziva (200 minuta), a zatim za 10
 - **Abby Connect:** $599 za 200 minuta sa ljudima; $1,380 za 500. Ako AI primi sve pozive, 200 minuta troši 100 Abby Minutes, što staje u paket od $329.
 - **Ruby:** $740 za 200 minuta; $1,770 za 500
 - **Upfirst:** $24.95 + 10 x $1.50 = $39.95; $59.95 + 10 x $1.00 = $69.95
-- **LobbyStack (naš):** $30 + 50 x $0.20 = $40; $100 na paketu Starter ($30 + 350 x $0.20) ili na paketu Pro
+- **Digital Construct (naš):** $30 + 50 x $0.20 = $40; $100 na paketu Starter ($30 + 350 x $0.20) ili na paketu Pro
 - **Smith.ai AI Receptionist:** Basic, $50 + 15 x $3.00 = $95; Pro, $150 + 25 x $2.50 = $212.50
 
 ### Troškovi koji menjaju račun
 
 Smith.ai dodaci uz recepcionere uživo naplaćuju se po pozivu, pa provera sukoba interesa, prošireni prijem i zakazivanje rastu sa obimom. Alert naplaćuje $75 ili $100 po ugovoru o angažovanju i upozorava na moguće naknade za aktivaciju i dodatke. Ruby naplaćuje beleške posle poziva kao vreme poziva. Abby Connect ne objavljuje cenu prekoračenja u dolarima, pa je tražite pisanim putem pre gustog meseca. Answering Legal, LEX Reception i Lexidesk određuju cene po ponudi.
 
-LobbyStack nema naknadu za aktivaciju ni na jednom paketu. Na paketima Starter i Pro možete da postavite mesečni limit potrošnje za prekoračenje. Kada potrošnja dostigne limit, novi pozivi dobijaju signal zauzeća.
+Digital Construct nema naknadu za aktivaciju ni na jednom paketu. Na paketima Starter i Pro možete da postavite mesečni limit potrošnje za prekoračenje. Kada potrošnja dostigne limit, novi pozivi dobijaju signal zauzeća.
 
 ## Koje usluge se sinhronizuju sa Clio, MyCase i Lawmatics programima?
 
-Većina usluga uživo ovde navodi sva tri. LEX Reception, PATLive, Abby Connect, Ruby i Smith.ai usluga uživo navode Clio, MyCase i Lawmatics, a Answering Legal navodi Clio Grow, MyCase i Lawmatics. Od AI opcija, Lexidesk se povezuje sa Clio i Lawmatics programima, Smith.ai AI sa programima Clio, MyCase i Lawmatics, a Upfirst sa Clio programom. LobbyStack se ne povezuje ni sa jednim.
+Većina usluga uživo ovde navodi sva tri. LEX Reception, PATLive, Abby Connect, Ruby i Smith.ai usluga uživo navode Clio, MyCase i Lawmatics, a Answering Legal navodi Clio Grow, MyCase i Lawmatics. Od AI opcija, Lexidesk se povezuje sa Clio i Lawmatics programima, Smith.ai AI sa programima Clio, MyCase i Lawmatics, a Upfirst sa Clio programom. Digital Construct se ne povezuje ni sa jednim.
 
 | Usluga | Clio | MyCase | Lawmatics | Napomene |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@ Većina usluga uživo ovde navodi sva tri. LEX Reception, PATLive, Abby Connect,
 | Smith.ai AI Receptionist | Clio Grow i Clio Manage | Da | Da | Smith.ai stranice za integracije navode AI Receptionist (provereno 7. decembra 2026) |
 | Lexidesk | Clio Grow i Clio Manage | Nije naveden | Izvorna | Takođe HubSpot i HighLevel |
 | Upfirst | Direktna, za zakazivanje | Zapier ili prilagođena akcija | Preko Zapiera | Prilagođene akcije za druge alate; paket nije naveden |
-| LobbyStack (naš) | Ne | Ne | Ne | Potpisani webhookovi za 6 događaja i REST API |
+| Digital Construct (naš) | Ne | Ne | Ne | Potpisani webhookovi za 6 događaja i REST API |
 
 Navedena integracija može da znači izvornu vezu, Zapier automatizaciju ili recepcionera koji ručno unosi podatke u Vaš softver, a nekoliko ovih stranica ne kaže šta od toga. Tokom probnog perioda zamolite svakog finalistu da napravi probnog potencijalnog klijenta u Vašem sistemu i proverite šta stiže.
 
@@ -189,7 +189,7 @@ U praksi to znači kratak prvi poziv:
 3. Neka recepcioner kaže da ne može da daje pravne savete i da će advokat uzvratiti poziv.
 4. Ako usluga snima pozive, dodati obaveštenje o snimanju u pozdrav gde to zakon traži.
 
-Zatim od svakog finaliste pisanim putem tražite odgovor na pitanje ko može da vidi zapise Vaših poziva i koliko ih dugo čuva. Smith.ai pravna stranica kaže da ne deli podatke Vaših potencijalnih klijenata i klijenata sa drugim korisnicima, a Abby Connect i Veza kažu da obučavaju recepcionere za poverljivost. LobbyStack čuva rezime, transkript i snimak svakog poziva na Vašoj kontrolnoj tabli i ne tvrdi da ima bilo kakav sertifikat usklađenosti. Njegov kod je pod MIT licencom, pa ga možete sami hostovati i čuvati zapise poziva na sopstvenim serverima. Telefonski operater i OpenAI glasovni model i dalje obrađuju zvuk dok poziv traje.
+Zatim od svakog finaliste pisanim putem tražite odgovor na pitanje ko može da vidi zapise Vaših poziva i koliko ih dugo čuva. Smith.ai pravna stranica kaže da ne deli podatke Vaših potencijalnih klijenata i klijenata sa drugim korisnicima, a Abby Connect i Veza kažu da obučavaju recepcionere za poverljivost. Digital Construct čuva rezime, transkript i snimak svakog poziva na Vašoj kontrolnoj tabli i ne tvrdi da ima bilo kakav sertifikat usklađenosti. Njegov kod je pod MIT licencom, pa ga možete sami hostovati i čuvati zapise poziva na sopstvenim serverima. Telefonski operater i OpenAI glasovni model i dalje obrađuju zvuk dok poziv traje.
 
 ## Gde se AI recepcioner uklapa u advokatsku kancelariju?
 
@@ -197,7 +197,7 @@ AI recepcioner odgovara za pozive koji prate scenario: preliv dok je osoblje na 
 
 Uzmimo kancelariju za porodično pravo sa dva advokata, kao primer, a ne kao klijenta. Pravni asistent se javlja od 9 do 17 časova, a kancelarija pozive bez odgovora i pozive van radnog vremena preusmerava na AI recepcionera. AI beleži ime, broj, vrstu predmeta i ime suprotne strane za svakog pozivaoca i zakazuje konsultacije u Google Calendar advokata. Pozivaoca koji sutra ima ročište o zaštitnoj meri preusmerava na mobilni telefon dežurnog advokata. Sledećeg jutra pravni asistent proverava sukob interesa za imena iz noći pre nego što iko uzvrati poziv.
 
-Sa LobbyStack platformom takva postavka košta $40 za 40 poziva od po pet minuta mesečno i $100 za 100. Ako Vam treba prijem upisan u Clio tokom poziva, provera sukoba interesa pre zakazivanja ili čovek na svakom pozivu, izaberite uslugu uživo ili Lexidesk. Pitanja za prijem napišite polazeći od naših [scenarija za odgovaranje na pozive](/sr/blog/phone-answering-script/). Da biste zadržali broj kancelarije, [preusmerite poslovne pozive](/sr/blog/how-to-forward-business-calls/) samo kada ste zauzeti ili zatvoreni. Za noći i vikende pogledajte kako radi [AI odgovaranje na pozive van radnog vremena](/sr/solutions/after-hours-answering-service/).
+Sa Digital Construct platformom takva postavka košta $40 za 40 poziva od po pet minuta mesečno i $100 za 100. Ako Vam treba prijem upisan u Clio tokom poziva, provera sukoba interesa pre zakazivanja ili čovek na svakom pozivu, izaberite uslugu uživo ili Lexidesk. Pitanja za prijem napišite polazeći od naših [scenarija za odgovaranje na pozive](/sr/blog/phone-answering-script/). Da biste zadržali broj kancelarije, [preusmerite poslovne pozive](/sr/blog/how-to-forward-business-calls/) samo kada ste zauzeti ili zatvoreni. Za noći i vikende pogledajte kako radi [AI odgovaranje na pozive van radnog vremena](/sr/solutions/after-hours-answering-service/).
 
 ## Kako izabrati uslugu odgovaranja na pozive za advokatsku kancelariju?
 
@@ -207,11 +207,11 @@ Sa telefonskog računa uzmite broj poziva iz prošlog meseca i prosečno trajanj
 
 ### 2. Obavite tri probna poziva tokom probnog perioda
 
-Pozovite svakog finalistu kao novi potencijalni klijent za naknadu štete zbog povrede u 21 čas, kao postojeći klijent koji sutra ima ročište i kao pozivalac koji govori španski. Proverite ko se javio, šta je prijem zabeležio i da li je hitan poziv stigao do advokata. Probni periodi: Veza i PATLive traju 14 dana, Answering Legal daje 400 besplatnih minuta, Upfirst traje 14 dana ili 100 poziva bez kartice, Smith.ai AI Basic paket ima garanciju povraćaja novca od 30 dana, a LobbyStack Free daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana.
+Pozovite svakog finalistu kao novi potencijalni klijent za naknadu štete zbog povrede u 21 čas, kao postojeći klijent koji sutra ima ročište i kao pozivalac koji govori španski. Proverite ko se javio, šta je prijem zabeležio i da li je hitan poziv stigao do advokata. Probni periodi: Veza i PATLive traju 14 dana, Answering Legal daje 400 besplatnih minuta, Upfirst traje 14 dana ili 100 poziva bez kartice, Smith.ai AI Basic paket ima garanciju povraćaja novca od 30 dana, a Digital Construct Free daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana.
 
 ### 3. Pročitajte uslove naplate
 
-Pogrešan broj od 20 sekundi naplaćuje se kao ceo minut kod Ruby i PATLive usluga, a kao 30 sekundi kod Abby Connect. LobbyStack ga računa kao 20 sekundi. Upfirst ne računa pozive kraće od 15 sekundi, a Smith.ai stranice sa cenama ne kažu kako računaju kratke pozive. Zatim proverite naknade za aktivaciju, naknade po ugovoru o angažovanju i otkazne rokove: Smith.ai AI paketi traže otkazni rok od 30 dana.
+Pogrešan broj od 20 sekundi naplaćuje se kao ceo minut kod Ruby i PATLive usluga, a kao 30 sekundi kod Abby Connect. Digital Construct ga računa kao 20 sekundi. Upfirst ne računa pozive kraće od 15 sekundi, a Smith.ai stranice sa cenama ne kažu kako računaju kratke pozive. Zatim proverite naknade za aktivaciju, naknade po ugovoru o angažovanju i otkazne rokove: Smith.ai AI paketi traže otkazni rok od 30 dana.
 
 ### 4. Isprobajte integraciju i tražite pisane uslove poverljivosti
 
@@ -225,23 +225,23 @@ Answering Legal ne objavljuje cene. Stranica sa cenama traži da pozovete ili po
 
 ### Može li usluga odgovaranja na pozive da proveri sukob interesa?
 
-Smith.ai recepcioneri uživo mogu, za $0.50 po pozivu; njihova stranica sa cenama kaže da nove potencijalne klijente proveravaju u Vašem CRM-u. Ostale usluge u ovom vodiču beleže imena koja Vaš tim treba da proveri. LobbyStack ne proverava sukob interesa, ali može da pita za ime suprotne strane i da ga uključi u zapis poziva.
+Smith.ai recepcioneri uživo mogu, za $0.50 po pozivu; njihova stranica sa cenama kaže da nove potencijalne klijente proveravaju u Vašem CRM-u. Ostale usluge u ovom vodiču beleže imena koja Vaš tim treba da proveri. Digital Construct ne proverava sukob interesa, ali može da pita za ime suprotne strane i da ga uključi u zapis poziva.
 
 ### Može li AI recepcioner da daje pravne savete?
 
-Ne bi trebalo, i Vaša uputstva to treba da kažu. Neka recepcioner kaže pozivaocu da ne može da daje pravne savete i da će advokat uzvratiti poziv, pa da primi poruku ili zakaže konsultaciju. LobbyStack ne daje pravne savete. Beleži podatke iz prvog poziva i poruke, zakazuje konsultacije i hitne pozive preusmerava na Vaš broj za preusmeravanje.
+Ne bi trebalo, i Vaša uputstva to treba da kažu. Neka recepcioner kaže pozivaocu da ne može da daje pravne savete i da će advokat uzvratiti poziv, pa da primi poruku ili zakaže konsultaciju. Digital Construct ne daje pravne savete. Beleži podatke iz prvog poziva i poruke, zakazuje konsultacije i hitne pozive preusmerava na Vaš broj za preusmeravanje.
 
 ### Postoji li besplatna usluga odgovaranja na pozive za advokate?
 
-Nijedna usluga uživo ovde nije besplatna, a probni periodi su najbliži tome: Veza i PATLive nude 14 dana, a Answering Legal 400 besplatnih minuta. Smith.ai AI paketi počinju od $50 mesečno za 25 poziva. LobbyStack Free daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, pa dve nedelje može da odgovara na liniju kancelarije ako je prosledite.
+Nijedna usluga uživo ovde nije besplatna, a probni periodi su najbliži tome: Veza i PATLive nude 14 dana, a Answering Legal 400 besplatnih minuta. Smith.ai AI paketi počinju od $50 mesečno za 25 poziva. Digital Construct Free daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, pa dve nedelje može da odgovara na liniju kancelarije ako je prosledite.
 
 ### Mogu li da koristim uslugu odgovaranja na pozive za advokate samo van radnog vremena?
 
-Možete. Kod operatera podesite preusmeravanje poziva kada se kancelarija zatvori ili kada se niko ne javi. Ruby, PATLive, Smith.ai i Abby Connect navode da noći i vikendi koštaju isto kao pozivi tokom dana. LobbyStack se javlja na sve što mu operater preusmeri, pa Vaše pravilo preusmeravanja određuje kada se javlja: van radnog vremena, kada se niko ne javi ili na svaki poziv.
+Možete. Kod operatera podesite preusmeravanje poziva kada se kancelarija zatvori ili kada se niko ne javi. Ruby, PATLive, Smith.ai i Abby Connect navode da noći i vikendi koštaju isto kao pozivi tokom dana. Digital Construct se javlja na sve što mu operater preusmeri, pa Vaše pravilo preusmeravanja određuje kada se javlja: van radnog vremena, kada se niko ne javi ili na svaki poziv.
 
 ## Kako smo proverili ove usluge
 
-Ažurirano 7. decembra 2026. Tog dana smo ponovo pročitali svaku cenu i jedinicu naplate na stranici sa cenama ili u centru za pomoć samog dobavljača. Podaci o integracijama i pravnim stranicama potiču iz naše provere od 9. i 10. oktobra 2026, osim Smith.ai stranica za integracije, koje smo ponovo pročitali 7. decembra. Usluge koje daju samo ponude označili smo kao „cena na upit“, a cene po pozivu i po minutu poredimo samo po gornjem obrascu poziva. LobbyStack podaci dolaze sa njegove [stranice sa cenama](/sr/pricing/). Neki dobro rangirani spiskovi navode stare cene: spisak firme MyCase, ažuriran u januaru 2026, navodi $235 i $245 za Ruby paket od 50 minuta, koji danas košta $255. Sledeću proveru cena radimo u martu 2027.
+Ažurirano 7. decembra 2026. Tog dana smo ponovo pročitali svaku cenu i jedinicu naplate na stranici sa cenama ili u centru za pomoć samog dobavljača. Podaci o integracijama i pravnim stranicama potiču iz naše provere od 9. i 10. oktobra 2026, osim Smith.ai stranica za integracije, koje smo ponovo pročitali 7. decembra. Usluge koje daju samo ponude označili smo kao „cena na upit“, a cene po pozivu i po minutu poredimo samo po gornjem obrascu poziva. Digital Construct podaci dolaze sa njegove [stranice sa cenama](/sr/pricing/). Neki dobro rangirani spiskovi navode stare cene: spisak firme MyCase, ažuriran u januaru 2026, navodi $235 i $245 za Ruby paket od 50 minuta, koji danas košta $255. Sledeću proveru cena radimo u martu 2027.
 
 Izvori: stranice sa cenama i Smith.ai stranice za integracije pročitane su 7. decembra 2026, a ostale 9. ili 10. oktobra 2026:
 
@@ -261,6 +261,6 @@ Izvori: stranice sa cenama i Smith.ai stranice za integracije pročitane su 7. d
 - **Ljudi na svakom pozivu, obučeni samo za pravne pozive:** Answering Legal, LEX Reception ili Veza Reception.
 - **Provera sukoba interesa u Vašem CRM-u:** Smith.ai recepcioneri uživo.
 - **Prijem upisan u Clio, MyCase ili Lawmatics:** PATLive, Abby Connect, Smith.ai ili Answering Legal, ili, za AI, Lexidesk i Smith.ai AI Receptionist.
-- **Preliv i pozivi van radnog vremena, sa konsultacijama zakazanim u Google Calendar, Cal.com ili Calendly, za $30 do $100 mesečno:** LobbyStack.
+- **Preliv i pozivi van radnog vremena, sa konsultacijama zakazanim u Google Calendar, Cal.com ili Calendly, za $30 do $100 mesečno:** Digital Construct.
 
-Želite da čujete kako LobbyStack prima poziv novog klijenta pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i isprobajte ga uz 30 minuta razgovora mesečno i besplatan broj na 14 dana, bez kartice. Ako želite da zadržite broj, Starter košta $30 mesečno, bez naknade za aktivaciju.
+Želite da čujete kako Digital Construct prima poziv novog klijenta pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte ga uz 30 minuta razgovora mesečno i besplatan broj na 14 dana, bez kartice. Ako želite da zadržite broj, Starter košta $30 mesečno, bez naknade za aktivaciju.

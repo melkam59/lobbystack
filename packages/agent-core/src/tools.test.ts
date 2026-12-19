@@ -1,10 +1,10 @@
 import { asSchema } from "ai";
-import { demoSnapshot, type BusinessContextSnapshot, type KnowledgeSnippet } from "@lobbystack/shared";
+import { demoSnapshot, type BusinessContextSnapshot, type KnowledgeSnippet } from "@callcenter/shared";
 import { describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ searchKnowledgeEvidence: vi.fn() }));
 
-vi.mock("@lobbystack/domain", async () => ({
+vi.mock("@callcenter/domain", async () => ({
   searchKnowledgeEvidence: mocks.searchKnowledgeEvidence,
   searchAgentKnowledge: (await import("./knowledgeLookup.testing")).knowledgeLookupWith(mocks.searchKnowledgeEvidence),
   recordUnansweredQuestion: vi.fn(async () => null),
@@ -18,7 +18,7 @@ vi.mock("@lobbystack/domain", async () => ({
   verifyWebCallPhoneCode: vi.fn(async () => ({ ok: true })),
 }));
 
-import { bookForCaller, recordUnansweredQuestion, requestCancellationForCaller, requestRescheduleForCaller, requestWebCallPhoneCode, resolveEmployee, searchKnowledgeEvidence, takeMessageForStaff, verifyWebCallPhoneCode, webCallPhoneConfirmed } from "@lobbystack/domain";
+import { bookForCaller, recordUnansweredQuestion, requestCancellationForCaller, requestRescheduleForCaller, requestWebCallPhoneCode, resolveEmployee, searchKnowledgeEvidence, takeMessageForStaff, verifyWebCallPhoneCode, webCallPhoneConfirmed } from "@callcenter/domain";
 import { agentCapabilities, type Conversation } from "./capabilities";
 import { createAgentTools, type AgentChannel } from "./tools";
 

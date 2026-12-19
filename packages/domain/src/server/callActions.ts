@@ -1,7 +1,7 @@
 import { and, eq, gt, inArray, or } from "drizzle-orm";
 
-import { appointmentChangeVerifications, appointments, businessNotifications, inOrder, notifications, unansweredQuestions, webCallPhoneChecks, type DatabaseTransaction } from "@lobbystack/db";
-import { CANCELLATION_REQUEST, RESCHEDULE_REQUEST } from "@lobbystack/shared";
+import { appointmentChangeVerifications, appointments, businessNotifications, inOrder, notifications, unansweredQuestions, webCallPhoneChecks, type DatabaseTransaction } from "@callcenter/db";
+import { CANCELLATION_REQUEST, RESCHEDULE_REQUEST } from "@callcenter/shared";
 
 import type { CallOutcome } from "./callOutcome";
 import { CANCELLATION_CONFIRMATION, RESCHEDULE_CONFIRMATION } from "./notifications";

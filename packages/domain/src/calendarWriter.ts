@@ -1,5 +1,5 @@
 /**
- * Whether the provider's calendar is an event type LobbyStack books, as with
+ * Whether the provider's calendar is an event type Digital Construct Call Center books, as with
  * Cal.com and Calendly, rather than a calendar it adds events to. A booking
  * can outlast its appointment, is public until it's cancelled, and comes with
  * a webhook.
@@ -19,7 +19,7 @@ export type CalendarWriterCandidate = { id: string; provider: string; staffId: s
  * 1. The staff member's own connection over the business's.
  * 2. One with a calendar picked over one without.
  * 3. A booking provider over Google: Cal.com's and Calendly's public booking
- *    pages take bookings LobbyStack doesn't see until it syncs, so their
+ *    pages take bookings Digital Construct Call Center doesn't see until it syncs, so their
  *    bookings are the double-booking risk, and a booking holds the time there
  *    at once.
  * 4. The oldest id, so the choice stays put.

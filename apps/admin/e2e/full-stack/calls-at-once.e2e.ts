@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { and, eq, isNull } from "drizzle-orm";
 
-import { agents, createDatabaseClient, productEvents, refusedCallForwards } from "@lobbystack/db";
-import { finishLiveCall, startLivePhoneCall } from "@lobbystack/domain";
+import { agents, createDatabaseClient, productEvents, refusedCallForwards } from "@callcenter/db";
+import { finishLiveCall, startLivePhoneCall } from "@callcenter/domain";
 
 import navCopy from "../../public/locales/en/nav.json" with { type: "json" };
 
@@ -24,7 +24,7 @@ let thirdParties: ThirdParties;
 let database: Migrator;
 let worker: ReturnType<typeof createDatabaseClient>;
 
-test.beforeAll(async () => { thirdParties = await startThirdParties(); database = migrator(); worker = createDatabaseClient("lobbystack_worker"); });
+test.beforeAll(async () => { thirdParties = await startThirdParties(); database = migrator(); worker = createDatabaseClient("callcenter_worker"); });
 test.afterAll(async () => { await thirdParties.close(); await Promise.all([database.pool.end(), worker.pool.end()]); });
 
 /** A customer's call reaching the business's number, recorded as OpenAI's webhook records it. */

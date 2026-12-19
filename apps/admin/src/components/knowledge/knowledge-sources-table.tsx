@@ -5,7 +5,7 @@ import { FileText, Globe, Text } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { WEBSITE_NOT_FOUND_ERROR } from "@lobbystack/shared";
+import { WEBSITE_NOT_FOUND_ERROR } from "@callcenter/shared";
 
 import { DataTablePagination, paginationFeatures, useDataTablePaginationLabels } from "@/components/data-table/pagination";
 import { matchesSearch } from "@/components/data-table/search-match";

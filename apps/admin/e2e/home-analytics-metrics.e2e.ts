@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 
-import { appointments, calls, contacts, conversations, services, staff } from "@lobbystack/db";
+import { appointments, calls, contacts, conversations, services, staff } from "@callcenter/db";
 
 import agentCopy from "../public/locales/en/agent.json" with { type: "json" };
 import commonCopy from "../public/locales/en/common.json" with { type: "json" };

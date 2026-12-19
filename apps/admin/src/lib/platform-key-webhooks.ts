@@ -1,4 +1,4 @@
-import { configuredPlatformKeys, disableRemovedPlatformKeyWebhooks, PlatformKeyConfigError, type DomainContext } from "@lobbystack/domain";
+import { configuredPlatformKeys, disableRemovedPlatformKeyWebhooks, PlatformKeyConfigError, type DomainContext } from "@callcenter/domain";
 
 import { getDatabase } from "./databases";
 import { shouldAssertAdminDatabaseRoles, type AdminStartupContext } from "./startup-role-assertion";
@@ -18,7 +18,7 @@ export async function disableRemovedPlatformKeyWebhooksAtStartup(
     phase: process.env.NEXT_PHASE,
     environment: process.env,
   },
-  domain: () => DomainContext = () => ({ db: getDatabase("lobbystack_worker").db }),
+  domain: () => DomainContext = () => ({ db: getDatabase("callcenter_worker").db }),
 ): Promise<number | null> {
   // The same deployments that check the database roles at startup: production, outside builds and maintenance.
   if (!shouldAssertAdminDatabaseRoles(context)) return null;

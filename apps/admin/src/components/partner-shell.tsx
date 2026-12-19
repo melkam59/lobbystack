@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, ChevronsUpDown, Contrast, LogOut, Plus, XIcon } from "lucide-react";
 
-import type { PageIntroKey, PartnerRole } from "@lobbystack/shared";
+import type { PageIntroKey, PartnerRole } from "@callcenter/shared";
 import { AnimatedNavigationIcon } from "@/components/animated-navigation-icon";
 import { useBranding } from "@/components/branding-provider";
 import { Main } from "@/components/layout/main";

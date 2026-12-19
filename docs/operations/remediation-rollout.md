@@ -30,7 +30,7 @@ docker compose --env-file .env.example config --quiet
 
 Require the CI `validate` job before release. It depends on workspace checks, the Zapier integration tests, a PostgreSQL role suite, a browser end-to-end job, and three production-image builds. The database job migrates and bootstraps twice, verifies row-level security (RLS), and runs `pnpm test:reliability` against a test database. The browser job runs `bash scripts/e2e-local.sh`, which builds the admin standalone server and exercises the supported EN/FR journeys against disposable PostgreSQL, Redis, and Mailpit containers.
 
-The local reliability suite requires `LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL`, a loopback host, and a test-named database. Set explicit role URLs for the application, authentication, worker, and dispatcher. Set `LOBBYSTACK_SKIP_ENV_FILES=true` to prevent the database CLI from loading local environment files. Run the browser gate with `pnpm e2e:local`; it needs Docker Compose and a Playwright Chromium install.
+The local reliability suite requires `CALLCENTER_RELIABILITY_TEST_DATABASE_URL`, a loopback host, and a test-named database. Set explicit role URLs for the application, authentication, worker, and dispatcher. Set `CALLCENTER_SKIP_ENV_FILES=true` to prevent the database CLI from loading local environment files. Run the browser gate with `pnpm e2e:local`; it needs Docker Compose and a Playwright Chromium install.
 
 ## Review runtime settings
 
@@ -78,7 +78,7 @@ Migration `0057_query_plan_indexes.sql` adds five indexes chosen from local `EXP
 
 Migration `0058_web_call_media_started_at.sql` adds the nullable `calls.media_started_at` column, which records when call audio starts. Existing rows stay null; the migration doesn't infer a start for them.
 
-Each `CREATE INDEX` takes a write lock while it builds. Production starts from an empty schema, so the build is short. Before you run this migration against a large table, move that index into its own file with a `-- lobbystack:concurrent-index <index_name>` header. The loader builds concurrent indexes outside a transaction and repairs an invalid index before it retries.
+Each `CREATE INDEX` takes a write lock while it builds. Production starts from an empty schema, so the build is short. Before you run this migration against a large table, move that index into its own file with a `-- callcenter:concurrent-index <index_name>` header. The loader builds concurrent indexes outside a transaction and repairs an invalid index before it retries.
 
 See [query-plan remediation](../validation/query-plan-remediation.md) for the measured before-and-after plans, rejected candidates, and deferred list. Re-run `scripts/query-plan-check.ts` after a large data change before adding more indexes.
 

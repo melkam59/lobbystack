@@ -1,5 +1,5 @@
-import { PublicApiError, type NumberInventoryProvider } from "@lobbystack/domain";
-import { guardedNumberSearch } from "@lobbystack/providers/telephony/registry";
+import { PublicApiError, type NumberInventoryProvider } from "@callcenter/domain";
+import { guardedNumberSearch } from "@callcenter/providers/telephony/registry";
 
 import { enforceFixedWindow, fixedWindowLimit } from "./fixed-window-limit";
 import { getNumberClaimTokenSecret, getTelephony, numbersConfigured } from "./telephony";

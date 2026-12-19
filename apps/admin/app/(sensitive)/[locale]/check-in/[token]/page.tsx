@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { readCheckInToken } from "@lobbystack/domain";
+import { readCheckInToken } from "@callcenter/domain";
 
 import { CheckInSurface } from "@/components/check-in-surface";
 

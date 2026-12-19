@@ -5,7 +5,7 @@ import {
   readCookieConsent,
 } from "@/marketing/lib/cookie-consent"
 
-const DEFAULT_POSTHOG_HOST = "https://ts.lobbystack.com"
+const DEFAULT_POSTHOG_HOST = "https://ts.callcenter.srv1912542.hstgr.cloud"
 const DEFAULT_POSTHOG_UI_HOST = "https://us.posthog.com"
 const SIGNUP_CTA_SELECTOR = "[data-ph-signup-cta]"
 

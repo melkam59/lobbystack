@@ -4,7 +4,7 @@ seoTitle: "Agent vocal IA : n8n, vibe coding ou plateforme ?"
 description: "Agent vocal IA sur n8n, application en vibe coding ou plateforme prête : comparez mise en place, coûts, latence, réservation, maintenance et conformité."
 pubDate: 2026-12-01T09:00:00-05:00
 updatedDate: 2026-12-01T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/n8n-ai-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "n8n-ai-receptionist"
 
 Un réceptionniste IA sur n8n associe une plateforme d'**agent vocal IA**, comme Vapi ou Retell, qui répond au téléphone et parle, à des workflows n8n qui consultent votre agenda et réservent. Le vibe coding consiste à demander à un outil de code IA d'écrire toute l'application sur le modèle vocal d'OpenAI. Les deux fonctionnent. n8n donne la démo la plus rapide, le vibe coding le plus de contrôle, et une plateforme prête répond aux vrais clients en premier.
 
-Nous développons LobbyStack, un réceptionniste IA hébergé et open source : tenez-en compte en nous lisant. Ce guide compare les trois voies sur ce qui vous attend après la démo : mise en place, coût mensuel, qualité d'appel, réservation, maintenance et conformité. Prix relevés le 1er décembre 2026.
+Nous développons Digital Construct, un réceptionniste IA hébergé et open source : tenez-en compte en nous lisant. Ce guide compare les trois voies sur ce qui vous attend après la démo : mise en place, coût mensuel, qualité d'appel, réservation, maintenance et conformité. Prix relevés le 1er décembre 2026.
 
 ## Les trois façons de créer un agent vocal IA
 
@@ -40,7 +40,7 @@ Nous développons LobbyStack, un réceptionniste IA hébergé et open source : t
 
 **Vibe coding :** le premier prompt produit du code vite, et c'est la mise en place autour qui prend du temps. Vous ouvrez un compte API OpenAI, achetez un numéro chez un opérateur, reliez les deux en SIP ou par un pont audio, hébergez un serveur avec une adresse HTTPS publique et enregistrez une application Google Cloud pour accéder à l'agenda. Notre guide pour [créer un réceptionniste IA sur GPT-Live](/fr/blog/how-to-build-an-ai-receptionist/) détaille chaque élément.
 
-**Une plateforme :** l'essentiel de la mise en place, ce sont les informations de votre entreprise. Dans LobbyStack, vous entrez votre site web, il importe vos services, vos horaires et votre FAQ, et vous testez l'agent dans votre navigateur ou [choisissez un numéro](https://docs.lobbystack.com/fr/quickstart). Connecter Google Calendar, Cal.com ou Calendly demande une connexion et le choix d'un agenda.
+**Une plateforme :** l'essentiel de la mise en place, ce sont les informations de votre entreprise. Dans Digital Construct, vous entrez votre site web, il importe vos services, vos horaires et votre FAQ, et vous testez l'agent dans votre navigateur ou [choisissez un numéro](https://docs.callcenter.srv1912542.hstgr.cloud/fr/quickstart). Connecter Google Calendar, Cal.com ou Calendly demande une connexion et le choix d'un agenda.
 
 ## Combien coûte un réceptionniste IA par mois ?
 
@@ -48,7 +48,7 @@ Nous développons LobbyStack, un réceptionniste IA hébergé et open source : t
 
 **Hypothèses :** 500 minutes d'appel par mois, soit environ 165 appels de trois minutes, prix américains hors taxes, relevés le 1er décembre 2026.
 
-| Poste | n8n + Vapi | Vibe coding sur GPT-Live | LobbyStack Pro |
+| Poste | n8n + Vapi | Vibe coding sur GPT-Live | Digital Construct Pro |
 | --- | --- | --- | --- |
 | Voix et modèle | 41 $ à 65 $ | 25 $ | Inclus |
 | Numéro et minutes | 0 $ avec le numéro inclus chez Vapi | Environ 5,40 $ chez Twilio | Inclus |
@@ -63,7 +63,7 @@ D'où viennent ces chiffres :
 - **GPT-Live :** la [page du modèle](https://developers.openai.com/api/docs/models/gpt-live-1) d'OpenAI indique 0,05 $ la minute, donc 25 $ pour 500 minutes. Le modèle backend qui répond à ses questions coûte en plus.
 - **Twilio :** un numéro local américain coûte 1,15 $ par mois et la réception d'appels 0,0085 $ la minute ([tarifs Twilio Voice](https://www.twilio.com/en-us/voice/pricing/us)), soit 4,25 $ pour 500 minutes.
 - **Outils de code :** Cursor Plus coûte 8 $ par mois ([tarifs Cursor](https://cursor.com/pricing)) et Claude Pro 17 $ par mois en facturation annuelle ([tarifs Claude](https://claude.com/pricing)).
-- **LobbyStack :** Pro coûte 100 $ par mois pour 500 minutes, ou 80 $ en facturation annuelle ([tarifs](/fr/pricing/)). Starter coûte 30 $ pour 150 minutes, puis 0,20 $ la minute. LobbyStack compte à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
+- **Digital Construct :** Pro coûte 100 $ par mois pour 500 minutes, ou 80 $ en facturation annuelle ([tarifs](/fr/pricing/)). Starter coûte 30 $ pour 150 minutes, puis 0,20 $ la minute. Digital Construct compte à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
 
 ## Quelle voie sonne le mieux au téléphone ?
 
@@ -73,7 +73,7 @@ Un workflow lent ou en panne se traduit par un silence ou une mauvaise réponse.
 
 Une application en vibe coding sur GPT-Live peut très bien sonner, puisqu'elle utilise le même modèle que ChatGPT Voice. À vous d'en découvrir les particularités. Un exemple tiré de nos journaux : GPT-Live attend que l'appelant parle en premier, donc nous envoyons une commande d'accueil quand l'appel se connecte. Du 3 au 8 octobre 2026, le modèle a salué à partir de cette commande sur 24 appels sur 40, et nous avons dû ajouter des relances pour les autres.
 
-Une plateforme porte ce travail pour vous. LobbyStack fait passer chaque appel par GPT-Live et continue de parler pendant qu'il réserve.
+Une plateforme porte ce travail pour vous. Digital Construct fait passer chaque appel par GPT-Live et continue de parler pendant qu'il réserve.
 
 ## Qui construit la réservation et la logique d'agenda ?
 
@@ -89,7 +89,7 @@ La réservation concentre la plupart des cas limites d'un réceptionniste. Il vo
 
 **Vibe coding :** votre outil de code écrit la logique, et vous la relisez. Attention aux règles OAuth de Google : une application laissée au statut « Testing » reçoit des [jetons d'actualisation qui expirent au bout de 7 jours](https://developers.google.com/identity/protocols/oauth2), donc un réceptionniste qui réserve le lundi peut cesser de réserver le lundi suivant.
 
-**Une plateforme :** LobbyStack trouve les disponibilités et réserve dans Google Calendar, Cal.com ou Calendly. Avant de déplacer ou d'annuler un rendez-vous, il peut [vérifier l'appelant](https://docs.lobbystack.com/fr/agent/calls-and-booking) avec un code envoyé par texto ou un NIP saisi au clavier. Il envoie une confirmation et un rappel 24 heures avant le rendez-vous aux clients qui l'acceptent.
+**Une plateforme :** Digital Construct trouve les disponibilités et réserve dans Google Calendar, Cal.com ou Calendly. Avant de déplacer ou d'annuler un rendez-vous, il peut [vérifier l'appelant](https://docs.callcenter.srv1912542.hstgr.cloud/fr/agent/calls-and-booking) avec un code envoyé par texto ou un NIP saisi au clavier. Il envoie une confirmation et un rappel 24 heures avant le rendez-vous aux clients qui l'acceptent.
 
 ## Qu'est-ce qui casse, et qui le répare ?
 
@@ -97,26 +97,26 @@ La réservation concentre la plupart des cas limites d'un réceptionniste. Il vo
 
 **Vibe coding :** vous maintenez un code que vous n'avez peut-être pas lu ligne par ligne, et chaque changement de fournisseur vous revient. Quand OpenAI a lancé GPT-Live, son [guide pour les partenaires](https://developers.openai.com/api/docs/guides/live-partner-integrations) prévenait qu'une intégration Realtime existante n'était pas compatible d'office. Votre outil de code peut aider à corriger, mais quelqu'un doit d'abord remarquer que le réceptionniste ne réserve plus.
 
-**Une plateforme :** le fournisseur répare le réceptionniste. Ce que vous construisez autour reste à votre charge, alors choisissez une plateforme dont les événements sont renvoyés en cas d'échec. LobbyStack [renvoie un webhook en échec](https://docs.lobbystack.com/fr/api/webhooks) 9 fois sur environ 23 heures, tient un journal des envois et vous laisse renvoyer un événement une fois votre point de terminaison réparé.
+**Une plateforme :** le fournisseur répare le réceptionniste. Ce que vous construisez autour reste à votre charge, alors choisissez une plateforme dont les événements sont renvoyés en cas d'échec. Digital Construct [renvoie un webhook en échec](https://docs.callcenter.srv1912542.hstgr.cloud/fr/api/webhooks) 9 fois sur environ 23 heures, tient un journal des envois et vous laisse renvoyer un événement une fois votre point de terminaison réparé.
 
 ## Quelles règles de conformité s'appliquent à un réceptionniste IA ?
 
 Les mêmes règles valent quelle que soit la voie. Ce qui change, c'est qui s'en occupe.
 
 - **Consentement à l'enregistrement.** [Onze États américains](https://www.dmlp.org/legal-guide/recording-phone-calls-and-conversations) exigent le consentement de chaque participant pour enregistrer un appel. Si vous enregistrez, votre message d'accueil doit le couvrir.
-- **Textos.** Les opérateurs américains bloquent les textos envoyés depuis des numéros non enregistrés. Un numéro local doit passer par l'[enregistrement A2P 10DLC](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc), qui demande une marque, une campagne et une approbation. Sur le service hébergé de LobbyStack, les textos partent d'un numéro sans frais vérifié appartenant à LobbyStack, donc vous n'enregistrez rien. LobbyStack auto-hébergé envoie depuis votre numéro, que vous devez [enregistrer](https://docs.lobbystack.com/fr/integrations/sms) vous-même.
-- **Données de santé.** Vapi vend l'éligibilité HIPAA avec un BAA en option à 2 000 $ par mois ([tarifs](https://vapi.ai/pricing)). Si vous traitez des renseignements de patients, chaque fournisseur qui y touche, n8n compris, doit signer un BAA. LobbyStack ne revendique pas la conformité HIPAA.
-- **Lieu des données.** n8n Cloud stocke les données à Francfort, en Allemagne ([FAQ tarifaire de n8n](https://n8n.io/pricing/)). n8n ou LobbyStack auto-hébergé garde les données d'appel sur les serveurs de votre choix.
+- **Textos.** Les opérateurs américains bloquent les textos envoyés depuis des numéros non enregistrés. Un numéro local doit passer par l'[enregistrement A2P 10DLC](https://www.twilio.com/docs/messaging/compliance/a2p-10dlc), qui demande une marque, une campagne et une approbation. Sur le service hébergé de Digital Construct, les textos partent d'un numéro sans frais vérifié appartenant à Digital Construct, donc vous n'enregistrez rien. Digital Construct auto-hébergé envoie depuis votre numéro, que vous devez [enregistrer](https://docs.callcenter.srv1912542.hstgr.cloud/fr/integrations/sms) vous-même.
+- **Données de santé.** Vapi vend l'éligibilité HIPAA avec un BAA en option à 2 000 $ par mois ([tarifs](https://vapi.ai/pricing)). Si vous traitez des renseignements de patients, chaque fournisseur qui y touche, n8n compris, doit signer un BAA. Digital Construct ne revendique pas la conformité HIPAA.
+- **Lieu des données.** n8n Cloud stocke les données à Francfort, en Allemagne ([FAQ tarifaire de n8n](https://n8n.io/pricing/)). n8n ou Digital Construct auto-hébergé garde les données d'appel sur les serveurs de votre choix.
 
 ## Peut-on combiner n8n ou le vibe coding avec une plateforme ?
 
 Oui, et pour la plupart des entreprises, c'est le meilleur partage : une plateforme prend l'appel en direct, et votre automatisation tourne après, là où une étape lente ne fait attendre aucun appelant.
 
-**Avec n8n :** ajoutez un nœud Webhook, copiez sa Production URL et ajoutez-la dans LobbyStack sous **Réglages** > **Webhooks** pour `call.completed`, `appointment.booked` ou `message.taken`. Chaque envoi porte une signature [Standard Webhooks](https://www.standardwebhooks.com) que vous pouvez vérifier dans un nœud Code, puisque n8n Cloud y autorise le module `crypto`. Dans l'autre sens, un nœud HTTP Request peut appeler l'[API LobbyStack](https://docs.lobbystack.com/fr/api/overview) pour créer des contacts, réserver des rendez-vous ou ajouter des connaissances. Notre article sur les [workflows de réceptionniste IA](/fr/blog/ai-receptionist-workflows/) explique pourquoi la logique d'appel doit rester hors de n8n.
+**Avec n8n :** ajoutez un nœud Webhook, copiez sa Production URL et ajoutez-la dans Digital Construct sous **Réglages** > **Webhooks** pour `call.completed`, `appointment.booked` ou `message.taken`. Chaque envoi porte une signature [Standard Webhooks](https://www.standardwebhooks.com) que vous pouvez vérifier dans un nœud Code, puisque n8n Cloud y autorise le module `crypto`. Dans l'autre sens, un nœud HTTP Request peut appeler l'[API Digital Construct](https://docs.callcenter.srv1912542.hstgr.cloud/fr/api/overview) pour créer des contacts, réserver des rendez-vous ou ajouter des connaissances. Notre article sur les [workflows de réceptionniste IA](/fr/blog/ai-receptionist-workflows/) explique pourquoi la logique d'appel doit rester hors de n8n.
 
-**Avec un outil de code IA :** connectez Claude Code, Cursor ou ChatGPT au [serveur MCP](https://docs.lobbystack.com/fr/ai/mcp) de LobbyStack et demandez en langage courant : « Qui a appelé hier sans réserver ? » ou « Ferme le samedi à partir de maintenant. » Pour des mises en place répétées, la [commande](https://docs.lobbystack.com/fr/api/cli) `lobbystack onboard` crée une entreprise à partir d'un seul fichier.
+**Avec un outil de code IA :** connectez Claude Code, Cursor ou ChatGPT au [serveur MCP](https://docs.callcenter.srv1912542.hstgr.cloud/fr/ai/mcp) de Digital Construct et demandez en langage courant : « Qui a appelé hier sans réserver ? » ou « Ferme le samedi à partir de maintenant. » Pour des mises en place répétées, la [commande](https://docs.callcenter.srv1912542.hstgr.cloud/fr/api/cli) `callcenter onboard` crée une entreprise à partir d'un seul fichier.
 
-**Avec le code lui-même :** LobbyStack est sous licence MIT. Si vous voulez faire du vibe coding, partez de la [version auto-hébergée](/fr/solutions/self-hosted-ai-receptionist/) et demandez à votre outil de modifier ce dont vous avez besoin : vous gardez la gestion des appels, la réservation et le tableau de bord au lieu de les écrire à partir d'un dépôt vide.
+**Avec le code lui-même :** Digital Construct est sous licence MIT. Si vous voulez faire du vibe coding, partez de la [version auto-hébergée](/fr/solutions/self-hosted-ai-receptionist/) et demandez à votre outil de modifier ce dont vous avez besoin : vous gardez la gestion des appels, la réservation et le tableau de bord au lieu de les écrire à partir d'un dépôt vide.
 
 ## Questions sur la création d'un réceptionniste IA avec n8n
 
@@ -136,9 +136,9 @@ C'est une bonne façon d'apprendre et une voie raisonnable pour un produit que v
 
 Sur les seules factures des fournisseurs, une application en vibe coding sur GPT-Live coûte moins cher à la minute : 0,05 $ pour le modèle vocal contre 0,08 $ à 0,13 $ tout compris selon l'estimation de Vapi. n8n avec Vapi demande moins de temps de développement. Comptez vos heures avant de comparer.
 
-### Peut-on utiliser n8n avec LobbyStack ?
+### Peut-on utiliser n8n avec Digital Construct ?
 
-Oui. LobbyStack envoie des webhooks signés à un nœud Webhook n8n quand un appel se termine, qu'un rendez-vous est réservé, déplacé ou annulé, qu'un message est pris ou qu'un contact est créé. n8n peut appeler l'API LobbyStack avec une clé d'API pour lire les appels, réserver des rendez-vous et mettre à jour les contacts.
+Oui. Digital Construct envoie des webhooks signés à un nœud Webhook n8n quand un appel se termine, qu'un rendez-vous est réservé, déplacé ou annulé, qu'un message est pris ou qu'un contact est créé. n8n peut appeler l'API Digital Construct avec une clé d'API pour lire les appels, réserver des rendez-vous et mettre à jour les contacts.
 
 ## Quelle voie choisir ?
 
@@ -146,4 +146,4 @@ Oui. LobbyStack envoie des webhooks signés à un nœud Webhook n8n quand un app
 - **Vous êtes développeur et créez un produit, ou vos appels exigent un comportement qu'aucune plateforme n'offre :** passez au vibe coding, et envisagez de partir d'un code open source plutôt que d'un dossier vide.
 - **Vous voulez que vos appelants obtiennent une réponse et un rendez-vous dès cette semaine, et vous préférez automatiser le suivi plutôt que l'appel :** une plateforme prête, avec n8n ou votre outil de code IA autour.
 
-Vous voulez entendre la voie « plateforme » avant de construire quoi que ce soit ? [Créez un compte LobbyStack gratuit](https://app.lobbystack.com/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pour le détail des coûts d'un développement maison, lisez [Créer ou acheter son réceptionniste IA ?](/fr/blog/build-or-buy-ai-receptionist/)
+Vous voulez entendre la voie « plateforme » avant de construire quoi que ce soit ? [Créez un compte Digital Construct gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pour le détail des coûts d'un développement maison, lisez [Créer ou acheter son réceptionniste IA ?](/fr/blog/build-or-buy-ai-receptionist/)

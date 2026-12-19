@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { cancelKnowledgeDocument, deleteKnowledgeDocument, deleteWebsiteKnowledge, expandWebsiteCrawl, getKnowledgeDocumentContent, retryKnowledgeDocument, setKnowledgeDocumentActive } from "@lobbystack/domain";
+import { cancelKnowledgeDocument, deleteKnowledgeDocument, deleteWebsiteKnowledge, expandWebsiteCrawl, getKnowledgeDocumentContent, retryKnowledgeDocument, setKnowledgeDocumentActive } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

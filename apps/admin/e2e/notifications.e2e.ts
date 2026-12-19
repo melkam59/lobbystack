@@ -4,8 +4,8 @@ import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { businesses, createDatabaseClient, knowledgeDocuments, withBusinessTransaction } from "@lobbystack/db";
-import { markKnowledgeDocumentFailed, PRODUCT_UPDATE_ENTRIES, postProductUpdates } from "@lobbystack/domain";
+import { businesses, createDatabaseClient, knowledgeDocuments, withBusinessTransaction } from "@callcenter/db";
+import { markKnowledgeDocumentFailed, PRODUCT_UPDATE_ENTRIES, postProductUpdates } from "@callcenter/domain";
 
 import navCopy from "../public/locales/en/nav.json" with { type: "json" };
 
@@ -20,7 +20,7 @@ const prefix = "notifications";
 
 /** A dashboard website import the crawl gave up on, failed the way the worker fails it. */
 async function failWebsiteImport(businessId: string): Promise<void> {
-  const worker = createDatabaseClient("lobbystack_worker");
+  const worker = createDatabaseClient("callcenter_worker");
   try {
     const [document] = await withBusinessTransaction(worker.db, { businessId, actorType: "worker" }, async (tx) => {
       return await tx.insert(knowledgeDocuments).values({ businessId, sourceType: "website", title: "www.example.invalid", sourceUrl: "https://www.example.invalid/", status: "processing" }).returning({ id: knowledgeDocuments.id });
@@ -36,7 +36,7 @@ async function postChangelogUpdates(database: Migrator, businessId: string): Pro
   // Product updates reach hosted businesses only.
   await database.db.update(businesses).set({ deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
   const latest = PRODUCT_UPDATE_ENTRIES.at(-1)!;
-  const worker = createDatabaseClient("lobbystack_worker");
+  const worker = createDatabaseClient("callcenter_worker");
   try {
     return await postProductUpdates({ db: worker.db }, { businessId, entries: [latest], now: new Date(Date.parse(latest.pubDate) + 60 * 60_000) });
   } finally {
@@ -123,7 +123,7 @@ test("the bell's panel, for screenshots", async ({ browser }, testInfo) => {
           if (filled) {
             await database.db.update(businesses).set({ createdAt: new Date(Date.parse(PRODUCT_UPDATE_ENTRIES[0]!.pubDate) - 86_400_000), deploymentMode: "cloud" }).where(eq(businesses.id, owner.businessId));
             await failWebsiteImport(owner.businessId);
-            const worker = createDatabaseClient("lobbystack_worker");
+            const worker = createDatabaseClient("callcenter_worker");
             await postProductUpdates({ db: worker.db }, { businessId: owner.businessId, entries: PRODUCT_UPDATE_ENTRIES, now: new Date(Date.parse(PRODUCT_UPDATE_ENTRIES[0]!.pubDate) + 3 * 60 * 60_000) });
             await worker.pool.end();
           }

@@ -4,7 +4,7 @@ seoTitle: "White Label AI Voice Agent Platforms Compared (2026)"
 description: "Compare six white label AI voice agent platforms on partner price, branding, custom domains, client billing, API access and self-hosting, as of October 2026."
 pubDate: 2026-10-27T11:00:00-04:00
 updatedDate: 2026-10-27T11:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/white-label-ai-voice-agent-platforms-hero.webp"
@@ -15,13 +15,13 @@ canonicalSlug: "white-label-ai-voice-agent-platforms"
 
 A **white label AI voice agent** platform lets an agency sell AI phone agents to its clients under the agency's own brand. The platform runs the calls. The agency puts its name, logo and domain on the client portal, sets the prices and bills the client. Partner prices in this comparison run from $0 to $30,000 a year, as of October 2026.
 
-We compared LobbyStack with five platforms that agencies shortlist: Frontdesk (formerly My AI Front Desk), Synthflow, Trillet, VoiceAIWrapper and Assistable, plus a note on Retell. We checked each vendor's own pricing and help pages on October 27, 2026, and each fact links to the page it came from. LobbyStack sells its own program, [White Label](/white-label/), so read this with that in mind.
+We compared Digital Construct with five platforms that agencies shortlist: Frontdesk (formerly My AI Front Desk), Synthflow, Trillet, VoiceAIWrapper and Assistable, plus a note on Retell. We checked each vendor's own pricing and help pages on October 27, 2026, and each fact links to the page it came from. Digital Construct sells its own program, [White Label](/white-label/), so read this with that in mind.
 
 ## White label AI voice agent platforms at a glance
 
 | Platform | Partner price | Branding and domain | How clients pay | API | Self-hosting or source |
 | --- | --- | --- | --- | --- | --- |
-| LobbyStack | Free tier, then $49, $199 or $499 a month with a shared minute pool | Logo, favicon, color, emails; your own domain on paid tiers | Your Stripe account through Stripe Connect, or billed outside | Platform keys, v1 API, CLI | MIT licensed, every partner feature self-hostable |
+| Digital Construct | Free tier, then $49, $199 or $499 a month with a shared minute pool | Logo, favicon, color, emails; your own domain on paid tiers | Your Stripe account through Stripe Connect, or billed outside | Platform keys, v1 API, CLI | MIT licensed, every partner feature self-hostable |
 | Frontdesk | Custom, from $500 a month | Subdomains only in its reseller tutorial | Built-in Stripe integration, your prices | On Partner and Enterprise | Not listed |
 | Synthflow | Enterprise contracts from $30,000 a year | Custom domain, logo, site name | Outside Synthflow since September 15, 2026 | Subaccounts API | Not listed |
 | Trillet | $99 Studio or $299 Agency a month | Custom domain and branded email on Agency | Stripe billing and invoicing on every plan | Platform API key on every plan | Not listed |
@@ -32,21 +32,21 @@ We compared LobbyStack with five platforms that agencies shortlist: Frontdesk (f
 
 We also tried to include CallFluent. Its site didn't load for us on October 27, 2026, so we left it out instead of quoting third-party reviews.
 
-## LobbyStack: a white label AI receptionist with a shared pool
+## Digital Construct: a white label AI receptionist with a shared pool
 
-[LobbyStack White Label](/white-label/) sells one product: an AI receptionist that answers calls and website chats, books into Google Calendar, Cal.com or Calendly, texts confirmations and transfers urgent calls. You don't build agents from scratch. You set up each client's receptionist, or start it from a template.
+[Digital Construct White Label](/white-label/) sells one product: an AI receptionist that answers calls and website chats, books into Google Calendar, Cal.com or Calendly, texts confirmations and transfers urgent calls. You don't build agents from scratch. You set up each client's receptionist, or start it from a template.
 
 **Partner price.** The Free tier costs $0 and includes 30 voice minutes and 50 chats a month, plus one 14-day trial number. Starter costs $49 a month for 250 minutes and 1,000 chats, Growth $199 for 1,300 minutes and 5,000 chats, and Scale $499 for 4,000 minutes and 10,000 chats. Every client draws on that one pool, with no fee per business. Past the pool, minutes cost $0.20, $0.15 or $0.12 depending on the tier.
 
-**Branding and domain.** Clients sign in on a `receptionistportal.com` subdomain on every tier, or a subdomain of your own website on paid tiers. They see your name, logo, favicon and color, and emails go out under your name. The first text to each customer and HELP replies still name LobbyStack, which carriers require.
+**Branding and domain.** Clients sign in on a `receptionistportal.com` subdomain on every tier, or a subdomain of your own website on paid tiers. They see your name, logo, favicon and color, and emails go out under your name. The first text to each customer and HELP replies still name Digital Construct, which carriers require.
 
 **Client billing.** You connect your Stripe account through Stripe Connect, build packages with a monthly price, an allowance and an optional setup fee, and set overage per client up to a cap. Clients pay at a checkout in your name.
 
-**API.** Platform keys you make in the console reach only your businesses through the [v1 API](/docs/api/) and the `lobbystack onboard` command.
+**API.** Platform keys you make in the console reach only your businesses through the [v1 API](/docs/api/) and the `callcenter onboard` command.
 
-**Source.** The [code is MIT licensed](https://github.com/lobbystack/lobbystack), and every partner feature works on your own servers. The [build story](/blog/white-label-ai-receptionist/) explains how the program works inside.
+**Source.** The [code is MIT licensed](https://github.com/melkam59/callcenter), and every partner feature works on your own servers. The [build story](/blog/white-label-ai-receptionist/) explains how the program works inside.
 
-**Limits.** LobbyStack is a receptionist, so it doesn't run outbound campaigns or let you design call flows for other jobs. Calendar booking works only with Google Calendar, Cal.com and Calendly.
+**Limits.** Digital Construct is a receptionist, so it doesn't run outbound campaigns or let you design call flows for other jobs. Calendar booking works only with Google Calendar, Cal.com and Calendly.
 
 ## Frontdesk (formerly My AI Front Desk)
 
@@ -102,11 +102,11 @@ Then check these five things:
 2. **Who bills the client.** Some platforms bill clients for you through your Stripe account. Synthflow now leaves it to your own system. If you don't have billing software, that decides a lot.
 3. **What your client sees.** Sign in to a trial portal on the custom domain, trigger a password reset, and read the emails and texts your client would get. Look for the vendor's name.
 4. **API and setup speed.** Count how long one new client takes. Templates and an API to create clients matter once you pass ten.
-5. **What happens if you leave.** Ask whether you can export clients, run the software yourself, or hand a client back to the vendor. Of the platforms here, only LobbyStack lists public source code.
+5. **What happens if you leave.** Ask whether you can export clients, run the software yourself, or hand a client back to the vendor. Of the platforms here, only Digital Construct lists public source code.
 
-## Choose LobbyStack when
+## Choose Digital Construct when
 
-Choose LobbyStack when you sell an AI receptionist to small businesses and want to start without paying: the Free tier needs no card and includes a trial number for a real demo call. The $49 Starter tier comes with a shared pool, two numbers and your own domain. Clients pay you through your own Stripe account, and the MIT license lets you move the whole program onto your own servers later.
+Choose Digital Construct when you sell an AI receptionist to small businesses and want to start without paying: the Free tier needs no card and includes a trial number for a real demo call. The $49 Starter tier comes with a shared pool, two numbers and your own domain. Clients pay you through your own Stripe account, and the MIT license lets you move the whole program onto your own servers later.
 
 Choose another platform when you need outbound campaigns, custom call flows for other jobs, branded email from your own domain, or GoHighLevel at the center of your stack. Our [GoHighLevel comparison](/blog/gohighlevel-ai-receptionist-alternative/) covers that last case, and our guide to [selling a white label AI agent](/blog/white-label-ai-agent/) compares a branded dashboard with your own UI.
 
@@ -118,12 +118,12 @@ It's an AI agent, for voice calls or chat, that a reseller sells under its own b
 
 ### What is the cheapest white label AI voice agent platform?
 
-LobbyStack and VoiceAIWrapper both start at $0, as of October 2026. LobbyStack's Free tier includes 30 minutes a month and a 14-day trial number. VoiceAIWrapper's Pay as You Go covers one client with one-time testing credits.
+Digital Construct and VoiceAIWrapper both start at $0, as of October 2026. Digital Construct's Free tier includes 30 minutes a month and a 14-day trial number. VoiceAIWrapper's Pay as You Go covers one client with one-time testing credits.
 
 ### Can I self-host a white label AI receptionist?
 
-With LobbyStack, yes. The code is MIT licensed and every partner feature runs on your own servers. The other platforms here are hosted, and none lists source access on the pages we read.
+With Digital Construct, yes. The code is MIT licensed and every partner feature runs on your own servers. The other platforms here are hosted, and none lists source access on the pages we read.
 
 ## Verdict
 
-For a broad AI voice agent builder with a contract, look at Synthflow. Trillet offers the clearest published pricing for agencies with many minutes, and Assistable fits agencies built on GoHighLevel. For an AI receptionist you can brand, bill through your own Stripe and run yourself if you need to, [start LobbyStack White Label on the Free tier](/white-label/). The [guide to starting an AI receptionist business](/blog/start-ai-receptionist-business/) covers what comes after you pick a platform.
+For a broad AI voice agent builder with a contract, look at Synthflow. Trillet offers the clearest published pricing for agencies with many minutes, and Assistable fits agencies built on GoHighLevel. For an AI receptionist you can brand, bill through your own Stripe and run yourself if you need to, [start Digital Construct White Label on the Free tier](/white-label/). The [guide to starting an AI receptionist business](/blog/start-ai-receptionist-business/) covers what comes after you pick a platform.

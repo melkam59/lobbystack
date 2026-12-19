@@ -1,6 +1,6 @@
 /** What the dashboard says once an operator picks a Calendly event type. */
 export type CalendlyEventTypeWarning =
-  /** Required questions LobbyStack can't answer, so Calendly refuses every booking. */
+  /** Required questions Digital Construct Call Center can't answer, so Calendly refuses every booking. */
   | { code: "required_questions"; questions: string[] }
   /** Services last a length other than the event type's, and Calendly books only its default length. */
   | { code: "missing_lengths"; lengths: number[] }

@@ -2,7 +2,7 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 
-import { createDatabaseClient } from "@lobbystack/db";
+import { createDatabaseClient } from "@callcenter/db";
 
 import frOnboarding from "../public/locales/fr/onboarding.json" with { type: "json" };
 import enOnboarding from "../public/locales/en/onboarding.json" with { type: "json" };
@@ -15,7 +15,7 @@ const prefix = "supported-journey";
 async function cleanupFixtures(): Promise<void> {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) return;
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   try {
     await database.db.execute(sql`delete from public.businesses where slug like ${`${prefix}-%`}`);
     await database.db.execute(sql`delete from public.outbox_messages where aggregate_id in (select id from public.users where email like ${`${prefix}-%@example.invalid`})`);
@@ -45,19 +45,19 @@ test.afterAll(cleanupFixtures);
 
 test("English signup proves the verification email and reaches onboarding", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
   await signUpAndVerify(page, "en", testInfo);
   await expect(page.getByLabel(enOnboarding.businessName.label)).toBeVisible();
   await expect(page.getByRole("button", { name: enOnboarding.businessName.continue })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("en");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale"))).toBe("en");
 });
 
 test("French signup keeps its locale through verification and onboarding", async ({ page }, testInfo) => {
   test.setTimeout(120_000);
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "fr"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "fr"));
   await signUpAndVerify(page, "fr", testInfo);
   await expect(page.getByLabel(frOnboarding.businessName.label)).toBeVisible();
   await expect(page.getByRole("button", { name: frOnboarding.businessName.continue })).toBeVisible();
   await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe("fr");
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("fr");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale"))).toBe("fr");
 });

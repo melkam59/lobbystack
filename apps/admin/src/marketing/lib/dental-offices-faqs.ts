@@ -4,22 +4,22 @@ export const dentalOfficesFaqs: FaqItem[] = [
   {
     question: "What is a dental AI receptionist?",
     answer:
-      "A dental AI receptionist is a voice AI that answers a practice's phone. It books appointments, answers questions about hours and accepted insurance, takes messages and transfers emergencies to a person. Practices use one for overflow, lunch and after-hours calls, or for every call. LobbyStack books into Google Calendar, Cal.com or Calendly. Some dental-specific products write bookings into practice management software instead.",
+      "A dental AI receptionist is a voice AI that answers a practice's phone. It books appointments, answers questions about hours and accepted insurance, takes messages and transfers emergencies to a person. Practices use one for overflow, lunch and after-hours calls, or for every call. Digital Construct books into Google Calendar, Cal.com or Calendly. Some dental-specific products write bookings into practice management software instead.",
   },
   {
     question: "How much does an AI dental receptionist cost?",
     answer:
-      "LobbyStack costs $30 a month on Starter or $100 a month on Pro, with no setup fee. Starter includes 150 minutes, then $0.20 a minute. Pro includes 500 minutes, then $0.18 a minute, so 1,000 minutes a month on Pro costs $190. Calls under 10 seconds and calls ended as spam don't count. Dental-specific receptionists that published prices ran from $299 a month per location, billed annually (Dentina), to $1,199 a month (Viva AI) when we checked on October 27, 2026.",
+      "Digital Construct costs $30 a month on Starter or $100 a month on Pro, with no setup fee. Starter includes 150 minutes, then $0.20 a minute. Pro includes 500 minutes, then $0.18 a minute, so 1,000 minutes a month on Pro costs $190. Calls under 10 seconds and calls ended as spam don't count. Dental-specific receptionists that published prices ran from $299 a month per location, billed annually (Dentina), to $1,199 a month (Viva AI) when we checked on October 27, 2026.",
   },
   {
-    question: "Is LobbyStack HIPAA compliant?",
+    question: "Is Digital Construct HIPAA compliant?",
     answer:
-      "LobbyStack makes no HIPAA claim. For each call it saves the recording, a transcript, a one-line summary, the caller's number and the name they give, and any appointment it booked. Paid plans keep recordings and transcripts for 90 days and messages for 365 days. Free keeps them for 30 days. Self-hosting keeps LobbyStack's copy of that data on your own servers, but Twilio and OpenAI still process the call audio. Check with your compliance officer before patients call.",
+      "Digital Construct makes no HIPAA claim. For each call it saves the recording, a transcript, a one-line summary, the caller's number and the name they give, and any appointment it booked. Paid plans keep recordings and transcripts for 90 days and messages for 365 days. Free keeps them for 30 days. Self-hosting keeps Digital Construct's copy of that data on your own servers, but Twilio and OpenAI still process the call audio. Check with your compliance officer before patients call.",
   },
   {
     question: "Can it book directly into Dentrix or Open Dental?",
     answer:
-      "No. LobbyStack books into Google Calendar, Cal.com or Calendly and doesn't connect to Dentrix, Open Dental, Eaglesoft or other practice management software, so your team copies new bookings over. Signed webhooks and the REST API can send booking and call data to Zapier or your own tools. If you need bookings written into your PMS, Dentina names 11 systems it writes bookings back to, and Peerlogic names 8 it integrates with (checked October 27, 2026).",
+      "No. Digital Construct books into Google Calendar, Cal.com or Calendly and doesn't connect to Dentrix, Open Dental, Eaglesoft or other practice management software, so your team copies new bookings over. Signed webhooks and the REST API can send booking and call data to Zapier or your own tools. If you need bookings written into your PMS, Dentina names 11 systems it writes bookings back to, and Peerlogic names 8 it integrates with (checked October 27, 2026).",
   },
   {
     question: "How does it handle a dental emergency call?",
@@ -34,12 +34,12 @@ export const dentalOfficesFaqs: FaqItem[] = [
   {
     question: "Can it book new patient appointments?",
     answer:
-      "Yes. It collects the new patient's name, phone number, insurance carrier, reason for the visit and preferred time, then books an open slot in Google Calendar, Cal.com or Calendly within your opening hours. You can also have it save the preferred time as a request for your team to confirm. If the patient agrees, it texts a confirmation and a reminder 24 hours before. On LobbyStack Cloud, texts reach US and Canadian numbers.",
+      "Yes. It collects the new patient's name, phone number, insurance carrier, reason for the visit and preferred time, then books an open slot in Google Calendar, Cal.com or Calendly within your opening hours. You can also have it save the preferred time as a request for your team to confirm. If the patient agrees, it texts a confirmation and a reminder 24 hours before. On Digital Construct Cloud, texts reach US and Canadian numbers.",
   },
   {
     question: "Which languages can patients speak?",
     answer:
-      "Patients can speak 70+ languages. The receptionist switches when a patient speaks another language or asks for one, and you pick the language the greeting uses. It runs on OpenAI GPT-Live, and LobbyStack's pricing lists no language add-on.",
+      "Patients can speak 70+ languages. The receptionist switches when a patient speaks another language or asks for one, and you pick the language the greeting uses. It runs on OpenAI GPT-Live, and Digital Construct's pricing lists no language add-on.",
   },
   {
     question: "Does it answer at lunch, after hours and on weekends?",
@@ -54,6 +54,6 @@ export const dentalOfficesFaqs: FaqItem[] = [
   {
     question: "Does an AI receptionist replace my dental receptionist?",
     answer:
-      "No. LobbyStack covers the phone: it answers, books, handles routine questions, takes messages and transfers urgent calls. Check-in, payments, insurance verification, entering bookings into your PMS and replies to patient texts stay with your staff. It doesn't run recall campaigns, and the only outgoing calls it places are transfers.",
+      "No. Digital Construct covers the phone: it answers, books, handles routine questions, takes messages and transfers urgent calls. Check-in, payments, insurance verification, entering bookings into your PMS and replies to patient texts stay with your staff. It doesn't run recall campaigns, and the only outgoing calls it places are transfers.",
   },
 ]

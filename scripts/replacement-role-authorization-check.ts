@@ -2,17 +2,17 @@ import { randomUUID } from "node:crypto";
 
 import { eq } from "drizzle-orm";
 
-import { businesses, businessMemberships, contacts, conversations, createDatabaseClient, users, withBusinessTransaction } from "@lobbystack/db";
-import { appendMessage, completeVoiceFollowUpTasks, listContacts, setAutomationState, setContactSmsManualBlock } from "@lobbystack/domain";
+import { businesses, businessMemberships, contacts, conversations, createDatabaseClient, users, withBusinessTransaction } from "@callcenter/db";
+import { appendMessage, completeVoiceFollowUpTasks, listContacts, setAutomationState, setContactSmsManualBlock } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
 async function main(): Promise<void> {
-  const auth = createDatabaseClient("lobbystack_auth");
-  const app = createDatabaseClient("lobbystack_app");
-  const worker = createDatabaseClient("lobbystack_worker");
+  const auth = createDatabaseClient("callcenter_auth");
+  const app = createDatabaseClient("callcenter_app");
+  const worker = createDatabaseClient("callcenter_worker");
   const businessId = randomUUID();
   const ownerId = randomUUID();
   const schedulerId = randomUUID();

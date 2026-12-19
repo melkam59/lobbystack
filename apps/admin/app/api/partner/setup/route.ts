@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getPartnerSetupGuide, setPartnerSetupStepsSkipped } from "@lobbystack/domain";
+import { getPartnerSetupGuide, setPartnerSetupStepsSkipped } from "@callcenter/domain";
 import { partnerRoute } from "@/lib/partner-request";
 import { withStripeConnect } from "@/lib/stripe-connect";
 

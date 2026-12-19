@@ -23,12 +23,12 @@ AS $$
       EXISTS (SELECT 1 FROM public.knowledge_snippets s WHERE s.business_id = p.business_id AND s.active)
       OR EXISTS (SELECT 1 FROM public.knowledge_documents d WHERE d.business_id = p.business_id AND d.active AND d.status = 'indexed')
     )
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_summary_backfill_businesses() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_summary_backfill_businesses() TO lobbystack_dispatcher;
+GRANT EXECUTE ON FUNCTION app.list_summary_backfill_businesses() TO callcenter_dispatcher;
 
 -- Businesses with a chunk the re-embed job would pick up: embedded with
 -- another model, not embedded, or pending or failed. Each test reads an index
@@ -55,9 +55,9 @@ AS $$
           AND (c.embedding IS NULL OR c.embedding_status IN ('pending', 'failed'))
       )
     )
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_reembed_businesses(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_reembed_businesses(text) TO lobbystack_dispatcher;
+GRANT EXECUTE ON FUNCTION app.list_reembed_businesses(text) TO callcenter_dispatcher;

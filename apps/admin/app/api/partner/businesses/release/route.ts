@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { releaseBusiness } from "@lobbystack/domain";
+import { releaseBusiness } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 import { withStripeConnect } from "@/lib/stripe-connect";

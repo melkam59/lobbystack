@@ -50,7 +50,7 @@ describe("worker failure reporting", () => {
     createFailureReporter().attach(events as never, "default");
     events.emit("failed", job(5, 5), new Error("Polar API returned 503"));
     await vi.waitFor(() => expect(mocks.capture).toHaveBeenCalledTimes(1));
-    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "lobbystack-worker", release: "development" });
+    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "callcenter-worker", release: "development" });
   });
 
   it("names the release as the telemetry resource does, skipping an empty Railway variable", async () => {
@@ -78,7 +78,7 @@ describe("worker failure reporting", () => {
     vi.stubEnv("POSTHOG_CAPTURE_DEV_EXCEPTIONS", "true");
     events.emit("failed", job(5, 5), new Error("Authentication email delivery requires SMTP configuration."));
     await vi.waitFor(() => expect(mocks.capture).toHaveBeenCalledTimes(1));
-    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "lobbystack-worker" });
+    expect(mocks.capture.mock.calls[0]![2]).toMatchObject({ service: "callcenter-worker" });
   });
 
   it("captures the final attempt of a job as one PostHog issue", async () => {
@@ -91,9 +91,9 @@ describe("worker failure reporting", () => {
     expect(error.name).toBe("WorkerJobFailure");
     expect(error.message).toBe("webhook.deliver: Polar API returned 503 for business [id]");
     expect(error.stack).toContain("failureReporting.test.ts");
-    expect(distinctId).toBe("system:lobbystack-worker");
+    expect(distinctId).toBe("system:callcenter-worker");
     expect(properties).toMatchObject({
-      service: "lobbystack-worker",
+      service: "callcenter-worker",
       alertable: true,
       queue: "default",
       job_type: "webhook.deliver",

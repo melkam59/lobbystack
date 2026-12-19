@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const domain = vi.hoisted(() => ({ updateApiKey: vi.fn(), revokeApiKey: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => domain);
+vi.mock("@callcenter/domain", () => domain);
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { PATCH } from "./route";

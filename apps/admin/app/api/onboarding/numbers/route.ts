@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { businesses } from "@lobbystack/db";
-import { browserNumberCountry, joinNumberWaitlist, neutralRefusal, numberCountries, numberRegistrationCountries, onboardingNumberTrialOutlook, publicRefusalCode, trialCountries, trialPhoneCountries, verifiedPhone } from "@lobbystack/domain";
+import { businesses } from "@callcenter/db";
+import { browserNumberCountry, joinNumberWaitlist, neutralRefusal, numberCountries, numberRegistrationCountries, onboardingNumberTrialOutlook, publicRefusalCode, trialCountries, trialPhoneCountries, verifiedPhone } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute, reportRefusal } from "@/lib/operator-request";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";

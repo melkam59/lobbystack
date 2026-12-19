@@ -4,24 +4,24 @@ Status: approved by the owner on 2026-12-04
 
 ## Problem Statement
 
-LobbyStack sells numbers in the US, Canada, Puerto Rico, the UK, Australia and New Zealand. A business in France, Germany, Spain, Italy, Mexico or Serbia can sign up, but the number step has nothing to offer it, so it never hears its agent answer a real call.
+Digital Construct Call Center sells numbers in the US, Canada, Puerto Rico, the UK, Australia and New Zealand. A business in France, Germany, Spain, Italy, Mexico or Serbia can sign up, but the number step has nothing to offer it, so it never hears its agent answer a real call.
 
-The UK, Australian and New Zealand numbers go out under one Twilio regulatory bundle per country in LobbyStack's own name. That shortcut doesn't work in the six new countries. Their regulators want the business that answers the number on the paperwork, with an address in the country and its own registry documents.
+The UK, Australian and New Zealand numbers go out under one Twilio regulatory bundle per country in Digital Construct Call Center's own name. That shortcut doesn't work in the six new countries. Their regulators want the business that answers the number on the paperwork, with an address in the country and its own registry documents.
 
 ## Solution
 
-The business submits what its country's regulator asks for, from the dashboard. LobbyStack builds the carrier's registration from it through the carrier's API, submits it, and buys the number as soon as the carrier approves. No one at LobbyStack touches the case.
+The business submits what its country's regulator asks for, from the dashboard. Digital Construct Call Center builds the carrier's registration from it through the carrier's API, submits it, and buys the number as soon as the carrier approves. No one at Digital Construct Call Center touches the case.
 
 The owner decided:
 
 - **Countries**: Spain, Italy, Mexico, France and Germany
-- **Price**: each number costs exactly what the carrier charges LobbyStack for it each month, with no margin, on paid plans
+- **Price**: each number costs exactly what the carrier charges Digital Construct Call Center for it each month, with no margin, on paid plans
 - **Free trials**: allowed in these countries, through the same checks as every other free trial number, the mobile verified by text among them, with the documents and the carrier's review on top
 - **No manual step**: from the form to a live number, everything runs through carrier APIs
 
 ## Research
 
-Figures come from Twilio's Regulations, Pricing and AvailablePhoneNumbers APIs on LobbyStack's account on 2026-12-04, read-only, and from Telnyx's published requirement pages. Prices are US dollars.
+Figures come from Twilio's Regulations, Pricing and AvailablePhoneNumbers APIs on Digital Construct Call Center's account on 2026-12-04, read-only, and from Telnyx's published requirement pages. Prices are US dollars.
 
 | Country | Carrier | Kind to sell | Non-local business | Address | Texts | Monthly price | Inbound per minute | Review |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,14 +34,14 @@ Figures come from Twilio's Regulations, Pricing and AvailablePhoneNumbers APIs o
 
 Serbia is left out for now: Telnyx charges $25 a month plus $25 upfront.
 
-Twilio prices a phone call to a number at $0.010 a minute; the SIP trunk price above replaces it for numbers on the trunk, which every LobbyStack number joins. Telnyx doesn't publish per-country number or minute prices without an account key, and none was available for this research. Its search returns each number's monthly price, so the product reads it at search time rather than from a catalog.
+Twilio prices a phone call to a number at $0.010 a minute; the SIP trunk price above replaces it for numbers on the trunk, which every Digital Construct Call Center number joins. Telnyx doesn't publish per-country number or minute prices without an account key, and none was available for this research. Its search returns each number's monthly price, so the product reads it at search time rather than from a catalog.
 
 ### Why these carriers and kinds
 
 - **France**: Twilio stocks local and national (+33 9) numbers, both $1.35. Mobile isn't in stock. Local numbers need a Kbis extract and a proof of address in France. The national numbers report text support in Twilio's inventory; that needs a live test before the product offers them.
 - **Germany**: Twilio stocks local ($1.35) and mobile ($30) numbers. Mobile numbers text, but at 22 times the price. Both need a commercial register extract, trade licence or tax document for the registration number, the name and the address.
 - **Mexico**: Twilio stocks local ($6.25), mobile ($15) and toll-free ($30) numbers. Local numbers need a business registration and a proof of address. Mobile numbers text, but also need the representative's ID and proof of their authority.
-- **Spain**: Twilio publishes a Spanish regulation but has no Spanish price or stock on LobbyStack's account, so Spain goes to Telnyx. Telnyx asks for the company registration certificate, the CIF, the representative's name and phone, and an address that matches the area code.
+- **Spain**: Twilio publishes a Spanish regulation but has no Spanish price or stock on Digital Construct Call Center's account, so Spain goes to Telnyx. Telnyx asks for the company registration certificate, the CIF, the representative's name and phone, and an address that matches the area code.
 - **Italy**: Twilio has no local or toll-free stock, and its Italian mobile numbers take texts but not calls ($45). Telnyx sells local numbers under a requirement group, which Italy makes mandatory. It asks for the representative's ID front and back, birth date and place, gender, nationality and ID details, the company registration certificate, the VAT number and an Italian address, all as PDF.
 - **Serbia**: Twilio publishes a regulation with no requirements and has no stock. Telnyx sells local numbers to registered Serbian companies: representative's ID, company registration, APR registration document, a letter of intent signed within the month, contact email, and a Serbian address with proof. Open pull request #418 adds a third carrier for Serbian landlines with an Asterisk bridge and a city picker. It takes no documents through an API, so it can't run this flow. This spec uses Telnyx for Serbia and leaves #418 as a separate decision.
 
@@ -77,7 +77,7 @@ The business moves through one registration per country and kind of number. An a
 
 ### Where documents live
 
-Uploads pass through the admin's memory to the carrier in the same request: at most 10 MB a file, PDF, JPEG or PNG, and PDF only for Italy. Nothing goes to object storage, the database, logs or telemetry. LobbyStack stores the carrier's IDs for the bundle or group, end user, address and documents, the status, and the carrier's rejection reason. Field values, such as names, tax numbers and birth dates, go to the carrier and nowhere else. Deleting the business, or a registration that never reached approval, deletes the carrier's objects too. When the deleted business's number still uses its registration, the carrier refuses the deletion until the number's release goes through, so the worker tries again every 15 minutes for a day and then reports the job as failed.
+Uploads pass through the admin's memory to the carrier in the same request: at most 10 MB a file, PDF, JPEG or PNG, and PDF only for Italy. Nothing goes to object storage, the database, logs or telemetry. Digital Construct Call Center stores the carrier's IDs for the bundle or group, end user, address and documents, the status, and the carrier's rejection reason. Field values, such as names, tax numbers and birth dates, go to the carrier and nowhere else. Deleting the business, or a registration that never reached approval, deletes the carrier's objects too. When the deleted business's number still uses its registration, the carrier refuses the deletion until the number's release goes through, so the worker tries again every 15 minutes for a day and then reports the job as failed.
 
 ## Billing at cost
 
@@ -92,7 +92,7 @@ The differences from extra numbers today:
 
 ### Free trial
 
-The trial number costs the business nothing, and LobbyStack pays the carrier's first month. A trial covers a kind whose monthly price is $7 or less: France, Germany, Mexico, Spain and Italy local today, and not Serbia. Australia stays paid only under the same rule. When the business subscribes, the number's months start billing on the add-on, and the trial converts as it does today.
+The trial number costs the business nothing, and Digital Construct Call Center pays the carrier's first month. A trial covers a kind whose monthly price is $7 or less: France, Germany, Mexico, Spain and Italy local today, and not Serbia. Australia stays paid only under the same rule. When the business subscribes, the number's months start billing on the add-on, and the trial converts as it does today.
 
 ## Trial rules
 

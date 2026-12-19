@@ -57,7 +57,7 @@ Every slice also runs `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build
 
 Migrations 0184 to 0188 built this. Three choices affect later slices:
 
-- **Backfill:** 0184 fills the four small tables in the migration. `calls` and `conversations` take their old rows from `backfillAgentLinks`, which `migrate` runs last. It commits 1,000 rows at a time, skips locked rows, stops after 20 minutes, and resumes on the next run. Run `pnpm --filter @lobbystack/db db:backfill-agent-links` to finish it by hand. It prints how many rows are left, and exits non-zero if any are.
+- **Backfill:** 0184 fills the four small tables in the migration. `calls` and `conversations` take their old rows from `backfillAgentLinks`, which `migrate` runs last. It commits 1,000 rows at a time, skips locked rows, stops after 20 minutes, and resumes on the next run. Run `pnpm --filter @callcenter/db db:backfill-agent-links` to finish it by hand. It prints how many rows are left, and exits non-zero if any are.
 - **NOT NULL:** Before the next release validates the checks, confirm that the backfill reports 0 left on `calls` and `conversations`. Then validate `*_agent_id_present` on all six tables and set NOT NULL.
 - **Foreign keys:** The composite keys are deferred, so a cross-business write fails at commit. The trigger also runs on update, because the NOT VALID check applies to any row that changes. `app.default_agent_id` creates the default agent for a business that has none.
 
@@ -128,7 +128,7 @@ Raphael decided:
 
 ### 6. Add agents to the public API
 
-- Keep `/receptionist`, its operation names, `lobbystack receptionist`, the manifest's `receptionist:` key, webhook event names and transcript's `speaker: "receptionist"`. `/receptionist` and `/rules` act on the default agent.
+- Keep `/receptionist`, its operation names, `callcenter receptionist`, the manifest's `receptionist:` key, webhook event names and transcript's `speaker: "receptionist"`. `/receptionist` and `/rules` act on the default agent.
 - Add `agent_id` to calls and messages, and add `/agents`.
 - Update the OpenAPI document, the CLI docs and their `fr` and `es` copies.
 

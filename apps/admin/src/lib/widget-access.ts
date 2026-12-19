@@ -1,9 +1,9 @@
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { businesses, inOrder, widgetKeys, withBusinessTransaction } from "@lobbystack/db";
-import { bearerToken } from "@lobbystack/domain";
-import { normalizeRuntimeLocale, type RuntimeLocale, type WidgetConfig, type WidgetKeyConfig } from "@lobbystack/shared";
+import { businesses, inOrder, widgetKeys, withBusinessTransaction } from "@callcenter/db";
+import { bearerToken } from "@callcenter/domain";
+import { normalizeRuntimeLocale, type RuntimeLocale, type WidgetConfig, type WidgetKeyConfig } from "@callcenter/shared";
 
 import { getWorkerDatabase, jsonError } from "./api-helpers";
 import { isHostSiteWidgetKeyHash } from "./browser-call-country";
@@ -22,7 +22,7 @@ export type WidgetSession = {
   defaultLocale: RuntimeLocale;
   config: WidgetConfig;
   visitorId?: string;
-  /** LobbyStack's own chat on lobbystack.com, whose calls follow the landing demo's country rule. */
+  /** Digital Construct Call Center's own chat on callcenter.srv1912542.hstgr.cloud, whose calls follow the landing demo's country rule. */
   hostSiteWidget: boolean;
 };
 

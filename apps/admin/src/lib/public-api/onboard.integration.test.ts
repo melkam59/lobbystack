@@ -6,18 +6,18 @@ import { join } from "node:path";
 import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
-import { agentRules, agents, auditLogs, businesses, businessInvitations, createDatabaseClient, knowledgeSnippets, outboxMessages, partners, services, users } from "@lobbystack/db";
-import { createPartnerPlatformKey, forgetCachedBrands, revokePartnerPlatformKey, signUpPartner, type DomainContext, type PartnerMemberActor } from "@lobbystack/domain";
-import { apiOperations, type ApiOperation } from "@lobbystack/shared";
+import { agentRules, agents, auditLogs, businesses, businessInvitations, createDatabaseClient, knowledgeSnippets, outboxMessages, partners, services, users } from "@callcenter/db";
+import { createPartnerPlatformKey, forgetCachedBrands, revokePartnerPlatformKey, signUpPartner, type DomainContext, type PartnerMemberActor } from "@callcenter/domain";
+import { apiOperations, type ApiOperation } from "@callcenter/shared";
 
-// lobbystack onboard with a partner's platform key, end to end: the CLI, run
+// callcenter onboard with a partner's platform key, end to end: the CLI, run
 // through its own test harness, sends its requests to the admin's v1 route
 // handlers, which resolve the key and act on PostgreSQL with RLS, under the
-// lobbystack_worker role as the admin does, and lobbystack_app where the
+// callcenter_worker role as the admin does, and callcenter_app where the
 // console's partner operations run.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -50,9 +50,9 @@ function roleUrl(role: string): string {
   return url.toString();
 }
 
-const migrator = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
-const app = setup.testUrl ? createDatabaseClient("lobbystack_app", { DATABASE_URL: roleUrl("lobbystack_app") }) : undefined;
-const worker = setup.testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const migrator = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const app = setup.testUrl ? createDatabaseClient("callcenter_app", { DATABASE_URL: roleUrl("callcenter_app") }) : undefined;
+const worker = setup.testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 if (app && worker) setup.contexts = { app: () => ({ db: app.db }), worker: () => ({ db: worker.db }) };
 const appContext = (): DomainContext => ({ db: app!.db });
 
@@ -98,7 +98,7 @@ afterAll(async () => {
   await Promise.all([migrator?.pool.end(), app?.pool.end(), worker?.pool.end()]);
 });
 
-describe.skipIf(!setup.testUrl)("lobbystack onboard with a partner's platform key, through the admin's v1 routes", () => {
+describe.skipIf(!setup.testUrl)("callcenter onboard with a partner's platform key, through the admin's v1 routes", () => {
   it("creates the partner's business with its owner's invitation, sets it up, changes nothing on a rerun, and stops once the key is revoked", async () => {
     for (const [name, value] of Object.entries(environment)) vi.stubEnv(name, value);
     try {
@@ -111,7 +111,7 @@ describe.skipIf(!setup.testUrl)("lobbystack onboard with a partner's platform ke
       const owner: PartnerMemberActor = { kind: "member", partnerId, userId: ownerId, role: "owner" };
       const { key, platformKey } = await createPartnerPlatformKey(appContext(), owner, { name: "Client onboarding", scopes: ["businesses:create", "business:read", "business:write", "knowledge:read", "knowledge:write", "team:manage"] });
 
-      const directory = await mkdtemp(join(tmpdir(), "lobbystack-onboard-"));
+      const directory = await mkdtemp(join(tmpdir(), "callcenter-onboard-"));
       made.directories.push(directory);
       const manifest = join(directory, "harbor.yaml");
       const clientEmail = `owner-${randomUUID()}@harbor.example`;
@@ -137,7 +137,7 @@ describe.skipIf(!setup.testUrl)("lobbystack onboard with a partner's platform ke
         `owner: { email: ${clientEmail} }`,
         "",
       ].join("\n"));
-      const onboard = async (args: string[] = []) => await runCli(["onboard", manifest, "--yes", "--json", ...args], { fetch: adminFetch as typeof fetch, env: { LOBBYSTACK_API_KEY: key } });
+      const onboard = async (args: string[] = []) => await runCli(["onboard", manifest, "--yes", "--json", ...args], { fetch: adminFetch as typeof fetch, env: { CALLCENTER_API_KEY: key } });
 
       const first = await onboard();
       expect(first.err).toBe("");

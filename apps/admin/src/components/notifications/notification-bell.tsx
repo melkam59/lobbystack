@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Bell } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { BusinessNotificationItem } from "@lobbystack/shared";
+import type { BusinessNotificationItem } from "@callcenter/shared";
 
 import { NotificationListSkeleton } from "@/components/loading-skeletons";
 import { useTelemetry } from "@/components/product-analytics";

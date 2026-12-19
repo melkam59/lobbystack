@@ -34,7 +34,7 @@ Recommended ordering relative to replacement maintenance mode:
 
 1. **Publish the window** and name the provider coordinator, reconciliation owner, and rollback authority (all `UNASSIGNED` until recorded).
 2. **Provider pause or retry allowance** (below), before any replacement maintenance.
-3. **Replacement maintenance mode** (`LOBBYSTACK_MAINTENANCE_MODE=true`, workers restarted) so admin webhooks, including `/api/webhooks/openai/live`, get `503` before validation (`apps/admin/proxy.ts:113`). Phone calls fail for the whole window.
+3. **Replacement maintenance mode** (`CALLCENTER_MAINTENANCE_MODE=true`, workers restarted) so admin webhooks, including `/api/webhooks/openai/live`, get `503` before validation (`apps/admin/proxy.ts:113`). Phone calls fail for the whole window.
 4. **Observation window** — at least one full provider retry cycle per provider, plus one business-hours period for Twilio Messaging. The owner sets the exact duration in the release record.
 5. **Cutover or return**, then replay/reconcile per §4.
 
@@ -88,7 +88,7 @@ All owners are `UNASSIGNED` until named in the restricted release record. Missin
 
 Run in an isolated, disposable environment with non-customer fixtures. Do not run destructive writes against production. Steps 1-4 and 8 are read-only; steps 5-7 send signed test deliveries only to the isolated target.
 
-1. Confirm the maintenance boundary: with `LOBBYSTACK_MAINTENANCE_MODE=true`, verify admin `/api/webhooks/*`, including `/api/webhooks/openai/live`, returns `503` before handler execution (`apps/admin/proxy.ts:113`).
+1. Confirm the maintenance boundary: with `CALLCENTER_MAINTENANCE_MODE=true`, verify admin `/api/webhooks/*`, including `/api/webhooks/openai/live`, returns `503` before handler execution (`apps/admin/proxy.ts:113`).
 2. Confirm signature rejection: send a payload with an invalid signature to each route and record `400`/`401`, with no `provider_events` row created.
 3. Confirm the retryable statuses in §2 match the deployed code by inspecting responses for each failure path.
 4. Record provider retry schedules from each provider's dashboard/webhook log and attach to the restricted evidence.

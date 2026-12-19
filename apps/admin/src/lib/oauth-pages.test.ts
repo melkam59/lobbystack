@@ -17,7 +17,7 @@ describe("OAuth page hops", () => {
   });
 
   it("sends signed-out people to the localized login page, then back to authorize", () => {
-    const response = oauthSignInRedirect(new Request(`https://app.example.com/oauth/sign-in?${signed}`, { headers: { "x-lobbystack-locale": "fr" } }));
+    const response = oauthSignInRedirect(new Request(`https://app.example.com/oauth/sign-in?${signed}`, { headers: { "x-callcenter-locale": "fr" } }));
     expect(response.status).toBe(302);
     const location = new URL(response.headers.get("location")!, "https://app.example.com");
     expect(location.pathname).toBe("/fr/login");

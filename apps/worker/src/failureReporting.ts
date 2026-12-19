@@ -1,15 +1,15 @@
 import type { Job, Worker } from "bullmq";
 
-import type { JobEnvelope } from "@lobbystack/jobs";
-import { captureExceptionToPostHog, emitErrorLog, redactOtelExceptionText, telemetryRelease } from "@lobbystack/telemetry/node";
+import type { JobEnvelope } from "@callcenter/jobs";
+import { captureExceptionToPostHog, emitErrorLog, redactOtelExceptionText, telemetryRelease } from "@callcenter/telemetry/node";
 
 // A dead Redis or provider stream can emit thousands of these in a minute.
 // Report at most one per kind per window; the next one after the window tells
 // operators the failure is still happening.
 const REPORT_COOLDOWN_MS = 5 * 60_000;
 const MAX_TEXT_LENGTH = 200;
-const DISTINCT_ID = "system:lobbystack-worker";
-const LOGGER_NAME = "lobbystack-worker";
+const DISTINCT_ID = "system:callcenter-worker";
+const LOGGER_NAME = "callcenter-worker";
 
 type Properties = Record<string, string | number | boolean | null | undefined>;
 type Capture = (error: Error, distinctId: string, properties: Properties) => Promise<void>;
@@ -72,7 +72,7 @@ function failureError(name: string, message: string, original: unknown): Error {
 
 function serviceProperties(): Properties {
   return {
-    service: "lobbystack-worker",
+    service: "callcenter-worker",
     environment: process.env.RAILWAY_ENVIRONMENT_NAME ?? process.env.NODE_ENV,
     release: telemetryRelease(),
   };

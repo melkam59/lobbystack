@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, asc, desc, eq, ne } from "drizzle-orm";
 
-import { agents, auditLogs, businessTemplateFiles, businessTemplates, businesses, defaultAgentOf, enqueueOutbox, knowledgeDocuments, storageObjects, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, auditLogs, businessTemplateFiles, businessTemplates, businesses, defaultAgentOf, enqueueOutbox, knowledgeDocuments, storageObjects, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import {
   applyBusinessTemplate,
   businessTemplateSchema,
@@ -18,7 +18,7 @@ import {
   type BusinessTemplate,
   type PartnerRole,
   websiteKey,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import type { DomainContext } from "./context";
@@ -53,8 +53,8 @@ import { withBusinessProfile } from "./businessProfile";
 import { storageFileName, uploadObjectKey, type BinaryStorageProvider } from "./storage";
 
 // Business templates: a partner saves one of its businesses' setup in the
-// lobbystack onboard file format and starts new businesses from it. Applying
-// one runs the same compare-then-change steps as lobbystack onboard, from
+// callcenter onboard file format and starts new businesses from it. Applying
+// one runs the same compare-then-change steps as callcenter onboard, from
 // packages/shared, through a port that calls the v1 API's operations
 // in-process. A template keeps its own copy of each document, so it outlives
 // the business it came from.
@@ -254,7 +254,7 @@ async function exportSetup(context: DomainContext, member: PartnerActor, busines
 }
 
 /**
- * One of the partner's businesses' setup in the lobbystack onboard file
+ * One of the partner's businesses' setup in the callcenter onboard file
  * format, without its ids, slug, plan, phone numbers, owner, onboarding or
  * own website. Only owners and admins can read it, and the business's audit
  * log records who did.

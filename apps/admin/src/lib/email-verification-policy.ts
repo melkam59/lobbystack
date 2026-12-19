@@ -45,7 +45,7 @@ export async function enforceEmailVerificationSendLimit(
   input: EmailSendLimitInput,
   hour = Math.floor(Date.now() / 3_600_000),
 ): Promise<void> {
-  const prefix = `${process.env.REDIS_PREFIX ?? "lobbystack"}:${input.scope ?? "email-verification"}`;
+  const prefix = `${process.env.REDIS_PREFIX ?? "callcenter"}:${input.scope ?? "email-verification"}`;
   const digest = recipientDigest(input.email);
   const cooldownKey = `${prefix}:recipient:${digest}:cooldown`;
   const hourlyKey = `${prefix}:recipient:${digest}:hour:${hour}`;

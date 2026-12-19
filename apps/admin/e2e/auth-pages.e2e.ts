@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("login and signup pages expose accessible auth forms", async ({ page }) => {
   await page.goto("/en/login");
   await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
-  await expect(page.getByLabel("LobbyStack")).toBeVisible();
+  await expect(page.getByLabel("Digital Construct Call Center")).toBeVisible();
   await expect(page.getByLabel("Email")).toBeVisible();
   await expect(page.getByLabel("Password")).toBeVisible();
   await expect(page.getByRole("link", { name: "Create one" })).toHaveAttribute("href", "/en/signup");
@@ -43,7 +43,7 @@ test("legacy auth URLs redirect permanently to the canonical locale", async ({ p
   const response = await page.request.get("/login?lng=fr&campaign=fall", { maxRedirects: 0 });
   expect(response.status()).toBe(308);
   expect(response.headers().location).toBe("/fr/login?campaign=fall");
-  expect(response.headers()["set-cookie"]).toContain("lobbystack.locale=fr");
+  expect(response.headers()["set-cookie"]).toContain("callcenter.locale=fr");
 
   await page.goto("/signup");
   await expect(page).toHaveURL(/\/fr\/signup$/);
@@ -51,12 +51,12 @@ test("legacy auth URLs redirect permanently to the canonical locale", async ({ p
 });
 
 test("an explicit query locale replaces a stale browser choice after redirect", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+  await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
   await page.goto("/login?lng=fr");
 
   await expect(page).toHaveURL(/\/fr\/login$/);
   await expect(page.getByRole("heading", { name: "Bon retour" })).toBeVisible();
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe("fr");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale"))).toBe("fr");
 });
 
 test("auth layout preserves the original mobile composition", async ({ page }) => {

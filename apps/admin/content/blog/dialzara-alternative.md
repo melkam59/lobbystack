@@ -1,10 +1,10 @@
 ---
 title: "Dialzara alternative: Plans, add-ons, and control"
-seoTitle: "Dialzara alternative: LobbyStack vs Dialzara"
-description: "Compare LobbyStack and Dialzara on minute pricing, booking, transfers, SMS, agency options, API access, open-source code, and self-hosted control."
+seoTitle: "Dialzara alternative: Digital Construct vs Dialzara"
+description: "Compare Digital Construct and Dialzara on minute pricing, booking, transfers, SMS, agency options, API access, open-source code, and self-hosted control."
 pubDate: 2026-07-30T10:50:00-04:00
 updatedDate: 2026-10-26T10:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/dialzara-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "en"
 canonicalSlug: "dialzara-alternative"
 ---
 
-A **Dialzara alternative** can include more voice time at a similar price. Dialzara charges $29 for 60 minutes and $99 for 220. LobbyStack charges $30 for 150 minutes and $100 for 500. You can test 30 voice minutes a month on Free, with a phone number free for 14 days.
+A **Dialzara alternative** can include more voice time at a similar price. Dialzara charges $29 for 60 minutes and $99 for 220. Digital Construct charges $30 for 150 minutes and $100 for 500. You can test 30 voice minutes a month on Free, with a phone number free for 14 days.
 
-LobbyStack also includes booking, human handoff, SMS alerts, transcripts, summaries, and call history without pushing the receptionist workflow into separate add-ons. Technical teams can inspect the source or self-host it.
+Digital Construct also includes booking, human handoff, SMS alerts, transcripts, summaries, and call history without pushing the receptionist workflow into separate add-ons. Technical teams can inspect the source or self-host it.
 
-## Dialzara vs LobbyStack
+## Dialzara vs Digital Construct
 
-| Area | Dialzara | LobbyStack |
+| Area | Dialzara | Digital Construct |
 | --- | --- | --- |
 | Ongoing free plan | No; 7-day trial advertised | 30 voice minutes a month, no card, phone number free for 14 days |
 | Entry paid plan | $29 for 60 minutes | $30 for 150 minutes |
@@ -32,13 +32,13 @@ LobbyStack also includes booking, human handoff, SMS alerts, transcripts, summar
 
 Pricing and features were checked on July 30, 2026.
 
-## LobbyStack includes more receptionist for the money
+## Digital Construct includes more receptionist for the money
 
-One extra dollar changes the entry allowance from Dialzara's 60 minutes to LobbyStack's 150. At about $100, LobbyStack includes 500 minutes against Dialzara's 220. LobbyStack also includes alert SMS segments, while Dialzara lists SMS as a $19 monthly add-on plus usage.
+One extra dollar changes the entry allowance from Dialzara's 60 minutes to Digital Construct's 150. At about $100, Digital Construct includes 500 minutes against Dialzara's 220. Digital Construct also includes alert SMS segments, while Dialzara lists SMS as a $19 monthly add-on plus usage.
 
-Dialzara places calendar sync, warm transfers, after-hours rules, and bilingual support on its $99 tier. With LobbyStack, you can test real calls on Free with a phone number for 14 days. Choose Starter or Pro to keep the number and transfer calls to your team.
+Dialzara places calendar sync, warm transfers, after-hours rules, and bilingual support on its $99 tier. With Digital Construct, you can test real calls on Free with a phone number for 14 days. Choose Starter or Pro to keep the number and transfer calls to your team.
 
-Dialzara has valuable agency and white-label products. A business buying phone reception should compare the finished workflow, where LobbyStack supplies more included usage and fewer paid gates.
+Dialzara has valuable agency and white-label products. A business buying phone reception should compare the finished workflow, where Digital Construct supplies more included usage and fewer paid gates.
 
 ## Dialzara gives buyers several commercial products
 
@@ -46,7 +46,7 @@ Dialzara sells more than one receptionist plan. Its public site separates inboun
 
 The inbound plans advertise recordings, summaries, notifications, knowledge uploads, transfers, calendar synchronization, multilingual calls, Make, Zapier, and API access on higher tiers.
 
-LobbyStack offers an affiliate program, a managed cloud, and an open-source stack. An agency can refer the hosted product or operate a deployment, but self-hosting requires technical staff.
+Digital Construct offers an affiliate program, a managed cloud, and an open-source stack. An agency can refer the hosted product or operate a deployment, but self-hosting requires technical staff.
 
 ## Compare the tier with the required features
 
@@ -59,9 +59,9 @@ Dialzara's public inbound prices list:
 
 Published overages range from $0.48 to $0.35 per minute. Warm transfers, after-hours rules, bilingual support, and calendar synchronization begin on the $99 plan. SMS is advertised at $19 per month plus messaging and carrier charges.
 
-LobbyStack lists $30 for 150 minutes and $100 for 500 minutes. Starter includes 50 alert SMS segments, while Pro includes 200. Exact overages and plan details belong in the current pricing calculation.
+Digital Construct lists $30 for 150 minutes and $100 for 500 minutes. Starter includes 50 alert SMS segments, while Pro includes 200. Exact overages and plan details belong in the current pricing calculation.
 
-At the $99 to $100 level, LobbyStack publishes more included voice minutes. Dialzara may include agency or workflow options that a buyer values. List the required features and add-ons before multiplying minutes.
+At the $99 to $100 level, Digital Construct publishes more included voice minutes. Dialzara may include agency or workflow options that a buyer values. List the required features and add-ons before multiplying minutes.
 
 ## API access and source access solve different problems
 
@@ -69,7 +69,7 @@ An API lets a team connect a hosted service to other software. Source access let
 
 Dialzara advertises API access on higher tiers and connects to Make and Zapier. That can cover CRM updates, alerts, and downstream automation without operating the phone platform.
 
-LobbyStack publishes the application code. A self-hosted operator can choose providers, change the code, manage retention, and deploy updates on its schedule. The team also becomes responsible for uptime, backups, security, and call testing.
+Digital Construct publishes the application code. A self-hosted operator can choose providers, change the code, manage retention, and deploy updates on its schedule. The team also becomes responsible for uptime, backups, security, and call testing.
 
 Buyers who only need a webhook should not take on self-hosting. Buyers with infrastructure or customization requirements should not assume API access gives the same control as source access.
 
@@ -79,7 +79,7 @@ An agency serves plumbers and electricians. Each client needs a phone number, bu
 
 Dialzara can fit if the agency wants a published white-label or agency product and prefers vendor-managed infrastructure. The agency should confirm client administration, billing separation, export, and which plan contains each feature.
 
-LobbyStack can fit if the agency wants to deploy a common codebase with client-specific provider accounts and rules. The agency should calculate its operations labor alongside voice and model costs.
+Digital Construct can fit if the agency wants to deploy a common codebase with client-specific provider accounts and rules. The agency should calculate its operations labor alongside voice and model costs.
 
 The margin depends on support and maintenance, not only the subscription price.
 
@@ -87,7 +87,7 @@ The margin depends on support and maintenance, not only the subscription price.
 
 Build one quote for the work your client expects. Include the inbound plan, SMS add-on, carrier fees, calendar and transfer tier, white-label tools, and any outbound campaign. Ask Dialzara which limits apply per client, agent, number, or agency account.
 
-Build the LobbyStack quote from voice minutes, SMS segments, phone-provider charges, and the engineering time for custom changes. A self-hosted deployment also needs monitoring, backups, upgrades, and incident response.
+Build the Digital Construct quote from voice minutes, SMS segments, phone-provider charges, and the engineering time for custom changes. A self-hosted deployment also needs monitoring, backups, upgrades, and incident response.
 
 Test a booking that needs rescheduling and a transfer outside business hours. Then trigger an SMS alert. Your agency should compare the finished client record and the labor required to support it, not one line from either pricing page.
 
@@ -95,19 +95,19 @@ Test a booking that needs rescheduling and a transfer outside business hours. Th
 
 Choose Dialzara when a hosted agency offer, white-label path, Make or Zapier workflow, or vendor-managed add-on catalog fits the business. Its product menu gives non-technical teams several ways to start.
 
-## Choose LobbyStack when
+## Choose Digital Construct when
 
-Choose LobbyStack for 150 minutes at $30 or 500 at $100, with a dedicated number. You can test it on a free phone number for 14 days before choosing a paid plan.
+Choose Digital Construct for 150 minutes at $30 or 500 at $100, with a dedicated number. You can test it on a free phone number for 14 days before choosing a paid plan.
 
 ## Sources
 
 - [Dialzara pricing](https://dialzara.com/pricing)
-- [LobbyStack pricing](/pricing/)
-- [LobbyStack affiliate program](/blog/ai-receptionist-affiliate-program/)
-- [LobbyStack GitHub repository](https://github.com/lobbystack/lobbystack)
+- [Digital Construct pricing](/pricing/)
+- [Digital Construct affiliate program](/blog/ai-receptionist-affiliate-program/)
+- [Digital Construct GitHub repository](https://github.com/melkam59/callcenter)
 
 ## Verdict
 
-LobbyStack offers the stronger receptionist value at both comparable paid tiers. Dialzara deserves consideration for its hosted agency and white-label catalog, but buyers pay more for less voice time and must move upmarket for several core call features.
+Digital Construct offers the stronger receptionist value at both comparable paid tiers. Dialzara deserves consideration for its hosted agency and white-label catalog, but buyers pay more for less voice time and must move upmarket for several core call features.
 
-[Try LobbyStack with 30 free voice minutes a month](/pricing/), then compare the finished Dialzara configuration with SMS, booking, transfers, and after-hours rules included.
+[Try Digital Construct with 30 free voice minutes a month](/pricing/), then compare the finished Dialzara configuration with SMS, booking, transfers, and after-hours rules included.

@@ -1,11 +1,11 @@
 'use strict';
 
-// Runs the integration against a local LobbyStack dev stack through Zapier's
+// Runs the integration against a local Digital Construct Call Center dev stack through Zapier's
 // app tester, the same harness `zapier-platform test` uses. It never talks to
 // Zapier and refuses any base URL that is not on this machine.
 //
-//   LOBBYSTACK_BASE_URL=http://localhost:3000 \
-//   LOBBYSTACK_API_KEY=<local test key from scripts/seed-zapier-local.ts> \
+//   CALLCENTER_BASE_URL=http://localhost:3000 \
+//   CALLCENTER_API_KEY=<local test key from scripts/seed-zapier-local.ts> \
 //   node scripts/e2e-local.js
 //
 // Set ZAPIER_E2E_EVENTS_FROM_DB=1 (with DATABASE_URL and ENCRYPTION_KEY for
@@ -26,11 +26,11 @@ const zapier = require('zapier-platform-core');
 const App = require('../index');
 const { resolveBaseUrl, apiUrl } = require('../lib/client');
 
-const baseUrl = process.env.LOBBYSTACK_BASE_URL;
-const apiKey = process.env.LOBBYSTACK_API_KEY;
-if (!baseUrl || !apiKey) throw new Error('Set LOBBYSTACK_BASE_URL and LOBBYSTACK_API_KEY.');
+const baseUrl = process.env.CALLCENTER_BASE_URL;
+const apiKey = process.env.CALLCENTER_API_KEY;
+if (!baseUrl || !apiKey) throw new Error('Set CALLCENTER_BASE_URL and CALLCENTER_API_KEY.');
 const host = new URL(resolveBaseUrl({ baseUrl })).hostname;
-if (!['localhost', '127.0.0.1', '[::1]'].includes(host)) throw new Error('e2e-local only runs against a local LobbyStack.');
+if (!['localhost', '127.0.0.1', '[::1]'].includes(host)) throw new Error('e2e-local only runs against a local Digital Construct Call Center.');
 
 const appTester = zapier.createAppTester(App);
 const authData = { apiKey, baseUrl };
@@ -72,8 +72,8 @@ const main = async () => {
   log('authentication.test', `connection label: ${business.business_name}`);
 
   // A key with one unrelated scope still connects, since the test uses GET /me.
-  if (process.env.LOBBYSTACK_NARROW_API_KEY) {
-    const narrow = await appTester(App.authentication.test, { authData: { apiKey: process.env.LOBBYSTACK_NARROW_API_KEY, baseUrl }, inputData: {}, meta: {} });
+  if (process.env.CALLCENTER_NARROW_API_KEY) {
+    const narrow = await appTester(App.authentication.test, { authData: { apiKey: process.env.CALLCENTER_NARROW_API_KEY, baseUrl }, inputData: {}, meta: {} });
     log('authentication.test with a knowledge:write-only key', `scopes: ${narrow.scopes.join(',')}`);
   }
 

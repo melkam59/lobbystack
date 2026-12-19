@@ -2,8 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { agents, defaultAgentIdOf, widgetKeys, type DatabaseTransaction } from "@lobbystack/db";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { agents, defaultAgentIdOf, widgetKeys, type DatabaseTransaction } from "@callcenter/db";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { recordProductEventInTransaction } from "./productEvents";
 

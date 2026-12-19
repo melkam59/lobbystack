@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { eq } from "drizzle-orm";
 
-import { users } from "@lobbystack/db";
-import { marketingUnsubscribeToken } from "@lobbystack/domain";
+import { users } from "@callcenter/db";
+import { marketingUnsubscribeToken } from "@callcenter/domain";
 
 import authCopy from "../public/locales/en/auth.json" with { type: "json" };
 import frAuthCopy from "../public/locales/fr/auth.json" with { type: "json" };

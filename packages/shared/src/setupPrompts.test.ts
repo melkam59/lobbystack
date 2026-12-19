@@ -9,9 +9,9 @@ describe("setup prompts", () => {
   it.each(setupPromptIds)("%s names its docs, the OpenAPI spec, a test business and a plan first", (id) => {
     const prompt = setupPrompts[id];
     expect(prompt).toMatch(/Read these first:/);
-    expect(prompt).toContain("`https://docs.lobbystack.com/");
+    expect(prompt).toContain("`https://docs.callcenter.srv1912542.hstgr.cloud/");
     expect(prompt).toContain("OpenAPI spec");
-    expect(prompt).toContain("https://app.lobbystack.com/api/v1/openapi.json");
+    expect(prompt).toContain("https://app.callcenter.srv1912542.hstgr.cloud/api/v1/openapi.json");
     expect(prompt).toMatch(/test business/i);
     expect(prompt).toContain("short plan");
     expect(prompt).toMatch(/Wait for my OK\./);

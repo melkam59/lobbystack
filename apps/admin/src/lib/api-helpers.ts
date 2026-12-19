@@ -7,23 +7,23 @@ import { getDatabase } from "./databases";
 import { reportServerError } from "./error-reporting";
 
 export function getAppDatabase() {
-  return getDatabase("lobbystack_app");
+  return getDatabase("callcenter_app");
 }
 
 export function getWorkerDatabase() {
-  return getDatabase("lobbystack_worker");
+  return getDatabase("callcenter_worker");
 }
 
 export function getDispatcherDatabase() {
-  return getDatabase("lobbystack_dispatcher");
+  return getDatabase("callcenter_dispatcher");
 }
 
 /** The finance endpoint may only use its separately provisioned read role. */
 export function getFinanceExportDatabase() {
-  if (!process.env.LOBBYSTACK_FINANCE_EXPORT_DATABASE_URL) {
+  if (!process.env.CALLCENTER_FINANCE_EXPORT_DATABASE_URL) {
     throw new Error("Finance export database role is not configured.");
   }
-  return getDatabase("lobbystack_finance_export");
+  return getDatabase("callcenter_finance_export");
 }
 
 export function jsonError(message: string, status = 400, code?: string): NextResponse {

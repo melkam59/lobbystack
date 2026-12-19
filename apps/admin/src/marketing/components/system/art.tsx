@@ -14,9 +14,9 @@ import { cn } from "@/marketing/lib/utils"
  * - `aria-hidden`: screen readers skip it; the card's own heading and text
  *   say what the picture shows.
  * - `fc-decoration`: Firecrawl drops elements with this class when it reads
- *   a page with `onlyMainContent`, as LobbyStack's website import does
+ *   a page with `onlyMainContent`, as Digital Construct's website import does
  *   (`EXCLUDE_NON_MAIN_TAGS` in Firecrawl's html transformer). Without it, a
- *   receptionist reading lobbystack.com would quote the drawn prices.
+ *   receptionist reading callcenter.srv1912542.hstgr.cloud would quote the drawn prices.
  * - `data-nosnippet`: Google leaves the text out of search snippets and
  *   AI Overviews.
  */

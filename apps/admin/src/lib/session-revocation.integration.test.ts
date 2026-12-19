@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 // account out everywhere else. Runs Better Auth's handler against PostgreSQL.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -19,9 +19,9 @@ const setup = vi.hoisted(() => {
       return withRole.toString();
     };
     process.env.DATABASE_URL = testUrl;
-    process.env.LOBBYSTACK_AUTH_DATABASE_URL = roleUrl("lobbystack_auth");
-    process.env.LOBBYSTACK_APP_DATABASE_URL = roleUrl("lobbystack_app");
-    process.env.LOBBYSTACK_WORKER_DATABASE_URL = roleUrl("lobbystack_worker");
+    process.env.CALLCENTER_AUTH_DATABASE_URL = roleUrl("callcenter_auth");
+    process.env.CALLCENTER_APP_DATABASE_URL = roleUrl("callcenter_app");
+    process.env.CALLCENTER_WORKER_DATABASE_URL = roleUrl("callcenter_worker");
     process.env.APP_BASE_URL = "http://localhost:3000";
     delete process.env.REDIS_URL;
   }
@@ -30,14 +30,14 @@ const setup = vi.hoisted(() => {
 
 vi.mock("./error-reporting", () => ({ reportServerError: vi.fn(async () => undefined) }));
 
-import { accounts, createDatabaseClient, users } from "@lobbystack/db";
+import { accounts, createDatabaseClient, users } from "@callcenter/db";
 
 import { getAuth } from "./auth";
 import { getDatabase } from "./databases";
 import { hashReplacementPassword } from "./password";
 
 const base = "http://localhost:3000";
-const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const admin = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const createdUsers: string[] = [];
 let nextIp = 1;
 
@@ -57,7 +57,7 @@ async function userWithPassword(): Promise<{ email: string; current: string }> {
   const email = `revoke-it-${userId.slice(0, 8)}@example.com`;
   const current = password();
   const hash = await hashReplacementPassword(current);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "callcenter-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   createdUsers.push(userId);
   return { email, current };
@@ -76,7 +76,7 @@ async function signedIn(cookie: string): Promise<boolean> {
 
 afterAll(async () => {
   if (admin && createdUsers.length) await admin.db.delete(users).where(inArray(users.id, createdUsers));
-  await Promise.all([admin?.pool.end(), getDatabase("lobbystack_auth").pool.end(), getDatabase("lobbystack_app").pool.end()]);
+  await Promise.all([admin?.pool.end(), getDatabase("callcenter_auth").pool.end(), getDatabase("callcenter_app").pool.end()]);
 });
 
 describe.skipIf(!setup.testUrl)("session revocation on a new password", () => {

@@ -8,7 +8,7 @@ import { configPath, keyPrefix, normalizeBaseUrl, readConfig, resolveConnection,
 import { CliError, exitCodes } from "./errors";
 
 let dir: string;
-beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "lobbystack-cli-")); });
+beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "callcenter-cli-")); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
 const business = "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f";
@@ -37,22 +37,22 @@ describe("the dashboard address", () => {
 
 describe("profiles", () => {
   it("lives under XDG_CONFIG_HOME when it's set", () => {
-    expect(configPath({ XDG_CONFIG_HOME: dir })).toBe(join(dir, "lobbystack", "config.json"));
+    expect(configPath({ XDG_CONFIG_HOME: dir })).toBe(join(dir, "callcenter", "config.json"));
   });
 
   it("round-trips, and only this user can read the file, also after a rewrite", async () => {
-    const path = join(dir, "lobbystack", "config.json");
+    const path = join(dir, "callcenter", "config.json");
     expect(await readConfig(path)).toEqual({ profiles: {} });
     await writeConfig(path, config);
     expect(await readConfig(path)).toEqual(config);
     if (posix) expect((await stat(path)).mode & 0o777).toBe(0o600);
     await chmod(path, 0o644);
-    await chmod(join(dir, "lobbystack"), 0o755);
+    await chmod(join(dir, "callcenter"), 0o755);
     await writeConfig(path, { profiles: {} });
     expect(await readConfig(path)).toEqual({ profiles: {} });
     if (posix) {
       expect((await stat(path)).mode & 0o777).toBe(0o600);
-      expect((await stat(join(dir, "lobbystack"))).mode & 0o777).toBe(0o700);
+      expect((await stat(join(dir, "callcenter"))).mode & 0o777).toBe(0o700);
     }
   });
 
@@ -66,8 +66,8 @@ describe("profiles", () => {
   });
 
   it("never writes through a file left at the temporary path", async () => {
-    const path = join(dir, "lobbystack", "config.json");
-    await mkdir(join(dir, "lobbystack"));
+    const path = join(dir, "callcenter", "config.json");
+    await mkdir(join(dir, "callcenter"));
     await writeFile(`${path}.${process.pid}.tmp`, "someone else's");
     await expect(writeConfig(path, config)).rejects.toThrow();
     await expect(readFile(`${path}.${process.pid}.tmp`, "utf8")).rejects.toThrow();
@@ -82,21 +82,21 @@ describe("the connection", () => {
 
   it("takes the address and the key from one place, so a key never goes to another server", () => {
     // An exported key and a named profile: the profile's own key goes to the profile's address.
-    expect(resolveConnection(config, { LOBBYSTACK_API_KEY: "lsk_exported" }, { profile: "staging" })).toMatchObject({ url: "https://staging.example.com", key: "lsp_1a2b3c4d_staging" });
+    expect(resolveConnection(config, { CALLCENTER_API_KEY: "lsk_exported" }, { profile: "staging" })).toMatchObject({ url: "https://staging.example.com", key: "lsp_1a2b3c4d_staging" });
     // A development address in the environment and --profile production: production's pair.
-    expect(resolveConnection(config, { LOBBYSTACK_URL: "http://localhost:3000" }, { profile: "production" })).toMatchObject({ url: "https://app.example.com", key: "lsk_0f0f0f0f_production" });
+    expect(resolveConnection(config, { CALLCENTER_URL: "http://localhost:3000" }, { profile: "production" })).toMatchObject({ url: "https://app.example.com", key: "lsk_0f0f0f0f_production" });
     // Both in the environment, as in CI: they win over the profile in use, which lends nothing, not even its business.
-    expect(resolveConnection(config, { LOBBYSTACK_URL: "https://other.example.com/", LOBBYSTACK_API_KEY: "lsk_env" })).toEqual({ profile: null, url: "https://other.example.com", key: "lsk_env" });
+    expect(resolveConnection(config, { CALLCENTER_URL: "https://other.example.com/", CALLCENTER_API_KEY: "lsk_env" })).toEqual({ profile: null, url: "https://other.example.com", key: "lsk_env" });
     // Only one of them is a mistake, never half a profile.
-    for (const env of [{ LOBBYSTACK_URL: "https://other.example.com" }, { LOBBYSTACK_API_KEY: "lsk_env" }]) {
-      expect(() => resolveConnection(config, env)).toThrow("Set both LOBBYSTACK_URL and LOBBYSTACK_API_KEY, or neither.");
+    for (const env of [{ CALLCENTER_URL: "https://other.example.com" }, { CALLCENTER_API_KEY: "lsk_env" }]) {
+      expect(() => resolveConnection(config, env)).toThrow("Set both CALLCENTER_URL and CALLCENTER_API_KEY, or neither.");
     }
   });
 
-  it("picks the business from --business, then LOBBYSTACK_BUSINESS, then the profile", () => {
-    expect(resolveConnection(config, { LOBBYSTACK_BUSINESS: other })).toMatchObject({ business: other });
-    expect(resolveConnection(config, { LOBBYSTACK_BUSINESS: other }, { business })).toMatchObject({ business });
-    expect(resolveConnection(config, { LOBBYSTACK_URL: "https://other.example.com", LOBBYSTACK_API_KEY: "lsk_env", LOBBYSTACK_BUSINESS: other })).toMatchObject({ profile: null, business: other });
+  it("picks the business from --business, then CALLCENTER_BUSINESS, then the profile", () => {
+    expect(resolveConnection(config, { CALLCENTER_BUSINESS: other })).toMatchObject({ business: other });
+    expect(resolveConnection(config, { CALLCENTER_BUSINESS: other }, { business })).toMatchObject({ business });
+    expect(resolveConnection(config, { CALLCENTER_URL: "https://other.example.com", CALLCENTER_API_KEY: "lsk_env", CALLCENTER_BUSINESS: other })).toMatchObject({ profile: null, business: other });
   });
 
   it("asks to log in when nothing says where to connect", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 const outbox = vi.hoisted(() => ({ enqueue: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), enqueueOutbox: outbox.enqueue }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), enqueueOutbox: outbox.enqueue }));
 
 import { enqueueUsageSyncInTransaction } from "./usage";
 

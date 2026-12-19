@@ -20,14 +20,14 @@ export type TradeDetails = {
   scenario: string
   call: Array<{
     at: string
-    speaker: "caller" | "lobbystack"
+    speaker: "caller" | "callcenter"
     text: string
     note?: string
   }>
   outcome: string
   routing: Array<{ call: string; action: CallAction; detail: string }>
   intake: string[]
-  /** The hero scene: one caller's problem and what LobbyStack did with it. */
+  /** The hero scene: one caller's problem and what Digital Construct did with it. */
   hero: {
     caller: string
     problem: string
@@ -62,7 +62,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Thanks for calling Northside Plumbing. What's going on?",
       },
       {
@@ -72,7 +72,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:09",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Let's stop the water first. Your main shutoff is usually near the water meter or where the line enters the house. Can you get to it?",
         note: "Reads your shutoff steps",
       },
@@ -83,7 +83,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:24",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Good. What's the address, and is the water near any outlets or light fixtures?",
         note: "Takes the address and checks for wiring",
       },
@@ -94,7 +94,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:39",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "This counts as an emergency, so I'm connecting you to our on-call plumber now.",
         note: "Matches your emergency rule and transfers",
       },
@@ -157,7 +157,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A burst pipe, on your plumber's phone in 47 seconds",
-      body: "The caller shut off the main and gave the address before LobbyStack rang the on-call plumber. The address and every answer stay with the call in your dashboard.",
+      body: "The caller shut off the main and gave the address before Digital Construct rang the on-call plumber. The address and every answer stay with the call in your dashboard.",
     },
     rules: {
       title: "Your rules decide where each plumbing call goes",
@@ -166,7 +166,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An answering service for plumbers that books the routine work",
       intro:
-        "Most calls aren't emergencies. LobbyStack books the drain and water heater jobs and answers the questions you'd answer yourself.",
+        "Most calls aren't emergencies. Digital Construct books the drain and water heater jobs and answers the questions you'd answer yourself.",
     },
     booking: { job: "Clogged kitchen drain", hours: [9, 13, 15], picked: 1 },
     answer: {
@@ -176,7 +176,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know what's leaking before you get there",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Problem", value: "Burst pipe, kitchen ceiling" },
@@ -194,7 +194,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Summit Heating and Air, how can I help?",
       },
       {
@@ -204,7 +204,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:08",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Is anyone in the home elderly, an infant, or someone with a medical condition?",
         note: "Asks what your no-heat rule needs",
       },
@@ -215,7 +215,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:18",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Thanks. Is the thermostat set to heat, and have you checked the breaker for the furnace?",
         note: "Runs the checks you approved",
       },
@@ -226,7 +226,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:32",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Then this counts as an emergency under your rules. I'm connecting you to our on-call technician now.",
         note: "Transfers to your on-call tech",
       },
@@ -299,7 +299,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "No heat with an 84-year-old at home, transferred in 41 seconds",
-      body: "LobbyStack asked who lives in the house, ran the thermostat and breaker checks you approved, then rang the on-call tech.",
+      body: "Digital Construct asked who lives in the house, ran the thermostat and breaker checks you approved, then rang the on-call tech.",
     },
     rules: {
       title: "Your rules decide where each HVAC call goes",
@@ -308,7 +308,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An AI receptionist for HVAC that books tune-ups and estimates",
       intro:
-        "In peak season your office can't call everyone back. LobbyStack books maintenance and replacement estimates while the caller is still on the phone.",
+        "In peak season your office can't call everyone back. Digital Construct books maintenance and replacement estimates while the caller is still on the phone.",
     },
     booking: { job: "Furnace tune-up", hours: [8, 10, 14], picked: 2 },
     answer: {
@@ -318,7 +318,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the system and the indoor temperature before you roll a truck",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "System", value: "Gas furnace" },
@@ -336,7 +336,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Brightline Electric, what can I help with?",
       },
       {
@@ -346,7 +346,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:08",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "If you can reach the breaker panel safely, turn off the breaker for that room. If you see smoke or flames, leave the house and call 911.",
         note: "Reads your safety script",
       },
@@ -357,7 +357,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:21",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Good. What's the address, and roughly how old is the house?",
         note: "Takes the address and the home's age",
       },
@@ -368,7 +368,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:32",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "I'm connecting you to our on-call electrician now.",
         note: "Transfers under your hazard rule",
       },
@@ -431,7 +431,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A hot outlet, breaker off, electrician on the line in 40 seconds",
-      body: "LobbyStack read the safety script, confirmed the breaker was off, took the address and the home's age, then rang the on-call electrician.",
+      body: "Digital Construct read the safety script, confirmed the breaker was off, took the address and the home's age, then rang the on-call electrician.",
     },
     rules: {
       title: "Your rules decide where each electrical call goes",
@@ -440,7 +440,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An AI receptionist for electricians that fills your estimate calendar",
       intro:
-        "Panel upgrades, EV chargers, and generators are the bigger jobs, and those callers shop around. LobbyStack books the estimate before they dial the next electrician.",
+        "Panel upgrades, EV chargers, and generators are the bigger jobs, and those callers shop around. Digital Construct books the estimate before they dial the next electrician.",
     },
     booking: { job: "EV charger estimate", hours: [9, 11, 15], picked: 0 },
     answer: {
@@ -450,7 +450,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the panel size and the home's age before the estimate",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Problem", value: "Hot outlet, burning smell" },
@@ -468,7 +468,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Keystone Garage Doors, how can I help?",
       },
       {
@@ -478,14 +478,14 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:09",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "A loud bang usually means a broken spring. Please don't lift the door by hand, since the spring carries most of its weight. Is the door closed right now?",
         note: "Reads your safety guidance",
       },
       { at: "0:20", speaker: "caller", text: "Yes, it's closed." },
       {
         at: "0:23",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "What's the address, and is it a single or double door?",
         note: "Takes the door details",
       },
@@ -496,7 +496,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:34",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "The first opening today is 9:30 a.m. Should I book it?",
         note: "Books the first open same-day slot",
       },
@@ -565,7 +565,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A broken spring, booked for 9:30 the same morning",
-      body: "LobbyStack told the caller not to lift the door, took the address and door size, and booked the first open slot. The caller got a confirmation text.",
+      body: "Digital Construct told the caller not to lift the door, took the address and door size, and booked the first open slot. The caller got a confirmation text.",
     },
     rules: {
       title: "Your rules decide where each garage door call goes",
@@ -574,7 +574,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "A garage door answering service for the routine calls too",
       intro:
-        "Openers, remotes, and new-door quotes make up most of your calls. LobbyStack books them and answers from the details you enter.",
+        "Openers, remotes, and new-door quotes make up most of your calls. Digital Construct books them and answers from the details you enter.",
     },
     booking: { job: "New door estimate", hours: [10, 13, 16], picked: 1 },
     answer: {
@@ -584,7 +584,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the door size and opener brand before you arrive",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Problem", value: "Broken spring" },
@@ -602,7 +602,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Reliable Appliance Repair, what can I help with?",
       },
       {
@@ -612,7 +612,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:08",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "What's the brand and model? It's usually on a sticker inside the door.",
         note: "Asks for the brand and model number",
       },
@@ -623,7 +623,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:19",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "We service Samsung refrigerators. Is it still under warranty?",
         note: "Checks the brands you service",
       },
@@ -634,7 +634,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:28",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Our diagnostic visit is $89, and it goes toward the repair if you go ahead. I can book you tomorrow at 10 a.m.",
         note: "Quotes the fee you set and books",
       },
@@ -703,7 +703,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A warm fridge, booked for 10 a.m. tomorrow",
-      body: "LobbyStack took the brand and model, checked that the shop services Samsung, quoted the diagnostic fee, and booked the visit.",
+      body: "Digital Construct took the brand and model, checked that the shop services Samsung, quoted the diagnostic fee, and booked the visit.",
     },
     rules: {
       title: "Your rules decide where each appliance repair call goes",
@@ -712,7 +712,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An appliance repair answering service that books while you're on a repair",
       intro:
-        "Callers want to know what the visit costs and whether you fix their brand. LobbyStack answers both from your details, then books.",
+        "Callers want to know what the visit costs and whether you fix their brand. Digital Construct answers both from your details, then books.",
     },
     booking: { job: "Washer leak repair", hours: [9, 12, 15], picked: 2 },
     answer: {
@@ -722,7 +722,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the brand, model, and error code before the visit",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Appliance", value: "Samsung fridge, RF28" },
@@ -740,7 +740,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "ClearWater Restoration, what's happening?",
       },
       {
@@ -750,7 +750,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:09",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Is the water near any outlets or appliances? If it is, stay out of the basement.",
         note: "Reads your safety script",
       },
@@ -761,7 +761,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:18",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Good. Is the water from the storm, a pipe, or a sewer backup? And will you file an insurance claim?",
         note: "Asks for the water source and insurance",
       },
@@ -772,7 +772,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:30",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "I'm connecting you to our on-call water damage crew now.",
         note: "Transfers under your emergency rule",
       },
@@ -840,7 +840,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A flooding basement, transferred in 38 seconds",
-      body: "LobbyStack told the family to stay out of the basement, asked for the water source and insurance status, then rang the on-call crew.",
+      body: "Digital Construct told the family to stay out of the basement, asked for the water source and insurance status, then rang the on-call crew.",
     },
     rules: {
       title: "Your rules decide where each restoration call goes",
@@ -849,7 +849,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "A restoration answering service that books the inspections",
       intro:
-        "Mold checks, moisture readings, and adjuster calls fill the rest of your phone log. LobbyStack books them and keeps the claim details with each call.",
+        "Mold checks, moisture readings, and adjuster calls fill the rest of your phone log. Digital Construct books them and keeps the claim details with each call.",
     },
     booking: { job: "Mold inspection", hours: [9, 11, 14], picked: 1 },
     answer: {
@@ -859,7 +859,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the water source and the claim number before your crew rolls",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Water source", value: "Storm" },
@@ -877,7 +877,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Anchor Lock and Key, how can I help?",
       },
       {
@@ -887,14 +887,14 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:07",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Is anyone, or any pet, locked inside the car?",
         note: "Checks your emergency condition first",
       },
       { at: "0:11", speaker: "caller", text: "No, just the keys." },
       {
         at: "0:14",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "What's the make, model, and year, and where exactly are you parked?",
         note: "Takes the vehicle and location",
       },
@@ -905,7 +905,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:25",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Our after-hours lockout fee is $125, and you'll need your ID when the tech arrives. I'm connecting you to our on-call locksmith now.",
         note: "Quotes your fee, then transfers",
       },
@@ -973,7 +973,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A car lockout, fee quoted and transferred in 34 seconds",
-      body: "LobbyStack checked that nobody was locked inside, took the car and the location, quoted the after-hours fee, and rang the on-call locksmith.",
+      body: "Digital Construct checked that nobody was locked inside, took the car and the location, quoted the after-hours fee, and rang the on-call locksmith.",
     },
     rules: {
       title: "Your rules decide where each locksmith call goes",
@@ -982,7 +982,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An AI receptionist for locksmith services that books rekeys and key fobs",
       intro:
-        "Callers ask the price first, then want a time. LobbyStack quotes the prices you set and books the visit during the call.",
+        "Callers ask the price first, then want a time. Digital Construct quotes the prices you set and books the visit during the call.",
     },
     booking: { job: "Rekey after a move", hours: [9, 12, 16], picked: 0 },
     answer: {
@@ -992,7 +992,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the car and the exact spot before you drive out",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Lockout", value: "Car, keys inside" },
@@ -1010,7 +1010,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Ridgeline Contracting, after-hours line. How can I help?",
       },
       {
@@ -1020,14 +1020,14 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:09",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Can you shut off the water to that bathroom, or the main valve?",
         note: "Reads your safety steps",
       },
       { at: "0:15", speaker: "caller", text: "I turned off the main." },
       {
         at: "0:18",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Thanks. Which project is this, and who's your project manager?",
         note: "Matches the caller to the job",
       },
@@ -1038,7 +1038,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:28",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "I'm connecting you to the on-call project manager now.",
         note: "Transfers under your after-hours rule",
       },
@@ -1101,7 +1101,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A job-site leak, matched to its project and transferred in 35 seconds",
-      body: "LobbyStack had the client shut off the main, asked which project and manager, then rang the on-call project manager.",
+      body: "Digital Construct had the client shut off the main, asked which project and manager, then rang the on-call project manager.",
     },
     rules: {
       title: "Your rules decide where each after-hours call goes",
@@ -1110,7 +1110,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An after-hours answering service for contractors that books new work",
       intro:
-        "New project inquiries call at night too. LobbyStack asks for the scope and budget and books the consultation before they call someone else.",
+        "New project inquiries call at night too. Digital Construct asks for the scope and budget and books the consultation before they call someone else.",
     },
     booking: { job: "Kitchen remodel consultation", hours: [9, 13, 16], picked: 1 },
     answer: {
@@ -1120,7 +1120,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know which project called and what went wrong",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Project", value: "Henderson, Cedar Drive" },
@@ -1138,7 +1138,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Peak Roofing, how can I help?",
       },
       {
@@ -1148,14 +1148,14 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:10",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Is water getting into the house anywhere right now?",
         note: "Checks your leak rule first",
       },
       { at: "0:14", speaker: "caller", text: "No, it's dry inside." },
       {
         at: "0:17",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "How old is the roof, and are you filing an insurance claim?",
         note: "Asks for the roof's age and claim status",
       },
@@ -1166,7 +1166,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:28",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "We meet adjusters on site. The first inspection opening is Thursday at 1 p.m. Should I book it?",
         note: "Answers from your script and books",
       },
@@ -1230,7 +1230,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "Hail damage, inspection booked for Thursday at 1 p.m.",
-      body: "LobbyStack checked for a leak, asked for the roof's age and claim status, answered the adjuster question from the script, and booked the inspection.",
+      body: "Digital Construct checked for a leak, asked for the roof's age and claim status, answered the adjuster question from the script, and booked the inspection.",
     },
     rules: {
       title: "Your rules decide where each roofing call goes",
@@ -1239,7 +1239,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An AI receptionist for roofers that answers the insurance questions",
       intro:
-        "Homeowners ask whether you meet adjusters and which insurers you work with. Write the answers once, and LobbyStack gives them on every call.",
+        "Homeowners ask whether you meet adjusters and which insurers you work with. Write the answers once, and Digital Construct gives them on every call.",
     },
     booking: { job: "Storm damage inspection", hours: [9, 11, 13], picked: 2 },
     answer: {
@@ -1249,7 +1249,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the roof's age and the claim status before you climb",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Damage", value: "Gutters and shingles" },
@@ -1267,7 +1267,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     call: [
       {
         at: "0:00",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Harbor Property Management, after-hours line. Are you a current resident?",
         note: "Separates residents from prospects",
       },
@@ -1278,7 +1278,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:09",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Is it a slow drip or a steady flow, and is it near a light fixture?",
         note: "Asks the questions on your emergency list",
       },
@@ -1289,14 +1289,14 @@ export const tradeDetails: Record<string, TradeDetails> = {
       },
       {
         at: "0:19",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Please turn that light off at the switch and stay clear of the water. Can you do that now?",
         note: "Reads your safety step",
       },
       { at: "0:24", speaker: "caller", text: "Okay, it's off." },
       {
         at: "0:26",
-        speaker: "lobbystack",
+        speaker: "callcenter",
         text: "Thank you. This is on your emergency list, so I'm connecting you to the on-call maintenance tech now.",
         note: "Transfers under your emergency list",
       },
@@ -1359,7 +1359,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     callCard: {
       title: "A ceiling leak in unit 4B, transferred in 34 seconds",
-      body: "LobbyStack confirmed the caller lives there, asked how fast the water was coming, told them to switch off the light, and rang on-call maintenance.",
+      body: "Digital Construct confirmed the caller lives there, asked how fast the water was coming, told them to switch off the light, and rang on-call maintenance.",
     },
     rules: {
       title: "Your rules decide where each tenant and prospect call goes",
@@ -1368,7 +1368,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     features: {
       title: "An answering service for landlords that books showings too",
       intro:
-        "Prospects call about pets, parking, and open units. LobbyStack answers from your listing details and books the showing.",
+        "Prospects call about pets, parking, and open units. Digital Construct answers from your listing details and books the showing.",
     },
     booking: { job: "Showing, 2-bed at 120 Elm", hours: [10, 12, 17], picked: 2 },
     answer: {
@@ -1378,7 +1378,7 @@ export const tradeDetails: Record<string, TradeDetails> = {
     },
     intakeCopy: {
       title: "Know the unit and the problem before anyone calls back",
-      body: "You choose what LobbyStack asks. Each answer goes into the call summary, next to the transcript and recording.",
+      body: "You choose what Digital Construct asks. Each answer goes into the call summary, next to the transcript and recording.",
     },
     summary: [
       { label: "Caller", value: "Resident, unit 4B" },
@@ -1429,7 +1429,7 @@ export function callActionTitle(action: CallAction, details: Pick<TradeDetails, 
 
 /**
  * The example call's lines drawn in its scene: the caller's first line, then
- * the last three steps LobbyStack took after it.
+ * the last three steps Digital Construct took after it.
  */
 export function sceneLines(details: Pick<TradeDetails, "call">) {
   const opening = details.call.findIndex((line) => line.speaker === "caller")

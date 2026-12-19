@@ -4,9 +4,9 @@ vi.mock("server-only", () => ({}));
 
 const fixture = vi.hoisted(() => ({ update: vi.fn(), list: vi.fn(), create: vi.fn(), switchWorkspace: vi.fn(), remove: vi.fn(), revoke: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ updateBusiness: fixture.update, listUserBusinesses: fixture.list, createBusiness: fixture.create, switchWorkspace: fixture.switchWorkspace, deleteBusiness: fixture.remove, attributeBusiness: vi.fn(), ianaTimeZone: (zone: string) => zone }));
+vi.mock("@callcenter/domain", () => ({ updateBusiness: fixture.update, listUserBusinesses: fixture.list, createBusiness: fixture.create, switchWorkspace: fixture.switchWorkspace, deleteBusiness: fixture.remove, attributeBusiness: vi.fn(), ianaTimeZone: (zone: string) => zone }));
 
-vi.mock("@lobbystack/providers", () => ({ PolarBillingProvider: class { revokeSubscription = fixture.revoke; } }));
+vi.mock("@callcenter/providers", () => ({ PolarBillingProvider: class { revokeSubscription = fixture.revoke; } }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { setBrandHeaders } from "@/lib/request-brand";

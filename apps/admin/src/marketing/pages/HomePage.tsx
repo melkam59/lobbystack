@@ -15,7 +15,7 @@ import {
 } from "@/marketing/components/home/HomeSections"
 import { Navbar } from "@/marketing/components/Navbar"
 import { TradeLinks } from "@/marketing/components/TradeLinks"
-import { LobbyStackHeroVoiceDemo } from "@/marketing/components/web-voice/LobbyStackWebVoiceWidget"
+import { CallCenterHeroVoiceDemo } from "@/marketing/components/web-voice/CallCenterWebVoiceWidget"
 import { getCopy, getRouteSeo, localizePath, type Locale } from "@/marketing/i18n"
 import { getHomeFaqs } from "@/marketing/lib/home-faqs"
 import {
@@ -28,10 +28,10 @@ import {
 import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
 const ogImageAlt: Record<Locale, string> = {
-  en: "LobbyStack open-source AI receptionist dashboard and product logo",
-  fr: "Tableau de bord de réceptionniste IA open source LobbyStack et logo produit",
-  es: "Panel de la recepcionista con IA de código abierto LobbyStack y logotipo del producto",
-  sr: "Kontrolna tabla LobbyStack AI recepcionera otvorenog koda i logo proizvoda",
+  en: "Digital Construct open-source AI receptionist dashboard and product logo",
+  fr: "Tableau de bord de réceptionniste IA open source Digital Construct et logo produit",
+  es: "Panel de la recepcionista con IA de código abierto Digital Construct y logotipo del producto",
+  sr: "Kontrolna tabla Digital Construct AI recepcionera otvorenog koda i logo proizvoda",
 }
 
 export function homePageSeo(locale: Locale): MarketingPageSeo {
@@ -40,7 +40,7 @@ export function homePageSeo(locale: Locale): MarketingPageSeo {
     ...getRouteSeo({ locale, path: "/" }),
     canonicalPath,
     locale,
-    image: "/og/lobbystack-og.webp",
+    image: "/og/callcenter-og.webp",
     imageAlt: ogImageAlt[locale],
     imageWidth: 1200,
     imageHeight: 630,
@@ -62,7 +62,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Navbar locale={locale} />
       <main id="main-content">
         <HeroSection locale={locale}>
-          <LobbyStackHeroVoiceDemo locale={locale} />
+          <CallCenterHeroVoiceDemo locale={locale} />
         </HeroSection>
         <DashboardPreview locale={locale} />
         <MissedCallsSection locale={locale} />

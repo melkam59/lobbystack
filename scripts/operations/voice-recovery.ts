@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { createDatabaseClient, type Database } from "@lobbystack/db";
+import { createDatabaseClient, type Database } from "@callcenter/db";
 import { z } from "zod";
 
 import {
@@ -159,10 +159,10 @@ async function main(): Promise<void> {
   // Surface arg problems before touching the database so a mistyped command never runs against it.
   const options = parseVoiceRecoveryArgs(process.argv.slice(2));
   if (!process.env.VOICE_RECOVERY_DATABASE_URL) throw new Error("VOICE_RECOVERY_DATABASE_URL is required.");
-  const client = createDatabaseClient("lobbystack_worker", { DATABASE_URL: process.env.VOICE_RECOVERY_DATABASE_URL });
+  const client = createDatabaseClient("callcenter_worker", { DATABASE_URL: process.env.VOICE_RECOVERY_DATABASE_URL });
   try {
     const role = await client.pool.query<{ current_user: string }>("select current_user");
-    if (role.rows[0]?.current_user !== "lobbystack_worker") throw new Error("Voice recovery requires the worker database role.");
+    if (role.rows[0]?.current_user !== "callcenter_worker") throw new Error("Voice recovery requires the worker database role.");
     const report = await runVoiceRecovery(client.db, options);
     console.log(JSON.stringify(report));
   } finally {

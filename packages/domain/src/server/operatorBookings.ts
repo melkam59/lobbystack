@@ -1,6 +1,6 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { appointments, businesses, contacts, enqueueOutbox, services, withBusinessTransaction } from "@lobbystack/db";
+import { appointments, businesses, contacts, enqueueOutbox, services, withBusinessTransaction } from "@callcenter/db";
 
 import { BookingUnavailableError, type NoOpeningsReason } from "../availability";
 import { requireBusinessMembership } from "../authz";

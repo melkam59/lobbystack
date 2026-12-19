@@ -4,13 +4,13 @@ import { beforeEach, expect, it, vi } from "vitest";
 type Preview = { partnerName: string; email: string; role: "owner" | "admin" | "member"; status: string; expired: boolean } | null;
 const fixture = vi.hoisted(() => ({ session: { user: { id: "user" } } as { user: { id: string } } | null, preview: null as Preview }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
-vi.mock("@lobbystack/domain", () => ({ hashPartnerToken: (token: string) => `hash:${token}`, previewPartnerInvitation: vi.fn(async () => fixture.preview) }));
+vi.mock("@callcenter/domain", () => ({ hashPartnerToken: (token: string) => `hash:${token}`, previewPartnerInvitation: vi.fn(async () => fixture.preview) }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => fixture.session }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: {} }) }));
 vi.mock("@/components/partner-signup-surface", () => ({ PartnerSignedOutSurface: () => null }));
 vi.mock("@/components/partner-accept-invite-surface", () => ({ PartnerAcceptInviteSurface: () => null }));
 
-import { previewPartnerInvitation } from "@lobbystack/domain";
+import { previewPartnerInvitation } from "@callcenter/domain";
 import { PartnerAcceptInviteSurface } from "@/components/partner-accept-invite-surface";
 import { PartnerSignedOutSurface } from "@/components/partner-signup-surface";
 import PartnerAcceptInvitePage from "./page";

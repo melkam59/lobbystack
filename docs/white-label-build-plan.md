@@ -1,6 +1,6 @@
 # Build the partner program
 
-This plan builds v1 of the partner program that [How partners resell LobbyStack](white-label.md) describes, in five phases. Each phase ships on its own and leaves the product working. [The partner architecture](architecture/partners.md) defines the modules and interfaces the phases build. Phase 1 ships first: partners on a subdomain of the partner base domain, with their businesses billed outside LobbyStack and no pool limit. That's the setup a deployment gets without Stripe Connect or tier products, so self-hosted deployments can use it as soon as it ships. On the cloud, partner signup stays invite-only until phase 2 bills tiers.
+This plan builds v1 of the partner program that [How partners resell Digital Construct Call Center](white-label.md) describes, in five phases. Each phase ships on its own and leaves the product working. [The partner architecture](architecture/partners.md) defines the modules and interfaces the phases build. Phase 1 ships first: partners on a subdomain of the partner base domain, with their businesses billed outside Digital Construct Call Center and no pool limit. That's the setup a deployment gets without Stripe Connect or tier products, so self-hosted deployments can use it as soon as it ships. On the cloud, partner signup stays invite-only until phase 2 bills tiers.
 
 Planned on 2026-10-24 from the code as it stood at commit `49765094`. Nothing is built yet.
 
@@ -28,7 +28,7 @@ These changes keep today's behavior and remove what blocks the later phases.
 
 ## Phase 1: partners, domains, and the console
 
-This phase ships first. A partner signs up, brands its console, and creates businesses on `<partner>.<partner base domain>`. Its businesses are billed outside LobbyStack, and its pool has no limit.
+This phase ships first. A partner signs up, brands its console, and creates businesses on `<partner>.<partner base domain>`. Its businesses are billed outside Digital Construct Call Center, and its pool has no limit.
 
 **Schema:**
 
@@ -63,7 +63,7 @@ This phase ships first. A partner signs up, brands its console, and creates busi
 - Emails for partner businesses and on partner hosts come from `"<Partner name>" <no-reply@<partner base domain>>`, with the partner's support address as Reply-To.
 - Don't schedule or send host lifecycle emails for partner businesses: the founder check-in (`onboarding.ts:219`), trial and release emails with host prices (`handlers.ts:780-826`), and marketing. Check at scheduling and again at sending.
 - SMS keeps the host brand from `deploymentAppName()`. Add a test that a partner brand never replaces it.
-- On partner hosts, turn off browser analytics or serve them from a same-origin path, so `ts.lobbystack.com` never appears.
+- On partner hosts, turn off browser analytics or serve them from a same-origin path, so `ts.callcenter.srv1912542.hstgr.cloud` never appears.
 - Upload from partner hosts through a same-origin route, because R2's CORS rules can't list every partner domain.
 
 **Accounts and access:**
@@ -122,16 +122,16 @@ Partners bill their businesses through Stripe Connect ([ADR 0009](adr/0009-partn
 | --- | --- |
 | `partner_stripe_accounts` | The connected account, its state, and its currency |
 | `partner_packages` | Name, monthly price, setup fee, allowance, and the Stripe product and price on the connected account |
-| `billing_accounts` columns | `package_id`, where none means billed outside LobbyStack, the Stripe account, customer, subscription and its state, the open checkout, `overage_enabled`, rates in minor units, and cap. The business's partner stays on `businesses.partner_id`. |
+| `billing_accounts` columns | `package_id`, where none means billed outside Digital Construct Call Center, the Stripe account, customer, subscription and its state, the open checkout, `overage_enabled`, rates in minor units, and cap. The business's partner stays on `businesses.partner_id`. |
 | `billing_usage_events` columns | The package terms at record time, and separate Polar and Stripe sync status |
 
 **Code:**
 
-- Add a Stripe client to `packages/providers` that sends the `Stripe-Account` header, and `STRIPE_CONNECT_SECRET_KEY` and `STRIPE_CONNECT_WEBHOOK_SECRET`. Without them, every partner business is billed outside LobbyStack.
+- Add a Stripe client to `packages/providers` that sends the `Stripe-Account` header, and `STRIPE_CONNECT_SECRET_KEY` and `STRIPE_CONNECT_WEBHOOK_SECRET`. Without them, every partner business is billed outside Digital Construct Call Center.
 - Connect onboarding from the console's Stripe page.
 - Create a Checkout Session on the connected account for the business's package, opened from the invitation link on the partner's domain. Open the Stripe customer portal from the business's billing page.
 - Add a Connect webhook route that stores events as provider `stripe` and reconciles each one in the request. It handles checkout completion, subscription changes, failed payments, account updates, and deauthorization. Account updates and deauthorization name no business, so the route applies them as it stores them. For checkout, subscription and invoice events, it reads the subscription back from Stripe first.
-- Extend `live` for partner businesses: billed outside LobbyStack, or a live Stripe subscription (`hasLivePackageSubscription`), and the partner's tier live or in its 30 days. `hasLiveEntitlement` keeps answering for direct businesses.
+- Extend `live` for partner businesses: billed outside Digital Construct Call Center, or a live Stripe subscription (`hasLivePackageSubscription`), and the partner's tier live or in its 30 days. `hasLiveEntitlement` keeps answering for direct businesses.
 - Add `billing.syncStripeUsage`, queued wherever Polar syncs are queued. It sends overage as Stripe meter events on the connected account, with the source key as the identifier.
 - Caps work in the package's currency, not in US cents.
 - Console pages: Packages and Stripe. Each business gets its package, overage switch, rate, and cap.

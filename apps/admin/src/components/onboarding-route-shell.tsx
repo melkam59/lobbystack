@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { normalizeOnboardingStage, onboardingProgress, onboardingStages, resolveOnboardingRoute, type OnboardingStage } from "@lobbystack/shared";
+import { normalizeOnboardingStage, onboardingProgress, onboardingStages, resolveOnboardingRoute, type OnboardingStage } from "@callcenter/shared";
 
 import { onboardingReturnTarget } from "@/lib/onboarding-return";
 import { requestJson } from "@/lib/request-json";

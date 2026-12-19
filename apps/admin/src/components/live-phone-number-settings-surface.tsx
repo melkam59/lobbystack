@@ -23,7 +23,7 @@ import { formatPhoneNumberDisplay } from "@/lib/phone";
 import { requestJson } from "@/lib/request-json";
 import type { BillingUsageViewModel, PhoneNumberViewModel } from "@/lib/page-view-models";
 import { formatDateTime, intlLocale } from "@/lib/locale";
-import { extraNumberMonthlyCents, soldNumberKind } from "@lobbystack/shared";
+import { extraNumberMonthlyCents, soldNumberKind } from "@callcenter/shared";
 import { useExtraNumbersCheckoutReturn, useStartExtraNumbersCheckout } from "./extra-numbers-checkout";
 
 type NumbersResponse = {

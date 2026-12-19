@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { BusinessNotificationItem } from "@lobbystack/shared";
+import type { BusinessNotificationItem } from "@callcenter/shared";
 
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { subscribeRealtimeQuery } from "@/lib/realtime-query";

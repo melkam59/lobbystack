@@ -4,7 +4,7 @@ seoTitle: "Recepcionista dental: precios 2026 con personas e IA"
 description: "Recepcionista dental por teléfono: compare servicios con personas y con IA en noviembre de 2026 por precio, HIPAA, Dentrix u Open Dental y urgencias de noche."
 pubDate: 2026-11-23T09:00:00-05:00
 updatedDate: 2026-11-23T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/dental-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "dental-answering-service"
 
 Un servicio de atención telefónica para dentistas, o **recepcionista dental** externa, contesta la línea de su consultorio cuando la recepción no puede: a la hora de la comida, después del cierre o cuando llegan varios pacientes a la vez. En noviembre de 2026, en Estados Unidos, servicios con personas como Ruby y Specialty Answering Service cuestan de $188 a $485 por 40 llamadas al mes y dicen atender las llamadas conforme a HIPAA. Las recepcionistas con IA hechas para dentistas, como Dentina y Viva, cuestan de $299 a $699 al mes y agendan citas en su software de gestión del consultorio.
 
-LobbyStack publica esta lista y vende una recepcionista con IA. Por eso la encontrará en la sección de IA, con sus límites a la vista. No declara cumplir HIPAA y no se conecta a ningún software de gestión dental.
+Digital Construct publica esta lista y vende una recepcionista con IA. Por eso la encontrará en la sección de IA, con sus límites a la vista. No declara cumplir HIPAA y no se conecta a ningún software de gestión dental.
 
 **Precios revisados el 23 de noviembre de 2026.** Ese día leímos cada precio en el sitio del propio proveedor, en dólares estadounidenses y sin impuestos, junto con su página dental o de salud. Estos servicios apuntan a consultorios de Estados Unidos, y HIPAA es la ley estadounidense de datos de salud. En México o España, pida precios locales y las garantías que exige su ley de datos de salud, y compárelos con los modelos de cobro de esta guía. Para el mercado completo, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Elija según dos preguntas. ¿Su responsable de cumplimiento exige un proveedor 
 - **Dentina, la mejor IA para agendar en el software del consultorio:** llamadas ilimitadas desde $299 por consultorio al mes con pago anual, y escritura en 11 sistemas.
 - **Viva AI, la mejor IA para muchos idiomas y campañas:** HIPAA y SOC 2 Type II con un BAA firmado, más de 100 idiomas, desde $349 al mes.
 - **Peerlogic, la mejor IA junto con un conmutador dental:** la recepcionista con IA viene con sus teléfonos VoIP en el plan Premium de $699.
-- **LobbyStack (la nuestra), la mejor para consultorios en Google Calendar, Cal.com o Calendly:** $30 al mes por 150 minutos, sin cargo de configuración, si su revisión de cumplimiento acepta un proveedor que no declara HIPAA.
+- **Digital Construct (la nuestra), la mejor para consultorios en Google Calendar, Cal.com o Calendly:** $30 al mes por 150 minutos, sin cargo de configuración, si su revisión de cumplimiento acepta un proveedor que no declara HIPAA.
 
 ## ¿Cómo se comparan los servicios de recepcionista dental?
 
@@ -46,7 +46,7 @@ La tabla incluye tres servicios con personas y cinco con IA. Cobran por minuto, 
 | [Viva AI](https://www.getviva.ai/) | IA, solo dental | $349/mes por 4,000 créditos | 10 créditos por minuto de llamada con IA | Sí, con BAA | "Todos los principales" | $349 | $349 |
 | [Peerlogic](https://www.peerlogic.com/pricing-page) | IA con su conmutador | $699/mes en Premium | Plan mensual | Sí | Sincronización en todos los planes | $699 | $699 |
 | [Arini](https://www.arini.ai/) | IA, solo dental | Precio a solicitud | No publicada | No aparece en su página principal | "Sus sistemas actuales" | Precio a solicitud | Precio a solicitud |
-| [LobbyStack](/es/pricing/) (la nuestra) | IA | $30/mes por 150 min | Por segundo | No lo declara | No | $30 | $60 |
+| [Digital Construct](/es/pricing/) (la nuestra) | IA | $30/mes por 150 min | Por segundo | No lo declara | No | $30 | $60 |
 
 La sección de costos, más abajo, muestra el plan y la cuenta detrás de cada cifra.
 
@@ -74,7 +74,7 @@ Recepcionistas bilingües atienden en español de 8 a. m. a 10 p. m., hora del E
 
 ## ¿Existe una recepcionista dental con IA?
 
-Sí. Dentina, Viva AI, Peerlogic y Arini venden recepcionistas con IA hechas solo para consultorios dentales y otros de salud, y las cuatro dicen funcionar con su software de gestión. Las recepcionistas con IA generales, como LobbyStack, cuestan menos y agendan en un calendario.
+Sí. Dentina, Viva AI, Peerlogic y Arini venden recepcionistas con IA hechas solo para consultorios dentales y otros de salud, y las cuatro dicen funcionar con su software de gestión. Las recepcionistas con IA generales, como Digital Construct, cuestan menos y agendan en un calendario.
 
 ### Dentina: la mejor IA para agendar en el software del consultorio
 
@@ -96,17 +96,17 @@ Peerlogic vende un conmutador telefónico dental con IA encima ([página de prec
 
 [Arini](https://www.arini.ai/) hace IA para grupos dentales, desde un solo consultorio hasta DSO de más de 100 sedes. Atiende llamadas de desborde y fuera de horario, y hace campañas de reactivación y confirmación. Su página principal dice que sus agentes se integran con sus sistemas actuales, y Arini no publica precios.
 
-### LobbyStack (la nuestra): la mejor para consultorios en Google Calendar, Cal.com o Calendly
+### Digital Construct (la nuestra): la mejor para consultorios en Google Calendar, Cal.com o Calendly
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos y luego $0.18. Con pago anual cuestan $24 y $80 al mes, y ningún plan tiene cargo de configuración. LobbyStack mide el uso por segundo y no cobra el spam ni las llamadas de menos de 10 segundos.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos y luego $0.18. Con pago anual cuestan $24 y $80 al mes, y ningún plan tiene cargo de configuración. Digital Construct mide el uso por segundo y no cobra el spam ni las llamadas de menos de 10 segundos.
 
 Contesta la línea de su consultorio cuando usted la desvía: en desborde, a la hora de la comida, fuera de horario o en todas las llamadas. Toma el nombre de un paciente nuevo, su aseguradora y el motivo de la visita, y agenda un horario libre en Google Calendar, Cal.com o Calendly dentro de su horario de atención. Si el paciente acepta, envía por mensaje de texto una confirmación y un recordatorio 24 horas antes a números de EE. UU., Canadá y Puerto Rico. Usted decide qué síntomas son urgentes, como hinchazón, fiebre o un diente que se cayó por un golpe, y la recepcionista transfiere esas llamadas a su número de transferencia, por ejemplo el celular del dentista de guardia. Cada llamada empieza en el idioma predeterminado del consultorio, y la recepcionista cambia cuando el paciente habla otro, entre más de 70 idiomas con OpenAI GPT-Live.
 
-Sus límites pesan más en un consultorio dental que en la mayoría de los negocios. LobbyStack no declara cumplir HIPAA. No se conecta a Dentrix, Open Dental, Eaglesoft ni a ningún otro software de gestión, así que su equipo copia las citas. No verifica seguros, no hace campañas de recordatorio y no responde los mensajes de texto de los pacientes. El autoalojamiento guarda la copia de las llamadas de LobbyStack en sus propios servidores, pero Twilio y OpenAI siguen procesando el audio. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. La página de la [recepcionista con IA para consultorios dentales](/es/solutions/ai-receptionist-for-dental-offices/) explica la configuración.
+Sus límites pesan más en un consultorio dental que en la mayoría de los negocios. Digital Construct no declara cumplir HIPAA. No se conecta a Dentrix, Open Dental, Eaglesoft ni a ningún otro software de gestión, así que su equipo copia las citas. No verifica seguros, no hace campañas de recordatorio y no responde los mensajes de texto de los pacientes. El autoalojamiento guarda la copia de las llamadas de Digital Construct en sus propios servidores, pero Twilio y OpenAI siguen procesando el audio. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. La página de la [recepcionista con IA para consultorios dentales](/es/solutions/ai-receptionist-for-dental-offices/) explica la configuración.
 
 ## ¿Cuánto cuesta un servicio de recepcionista dental?
 
-Con 40 llamadas de tres minutos al mes, los servicios con personas de esta lista cuestan de $187.80 a $485 y los de IA de $30 a $699. Con 100 llamadas, los servicios con personas van de $384.20 a $1,160, mientras Dentina, Viva y Peerlogic mantienen su precio fijo y LobbyStack cuesta $60. Arini no publica precios, así que la dejamos fuera.
+Con 40 llamadas de tres minutos al mes, los servicios con personas de esta lista cuestan de $187.80 a $485 y los de IA de $30 a $699. Con 100 llamadas, los servicios con personas van de $384.20 a $1,160, mientras Dentina, Viva y Peerlogic mantienen su precio fijo y Digital Construct cuesta $60. Arini no publica precios, así que la dejamos fuera.
 
 ### Un mes fuera de horario (40 llamadas) y un mes de desborde (100 llamadas)
 
@@ -118,13 +118,13 @@ Cada línea muestra la opción más barata para 40 llamadas (120 minutos) y lueg
 - **Dentina:** $299 en ambos volúmenes con pago anual, o $399 para transferencias y desvío de urgencias
 - **Viva AI:** $349 en ambos volúmenes, porque 300 minutos usan 3,000 de los 4,000 créditos de Gold
 - **Peerlogic:** $699 en ambos volúmenes, con su conmutador incluido
-- **LobbyStack (la nuestra):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (la nuestra):** $30; $30 + 150 x $0.20 = $60
 
 ### Cargos que cambian la factura
 
 SAS cobra $0.10 por minuto para pasarle una llamada. Los precios de Dentina suponen pago anual, y las campañas salientes cuestan aparte. Viva cobra $0.10 por crédito sobre su asignación, y Peerlogic suma $35 al mes por cada línea de voz extra. Un consultorio con tres dentistas paga $650 al mes en el plan Unlimited de Viva.
 
-LobbyStack no tiene cargo de configuración en ningún plan. En Starter y Pro, el dueño puede fijar un tope mensual de gasto por excedente, y LobbyStack no fija ninguno por defecto. Cuando el gasto llega al tope, las llamadas nuevas reciben tono de ocupado.
+Digital Construct no tiene cargo de configuración en ningún plan. En Starter y Pro, el dueño puede fijar un tope mensual de gasto por excedente, y Digital Construct no fija ninguno por defecto. Cuando el gasto llega al tope, las llamadas nuevas reciben tono de ocupado.
 
 ## ¿Una recepcionista dental debe cumplir HIPAA?
 
@@ -139,13 +139,13 @@ En Estados Unidos, por lo general, sí. Los pacientes cuentan detalles de salud 
 | Viva AI | Conforme a HIPAA y SOC 2 Type II, con un BAA firmado con cada consultorio |
 | Peerlogic | Cumplimiento de HIPAA y certificación SOC 2 en todos los planes |
 | Arini | Ninguna mención de HIPAA en su página principal |
-| LobbyStack (la nuestra) | No declara cumplir HIPAA |
+| Digital Construct (la nuestra) | No declara cumplir HIPAA |
 
-Una mención en un sitio no reemplaza un acuerdo firmado. Pida su BAA a cada finalista antes de que llamen los pacientes, y revise dónde guarda las grabaciones y por cuánto tiempo. LobbyStack guarda grabaciones y transcripciones 90 días en los planes de pago.
+Una mención en un sitio no reemplaza un acuerdo firmado. Pida su BAA a cada finalista antes de que llamen los pacientes, y revise dónde guarda las grabaciones y por cuánto tiempo. Digital Construct guarda grabaciones y transcripciones 90 días en los planes de pago.
 
 ## ¿Qué servicios dentales agendan en Dentrix, Open Dental o Eaglesoft?
 
-Dentina nombra los tres entre 11 sistemas. Viva dice integrarse con todos los sistemas principales, y Peerlogic muestra sincronización en todos sus planes, pero ninguno de los dos nombra sistemas en las páginas que leímos. Los servicios con personas agendan en un calendario, y PATLive habla de software de gestión en términos generales. LobbyStack no se conecta a ninguno.
+Dentina nombra los tres entre 11 sistemas. Viva dice integrarse con todos los sistemas principales, y Peerlogic muestra sincronización en todos sus planes, pero ninguno de los dos nombra sistemas en las páginas que leímos. Los servicios con personas agendan en un calendario, y PATLive habla de software de gestión en términos generales. Digital Construct no se conecta a ninguno.
 
 | Servicio | Dentrix | Open Dental | Eaglesoft | Cómo |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ Dentina nombra los tres entre 11 sistemas. Viva dice integrarse con todos los si
 | PATLive | No nombrado | No nombrado | No nombrado | Integraciones nativas con software de gestión |
 | Specialty Answering Service | No nombrado | No nombrado | No nombrado | Su calendario en línea o el de SAS |
 | Ruby | No nombrado | No nombrado | No nombrado | Zapier y calendarios; confirmar en la puesta en marcha |
-| LobbyStack (la nuestra) | No | No | No | Google Calendar, Cal.com, Calendly; webhooks y API REST |
+| Digital Construct (la nuestra) | No | No | No | Google Calendar, Cal.com, Calendly; webhooks y API REST |
 
 Si su agenda vive en Dentrix y quiere registrar ahí a los pacientes nuevos durante la llamada, empiece por Dentina, Viva o Peerlogic. Pida a cada uno que agende una cita de prueba en su software durante la prueba gratis.
 
@@ -169,7 +169,7 @@ Los servicios difieren en quién decide qué es urgente, cómo se entera el dent
 - **PATLive:** los agentes pasan los detalles urgentes a su equipo de guardia.
 - **Dentina:** el desvío de urgencias y llamadas fuera de horario y las transferencias con resumen vienen con Premium.
 - **Viva AI:** las urgencias activan alertas, y Platinum menciona la transferencia en vivo.
-- **LobbyStack (la nuestra):** usted fija las preguntas de triaje y qué respuestas son urgentes, y transfiere las urgencias a su número de transferencia. Si la transferencia no conecta, ofrece tomar un mensaje y su equipo puede recibir una alerta "Live call transfer failed".
+- **Digital Construct (la nuestra):** usted fija las preguntas de triaje y qué respuestas son urgentes, y transfiere las urgencias a su número de transferencia. Si la transferencia no conecta, ofrece tomar un mensaje y su equipo puede recibir una alerta "Live call transfer failed".
 
 Ponga sus propias instrucciones para después del cierre en el guion, con sus palabras, y pida a su dentista que las apruebe. Pruebe una llamada de urgencia con cada finalista antes de firmar.
 
@@ -185,7 +185,7 @@ Si su consultorio exige un BAA, descarte a todo proveedor que no lo firme antes 
 
 ### 3. Haga tres llamadas de prueba
 
-Llame a cada finalista tres veces: un paciente nuevo que pregunta si aceptan su seguro, un paciente con hinchazón a las 9 p. m. y un paciente que mueve una limpieza. Haga una en inglés si parte de sus pacientes lo habla. Revise qué dijo el resumen, dónde quedó la cita y si sonó el teléfono de guardia. Pruebas: SAS 14 días, Dentina y Viva 30 días, prueba gratis en PATLive, y LobbyStack Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
+Llame a cada finalista tres veces: un paciente nuevo que pregunta si aceptan su seguro, un paciente con hinchazón a las 9 p. m. y un paciente que mueve una limpieza. Haga una en inglés si parte de sus pacientes lo habla. Revise qué dijo el resumen, dónde quedó la cita y si sonó el teléfono de guardia. Pruebas: SAS 14 días, Dentina y Viva 30 días, prueba gratis en PATLive, y Digital Construct Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
 
 ### 4. Conserve el número del consultorio
 
@@ -195,27 +195,27 @@ Desvíe su número actual desde su operador para el desborde, fuera de horario o
 
 ### ¿Cuánto cuesta al mes un servicio de recepcionista dental?
 
-Con 40 llamadas de tres minutos, los servicios con personas de esta lista cuestan de $187.80 a $485 al mes, y las recepcionistas dentales con IA de $299 a $699. LobbyStack cuesta $30. Con 100 llamadas, los servicios con personas van de $384.20 a $1,160, porque cobran por minuto.
+Con 40 llamadas de tres minutos, los servicios con personas de esta lista cuestan de $187.80 a $485 al mes, y las recepcionistas dentales con IA de $299 a $699. Digital Construct cuesta $30. Con 100 llamadas, los servicios con personas van de $384.20 a $1,160, porque cobran por minuto.
 
 ### ¿Un servicio dental puede agendar citas?
 
-Sí. Los servicios con personas agendan en su calendario en línea o en el suyo propio, y Dentina, Viva y Peerlogic agendan en su software de gestión durante la llamada. LobbyStack agenda en Google Calendar, Cal.com o Calendly, o guarda la hora preferida como una solicitud que su equipo confirma.
+Sí. Los servicios con personas agendan en su calendario en línea o en el suyo propio, y Dentina, Viva y Peerlogic agendan en su software de gestión durante la llamada. Digital Construct agenda en Google Calendar, Cal.com o Calendly, o guarda la hora preferida como una solicitud que su equipo confirma.
 
 ### ¿Una recepcionista con IA es segura para un consultorio dental?
 
-Depende de sus requisitos de cumplimiento. Viva dice firmar un BAA con cada consultorio, y Dentina y Peerlogic se declaran conformes a HIPAA. LobbyStack no declara cumplir HIPAA, así que consulte a su responsable de cumplimiento antes de que los pacientes la llamen.
+Depende de sus requisitos de cumplimiento. Viva dice firmar un BAA con cada consultorio, y Dentina y Peerlogic se declaran conformes a HIPAA. Digital Construct no declara cumplir HIPAA, así que consulte a su responsable de cumplimiento antes de que los pacientes la llamen.
 
 ### ¿Puedo usarlo solo a la hora de la comida y fuera de horario?
 
-Sí. Configure su operador para desviar las llamadas sin respuesta a la hora de la comida y todas las llamadas después del cierre. Ruby, SAS, PATLive y Dentina describen cobertura de desborde y fuera de horario. LobbyStack contesta lo que su operador le desvía, así que su regla de desvío fija su horario.
+Sí. Configure su operador para desviar las llamadas sin respuesta a la hora de la comida y todas las llamadas después del cierre. Ruby, SAS, PATLive y Dentina describen cobertura de desborde y fuera de horario. Digital Construct contesta lo que su operador le desvía, así que su regla de desvío fija su horario.
 
 ### ¿Un servicio dental puede atender en español?
 
-Sí. Ruby ofrece español 24/7, PATLive de 8 a. m. a 10 p. m., hora del Este, y SAS emplea agentes que hablan inglés y español. Dentina cubre inglés y español en Standard y hasta 57 idiomas en Premium, y Viva anuncia más de 100. LobbyStack contesta en el idioma del paciente, entre más de 70 idiomas. Para ver horarios en español y cargos de más servicios, consulte nuestra guía de [servicios de recepcionista bilingüe](/es/blog/bilingual-answering-service/).
+Sí. Ruby ofrece español 24/7, PATLive de 8 a. m. a 10 p. m., hora del Este, y SAS emplea agentes que hablan inglés y español. Dentina cubre inglés y español en Standard y hasta 57 idiomas en Premium, y Viva anuncia más de 100. Digital Construct contesta en el idioma del paciente, entre más de 70 idiomas. Para ver horarios en español y cargos de más servicios, consulte nuestra guía de [servicios de recepcionista bilingüe](/es/blog/bilingual-answering-service/).
 
 ## Cómo revisamos estos servicios
 
-Leímos cada precio y cada afirmación el 23 de noviembre de 2026, en el sitio del propio proveedor. Marcamos como "precio a solicitud" los servicios sin precio publicado y comparamos unidades de cobro distintas solo con el patrón de llamadas de arriba. Una mención de HIPAA en la tabla significa que el sitio del proveedor lo afirma; no auditamos a ningún proveedor. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en febrero de 2027.
+Leímos cada precio y cada afirmación el 23 de noviembre de 2026, en el sitio del propio proveedor. Marcamos como "precio a solicitud" los servicios sin precio publicado y comparamos unidades de cobro distintas solo con el patrón de llamadas de arriba. Una mención de HIPAA en la tabla significa que el sitio del proveedor lo afirma; no auditamos a ningún proveedor. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en febrero de 2027.
 
 Fuentes:
 
@@ -232,6 +232,6 @@ Fuentes:
 - **Personas en cada llamada y un BAA firmado:** Ruby, o Specialty Answering Service para una factura más baja.
 - **Citas registradas en Dentrix, Open Dental o Eaglesoft:** Dentina o Viva AI.
 - **Un conmutador nuevo con IA incluida:** Peerlogic.
-- **Llamadas de desborde y fuera de horario agendadas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes, sin requisito de HIPAA en su revisión de cumplimiento:** LobbyStack.
+- **Llamadas de desborde y fuera de horario agendadas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes, sin requisito de HIPAA en su revisión de cumplimiento:** Digital Construct.
 
-¿Quiere oír a LobbyStack atender la llamada de un paciente nuevo antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare los planes en la [página de precios de LobbyStack](/es/pricing/) o lea cómo atiende a los pacientes en la página de la [recepcionista con IA para consultorios dentales](/es/solutions/ai-receptionist-for-dental-offices/).
+¿Quiere oír a Digital Construct atender la llamada de un paciente nuevo antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare los planes en la [página de precios de Digital Construct](/es/pricing/) o lea cómo atiende a los pacientes en la página de la [recepcionista con IA para consultorios dentales](/es/solutions/ai-receptionist-for-dental-offices/).

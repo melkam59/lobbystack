@@ -1,10 +1,10 @@
 ---
 title: "Alternativa za Quo Sona za AI javljanje na pozive"
-seoTitle: "Alternativa za Quo Sona: LobbyStack ili Sona"
-description: "Uporedite Quo Sona i LobbyStack: cene po kreditu za poziv, zahtevi za telefonski sistem, beleženje poruka, zakazivanje, izvorni kod i samostalno hostovanje."
+seoTitle: "Alternativa za Quo Sona: Digital Construct ili Sona"
+description: "Uporedite Quo Sona i Digital Construct: cene po kreditu za poziv, zahtevi za telefonski sistem, beleženje poruka, zakazivanje, izvorni kod i samostalno hostovanje."
 pubDate: 2026-07-30T10:20:00-04:00
 updatedDate: 2026-07-30T10:20:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/quo-sona-alternative-hero.webp"
@@ -13,13 +13,13 @@ locale: "sr"
 canonicalSlug: "quo-sona-alternative"
 ---
 
-**Alternativa za Quo Sona** može da odgovara na pozive, zakazuje termine i preusmerava pozive bez plaćenog Quo telefonskog paketa. LobbyStack uključuje 30 besplatnih minuta razgovora mesečno i 150 minuta za $30. Sona nudi oko 10 besplatnih poziva, a zatim naplaćuje $25 za 40 kredita za pozive, povrh Quo pretplate.
+**Alternativa za Quo Sona** može da odgovara na pozive, zakazuje termine i preusmerava pozive bez plaćenog Quo telefonskog paketa. Digital Construct uključuje 30 besplatnih minuta razgovora mesečno i 150 minuta za $30. Sona nudi oko 10 besplatnih poziva, a zatim naplaćuje $25 za 40 kredita za pozive, povrh Quo pretplate.
 
-Sona se fokusira na javljanje, prikupljanje potencijalnih klijenata, poruke i rezimee unutar Quo. LobbyStack dodaje stvarno zakazivanje termina, prebacivanje na čoveka, SMS obaveštenja, potpunu evidenciju poziva, javni izvorni kod i upravljanu ili samostalno hostovanu primenu.
+Sona se fokusira na javljanje, prikupljanje potencijalnih klijenata, poruke i rezimee unutar Quo. Digital Construct dodaje stvarno zakazivanje termina, prebacivanje na čoveka, SMS obaveštenja, potpunu evidenciju poziva, javni izvorni kod i upravljanu ili samostalno hostovanu primenu.
 
-## Sona ili LobbyStack
+## Sona ili Digital Construct
 
-| Oblast | Quo Sona | LobbyStack |
+| Oblast | Quo Sona | Digital Construct |
 | --- | --- | --- |
 | Uključeno bez dodatka | Oko 10 poziva, ali je potreban plaćeni Quo | 30 minuta razgovora mesečno, bez kartice, broj telefona besplatno 14 dana |
 | Plaćeni ulazni paket | $25 za 40 poziva | $30 za 150 minuta |
@@ -31,13 +31,13 @@ Sona se fokusira na javljanje, prikupljanje potencijalnih klijenata, poruke i re
 
 Cene i funkcije su proverene 30. jula 2026.
 
-## LobbyStack obavlja sledeći korak, a ne samo poruku
+## Digital Construct obavlja sledeći korak, a ne samo poruku
 
-Pregledane Sona stranice ističu odgovaranje na pitanja i prikupljanje potencijalnih klijenata ili poruka. Ne navode direktno zakazivanje termina. LobbyStack može da proveri dostupnost, primeni pravila firme, zakaže ili izmeni termin, preusmeri hitnog pozivaoca i zabeleži ishod.
+Pregledane Sona stranice ističu odgovaranje na pitanja i prikupljanje potencijalnih klijenata ili poruka. Ne navode direktno zakazivanje termina. Digital Construct može da proveri dostupnost, primeni pravila firme, zakaže ili izmeni termin, preusmeri hitnog pozivaoca i zabeleži ishod.
 
-LobbyStack radi i bez Quo pretplate. Paket Free daje firmi 30 minuta mesečno da testira te tokove rada. Starter donosi 150 minuta za $30, uz uključena SMS obaveštenja i 20 pokušaja preusmeravanja.
+Digital Construct radi i bez Quo pretplate. Paket Free daje firmi 30 minuta mesečno da testira te tokove rada. Starter donosi 150 minuta za $30, uz uključena SMS obaveštenja i 20 pokušaja preusmeravanja.
 
-Sona odgovara timu koji već želi Quo i treba mu beleženje poruka u zajedničkom sandučetu. LobbyStack odgovara timu koji želi da recepcioner završi više posla i ostane prenosiv između telefonskih provajdera.
+Sona odgovara timu koji već želi Quo i treba mu beleženje poruka u zajedničkom sandučetu. Digital Construct odgovara timu koji želi da recepcioner završi više posla i ostane prenosiv između telefonskih provajdera.
 
 ## Sona pripada Quo telefonskom okruženju
 
@@ -45,7 +45,7 @@ Quo objedinjuje zajedničke brojeve telefona, pozive, SMS poruke i timsku saradn
 
 Za tim koji već koristi Quo, takav položaj je koristan. Zaposleni vide AI rezultat pored poziva i poruka koje obrađuju ljudi, bez dodavanja posebne kontrolne table za recepciju.
 
-LobbyStack stoji izvan potpunog timskog telefonskog proizvoda. Fokusira se na ishod poziva: odgovara na osnovu odobrenih činjenica, prikuplja podatke, zakazuje ili menja termine, prebacuje poziv na čoveka, obaveštava osoblje i čuva transkript i rezime.
+Digital Construct stoji izvan potpunog timskog telefonskog proizvoda. Fokusira se na ishod poziva: odgovara na osnovu odobrenih činjenica, prikuplja podatke, zakazuje ili menja termine, prebacuje poziv na čoveka, obaveštava osoblje i čuva transkript i rezime.
 
 ## Krediti za pozive se zaustavljaju ako ne izaberete prekoračenja
 
@@ -60,13 +60,13 @@ Objavljena prekoračenja kreću se od $1.00 do $0.45 po pozivu. Quo materijali z
 
 Takvo ponašanje kupcu daje čvrstu kontrolu potrošnje, ali može i da preusmeri pozive mimo AI na kraju napornog meseca. Testirajte rezervnu putanju i podesite obaveštenje pre nego što se paket potroši.
 
-LobbyStack meri minute i primenjuje prekoračenja prema paketu. Firma treba da uporedi ukupno trajanje poziva sa Sona brojem poziva.
+Digital Construct meri minute i primenjuje prekoračenja prema paketu. Firma treba da uporedi ukupno trajanje poziva sa Sona brojem poziva.
 
 ## Zakazivanje treba proveriti uživo
 
 Pregledane zvanične Sona stranice ističu javljanje, znanje, prikupljanje potencijalnih klijenata, poruke i rezimee. Na tim stranicama ne navode direktno zakazivanje termina.
 
-LobbyStack uključuje zakazivanje u kalendaru i izmene termina kao osnovne tokove rada recepcionera. Može da koristi pravila firme za usluge, trajanje, dostupnost i prebacivanje na zaposlenog.
+Digital Construct uključuje zakazivanje u kalendaru i izmene termina kao osnovne tokove rada recepcionera. Može da koristi pravila firme za usluge, trajanje, dostupnost i prebacivanje na zaposlenog.
 
 Integracija sa Quo ili novija verzija Sona mogu da donesu mogućnosti koje pregledane stranice ne navode. Pre odluke zatražite demonstraciju zakazivanja uživo. Test treba da uključi situaciju bez slobodnih termina, pomeranje termina, grešku u kalendaru i pozivaoca koji menja vrstu usluge.
 
@@ -76,7 +76,7 @@ Tim za nekretnine sa pet agenata koristi zajedničke Quo brojeve. Većina dolazn
 
 Sona može da odgovara jer beleženje poruka i integracija u tokove poziva rešavaju glavni posao unutar postojećeg telefonskog radnog prostora tima. Paket po pozivu ima smisla i kada razgovori traju duže.
 
-LobbyStack može da odgovara kada tim želi zakazivanje konsultacija, prikupljanje potencijalnih klijenata izvan Quo, nezavisnost od provajdera ili kontrolu nad podacima o pozivima kroz samostalno hostovanje. Dodaje još jedan proizvod u rad osoblja, a LobbyStack ne sinhronizuje zapise sa CRM sistemom.
+Digital Construct može da odgovara kada tim želi zakazivanje konsultacija, prikupljanje potencijalnih klijenata izvan Quo, nezavisnost od provajdera ili kontrolu nad podacima o pozivima kroz samostalno hostovanje. Dodaje još jedan proizvod u rad osoblja, a Digital Construct ne sinhronizuje zapise sa CRM sistemom.
 
 Postojeći telefonski sistem tima treba da ima veću težinu od male razlike u ceni AI.
 
@@ -86,25 +86,25 @@ Zatražite od Sona da usmeri pozivaoca prema kancelariji, jeziku i zaposlenom po
 
 Ako je zakazivanje termina važno, testirajte kalendar koji koristite umesto da se oslonite na opštu tvrdnju o zakazivanju. Potvrdite pravila trajanja, razmake između termina, pomeranje, otkazivanje i rezervnu putanju kada kalendar odbije zahtev.
 
-Pokrenite isti scenario sa LobbyStack. Uporedite posao oko podešavanja i evidenciju koja ostaje osoblju. Sona drži posao unutar Quo. LobbyStack radi bez Quo i može da radi na infrastrukturi koju kontrolišete.
+Pokrenite isti scenario sa Digital Construct. Uporedite posao oko podešavanja i evidenciju koja ostaje osoblju. Sona drži posao unutar Quo. Digital Construct radi bez Quo i može da radi na infrastrukturi koju kontrolišete.
 
 ## Izaberite Sona ako
 
 Izaberite Sona ako već koristite Quo i treba Vam javljanje, prikupljanje potencijalnih klijenata i rezimei u istom zajedničkom telefonskom radnom prostoru. Model dodatka drži administraciju na jednom mestu.
 
-## Izaberite LobbyStack ako
+## Izaberite Digital Construct ako
 
-Izaberite LobbyStack za direktno zakazivanje, prebacivanje na zaposlenog, javni izvorni kod ili samostalno hostovanje. Prave pozive možete da testirate na paketu Free sa brojem telefona na 14 dana, bez Quo paketa.
+Izaberite Digital Construct za direktno zakazivanje, prebacivanje na zaposlenog, javni izvorni kod ili samostalno hostovanje. Prave pozive možete da testirate na paketu Free sa brojem telefona na 14 dana, bez Quo paketa.
 
 ## Izvori
 
 - [Quo Sona proizvod](https://www.quo.com/sona)
 - [Quo Sona cene i ponašanje kredita](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing)
-- [LobbyStack funkcije](/sr/features/)
-- [LobbyStack cene](/sr/pricing/)
+- [Digital Construct funkcije](/sr/features/)
+- [Digital Construct cene](/sr/pricing/)
 
 ## Zaključak
 
-LobbyStack nudi potpunijeg i prenosivijeg recepcionera. Sona ostaje praktičan dodatak za primanje poruka za timove koji su se opredelili za Quo, ali donosi još jedan trošak i drži tok rada unutar tog telefonskog sistema.
+Digital Construct nudi potpunijeg i prenosivijeg recepcionera. Sona ostaje praktičan dodatak za primanje poruka za timove koji su se opredelili za Quo, ali donosi još jedan trošak i drži tok rada unutar tog telefonskog sistema.
 
-[Počnite sa LobbyStack besplatno](/sr/pricing/) i testirajte ga 14 dana na besplatnom broju pre nego što izaberete plaćeni paket.
+[Počnite sa Digital Construct besplatno](/sr/pricing/) i testirajte ga 14 dana na besplatnom broju pre nego što izaberete plaćeni paket.

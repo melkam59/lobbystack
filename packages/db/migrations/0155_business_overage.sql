@@ -5,7 +5,7 @@
 -- business keep answering past its allowance until its overage reaches the
 -- cap, while the partner's pool has room. With overage off or at the cap,
 -- calls forward and chat shows its "can't reply" message, as when the pool
--- runs out. A business billed outside LobbyStack has no overage.
+-- runs out. A business billed outside Digital Construct Call Center has no overage.
 
 -- Amounts are whole numbers of the minor unit of overage_currency, the
 -- package's currency when the partner set them, so a business that moves to
@@ -109,10 +109,10 @@ AS $$
   WHERE business.partner_id = p_partner_id
     AND business.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     AND app.partner_role(p_partner_id) IN ('owner', 'admin')
   ORDER BY business.id
 $$;
 REVOKE ALL ON FUNCTION app.list_partner_business_billing(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_partner_business_billing(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_partner_business_billing(uuid) TO callcenter_app;

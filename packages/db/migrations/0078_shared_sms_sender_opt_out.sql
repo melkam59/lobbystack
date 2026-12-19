@@ -21,9 +21,9 @@ AS $$
   SELECT DISTINCT c.business_id
   FROM public.contacts c
   WHERE c.phone = p_phone
-    AND session_user = 'lobbystack_worker'
+    AND session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_businesses_by_contact_phone(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_businesses_by_contact_phone(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.list_businesses_by_contact_phone(text) TO callcenter_worker;

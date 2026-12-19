@@ -4,7 +4,7 @@ seoTitle: "Rosie AI answering service: 2026 pricing and an alternative"
 description: "Rosie AI answering service costs $49 to $299 a month as of October 2026. See which Rosie plan books and transfers calls, and what you pay past 250 minutes."
 pubDate: 2026-07-30T11:10:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/rosie-ai-alternative-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "rosie-ai-alternative"
 
 **Rosie AI answering service** costs $49 a month for 250 minutes, $149 for 1,000 and $299 for 2,000, as of October 9, 2026. The $49 Professional plan takes messages and texts booking links. Calendar booking, transfers and texts during the call start on Scale. Go over 250 minutes and Rosie moves you to Scale until you downgrade.
 
-LobbyStack wrote this page, and we sell a competing AI receptionist. Our [Starter plan](/pricing/) costs $30 a month for 150 minutes and includes booking and transfers. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. No LobbyStack plan has a setup fee. Prices checked October 9, 2026, on Rosie's pricing page, FAQ and terms, linked under Sources.
+Digital Construct wrote this page, and we sell a competing AI receptionist. Our [Starter plan](/pricing/) costs $30 a month for 150 minutes and includes booking and transfers. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. No Digital Construct plan has a setup fee. Prices checked October 9, 2026, on Rosie's pricing page, FAQ and terms, linked under Sources.
 
 ## What is Rosie AI answering service?
 
@@ -53,11 +53,11 @@ A Rosie subscription runs 30 days and renews unless you cancel. Rosie has no con
 
 Website chat is free on every plan. The Website Texting add-on costs $50 a month for 25 conversations, then $1 for each extra conversation.
 
-## Rosie AI vs LobbyStack at a glance
+## Rosie AI vs Digital Construct at a glance
 
-LobbyStack is one Rosie AI alternative. The table lines up the limits that change your monthly bill and what each receptionist can do on a call.
+Digital Construct is one Rosie AI alternative. The table lines up the limits that change your monthly bill and what each receptionist can do on a call.
 
-| | Rosie | LobbyStack (ours) |
+| | Rosie | Digital Construct (ours) |
 | --- | --- | --- |
 | Entry paid plan | $49 for 250 minutes: messages and booking links | $30 for 150 minutes, with booking and transfers |
 | Cheapest plan that books and transfers | $149 for 1,000 minutes (Scale) | $30 for 150 minutes (Starter) |
@@ -81,11 +81,11 @@ Pricing and features checked October 9, 2026.
 
 ## What will Rosie cost at your call volume?
 
-At a steady monthly volume, LobbyStack costs less than Rosie for booking and transfers up to about 772 minutes. Rosie's Scale plan costs less from about 773 to 1,000 minutes. For message-taking alone, Rosie's $49 plan is the cheaper of the two from 246 to 250 minutes.
+At a steady monthly volume, Digital Construct costs less than Rosie for booking and transfers up to about 772 minutes. Rosie's Scale plan costs less from about 773 to 1,000 minutes. For message-taking alone, Rosie's $49 plan is the cheaper of the two from 246 to 250 minutes.
 
-The table assumes monthly billing in US dollars before taxes, the same volume every month, and minutes as each vendor counts them. Rosie's price is the plan that covers the volume. LobbyStack's price is the cheaper of Starter or Pro with per-minute overage. It leaves out extra alert texts and transfer attempts beyond the included ones, which cost $0.02 each.
+The table assumes monthly billing in US dollars before taxes, the same volume every month, and minutes as each vendor counts them. Rosie's price is the plan that covers the volume. Digital Construct's price is the cheaper of Starter or Pro with per-minute overage. It leaves out extra alert texts and transfer attempts beyond the included ones, which cost $0.02 each.
 
-| Minutes a month | Rosie, messages only | Rosie, with booking and transfers | Cheapest LobbyStack plan (ours) |
+| Minutes a month | Rosie, messages only | Rosie, with booking and transfers | Cheapest Digital Construct plan (ours) |
 | --- | --- | --- | --- |
 | 150 | $49 (Professional) | $149 (Scale) | $30 (Starter) |
 | 250 | $49 (Professional) | $149 (Scale) | $50 (Starter + 100 × $0.20) |
@@ -95,50 +95,50 @@ The table assumes monthly billing in US dollars before taxes, the same volume ev
 | 1,500 | $299 (Growth) | $299 (Growth) | $280 (Pro + 1,000 × $0.18) |
 | 2,000 | $299 (Growth) | $299 (Growth) | $370 (Pro + 1,500 × $0.18) |
 
-LobbyStack's Starter and Pro both include booking and transfers, so one column covers both uses. Each product costs less in these ranges:
+Digital Construct's Starter and Pro both include booking and transfers, so one column covers both uses. Each product costs less in these ranges:
 
-- **Message-taking only.** LobbyStack Starter costs less below 245 minutes, and both cost $49 at 245. From 246 to 250 minutes, Rosie Professional costs less ($49 against $50 at 250). Past 250, Rosie's bill becomes $149.
-- **Booking and transfers.** LobbyStack costs less up to about 772 minutes, where Pro reaches $148.96 ($100 + 272 × $0.18). Rosie Scale costs less from about 773 to 1,000 minutes. From 1,001 to about 1,605 minutes, LobbyStack costs less again, because Rosie needs Growth at $299. From about 1,606 to 2,000 minutes, Rosie Growth costs less: $299 against $370 at 2,000.
-- **Annual billing.** Rosie Scale is $124 a month and LobbyStack Pro is $80 a month plus overage, so Rosie Scale becomes the cheaper option from about 745 minutes instead of 773.
+- **Message-taking only.** Digital Construct Starter costs less below 245 minutes, and both cost $49 at 245. From 246 to 250 minutes, Rosie Professional costs less ($49 against $50 at 250). Past 250, Rosie's bill becomes $149.
+- **Booking and transfers.** Digital Construct costs less up to about 772 minutes, where Pro reaches $148.96 ($100 + 272 × $0.18). Rosie Scale costs less from about 773 to 1,000 minutes. From 1,001 to about 1,605 minutes, Digital Construct costs less again, because Rosie needs Growth at $299. From about 1,606 to 2,000 minutes, Rosie Growth costs less: $299 against $370 at 2,000.
+- **Annual billing.** Rosie Scale is $124 a month and Digital Construct Pro is $80 a month plus overage, so Rosie Scale becomes the cheaper option from about 745 minutes instead of 773.
 
-LobbyStack charges overage by the minute, so in a busy month you pay for the extra minutes and stay on your plan. On Starter and Pro, owners and admins can set an optional monthly overage spending cap. LobbyStack sets no cap by default. Once you reach the cap, LobbyStack pauses voice, alert texts and transfers beyond the included amounts. New callers hear a busy signal until the next month starts or you raise the cap. Rosie's FAQ promises no service interruption when you go over. The plan price rises instead.
+Digital Construct charges overage by the minute, so in a busy month you pay for the extra minutes and stay on your plan. On Starter and Pro, owners and admins can set an optional monthly overage spending cap. Digital Construct sets no cap by default. Once you reach the cap, Digital Construct pauses voice, alert texts and transfers beyond the included amounts. New callers hear a busy signal until the next month starts or you raise the cap. Rosie's FAQ promises no service interruption when you go over. The plan price rises instead.
 
 ### How Rosie's rounding changes the minute count
 
-Rosie rounds each call up to the next minute, and LobbyStack counts seconds, so the same calls can use more Rosie minutes. Take 100 calls of 2 minutes 10 seconds each:
+Rosie rounds each call up to the next minute, and Digital Construct counts seconds, so the same calls can use more Rosie minutes. Take 100 calls of 2 minutes 10 seconds each:
 
 - Rosie counts 300 minutes (100 × 3). That's past the $49 plan's 250, so the month costs $149.
-- LobbyStack counts 216.7 minutes (13,000 seconds). On Starter that costs $43.33: $30 plus 66.7 extra minutes at $0.20.
+- Digital Construct counts 216.7 minutes (13,000 seconds). On Starter that costs $43.33: $30 plus 66.7 extra minutes at $0.20.
 
-LobbyStack also leaves out calls under 10 seconds and calls the receptionist ends as spam. Rosie's pricing page doesn't say whether spam calls use minutes.
+Digital Construct also leaves out calls under 10 seconds and calls the receptionist ends as spam. Rosie's pricing page doesn't say whether spam calls use minutes.
 
 ### A salon with 600 minutes a month
 
-Assume a salon takes 240 calls a month, each lasting 2 minutes 30 seconds, and wants the receptionist to book appointments. LobbyStack counts 600 minutes. Rosie rounds each call up to 3 minutes and counts 720.
+Assume a salon takes 240 calls a month, each lasting 2 minutes 30 seconds, and wants the receptionist to book appointments. Digital Construct counts 600 minutes. Rosie rounds each call up to 3 minutes and counts 720.
 
 - **Rosie:** 720 minutes is past Professional's 250, and calendar booking needs Scale anyway. The salon pays $149 a month, or $124 a month on annual billing.
-- **LobbyStack:** Pro costs $100 for 500 minutes, plus 100 × $0.18 = $18, for $118 a month. Starter would cost $120 ($30 + 450 × $0.20). On annual billing, Pro costs $80 plus the same $18, or $98 a month.
+- **Digital Construct:** Pro costs $100 for 500 minutes, plus 100 × $0.18 = $18, for $118 a month. Starter would cost $120 ($30 + 450 × $0.20). On annual billing, Pro costs $80 plus the same $18, or $98 a month.
 
-Before you pick, test how each product handles service length, stylist schedules, buffers and cancellations. LobbyStack books into Google Calendar, Cal.com or Calendly, and you can connect a Google Calendar for the whole business or for each staff member. Rosie Scale connects Acuity and Appointlet, which LobbyStack doesn't.
+Before you pick, test how each product handles service length, stylist schedules, buffers and cancellations. Digital Construct books into Google Calendar, Cal.com or Calendly, and you can connect a Google Calendar for the whole business or for each staff member. Rosie Scale connects Acuity and Appointlet, which Digital Construct doesn't.
 
 ## Where Rosie is the better choice
 
-Rosie gives you more minutes per dollar at high volume. Scale's 1,000 minutes for $149 cost less than LobbyStack Pro from about 773 to 1,000 minutes, and Growth's 2,000 minutes for $299 cost less from about 1,606 to 2,000 minutes. Rosie also offers:
+Rosie gives you more minutes per dollar at high volume. Scale's 1,000 minutes for $149 cost less than Digital Construct Pro from about 773 to 1,000 minutes, and Growth's 2,000 minutes for $299 cost less from about 1,606 to 2,000 minutes. Rosie also offers:
 
-- Warm transfers that brief your team first, and waterfall transfers that try several numbers. LobbyStack sends a blind transfer to your number, or to an employee the caller names.
-- Four calendars on Scale: Google Calendar, Calendly, Acuity and Appointlet. LobbyStack connects to Google Calendar, Cal.com and Calendly, but not Acuity or Appointlet.
+- Warm transfers that brief your team first, and waterfall transfers that try several numbers. Digital Construct sends a blind transfer to your number, or to an employee the caller names.
+- Four calendars on Scale: Google Calendar, Calendly, Acuity and Appointlet. Digital Construct connects to Google Calendar, Cal.com and Calendly, but not Acuity or Appointlet.
 - Free website chat on every plan.
 - Native iOS and Android apps and a choice of 10+ voices.
 - Automatic training from your Google Business Profile and website.
 - Warning emails before you reach your minute limit.
 
-LobbyStack has four gaps that might rule it out. It offers no website chat. Its AI doesn't reply to texts, so your team answers them by hand from the dashboard. Its transfers go only to your number or to an employee the caller names, and it connects to no calendar except Google Calendar, Cal.com and Calendly. Rosie includes website chat on every plan, and more transfer types and calendars on Scale and Growth.
+Digital Construct has four gaps that might rule it out. It offers no website chat. Its AI doesn't reply to texts, so your team answers them by hand from the dashboard. Its transfers go only to your number or to an employee the caller names, and it connects to no calendar except Google Calendar, Cal.com and Calendly. Rosie includes website chat on every plan, and more transfer types and calendars on Scale and Growth.
 
-## Which languages do Rosie and LobbyStack answer in?
+## Which languages do Rosie and Digital Construct answer in?
 
-Rosie answers in English and Spanish on every call. LobbyStack [runs on OpenAI GPT-Live](/blog/ai-voice-agent-gpt-live/) and speaks 70+ languages, including Spanish and Serbian.
+Rosie answers in English and Spanish on every call. Digital Construct [runs on OpenAI GPT-Live](/blog/ai-voice-agent-gpt-live/) and speaks 70+ languages, including Spanish and Serbian.
 
-CloudTalk and ElevenLabs Reception also state 70+ languages, so the count alone doesn't set LobbyStack apart. Rosie covers fewer languages, but Spanish is ready on every call. If most of your callers speak Spanish, set LobbyStack's default language to Spanish so calls open in it. For your staff, LobbyStack's dashboard comes in English, French, Spanish and Serbian.
+CloudTalk and ElevenLabs Reception also state 70+ languages, so the count alone doesn't set Digital Construct apart. Rosie covers fewer languages, but Spanish is ready on every call. If most of your callers speak Spanish, set Digital Construct's default language to Spanish so calls open in it. For your staff, Digital Construct's dashboard comes in English, French, Spanish and Serbian.
 
 A language count doesn't prove quality on either product. Call each finalist with your customers' names, street addresses, interruptions and a switch of language halfway through the call.
 
@@ -167,17 +167,17 @@ These entry plans cost less than Rosie's $49 and include booking or scheduling p
 - **Dialzara Business Lite:** $29 a month for 60 minutes, then $0.48 a minute, with booking and call routing.
 - **Zoom AI Receptionist:** $29.99 a month for 100 minutes, with scheduling and warm transfer. Zoom doesn't publish its extra-minute price.
 
-LobbyStack Starter (ours) costs $30 a month for 150 minutes, then $0.20 a minute. Prices checked October 9, 2026.
+Digital Construct Starter (ours) costs $30 a month for 150 minutes, then $0.20 a minute. Prices checked October 9, 2026.
 
 If you're weighing human receptionists too, compare the [best answering services for small business](/blog/best-answering-service-for-small-business/) and [what an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
 ## How do you set up and test a Rosie alternative?
 
-1. Sign up at [app.lobbystack.com](https://app.lobbystack.com/en/signup). Free gives you 30 voice minutes a month and a phone number free for 14 days, without a card.
+1. Sign up at [app.callcenter.srv1912542.hstgr.cloud](https://app.callcenter.srv1912542.hstgr.cloud/en/signup). Free gives you 30 voice minutes a month and a phone number free for 14 days, without a card.
 2. Setup walks you through your business details, a website import, your knowledge, the greeting and a plan.
 3. Write your call rules in plain language and pick a booking mode: book the appointment, take a request for your team to confirm, or take a message. Connect Google Calendar, Cal.com or Calendly and set your opening hours. Booking won't work without them.
 4. Run test calls from the dashboard in your browser.
-5. On Starter or Pro, pick a number: local in the US, Canada, Puerto Rico and New Zealand, or mobile in the UK and Australia. To keep your existing number, set your carrier to forward calls to LobbyStack when you're busy or don't answer, when you're closed, or all the time. To port the number instead, contact the LobbyStack team. Then add a transfer number and choose when transfers happen.
+5. On Starter or Pro, pick a number: local in the US, Canada, Puerto Rico and New Zealand, or mobile in the UK and Australia. To keep your existing number, set your carrier to forward calls to Digital Construct when you're busy or don't answer, when you're closed, or all the time. To port the number instead, contact the Digital Construct team. Then add a transfer number and choose when transfers happen.
 6. Run the same five calls on Rosie's trial, on the plan you'd keep: a policy question, a booking that needs a buffer, an urgent caller who needs a transfer, a request for a confirmation text and a cancellation. Note which tasks work on that plan and which need Scale or Growth.
 
 Rosie supports the same forwarding setup for overflow and after-hours calls. Read both sets of transcripts with the person on your team who handles the follow-up.
@@ -190,7 +190,7 @@ Rosie supports the same forwarding setup for overflow and after-hours calls. Rea
 - Your callers speak English and Spanish, and you want Spanish ready on every call.
 - You'd rather move up a plan than pay per-minute overage.
 
-## Choose LobbyStack when
+## Choose Digital Construct when
 
 - You need booking and a transfer for less than $149 a month.
 - Your calls stay under about 772 minutes a month, or fall between 1,001 and about 1,605.
@@ -200,7 +200,7 @@ Rosie supports the same forwarding setup for overflow and after-hours calls. Rea
 - You want recordings kept 90 days on paid plans.
 - You want MIT-licensed code, self-hosting, a REST API, webhooks or the MCP server.
 
-LobbyStack charges no setup fee on any plan.
+Digital Construct charges no setup fee on any plan.
 
 ## Sources
 
@@ -220,10 +220,10 @@ All checked October 9, 2026:
 - [Zoom AI Receptionist pricing](https://zoom.us/pricing/virtual-agent)
 - [CloudTalk AI Receptionist](https://www.cloudtalk.io/ai-receptionist/)
 - [ElevenLabs Reception plans and pricing](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing)
-- [LobbyStack pricing](/pricing/)
+- [Digital Construct pricing](/pricing/)
 
 ## Verdict
 
-LobbyStack is the cheaper way to get booking and a transfer when your calls stay under about 772 minutes a month. Rosie gives more minutes per dollar from about 773 to 1,000 minutes and from about 1,606 to 2,000. It also offers more transfer types, more calendars, website chat and mobile apps. Price your own month with the cost table above, using minutes as each vendor counts them.
+Digital Construct is the cheaper way to get booking and a transfer when your calls stay under about 772 minutes a month. Rosie gives more minutes per dollar from about 773 to 1,000 minutes and from about 1,606 to 2,000. It also offers more transfer types, more calendars, website chat and mobile apps. Price your own month with the cost table above, using minutes as each vendor counts them.
 
-To hear how LobbyStack handles your callers' questions, [start on the free plan](https://app.lobbystack.com/en/signup). You get 30 voice minutes a month and a phone number for 14 days, with your own greeting and rules, and you don't need a card. If you upgrade later, you can downgrade or cancel from billing settings with no cancellation fee.
+To hear how Digital Construct handles your callers' questions, [start on the free plan](https://app.callcenter.srv1912542.hstgr.cloud/en/signup). You get 30 voice minutes a month and a phone number for 14 days, with your own greeting and rules, and you don't need a card. If you upgrade later, you can downgrade or cancel from billing settings with no cancellation fee.

@@ -51,7 +51,7 @@ beforeEach(() => {
     getItem: (key: string) => storage.get(key) ?? null,
     setItem: (key: string, value: string) => { storage.set(key, value); },
   });
-  document.cookie = "lobbystack.locale=; path=/; max-age=0";
+  document.cookie = "callcenter.locale=; path=/; max-age=0";
   mocks.readSession.mockReset();
   mocks.readSession.mockResolvedValue({ user: { id: "user-1" } });
   mocks.changeLanguage.mockClear();
@@ -72,22 +72,22 @@ it("does not read sessions or preferences on public login pages", () => {
 
 it("persists an explicit query locale instead of an older stored choice", () => {
   mocks.pathname = "/login";
-  window.localStorage.setItem("lobbystack.locale", "en");
+  window.localStorage.setItem("callcenter.locale", "en");
   render(<QueryClientProvider client={new QueryClient()}><LocaleProvider initialLocale="fr" initialLocaleSource="query"><Controls /></LocaleProvider></QueryClientProvider>);
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("fr");
-  expect(document.cookie).toContain("lobbystack.locale=fr");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("fr");
+  expect(document.cookie).toContain("callcenter.locale=fr");
 });
 
 it("shows the localized path's locale over a stored one, and keeps the stored choice", async () => {
   mocks.pathname = "/fr/unsubscribe/token";
-  window.localStorage.setItem("lobbystack.locale", "en");
-  document.cookie = "lobbystack.locale=en; path=/";
+  window.localStorage.setItem("callcenter.locale", "en");
+  document.cookie = "callcenter.locale=en; path=/";
   render(<QueryClientProvider client={new QueryClient()}><LocaleProvider initialLocale="fr" initialLocaleSource="path"><Controls /></LocaleProvider></QueryClientProvider>);
 
   await act(async () => { await Promise.resolve(); });
   expect(mocks.changeLanguage).not.toHaveBeenCalled();
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("en");
-  expect(document.cookie).toContain("lobbystack.locale=en");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("en");
+  expect(document.cookie).toContain("callcenter.locale=en");
 });
 
 it("remembers a localized path's locale when nothing is stored yet", () => {
@@ -95,29 +95,29 @@ it("remembers a localized path's locale when nothing is stored yet", () => {
   render(<QueryClientProvider client={new QueryClient()}><LocaleProvider initialLocale="sr" initialLocaleSource="path"><Controls /></LocaleProvider></QueryClientProvider>);
 
   expect(mocks.changeLanguage).not.toHaveBeenCalled();
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("sr");
-  expect(document.cookie).toContain("lobbystack.locale=sr");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("sr");
+  expect(document.cookie).toContain("callcenter.locale=sr");
 });
 
 it("still applies a stored locale on a page whose URL names no language", async () => {
   mocks.pathname = "/";
-  window.localStorage.setItem("lobbystack.locale", "fr");
+  window.localStorage.setItem("callcenter.locale", "fr");
   mocks.readSession.mockResolvedValue(null);
   vi.stubGlobal("fetch", vi.fn());
   renderProvider(<Controls />);
 
   await waitFor(() => expect(mocks.changeLanguage).toHaveBeenCalledWith("fr"));
-  expect(document.cookie).toContain("lobbystack.locale=fr");
+  expect(document.cookie).toContain("callcenter.locale=fr");
 });
 
 it("keeps an explicit query choice after its canonical path redirect", () => {
   mocks.pathname = "/fr/login";
-  window.localStorage.setItem("lobbystack.locale", "en");
-  document.cookie = "lobbystack.locale=fr; path=/";
+  window.localStorage.setItem("callcenter.locale", "en");
+  document.cookie = "callcenter.locale=fr; path=/";
   render(<QueryClientProvider client={new QueryClient()}><LocaleProvider initialLocale="fr" initialLocaleSource="path"><Controls /></LocaleProvider></QueryClientProvider>);
 
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("fr");
-  expect(document.cookie).toContain("lobbystack.locale=fr");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("fr");
+  expect(document.cookie).toContain("callcenter.locale=fr");
 });
 
 it("uses internal routing when changing locale on a public page", async () => {
@@ -161,7 +161,7 @@ it("does not let an older preference read overwrite a newly selected language", 
   await waitFor(() => expect(mocks.changeLanguage).toHaveBeenLastCalledWith("fr"));
   await act(async () => { resolveRead(Response.json({ locale: "en" })); });
   expect(mocks.changeLanguage).toHaveBeenLastCalledWith("fr");
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("fr");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("fr");
 });
 
 it("restores the previous locale and reports a failed save", async () => {
@@ -174,7 +174,7 @@ it("restores the previous locale and reports a failed save", async () => {
   fireEvent.click(screen.getByRole("button", { name: "French" }));
   await waitFor(() => expect(mocks.error).toHaveBeenCalled());
   expect(mocks.changeLanguage).toHaveBeenLastCalledWith("en");
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("en");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("en");
 });
 
 it("renders the widget when the browser blocks storage in the iframe", () => {
@@ -183,5 +183,5 @@ it("renders the widget when the browser blocks storage in the iframe", () => {
   Object.defineProperty(globalThis, "localStorage", { configurable: true, get: () => { throw new DOMException("The operation is insecure.", "SecurityError"); } });
   render(<QueryClientProvider client={new QueryClient()}><LocaleProvider initialLocale="fr" initialLocaleSource="path"><Controls /></LocaleProvider></QueryClientProvider>);
   expect(screen.getByText("en")).toBeTruthy();
-  expect(document.cookie).toContain("lobbystack.locale=fr");
+  expect(document.cookie).toContain("callcenter.locale=fr");
 });

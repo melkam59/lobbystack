@@ -2,18 +2,18 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { billingAccounts, billingUsageEvents, businessMemberships, businesses, createDatabaseClient, users } from "@lobbystack/db";
-import { correctAlertSmsUsage, getBillingUsageStatus, reserveAlertSmsUsage, reserveOutboundCallAttempt, setOverageSpendingCap } from "@lobbystack/domain";
-import { billingPlanCatalog } from "@lobbystack/shared";
+import { billingAccounts, billingUsageEvents, businessMemberships, businesses, createDatabaseClient, users } from "@callcenter/db";
+import { correctAlertSmsUsage, getBillingUsageStatus, reserveAlertSmsUsage, reserveOutboundCallAttempt, setOverageSpendingCap } from "@callcenter/domain";
+import { billingPlanCatalog } from "@callcenter/shared";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
 async function main(): Promise<void> {
-  const migrator = createDatabaseClient("lobbystack_migrator");
-  const worker = createDatabaseClient("lobbystack_worker");
-  const app = createDatabaseClient("lobbystack_app");
+  const migrator = createDatabaseClient("callcenter_migrator");
+  const worker = createDatabaseClient("callcenter_worker");
+  const app = createDatabaseClient("callcenter_app");
   const businessId = randomUUID();
   const annualBusinessId = randomUUID();
   const concurrentBusinessId = randomUUID();

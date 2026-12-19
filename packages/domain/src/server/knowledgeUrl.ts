@@ -1,4 +1,4 @@
-import { parseWebsiteAddress, trimTrailingSlashes, websiteHostProblem } from "@lobbystack/shared";
+import { parseWebsiteAddress, trimTrailingSlashes, websiteHostProblem } from "@callcenter/shared";
 
 // The operator can fix these, so the API answers 422 with the message instead of a server error.
 function invalidWebsiteUrl(message: string): Error {

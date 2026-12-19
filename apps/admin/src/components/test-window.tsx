@@ -23,9 +23,9 @@ import { requestJson } from "@/lib/request-json";
 import { announceTestChatReplied, finishTestCall, registerTestWindow, setTestCallActive, type TestWindowOptions } from "@/lib/test-window";
 import { cn } from "@/lib/utils";
 import { renderSafeMarkdown } from "@/lib/widget-markdown";
-import { DASHBOARD_TEST_CALL_WIDGET_ID, TEST_CHAT_MAX_MESSAGES } from "@lobbystack/shared";
-import type { TelemetryEventName, TelemetryProperties } from "@lobbystack/telemetry";
-import { LIVE_WEB_CALL_ENDPOINT } from "@lobbystack/web-voice";
+import { DASHBOARD_TEST_CALL_WIDGET_ID, TEST_CHAT_MAX_MESSAGES } from "@callcenter/shared";
+import type { TelemetryEventName, TelemetryProperties } from "@callcenter/telemetry";
+import { LIVE_WEB_CALL_ENDPOINT } from "@callcenter/web-voice";
 import { useBusinessCan } from "./business-capabilities-provider";
 
 type TestWindowAgent = { agentId: string; agentName: string; businessName: string; phoneNumber: string | null };

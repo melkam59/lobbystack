@@ -12,11 +12,11 @@ const pageCopy = {
   en: {
     h1: "Public API documentation",
     intro:
-      "LobbyStack exposes a small public discovery surface so agents can find documentation, status, OpenAPI metadata, skills, and machine-readable usage preferences without scraping the site.",
+      "Digital Construct exposes a small public discovery surface so agents can find documentation, status, OpenAPI metadata, skills, and machine-readable usage preferences without scraping the site.",
     note: "These public discovery endpoints do not require authentication. OAuth metadata will be published on the app host when protected APIs expose real authorization endpoints.",
     audienceHeading: "Who this discovery surface is for",
     audienceBody:
-      "These endpoints help developers, search engines, AI agents, feed readers, and integration tools identify LobbyStack's public documentation and machine-readable product resources. They are discovery interfaces, not an authenticated control plane for customer calls or accounts.",
+      "These endpoints help developers, search engines, AI agents, feed readers, and integration tools identify Digital Construct's public documentation and machine-readable product resources. They are discovery interfaces, not an authenticated control plane for customer calls or accounts.",
     behaviorHeading: "Access and response behavior",
     behaviorItems: [
       "Public discovery endpoints accept unauthenticated GET or HEAD requests.",
@@ -103,7 +103,7 @@ const pageCopy = {
     related: [
       {
         title: "Product features",
-        body: "See how LobbyStack handles call answering, booking, and routing.",
+        body: "See how Digital Construct handles call answering, booking, and routing.",
         href: "/features/",
       },
       {
@@ -118,19 +118,19 @@ const pageCopy = {
       },
       {
         title: "Full product documentation",
-        body: "Read setup, deployment, telephony, booking, and operator guidance in the LobbyStack documentation.",
-        href: "https://docs.lobbystack.com/introduction",
+        body: "Read setup, deployment, telephony, booking, and operator guidance in the Digital Construct documentation.",
+        href: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
       },
     ],
   },
   fr: {
     h1: "Documentation API publique",
     intro:
-      "LobbyStack expose une petite surface de découverte publique afin que les agents trouvent la documentation, le statut, les métadonnées OpenAPI, les skills et les préférences lisibles par machine sans scraper le site.",
+      "Digital Construct expose une petite surface de découverte publique afin que les agents trouvent la documentation, le statut, les métadonnées OpenAPI, les skills et les préférences lisibles par machine sans scraper le site.",
     note: "Ces endpoints publics ne demandent pas d’authentification. Les métadonnées OAuth seront publiées sur l’hôte applicatif lorsque les API protégées exposeront de vrais endpoints d’autorisation.",
     audienceHeading: "À qui s’adresse cette surface de découverte",
     audienceBody:
-      "Ces endpoints aident les développeurs, moteurs de recherche, agents IA, lecteurs de flux et outils d’intégration à trouver la documentation publique et les ressources lisibles par machine de LobbyStack. Ils ne constituent pas un plan de contrôle authentifié pour les comptes ou appels clients.",
+      "Ces endpoints aident les développeurs, moteurs de recherche, agents IA, lecteurs de flux et outils d’intégration à trouver la documentation publique et les ressources lisibles par machine de Digital Construct. Ils ne constituent pas un plan de contrôle authentifié pour les comptes ou appels clients.",
     behaviorHeading: "Accès et comportement des réponses",
     behaviorItems: [
       "Les endpoints publics de découverte acceptent les requêtes GET ou HEAD sans authentification.",
@@ -225,7 +225,7 @@ const pageCopy = {
     related: [
       {
         title: "Fonctionnalités produit",
-        body: "Découvrez comment LobbyStack gère la réponse, la réservation et les transferts.",
+        body: "Découvrez comment Digital Construct gère la réponse, la réservation et les transferts.",
         href: "/fr/features/",
       },
       {
@@ -240,19 +240,19 @@ const pageCopy = {
       },
       {
         title: "Documentation produit complète",
-        body: "Consultez les guides de configuration, déploiement, téléphonie, réservation et exploitation de LobbyStack.",
-        href: "https://docs.lobbystack.com/introduction",
+        body: "Consultez les guides de configuration, déploiement, téléphonie, réservation et exploitation de Digital Construct.",
+        href: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
       },
     ],
   },
   es: {
     h1: "Documentación de la API pública",
     intro:
-      "LobbyStack ofrece una pequeña superficie pública de descubrimiento para que los agentes encuentren documentación, estado, metadatos OpenAPI, skills y preferencias de uso legibles por máquina sin hacer scraping del sitio.",
+      "Digital Construct ofrece una pequeña superficie pública de descubrimiento para que los agentes encuentren documentación, estado, metadatos OpenAPI, skills y preferencias de uso legibles por máquina sin hacer scraping del sitio.",
     note: "Estos endpoints públicos de descubrimiento no requieren autenticación. Los metadatos OAuth se publicarán en el host de la aplicación cuando las API protegidas expongan endpoints de autorización reales.",
     audienceHeading: "Para quién es esta superficie de descubrimiento",
     audienceBody:
-      "Estos endpoints ayudan a desarrolladores, motores de búsqueda, agentes de IA, lectores de feeds y herramientas de integración a identificar la documentación pública y los recursos de producto legibles por máquina de LobbyStack. Son interfaces de descubrimiento, no un plano de control autenticado para llamadas o cuentas de clientes.",
+      "Estos endpoints ayudan a desarrolladores, motores de búsqueda, agentes de IA, lectores de feeds y herramientas de integración a identificar la documentación pública y los recursos de producto legibles por máquina de Digital Construct. Son interfaces de descubrimiento, no un plano de control autenticado para llamadas o cuentas de clientes.",
     behaviorHeading: "Acceso y comportamiento de las respuestas",
     behaviorItems: [
       "Los endpoints públicos de descubrimiento aceptan solicitudes GET o HEAD sin autenticación.",
@@ -350,7 +350,7 @@ const pageCopy = {
     related: [
       {
         title: "Funciones del producto",
-        body: "Vea cómo LobbyStack atiende llamadas, reserva citas y transfiere llamadas.",
+        body: "Vea cómo Digital Construct atiende llamadas, reserva citas y transfiere llamadas.",
         href: "/es/features/",
       },
       {
@@ -365,19 +365,19 @@ const pageCopy = {
       },
       {
         title: "Documentación completa del producto",
-        body: "Consulte las guías de configuración, implementación, telefonía, reservas y operación en la documentación de LobbyStack.",
-        href: "https://docs.lobbystack.com/introduction",
+        body: "Consulte las guías de configuración, implementación, telefonía, reservas y operación en la documentación de Digital Construct.",
+        href: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
       },
     ],
   },
   sr: {
     h1: "Dokumentacija javnog API-ja",
     intro:
-      "LobbyStack nudi malu javnu površinu za otkrivanje kako bi agenti pronašli dokumentaciju, status, OpenAPI metapodatke, skills i mašinski čitljiva pravila korišćenja bez preuzimanja sadržaja sa sajta.",
+      "Digital Construct nudi malu javnu površinu za otkrivanje kako bi agenti pronašli dokumentaciju, status, OpenAPI metapodatke, skills i mašinski čitljiva pravila korišćenja bez preuzimanja sadržaja sa sajta.",
     note: "Ovi javni endpointi za otkrivanje ne zahtevaju autentifikaciju. OAuth metapodaci biće objavljeni na hostu aplikacije kada zaštićeni API-ji budu imali prave endpointe za autorizaciju.",
     audienceHeading: "Kome je namenjena ova površina za otkrivanje",
     audienceBody:
-      "Ovi endpointi pomažu programerima, pretraživačima, AI agentima, RSS čitačima i alatima za integraciju da pronađu javnu dokumentaciju i mašinski čitljive resurse o proizvodu LobbyStack. To su interfejsi za otkrivanje, a ne autentifikovani kontrolni sloj za pozive ili naloge klijenata.",
+      "Ovi endpointi pomažu programerima, pretraživačima, AI agentima, RSS čitačima i alatima za integraciju da pronađu javnu dokumentaciju i mašinski čitljive resurse o proizvodu Digital Construct. To su interfejsi za otkrivanje, a ne autentifikovani kontrolni sloj za pozive ili naloge klijenata.",
     behaviorHeading: "Pristup i ponašanje odgovora",
     behaviorItems: [
       "Javni endpointi za otkrivanje prihvataju GET ili HEAD zahteve bez autentifikacije.",
@@ -472,7 +472,7 @@ const pageCopy = {
     related: [
       {
         title: "Funkcije proizvoda",
-        body: "Pogledajte kako LobbyStack odgovara na pozive, zakazuje termine i preusmerava pozive.",
+        body: "Pogledajte kako Digital Construct odgovara na pozive, zakazuje termine i preusmerava pozive.",
         href: "/sr/features/",
       },
       {
@@ -487,8 +487,8 @@ const pageCopy = {
       },
       {
         title: "Kompletna dokumentacija proizvoda",
-        body: "Pročitajte uputstva za podešavanje, primenu, telefoniju, zakazivanje i rad u LobbyStack dokumentaciji.",
-        href: "https://docs.lobbystack.com/introduction",
+        body: "Pročitajte uputstva za podešavanje, primenu, telefoniju, zakazivanje i rad u Digital Construct dokumentaciji.",
+        href: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
       },
     ],
   },

@@ -2,8 +2,8 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 import { and, eq, inArray, isNotNull, lt, ne, or, sql } from "drizzle-orm";
 
-import { canTextNumber, type InterfaceLocale } from "@lobbystack/shared";
-import { enqueueOutbox, onboardingPhoneVerifications, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { canTextNumber, type InterfaceLocale } from "@callcenter/shared";
+import { enqueueOutbox, onboardingPhoneVerifications, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { AuthorizationError, requireBusinessMembership, requireTeamMembership } from "../authz";
 import type { DomainContext } from "./context";

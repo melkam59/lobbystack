@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { affiliateAttributions, affiliateClicks, affiliateCommissions, affiliatePayoutItems, affiliatePayoutRuns, affiliateProfileStats, affiliateProfiles, billingTransactions, businesses, createDatabaseClient, providerEvents, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { affiliateAttributions, affiliateClicks, affiliateCommissions, affiliatePayoutItems, affiliatePayoutRuns, affiliateProfileStats, affiliateProfiles, billingTransactions, businesses, createDatabaseClient, providerEvents, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { attributeBusiness, generateAffiliatePayoutRun, markAffiliatePayoutItemPaid, recordAffiliateClick } from "./affiliates";
 import { reconcileBillingProviderEvent } from "./billing";
@@ -9,14 +9,14 @@ import { submitOnboardingAttribution } from "./onboarding";
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Affiliate integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -32,7 +32,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 /** Runs `work` in a savepoint as `role`, then returns to the migrator role. */
-async function asRole<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker" | "lobbystack_dispatcher", work: (db: Database) => Promise<T>): Promise<T> {
+async function asRole<T>(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker" | "callcenter_dispatcher", work: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local role ${role}`));
   try {
     return await work(tx as unknown as Database);
@@ -54,7 +54,7 @@ async function referredBusiness(tx: DatabaseTransaction, label: string): Promise
   const referredUserId = await createUser(tx, `${label}-customer`);
   const referralCode = `${label}-${randomUUID().slice(0, 8)}`;
   const [profile] = await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode, payoutEmail: "payouts@example.invalid" }).returning();
-  const { businessId } = await asRole(tx, "lobbystack_app", async (db) => {
+  const { businessId } = await asRole(tx, "callcenter_app", async (db) => {
     const created = await createBusiness({ db }, { userId: referredUserId, name: "Paying workspace", timezone: "UTC", businessType: "test" });
     await attributeBusiness({ db }, { businessId: created.businessId, referredUserId, referralCode, source: "referral_link" });
     return created;
@@ -65,7 +65,7 @@ async function referredBusiness(tx: DatabaseTransaction, label: string): Promise
 /** Reconciles one Polar order webhook, shaped as polar-event.ts stores it. */
 async function reconcileOrder(tx: DatabaseTransaction, businessId: string, eventType: string, order: Record<string, unknown>): Promise<void> {
   const [event] = await tx.insert(providerEvents).values({ provider: "polar", providerEventId: `evt-${randomUUID()}`, eventType, businessId, payload: { billingKey: `business:${businessId}`, currency: "usd", ...order } }).returning({ id: providerEvents.id });
-  await asRole(tx, "lobbystack_worker", (db) => reconcileBillingProviderEvent({ db }, { businessId, providerEventId: event!.id }));
+  await asRole(tx, "callcenter_worker", (db) => reconcileBillingProviderEvent({ db }, { businessId, providerEventId: event!.id }));
 }
 
 describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles", () => {
@@ -75,13 +75,13 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const referredUserId = await createUser(tx, "referred");
       const referralCode = `partner-${randomUUID().slice(0, 8)}`;
       const [profile] = await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode }).returning();
-      const { businessId } = await asRole(tx, "lobbystack_app", (db) => createBusiness({ db }, { userId: referredUserId, name: "Referred workspace", timezone: "UTC", businessType: "test" }));
+      const { businessId } = await asRole(tx, "callcenter_app", (db) => createBusiness({ db }, { userId: referredUserId, name: "Referred workspace", timezone: "UTC", businessType: "test" }));
       await tx.update(businesses).set({ onboardingStage: "attribution" }).where(eq(businesses.id, businessId));
 
-      // The admin app connects as lobbystack_app with the referred operator's
+      // The admin app connects as callcenter_app with the referred operator's
       // RLS context. The referrer's profile is not visible there, so the
       // attribution has to run as the system actor.
-      await asRole(tx, "lobbystack_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode: referralCode.toUpperCase() }));
+      await asRole(tx, "callcenter_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode: referralCode.toUpperCase() }));
 
       const attributions = await tx.select().from(affiliateAttributions).where(eq(affiliateAttributions.businessId, businessId));
       expect(attributions).toHaveLength(1);
@@ -90,8 +90,8 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       expect(stats?.referralCount).toBe(1);
 
       // Retrying the form or attributing at creation again never double counts.
-      await asRole(tx, "lobbystack_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode }));
-      expect(await asRole(tx, "lobbystack_app", (db) => attributeBusiness({ db }, { businessId, referredUserId, referralCode, source: "referral_link" }))).toBeNull();
+      await asRole(tx, "callcenter_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode }));
+      expect(await asRole(tx, "callcenter_app", (db) => attributeBusiness({ db }, { businessId, referredUserId, referralCode, source: "referral_link" }))).toBeNull();
       const [after] = await tx.select().from(affiliateProfileStats).where(eq(affiliateProfileStats.affiliateProfileId, profile!.id));
       expect(after?.referralCount).toBe(1);
     });
@@ -103,16 +103,16 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const referredUserId = await createUser(tx, "retry-referred");
       const referralCode = `retry-${randomUUID().slice(0, 8)}`;
       await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode });
-      const { businessId } = await asRole(tx, "lobbystack_app", (db) => createBusiness({ db }, { userId: referredUserId, name: "Retried workspace", timezone: "UTC", businessType: "test" }));
+      const { businessId } = await asRole(tx, "callcenter_app", (db) => createBusiness({ db }, { userId: referredUserId, name: "Retried workspace", timezone: "UTC", businessType: "test" }));
       await tx.update(businesses).set({ onboardingStage: "attribution" }).where(eq(businesses.id, businessId));
       await tx.execute(sql`create function fail_attribution() returns trigger language plpgsql as $$ begin raise exception 'attribution unavailable'; end $$`);
       await tx.execute(sql`create trigger fail_attribution before insert on affiliate_attributions for each row execute function fail_attribution()`);
 
-      await expect(asRole(tx, "lobbystack_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode }))).rejects.toThrow();
+      await expect(asRole(tx, "callcenter_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode }))).rejects.toThrow();
       expect((await tx.select({ stage: businesses.onboardingStage }).from(businesses).where(eq(businesses.id, businessId)))[0]?.stage).toBe("attribution");
 
       await tx.execute(sql`drop trigger fail_attribution on affiliate_attributions`);
-      await asRole(tx, "lobbystack_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode }));
+      await asRole(tx, "callcenter_app", (db) => submitOnboardingAttribution({ db }, { userId: referredUserId, businessId, source: "friend", referralCode }));
       expect(await tx.select().from(affiliateAttributions).where(eq(affiliateAttributions.businessId, businessId))).toHaveLength(1);
       expect((await tx.select({ stage: businesses.onboardingStage }).from(businesses).where(eq(businesses.id, businessId)))[0]?.stage).toBe("meet");
     });
@@ -124,10 +124,10 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const adminUserId = await createUser(tx, "late-admin");
       const referralCode = `late-${randomUUID().slice(0, 8)}`;
       await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode });
-      const { businessId } = await asRole(tx, "lobbystack_app", (db) => createBusiness({ db }, { userId: adminUserId, name: "Long-time customer", timezone: "UTC", businessType: "test" }));
+      const { businessId } = await asRole(tx, "callcenter_app", (db) => createBusiness({ db }, { userId: adminUserId, name: "Long-time customer", timezone: "UTC", businessType: "test" }));
       await tx.update(businesses).set({ onboardingStage: "complete" }).where(eq(businesses.id, businessId));
 
-      await asRole(tx, "lobbystack_app", (db) => submitOnboardingAttribution({ db }, { userId: adminUserId, businessId, source: "friend", referralCode }));
+      await asRole(tx, "callcenter_app", (db) => submitOnboardingAttribution({ db }, { userId: adminUserId, businessId, source: "friend", referralCode }));
 
       expect(await tx.select().from(affiliateAttributions).where(eq(affiliateAttributions.businessId, businessId))).toHaveLength(0);
     });
@@ -141,8 +141,8 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const inactiveOwner = await createUser(tx, "inactive");
       const inactiveCode = `inactive-${randomUUID().slice(0, 8)}`;
       await tx.insert(affiliateProfiles).values({ userId: inactiveOwner, referralCode: inactiveCode, status: "suspended" });
-      const { businessId } = await asRole(tx, "lobbystack_app", (db) => createBusiness({ db }, { userId, name: "Own workspace", timezone: "UTC", businessType: "test" }));
-      await asRole(tx, "lobbystack_app", async (db) => {
+      const { businessId } = await asRole(tx, "callcenter_app", (db) => createBusiness({ db }, { userId, name: "Own workspace", timezone: "UTC", businessType: "test" }));
+      await asRole(tx, "callcenter_app", async (db) => {
         expect(await attributeBusiness({ db }, { businessId, referredUserId: userId, referralCode, source: "referral_link" })).toBeNull();
         expect(await attributeBusiness({ db }, { businessId, referredUserId: userId, referralCode: inactiveCode, source: "referral_link" })).toBeNull();
         expect(await attributeBusiness({ db }, { businessId, referredUserId: userId, referralCode: "no-such-code", source: "referral_link" })).toBeNull();
@@ -157,7 +157,7 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const referralCode = `a-very-long-affiliate-display-name-${randomUUID().slice(0, 8)}`;
       expect(referralCode.length).toBeGreaterThan(32);
       await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode });
-      const recorded = await asRole(tx, "lobbystack_app", (db) => recordAffiliateClick({ db }, { referralCode, visitorId: "visitor-long" }));
+      const recorded = await asRole(tx, "callcenter_app", (db) => recordAffiliateClick({ db }, { referralCode, visitorId: "visitor-long" }));
       expect(recorded).toBe(true);
     });
   });
@@ -167,7 +167,7 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const affiliateUserId = await createUser(tx, "clicks");
       const referralCode = `clicks-${randomUUID().slice(0, 8)}`;
       const [profile] = await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode }).returning();
-      await asRole(tx, "lobbystack_app", async (db) => {
+      await asRole(tx, "callcenter_app", async (db) => {
         expect(await recordAffiliateClick({ db }, { referralCode, visitorId: "visitor-1" })).toBe(true);
         expect(await recordAffiliateClick({ db }, { referralCode, visitorId: "visitor-1" })).toBe(false);
         expect(await recordAffiliateClick({ db }, { referralCode, visitorId: "visitor-2" })).toBe(true);
@@ -190,7 +190,7 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       await blocker.query("begin");
       await blocker.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [`affiliate-click:${profile!.id}:visitor-race`]);
       pending = Promise.allSettled([0, 1].map(() => client!.db.transaction(async (tx) => {
-        await tx.execute(sql`set local role lobbystack_app`);
+        await tx.execute(sql`set local role callcenter_app`);
         return recordAffiliateClick({ db: tx as unknown as Database }, { referralCode, visitorId: "visitor-race" });
       })));
       await vi.waitFor(async () => {
@@ -221,7 +221,7 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const referredUserId = await createUser(tx, "customer");
       const referralCode = `earner-${randomUUID().slice(0, 8)}`;
       const [profile] = await tx.insert(affiliateProfiles).values({ userId: affiliateUserId, referralCode, payoutEmail: "payouts@example.invalid" }).returning();
-      const { businessId } = await asRole(tx, "lobbystack_app", async (db) => {
+      const { businessId } = await asRole(tx, "callcenter_app", async (db) => {
         const created = await createBusiness({ db }, { userId: referredUserId, name: "Paying workspace", timezone: "UTC", businessType: "test" });
         // Attribution at creation precedes the plan step's first payment.
         await attributeBusiness({ db }, { businessId: created.businessId, referredUserId, referralCode, source: "referral_link" });
@@ -238,7 +238,7 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
         businessId,
         payload: { billingKey: `business:${businessId}`, order: { id: orderId, status: "paid", totalAmount: 60_000, currency: "USD", createdAt: paidAt.toISOString() } },
       }).returning({ id: providerEvents.id });
-      await asRole(tx, "lobbystack_worker", (db) => reconcileBillingProviderEvent({ db }, { businessId, providerEventId: event!.id }));
+      await asRole(tx, "callcenter_worker", (db) => reconcileBillingProviderEvent({ db }, { businessId, providerEventId: event!.id }));
 
       const [pending] = await tx.select().from(affiliateCommissions).where(eq(affiliateCommissions.sourceKey, `order:${orderId}`));
       expect(pending).toMatchObject({ affiliateProfileId: profile!.id, amountCents: 60_000, commissionCents: 12_000, currency: "usd", status: "pending", payoutState: "unassigned" });
@@ -246,15 +246,15 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
 
       const day = 24 * 60 * 60_000;
       const periodKey = `test-${randomUUID().slice(0, 8)}`;
-      const early = await asRole(tx, "lobbystack_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: new Date(paidAt.getTime() + 29 * day).toISOString() }));
+      const early = await asRole(tx, "callcenter_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: new Date(paidAt.getTime() + 29 * day).toISOString() }));
       expect(early.assignedCommissions).toBe(0);
 
-      const cleared = await asRole(tx, "lobbystack_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: new Date(paidAt.getTime() + 31 * day).toISOString() }));
+      const cleared = await asRole(tx, "callcenter_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: new Date(paidAt.getTime() + 31 * day).toISOString() }));
       expect(cleared).toMatchObject({ assignedCommissions: 1, totalCents: 12_000 });
       const [item] = await tx.select().from(affiliatePayoutItems).where(eq(affiliatePayoutItems.payoutRunId, cleared.payoutRunId));
       expect(item).toMatchObject({ affiliateProfileId: profile!.id, amountCents: 12_000, status: "ready", payoutEmail: "payouts@example.invalid" });
 
-      expect(await asRole(tx, "lobbystack_dispatcher", (db) => markAffiliatePayoutItemPaid({ db }, { payoutItemId: item!.id, externalReference: "paypal-test" }))).toBe(true);
+      expect(await asRole(tx, "callcenter_dispatcher", (db) => markAffiliatePayoutItemPaid({ db }, { payoutItemId: item!.id, externalReference: "paypal-test" }))).toBe(true);
       const [paid] = await tx.select().from(affiliateCommissions).where(eq(affiliateCommissions.id, pending!.id));
       expect(paid).toMatchObject({ status: "paid", payoutState: "paid" });
       const [run] = await tx.select().from(affiliatePayoutRuns).where(eq(affiliatePayoutRuns.id, cleared.payoutRunId));
@@ -314,7 +314,7 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       await tx.insert(affiliateCommissions).values(Array.from({ length: 251 }, () => commission(small!.id, 10, new Date("1999-02-01"))));
       await tx.insert(affiliateCommissions).values(commission(payable!.id, 12_000, new Date("1999-03-01")));
 
-      const run = await asRole(tx, "lobbystack_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey: `test-${randomUUID().slice(0, 8)}`, createdAt: "2000-01-01T00:00:00Z" }));
+      const run = await asRole(tx, "callcenter_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey: `test-${randomUUID().slice(0, 8)}`, createdAt: "2000-01-01T00:00:00Z" }));
       const [item] = await tx.select().from(affiliatePayoutItems).where(eq(affiliatePayoutItems.affiliateProfileId, payable!.id));
       expect(item).toMatchObject({ payoutRunId: run.payoutRunId, amountCents: 12_000, status: "ready" });
     });
@@ -330,13 +330,13 @@ describe.skipIf(!testUrl)("affiliate program against dedicated PostgreSQL roles"
       const commission = (profileId: string, commissionCents: number, clearsAt: Date) => ({ affiliateProfileId: profileId, referredBusinessId: businessId, sourceKey: randomUUID(), billingTransactionId: payment!.id, amountCents: commissionCents * 5, commissionCents, currency: "usd", occurredAt: new Date("1999-01-01"), clearsAt });
       await tx.insert(affiliateCommissions).values([commission(paidFirst!.id, 50_000, new Date("1999-02-01")), commission(stillOpen!.id, 12_000, new Date("1999-02-01"))]);
       const periodKey = `test-${randomUUID().slice(0, 8)}`;
-      const first = await asRole(tx, "lobbystack_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: "2000-01-01T00:00:00Z" }));
+      const first = await asRole(tx, "callcenter_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: "2000-01-01T00:00:00Z" }));
       const [item] = await tx.select().from(affiliatePayoutItems).where(eq(affiliatePayoutItems.affiliateProfileId, paidFirst!.id));
-      expect(await asRole(tx, "lobbystack_dispatcher", (db) => markAffiliatePayoutItemPaid({ db }, { payoutItemId: item!.id, externalReference: "paypal-test" }))).toBe(true);
+      expect(await asRole(tx, "callcenter_dispatcher", (db) => markAffiliatePayoutItemPaid({ db }, { payoutItemId: item!.id, externalReference: "paypal-test" }))).toBe(true);
 
       // The other affiliate's unpaid item keeps the run open, so the next daily run sees the new commission.
       const [late] = await tx.insert(affiliateCommissions).values(commission(paidFirst!.id, 15_000, new Date("1999-12-15"))).returning();
-      const rerun = await asRole(tx, "lobbystack_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: "2000-01-02T00:00:00Z" }));
+      const rerun = await asRole(tx, "callcenter_worker", (db) => generateAffiliatePayoutRun({ db }, { periodKey, createdAt: "2000-01-02T00:00:00Z" }));
 
       expect(rerun).toMatchObject({ payoutRunId: first.payoutRunId, status: "draft", assignedCommissions: 0 });
       const [after] = await tx.select().from(affiliatePayoutItems).where(eq(affiliatePayoutItems.id, item!.id));

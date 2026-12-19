@@ -1,23 +1,23 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { businesses, createDatabaseClient, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, outboxMessages, productEvents, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, createDatabaseClient, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, outboxMessages, productEvents, withBusinessTransaction } from "@callcenter/db";
 
 import { knowledgeQueryTerms } from "../knowledgeRanking";
 import { chunkText, createKnowledgeSnippetInTransaction, indexDocumentText, keywordSearchStatement, searchAgentKnowledge, searchKnowledgeEvidence, semanticSearchStatement, updateKnowledgeSnippetInTransaction } from "./knowledge";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Knowledge search integration tests require a dedicated local test database.");
   }
 }
-const migrator = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const migrator = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 // Searches run as the worker role under RLS, as on a call. The test connects as a superuser, which may act as it.
-const worker = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-worker?.pool.on("connect", (client) => { void client.query("set session authorization lobbystack_worker"); });
+const worker = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+worker?.pool.on("connect", (client) => { void client.query("set session authorization callcenter_worker"); });
 
 const createdBusinesses: string[] = [];
 afterAll(async () => {
@@ -48,9 +48,9 @@ async function executionMs(businessId: string, statement: SQL): Promise<number> 
 
 describe.skipIf(!migrator)("knowledge search at a website's volume", () => {
   // A site of 120 pages at 25 chunks each, the size of a business that imported its website and help docs.
-  // Set LOBBYSTACK_KNOWLEDGE_SEARCH_CHUNKS to try more, up to the largest plan's storage (about 12,000).
+  // Set CALLCENTER_KNOWLEDGE_SEARCH_CHUNKS to try more, up to the largest plan's storage (about 12,000).
   const documents = 120;
-  const chunksPerDocument = Math.max(1, Math.ceil(Number(process.env.LOBBYSTACK_KNOWLEDGE_SEARCH_CHUNKS ?? 3000) / documents));
+  const chunksPerDocument = Math.max(1, Math.ceil(Number(process.env.CALLCENTER_KNOWLEDGE_SEARCH_CHUNKS ?? 3000) / documents));
   let businessId = "";
 
   beforeAll(async () => {

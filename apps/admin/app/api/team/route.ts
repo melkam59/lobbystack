@@ -1,9 +1,9 @@
 import { eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { businessInvitations, inOrder } from "@lobbystack/db";
-import { inviteMember, removeMember, revokeInvitation } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { businessInvitations, inOrder } from "@callcenter/db";
+import { inviteMember, removeMember, revokeInvitation } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";
 import { operatorRoute } from "@/lib/operator-request";

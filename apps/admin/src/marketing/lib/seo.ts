@@ -1,18 +1,18 @@
 import { DEFAULT_LOCALE, localeTag, type Locale } from "@/marketing/i18n/config"
 
-export const SITE_URL = "https://lobbystack.com"
+export const SITE_URL = "https://callcenter.srv1912542.hstgr.cloud"
 
-export const SITE_NAME = "LobbyStack"
+export const SITE_NAME = "Digital Construct"
 
 export const DEFAULT_TITLE =
-  "AI Receptionist Software for Small Businesses | LobbyStack"
+  "AI Receptionist Software for Small Businesses | Digital Construct"
 
 export const DEFAULT_DESCRIPTION =
-  "LobbyStack answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
+  "Digital Construct answers your business calls 24/7, books appointments into your calendar, and transfers urgent calls to your team. Open source, with a free plan."
 
 export const DEFAULT_OG_IMAGE = "/og/index.jpg"
 
-export const HOMEPAGE_OG_IMAGE = "/og/lobbystack-og.webp"
+export const HOMEPAGE_OG_IMAGE = "/og/callcenter-og.webp"
 
 export const OG_IMAGE_WIDTH = 1200
 
@@ -21,20 +21,20 @@ export const OG_IMAGE_HEIGHT = 675
 export const SEARCH_PATH = "/search/"
 
 const BRAND_ALIASES = [
-  "lobbystack",
-  "Lobby Stack",
-  "LobbyStack AI receptionist",
-  "LobbyStack open-source AI receptionist",
+  "callcenter",
+  "Digital Construct",
+  "Digital Construct AI receptionist",
+  "Digital Construct open-source AI receptionist",
 ]
 
 const BRAND_SAME_AS = [
-  "https://github.com/lobbystack",
-  "https://github.com/lobbystack/lobbystack",
-  "https://www.capterra.com/p/10046185/LobbyStack/",
-  "https://sourceforge.net/software/product/LobbyStack/",
-  "https://www.g2.com/products/lobbystack/reviews",
-  "https://alternativeto.net/software/lobbystack/about/",
-  "https://www.saashub.com/lobbystack",
+  "https://github.com/callcenter",
+  "https://github.com/melkam59/callcenter",
+  "https://www.capterra.com/p/10046185/CallCenter/",
+  "https://sourceforge.net/software/product/CallCenter/",
+  "https://www.g2.com/products/callcenter/reviews",
+  "https://alternativeto.net/software/callcenter/about/",
+  "https://www.saashub.com/callcenter",
 ]
 
 export type JsonLd = Record<string, unknown>
@@ -131,18 +131,18 @@ export const organizationJsonLd = (): JsonLd => ({
   "@type": "Organization",
   "@id": absoluteUrl("/#organization"),
   name: SITE_NAME,
-  legalName: "Lobbystack Inc.",
+  legalName: "Digital Construct Inc.",
   alternateName: BRAND_ALIASES,
   url: absoluteUrl("/"),
   logo: {
     "@type": "ImageObject",
     "@id": absoluteUrl("/#logo"),
-    url: absoluteUrl("/lobbystack-logo-long.webp"),
+    url: absoluteUrl("/callcenter-logo-long.webp"),
     width: 1030,
     height: 286,
   },
   description:
-    "LobbyStack is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
+    "Digital Construct is an open-source AI receptionist platform for small businesses that answers calls, books appointments, captures caller details, and routes urgent requests.",
   sameAs: BRAND_SAME_AS,
   knowsAbout: [
     "AI receptionist software",
@@ -154,8 +154,8 @@ export const organizationJsonLd = (): JsonLd => ({
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    email: "support@lobbystack.com",
-    url: "https://docs.lobbystack.com",
+    email: "support@callcenter.srv1912542.hstgr.cloud",
+    url: "https://docs.callcenter.srv1912542.hstgr.cloud",
   },
 })
 
@@ -195,7 +195,7 @@ export const webPageJsonLd = ({
   image?: string | undefined
   type?: "WebPage" | "CollectionPage"
   locale?: Locale | undefined
-  /** The @id of the thing the page is about, when it isn't LobbyStack itself. */
+  /** The @id of the thing the page is about, when it isn't Digital Construct itself. */
   about?: string | undefined
 }): JsonLd => {
   const url = absoluteUrl(normalizedPath(path))
@@ -272,7 +272,7 @@ export const softwareApplicationJsonLd = (
   inLanguage: localeLanguage(options.locale),
   isAccessibleForFree: true,
   keywords:
-    "LobbyStack, lobbystack, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
+    "Digital Construct, callcenter, AI receptionist, open-source AI receptionist, AI phone answering, appointment scheduler",
   brand: {
     "@id": absoluteUrl("/#organization"),
   },
@@ -286,10 +286,10 @@ export const softwareApplicationJsonLd = (
     "@id": absoluteUrl("/#organization"),
   },
   sameAs: BRAND_SAME_AS,
-  codeRepository: "https://github.com/lobbystack/lobbystack",
+  codeRepository: "https://github.com/melkam59/callcenter",
   softwareHelp: {
     "@type": "CreativeWork",
-    url: "https://docs.lobbystack.com",
+    url: "https://docs.callcenter.srv1912542.hstgr.cloud",
   },
   featureList: [
     "AI phone answering",
@@ -406,17 +406,17 @@ const blogCopy: Record<Locale, { name: string; description: string }> = {
       "Product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
   },
   fr: {
-    name: "Blog et mises a jour produit LobbyStack",
+    name: "Blog et mises a jour produit Digital Construct",
     description:
       "Mises a jour produit et guides pratiques sur les receptionnistes IA, la reponse telephonique et la reservation.",
   },
   es: {
-    name: "Blog y novedades de producto de LobbyStack",
+    name: "Blog y novedades de producto de Digital Construct",
     description:
       "Novedades de producto y guías prácticas sobre recepcionistas con IA, atención telefónica, reserva de citas y automatización de llamadas para pequeños negocios.",
   },
   sr: {
-    name: "LobbyStack blog i novosti o proizvodu",
+    name: "Digital Construct blog i novosti o proizvodu",
     description:
       "Novosti o proizvodu i praktični vodiči o AI recepcionerima, odgovaranju na pozive, zakazivanju termina i automatizaciji poziva za male firme.",
   },

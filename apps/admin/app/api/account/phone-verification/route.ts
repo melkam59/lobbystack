@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { getOperatorPhoneVerification, startOperatorPhoneVerification } from "@lobbystack/domain";
-import { normalizeInterfaceLocale } from "@lobbystack/shared";
+import { getOperatorPhoneVerification, startOperatorPhoneVerification } from "@callcenter/domain";
+import { normalizeInterfaceLocale } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 import { inferPhoneCountry, normalizePhoneNumber } from "@/lib/phone";

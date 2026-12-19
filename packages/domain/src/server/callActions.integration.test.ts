@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { agents, businessHours, businessMemberships, businesses, calls, contacts, conversations, createDatabaseClient, notifications, services, staff, storageObjects, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, businessHours, businessMemberships, businesses, calls, contacts, conversations, createDatabaseClient, notifications, services, staff, storageObjects, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { createAppointmentChangeVerification } from "./appointmentChanges";
 import { bookAppointment, cancelAppointmentForCaller } from "./booking";
@@ -11,14 +11,14 @@ import { recordUnansweredQuestion } from "./unansweredQuestions";
 import { createVoiceFollowUpTask, getCallDetail, getCallRecording, setTransferState } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Call action integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -52,21 +52,21 @@ async function seed(tx: DatabaseTransaction) {
     return (await tx.insert(calls).values({ businessId, conversationId: conversation!.id, contactId: contact!.id, providerCallId: randomUUID(), transport: "pstn", startedAt: new Date(Date.now() - 120_000), endedAt: new Date() }).returning({ id: calls.id }))[0]!.id;
   };
   const db = tx as unknown as Database;
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
+  const as = async (role: "callcenter_worker" | "callcenter_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
   const asOwner = async () => { await tx.execute(sql`reset role`); };
   let slots = 0;
   const book = async (callId?: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     const startsAt = DateTime.utc().plus({ days: 2 + slots++ }).set({ hour: 12, minute: 0, second: 0, millisecond: 0 }).toISO()!;
     return (await bookAppointment({ db }, { businessId, serviceId: service!.id, startsAt, timezone: "UTC", contactPhone: phone, sourceChannel: "voice", smsConsent: "agreed", ...(callId ? { callId } : {}) })).appointmentId;
   };
   const callerCancel = async (appointmentId: string, callId: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     const verification = await createAppointmentChangeVerification({ db }, { businessId, callerPhone: phone, action: "cancel", appointmentId, serviceName: "Cut" });
     return await cancelAppointmentForCaller({ db }, { businessId, appointmentId, callerPhone: phone, verificationId: verification!.verificationId, callId });
   };
   const detail = async (callId: string) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     const result = await getCallDetail({ db }, { userId, businessId, callId });
     await asOwner();
     return result!;
@@ -82,7 +82,7 @@ describe.skipIf(!testUrl)("what the agent did on a call", () => {
       const callId = await newCall();
       const booked = await book(callId);
       expect(await callerCancel(earlier, callId)).not.toBeNull();
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       const message = await createVoiceFollowUpTask({ db }, { businessId, callId, callerName: "Ada", callbackPhone: phone, message: "Call me back about parking." });
       await recordUnansweredQuestion({ db }, { businessId, callId, channel: "voice", question: "Do you have parking?" });
       await setTransferState({ db }, { businessId, callId, transferState: "completed" });
@@ -149,7 +149,7 @@ describe.skipIf(!testUrl)("a call's recording", () => {
       const [object] = await tx.insert(storageObjects).values({ businessId, objectKey: `recordings/${callId}.wav`, purpose: "call_recording", fileName: "call.wav", contentType: "audio/wav", status: "ready" }).returning({ id: storageObjects.id });
       await tx.update(calls).set({ recordingObjectId: object!.id }).where(eq(calls.id, callId));
       const quiet = await newCall();
-      await as("lobbystack_app");
+      await as("callcenter_app");
       expect(await getCallRecording({ db }, { userId, businessId, callId })).toEqual({ state: "available", objectId: object!.id, contentType: "audio/wav" });
       expect(await getCallRecording({ db }, { userId, businessId, callId: quiet })).toEqual({ state: "missing" });
       expect(await getCallRecording({ db }, { userId: other.userId, businessId: other.businessId, callId })).toBeNull();

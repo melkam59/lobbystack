@@ -7,7 +7,7 @@ import { COOKIE_CONSENT_STORAGE_KEY, COOKIE_CONSENT_VERSION } from "../src/marke
 // when that policy blocks WebAssembly.
 
 const app = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
-const site = `http://lobbystack.localhost:${new URL(app).port || "13000"}`;
+const site = `http://callcenter.localhost:${new URL(app).port || "13000"}`;
 
 async function openSearch(page: Page, path: string) {
   // Decided already, so the cookie banner stays out of the way.

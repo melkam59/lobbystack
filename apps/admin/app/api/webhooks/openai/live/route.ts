@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { buildPhoneSessionConfig } from "@lobbystack/agent-core/live/session";
-import { finishLiveCall, getBusinessSnapshotForAgent, getCachedBusinessSnapshot, isConcurrentCallLimitError, isNumberTrialEnded, markNumberTrialMinutesExhausted, recordAcceptedLivePhoneModel, recordProductEventBestEffort, startLivePhoneCall } from "@lobbystack/domain";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { buildPhoneSessionConfig } from "@callcenter/agent-core/live/session";
+import { finishLiveCall, getBusinessSnapshotForAgent, getCachedBusinessSnapshot, isConcurrentCallLimitError, isNumberTrialEnded, markNumberTrialMinutesExhausted, recordAcceptedLivePhoneModel, recordProductEventBestEffort, startLivePhoneCall } from "@callcenter/domain";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 import { runAfterResponse } from "@/lib/after-response";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   // candidate, in this order. A Telnyx number's translated number puts the
   // project in the Request-URI, and ignore_for_to_header keeps the dialled
   // number in To. History-Info (RFC 7044) records the original Request-URI.
-  // A voice webhook's <Dial><Sip> sends X-LobbyStack-Called, the only way it
+  // A voice webhook's <Dial><Sip> sends X-CallCenter-Called, the only way it
   // can name the dialled number. See docs/voice/runtime.md.
   const dialledHeaders: readonly string[] = DIALLED_HEADERS;
   const candidates = dialledHeaders.flatMap((name) => event.data.sip_headers.filter((item) => item.name.toLowerCase() === name).flatMap((item) => phonesFromSipHeader(item.value).map((phone) => ({ header: item.name, phone }))));

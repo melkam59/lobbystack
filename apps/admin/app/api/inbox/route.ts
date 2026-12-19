@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { inboxChannels, listInboxItems, MAX_INBOX_ITEMS } from "@lobbystack/domain";
+import { inboxChannels, listInboxItems, MAX_INBOX_ITEMS } from "@callcenter/domain";
 import { instagramConfigured } from "@/lib/instagram-oauth";
 import { operatorRoute } from "@/lib/operator-request";
 

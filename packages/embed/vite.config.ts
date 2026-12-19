@@ -5,7 +5,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
-      name: "LobbyStack",
+      name: "Digital Construct Call Center",
       formats: ["iife"],
       fileName: () => "embed.js",
     },

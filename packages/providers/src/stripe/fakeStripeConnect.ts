@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 
-import { currencyFractionDigits } from "@lobbystack/shared";
+import { currencyFractionDigits } from "@callcenter/shared";
 
 import { eventSubscriptionId, OVERAGE_METERS, overageMeterValue, overagePriceLookupKey, overageUnitAmount, type OnboardingLinkInput, type OverageMeter, type OverageReport, type PackageCheckout, type PackageCheckoutInput, type PackagePrices, type PackageTerms, type StripeConnectAccount, type StripeConnectEvent, type StripeConnectProvider, type StripeConnectSubscription } from "./stripeConnect";
 

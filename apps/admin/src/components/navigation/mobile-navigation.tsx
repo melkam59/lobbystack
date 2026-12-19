@@ -47,7 +47,7 @@ export function useMenuHistory() {
 
   const show = useCallback(() => {
     if (pushed.current) return;
-    window.history.pushState({ lobbystackMenu: true }, "");
+    window.history.pushState({ callcenterMenu: true }, "");
     pushed.current = true;
     setOpen(true);
   }, []);

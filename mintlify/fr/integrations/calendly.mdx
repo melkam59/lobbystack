@@ -16,20 +16,20 @@ Connectez Calendly si votre équipe y prend déjà ses réservations. Votre agen
 Calendly impose ces limites aux réservations venant d'autres applications :
 
 - **Plafond de réservations** : sous Enterprise, chaque utilisateur Calendly a droit à 10 réservations par minute, 50 par heure et 100 par jour. Un essai a droit à 5 par jour.
-- **Déplacements** : Calendly ne permet pas à une application de replanifier. LobbyStack réserve la nouvelle heure, puis annule l'ancienne, et un déplacement compte donc pour une réservation.
+- **Déplacements** : Calendly ne permet pas à une application de replanifier. Digital Construct Call Center réserve la nouvelle heure, puis annule l'ancienne, et un déplacement compte donc pour une réservation.
 - **Durée** : chaque réservation prend la durée par défaut du type d'événement.
 
-Si vous atteignez le plafond, votre agent IA prend quand même le rendez-vous. LobbyStack l'ajoute à Calendly une fois la limite réinitialisée et vous alerte si l'attente dépasse quelques minutes.
+Si vous atteignez le plafond, votre agent IA prend quand même le rendez-vous. Digital Construct Call Center l'ajoute à Calendly une fois la limite réinitialisée et vous alerte si l'attente dépasse quelques minutes.
 
 ## Ce que Calendly reçoit
 
 Pour chaque rendez-vous, Calendly reçoit :
 
 - **Nom et numéro de téléphone du invité** : ceux de l'appelant, pour que vous sachiez qui a réservé
-- **Courriel du invité** : celui de l'appelant quand il l'a donné, pour que Calendly lui envoie sa confirmation, l'invitation et le lien de la réunion. Votre agent IA le lui demande, le lui fait épeler et le relit. Sans courriel, LobbyStack envoie une adresse de remplacement propre au rendez-vous, pour que Calendly n'écrive pas à l'appelant
+- **Courriel du invité** : celui de l'appelant quand il l'a donné, pour que Calendly lui envoie sa confirmation, l'invitation et le lien de la réunion. Votre agent IA le lui demande, le lui fait épeler et le relit. Sans courriel, Digital Construct Call Center envoie une adresse de remplacement propre au rendez-vous, pour que Calendly n'écrive pas à l'appelant
 - **Réponses aux questions du type d'événement** : le nom et le numéro de téléphone de l'appelant, pour que vous puissiez le joindre
 
-Les appelants qui acceptent les textos reçoivent aussi la confirmation et les rappels de LobbyStack. Calendly continue d'envoyer ses notifications d'hôte à votre équipe.
+Les appelants qui acceptent les textos reçoivent aussi la confirmation et les rappels de Digital Construct Call Center. Calendly continue d'envoyer ses notifications d'hôte à votre équipe.
 
 ## Vos types d'événements deviennent des services
 
@@ -37,11 +37,11 @@ Une fois Calendly connecté, chacun de ses types d'événements devient un servi
 
 Calendly décide de tout pour ces services :
 
-- **Nom, durée et description** : ils suivent le type d'événement, et LobbyStack les met à jour moins de 15 minutes après un changement. Vous pouvez toujours fixer le prix et activer ou désactiver le service.
+- **Nom, durée et description** : ils suivent le type d'événement, et Digital Construct Call Center les met à jour moins de 15 minutes après un changement. Vous pouvez toujours fixer le prix et activer ou désactiver le service.
 - **Heures** : votre agent IA propose seulement les créneaux du type d'événement, donc son horaire, ses délais entre les rendez-vous, son préavis minimum et ses limites de réservation s'appliquent. Vos heures d'ouverture, non.
 - **Qui prend le rendez-vous** : les hôtes du type d'événement. Votre agent IA ne demande pas aux appelants quel employé ils veulent.
 
-Quand vous supprimez un type d'événement, LobbyStack désactive son service. Quand vous déconnectez Calendly, ses services restent actifs et suivent de nouveau vos heures d'ouverture et vos employés.
+Quand vous supprimez un type d'événement, Digital Construct Call Center désactive son service. Quand vous déconnectez Calendly, ses services restent actifs et suivent de nouveau vos heures d'ouverture et vos employés.
 
 ## Connecter Calendly
 
@@ -52,15 +52,15 @@ Quand vous supprimez un type d'événement, LobbyStack désactive son service. Q
   <Step title="Lancer la connexion Calendly">
     Trouvez **Calendly** et cliquez sur **Connecter**.
   </Step>
-  <Step title="Autoriser LobbyStack">
+  <Step title="Autoriser Digital Construct Call Center">
     Connectez-vous à Calendly et approuvez les autorisations demandées.
   </Step>
   <Step title="Choisir un type d'événement">
-    De retour dans le tableau de bord, choisissez un type d'événement sous **Type d'événement**. LobbyStack enregistre votre choix aussitôt.
+    De retour dans le tableau de bord, choisissez un type d'événement sous **Type d'événement**. Digital Construct Call Center enregistre votre choix aussitôt.
   </Step>
 </Steps>
 
-LobbyStack commence à lire vos événements Calendly, ainsi que les calendriers que Calendly vérifie pour les conflits, en quelques secondes.
+Digital Construct Call Center commence à lire vos événements Calendly, ainsi que les calendriers que Calendly vérifie pour les conflits, en quelques secondes.
 
 <Note>
   Un lien obtenu avec `POST /calendars/calendly/connect` fonctionne seulement pour un propriétaire ou un administrateur de l'entreprise. Pour une entreprise qui n'en a aucun, l'API répond `409` : invitez-en un d'abord avec `POST /team/invitations`.
@@ -75,7 +75,7 @@ Une fois le type d'événement choisi, la fenêtre liste ce qu'il faut corriger 
 - **Durée** : réglez le type d'événement sur la durée de vos services. Calendly réserve chaque rendez-vous à cette durée.
 - **Lieu** : ajoutez un lieu téléphonique ou en personne. Sinon, les réservations portent un lien vidéo.
 
-Les disponibilités du type d'événement doivent aussi couvrir vos heures d'ouverture. Calendly réserve seulement les créneaux libres de son horaire. S'il refuse une réservation, le rendez-vous affiche un problème de synchronisation et LobbyStack vous alerte.
+Les disponibilités du type d'événement doivent aussi couvrir vos heures d'ouverture. Calendly réserve seulement les créneaux libres de son horaire. S'il refuse une réservation, le rendez-vous affiche un problème de synchronisation et Digital Construct Call Center vous alerte.
 
 ## Utiliser Calendly avec Google Calendar ou Cal.com
 
@@ -91,14 +91,14 @@ Les nouveaux rendez-vous utilisent le nouveau type d'événement. Les rendez-vou
 
 ## Quand une réservation change dans Calendly
 
-Si vous annulez une réservation dans Calendly, LobbyStack annule le rendez-vous et vous alerte. Les appelants qui ont accepté les textos reçoivent un texto d'annulation.
+Si vous annulez une réservation dans Calendly, Digital Construct Call Center annule le rendez-vous et vous alerte. Les appelants qui ont accepté les textos reçoivent un texto d'annulation.
 
-Si vous déplacez une réservation dans Calendly, puis annulez la nouvelle réservation, LobbyStack annule le rendez-vous.
+Si vous déplacez une réservation dans Calendly, puis annulez la nouvelle réservation, Digital Construct Call Center annule le rendez-vous.
 
-Si vous déplacez une réservation dans Calendly, LobbyStack déplace le rendez-vous et son rappel, puis vous alerte pour que vous annonciez la nouvelle heure à l'appelant. LobbyStack n'envoie pas de texto à l'appelant pour ce changement. Si le membre de l'équipe a déjà un rendez-vous à la nouvelle heure, LobbyStack garde l'heure d'origine et vous alerte pour que vous régliez la situation.
+Si vous déplacez une réservation dans Calendly, Digital Construct Call Center déplace le rendez-vous et son rappel, puis vous alerte pour que vous annonciez la nouvelle heure à l'appelant. Digital Construct Call Center n'envoie pas de texto à l'appelant pour ce changement. Si le membre de l'équipe a déjà un rendez-vous à la nouvelle heure, Digital Construct Call Center garde l'heure d'origine et vous alerte pour que vous régliez la situation.
 
 ## Reconnecter ou déconnecter
 
 Si Calendly n'accepte plus la connexion, la carte indique qu'une reconnexion est requise. Ouvrez la carte Calendly et cliquez sur **Reconnecter**.
 
-Pour retirer l'intégration, ouvrez la carte Calendly et cliquez sur **Déconnecter**. LobbyStack annule les réservations à venir que votre agent IA a faites dans Calendly, et votre page de réservation affiche de nouveau ces créneaux comme libres. Si Google Calendar est aussi connecté, ces rendez-vous y passent. Les réservations passées restent dans Calendly.
+Pour retirer l'intégration, ouvrez la carte Calendly et cliquez sur **Déconnecter**. Digital Construct Call Center annule les réservations à venir que votre agent IA a faites dans Calendly, et votre page de réservation affiche de nouveau ces créneaux comme libres. Si Google Calendar est aussi connecté, ces rendez-vous y passent. Les réservations passées restent dans Calendly.

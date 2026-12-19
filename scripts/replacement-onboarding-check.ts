@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { billingAccounts, businesses, businessMemberships, createDatabaseClient, knowledgeDocuments, users, withBusinessTransaction } from "@lobbystack/db";
-import { advanceOnboardingStage, createKnowledgeDocument, getActiveOnboardingState, HOST_BRAND_SCOPE } from "@lobbystack/domain";
+import { billingAccounts, businesses, businessMemberships, createDatabaseClient, knowledgeDocuments, users, withBusinessTransaction } from "@callcenter/db";
+import { advanceOnboardingStage, createKnowledgeDocument, getActiveOnboardingState, HOST_BRAND_SCOPE } from "@callcenter/domain";
 
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 async function denied(action: () => Promise<unknown>, message: string) {
@@ -9,7 +9,7 @@ async function denied(action: () => Promise<unknown>, message: string) {
   try { await action(); } catch { rejected = true; }
   assert(rejected, message);
 }
-const auth = createDatabaseClient("lobbystack_auth"), worker = createDatabaseClient("lobbystack_worker"), app = createDatabaseClient("lobbystack_app");
+const auth = createDatabaseClient("callcenter_auth"), worker = createDatabaseClient("callcenter_worker"), app = createDatabaseClient("callcenter_app");
 const userId = randomUUID(), viewerId = randomUUID(), businessId = randomUUID();
 const actor = { userId, businessId };
 const context = { db: app.db };

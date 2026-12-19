@@ -1,9 +1,9 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { businesses, onboardingNumberClaimEvents, phoneNumbers } from "@lobbystack/db";
-import { dashboardNumberCountriesInTransaction, extraNumberAvailabilityInTransaction, extraNumberPricesInTransaction, numberRegistrationCountries, partnerNumberAvailabilityInTransaction, schedulePhoneNumberRelease, verifiedPhone } from "@lobbystack/domain";
-import { extraNumbersProductId } from "@lobbystack/shared";
+import { businesses, onboardingNumberClaimEvents, phoneNumbers } from "@callcenter/db";
+import { dashboardNumberCountriesInTransaction, extraNumberAvailabilityInTransaction, extraNumberPricesInTransaction, numberRegistrationCountries, partnerNumberAvailabilityInTransaction, schedulePhoneNumberRelease, verifiedPhone } from "@callcenter/domain";
+import { extraNumbersProductId } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { findCurrentWidgetConversationId, loadWidgetChatView } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { findCurrentWidgetConversationId, loadWidgetChatView } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 
 import { asApiResponse } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";

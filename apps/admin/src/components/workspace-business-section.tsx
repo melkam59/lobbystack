@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { intlLocale, runtimeLocales, type RuntimeLocale } from "@lobbystack/shared";
+import { intlLocale, runtimeLocales, type RuntimeLocale } from "@callcenter/shared";
 import { currencyRegion, runtimeLocaleRegion } from "@/lib/country-flag";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";

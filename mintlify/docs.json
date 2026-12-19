@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
-  "name": "LobbyStack",
-  "description": "Help Center and developer documentation for LobbyStack.",
+  "name": "Digital Construct Call Center",
+  "description": "Help Center and developer documentation for Digital Construct Call Center.",
   "colors": {
     "primary": "#0B0B0D",
     "light": "#FFFFFF",
@@ -19,24 +19,24 @@
   "navbar": {
     "links": [
       {
-        "label": "Lobbystack.com",
-        "href": "https://lobbystack.com"
+        "label": "Digital Construct.com",
+        "href": "https://callcenter.srv1912542.hstgr.cloud"
       },
       {
         "label": "",
         "icon": "github",
-        "href": "https://github.com/lobbystack/lobbystack"
+        "href": "https://github.com/melkam59/callcenter"
       },
       {
         "label": "Log in",
-        "href": "https://app.lobbystack.com/login"
+        "href": "https://app.callcenter.srv1912542.hstgr.cloud/login"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Try for free",
       "name": "Try for free",
-      "href": "https://app.lobbystack.com/signup"
+      "href": "https://app.callcenter.srv1912542.hstgr.cloud/signup"
     }
   },
   "redirects": [
@@ -316,7 +316,7 @@
               "ai/connect-claude",
               "ai/connect-chatgpt",
               "ai/connect-other-clients",
-              "ai/lobbystack-skill"
+              "ai/callcenter-skill"
             ]
           },
           {
@@ -335,7 +335,7 @@
             ]
           },
           {
-            "group": "Build on LobbyStack",
+            "group": "Build on Digital Construct Call Center",
             "pages": [
               "build/architecture",
               "build/add-a-capability"
@@ -348,24 +348,24 @@
         "navbar": {
           "links": [
             {
-              "label": "Lobbystack.com",
-              "href": "https://lobbystack.com/fr/"
+              "label": "Digital Construct.com",
+              "href": "https://callcenter.srv1912542.hstgr.cloud/fr/"
             },
             {
               "label": "",
               "icon": "github",
-              "href": "https://github.com/lobbystack/lobbystack"
+              "href": "https://github.com/melkam59/callcenter"
             },
             {
               "label": "Se connecter",
-              "href": "https://app.lobbystack.com/fr/login"
+              "href": "https://app.callcenter.srv1912542.hstgr.cloud/fr/login"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Essayer gratuitement",
             "name": "Essayer gratuitement",
-            "href": "https://app.lobbystack.com/fr/signup"
+            "href": "https://app.callcenter.srv1912542.hstgr.cloud/fr/signup"
           }
         },
         "groups": [
@@ -494,7 +494,7 @@
               "fr/ai/connect-claude",
               "fr/ai/connect-chatgpt",
               "fr/ai/connect-other-clients",
-              "ai/lobbystack-skill"
+              "ai/callcenter-skill"
             ]
           },
           {
@@ -516,7 +516,7 @@
             ]
           },
           {
-            "group": "Développer avec LobbyStack",
+            "group": "Développer avec Digital Construct Call Center",
             "pages": [
               "fr/build/architecture",
               "fr/build/add-a-capability"
@@ -529,24 +529,24 @@
         "navbar": {
           "links": [
             {
-              "label": "Lobbystack.com",
-              "href": "https://lobbystack.com/es/"
+              "label": "Digital Construct.com",
+              "href": "https://callcenter.srv1912542.hstgr.cloud/es/"
             },
             {
               "label": "",
               "icon": "github",
-              "href": "https://github.com/lobbystack/lobbystack"
+              "href": "https://github.com/melkam59/callcenter"
             },
             {
               "label": "Iniciar sesión",
-              "href": "https://app.lobbystack.com/es/login"
+              "href": "https://app.callcenter.srv1912542.hstgr.cloud/es/login"
             }
           ],
           "primary": {
             "type": "button",
             "label": "Pruébelo gratis",
             "name": "Pruébelo gratis",
-            "href": "https://app.lobbystack.com/es/signup"
+            "href": "https://app.callcenter.srv1912542.hstgr.cloud/es/signup"
           }
         },
         "groups": [
@@ -675,7 +675,7 @@
               "es/ai/connect-claude",
               "es/ai/connect-chatgpt",
               "es/ai/connect-other-clients",
-              "ai/lobbystack-skill"
+              "ai/callcenter-skill"
             ]
           },
           {
@@ -697,7 +697,7 @@
             ]
           },
           {
-            "group": "Desarrollar con LobbyStack",
+            "group": "Desarrollar con Digital Construct Call Center",
             "pages": [
               "es/build/architecture",
               "es/build/add-a-capability"

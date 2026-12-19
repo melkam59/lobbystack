@@ -40,7 +40,7 @@ const done = (step: { status: StepStatus }) => step.status !== "needs setup";
 
 /** Whether the guide starts open or minimized in this browser: open until the person minimizes it. */
 function storageKey(partnerId: string): string {
-  return `lobbystack:partner-setup-guide:${partnerId}`;
+  return `callcenter:partner-setup-guide:${partnerId}`;
 }
 
 function readMinimized(partnerId: string): boolean {

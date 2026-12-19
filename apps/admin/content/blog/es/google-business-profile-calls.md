@@ -4,7 +4,7 @@ seoTitle: "Perfil de Negocio de Google: número, horario y llamadas"
 description: "Las llamadas de su Perfil de Negocio de Google llegan al número del perfil. Configure número y horario, lea la métrica Llamadas y cubra las llamadas que no contesta."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/google-business-profile-calls-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "google-business-profile-calls"
 
 Las llamadas de su **Perfil de Negocio de Google** (Google Business Profile) llegan al número del perfil: el botón de llamada de la Búsqueda y de Maps lo marca. Google cuenta los clics en ese botón, pero dejó de mostrar el historial de llamadas el 31 de julio de 2024. Cuide el número y el horario, y prepare quién contesta.
 
-Revisamos cada función, ruta de menú y límite de Google de esta guía en las páginas de ayuda de Google el 10 de octubre de 2026, y enlazamos cada una. Si una etiqueta de su pantalla es distinta, la página enlazada tiene la redacción actual de Google. LobbyStack escribió esta guía y vende una recepcionista con IA, así que también decimos dónde no encaja.
+Revisamos cada función, ruta de menú y límite de Google de esta guía en las páginas de ayuda de Google el 10 de octubre de 2026, y enlazamos cada una. Si una etiqueta de su pantalla es distinta, la página enlazada tiene la redacción actual de Google. Digital Construct escribió esta guía y vende una recepcionista con IA, así que también decimos dónde no encaja.
 
 ## ¿De dónde sale el botón de llamada del Perfil de Negocio de Google?
 
@@ -81,7 +81,7 @@ Rastréelas en dos lugares. La métrica Llamadas de Google le dice cuántas pers
 
 Las páginas de ayuda del Perfil de Negocio no hablan de números de seguimiento de llamadas. Los lineamientos de arriba aplican a cualquier número que ponga: bajo su control directo y sin redirigir a otro número que no sea el de su negocio. Lea [los lineamientos](https://support.google.com/business/answer/3038177?hl=es-419) antes de cambiar el número. Si desvía su propio número hacia un respaldo, el número del perfil no cambia.
 
-Si desvía sus llamadas a LobbyStack, cada llamada que contesta queda con un resumen, una transcripción y una grabación en el panel, y eso le da el registro del paso 2. Webhooks firmados para 6 eventos y una API REST conectan LobbyStack con sus otras herramientas.
+Si desvía sus llamadas a Digital Construct, cada llamada que contesta queda con un resumen, una transcripción y una grabación en el panel, y eso le da el registro del paso 2. Webhooks firmados para 6 eventos y una API REST conectan Digital Construct con sus otras herramientas.
 
 ## ¿Cómo afectan el horario y el filtro de abiertos a las llamadas?
 
@@ -125,20 +125,20 @@ La regla se configura con su operador: desvío si está ocupado o no contesta pa
 
 ### 3. Configure la recepcionista
 
-Con LobbyStack como ejemplo:
+Con Digital Construct como ejemplo:
 
-- Usted obtiene un número de LobbyStack (disponible en Estados Unidos, Canadá, Puerto Rico, Reino Unido, Australia y Nueva Zelanda) y desvía a él el número de su negocio. Puede contestar todas las llamadas o solo las de exceso o fuera de horario.
+- Usted obtiene un número de Digital Construct (disponible en Estados Unidos, Canadá, Puerto Rico, Reino Unido, Australia y Nueva Zelanda) y desvía a él el número de su negocio. Puede contestar todas las llamadas o solo las de exceso o fuera de horario.
 - Agenda citas en Google Calendar, Cal.com o Calendly. Con el consentimiento de quien llama, envía por SMS una confirmación y un recordatorio 24 horas antes de la cita a números de Estados Unidos, Canadá y Puerto Rico.
 - Transfiere las llamadas urgentes a su número de transferencia, y a quien pide a un empleado por su nombre, al teléfono de ese empleado. Las transferencias son directas, sin aviso previo a la persona que contesta. Si una transferencia no se completa, se lo dice a quien llama, ofrece tomar un mensaje y su equipo puede recibir una alerta de transferencia fallida.
 - Cada llamada queda con un resumen, una transcripción y una grabación. Usted recibe una alerta por correo cuando toma un mensaje, y las alertas por SMS son opcionales.
 - La recepcionista habla más de 70 idiomas, incluido el español.
-- LobbyStack no cobra las llamadas de spam ni las de menos de 10 segundos.
+- Digital Construct no cobra las llamadas de spam ni las de menos de 10 segundos.
 
 Conozca los límites antes de desviar una línea: solo agenda en Google Calendar, Cal.com o Calendly, la IA no responde mensajes de texto y no se sincroniza con un CRM ni con software de servicio en campo. Para una cobertura completa fuera de horario, vea [contestación fuera de horario](/es/solutions/after-hours-answering-service/).
 
 ### 4. Pruébelo desde su propio perfil
 
-Después de su hora de cierre, busque su negocio en Google desde un teléfono, toque el botón de llamada y compruebe que la llamada llega a su respaldo. Agende una cita de prueba y pida algo urgente. Luego lea el registro de la llamada. El plan Free de LobbyStack le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, así que puede desviar su línea y hacer esta prueba antes de pagar.
+Después de su hora de cierre, busque su negocio en Google desde un teléfono, toque el botón de llamada y compruebe que la llamada llega a su respaldo. Agende una cita de prueba y pida algo urgente. Luego lea el registro de la llamada. El plan Free de Digital Construct le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, así que puede desviar su línea y hacer esta prueba antes de pagar.
 
 ## ¿Son reales las llamadas de Google sobre mi Perfil de Negocio?
 
@@ -170,8 +170,8 @@ Sí. Google muestra datos de rendimiento solo para perfiles de negocio verificad
 
 ### ¿Una recepcionista con IA puede contestar las llamadas de mi Perfil de Negocio de Google?
 
-Sí. Deje su número en el perfil y desvíelo a la recepcionista con IA para llamadas perdidas, fuera de horario o todas. LobbyStack contesta las llamadas desviadas, agenda en Google Calendar, Cal.com o Calendly, transfiere urgencias a un número y guarda resumen, transcripción y grabación de cada llamada. Los planes de pago cuestan desde $30 al mes, o $24 con pago anual.
+Sí. Deje su número en el perfil y desvíelo a la recepcionista con IA para llamadas perdidas, fuera de horario o todas. Digital Construct contesta las llamadas desviadas, agenda en Google Calendar, Cal.com o Calendly, transfiere urgencias a un número y guarda resumen, transcripción y grabación de cada llamada. Los planes de pago cuestan desde $30 al mes, o $24 con pago anual.
 
 ## Conteste las llamadas que su perfil ya le envía
 
-Su perfil pone su número a un toque de quienes lo buscan. La persona que contesta decide si esas llamadas se vuelven citas. Empiece con el plan Free de LobbyStack: 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, suficiente para escuchar cómo la recepcionista atiende a alguien que lo encontró en Google. Para conservar el número, Starter cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. No hay cuota de configuración. [Empiece gratis](https://app.lobbystack.com/es/signup) o compare planes en la [página de precios](/es/pricing/).
+Su perfil pone su número a un toque de quienes lo buscan. La persona que contesta decide si esas llamadas se vuelven citas. Empiece con el plan Free de Digital Construct: 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, suficiente para escuchar cómo la recepcionista atiende a alguien que lo encontró en Google. Para conservar el número, Starter cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. No hay cuota de configuración. [Empiece gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) o compare planes en la [página de precios](/es/pricing/).

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { deleteBusinessTemplate, listBusinessTemplates, saveBusinessTemplate } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { deleteBusinessTemplate, listBusinessTemplates, saveBusinessTemplate } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";
 import { partnerRoute } from "@/lib/partner-request";

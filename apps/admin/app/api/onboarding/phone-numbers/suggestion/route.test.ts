@@ -4,9 +4,9 @@ vi.mock("server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ limit: vi.fn(), search: vi.fn(), secret: vi.fn(() => "x".repeat(32)) }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/phone-number-search-limit", () => ({ assertPhoneNumberSearchAllowed: fixture.limit }));
-vi.mock("@lobbystack/domain", () => ({ searchBusinessNumberInventory: fixture.search }));
+vi.mock("@callcenter/domain", () => ({ searchBusinessNumberInventory: fixture.search }));
 vi.mock("@/lib/telephony", async (importOriginal) => ({ ...await importOriginal<typeof import("@/lib/telephony")>(), getNumberClaimTokenSecret: fixture.secret }));
-vi.mock("@lobbystack/providers/telephony/registry", async (importOriginal) => ({ ...await importOriginal<typeof import("@lobbystack/providers/telephony/registry")>(), guardedNumberSearch: (numbers: unknown) => numbers }));
+vi.mock("@callcenter/providers/telephony/registry", async (importOriginal) => ({ ...await importOriginal<typeof import("@callcenter/providers/telephony/registry")>(), guardedNumberSearch: (numbers: unknown) => numbers }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET } from "./route";

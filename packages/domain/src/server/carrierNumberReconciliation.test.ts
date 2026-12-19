@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { NumberInventory, OwnedNumberList } from "@lobbystack/providers/telephony/types";
+import type { NumberInventory, OwnedNumberList } from "@callcenter/providers/telephony/types";
 
 type Row = { phoneNumberId: string; providerPhoneId: string | null; e164: string; reclaimReason: string | null; updatedAt: Date };
 
@@ -10,8 +10,8 @@ const mocks = vi.hoisted(() => ({
 }));
 
 // Each business's numbers, as the worker reads them in that business.
-vi.mock("@lobbystack/db", async (original) => ({
-  ...await original<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (original) => ({
+  ...await original<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, scope: { businessId: string }, run: (tx: unknown) => unknown) => await run({
     select: () => ({ from: () => ({ where: async () => mocks.rows.get(scope.businessId) ?? [] }) }),
   }),

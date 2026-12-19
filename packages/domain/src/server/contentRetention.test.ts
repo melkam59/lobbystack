@@ -3,13 +3,13 @@ import { PgDialect } from "drizzle-orm/pg-core";
 import type { SQL } from "drizzle-orm";
 
 const mocks = vi.hoisted(() => ({ transaction: vi.fn(), enqueue: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.transaction, enqueueOutbox: mocks.enqueue,
 }));
 vi.mock("./notifications", () => ({ queueOperatorAlertInTransaction: vi.fn() }));
 
-import { conversations, conversationSessions, inboxItems, messages, transcripts, unansweredQuestions } from "@lobbystack/db";
+import { conversations, conversationSessions, inboxItems, messages, transcripts, unansweredQuestions } from "@callcenter/db";
 import { appendMessage } from "./conversations";
 import { receiveInboundSms } from "./sms";
 import { upsertTranscript } from "./voice";

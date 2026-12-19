@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { openPackagePortal } from "@lobbystack/domain";
+import { openPackagePortal } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 import { partnerRequestOrigin } from "@/lib/request-brand";

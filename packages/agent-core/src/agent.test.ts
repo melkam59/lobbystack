@@ -1,10 +1,10 @@
-import { demoSnapshot } from "@lobbystack/shared";
+import { demoSnapshot } from "@callcenter/shared";
 import { APICallError } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const { takeMessageForStaff, searchAgentKnowledge, recordUnansweredQuestion } = vi.hoisted(() => ({ takeMessageForStaff: vi.fn(), searchAgentKnowledge: vi.fn(), recordUnansweredQuestion: vi.fn(async () => null) }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({ ...await importOriginal<typeof import("@lobbystack/domain")>(), takeMessageForStaff, searchAgentKnowledge, recordUnansweredQuestion }));
+vi.mock("@callcenter/domain", async (importOriginal) => ({ ...await importOriginal<typeof import("@callcenter/domain")>(), takeMessageForStaff, searchAgentKnowledge, recordUnansweredQuestion }));
 
 import { createConversationAgent, LIVE_AGENT_MAX_RETRIES } from "./agent";
 import { businessSafetyIdentifier, createAgentModel, REASONING_WEB_CHAT_MAX_OUTPUT_TOKENS, WEB_CHAT_MAX_OUTPUT_TOKENS } from "./model";

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { defaultAgentVoice, normalizeAgentVoice, normalizeRuntimeLocale, resolveOnboardingRoute, runtimeLocales, type AgentVoice, type RuntimeLocale } from "@lobbystack/shared";
+import { defaultAgentVoice, normalizeAgentVoice, normalizeRuntimeLocale, resolveOnboardingRoute, runtimeLocales, type AgentVoice, type RuntimeLocale } from "@callcenter/shared";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 

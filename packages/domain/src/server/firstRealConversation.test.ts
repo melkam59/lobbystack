@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "@lobbystack/shared";
+import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "@callcenter/shared";
 
 const mocks = vi.hoisted(() => ({ recordProductEventInTransaction: vi.fn() }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: mocks.recordProductEventInTransaction }));
@@ -20,7 +20,7 @@ describe("isRealCallCandidate", () => {
   it.each([
     ["the operator's test call", { ...phoneCall, transport: "web_voice", widgetId: DASHBOARD_TEST_CALL_WIDGET_ID }],
     ["a prospect demo widget call", { ...phoneCall, transport: "web_voice", widgetId: PROSPECT_DEMO_WIDGET_ID }],
-    ["the landing page's demo call", { ...phoneCall, transport: "web_voice", widgetId: "lobbystack-landing" }],
+    ["the landing page's demo call", { ...phoneCall, transport: "web_voice", widgetId: "callcenter-landing" }],
     ["a prospect demo", { ...phoneCall, prospectDemoId: "demo_1" }],
     ["a call that never connected", { ...phoneCall, mediaStartedAt: null }],
     ["spam", { ...phoneCall, disposition: "spam_ended" }],

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { findDownloadableObject, getCallRecording } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { findDownloadableObject, getCallRecording } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import type { OperatorRequest } from "@/lib/operator-request";
 
 type RecordingObject = NonNullable<Awaited<ReturnType<typeof findDownloadableObject>>>;

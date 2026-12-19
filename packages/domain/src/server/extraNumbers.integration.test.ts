@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { agents, billingAccounts, billingCheckoutRequests, businesses, businessNumberCharges, createDatabaseClient, defaultAgentIdOf, onboardingNumberClaimEvents, outboxMessages, phoneNumbers, productEvents, providerEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, billingAccounts, billingCheckoutRequests, businesses, businessNumberCharges, createDatabaseClient, defaultAgentIdOf, onboardingNumberClaimEvents, outboxMessages, phoneNumbers, productEvents, providerEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { createAgent } from "./agents";
 import { reconcileBillingProviderEvent } from "./billing";
@@ -13,14 +13,14 @@ import { claimNumberProvisioning, completeNumberProvisioning, reserveReplacement
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const claimTokenSecret = "extra-number-test-secret";
@@ -38,7 +38,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 // Security-definer functions trust session_user, so switch it rather than the current role.
-async function as<T>(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker", run: (db: Database) => Promise<T>): Promise<T> {
+async function as<T>(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker", run: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local session authorization ${role}`));
   try {
     return await run(tx as unknown as Database);
@@ -63,7 +63,7 @@ const inventory: NumberInventoryProvider = {
 async function businessWithNumber(tx: DatabaseTransaction, account: { plan: string; subscriptionState: string } | null, browserTimezone = "America/Toronto") {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Owner", emailVerified: true });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Extra ${randomUUID()}`, timezone: browserTimezone, businessType: "test", browserTimezone });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "complete", deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
@@ -71,14 +71,14 @@ async function businessWithNumber(tx: DatabaseTransaction, account: { plan: stri
   // Free includes one agent, so the second comes while the business is on Pro.
   await tx.delete(billingAccounts).where(eq(billingAccounts.businessId, businessId));
   await tx.insert(billingAccounts).values({ businessId, billingKey: `business:${businessId}`, plan: "pro", subscriptionState: "active" });
-  const agent = await as(tx, "lobbystack_app", async (db) => await createAgent({ db }, { userId, businessId, name: "After hours" }));
+  const agent = await as(tx, "callcenter_app", async (db) => await createAgent({ db }, { userId, businessId, name: "After hours" }));
   await tx.update(billingAccounts).set(account ?? { plan: "free_cloud", subscriptionState: "active" }).where(eq(billingAccounts.businessId, businessId));
   // The dashboard sends the browser's time zone, the one the business was created in.
   return { userId, businessId, agentId: agent.id, includedNumberId: included!.id, browserTimezone };
 }
 
 async function worker<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  return await as(tx, "lobbystack_worker", run);
+  return await as(tx, "callcenter_worker", run);
 }
 
 /** Buys the claim's number the way the worker does. */
@@ -104,8 +104,8 @@ async function webhook(tx: DatabaseTransaction, businessId: string, eventType: s
 
 /** Buys an extra number for the owner's second agent, with the add-on live. */
 async function buyExtra(tx: DatabaseTransaction, owner: { userId: string; businessId: string; agentId: string }): Promise<string> {
-  const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
-  const claimId = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+  const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
+  const claimId = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
   return await buy(tx, owner.businessId, claimId);
 }
 
@@ -124,26 +124,26 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
       await subscribe(tx, owner.businessId);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...owner, claimTokenSecret, ipCountry: "IR" }, inventory)))).toBe("number_country_restricted");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...owner, claimTokenSecret, ipCountry: "IR" }, inventory)))).toBe("number_country_restricted");
       // An offer searched from elsewhere doesn't claim from there either.
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret, ipCountry: "CA" }, inventory));
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), ipCountry: "KP" })))).toBe("number_country_restricted");
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret, ipCountry: "CA" }, inventory));
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), ipCountry: "KP" })))).toBe("number_country_restricted");
       expect(await tx.select({ id: onboardingNumberClaimEvents.id }).from(onboardingNumberClaimEvents).where(and(eq(onboardingNumberClaimEvents.businessId, owner.businessId), eq(onboardingNumberClaimEvents.purpose, "extra")))).toEqual([]);
       // The same offer claims from a country we sell to.
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), ipCountry: "CA" })))).toBe("ok");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), ipCountry: "CA" })))).toBe("ok");
     });
   });
 
   it("sells a Starter business a number for its second agent at the country's price once its add-on bills, and charges each month past the included one", async () => {
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
       expect(search.price).toEqual({ countryCode: "CA", kind: "local", monthlyCents: 115, currency: "USD" });
       expect(search.subscribed).toBe(false);
       // The monthly add-on bills the number, so it comes first.
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe("extra_numbers_subscription_required");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe("extra_numbers_subscription_required");
       await subscribe(tx, owner.businessId);
-      const claimId = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const claimId = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       const [claim] = await tx.select({ purpose: onboardingNumberClaimEvents.purpose, agentId: onboardingNumberClaimEvents.agentId, monthlyPriceCents: onboardingNumberClaimEvents.monthlyPriceCents }).from(onboardingNumberClaimEvents).where(eq(onboardingNumberClaimEvents.id, claimId));
       expect(claim).toEqual({ purpose: "extra", agentId: owner.agentId, monthlyPriceCents: 115 });
 
@@ -187,8 +187,8 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "pro", subscriptionState: "active" });
       await subscribe(tx, owner.businessId);
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
-      const claimId = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
+      const claimId = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       const phoneNumberId = await buy(tx, owner.businessId, claimId);
       await tx.update(phoneNumbers).set({ status: "released" }).where(eq(phoneNumbers.id, owner.includedNumberId));
       const reported: ExtraNumberCharge[] = [];
@@ -203,40 +203,40 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
     await rollbackTest(async (tx) => {
       const enterprise = await businessWithNumber(tx, { plan: "enterprise", subscriptionState: "active" });
       await subscribe(tx, enterprise.businessId);
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...enterprise, claimTokenSecret }, inventory));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...enterprise, claimTokenSecret }, inventory));
       expect(search.price).toEqual({ countryCode: "CA", kind: "local", monthlyCents: 115, currency: "USD" });
-      const claimId = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...enterprise, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const claimId = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...enterprise, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       const phoneNumberId = await buy(tx, enterprise.businessId, claimId);
       expect(await tx.select({ price: businessNumberCharges.monthlyPriceCents }).from(businessNumberCharges).where(eq(businessNumberCharges.phoneNumberId, phoneNumberId))).toEqual([{ price: 115 }]);
 
       // Toll-free numbers cost their own price, and a kind a country doesn't sell is refused. The account's first country is the numbers'.
       const inUs = await businessWithNumber(tx, { plan: "enterprise", subscriptionState: "active" }, "America/New_York");
       const inPuertoRico = await businessWithNumber(tx, { plan: "enterprise", subscriptionState: "active" }, "America/Puerto_Rico");
-      const tollFree = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...inUs, selection: { countryCode: "US", kind: "toll_free" }, claimTokenSecret }, inventory));
+      const tollFree = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...inUs, selection: { countryCode: "US", kind: "toll_free" }, claimTokenSecret }, inventory));
       expect(tollFree.price).toEqual({ countryCode: "US", kind: "toll_free", monthlyCents: 215, currency: "USD" });
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...inPuertoRico, selection: { countryCode: "PR", kind: "toll_free" }, claimTokenSecret }, inventory)))).toBe("unsupported_number_kind");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...inPuertoRico, selection: { countryCode: "PR", kind: "toll_free" }, claimTokenSecret }, inventory)))).toBe("unsupported_number_kind");
 
       const selfHosted = await businessWithNumber(tx, null);
       await tx.update(businesses).set({ deploymentMode: "self_hosted_standard" }).where(eq(businesses.id, selfHosted.businessId));
-      const free = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...selfHosted, claimTokenSecret }, inventory));
+      const free = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...selfHosted, claimTokenSecret }, inventory));
       expect(free.price).toBeNull();
-      const freeClaim = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...selfHosted, claimToken: free.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const freeClaim = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...selfHosted, claimToken: free.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       const freeNumberId = await buy(tx, selfHosted.businessId, freeClaim);
       expect(await tx.select().from(businessNumberCharges).where(eq(businessNumberCharges.phoneNumberId, freeNumberId))).toEqual([]);
 
       // A free offer can't buy a number once the plan sells them.
-      const stale = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...selfHosted, claimTokenSecret }, inventory));
+      const stale = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...selfHosted, claimTokenSecret }, inventory));
       await tx.update(businesses).set({ deploymentMode: "cloud" }).where(eq(businesses.id, selfHosted.businessId));
       await tx.update(billingAccounts).set({ plan: "starter", subscriptionState: "active" }).where(eq(billingAccounts.businessId, selfHosted.businessId));
       await subscribe(tx, selfHosted.businessId);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...selfHosted, claimToken: stale.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe("extra_number_price_changed");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...selfHosted, claimToken: stale.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe("extra_number_price_changed");
 
       const onFree = await businessWithNumber(tx, null);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...onFree, claimTokenSecret }, inventory)))).toBe("dedicated_number_requires_paid_plan");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...onFree, claimTokenSecret }, inventory)))).toBe("dedicated_number_requires_paid_plan");
 
       const withoutNumber = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
       await tx.update(phoneNumbers).set({ status: "released" }).where(eq(phoneNumbers.id, withoutNumber.includedNumberId));
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...withoutNumber, claimTokenSecret }, inventory)))).toBe("business_number_required");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...withoutNumber, claimTokenSecret }, inventory)))).toBe("business_number_required");
     });
   });
 
@@ -245,15 +245,15 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
       await subscribe(tx, owner.businessId);
       // The search asks for US numbers from a browser in Canada, and gets Canadian ones the chooser can't change.
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, selection: { countryCode: "US", kind: "local" }, claimTokenSecret }, inventory));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, selection: { countryCode: "US", kind: "local" }, claimTokenSecret }, inventory));
       expect(search).toMatchObject({ market: { countryCode: "CA" }, countryFixed: true });
       // A browser that later reports another country gets no number, and an account first seen where we sell none gets none either.
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...owner, browserTimezone: "Europe/Belgrade", claimTokenSecret }, inventory)))).toBe("number_country_mismatch");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...owner, browserTimezone: "Europe/Belgrade", claimTokenSecret }, inventory)))).toBe("number_country_mismatch");
       const abroad = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" }, "Europe/Belgrade");
       await subscribe(tx, abroad.businessId);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...abroad, claimTokenSecret }, inventory)))).toBe("unsupported_country");
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...owner, browserTimezone: undefined, claimTokenSecret }, inventory)))).toBe("number_country_unknown");
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, browserTimezone: "America/New_York", agentId: owner.agentId, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe("number_country_mismatch");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...abroad, claimTokenSecret }, inventory)))).toBe("unsupported_country");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(searchExtraNumbers({ db }, { ...owner, browserTimezone: undefined, claimTokenSecret }, inventory)))).toBe("number_country_unknown");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(reserveExtraNumberClaim({ db }, { ...owner, browserTimezone: "America/New_York", agentId: owner.agentId, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() })))).toBe("number_country_mismatch");
       expect(await tx.select({ id: onboardingNumberClaimEvents.id }).from(onboardingNumberClaimEvents).where(and(eq(onboardingNumberClaimEvents.businessId, owner.businessId), eq(onboardingNumberClaimEvents.purpose, "extra")))).toEqual([]);
     });
   });
@@ -262,8 +262,8 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
       await subscribe(tx, owner.businessId);
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
-      const claimId = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
+      const claimId = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       // The previous release inserts the number on the default agent and marks the claim bought.
       const [claim] = await tx.select({ e164: onboardingNumberClaimEvents.requestedE164 }).from(onboardingNumberClaimEvents).where(eq(onboardingNumberClaimEvents.id, claimId));
       const phoneNumberId = await worker(tx, async (db) => await withBusinessTransaction(db, { businessId: owner.businessId, actorType: "worker" }, async (inner) => {
@@ -282,12 +282,12 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
       await subscribe(tx, owner.businessId);
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
-      const extraClaim = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
+      const extraClaim = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       const extraNumberId = await buy(tx, owner.businessId, extraClaim);
       // The included number is older, so without a named number the newest, the extra one, would be replaced.
-      const offers = await as(tx, "lobbystack_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory));
-      const claimId = await as(tx, "lobbystack_app", async (db) => await reserveReplacementNumberClaim({ db }, { ...owner, claimToken: offers.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), phoneNumberId: owner.includedNumberId }));
+      const offers = await as(tx, "callcenter_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory));
+      const claimId = await as(tx, "callcenter_app", async (db) => await reserveReplacementNumberClaim({ db }, { ...owner, claimToken: offers.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), phoneNumberId: owner.includedNumberId }));
       const [claim] = await tx.select({ replacing: onboardingNumberClaimEvents.replacingPhoneNumberId }).from(onboardingNumberClaimEvents).where(eq(onboardingNumberClaimEvents.id, claimId));
       expect(claim?.replacing).toBe(owner.includedNumberId);
       // Move the included number to the second agent first: its replacement follows it.
@@ -306,11 +306,11 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
       await subscribe(tx, owner.businessId);
-      const search = await as(tx, "lobbystack_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
-      const extraClaim = await as(tx, "lobbystack_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
+      const search = await as(tx, "callcenter_app", async (db) => await searchExtraNumbers({ db }, { ...owner, claimTokenSecret }, inventory));
+      const extraClaim = await as(tx, "callcenter_app", async (db) => await reserveExtraNumberClaim({ db }, { ...owner, claimToken: search.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID() }));
       const extraNumberId = await buy(tx, owner.businessId, extraClaim);
-      const offers = await as(tx, "lobbystack_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory));
-      const claimId = await as(tx, "lobbystack_app", async (db) => await reserveReplacementNumberClaim({ db }, { ...owner, claimToken: offers.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), phoneNumberId: extraNumberId }));
+      const offers = await as(tx, "callcenter_app", async (db) => await searchBusinessNumberInventory({ db }, { ...owner, purpose: "replacement", claimTokenSecret }, inventory));
+      const claimId = await as(tx, "callcenter_app", async (db) => await reserveReplacementNumberClaim({ db }, { ...owner, claimToken: offers.numbers[0]!.claimToken, claimTokenSecret, idempotencyKey: randomUUID(), phoneNumberId: extraNumberId }));
       const replacementId = await buy(tx, owner.businessId, claimId);
       const [number] = await tx.select({ agentId: phoneNumbers.agentId }).from(phoneNumbers).where(eq(phoneNumbers.id, replacementId));
       expect(number?.agentId).toBe(owner.agentId);
@@ -321,23 +321,23 @@ describe.skipIf(!testUrl)("extra numbers against dedicated PostgreSQL roles", ()
   it("queues one checkout for the add-on, and refuses it once the add-on bills", async () => {
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
-      const requestId = await as(tx, "lobbystack_app", async (db) => await createExtraNumbersCheckoutRequest({ db }, { ...owner }));
-      expect(await as(tx, "lobbystack_app", async (db) => await createExtraNumbersCheckoutRequest({ db }, owner))).toBe(requestId);
+      const requestId = await as(tx, "callcenter_app", async (db) => await createExtraNumbersCheckoutRequest({ db }, { ...owner }));
+      expect(await as(tx, "callcenter_app", async (db) => await createExtraNumbersCheckoutRequest({ db }, owner))).toBe(requestId);
       const [request] = await tx.select({ target: billingCheckoutRequests.target, interval: billingCheckoutRequests.billingInterval, agentId: billingCheckoutRequests.agentId }).from(billingCheckoutRequests).where(eq(billingCheckoutRequests.id, requestId));
       expect(request).toEqual({ target: "extra_numbers", interval: "monthly", agentId: owner.agentId });
       const queued = await tx.select({ topic: outboxMessages.topic }).from(outboxMessages).where(and(eq(outboxMessages.businessId, owner.businessId), eq(outboxMessages.aggregateId, requestId)));
       expect(queued).toEqual([{ topic: "billing.createExtraNumbersCheckout" }]);
       await subscribe(tx, owner.businessId);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(createExtraNumbersCheckoutRequest({ db }, owner)))).toBe("extra_numbers_subscribed");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(createExtraNumbersCheckoutRequest({ db }, owner)))).toBe("extra_numbers_subscribed");
       const onFree = await businessWithNumber(tx, null);
-      expect(await as(tx, "lobbystack_app", async (db) => await outcome(createExtraNumbersCheckoutRequest({ db }, onFree)))).toBe("dedicated_number_requires_paid_plan");
+      expect(await as(tx, "callcenter_app", async (db) => await outcome(createExtraNumbersCheckoutRequest({ db }, onFree)))).toBe("dedicated_number_requires_paid_plan");
     });
   });
 
   it("keeps the operator from marking the add-on live", async () => {
     await rollbackTest(async (tx) => {
       const owner = await businessWithNumber(tx, { plan: "starter", subscriptionState: "active" });
-      const error = await as(tx, "lobbystack_app", async (db) => await withBusinessTransaction(db, { userId: owner.userId, businessId: owner.businessId, actorType: "operator" }, async (inner) => {
+      const error = await as(tx, "callcenter_app", async (db) => await withBusinessTransaction(db, { userId: owner.userId, businessId: owner.businessId, actorType: "operator" }, async (inner) => {
         await inner.update(billingAccounts).set({ extraNumbersSubscriptionId: "sub_forged", extraNumbersSubscriptionState: "active" }).where(eq(billingAccounts.businessId, owner.businessId));
       })).then(() => null, (failure: unknown) => failure);
       expect((error as { cause?: { message?: string } } | null)?.cause?.message).toBe("extra_numbers_subscription_locked");

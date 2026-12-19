@@ -2,13 +2,13 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { desiredNumberRouting, markNumberMissingAtCarrier } from "@lobbystack/domain";
-import { createTelnyxCarrier } from "@lobbystack/providers/telnyx/telnyxCarrier";
-import { TelnyxClient } from "@lobbystack/providers/telnyx/telnyxClient";
-import type { CarrierAdapters, CarrierId } from "@lobbystack/providers/telephony/types";
-import { createTwilioCarrier } from "@lobbystack/providers/twilio/twilioCarrier";
-import { TwilioProvider } from "@lobbystack/providers/twilio/twilioProvider";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { desiredNumberRouting, markNumberMissingAtCarrier } from "@callcenter/domain";
+import { createTelnyxCarrier } from "@callcenter/providers/telnyx/telnyxCarrier";
+import { TelnyxClient } from "@callcenter/providers/telnyx/telnyxClient";
+import type { CarrierAdapters, CarrierId } from "@callcenter/providers/telephony/types";
+import { createTwilioCarrier } from "@callcenter/providers/twilio/twilioCarrier";
+import { TwilioProvider } from "@callcenter/providers/twilio/twilioProvider";
 
 const mocks = vi.hoisted(() => {
   // Twilio's client: every call on the number answers as the test says.
@@ -29,12 +29,12 @@ const mocks = vi.hoisted(() => {
 });
 
 vi.mock("twilio", () => ({ default: vi.fn(() => mocks.client) }));
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => await callback(mocks.tx),
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   desiredNumberRouting: vi.fn(),
   resolveRefusedCallForward: vi.fn(async () => null),
   markNumberMissingAtCarrier: vi.fn(async () => true),

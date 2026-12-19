@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, createDatabaseClient, defaultAgentIdOf, numberTrials, outboxMessages, phoneNumbers, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, createDatabaseClient, defaultAgentIdOf, numberTrials, outboxMessages, phoneNumbers, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { createBusiness } from "./tenancy";
 import { advanceOnboardingStage, queueWelcomeEmail } from "./onboarding";
@@ -9,14 +9,14 @@ import { queuePlanReminderEmail } from "./planReminder";
 import { marketingEmailRecipient, marketingEmailsSubscribed, marketingUnsubscribeToken, setMarketingEmailsSubscribed, setMarketingEmailsSubscribedWithToken } from "./marketingEmails";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -40,7 +40,7 @@ async function person(tx: DatabaseTransaction) {
 
 /** Runs `run` as the auth role, which the admin's unsubscribe link and account setting use. */
 async function asAuth<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local role lobbystack_auth`);
+  await tx.execute(sql`set local role callcenter_auth`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -50,7 +50,7 @@ async function asAuth<T>(tx: DatabaseTransaction, run: (db: Database) => Promise
 
 /** Runs `run` as the worker logs in, which is how it checks a marketing email as it sends it. */
 async function asWorker<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -61,13 +61,13 @@ async function asWorker<T>(tx: DatabaseTransaction, run: (db: Database) => Promi
 /** A direct cloud business on the plans, its trial running on its number: due a plan reminder. */
 async function onThePlans(tx: DatabaseTransaction) {
   const owner = await person(tx);
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId: owner.userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "meet", deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
   const [number] = await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: `+1555010${String(Math.floor(Math.random() * 10_000)).padStart(4, "0")}`, carrier: "twilio", status: "active", voiceEnabled: true, smsEnabled: true }).returning({ id: phoneNumbers.id });
   await tx.insert(numberTrials).values({ businessId, userId: owner.userId, status: "active", phoneNumberId: number!.id, startedAt: new Date(), endsAt: new Date(Date.now() + 14 * 86_400_000) });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   try {
     expect(await advanceOnboardingStage({ db: tx as unknown as Database }, { userId: owner.userId, businessId, to: "complete" })).toBe("choose_plan");
   } finally {
@@ -126,7 +126,7 @@ describe.skipIf(!testUrl)("marketing email opt-out against dedicated PostgreSQL 
   it("keeps the column away from the app role, which reads only the users columns it was granted", async () => {
     await rollbackTest(async (tx) => {
       const { userId } = await person(tx);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       // 42501: insufficient_privilege, which Drizzle wraps as the query's cause.
       await expect(tx.execute(sql`select marketing_emails_unsubscribed_at from public.users where id = ${userId}::uuid`)).rejects.toMatchObject({ cause: { code: "42501" } });
     });
@@ -135,7 +135,7 @@ describe.skipIf(!testUrl)("marketing email opt-out against dedicated PostgreSQL 
   it("skips the welcome to an owner who unsubscribed, when it's queued and when one queued before goes out", async () => {
     await rollbackTest(async (tx) => {
       const owner = await person(tx);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId: owner.userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
       await tx.execute(sql`reset role`);
       await tx.update(businesses).set({ onboardingStage: "complete" }).where(eq(businesses.id, businessId));

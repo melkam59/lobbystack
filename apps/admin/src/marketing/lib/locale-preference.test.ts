@@ -27,7 +27,7 @@ describe("language switcher choice", () => {
       const doc = page()
       expect(rememberLocaleChoice(element(locale), doc)).toBe(locale)
       expect(doc.cookie).toBe(
-        `lobbystack.locale=${locale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE_SECONDS}; samesite=lax; secure`
+        `callcenter.locale=${locale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE_SECONDS}; samesite=lax; secure`
       )
     }
   )

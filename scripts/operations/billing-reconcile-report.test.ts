@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@lobbystack/db", async () => ({ ...(await import("../../packages/db/src/schema/index")), createDatabaseClient: vi.fn() }));
-vi.mock("@lobbystack/providers", async () => await import("../../packages/providers/src/polar/polarBilling"));
-vi.mock("@lobbystack/shared", async () => await import("../../packages/shared/src/index"));
+vi.mock("@callcenter/db", async () => ({ ...(await import("../../packages/db/src/schema/index")), createDatabaseClient: vi.fn() }));
+vi.mock("@callcenter/providers", async () => await import("../../packages/providers/src/polar/polarBilling"));
+vi.mock("@callcenter/shared", async () => await import("../../packages/shared/src/index"));
 
-import { buildReconcileReport, mismatchReasons, readAllSubscriptions, selfHostedSupportCatalog, type AppBillingAccount, type AppBusiness, type MismatchReason, type PolarSubscriptionSnapshot, type ReconcileReport } from "@lobbystack/shared";
+import { buildReconcileReport, mismatchReasons, readAllSubscriptions, selfHostedSupportCatalog, type AppBillingAccount, type AppBusiness, type MismatchReason, type PolarSubscriptionSnapshot, type ReconcileReport } from "@callcenter/shared";
 
 import { formatReportTable, readAppBusinesses } from "./billing-reconcile-report";
 
@@ -220,14 +220,14 @@ describe("read-only access", () => {
     expect(Object.fromEntries(imports)).toEqual({
       "node:url": ["pathToFileURL"],
       "node:util": ["parseArgs"],
-      "@lobbystack/db": ["Database", "billingAccounts", "businesses", "createDatabaseClient"],
-      "@lobbystack/providers": ["PolarSubscriptionReader"],
-      "@lobbystack/shared": ["AppBusiness", "ReconcileReport", "buildReconcileReport", "readAllSubscriptions"],
+      "@callcenter/db": ["Database", "billingAccounts", "businesses", "createDatabaseClient"],
+      "@callcenter/providers": ["PolarSubscriptionReader"],
+      "@callcenter/shared": ["AppBusiness", "ReconcileReport", "buildReconcileReport", "readAllSubscriptions"],
       "drizzle-orm": ["eq"],
     });
     expect(source).not.toMatch(/import\(/);
     for (const call of [".insert(", ".update(", ".delete(", ".execute(", "PolarBillingProvider", "withBusinessTransaction", "withDispatcherTransaction"]) expect(source).not.toContain(call);
-    expect(source).toContain('createDatabaseClient("lobbystack_finance_export")');
+    expect(source).toContain('createDatabaseClient("callcenter_finance_export")');
   });
 });
 

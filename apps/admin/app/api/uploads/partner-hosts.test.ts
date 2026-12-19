@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { LocalStorageProvider } from "@lobbystack/providers/storage/local";
+import { LocalStorageProvider } from "@callcenter/providers/storage/local";
 
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
 const objectId = "2b3c4d5e-6f70-4812-9abc-def012345678";
@@ -19,8 +19,8 @@ vi.mock("@/lib/databases", async () => {
 vi.mock("@/lib/error-reporting", () => ({ reportServerError: vi.fn() }));
 vi.mock("@/lib/operator-request", async () => ({ ...(await import("@/lib/operator-request.fake")), requireOperator: fixture.requireOperator }));
 vi.mock("@/lib/storage", () => ({ getStorageProvider: () => fixture.storage }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/domain")>()),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/domain")>()),
   createUpload: fixture.createUpload,
   pendingUploadTarget: fixture.pendingUploadTarget,
 }));

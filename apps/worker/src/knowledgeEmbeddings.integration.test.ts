@@ -2,22 +2,22 @@ import { createHash, randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { businesses, createDatabaseClient, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, type Database } from "@lobbystack/db";
-import { embeddingInputsForChunk, hashContent, knowledgeEntryEmbeddingText } from "@lobbystack/domain";
-import { createEmbeddingProvider, EMBEDDING_DIMENSIONS } from "@lobbystack/providers/ai/embeddingProvider";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { businesses, createDatabaseClient, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, type Database } from "@callcenter/db";
+import { embeddingInputsForChunk, hashContent, knowledgeEntryEmbeddingText } from "@callcenter/domain";
+import { createEmbeddingProvider, EMBEDDING_DIMENSIONS } from "@callcenter/providers/ai/embeddingProvider";
 
 import { handleJob } from "./handlers";
 import { embedKnowledgeChunks, enqueueStaleKnowledgeEmbeddings, type KnowledgeEmbeddingProvider } from "./knowledgeEmbeddings";
 
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Knowledge embedding tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const vector = (value: number) => Array<number>(EMBEDDING_DIMENSIONS).fill(value);
@@ -40,7 +40,7 @@ describe.skipIf(!client)("knowledge embedding reuse against PostgreSQL", () => {
         embedding: vector(0.25), embeddingFingerprint: "previous", embeddingStatus: "completed",
       });
       const reconcile = async () => {
-        await tx.execute(sql`set local session authorization lobbystack_dispatcher`);
+        await tx.execute(sql`set local session authorization callcenter_dispatcher`);
         await enqueueStaleKnowledgeEmbeddings(db, queue, fingerprint);
         await tx.execute(sql`reset session authorization`);
       };
@@ -86,7 +86,7 @@ describe.skipIf(!client)("knowledge embedding reuse against PostgreSQL", () => {
       ]);
       await seed(foreignId, [{ content: "foreign miss", fingerprint: embeddingFingerprint }]);
 
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const embed = vi.fn(async (texts: string[]) => texts.map(() => vector(0.5)));
       const result = await embedKnowledgeChunks({ db: tx as unknown as Database }, { embed, embeddingFingerprint }, localId, ["legacy miss", "local hit", "foreign miss", "local hit"]);
       expect(embed).toHaveBeenCalledTimes(1);
@@ -98,9 +98,9 @@ describe.skipIf(!client)("knowledge embedding reuse against PostgreSQL", () => {
 
   it("splits an oversized chunk once when two fingerprints embed the same source row", async () => {
     const businessId = randomUUID();
-    const worker = createDatabaseClient("lobbystack_worker", {
+    const worker = createDatabaseClient("callcenter_worker", {
       DATABASE_URL: testUrl!,
-      LOBBYSTACK_WORKER_PASSWORD: process.env.LOBBYSTACK_WORKER_PASSWORD ?? "worker",
+      CALLCENTER_WORKER_PASSWORD: process.env.CALLCENTER_WORKER_PASSWORD ?? "worker",
     });
     const legacyText = "hour ".repeat(2_000).trim();
     const parts = embeddingInputsForChunk(legacyText);
@@ -171,14 +171,14 @@ describe.skipIf(!client)("knowledge embedding reuse against PostgreSQL", () => {
 describe.skipIf(!client)("knowledge entry embeddings against PostgreSQL", () => {
   it("embeds a business's entries, keeps their updated time, and embeds an edited entry again", async () => {
     const businessId = randomUUID();
-    const worker = createDatabaseClient("lobbystack_worker", { DATABASE_URL: testUrl!, LOBBYSTACK_WORKER_PASSWORD: process.env.LOBBYSTACK_WORKER_PASSWORD ?? "worker" });
+    const worker = createDatabaseClient("callcenter_worker", { DATABASE_URL: testUrl!, CALLCENTER_WORKER_PASSWORD: process.env.CALLCENTER_WORKER_PASSWORD ?? "worker" });
     const embed = vi.fn<KnowledgeEmbeddingProvider["embed"]>(async (texts) => texts.map(() => vector(0.5)));
     const reembed = () => {
       const jobId = randomUUID();
       return handleJob({ jobId, type: "knowledge.reembedBusiness", queue: "bulk", businessId, payload: {}, trace: {}, idempotencyKey: jobId, scheduled: false }, { domain: { db: worker.db }, embeddings: { embeddingFingerprint: "current", embed } });
     };
     const listed = async () => await client!.db.transaction(async (tx) => {
-      await tx.execute(sql`set local session authorization lobbystack_dispatcher`);
+      await tx.execute(sql`set local session authorization callcenter_dispatcher`);
       await tx.execute(sql`select set_config('app.actor_type', 'dispatcher', true)`);
       return (await tx.execute<{ id: string }>(sql`select app.list_reembed_businesses('current') as id`)).rows.some((row) => row.id === businessId);
     });

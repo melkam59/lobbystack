@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 
-import { createAgentModel, createConversationAgent, describeAgentUsage } from "@lobbystack/agent-core";
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { withBusinessTransaction } from "@lobbystack/db";
-import { alertUnansweredInstagram, claimInstagramDelivery, finishInstagramDelivery, getBusinessSnapshotForAgent, instagramDeliveryLeaseEndsAt, loadInstagramReplyContext, recordAgentReplyFinished, recordAiGenerationEvent, recordInstagramPartSent, refreshInstagramTokenIfDue, releaseInstagramDelivery, reserveWidgetChatUsageInTransaction, saveInstagramReply, type DomainContext } from "@lobbystack/domain";
-import { InstagramApiError, splitInstagramText, type InstagramProvider } from "@lobbystack/providers/instagram/instagram";
-import { normalizeRuntimeLocale, runtimeLocaleName } from "@lobbystack/shared";
+import { createAgentModel, createConversationAgent, describeAgentUsage } from "@callcenter/agent-core";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { withBusinessTransaction } from "@callcenter/db";
+import { alertUnansweredInstagram, claimInstagramDelivery, finishInstagramDelivery, getBusinessSnapshotForAgent, instagramDeliveryLeaseEndsAt, loadInstagramReplyContext, recordAgentReplyFinished, recordAiGenerationEvent, recordInstagramPartSent, refreshInstagramTokenIfDue, releaseInstagramDelivery, reserveWidgetChatUsageInTransaction, saveInstagramReply, type DomainContext } from "@callcenter/domain";
+import { InstagramApiError, splitInstagramText, type InstagramProvider } from "@callcenter/providers/instagram/instagram";
+import { normalizeRuntimeLocale, runtimeLocaleName } from "@callcenter/shared";
 
 type LanguageModel = ReturnType<typeof createAgentModel>;
 

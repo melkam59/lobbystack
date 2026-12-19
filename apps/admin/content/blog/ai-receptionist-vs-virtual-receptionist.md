@@ -4,7 +4,7 @@ seoTitle: "AI vs human receptionist: 2026 costs and when to use each"
 description: "AI vs human receptionist: compare an AI receptionist, a live virtual receptionist and an in-house hire on cost, hours and call handling, priced November 2026."
 pubDate: 2026-07-30T09:50:00-04:00
 updatedDate: 2026-11-24T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/ai-receptionist-vs-virtual-receptionist-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-receptionist-vs-virtual-receptionist"
 
 An **AI receptionist** costs less than a human receptionist, answers at any hour and takes several calls at once. A **human receptionist** handles upset callers and unusual requests better, whether they work remotely as a virtual receptionist or at your front desk. In November 2026, AI cost about $0.19 to $0.50 a minute, live virtual receptionists about $1 to $5, and a full-time hire about $4,610 a month with benefits.
 
-*Prices checked November 24, 2026. LobbyStack wrote this guide and sells an AI receptionist, so we include our own plan below and label it as ours.*
+*Prices checked November 24, 2026. Digital Construct wrote this guide and sells an AI receptionist, so we include our own plan below and label it as ours.*
 
 Start with the calls you get. Routine bookings and FAQs favor speed and fixed rules, while sensitive or unusual calls favor a person on the line. You can also split the work: AI takes overflow and after-hours calls, and a person takes the rest.
 
@@ -61,7 +61,7 @@ For each vendor we used the cheapest way to cover 120 minutes, either a plan on 
 ### AI receptionists
 
 - [AI-Receptionist.com](https://ai-receptionist.com/pricing): $14 for 75 minutes + 45 Booster Pack minutes at $0.25 = $25.25
-- LobbyStack Starter (ours): $30 for 150 minutes
+- Digital Construct Starter (ours): $30 for 150 minutes
 - [Upfirst](https://upfirst.ai/pricing), which bills per call: $24.95 for 30 calls + 10 × $1.50 = $39.95
 - [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing): $29 for 75 phone minutes + 45 × $0.40 = $47
 - [Goodcall](https://www.goodcall.com/pricing): $79 for up to 100 unique callers
@@ -80,11 +80,11 @@ One hire also covers one line during one shift. Calls at lunch, after closing or
 
 Per-call plans don't change with call length, and per-minute plans do. Short calls favor per-minute billing, and long intake calls favor per-call billing. For every live vendor's rate card, see [what an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
-Two services with the same per-minute rate can also charge different amounts for the same call. SAS bills per second. [PATLive](https://www.patlive.com/faq/) bills the first minute in full, then in 6-second steps. LobbyStack counts voice usage in seconds without rounding up, and calls under 10 seconds or calls the receptionist ends as spam don't count. Ask any other service for its billing increment before you sign.
+Two services with the same per-minute rate can also charge different amounts for the same call. SAS bills per second. [PATLive](https://www.patlive.com/faq/) bills the first minute in full, then in 6-second steps. Digital Construct counts voice usage in seconds without rounding up, and calls under 10 seconds or calls the receptionist ends as spam don't count. Ask any other service for its billing increment before you sign.
 
 ### Setup fees and other charges
 
-Ruby, SAS, Smith.ai and Abby Connect all state that they charge no setup fee, and LobbyStack has none on any plan. Ask about per-call add-ons too, such as the $1.50 Smith.ai Virtual Front Desk adds for each booking.
+Ruby, SAS, Smith.ai and Abby Connect all state that they charge no setup fee, and Digital Construct has none on any plan. Ask about per-call add-ons too, such as the $1.50 Smith.ai Virtual Front Desk adds for each booking.
 
 ## Which calls should go to AI, and which to a person?
 
@@ -123,7 +123,7 @@ For routine phone work, yes. An AI receptionist can answer, book, take messages 
 
 ### A hybrid setup often fits best
 
-In a hybrid setup, AI answers first and people take the calls it shouldn't handle. [Smith.ai's AI Receptionist](https://smith.ai/pricing/ai-receptionist) puts the company's own human receptionists behind its AI. Abby Connect sells human and AI answering on one plan, where an AI minute uses half an Abby Minute. With LobbyStack, the people are your own team: the receptionist transfers calls to them, or rings a staff phone before it answers.
+In a hybrid setup, AI answers first and people take the calls it shouldn't handle. [Smith.ai's AI Receptionist](https://smith.ai/pricing/ai-receptionist) puts the company's own human receptionists behind its AI. Abby Connect sells human and AI answering on one plan, where an AI minute uses half an Abby Minute. With Digital Construct, the people are your own team: the receptionist transfers calls to them, or rings a staff phone before it answers.
 
 A home-service company might let AI handle after-hours intake and booking, transfer emergencies to the on-call technician, and take messages about complaints. A law office might let AI schedule consultations while a live receptionist handles emotionally charged intake. A dental practice might use an [AI receptionist for dental offices](/solutions/ai-receptionist-for-dental-offices/) for routine booking and send clinical questions to staff. An office with a front-desk receptionist might send AI only the overflow and after-hours calls, so the person at the desk can serve the people in front of them.
 
@@ -158,13 +158,13 @@ There are four types of virtual receptionist: a live person at an answering serv
 | Type | Who or what answers | What it handles | How it bills | Examples |
 | --- | --- | --- | --- | --- |
 | Live virtual receptionist | Trained people at an answering service | Judgment calls, messages, transfers, booking with calendar access | Per minute or per call | Ruby, PATLive, Smith.ai Virtual Front Desk |
-| AI receptionist | Software built on a voice model | Questions, intake, messages, booking, transfers | Per minute, per call or per unique caller | Goodcall, LobbyStack (ours), Rosie, Upfirst |
+| AI receptionist | Software built on a voice model | Questions, intake, messages, booking, transfers | Per minute, per call or per unique caller | Goodcall, Digital Construct (ours), Rosie, Upfirst |
 | Auto-attendant or IVR | A recorded "press 1" menu | Routing only | Often an add-on billed per minute | Specialty Answering Service's IVR |
-| Hybrid | AI first, then people | Routine calls by AI, the rest by people | A mix of the two | Smith.ai AI Receptionist, Abby Connect, LobbyStack with transfers to your team |
+| Hybrid | AI first, then people | Routine calls by AI, the rest by people | A mix of the two | Smith.ai AI Receptionist, Abby Connect, Digital Construct with transfers to your team |
 
 **Live virtual receptionist.** A trained person at a company such as Ruby, PATLive or Smith.ai follows the script you provide and can use judgment when a call goes off it. Ruby and PATLive bill per minute, and Smith.ai Virtual Front Desk bills per call. Ruby answers in English and Spanish 24/7, and PATLive offers bilingual receptionists at no extra charge. Our guide to [Ruby's pricing and an AI alternative](/blog/ruby-receptionists-alternative/) lists its plans and overage rates.
 
-**AI receptionist.** Software answers the phone and talks with callers in plain language. Some vendors call it an AI virtual receptionist. It answers from your knowledge base and books into a connected calendar. Vendors bill per minute (LobbyStack, Rosie), per call (Upfirst) or per unique caller each month (Goodcall), so compare them on your own call pattern.
+**AI receptionist.** Software answers the phone and talks with callers in plain language. Some vendors call it an AI virtual receptionist. It answers from your knowledge base and books into a connected calendar. Vendors bill per minute (Digital Construct, Rosie), per call (Upfirst) or per unique caller each month (Goodcall), so compare them on your own call pattern.
 
 **Auto-attendant or IVR.** An IVR (interactive voice response) menu plays a recording: press 1 for sales, press 2 for service. It routes calls, but it can't hold a conversation or book an appointment. SAS charges [$0.15 a minute for IVR](https://www.specialtyansweringservice.net/pricing/). Our [automated answering service](/blog/automated-answering-service/) guide compares phone menus with AI answering.
 
@@ -172,7 +172,7 @@ There are four types of virtual receptionist: a live person at an answering serv
 
 Yes, many can. [Ruby](https://www.ruby.com/plans-and-pricing/) answers 24/7, including nights, weekends and holidays, with no extra fee for those hours. [Abby Connect](https://www.abby.com/pricing/) offers a 24/7 option with no weekend upcharge. An AI receptionist answers at any hour while the service runs. Coverage varies from one service to the next, so get the hours in writing before you sign. Some services add holiday fees, such as AnswerNet's [$10 per holiday](https://answeringservicesus.com/pricing/) on most of its plans.
 
-With LobbyStack, you choose which calls reach the receptionist through your carrier's forwarding rule: overflow when your team is busy, after-hours when you close, or every call. The receptionist answers 10 calls at once on Starter, with no limit on Pro. See how [after-hours answering](/solutions/after-hours-answering-service/) works with LobbyStack.
+With Digital Construct, you choose which calls reach the receptionist through your carrier's forwarding rule: overflow when your team is busy, after-hours when you close, or every call. The receptionist answers 10 calls at once on Starter, with no limit on Pro. See how [after-hours answering](/solutions/after-hours-answering-service/) works with Digital Construct.
 
 ## Is a virtual receptionist worth it?
 
@@ -231,15 +231,15 @@ For named picks, see our list of the [best answering services for small business
 
 Our guide on [how to choose an AI receptionist](/blog/how-to-choose-an-ai-receptionist/) covers testing in more depth.
 
-## How LobbyStack fits
+## How Digital Construct fits
 
-LobbyStack is an AI receptionist for small businesses. It books appointments from your hours, services and staff into Google Calendar, Cal.com or Calendly, then texts a confirmation and a reminder 24 hours before the appointment to US, Canadian and Puerto Rican numbers. It transfers calls by the rules you set, to your default transfer number or to an employee the caller asks for. Without a transfer number, it takes the caller's details so your team can call back. The dashboard keeps a recording, a transcript and a one-line summary of each call.
+Digital Construct is an AI receptionist for small businesses. It books appointments from your hours, services and staff into Google Calendar, Cal.com or Calendly, then texts a confirmation and a reminder 24 hours before the appointment to US, Canadian and Puerto Rican numbers. It transfers calls by the rules you set, to your default transfer number or to an employee the caller asks for. Without a transfer number, it takes the caller's details so your team can call back. The dashboard keeps a recording, a transcript and a one-line summary of each call.
 
 On paid plans, **Staff answers first** rings one staff phone before the receptionist picks up. Whoever answers presses 1 to take the call, and if nobody does, the receptionist answers. Each ring uses one transfer attempt, and calls your team takes use no voice minutes.
 
 Each call opens in your business's default language, and the receptionist switches when a caller speaks another one, across 70+ languages on OpenAI GPT-Live.
 
-[Starter](/pricing/) costs $30 a month for 150 minutes, then $0.20 a minute, with no setup fee. The Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. The code is [MIT-licensed on GitHub](https://github.com/lobbystack/lobbystack), and you can [self-host it](https://docs.lobbystack.com/self-hosting/overview) with your own OpenAI and Twilio accounts.
+[Starter](/pricing/) costs $30 a month for 150 minutes, then $0.20 a minute, with no setup fee. The Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. The code is [MIT-licensed on GitHub](https://github.com/melkam59/callcenter), and you can [self-host it](https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview) with your own OpenAI and Twilio accounts.
 
 Know the limits before you sign up:
 
@@ -270,10 +270,10 @@ No. A virtual assistant is a remote worker who does wider admin work, such as em
 
 ### Is a virtual receptionist legit?
 
-Yes. Virtual receptionists are an established service category, so judge the specific company by its published prices, contract terms and trial. [SAS](https://www.specialtyansweringservice.net/pricing/) and [PATLive](https://www.patlive.com/pricing/) offer 14-day free trials, [Abby Connect](https://www.abby.com/pricing/) offers a free trial on every plan, and LobbyStack's Free plan includes a phone number for 14 days.
+Yes. Virtual receptionists are an established service category, so judge the specific company by its published prices, contract terms and trial. [SAS](https://www.specialtyansweringservice.net/pricing/) and [PATLive](https://www.patlive.com/pricing/) offer 14-day free trials, [Abby Connect](https://www.abby.com/pricing/) offers a free trial on every plan, and Digital Construct's Free plan includes a phone number for 14 days.
 
 ## Verdict
 
 Choose a human receptionist when your calls depend on empathy, improvisation or a person on every line. A live virtual receptionist covers the phone alone, and an in-house hire also covers the front desk. Choose an AI receptionist when call volume is predictable, speed matters and the work follows clear rules.
 
-If you're unsure, test a hybrid first. Put AI on overflow or after-hours calls, read the transcripts for a few weeks, then widen what it handles. [Try LobbyStack free](https://app.lobbystack.com/en/signup) with 30 voice minutes a month and a phone number for 14 days, with no card.
+If you're unsure, test a hybrid first. Put AI on overflow or after-hours calls, read the transcripts for a few weeks, then widen what it handles. [Try Digital Construct free](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) with 30 voice minutes a month and a phone number for 14 days, with no card.

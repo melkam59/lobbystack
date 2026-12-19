@@ -1,4 +1,4 @@
-import type { ApiRequestBody, ApiResponseBody } from "@lobbystack/shared";
+import type { ApiRequestBody, ApiResponseBody } from "@callcenter/shared";
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { createClient, type CallInput } from "./client";
@@ -25,7 +25,7 @@ describe("the API client", () => {
       url: `https://app.example.com/api/v1/rules/${ruleId}`,
       method: "PATCH",
       redirect: "manual",
-      headers: { authorization: "Bearer lsp_1a2b3c4d_secret", accept: "application/json", "user-agent": "lobbystack-cli", "LobbyStack-Business": business, "content-type": "application/json" },
+      headers: { authorization: "Bearer lsp_1a2b3c4d_secret", accept: "application/json", "user-agent": "callcenter-cli", "CallCenter-Business": business, "content-type": "application/json" },
       body: { title: "Hours" },
     });
   });
@@ -35,7 +35,7 @@ describe("the API client", () => {
     await createClient({ url: "https://app.example.com", key: "lsp_1a2b3c4d_secret", business, fetch }).call("listBusinesses", { query: { limit: 10, cursor: undefined } });
     const request = sent(fetch);
     expect(request.url).toBe("https://app.example.com/api/v1/businesses?limit=10");
-    expect(request.headers).not.toHaveProperty("LobbyStack-Business");
+    expect(request.headers).not.toHaveProperty("CallCenter-Business");
   });
 
   it("sends the Idempotency-Key, and refuses path values that aren't ids", async () => {

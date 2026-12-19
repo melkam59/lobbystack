@@ -1,4 +1,4 @@
-import { realtimeEventSchema, type RealtimeEvent } from "@lobbystack/contracts";
+import { realtimeEventSchema, type RealtimeEvent } from "@callcenter/contracts";
 
 export function parseRealtimeMessage(rawMessage: string, businessId: string): RealtimeEvent | null {
   try {

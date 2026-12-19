@@ -1,11 +1,11 @@
 ---
-title: "Understand how LobbyStack is built"
-description: "See which runtime and package does what in the LobbyStack repository, how a phone call and a website chat run through them, and where to change the code when you build on it."
+title: "Understand how Digital Construct Call Center is built"
+description: "See which runtime and package does what in the Digital Construct Call Center repository, how a phone call and a website chat run through them, and where to change the code when you build on it."
 sidebarTitle: "Architecture"
 contentType: "Conceptual"
 ---
 
-LobbyStack is an MIT-licensed TypeScript monorepo that you can fork, self-host and resell. This page explains which runtime does what, how a call and a chat run through the code, and which package to change for each kind of work. To run LobbyStack first, follow the [self-hosting quickstart](/self-hosting/quickstart).
+Digital Construct Call Center is an MIT-licensed TypeScript monorepo that you can fork, self-host and resell. This page explains which runtime does what, how a call and a chat run through the code, and which package to change for each kind of work. To run Digital Construct Call Center first, follow the [self-hosting quickstart](/self-hosting/quickstart).
 
 ## Runtimes and packages
 
@@ -20,14 +20,14 @@ Two apps run in production. The packages hold the code they share:
 | `packages/db` | The Drizzle schema, hand-written SQL migrations, database roles and row-level security |
 | `packages/providers` | Adapters for Twilio, Telnyx, calendars, email, storage and embeddings |
 | `packages/shared` | Types, locales, billing catalogs and the business snapshot |
-| `packages/cli` | The `lobbystack` command, which talks to LobbyStack only through the v1 API |
+| `packages/cli` | The `callcenter` command, which talks to Digital Construct Call Center only through the v1 API |
 | `packages/embed` | The loader script that puts the widget on a website |
 
-The [repository's `AGENTS.md`](https://github.com/lobbystack/lobbystack/blob/main/AGENTS.md) lists the commands and the rules each package follows.
+The [repository's `AGENTS.md`](https://github.com/melkam59/callcenter/blob/main/AGENTS.md) lists the commands and the rules each package follows.
 
 ## Where data lives
 
-PostgreSQL holds every durable record. Each runtime connects as one of four database roles: `lobbystack_app`, `lobbystack_auth`, `lobbystack_worker` or `lobbystack_dispatcher`. Tenant queries run inside `withBusinessTransaction`, which sets the business for row-level security before your query runs, so the policies limit the query to that business's rows.
+PostgreSQL holds every durable record. Each runtime connects as one of four database roles: `callcenter_app`, `callcenter_auth`, `callcenter_worker` or `callcenter_dispatcher`. Tenant queries run inside `withBusinessTransaction`, which sets the business for row-level security before your query runs, so the policies limit the query to that business's rows.
 
 Redis runs the BullMQ job queues, rate limits and realtime updates. S3-compatible storage holds recordings and uploaded documents, and a local directory stands in for it during development. Side effects that must survive a crash go into a PostgreSQL outbox in the same transaction as the change, and the worker dispatches them.
 
@@ -44,11 +44,11 @@ Redis runs the BullMQ job queues, rate limits and realtime updates. S3-compatibl
 
 `agentCapabilities` in `packages/agent-core/src/capabilities.ts` decides which tools a conversation gets, from the business's settings and the channel. A browser call has no trusted caller number, for example, so it gets no tool that cancels an appointment. The agent's instructions and GPT-Live's instructions both read that one decision, so GPT-Live offers callers only what the agent can do.
 
-The agent starts from a business snapshot: the business's hours, closures, services, employees, rules and common answers, compiled ahead of time and cached. A call reads it once when it starts, instead of querying the database on each turn. [ADR 0004](https://github.com/lobbystack/lobbystack/blob/main/docs/adr/0004-snapshot-based-voice-personalization.md) records that decision.
+The agent starts from a business snapshot: the business's hours, closures, services, employees, rules and common answers, compiled ahead of time and cached. A call reads it once when it starts, instead of querying the database on each turn. [ADR 0004](https://github.com/melkam59/callcenter/blob/main/docs/adr/0004-snapshot-based-voice-personalization.md) records that decision.
 
 ## How a phone call runs
 
-OpenAI hosts the call audio, so LobbyStack never relays it. The admin starts the call and the worker runs it:
+OpenAI hosts the call audio, so Digital Construct Call Center never relays it. The admin starts the call and the worker runs it:
 
 ```mermaid
 sequenceDiagram
@@ -85,11 +85,11 @@ sequenceDiagram
   </Step>
 </Steps>
 
-A browser call sends its WebRTC offer to `/api/voice/live/session`. The admin creates the GPT-Live session, returns OpenAI's answer to the browser, and asks the worker to attach, as on a phone call. The [voice runtime notes](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md) cover transfers, keypad PINs, greetings and calls the agent can't take.
+A browser call sends its WebRTC offer to `/api/voice/live/session`. The admin creates the GPT-Live session, returns OpenAI's answer to the browser, and asks the worker to attach, as on a phone call. The [voice runtime notes](https://github.com/melkam59/callcenter/blob/main/docs/voice/runtime.md) cover transfers, keypad PINs, greetings and calls the agent can't take.
 
 ## Models the agent runs on
 
-Voice runs on OpenAI GPT-Live, which terminates the SIP and WebRTC connections. LobbyStack doesn't support other voice models yet. [ADR 0008](https://github.com/lobbystack/lobbystack/blob/main/docs/adr/0008-gpt-live-voice.md) explains the choice.
+Voice runs on OpenAI GPT-Live, which terminates the SIP and WebRTC connections. Digital Construct Call Center doesn't support other voice models yet. [ADR 0008](https://github.com/melkam59/callcenter/blob/main/docs/adr/0008-gpt-live-voice.md) explains the choice.
 
 The agent core runs on any OpenAI-compatible endpoint. Three sets of variables choose its models:
 
@@ -103,7 +103,7 @@ Endpoints other than OpenAI's use chat completions. The [environment variables r
 
 ## How partners fit in
 
-A partner resells LobbyStack under its own brand, and each business belongs to the host or to one partner. The admin picks the partner's brand from the hostname of each request. Partners sell packages to their businesses through their own Stripe accounts with Stripe Connect, and the host can sell partners tiers through Polar. The [partner architecture notes](https://github.com/lobbystack/lobbystack/blob/main/docs/architecture/partners.md) define the modules, and [Run white label on your own servers](/self-hosting/white-label) turns each part on.
+A partner resells Digital Construct Call Center under its own brand, and each business belongs to the host or to one partner. The admin picks the partner's brand from the hostname of each request. Partners sell packages to their businesses through their own Stripe accounts with Stripe Connect, and the host can sell partners tiers through Polar. The [partner architecture notes](https://github.com/melkam59/callcenter/blob/main/docs/architecture/partners.md) define the modules, and [Run white label on your own servers](/self-hosting/white-label) turns each part on.
 
 ## Where to change what
 

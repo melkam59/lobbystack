@@ -1,4 +1,4 @@
-import type { RuntimeLocale } from "@lobbystack/shared";
+import type { RuntimeLocale } from "@callcenter/shared";
 
 /** ISO 4217 codes start with the issuing country's code, except for shared and fund currencies (XAF, XCD) and retired ones (ANG). Those have no flag, so this returns null and the caller shows a globe. */
 export function currencyRegion(code: string): string | null {

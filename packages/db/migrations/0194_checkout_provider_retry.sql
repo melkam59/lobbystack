@@ -10,4 +10,4 @@ ALTER TABLE public.partner_checkout_requests
   ADD COLUMN IF NOT EXISTS retry_at timestamptz;
 
 -- The worker's update grant on this table names its columns.
-GRANT UPDATE (first_failed_at, retry_at) ON public.partner_checkout_requests TO lobbystack_worker;
+GRANT UPDATE (first_failed_at, retry_at) ON public.partner_checkout_requests TO callcenter_worker;

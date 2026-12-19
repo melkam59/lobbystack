@@ -1,4 +1,4 @@
-import { intlLocale, partnerTierCatalog, partnerTierSlugs, type PartnerTierSlug } from "@lobbystack/shared"
+import { intlLocale, partnerTierCatalog, partnerTierSlugs, type PartnerTierSlug } from "@callcenter/shared"
 import { Layers, LayoutGrid } from "lucide-react"
 
 import { FaqSection } from "@/marketing/components/FaqSection"

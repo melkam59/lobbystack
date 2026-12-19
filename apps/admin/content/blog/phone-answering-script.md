@@ -4,7 +4,7 @@ seoTitle: "Script for answering phone calls: 30+ free templates"
 description: "Copy a script for answering phone calls: greetings, messages, booking, prices, after-hours, urgent calls and upset callers, plus trade, clinic, salon and law versions."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/phone-answering-script-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-script"
 
 A good **script for answering phone calls** has four parts: a greeting, the business name, your name and an offer to help. "Good morning, thanks for calling [business name]. This is [your name]. How can I help you today?" The templates below start there, then cover messages, booking, prices, after-hours calls, urgent calls, transfers, upset callers, spam and wrong numbers.
 
-Swap the [brackets] for your details, read each script out loud once, and change any line that doesn't sound like you. The industry section adds wording for trades, clinics, salons and law offices. At the end, you'll turn the same scripts into plain-language rules for an AI receptionist. LobbyStack wrote this guide and sells an AI receptionist, but every script here works for a person answering your phone.
+Swap the [brackets] for your details, read each script out loud once, and change any line that doesn't sound like you. The industry section adds wording for trades, clinics, salons and law offices. At the end, you'll turn the same scripts into plain-language rules for an AI receptionist. Digital Construct wrote this guide and sells an AI receptionist, but every script here works for a person answering your phone.
 
 ## What should a phone answering script include?
 
@@ -59,7 +59,7 @@ Say the business name, then your name, then offer help: "Thanks for calling [bus
 
 > "Thanks for calling [business name]. This call may be recorded so we get your details right. How can I help?"
 
-Recording laws differ by state, province and country, and some require everyone on the call to agree. Check the rule where you and your callers are before you record. LobbyStack records every call, so add the notice to its greeting where your local law requires one.
+Recording laws differ by state, province and country, and some require everyone on the call to agree. Check the rule where you and your callers are before you record. Digital Construct records every call, so add the notice to its greeting where your local law requires one.
 
 ### Greeting for an AI receptionist
 
@@ -253,9 +253,9 @@ For intake rules, coverage hours and costs, see our guide to choosing a [law fir
 
 Split each script into three parts. The opening line becomes the greeting. Facts such as hours, prices and service area go in the knowledge base. Instructions, meaning what to ask, when to transfer and what never to say, become short rules in plain language. The AI then words its replies around those rules instead of reading lines.
 
-In LobbyStack, each part of a script has its own place:
+In Digital Construct, each part of a script has its own place:
 
-| Script part | Where it goes in LobbyStack | Example |
+| Script part | Where it goes in Digital Construct | Example |
 | --- | --- | --- |
 | Opening line | Greeting | "Thanks for calling [business name]. How can I help?" |
 | Hours, prices, service area, policies | Knowledge base: type it, upload a PDF, Word, text or Markdown file, or import your website | "The diagnostic visit is [$X] and is credited toward the repair." |
@@ -263,11 +263,11 @@ In LobbyStack, each part of a script has its own place:
 | What to ask, when to transfer, what not to say | Rules, in priority order | "If a caller reports water coming through a ceiling, treat it as urgent and transfer the call." |
 | Who takes transfers | Transfer number, one per business | Your on-call mobile |
 
-LobbyStack reads the knowledge base as reference material and doesn't take instructions from it. An "if this happens, do that" line inside an FAQ document won't change what the receptionist does, so put those lines in Rules.
+Digital Construct reads the knowledge base as reference material and doesn't take instructions from it. An "if this happens, do that" line inside an FAQ document won't change what the receptionist does, so put those lines in Rules.
 
 ### The scripts above, rewritten as rules
 
-Put the most important rule first, because LobbyStack follows your rules in the order you set.
+Put the most important rule first, because Digital Construct follows your rules in the order you set.
 
 ```text
 Urgent calls: If a caller reports no heat, a burst pipe, sewage backing up
@@ -299,19 +299,19 @@ Wrong numbers: If the caller wanted another business, say they've reached
 
 ### What changes when an AI answers
 
-With LobbyStack as the example (more on the [AI phone answering](/solutions/ai-phone-answering/) page):
+With Digital Construct as the example (more on the [AI phone answering](/solutions/ai-phone-answering/) page):
 
 - **Greeting and language.** Every call opens with your greeting. The receptionist speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian.
 - **Booking.** It books into Google Calendar, Cal.com or Calendly, the only calendars it connects to. With the caller's consent, it texts a confirmation and a reminder 24 hours before the appointment to US, Canadian and Puerto Rican numbers.
 - **Transfers.** Transfers are blind and go to your transfer number, or to an employee the caller asks for by name, so the receptionist doesn't brief whoever picks up. Answer transferred calls with your business name and ask what the call is about. If a transfer can't go through, the receptionist tells the caller and offers to take a message, and your team can get a "Live call transfer failed" alert.
-- **Messages.** You get an email alert when it takes a message, with text alerts as an option. LobbyStack saves a summary, a transcript and a recording of every call in the dashboard.
-- **Spam.** LobbyStack doesn't bill spam calls or calls under 10 seconds.
+- **Messages.** You get an email alert when it takes a message, with text alerts as an option. Digital Construct saves a summary, a transcript and a recording of every call in the dashboard.
+- **Spam.** Digital Construct doesn't bill spam calls or calls under 10 seconds.
 - **Texts.** The AI doesn't reply to text messages, so keep a person on any text line you advertise.
-- **Numbers.** LobbyStack has phone numbers in the US, Canada, Puerto Rico, the UK, Australia and New Zealand, and you can forward your existing business number to it.
+- **Numbers.** Digital Construct has phone numbers in the US, Canada, Puerto Rico, the UK, Australia and New Zealand, and you can forward your existing business number to it.
 
 ### Test the rules before callers hear them
 
-Call your receptionist and play each caller: an urgent call, a booking, a price question, an upset customer and a wrong number. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card, enough to run each scenario more than once. During the trial, transfers go only to the mobile number you verified, so check transfers to your team on a paid plan before you rely on them.
+Call your receptionist and play each caller: an urgent call, a booking, a price question, an upset customer and a wrong number. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card, enough to run each scenario more than once. During the trial, transfers go only to the mobile number you verified, so check transfers to your team on a paid plan before you rely on them.
 
 Fix the rule behind any answer you don't like. Then [forward your business number](/blog/how-to-forward-business-calls/) for every call, for overflow only or for after-hours calls. For more rule examples, see [AI receptionist workflows in plain language](/blog/ai-receptionist-workflows/).
 
@@ -339,4 +339,4 @@ Forward your business number to an answering service or AI receptionist with you
 
 ## Try your scripts on an AI receptionist
 
-Write your rules in an evening and test them the same night. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. When the calls sound right, Starter is $30 a month for 150 minutes and a business number, then $0.20 a minute, with no setup fee. [Start free](https://app.lobbystack.com/en/signup) and run your first script in the browser.
+Write your rules in an evening and test them the same night. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. When the calls sound right, Starter is $30 a month for 150 minutes and a business number, then $0.20 a minute, with no setup fee. [Start free](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and run your first script in the browser.

@@ -1,9 +1,9 @@
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { createDatabaseClient, phoneNumbers, withBusinessTransaction } from "@lobbystack/db";
-import { resolveRefusedCallForward } from "@lobbystack/domain";
-import { createTelephony } from "@lobbystack/providers/telephony/registry";
+import { createDatabaseClient, phoneNumbers, withBusinessTransaction } from "@callcenter/db";
+import { resolveRefusedCallForward } from "@callcenter/domain";
+import { createTelephony } from "@callcenter/providers/telephony/registry";
 import { and, eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -26,7 +26,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const options = optionsSchema.parse({ businessId: values["business-id"], number: values.number, apply: values.apply ?? false });
   const telephony = createTelephony(process.env);
 
-  const database = createDatabaseClient("lobbystack_worker");
+  const database = createDatabaseClient("callcenter_worker");
   try {
     const row = await withBusinessTransaction(database.db, { businessId: options.businessId, actorType: "worker" }, async (tx) =>
       (await tx.select({ id: phoneNumbers.id, providerPhoneId: phoneNumbers.providerPhoneId, carrier: phoneNumbers.carrier, carrierConnectionId: phoneNumbers.carrierConnectionId, voiceWebhookTargetUrl: phoneNumbers.voiceWebhookTargetUrl }).from(phoneNumbers).where(and(eq(phoneNumbers.businessId, options.businessId), eq(phoneNumbers.e164, options.number), eq(phoneNumbers.status, "active"))).limit(1))[0]);

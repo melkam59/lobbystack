@@ -21,7 +21,7 @@ const second = "00000000-0000-4000-8000-000000000002";
 
 function publish(subscriber: EventEmitter, businessId: string, type = "conversation.updated") {
   const event = { id: crypto.randomUUID(), type, businessId, entityId: crypto.randomUUID(), occurredAt: new Date().toISOString(), payload: {}, trace: {} };
-  subscriber.emit("message", `lobbystack:realtime:${businessId}`, JSON.stringify(event));
+  subscriber.emit("message", `callcenter:realtime:${businessId}`, JSON.stringify(event));
   return event;
 }
 
@@ -37,7 +37,7 @@ async function loadHub() {
 beforeEach(() => {
   mocks.subscribers.length = 0;
   vi.stubEnv("REDIS_URL", "redis://fixture");
-  vi.stubEnv("REDIS_PREFIX", "lobbystack");
+  vi.stubEnv("REDIS_PREFIX", "callcenter");
 });
 
 afterEach(() => {
@@ -54,14 +54,14 @@ describe("shared realtime subscriber for website chats", () => {
 
     expect(mocks.subscribers).toHaveLength(1);
     const subscriber = mocks.subscribers[0]!;
-    expect(subscriber.subscribe.mock.calls).toEqual([[`lobbystack:realtime:${first}`], [`lobbystack:realtime:${second}`]]);
+    expect(subscriber.subscribe.mock.calls).toEqual([[`callcenter:realtime:${first}`], [`callcenter:realtime:${second}`]]);
 
     const event = publish(subscriber, first);
     expect(a.event).toHaveBeenCalledWith(expect.objectContaining({ id: event.id }));
     expect(b.event).toHaveBeenCalledWith(expect.objectContaining({ id: event.id }));
     expect(other.event).not.toHaveBeenCalled();
     // A message whose body names another business is dropped.
-    subscriber.emit("message", `lobbystack:realtime:${first}`, JSON.stringify({ ...event, id: crypto.randomUUID(), businessId: second }));
+    subscriber.emit("message", `callcenter:realtime:${first}`, JSON.stringify({ ...event, id: crypto.randomUUID(), businessId: second }));
     expect(a.event).toHaveBeenCalledTimes(1);
   });
 
@@ -80,7 +80,7 @@ describe("shared realtime subscriber for website chats", () => {
 
     stopB();
     stopB();
-    expect(subscriber.unsubscribe.mock.calls).toEqual([[`lobbystack:realtime:${first}`]]);
+    expect(subscriber.unsubscribe.mock.calls).toEqual([[`callcenter:realtime:${first}`]]);
   });
 
   it("resets every chat when Redis drops, and the next chat connects afresh", async () => {

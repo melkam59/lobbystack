@@ -6,7 +6,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 const testUrl = process.env.REDIS_TEST_URL;
 const businessId = randomUUID();
 const otherBusinessId = randomUUID();
-const prefix = `lobbystack:voice-presence-test:${randomUUID()}`;
+const prefix = `callcenter:voice-presence-test:${randomUUID()}`;
 let inspector: Redis;
 let subscriber: Redis;
 

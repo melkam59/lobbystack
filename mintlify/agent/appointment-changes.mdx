@@ -5,13 +5,13 @@ sidebarTitle: "Appointment changes"
 contentType: "How-to"
 ---
 
-When callers need to cancel or move an appointment, LobbyStack can handle the request during the call.
+When callers need to cancel or move an appointment, Digital Construct Call Center can handle the request during the call.
 
 Instead of waiting for your team to read a message, check the calendar, and reply manually, the AI agent can identify the appointment, confirm the request, and update the booking for you.
 
 ## What the AI can handle
 
-LobbyStack can help customers:
+Digital Construct Call Center can help customers:
 
 - Find their upcoming appointment.
 - Cancel an appointment they no longer need.
@@ -23,7 +23,7 @@ This is designed for everyday appointment changes that usually take your team aw
 
 ## Built-in confirmation before changes
 
-Appointment changes are not made from a casual request alone. LobbyStack asks for enough detail to make sure the customer is changing the right appointment.
+Appointment changes are not made from a casual request alone. Digital Construct Call Center asks for enough detail to make sure the customer is changing the right appointment.
 
 By default, the agent uses:
 
@@ -35,7 +35,7 @@ By default, the agent uses:
 If the agent cannot confirm the appointment confidently, it will not make the change automatically. It can hand the conversation to your team instead.
 
 <Note>
-  LobbyStack helps you apply consistent confirmation steps, but it does not replace your own legal or privacy review. Configure the level of verification that fits your business, region, and appointment type.
+  Digital Construct Call Center helps you apply consistent confirmation steps, but it does not replace your own legal or privacy review. Configure the level of verification that fits your business, region, and appointment type.
 </Note>
 
 ## Choose how callers are verified
@@ -62,30 +62,30 @@ With **Keypad PIN** selected, the agent asks the caller to type their PIN on the
     On the **Details** tab, under **Keypad PIN**, select **Set PIN**. Type 4 to 8 digits, or select **Generate**, then save.
   </Step>
   <Step title="Give the PIN to the customer">
-    LobbyStack stores the PIN securely and can't show it again. If the customer forgets it, set a new one.
+    Digital Construct Call Center stores the PIN securely and can't show it again. If the customer forgets it, set a new one.
   </Step>
 </Steps>
 
-To give PINs to many customers at once, use the [command line](/api/cli) or the [API](/api/overview). `lobbystack contacts generate-pins --all` makes up a PIN for every contact that has a phone number and no PIN, and shows each PIN this one time. `lobbystack contacts set-pins` sets PINs you choose. In the API, these are `POST /contacts/passcodes/generate` and `POST /contacts/passcodes`.
+To give PINs to many customers at once, use the [command line](/api/cli) or the [API](/api/overview). `callcenter contacts generate-pins --all` makes up a PIN for every contact that has a phone number and no PIN, and shows each PIN this one time. `callcenter contacts set-pins` sets PINs you choose. In the API, these are `POST /contacts/passcodes/generate` and `POST /contacts/passcodes`.
 
 A caller can try their PIN 3 times on each change. After 5 wrong PINs in a row, even across calls, the PIN is locked and the contact shows it as locked. Setting a new PIN unlocks it.
 
 Callers without a PIN, or with a locked one, can't change appointments by phone. The agent passes their cancellation or reschedule request to your team instead. Each request appears under **Action required** on **Home**, and clicking it opens the call in the **Inbox**. On the call's **Details** tab, click **Approve cancellation** to cancel the appointment, or **Approve reschedule** to move it to the time the caller asked for. Click **Other time** to pick a different time. If that time is no longer free, the appointment stays as it is and the request stays open.
 
 <Warning>
-  On a self-hosted LobbyStack, PINs are checked with the server's `OTP_HASH_SECRET` (or `ENCRYPTION_KEY` when it isn't set). If that secret changes, every saved PIN stops working and has to be set again.
+  On a self-hosted Digital Construct Call Center, PINs are checked with the server's `OTP_HASH_SECRET` (or `ENCRYPTION_KEY` when it isn't set). If that secret changes, every saved PIN stops working and has to be set again.
 </Warning>
 
 ## Automatic calendar updates
 
-When a change is approved, LobbyStack updates the appointment record and syncs the change to your connected calendar.
+When a change is approved, Digital Construct Call Center updates the appointment record and syncs the change to your connected calendar.
 
 For cancellations, the appointment is marked as canceled and the calendar event is updated or removed according to the calendar connection.
 
-For rescheduling, LobbyStack checks availability before offering a new time. If the time is available, the appointment is moved and the calendar sync is refreshed.
+For rescheduling, Digital Construct Call Center checks availability before offering a new time. If the time is available, the appointment is moved and the calendar sync is refreshed.
 
 <Tip>
-  Connect Google Calendar before relying on automatic rescheduling. This lets LobbyStack avoid offering times that are already busy.
+  Connect Google Calendar before relying on automatic rescheduling. This lets Digital Construct Call Center avoid offering times that are already busy.
 </Tip>
 
 ## Turn appointment changes on or off
@@ -115,7 +115,7 @@ You control whether the agent can cancel or reschedule, and how it verifies call
 For the best customer experience:
 
 - Add clear service entries so customers can describe what they booked.
-- Connect Google Calendar so LobbyStack can check availability and sync changes.
+- Connect Google Calendar so Digital Construct Call Center can check availability and sync changes.
 - Keep your transfer number up to date for cases that need human review.
 - Use a texted one-time code or a keypad PIN for sensitive or high-value appointments.
 
@@ -124,6 +124,6 @@ For the best customer experience:
     Add appointment types and service details that help customers identify their booking.
   </Card>
   <Card title="Connect Google Calendar" icon="calendar" href="/integrations/google-calendar">
-    Let LobbyStack check availability and sync booking changes automatically.
+    Let Digital Construct Call Center check availability and sync booking changes automatically.
   </Card>
 </CardGroup>

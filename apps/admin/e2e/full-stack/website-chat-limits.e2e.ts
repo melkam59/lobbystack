@@ -3,8 +3,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
 
-import { billingUsageEvents, conversations, defaultAgentIdOf, messages, productEvents, unitEconomicsEvents, widgetKeys } from "@lobbystack/db";
-import { refreshBusinessSnapshot } from "@lobbystack/domain";
+import { billingUsageEvents, conversations, defaultAgentIdOf, messages, productEvents, unitEconomicsEvents, widgetKeys } from "@callcenter/db";
+import { refreshBusinessSnapshot } from "@callcenter/domain";
 
 import navCopy from "../../public/locales/en/nav.json" with { type: "json" };
 import widget from "../../public/locales/en/widget.json" with { type: "json" };

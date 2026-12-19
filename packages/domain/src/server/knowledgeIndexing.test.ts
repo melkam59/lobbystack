@@ -5,8 +5,8 @@ const mocks = vi.hoisted(() => ({
   plan: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
   enqueueOutbox: vi.fn(),
 }));
@@ -15,7 +15,7 @@ vi.mock("./businessHours", async (original) => ({ ...(await original<typeof impo
 vi.mock("./contentRetentionPolicy", async (original) => ({ ...(await original<typeof import("./contentRetentionPolicy")>()), resolveBusinessBillingPlan: mocks.plan }));
 vi.mock("./productEvents", () => ({ recordProductEvent: vi.fn(), recordProductEventBestEffort: vi.fn() }));
 
-import { businesses, knowledgeChunks, knowledgeDocuments, storageObjects } from "@lobbystack/db";
+import { businesses, knowledgeChunks, knowledgeDocuments, storageObjects } from "@callcenter/db";
 import { checkKnowledgeStorageLimit, createKnowledgeDocument, deleteKnowledgeDocument, indexCrawledWebsitePage, indexDocumentText } from "./knowledge";
 
 type Query = { kind: "select" | "insert" | "update" | "delete"; table?: unknown; values?: Record<string, unknown>; set?: Record<string, unknown>; lock?: string };

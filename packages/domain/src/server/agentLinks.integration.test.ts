@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql, type SQL } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
-import { agents, backfillAgentLinks, businesses, businessMemberships, createDatabaseClient, rlsContextStatement, users, type DatabaseTransaction, type RlsContext } from "@lobbystack/db";
+import { agents, backfillAgentLinks, businesses, businessMemberships, createDatabaseClient, rlsContextStatement, users, type DatabaseTransaction, type RlsContext } from "@callcenter/db";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
-type Role = "lobbystack_app" | "lobbystack_worker" | "lobbystack_dispatcher" | "lobbystack_auth" | "lobbystack_readonly";
+type Role = "callcenter_app" | "callcenter_worker" | "callcenter_dispatcher" | "callcenter_auth" | "callcenter_readonly";
 
 /** Runs in a transaction that ends before it returns, so a deferred foreign key fails here. */
 async function as<T>(role: Role, context: RlsContext, run: (tx: DatabaseTransaction) => Promise<T>): Promise<T> {
@@ -107,69 +107,69 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
   const worker = (): RlsContext => ({ businessId, actorType: "worker" });
 
   describe.each(links)("$table", ({ table, filled, insert }) => {
-    it.runIf(!filled).each(["lobbystack_app", "lobbystack_worker"] as const)("refuses a row with no agent as %s", async (role) => {
-      expect(await failure(() => as(role, role === "lobbystack_app" ? operator() : worker(), async (tx) => await tx.execute(insert(businessId))))).toBe(NOT_NULL_VIOLATION);
+    it.runIf(!filled).each(["callcenter_app", "callcenter_worker"] as const)("refuses a row with no agent as %s", async (role) => {
+      expect(await failure(() => as(role, role === "callcenter_app" ? operator() : worker(), async (tx) => await tx.execute(insert(businessId))))).toBe(NOT_NULL_VIOLATION);
     });
 
     it.runIf(filled).each([
-      { role: "lobbystack_app" as const, context: operator },
-      { role: "lobbystack_app" as const, context: (): RlsContext => ({ businessId, actorType: "system" }) },
-      { role: "lobbystack_worker" as const, context: worker },
+      { role: "callcenter_app" as const, context: operator },
+      { role: "callcenter_app" as const, context: (): RlsContext => ({ businessId, actorType: "system" }) },
+      { role: "callcenter_worker" as const, context: worker },
     ])("gets the default agent from the trigger as $role", async ({ role, context }) => {
       const [row] = (await as(role, context(), async (tx) => await tx.execute<Row>(insert(businessId)))).rows;
       expect(row?.agent_id).toBe(agentId);
     });
 
-    it.each(["lobbystack_dispatcher", "lobbystack_auth", "lobbystack_readonly"] as const)("stays closed to %s, which has no write grant", async (role) => {
+    it.each(["callcenter_dispatcher", "callcenter_auth", "callcenter_readonly"] as const)("stays closed to %s, which has no write grant", async (role) => {
       expect(await failure(() => as(role, { businessId, actorType: "dispatcher" }, async (tx) => await tx.execute(insert(businessId))))).toBe(INSUFFICIENT_PRIVILEGE);
     });
 
     it("keeps an agent the insert names", async () => {
-      const [row] = (await as("lobbystack_worker", worker(), async (tx) => await tx.execute<Row>(insert(businessId, agentId)))).rows;
+      const [row] = (await as("callcenter_worker", worker(), async (tx) => await tx.execute<Row>(insert(businessId, agentId)))).rows;
       expect(row?.agent_id).toBe(agentId);
     });
 
     it("rejects another business's agent on insert, for each role and for the owner", async () => {
-      expect(await failure(() => as("lobbystack_app", operator(), async (tx) => await tx.execute(insert(businessId, otherAgentId))))).toBe(FOREIGN_KEY_VIOLATION);
-      expect(await failure(() => as("lobbystack_worker", worker(), async (tx) => await tx.execute(insert(businessId, otherAgentId))))).toBe(FOREIGN_KEY_VIOLATION);
+      expect(await failure(() => as("callcenter_app", operator(), async (tx) => await tx.execute(insert(businessId, otherAgentId))))).toBe(FOREIGN_KEY_VIOLATION);
+      expect(await failure(() => as("callcenter_worker", worker(), async (tx) => await tx.execute(insert(businessId, otherAgentId))))).toBe(FOREIGN_KEY_VIOLATION);
       expect(await failure(() => client!.db.execute(insert(businessId, otherAgentId)))).toBe(FOREIGN_KEY_VIOLATION);
     });
 
     it("rejects another business's agent on update", async () => {
       const [row] = (await client!.db.execute<Row>(insert(businessId, agentId))).rows;
       const target = sql.identifier(table);
-      expect(await failure(() => as("lobbystack_app", operator(), async (tx) => await tx.execute(sql`update public.${target} set agent_id = ${otherAgentId}::uuid where id = ${row!.id}::uuid`)))).toBe(FOREIGN_KEY_VIOLATION);
+      expect(await failure(() => as("callcenter_app", operator(), async (tx) => await tx.execute(sql`update public.${target} set agent_id = ${otherAgentId}::uuid where id = ${row!.id}::uuid`)))).toBe(FOREIGN_KEY_VIOLATION);
       expect(await agentIdOf(table, row!.id)).toBe(agentId);
     });
 
     it.runIf(filled)("fills a row set back to null, so the check can't fail a write old code never meant", async () => {
       const [row] = (await client!.db.execute<Row>(insert(businessId))).rows;
-      await as("lobbystack_worker", worker(), async (tx) => await tx.execute(sql`update public.${sql.identifier(table)} set agent_id = null where id = ${row!.id}::uuid`));
+      await as("callcenter_worker", worker(), async (tx) => await tx.execute(sql`update public.${sql.identifier(table)} set agent_id = null where id = ${row!.id}::uuid`));
       expect(await agentIdOf(table, row!.id)).toBe(agentId);
     });
 
     it.runIf(filled)("gives a business with no agent the default agent it would have got", async () => {
-      const [row] = (await as("lobbystack_worker", { businessId: bareBusinessId, actorType: "worker" }, async (tx) => await tx.execute<Row>(insert(bareBusinessId)))).rows;
+      const [row] = (await as("callcenter_worker", { businessId: bareBusinessId, actorType: "worker" }, async (tx) => await tx.execute<Row>(insert(bareBusinessId)))).rows;
       const [agent] = await client!.db.select({ id: agents.id, name: agents.name, isDefault: agents.isDefault, greeting: agents.greeting, transferMode: agents.transferMode }).from(agents).where(eq(agents.businessId, bareBusinessId));
       expect(row?.agent_id).toBe(agent?.id);
       expect(agent).toMatchObject({ name: "Agente predeterminado", isDefault: true, greeting: "Gracias por llamar a Clínica Sol. ¿En qué puedo ayudarle hoy?", transferMode: "on_request" });
     });
 
     it("creates nothing in a business the row's policy refuses", async () => {
-      expect(await failure(() => as("lobbystack_app", operator(), async (tx) => await tx.execute(insert(bareBusinessId))))).toBe(INSUFFICIENT_PRIVILEGE);
+      expect(await failure(() => as("callcenter_app", operator(), async (tx) => await tx.execute(insert(bareBusinessId))))).toBe(INSUFFICIENT_PRIVILEGE);
       expect(await client!.db.select({ id: agents.id }).from(agents).where(eq(agents.businessId, bareBusinessId))).toEqual([]);
     });
   });
 
   it("shows the read-only role a channel's agent but still no Instagram token", async () => {
     const context: RlsContext = { businessId, actorType: "system" };
-    expect(await failure(() => as("lobbystack_readonly", context, async (tx) => await tx.execute(sql`select agent_id from public.instagram_accounts`)))).toBeNull();
-    expect(await failure(() => as("lobbystack_readonly", context, async (tx) => await tx.execute(sql`select encrypted_access_token from public.instagram_accounts`)))).toBe(INSUFFICIENT_PRIVILEGE);
+    expect(await failure(() => as("callcenter_readonly", context, async (tx) => await tx.execute(sql`select agent_id from public.instagram_accounts`)))).toBeNull();
+    expect(await failure(() => as("callcenter_readonly", context, async (tx) => await tx.execute(sql`select encrypted_access_token from public.instagram_accounts`)))).toBe(INSUFFICIENT_PRIVILEGE);
   });
 
   it("doesn't let a runtime role call the function that creates agents", async () => {
-    expect(await failure(() => as("lobbystack_worker", worker(), async (tx) => await tx.execute(sql`select app.default_agent_id(${otherBusinessId}::uuid)`)))).toBe(INSUFFICIENT_PRIVILEGE);
-    expect(await failure(() => as("lobbystack_app", operator(), async (tx) => await tx.execute(sql`select app.default_agent_id(${otherBusinessId}::uuid)`)))).toBe(INSUFFICIENT_PRIVILEGE);
+    expect(await failure(() => as("callcenter_worker", worker(), async (tx) => await tx.execute(sql`select app.default_agent_id(${otherBusinessId}::uuid)`)))).toBe(INSUFFICIENT_PRIVILEGE);
+    expect(await failure(() => as("callcenter_app", operator(), async (tx) => await tx.execute(sql`select app.default_agent_id(${otherBusinessId}::uuid)`)))).toBe(INSUFFICIENT_PRIVILEGE);
   });
 
   describe("old rows", () => {
@@ -223,7 +223,7 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
     it("fills an old row when old code updates it, which the check would otherwise refuse", async () => {
       const callId = await oldRow("calls", businessId);
       const conversationId = await oldRow("conversations", businessId);
-      await as("lobbystack_worker", worker(), async (tx) => {
+      await as("callcenter_worker", worker(), async (tx) => {
         await tx.execute(sql`update public.calls set status = 'completed' where id = ${callId}::uuid`);
         await tx.execute(sql`update public.conversations set status = 'closed' where id = ${conversationId}::uuid`);
       });
@@ -239,13 +239,13 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
     const setStatus = async (table: string, id: string, status: string) => await client!.db.execute(sql`update public.${sql.identifier(table)} set status = ${status} where id = ${id}::uuid`);
 
     it("refuses the default agent, for each runtime role", async () => {
-      expect(await constraintOf(() => archive("lobbystack_app", operator()))).toBe("agents_default_not_archived");
-      expect(await constraintOf(() => archive("lobbystack_worker", worker()))).toBe("agents_default_not_archived");
+      expect(await constraintOf(() => archive("callcenter_app", operator()))).toBe("agents_default_not_archived");
+      expect(await constraintOf(() => archive("callcenter_worker", worker()))).toBe("agents_default_not_archived");
     });
 
     it("refuses an archived agent as the default", async () => {
       await makeNotDefault();
-      await archive("lobbystack_app", operator());
+      await archive("callcenter_app", operator());
       expect(await constraintOf(() => client!.db.update(agents).set({ isDefault: true }).where(eq(agents.id, agentId)))).toBe("agents_default_not_archived");
     });
 
@@ -253,7 +253,7 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
       const [call] = (await client!.db.execute<Row>(link("calls").insert(businessId, agentId))).rows;
       const [rule] = (await client!.db.execute<Row>(link("agent_rules").insert(businessId, agentId))).rows;
       await makeNotDefault();
-      await archive("lobbystack_app", operator());
+      await archive("callcenter_app", operator());
       expect(await agentIdOf("calls", call!.id)).toBe(agentId);
       expect(await agentIdOf("agent_rules", rule!.id)).toBe(agentId);
     });
@@ -267,20 +267,20 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
         const [row] = (await client!.db.execute<Row>(link(table).insert(businessId, agentId))).rows;
         await setStatus(table, row!.id, status);
         await makeNotDefault();
-        expect(await constraintOf(() => archive("lobbystack_app", operator()))).toBe("agents_archived_without_channels");
-        expect(await failure(() => archive("lobbystack_worker", worker()))).toBe(CHECK_VIOLATION);
+        expect(await constraintOf(() => archive("callcenter_app", operator()))).toBe("agents_archived_without_channels");
+        expect(await failure(() => archive("callcenter_worker", worker()))).toBe(CHECK_VIOLATION);
       });
 
       it.each(ended)("archives an agent whose channel is %s", async (status) => {
         const [row] = (await client!.db.execute<Row>(link(table).insert(businessId, agentId))).rows;
         await setStatus(table, row!.id, status);
         await makeNotDefault();
-        await archive("lobbystack_app", operator());
+        await archive("callcenter_app", operator());
       });
 
       it("refuses a new channel on an archived agent", async () => {
         await makeNotDefault();
-        await archive("lobbystack_app", operator());
+        await archive("callcenter_app", operator());
         expect(await constraintOf(() => client!.db.execute(link(table).insert(businessId, agentId)))).toBe("agents_archived_without_channels");
       });
 
@@ -297,7 +297,7 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
         const [row] = (await client!.db.execute<Row>(link(table).insert(businessId, agentId))).rows;
         await setStatus(table, row!.id, status);
         await makeNotDefault();
-        await archive("lobbystack_app", operator());
+        await archive("callcenter_app", operator());
         expect(await constraintOf(() => setStatus(table, row!.id, live[0]!))).toBe("agents_archived_without_channels");
       });
     });
@@ -314,7 +314,7 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
         await committing;
       });
       await isInserted;
-      const archiving = constraintOf(() => archive("lobbystack_app", operator()));
+      const archiving = constraintOf(() => archive("callcenter_app", operator()));
       await new Promise((resolve) => setTimeout(resolve, 100));
       commit();
       await channel;
@@ -358,7 +358,7 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
 
     it("deletes a business as the worker, the way the deletion job does", async () => {
       await fill(businessId);
-      await as("lobbystack_worker", worker(), async (tx) => await tx.delete(businesses).where(eq(businesses.id, businessId)));
+      await as("callcenter_worker", worker(), async (tx) => await tx.delete(businesses).where(eq(businesses.id, businessId)));
       expect(await client!.db.select({ id: businesses.id }).from(businesses).where(eq(businesses.id, businessId))).toEqual([]);
     });
 
@@ -388,7 +388,7 @@ describe.skipIf(!client)("links from channels and history to agents", () => {
 
     it("refuses to delete an agent that has history, so it must be archived", async () => {
       await client!.db.execute(link("calls").insert(businessId, agentId));
-      expect(await failure(() => as("lobbystack_app", operator(), async (tx) => await tx.delete(agents).where(eq(agents.id, agentId))))).toBe(FOREIGN_KEY_VIOLATION);
+      expect(await failure(() => as("callcenter_app", operator(), async (tx) => await tx.delete(agents).where(eq(agents.id, agentId))))).toBe(FOREIGN_KEY_VIOLATION);
       expect(await failure(() => client!.db.delete(agents).where(eq(agents.id, agentId)))).toBe(FOREIGN_KEY_VIOLATION);
     });
   });

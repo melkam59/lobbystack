@@ -1,4 +1,4 @@
--- A partner's templates: a business's setup saved in the lobbystack onboard
+-- A partner's templates: a business's setup saved in the callcenter onboard
 -- file format, which the partner starts new businesses from. A template keeps
 -- its own copy of each document it lists, so it outlives the business it was
 -- saved from. Anyone on the partner's team reads the partner's templates, and
@@ -64,5 +64,5 @@ CREATE POLICY business_template_files_admin_delete ON public.business_template_f
   USING (app.current_actor_type() IN ('operator', 'system') AND app.partner_role(partner_id) IN ('owner', 'admin'));
 
 -- A template doesn't change once saved: a new setup is a new template.
-GRANT SELECT, INSERT, DELETE ON public.business_templates, public.business_template_files TO lobbystack_app;
-GRANT SELECT ON public.business_templates, public.business_template_files TO lobbystack_readonly;
+GRANT SELECT, INSERT, DELETE ON public.business_templates, public.business_template_files TO callcenter_app;
+GRANT SELECT ON public.business_templates, public.business_template_files TO callcenter_readonly;

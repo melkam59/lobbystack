@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 const domain = vi.hoisted(() => ({ resendWebhookDelivery: vi.fn(), revokeApiKey: vi.fn(), listWebhookDeliveries: vi.fn() }));
 
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => domain);
+vi.mock("@callcenter/domain", () => domain);
 
 describe("dashboard API key and webhook routes", () => {
   it.each([

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { openPartnerBusiness } from "@lobbystack/domain";
+import { openPartnerBusiness } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { loadPartnerBrand } from "@/lib/branding";
 import { partnerRoute } from "@/lib/partner-request";

@@ -1,11 +1,11 @@
 ---
 title: "Agregue una capacidad al agente"
-description: "Dé al agente de LobbyStack una herramienta nueva para llamadas, el chat del sitio web, Instagram y los mensajes de texto: escriba la función del dominio, registre la herramienta, decida qué conversaciones la reciben y pruebe cada parte."
+description: "Dé al agente de Digital Construct Call Center una herramienta nueva para llamadas, el chat del sitio web, Instagram y los mensajes de texto: escriba la función del dominio, registre la herramienta, decida qué conversaciones la reciben y pruebe cada parte."
 sidebarTitle: "Agregar una capacidad"
 contentType: "How-to"
 ---
 
-Esta guía agrega una herramienta al agente en su bifurcación de LobbyStack. Usted escribe la operación de negocio en `packages/domain`, la envuelve en una herramienta en `packages/agent-core` y decide qué conversaciones la reciben. Las llamadas telefónicas, las llamadas en el navegador, el chat del sitio web, Instagram y las respuestas a mensajes de texto ejecutan el mismo agente, así que la herramienta funciona en cada uno en cuanto la agrega. [Entienda cómo está construido LobbyStack](/es/build/architecture) explica dónde se ejecuta el agente.
+Esta guía agrega una herramienta al agente en su bifurcación de Digital Construct Call Center. Usted escribe la operación de negocio en `packages/domain`, la envuelve en una herramienta en `packages/agent-core` y decide qué conversaciones la reciben. Las llamadas telefónicas, las llamadas en el navegador, el chat del sitio web, Instagram y las respuestas a mensajes de texto ejecutan el mismo agente, así que la herramienta funciona en cada uno en cuanto la agrega. [Entienda cómo está construido Digital Construct Call Center](/es/build/architecture) explica dónde se ejecuta el agente.
 
 La herramienta de ejemplo, `checkServiceArea`, le dice a quien llama si el negocio atiende su código postal. Cámbiela por su propia operación mientras sigue los pasos.
 
@@ -13,8 +13,8 @@ La herramienta de ejemplo, `checkServiceArea`, le dice a quien llama si el negoc
 
 Necesita:
 
-- un clon de su bifurcación, con `pnpm install` ejecutado y la pila funcionando en local, como describe el [README del repositorio](https://github.com/lobbystack/lobbystack#contributing)
-- los datos que lee la herramienta. Esta guía supone una tabla `serviceAreas` con las columnas `businessId` y `postalPrefix`. Una tabla nueva necesita una migración escrita a mano que active la seguridad a nivel de fila; la sección de base de datos de [`AGENTS.md`](https://github.com/lobbystack/lobbystack/blob/main/AGENTS.md#database) enumera cada paso.
+- un clon de su bifurcación, con `pnpm install` ejecutado y la pila funcionando en local, como describe el [README del repositorio](https://github.com/melkam59/callcenter#contributing)
+- los datos que lee la herramienta. Esta guía supone una tabla `serviceAreas` con las columnas `businessId` y `postalPrefix`. Una tabla nueva necesita una migración escrita a mano que active la seguridad a nivel de fila; la sección de base de datos de [`AGENTS.md`](https://github.com/melkam59/callcenter/blob/main/AGENTS.md#database) enumera cada paso.
 
 Si la instantánea ya contiene el dato que necesita, como el horario o los empleados, léalo de `snapshot` en `createAgentTools` y omita la función del dominio. Una llamada lee la instantánea una sola vez, así que una herramienta que la usa responde más rápido.
 
@@ -24,7 +24,7 @@ Las operaciones de negocio viven en `packages/domain`, donde el admin, el worker
 
 ```typescript packages/domain/src/server/serviceAreas.ts
 import { eq } from "drizzle-orm";
-import { serviceAreas, withBusinessTransaction } from "@lobbystack/db";
+import { serviceAreas, withBusinessTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 
@@ -71,7 +71,7 @@ Las llamadas telefónicas y en el navegador también necesitan que GPT-Live sepa
 
 ## Defina la herramienta
 
-Las herramientas viven en `createAgentTools` en `packages/agent-core/src/tools.ts`. Cada una tiene una descripción que lee el modelo, un esquema de entrada de Zod y una función `execute`. Agregue la suya como la última herramienta, antes de `return tools;`, detrás de la comprobación `offered`, e importe `servesPostalCode` desde `@lobbystack/domain` al principio del archivo:
+Las herramientas viven en `createAgentTools` en `packages/agent-core/src/tools.ts`. Cada una tiene una descripción que lee el modelo, un esquema de entrada de Zod y una función `execute`. Agregue la suya como la última herramienta, antes de `return tools;`, detrás de la comprobación `offered`, e importe `servesPostalCode` desde `@callcenter/domain` al principio del archivo:
 
 ```typescript packages/agent-core/src/tools.ts
 if (offered("checkServiceArea")) {
@@ -97,7 +97,7 @@ Escriba cada resultado como hechos y el siguiente paso, como las herramientas ex
 
 El repositorio usa Vitest, con cada archivo de prueba junto a su código. Pruebe la herramienta, la decisión sobre las capacidades y la función del dominio.
 
-Empiece por la herramienta. `packages/agent-core/src/tools.test.ts` simula `@lobbystack/domain` al principio del archivo, así que agregue su función a esa simulación:
+Empiece por la herramienta. `packages/agent-core/src/tools.test.ts` simula `@callcenter/domain` al principio del archivo, así que agregue su función a esa simulación:
 
 ```typescript packages/agent-core/src/tools.test.ts
 servesPostalCode: vi.fn(async () => ({ configured: false })),
@@ -118,13 +118,13 @@ La prueba existente `creates exactly the tools capabilities.ts offers`, en el mi
 
 `capabilities.test.ts` enumera las herramientas exactas que reciben algunas conversaciones, como el chat predeterminado del sitio web, un chat de prueba y una demo para prospectos. Agregue su herramienta a cada lista a la que ahora pertenece, o restrinja su entrada en `offered` si no corresponde. Luego agregue una prueba para las conversaciones que no deben recibirla, si las hay.
 
-Pruebe la función del dominio contra PostgreSQL en `serviceAreas.integration.test.ts`. Copie la preparación de una prueba de integración existente, como `packages/domain/src/server/appointmentRequests.integration.test.ts`: crea un negocio dentro de una transacción, llama a la función con `{ db: tx as unknown as Database }` y revierte la transacción. Las pruebas de integración se omiten salvo que `LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL` apunte a una base de datos de prueba dedicada. Contra esa base, `pnpm db:check` y `pnpm db:verify-rls` comprueban su migración y su política de seguridad a nivel de fila.
+Pruebe la función del dominio contra PostgreSQL en `serviceAreas.integration.test.ts`. Copie la preparación de una prueba de integración existente, como `packages/domain/src/server/appointmentRequests.integration.test.ts`: crea un negocio dentro de una transacción, llama a la función con `{ db: tx as unknown as Database }` y revierte la transacción. Las pruebas de integración se omiten salvo que `CALLCENTER_RELIABILITY_TEST_DATABASE_URL` apunte a una base de datos de prueba dedicada. Contra esa base, `pnpm db:check` y `pnpm db:verify-rls` comprueban su migración y su política de seguridad a nivel de fila.
 
 Ejecute las pruebas de ambos paquetes:
 
 ```bash
-pnpm --filter @lobbystack/agent-core exec vitest run src/tools.test.ts src/capabilities.test.ts
-pnpm --filter @lobbystack/domain exec vitest run src/server/serviceAreas
+pnpm --filter @callcenter/agent-core exec vitest run src/tools.test.ts src/capabilities.test.ts
+pnpm --filter @callcenter/domain exec vitest run src/server/serviceAreas
 ```
 
 ## Compruebe la herramienta en una llamada
@@ -135,7 +135,7 @@ Cambiar la lista `live` cambia las instrucciones de GPT-Live, así que ejecute l
 OPENAI_API_KEY=your_openai_api_key pnpm voice:eval
 ```
 
-La evaluación comprueba cómo transcurren y terminan las llamadas, y sus herramientas no llegan a ninguna base de datos. Para oír la respuesta de su herramienta, inicie una llamada de prueba en el navegador desde el panel y pregunte "¿Atienden el código H2X 1Y4?". El worker registra cada respuesta como `live.delegation`, con las herramientas que llamó en `tools`. Las [notas sobre pruebas de voz](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/testing.md) cubren cada escenario y `pnpm voice:call`, que hace llamadas telefónicas reales.
+La evaluación comprueba cómo transcurren y terminan las llamadas, y sus herramientas no llegan a ninguna base de datos. Para oír la respuesta de su herramienta, inicie una llamada de prueba en el navegador desde el panel y pregunte "¿Atienden el código H2X 1Y4?". El worker registra cada respuesta como `live.delegation`, con las herramientas que llamó en `tools`. Las [notas sobre pruebas de voz](https://github.com/melkam59/callcenter/blob/main/docs/voice/testing.md) cubren cada escenario y `pnpm voice:call`, que hace llamadas telefónicas reales.
 
 En una llamada, el agente da un segundo paso de modelo para formular el resultado de una herramienta. Para un resultado que GPT-Live puede decir tal cual, agregue un formateador a `FORMATTERS` en `packages/agent-core/src/live/directAnswer.ts`, y el agente se salta ese paso.
 

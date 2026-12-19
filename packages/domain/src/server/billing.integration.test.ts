@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, billingCheckoutRequests, businessNotifications, createDatabaseClient, outboxMessages, providerEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { billingAccounts, billingCheckoutRequests, businessNotifications, createDatabaseClient, outboxMessages, providerEvents, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 import { createBusiness } from "./tenancy";
 import { claimBillingCheckoutRequest, createBillingCheckoutRequest, deferBillingCheckoutRequest, markBillingCheckoutFailed, openBillingCheckoutNow, type BillingCheckoutProviderRequest, reconcileBillingProviderEvent, scheduledSubscriptionEndInTransaction } from "./billing";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -33,11 +33,11 @@ async function workspace(tx: DatabaseTransaction) {
   const userId = randomUUID();
   const email = `${randomUUID()}@example.invalid`;
   await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
   await tx.execute(sql`reset role`);
   const checkout = async (target: "starter" | "pro", billingInterval: "monthly" | "annual" = "monthly") => {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     try {
       return await createBillingCheckoutRequest({ db: tx as unknown as Database }, { userId, businessId, target, billingInterval });
     } finally {
@@ -46,7 +46,7 @@ async function workspace(tx: DatabaseTransaction) {
   };
   // The billing page reads the end date as the operator, through RLS.
   const scheduledEnd = async () => {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     try {
       return await withBusinessTransaction(tx as unknown as Database, { userId, businessId, actorType: "operator" }, async (inner) => await scheduledSubscriptionEndInTransaction(inner, businessId));
     } finally {
@@ -55,7 +55,7 @@ async function workspace(tx: DatabaseTransaction) {
   };
   // The checkout request opens the checkout as the operator, through RLS.
   const openNow = async (requestId: string, createCheckout: (request: BillingCheckoutProviderRequest) => Promise<{ checkoutId: string; checkoutUrl: string }>) => {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     try {
       return await openBillingCheckoutNow({ db: tx as unknown as Database }, { userId, businessId, requestId, appUrl: "https://app.example.invalid/" }, createCheckout);
     } finally {
@@ -67,7 +67,7 @@ async function workspace(tx: DatabaseTransaction) {
 
 /** Runs as the worker role, as the worker does. */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local role lobbystack_worker`);
+  await tx.execute(sql`set local role callcenter_worker`);
   try {
     return await run();
   } finally {

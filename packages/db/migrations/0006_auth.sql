@@ -34,4 +34,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_user_businesses(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO callcenter_app;

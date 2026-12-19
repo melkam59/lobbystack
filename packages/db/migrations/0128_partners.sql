@@ -1,4 +1,4 @@
--- A partner resells LobbyStack to businesses under its own brand. It has a
+-- A partner resells Digital Construct Call Center to businesses under its own brand. It has a
 -- team of partner members (owners, admins and members), invitations to that
 -- team, and the domains its brand answers on. A person reaches only the
 -- partners whose team they're on. Partner signup, accepting an invitation and
@@ -103,7 +103,7 @@ AS $$
     AND member.status = 'active'
 $$;
 REVOKE ALL ON FUNCTION app.partner_role(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_role(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.partner_role(uuid) TO callcenter_app, callcenter_worker, callcenter_readonly;
 
 ALTER TABLE public.partners ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.partners FORCE ROW LEVEL SECURITY;
@@ -162,16 +162,16 @@ CREATE POLICY partner_signup_invitations_system_access ON public.partner_signup_
   USING (app.current_actor_type() = 'system')
   WITH CHECK (app.current_actor_type() = 'system');
 
-GRANT SELECT, INSERT ON public.partners TO lobbystack_app;
-GRANT SELECT, INSERT ON public.partner_members, public.partner_invitations, public.partner_signup_invitations TO lobbystack_app;
+GRANT SELECT, INSERT ON public.partners TO callcenter_app;
+GRANT SELECT, INSERT ON public.partner_members, public.partner_invitations, public.partner_signup_invitations TO callcenter_app;
 -- Updates reach only the columns partner operations write. Nobody, an admin
 -- included, can move a row to another partner or person, or change who sent
 -- an invitation, the role it grants, its token or its expiry.
-GRANT UPDATE (role, status, updated_at) ON public.partner_members TO lobbystack_app;
-GRANT UPDATE (status, accepted_by_user_id, accepted_at, updated_at) ON public.partner_invitations TO lobbystack_app;
-GRANT UPDATE (status, accepted_by_user_id, partner_id, accepted_at, updated_at) ON public.partner_signup_invitations TO lobbystack_app;
-GRANT SELECT, INSERT ON public.partner_domains TO lobbystack_app;
-GRANT SELECT ON public.partners, public.partner_members, public.partner_invitations, public.partner_domains, public.partner_signup_invitations TO lobbystack_readonly;
+GRANT UPDATE (role, status, updated_at) ON public.partner_members TO callcenter_app;
+GRANT UPDATE (status, accepted_by_user_id, accepted_at, updated_at) ON public.partner_invitations TO callcenter_app;
+GRANT UPDATE (status, accepted_by_user_id, partner_id, accepted_at, updated_at) ON public.partner_signup_invitations TO callcenter_app;
+GRANT SELECT, INSERT ON public.partner_domains TO callcenter_app;
+GRANT SELECT ON public.partners, public.partner_members, public.partner_invitations, public.partner_domains, public.partner_signup_invitations TO callcenter_readonly;
 
 -- The Team page lists a partner's members with their names and emails.
 -- users_self_access lets the app role read only its own users row, so this
@@ -189,13 +189,13 @@ AS $$
   WHERE member.partner_id = p_partner_id
     AND member.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     AND app.partner_role(p_partner_id) IS NOT NULL
   ORDER BY member.created_at, member.id
 $$;
 REVOKE ALL ON FUNCTION app.list_partner_members(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_partner_members(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_partner_members(uuid) TO callcenter_app;
 
 -- What a partner's emails show of it. The worker sends them with no person
 -- or business in its context, so it reads the partner here, as pages read
@@ -210,7 +210,7 @@ AS $$
   SELECT partner.name, partner.slug FROM public.partners partner WHERE partner.id = p_partner_id
 $$;
 REVOKE ALL ON FUNCTION app.partner_brand(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO callcenter_app, callcenter_worker;
 
 -- A business's partner, now that partners exist (0127 added the column
 -- without a key). Deleting a partner doesn't take its businesses with it:

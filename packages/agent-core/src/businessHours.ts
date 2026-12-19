@@ -1,5 +1,5 @@
-import { normalizeHoursWindows } from "@lobbystack/domain";
-import type { AiUsage, HoursWindow } from "@lobbystack/shared";
+import { normalizeHoursWindows } from "@callcenter/domain";
+import type { AiUsage, HoursWindow } from "@callcenter/shared";
 import type { LanguageModel } from "ai";
 import { z } from "zod";
 

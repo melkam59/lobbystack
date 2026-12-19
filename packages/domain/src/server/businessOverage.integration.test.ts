@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, billingAccounts, billingUsageEvents, businesses, businessMemberships, createDatabaseClient, partnerBillingAccounts, partnerMembers, partnerPackages, partners, partnerStripeAccounts, partnerUsageMonths, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
-import { partnerTierCatalog, type PartnerTierSlug } from "@lobbystack/shared";
+import { auditLogs, billingAccounts, billingUsageEvents, businesses, businessMemberships, createDatabaseClient, partnerBillingAccounts, partnerMembers, partnerPackages, partners, partnerStripeAccounts, partnerUsageMonths, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
+import { partnerTierCatalog, type PartnerTierSlug } from "@callcenter/shared";
 
 import { getWebVoiceBillingAllowance, getWidgetChatAllowance, reserveWidgetChatUsageInTransaction } from "./billing";
 import { loadEntitlement } from "./entitlement";
@@ -14,14 +14,14 @@ import { listPartnerBusinesses, releaseBusiness, type PartnerMemberActor } from 
 import { correctUsageInTransaction, readAllowanceUsageInTransaction, readUsageStatusInTransaction, readVoiceSecondsLeftInTransaction, reserveUsageInTransaction } from "./usage";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Business overage integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 // The Polar products a host sells tiers with. With all six set, the deployment bills tiers and pools have limits.
@@ -50,7 +50,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 
 /** Runs one step as the worker role, as calls, chats and the worker do. Security-definer functions trust session_user, so this switches it. */
 async function asWorkerRole<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -65,7 +65,7 @@ async function asWorker<T>(tx: DatabaseTransaction, businessId: string, run: (in
 
 /** Runs one step as the app's own session, as the admin does. */
 async function asApp<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_app`);
+  await tx.execute(sql`set local session authorization callcenter_app`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -83,7 +83,7 @@ type Seeded = {
   owner: PartnerMemberActor;
   admin: PartnerMemberActor;
   member: PartnerMemberActor;
-  /** Billed outside LobbyStack. */
+  /** Billed outside Digital Construct Call Center. */
   harbor: string;
   /** On the Front desk package, whose subscription pays. */
   cedar: string;
@@ -93,7 +93,7 @@ type Seeded = {
 /**
  * A partner with an owner, an admin and a member, made as the migrator. Its
  * connected Stripe account is Canadian, and its Front desk package sells 10
- * minutes and 3 chats a month in CAD. Harbor is billed outside LobbyStack,
+ * minutes and 3 chats a month in CAD. Harbor is billed outside Digital Construct Call Center,
  * and Cedar pays for Front desk. With a tier, the partner pays for it through
  * Polar, with pool overage on and no cap unless it says otherwise.
  */
@@ -396,7 +396,7 @@ describe.skipIf(!client)("a business's overage on its package", () => {
       expect(await refusal(setOverage(tx, acme.member, input))).toMatchObject({ status: 403 });
       // A key the partner never made answers as an invalid one. partnerKeyApi.integration.test.ts covers real keys.
       expect(await refusal(setOverage(tx, { kind: "key", partnerId: acme.partnerId, platformKeyId: randomUUID() }, input))).toMatchObject({ status: 401 });
-      // Another partner's admin can't reach the business, and a business billed outside LobbyStack has nothing to bill overage on.
+      // Another partner's admin can't reach the business, and a business billed outside Digital Construct Call Center has nothing to bill overage on.
       expect(await refusal(setOverage(tx, other.admin, input))).toMatchObject({ status: 404, code: "business_not_found" });
       expect(await refusal(setOverage(tx, acme.admin, { ...input, businessId: acme.harbor }))).toMatchObject({ status: 409, code: "billed_outside" });
       expect(await refusal(setOverage(tx, acme.admin, input, {}))).toMatchObject({ status: 409, code: "stripe_not_configured" });

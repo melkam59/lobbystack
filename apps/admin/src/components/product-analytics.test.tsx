@@ -6,7 +6,7 @@ import { consumeAuthSuccess, recordAuthSuccess } from "@/lib/auth-success-analyt
 import { consumePendingOnboardingBusiness, recordPendingOnboardingBusiness } from "@/lib/onboarding-analytics";
 import { consumePendingWorkspaceSwitch, recordPendingWorkspaceSwitch } from "@/lib/workspace-analytics";
 import { consumePendingPartnerSignup, recordPendingPartnerSignup } from "@/lib/partner-analytics";
-import type { BrowserTelemetry } from "@lobbystack/telemetry/browser";
+import type { BrowserTelemetry } from "@callcenter/telemetry/browser";
 import { createI18nInstance } from "@/i18n";
 import { initializeClientAnalytics } from "@/lib/client-analytics";
 import type { BrandingSnapshot } from "@/lib/branding-snapshot";
@@ -196,7 +196,7 @@ describe("page events", () => {
 });
 
 describe("sensitive analytics routes", () => {
-  it.each(["/login", "/signup", "/forgot-password", "/reset-password/token", "/check-in/token", "/confirm-email-change", "/accept-invite", "/claim-demo", "/demo/private-token", "/demos", "/embed/lobbystack-landing"])(
+  it.each(["/login", "/signup", "/forgot-password", "/reset-password/token", "/check-in/token", "/confirm-email-change", "/accept-invite", "/claim-demo", "/demo/private-token", "/demos", "/embed/callcenter-landing"])(
     "treats %s as sensitive",
     path => expect(isSensitiveAnalyticsRoute(path)).toBe(true),
   );
@@ -263,7 +263,7 @@ describe("queued authentication analytics", () => {
   });
 
   it("reads a signup queued before the method existed as an email signup", () => {
-    sessionStorage.setItem("lobbystack.pending-auth-success", JSON.stringify({ event: "web.auth.signup_succeeded", createdAt: Date.now() }));
+    sessionStorage.setItem("callcenter.pending-auth-success", JSON.stringify({ event: "web.auth.signup_succeeded", createdAt: Date.now() }));
     expect(consumeAuthSuccess()).toEqual({ event: "web.auth.signup_succeeded", method: "email" });
   });
 
@@ -343,7 +343,7 @@ describe("queued workspace-switch analytics", () => {
     });
 
     expect(mocks.posthog.capture).not.toHaveBeenCalledWith("web.workspace.business_switched", expect.anything());
-    await waitFor(() => expect(window.sessionStorage.getItem("lobbystack.pending-workspace-switch")).toBeNull());
+    await waitFor(() => expect(window.sessionStorage.getItem("callcenter.pending-workspace-switch")).toBeNull());
   });
 });
 
@@ -410,7 +410,7 @@ describe("a partner's pages", () => {
   });
 
   it("leave the host's own pages starting it as before", async () => {
-    const { fetchMock } = renderUnder({ appName: "LobbyStack", logoUrl: null, final: true });
+    const { fetchMock } = renderUnder({ appName: "Digital Construct Call Center", logoUrl: null, final: true });
     expect(initializeClientAnalytics).toHaveBeenCalled();
     await waitFor(() => expect(fetchMock).toHaveBeenCalledWith("/api/auth/get-session", expect.anything()));
   });
@@ -551,7 +551,7 @@ describe("the partner console", () => {
     it("is dropped when the partner's setting is off", async () => {
       recordPendingPartnerSignup(signup);
       setupPartnerPage(false);
-      await waitFor(() => expect(window.sessionStorage.getItem("lobbystack.pending-partner-signup")).toBeNull());
+      await waitFor(() => expect(window.sessionStorage.getItem("callcenter.pending-partner-signup")).toBeNull());
       expect(mocks.posthog.capture).not.toHaveBeenCalled();
     });
 

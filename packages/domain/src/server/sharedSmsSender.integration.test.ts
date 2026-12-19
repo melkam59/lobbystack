@@ -3,8 +3,8 @@ import { randomInt, randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
-import { agents, billingAccounts, businessContextSnapshots, businessHours, businessMemberships, businesses, contacts, createDatabaseClient, notifications, operatorNotificationDeliveries, operatorNotificationPreferences, outboxMessages, phoneNumbers, services, smsConsentEvents, staff, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { OPERATOR_SMS_DISCLOSURE_VERSION } from "@lobbystack/shared";
+import { agents, billingAccounts, businessContextSnapshots, businessHours, businessMemberships, businesses, contacts, createDatabaseClient, notifications, operatorNotificationDeliveries, operatorNotificationPreferences, outboxMessages, phoneNumbers, services, smsConsentEvents, staff, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { OPERATOR_SMS_DISCLOSURE_VERSION } from "@callcenter/shared";
 
 import { claimAppointmentChangeOtp, createAppointmentChangeVerification, issueAppointmentChangeOtp, markAppointmentChangeOtpSent, OTP_MAX_SENDS, OTP_SENDS_PER_PHONE_DAY } from "./appointmentChanges";
 import { bookAppointment, cancelAppointment } from "./booking";
@@ -16,14 +16,14 @@ import { receiveSharedSenderSms, sharedSenderHelpReply, sharedSenderStartReply }
 import { claimSmsOptInConfirmation } from "./smsOptIn";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Shared SMS sender integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 afterEach(() => { vi.unstubAllEnvs(); });
 
@@ -39,15 +39,15 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   }
 }
 
-// The toll-free number LobbyStack verified for every cloud business.
+// The toll-free number Digital Construct Call Center verified for every cloud business.
 const SHARED = "+18446562290";
 /** A North American number no other fixture uses, so a STOP finds only this test's contacts. */
 const phone = () => `+1647${String(randomInt(0, 10_000_000)).padStart(7, "0")}`;
 
 // The worker's resolvers trust its login identity, so worker steps switch the
 // session user. Operator steps run as the app role. Fixtures run as the owner.
-async function asWorker(tx: DatabaseTransaction) { await tx.execute(sql`reset role`); await tx.execute(sql`reset session authorization`); await tx.execute(sql`set local session authorization lobbystack_worker`); }
-async function asApp(tx: DatabaseTransaction) { await tx.execute(sql`reset session authorization`); await tx.execute(sql`set local role lobbystack_app`); }
+async function asWorker(tx: DatabaseTransaction) { await tx.execute(sql`reset role`); await tx.execute(sql`reset session authorization`); await tx.execute(sql`set local session authorization callcenter_worker`); }
+async function asApp(tx: DatabaseTransaction) { await tx.execute(sql`reset session authorization`); await tx.execute(sql`set local role callcenter_app`); }
 async function asOwner(tx: DatabaseTransaction) { await tx.execute(sql`reset role`); await tx.execute(sql`reset session authorization`); }
 
 /**
@@ -364,7 +364,7 @@ describe.skipIf(!client)("STOP and START to the shared sender", () => {
 });
 
 describe.skipIf(!client)("the opt-in confirmation", () => {
-  const confirmation = "LobbyStack sends appointment texts for Javor. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help.";
+  const confirmation = "Digital Construct Call Center sends appointment texts for Javor. Msg frequency varies. Msg & data rates may apply. Reply STOP to opt out or HELP for help.";
 
   it("goes before a customer's first text from each business, once", async () => {
     vi.stubEnv("TWILIO_ALERT_SMS_FROM", SHARED);

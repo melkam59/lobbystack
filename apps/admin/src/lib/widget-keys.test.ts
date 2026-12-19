@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { defaultWidgetConfig, widgetConfigSchema } from "@lobbystack/shared";
+import { defaultWidgetConfig, widgetConfigSchema } from "@callcenter/shared";
 
 const lookups = vi.hoisted(() => ({
   keys: [] as Array<{ business_id: string; widget_key_id: string }>,
@@ -10,11 +10,11 @@ const lookups = vi.hoisted(() => ({
 vi.mock("./api-helpers", () => ({
   getWorkerDatabase: () => ({ db: { execute: async () => ({ rows: lookups.keys }) } }),
 }));
-vi.mock("@lobbystack/db", async (importOriginal) => {
+vi.mock("@callcenter/db", async (importOriginal) => {
   // The key's row, read through a transaction's select chain.
   const query = { from: () => query, innerJoin: () => query, where: () => query, limit: async () => lookups.rows };
   return {
-    ...(await importOriginal<typeof import("@lobbystack/db")>()),
+    ...(await importOriginal<typeof import("@callcenter/db")>()),
     withBusinessTransaction: async (_db: unknown, _context: unknown, run: (tx: unknown) => unknown) => await run({ select: () => query }),
   };
 });
@@ -47,13 +47,13 @@ describe("widget key hashing and origin policy", () => {
 
   it("mirrors the static web voice allowlist and trusts the admin origin for the iframe", () => {
     vi.stubEnv("NODE_ENV", "development");
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.com");
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.srv1912542.hstgr.cloud");
     const allowed = ["https://example.com", "https://www.example.com"];
     expect(isAllowedWidgetOrigin("https://example.com", allowed)).toBe(true);
     expect(isAllowedWidgetOrigin("https://example.com/", allowed)).toBe(true);
     expect(isAllowedWidgetOrigin("https://evil.com", allowed)).toBe(false);
     expect(isAllowedWidgetOrigin("http://localhost:3000", allowed)).toBe(true);
-    expect(isAllowedWidgetOrigin("https://app.lobbystack.com", allowed)).toBe(true);
+    expect(isAllowedWidgetOrigin("https://app.callcenter.srv1912542.hstgr.cloud", allowed)).toBe(true);
   });
 
   it("serializes config with defaults and strict schema output", () => {

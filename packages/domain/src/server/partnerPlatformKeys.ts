@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 
-import { partnerAuditLogs, partnerInvitations, partnerMembers, partnerPlatformKeys, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { apiKeyScopes, partnerOwnerScopes, type ApiKeyScope, type PartnerRole } from "@lobbystack/shared";
+import { partnerAuditLogs, partnerInvitations, partnerMembers, partnerPlatformKeys, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { apiKeyScopes, partnerOwnerScopes, type ApiKeyScope, type PartnerRole } from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import type { DomainContext } from "./context";

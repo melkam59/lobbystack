@@ -1,18 +1,18 @@
 import { readFile, realpath } from "node:fs/promises";
 import { basename, extname, isAbsolute, relative, resolve, sep } from "node:path";
 
-import { onboardManifestSchema, type OnboardManifest } from "@lobbystack/shared";
+import { onboardManifestSchema, type OnboardManifest } from "@callcenter/shared";
 import { parse as parseYaml } from "yaml";
 import type { z } from "zod";
 
 import { CliError } from "./errors";
 import { readUploadFile, type UploadFile } from "./upload";
 
-// The file lobbystack onboard reads, from the path given. The schema lives in
+// The file callcenter onboard reads, from the path given. The schema lives in
 // packages/shared with the logic that applies it, which the partner console
 // uses for templates as well.
 
-export { nameKey, websiteKey } from "@lobbystack/shared";
+export { nameKey, websiteKey } from "@callcenter/shared";
 
 export const manifestSchema = onboardManifestSchema;
 

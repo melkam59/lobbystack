@@ -2,8 +2,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 
-import { appointments, businessHours, calendarConnections, services } from "@lobbystack/db";
-import { bookAppointment } from "@lobbystack/domain";
+import { appointments, businessHours, calendarConnections, services } from "@callcenter/db";
+import { bookAppointment } from "@callcenter/domain";
 
 import common from "../../public/locales/en/common.json" with { type: "json" };
 import settings from "../../public/locales/en/settings.json" with { type: "json" };

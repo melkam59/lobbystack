@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const getAnalytics = vi.hoisted(() => vi.fn(async (): Promise<Record<string, unknown>> => ({ series: [] })));
-vi.mock("@lobbystack/domain", () => ({ analyticsGranularities: ["hour", "day", "week", "month", "year"], getAnalytics }));
+vi.mock("@callcenter/domain", () => ({ analyticsGranularities: ["hour", "day", "week", "month", "year"], getAnalytics }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 
 import { GET } from "./route";

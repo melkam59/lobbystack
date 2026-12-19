@@ -1,6 +1,6 @@
-import { pendingUploadTarget } from "@lobbystack/domain";
-import { LocalStorageProvider, LocalStorageValidationError } from "@lobbystack/providers/storage/local";
-import { isUuid } from "@lobbystack/shared";
+import { pendingUploadTarget } from "@callcenter/domain";
+import { LocalStorageProvider, LocalStorageValidationError } from "@callcenter/providers/storage/local";
+import { isUuid } from "@callcenter/shared";
 
 import { asApiResponse, jsonError } from "@/lib/api-helpers";
 import { requireOperator } from "@/lib/operator-request";

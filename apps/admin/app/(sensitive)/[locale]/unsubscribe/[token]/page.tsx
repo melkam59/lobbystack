@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { marketingEmailsSubscribed, readMarketingUnsubscribeToken } from "@lobbystack/domain";
+import { marketingEmailsSubscribed, readMarketingUnsubscribeToken } from "@callcenter/domain";
 
 import { UnsubscribeSurface } from "@/components/unsubscribe-surface";
 import { getAuthDatabase } from "@/lib/auth";

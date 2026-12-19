@@ -5,7 +5,7 @@ import type { Locale } from "@/marketing/i18n"
 // apps/admin/src/lib/mcp and mintlify/ai; McpPage.test.tsx checks the tool
 // list against the server's own; the list itself comes from the tool catalog.
 
-export const MCP_SERVER_URL = "https://app.lobbystack.com/api/mcp"
+export const MCP_SERVER_URL = "https://app.callcenter.srv1912542.hstgr.cloud/api/mcp"
 
 export type McpToolGroupKey = "calls" | "contacts" | "appointments" | "business"
 
@@ -105,7 +105,7 @@ const en: McpCopy = {
   },
   facts: [
     "Works in Claude, ChatGPT, Cursor, VS Code and any MCP client",
-    "Sign in with LobbyStack or use an API key",
+    "Sign in with Digital Construct or use an API key",
     "One business per connection, with the permissions you approve",
     "Every change it makes goes in your audit log",
   ],
@@ -128,7 +128,7 @@ const en: McpCopy = {
   consent: {
     eyebrow: "Sign-in and consent",
     title: "You decide what the assistant can do",
-    body: "When you connect, you sign in on LobbyStack's own page, so the assistant never sees your password. You pick the business, uncheck anything it shouldn't do and click Allow access. The assistant then works on that business and no other.",
+    body: "When you connect, you sign in on Digital Construct's own page, so the assistant never sees your password. You pick the business, uncheck anything it shouldn't do and click Allow access. The assistant then works on that business and no other.",
     points: [
       "Only owners and admins of a business can connect an assistant to it",
       "The connection ends after 30 days without use, or when you disconnect it",
@@ -141,7 +141,7 @@ const en: McpCopy = {
     body: "MCP connections, under Settings > API keys, lists each assistant with who connected it, what it can do and when it last made a request. Click Disconnect and it loses access right away.",
     points: [
       "Each change goes in the audit log with the connection and the person who approved it",
-      "LobbyStack tells the assistant to check with you before it books, cancels, reschedules or replaces your hours",
+      "Digital Construct tells the assistant to check with you before it books, cancels, reschedules or replaces your hours",
       "If the person who connected it stops being an owner or admin, the connection stops working",
     ],
   },
@@ -149,7 +149,7 @@ const en: McpCopy = {
     eyebrow: "Tools",
     title: "The tools your assistant gets",
     intro:
-      "Your assistant sees only the tools its permissions allow. LobbyStack labels the read-only ones, and flags the tools that cancel, move or replace data so the assistant can ask you first.",
+      "Your assistant sees only the tools its permissions allow. Digital Construct labels the read-only ones, and flags the tools that cancel, move or replace data so the assistant can ask you first.",
     groups: {
       calls: {
         title: "Calls and messages",
@@ -172,7 +172,7 @@ const en: McpCopy = {
   agencies: {
     eyebrow: "For agencies",
     title: "Run your white label clients from chat",
-    body: "If you resell LobbyStack under your own brand, connect the assistant to your partner instead of one business. Ask it to make a demo from a prospect's website, set up a client from a template on one of your packages, or invite a teammate. It acts with your role on the team.",
+    body: "If you resell Digital Construct under your own brand, connect the assistant to your partner instead of one business. Ask it to make a demo from a prospect's website, set up a client from a template on one of your packages, or invite a teammate. It acts with your role on the team.",
     points: [
       "Sign in and pick your agency on the consent page, or use a partner platform key",
       "Tools for demos, client businesses, packages, templates, branding and your team, with billing for owners",
@@ -190,32 +190,32 @@ const en: McpCopy = {
         label: "Claude",
         steps: [
           "Copy the server URL above.",
-          "In Claude, open Customize > Connectors, click + Add, then Add custom connector. Name it LobbyStack, paste the URL and click Continue.",
-          "Sign in to LobbyStack, pick your business and click Allow access. On Team and Enterprise, an owner adds the connector first under Organization settings > Connectors.",
+          "In Claude, open Customize > Connectors, click + Add, then Add custom connector. Name it Digital Construct, paste the URL and click Continue.",
+          "Sign in to Digital Construct, pick your business and click Allow access. On Team and Enterprise, an owner adds the connector first under Organization settings > Connectors.",
         ],
       },
       chatgpt: {
         label: "ChatGPT",
         steps: [
           "Copy the server URL above.",
-          "In ChatGPT, open Plugins, click +, then Add custom MCP server. Name it LobbyStack, paste the URL, choose OAuth and click Create as a plugin.",
-          "Sign in to LobbyStack, pick your business and click Allow access. In a Business workspace, an admin or owner adds the server.",
+          "In ChatGPT, open Plugins, click +, then Add custom MCP server. Name it Digital Construct, paste the URL, choose OAuth and click Create as a plugin.",
+          "Sign in to Digital Construct, pick your business and click Allow access. In a Business workspace, an admin or owner adds the server.",
         ],
       },
       codex: {
         label: "Codex",
         steps: [
-          "Run `codex mcp add lobbystack --url https://app.lobbystack.com/api/mcp`.",
-          "Run `codex mcp login lobbystack`. Codex opens LobbyStack in your browser.",
+          "Run `codex mcp add callcenter --url https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`.",
+          "Run `codex mcp login callcenter`. Codex opens Digital Construct in your browser.",
           "Sign in, pick your business and click Allow access. The ChatGPT desktop app and the Codex IDE extension use the same connection.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Add LobbyStack to `~/.cursor/mcp.json` as `\"lobbystack\": { \"url\": \"https://app.lobbystack.com/api/mcp\" }` under `mcpServers`.",
+          "Add Digital Construct to `~/.cursor/mcp.json` as `\"callcenter\": { \"url\": \"https://app.callcenter.srv1912542.hstgr.cloud/api/mcp\" }` under `mcpServers`.",
           "Open Cursor's MCP settings under Customize. Cursor asks you to sign in.",
-          "Sign in to LobbyStack, pick your business and click Allow access.",
+          "Sign in to Digital Construct, pick your business and click Allow access.",
         ],
       },
       other: {
@@ -223,7 +223,7 @@ const en: McpCopy = {
         steps: [
           "Copy the server URL above.",
           "Add it to your client as a remote MCP server over Streamable HTTP.",
-          "Sign in to LobbyStack if your client supports OAuth. If it doesn't, send an API key from Settings > API keys as a Bearer token.",
+          "Sign in to Digital Construct if your client supports OAuth. If it doesn't, send an API key from Settings > API keys as a Bearer token.",
         ],
       },
     },
@@ -231,7 +231,7 @@ const en: McpCopy = {
   faqTitle: "Questions about the MCP server",
   closing: {
     titleLines: ["Connect your team's AI tools", "to your AI receptionist"],
-    body: "Create a free LobbyStack account and set up your receptionist. Then add the server URL to Claude or ChatGPT and ask who called today.",
+    body: "Create a free Digital Construct account and set up your receptionist. Then add the server URL to Claude or ChatGPT and ask who called today.",
     primaryCta: "Try for free",
     secondaryCta: "Read the MCP docs",
   },
@@ -243,7 +243,7 @@ const en: McpCopy = {
     bookRequest: "Book Dana Whitfield for a cleaning on Tuesday",
     appointmentBooked: "Appointment booked",
     cleaning: "Cleaning",
-    connectTitle: "Connect Claude to LobbyStack",
+    connectTitle: "Connect Claude to Digital Construct",
     business: "Business",
     permissions: "What Claude can do",
     scopeCalls: "Read calls, summaries and transcripts",
@@ -270,7 +270,7 @@ const fr: McpCopy = {
   },
   facts: [
     "Fonctionne dans Claude, ChatGPT, Cursor, VS Code et tout client MCP",
-    "Connexion avec LobbyStack ou par clé API",
+    "Connexion avec Digital Construct ou par clé API",
     "Une entreprise par connexion, avec les autorisations que vous approuvez",
     "Chaque modification est inscrite au journal d'audit",
   ],
@@ -293,7 +293,7 @@ const fr: McpCopy = {
   consent: {
     eyebrow: "Connexion et consentement",
     title: "Vous décidez de ce que l'assistant peut faire",
-    body: "Quand vous branchez l'assistant, vous vous identifiez sur la page de LobbyStack, donc il ne voit jamais votre mot de passe. Vous choisissez l'entreprise, décochez ce qu'il ne doit pas faire et cliquez sur Autoriser l'accès. L'assistant travaille ensuite sur cette entreprise, et sur aucune autre.",
+    body: "Quand vous branchez l'assistant, vous vous identifiez sur la page de Digital Construct, donc il ne voit jamais votre mot de passe. Vous choisissez l'entreprise, décochez ce qu'il ne doit pas faire et cliquez sur Autoriser l'accès. L'assistant travaille ensuite sur cette entreprise, et sur aucune autre.",
     points: [
       "Seuls les propriétaires et les administrateurs d'une entreprise peuvent y connecter un assistant",
       "La connexion prend fin après 30 jours sans utilisation, ou quand vous la coupez",
@@ -306,7 +306,7 @@ const fr: McpCopy = {
     body: "Connexions MCP, sous Réglages > Clés API, liste chaque assistant avec la personne qui l'a connecté, ce qu'il peut faire et sa dernière requête. Cliquez sur Déconnecter et il perd l'accès immédiatement.",
     points: [
       "Chaque modification est inscrite au journal d'audit avec la connexion et la personne qui l'a approuvée",
-      "LobbyStack demande à l'assistant de vérifier avec vous avant de réserver, d'annuler, de déplacer un rendez-vous ou de remplacer vos heures",
+      "Digital Construct demande à l'assistant de vérifier avec vous avant de réserver, d'annuler, de déplacer un rendez-vous ou de remplacer vos heures",
       "Si la personne qui l'a connecté n'est plus propriétaire ou administrateur, la connexion cesse de fonctionner",
     ],
   },
@@ -314,7 +314,7 @@ const fr: McpCopy = {
     eyebrow: "Outils",
     title: "Les outils de votre assistant",
     intro:
-      "Votre assistant ne voit que les outils que ses autorisations permettent. LobbyStack marque les outils en lecture seule et signale ceux qui annulent, déplacent ou remplacent des données, pour que l'assistant vous demande d'abord.",
+      "Votre assistant ne voit que les outils que ses autorisations permettent. Digital Construct marque les outils en lecture seule et signale ceux qui annulent, déplacent ou remplacent des données, pour que l'assistant vous demande d'abord.",
     groups: {
       calls: {
         title: "Appels et messages",
@@ -337,7 +337,7 @@ const fr: McpCopy = {
   agencies: {
     eyebrow: "Pour les agences",
     title: "Gérez vos clients en marque blanche depuis le clavardage",
-    body: "Si vous revendez LobbyStack sous votre propre marque, connectez l'assistant à votre partenaire plutôt qu'à une seule entreprise. Demandez-lui de créer une démo à partir du site d'un prospect, de configurer un client à partir d'un modèle avec l'une de vos formules, ou d'inviter un collègue. Il agit avec votre rôle dans l'équipe.",
+    body: "Si vous revendez Digital Construct sous votre propre marque, connectez l'assistant à votre partenaire plutôt qu'à une seule entreprise. Demandez-lui de créer une démo à partir du site d'un prospect, de configurer un client à partir d'un modèle avec l'une de vos formules, ou d'inviter un collègue. Il agit avec votre rôle dans l'équipe.",
     points: [
       "Connectez-vous et choisissez votre agence sur la page de consentement, ou utilisez une clé de plateforme partenaire",
       "Des outils pour les démos, les entreprises clientes, les formules, les modèles, l'image de marque et votre équipe, et la facturation pour les propriétaires",
@@ -355,32 +355,32 @@ const fr: McpCopy = {
         label: "Claude",
         steps: [
           "Copiez l'URL du serveur ci-dessus.",
-          "Dans Claude, ouvrez Customize > Connectors, cliquez sur + Add, puis Add custom connector. Nommez-le LobbyStack, collez l'URL et cliquez sur Continue.",
-          "Connectez-vous à LobbyStack, choisissez votre entreprise et cliquez sur Autoriser l'accès. Sur Team et Enterprise, un propriétaire ajoute d'abord le connecteur dans Organization settings > Connectors.",
+          "Dans Claude, ouvrez Customize > Connectors, cliquez sur + Add, puis Add custom connector. Nommez-le Digital Construct, collez l'URL et cliquez sur Continue.",
+          "Connectez-vous à Digital Construct, choisissez votre entreprise et cliquez sur Autoriser l'accès. Sur Team et Enterprise, un propriétaire ajoute d'abord le connecteur dans Organization settings > Connectors.",
         ],
       },
       chatgpt: {
         label: "ChatGPT",
         steps: [
           "Copiez l'URL du serveur ci-dessus.",
-          "Dans ChatGPT, ouvrez Plugins, cliquez sur +, puis sur Add custom MCP server. Nommez-le LobbyStack, collez l'URL, choisissez OAuth et cliquez sur Create as a plugin.",
-          "Connectez-vous à LobbyStack, choisissez votre entreprise et cliquez sur Autoriser l'accès. Dans un espace Business, un administrateur ou un propriétaire ajoute le serveur.",
+          "Dans ChatGPT, ouvrez Plugins, cliquez sur +, puis sur Add custom MCP server. Nommez-le Digital Construct, collez l'URL, choisissez OAuth et cliquez sur Create as a plugin.",
+          "Connectez-vous à Digital Construct, choisissez votre entreprise et cliquez sur Autoriser l'accès. Dans un espace Business, un administrateur ou un propriétaire ajoute le serveur.",
         ],
       },
       codex: {
         label: "Codex",
         steps: [
-          "Lancez `codex mcp add lobbystack --url https://app.lobbystack.com/api/mcp`.",
-          "Lancez `codex mcp login lobbystack`. Codex ouvre LobbyStack dans votre navigateur.",
+          "Lancez `codex mcp add callcenter --url https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`.",
+          "Lancez `codex mcp login callcenter`. Codex ouvre Digital Construct dans votre navigateur.",
           "Connectez-vous, choisissez votre entreprise et cliquez sur Autoriser l'accès. L'application de bureau ChatGPT et l'extension Codex pour IDE utilisent la même connexion.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Ajoutez LobbyStack à `~/.cursor/mcp.json` sous `mcpServers` : `\"lobbystack\": { \"url\": \"https://app.lobbystack.com/api/mcp\" }`.",
+          "Ajoutez Digital Construct à `~/.cursor/mcp.json` sous `mcpServers` : `\"callcenter\": { \"url\": \"https://app.callcenter.srv1912542.hstgr.cloud/api/mcp\" }`.",
           "Ouvrez les réglages MCP de Cursor sous Customize. Cursor vous demande de vous connecter.",
-          "Connectez-vous à LobbyStack, choisissez votre entreprise et cliquez sur Autoriser l'accès.",
+          "Connectez-vous à Digital Construct, choisissez votre entreprise et cliquez sur Autoriser l'accès.",
         ],
       },
       other: {
@@ -388,7 +388,7 @@ const fr: McpCopy = {
         steps: [
           "Copiez l'URL du serveur ci-dessus.",
           "Ajoutez-la à votre client comme serveur MCP distant en Streamable HTTP.",
-          "Connectez-vous à LobbyStack si votre client prend en charge OAuth. Sinon, envoyez une clé API de Réglages > Clés API comme jeton Bearer.",
+          "Connectez-vous à Digital Construct si votre client prend en charge OAuth. Sinon, envoyez une clé API de Réglages > Clés API comme jeton Bearer.",
         ],
       },
     },
@@ -396,7 +396,7 @@ const fr: McpCopy = {
   faqTitle: "Questions sur le serveur MCP",
   closing: {
     titleLines: ["Connectez les outils d'IA de votre équipe", "à votre réceptionniste IA"],
-    body: "Créez un compte LobbyStack gratuit et configurez votre réceptionniste. Ajoutez ensuite l'URL du serveur à Claude ou à ChatGPT et demandez qui a appelé aujourd'hui.",
+    body: "Créez un compte Digital Construct gratuit et configurez votre réceptionniste. Ajoutez ensuite l'URL du serveur à Claude ou à ChatGPT et demandez qui a appelé aujourd'hui.",
     primaryCta: "Essayer gratuitement",
     secondaryCta: "Lire la documentation MCP",
   },
@@ -408,7 +408,7 @@ const fr: McpCopy = {
     bookRequest: "Réserve un nettoyage pour Dana Whitfield mardi",
     appointmentBooked: "Rendez-vous réservé",
     cleaning: "Nettoyage",
-    connectTitle: "Connecter Claude à LobbyStack",
+    connectTitle: "Connecter Claude à Digital Construct",
     business: "Entreprise",
     permissions: "Ce que Claude peut faire",
     scopeCalls: "Lire les appels, les résumés et les transcriptions",
@@ -435,7 +435,7 @@ const es: McpCopy = {
   },
   facts: [
     "Funciona en Claude, ChatGPT, Cursor, VS Code y cualquier cliente MCP",
-    "Inicio de sesión con LobbyStack o clave de API",
+    "Inicio de sesión con Digital Construct o clave de API",
     "Un negocio por conexión, con los permisos que usted aprueba",
     "Cada cambio queda en su registro de auditoría",
   ],
@@ -458,7 +458,7 @@ const es: McpCopy = {
   consent: {
     eyebrow: "Inicio de sesión y permisos",
     title: "Usted decide lo que puede hacer el asistente",
-    body: "Al conectarlo, usted inicia sesión en la página de LobbyStack, así que el asistente nunca ve su contraseña. Elige el negocio, desmarca lo que no debe hacer y hace clic en Permitir acceso. Desde entonces, el asistente trabaja solo en ese negocio.",
+    body: "Al conectarlo, usted inicia sesión en la página de Digital Construct, así que el asistente nunca ve su contraseña. Elige el negocio, desmarca lo que no debe hacer y hace clic en Permitir acceso. Desde entonces, el asistente trabaja solo en ese negocio.",
     points: [
       "Solo los propietarios y administradores de un negocio pueden conectarle un asistente",
       "La conexión termina tras 30 días sin uso, o cuando usted la desconecta",
@@ -471,7 +471,7 @@ const es: McpCopy = {
     body: "Conexiones MCP, en Configuración > Claves de API, muestra cada asistente con quién lo conectó, lo que puede hacer y cuándo hizo su última solicitud. Haga clic en Desconectar y pierde el acceso de inmediato.",
     points: [
       "Cada cambio queda en el registro de auditoría con la conexión y la persona que la aprobó",
-      "LobbyStack le indica al asistente que confirme con usted antes de reservar, cancelar, reprogramar o reemplazar su horario",
+      "Digital Construct le indica al asistente que confirme con usted antes de reservar, cancelar, reprogramar o reemplazar su horario",
       "Si la persona que lo conectó deja de ser propietaria o administradora, la conexión deja de funcionar",
     ],
   },
@@ -479,7 +479,7 @@ const es: McpCopy = {
     eyebrow: "Herramientas",
     title: "Las herramientas de su asistente",
     intro:
-      "Su asistente solo ve las herramientas que sus permisos le permiten. LobbyStack marca las de solo lectura y señala las que cancelan, mueven o reemplazan datos, para que el asistente le pregunte antes.",
+      "Su asistente solo ve las herramientas que sus permisos le permiten. Digital Construct marca las de solo lectura y señala las que cancelan, mueven o reemplazan datos, para que el asistente le pregunte antes.",
     groups: {
       calls: {
         title: "Llamadas y mensajes",
@@ -502,7 +502,7 @@ const es: McpCopy = {
   agencies: {
     eyebrow: "Para agencias",
     title: "Gestione sus clientes de marca blanca desde el chat",
-    body: "Si revende LobbyStack con su propia marca, conecte el asistente a su cuenta de socio en lugar de a un solo negocio. Pídale que cree una demo a partir del sitio web de un cliente potencial, que configure un cliente con una plantilla y uno de sus paquetes, o que invite a un compañero. Actúa con su rol en el equipo.",
+    body: "Si revende Digital Construct con su propia marca, conecte el asistente a su cuenta de socio en lugar de a un solo negocio. Pídale que cree una demo a partir del sitio web de un cliente potencial, que configure un cliente con una plantilla y uno de sus paquetes, o que invite a un compañero. Actúa con su rol en el equipo.",
     points: [
       "Inicie sesión y elija su agencia en la página de consentimiento, o use una clave de plataforma de socio",
       "Herramientas para demos, negocios clientes, paquetes, plantillas, marca y su equipo, y la facturación para los propietarios",
@@ -520,32 +520,32 @@ const es: McpCopy = {
         label: "Claude",
         steps: [
           "Copie la URL del servidor de arriba.",
-          "En Claude, abra Customize > Connectors, haga clic en + Add y luego en Add custom connector. Llámelo LobbyStack, pegue la URL y haga clic en Continue.",
-          "Inicie sesión en LobbyStack, elija su negocio y haga clic en Permitir acceso. En Team y Enterprise, un propietario agrega primero el conector en Organization settings > Connectors.",
+          "En Claude, abra Customize > Connectors, haga clic en + Add y luego en Add custom connector. Llámelo Digital Construct, pegue la URL y haga clic en Continue.",
+          "Inicie sesión en Digital Construct, elija su negocio y haga clic en Permitir acceso. En Team y Enterprise, un propietario agrega primero el conector en Organization settings > Connectors.",
         ],
       },
       chatgpt: {
         label: "ChatGPT",
         steps: [
           "Copie la URL del servidor de arriba.",
-          "En ChatGPT, abra Plugins, haga clic en + y luego en Add custom MCP server. Llámelo LobbyStack, pegue la URL, elija OAuth y haga clic en Create as a plugin.",
-          "Inicie sesión en LobbyStack, elija su negocio y haga clic en Permitir acceso. En un espacio Business, un administrador o propietario agrega el servidor.",
+          "En ChatGPT, abra Plugins, haga clic en + y luego en Add custom MCP server. Llámelo Digital Construct, pegue la URL, elija OAuth y haga clic en Create as a plugin.",
+          "Inicie sesión en Digital Construct, elija su negocio y haga clic en Permitir acceso. En un espacio Business, un administrador o propietario agrega el servidor.",
         ],
       },
       codex: {
         label: "Codex",
         steps: [
-          "Ejecute `codex mcp add lobbystack --url https://app.lobbystack.com/api/mcp`.",
-          "Ejecute `codex mcp login lobbystack`. Codex abre LobbyStack en su navegador.",
+          "Ejecute `codex mcp add callcenter --url https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`.",
+          "Ejecute `codex mcp login callcenter`. Codex abre Digital Construct en su navegador.",
           "Inicie sesión, elija su negocio y haga clic en Permitir acceso. La app de escritorio de ChatGPT y la extensión de Codex para IDE usan la misma conexión.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Agregue LobbyStack a `~/.cursor/mcp.json` dentro de `mcpServers`: `\"lobbystack\": { \"url\": \"https://app.lobbystack.com/api/mcp\" }`.",
+          "Agregue Digital Construct a `~/.cursor/mcp.json` dentro de `mcpServers`: `\"callcenter\": { \"url\": \"https://app.callcenter.srv1912542.hstgr.cloud/api/mcp\" }`.",
           "Abra la configuración de MCP de Cursor en Customize. Cursor le pide iniciar sesión.",
-          "Inicie sesión en LobbyStack, elija su negocio y haga clic en Permitir acceso.",
+          "Inicie sesión en Digital Construct, elija su negocio y haga clic en Permitir acceso.",
         ],
       },
       other: {
@@ -553,7 +553,7 @@ const es: McpCopy = {
         steps: [
           "Copie la URL del servidor de arriba.",
           "Agréguela a su cliente como servidor MCP remoto con Streamable HTTP.",
-          "Inicie sesión en LobbyStack si su cliente admite OAuth. Si no, envíe una clave de API de Configuración > Claves de API como token Bearer.",
+          "Inicie sesión en Digital Construct si su cliente admite OAuth. Si no, envíe una clave de API de Configuración > Claves de API como token Bearer.",
         ],
       },
     },
@@ -561,7 +561,7 @@ const es: McpCopy = {
   faqTitle: "Preguntas sobre el servidor MCP",
   closing: {
     titleLines: ["Conecte las herramientas de IA de su equipo", "a su recepcionista con IA"],
-    body: "Cree una cuenta gratuita de LobbyStack y configure su recepcionista. Luego agregue la URL del servidor a Claude o ChatGPT y pregunte quién llamó hoy.",
+    body: "Cree una cuenta gratuita de Digital Construct y configure su recepcionista. Luego agregue la URL del servidor a Claude o ChatGPT y pregunte quién llamó hoy.",
     primaryCta: "Pruébelo gratis",
     secondaryCta: "Leer la documentación MCP",
   },
@@ -573,7 +573,7 @@ const es: McpCopy = {
     bookRequest: "Reserva una limpieza para Dana Whitfield el martes",
     appointmentBooked: "Cita reservada",
     cleaning: "Limpieza",
-    connectTitle: "Conectar Claude a LobbyStack",
+    connectTitle: "Conectar Claude a Digital Construct",
     business: "Negocio",
     permissions: "Lo que Claude puede hacer",
     scopeCalls: "Ver llamadas, resúmenes y transcripciones",
@@ -600,7 +600,7 @@ const sr: McpCopy = {
   },
   facts: [
     "Radi u Claude-u, ChatGPT-ju, Cursor-u, VS Code-u i bilo kom MCP klijentu",
-    "Prijava preko LobbyStack-a ili API ključem",
+    "Prijava preko CallCenter-a ili API ključem",
     "Jedna firma po vezi, sa dozvolama koje Vi odobrite",
     "Svaka izmena se upisuje u dnevnik revizije",
   ],
@@ -623,7 +623,7 @@ const sr: McpCopy = {
   consent: {
     eyebrow: "Prijava i saglasnost",
     title: "Vi odlučujete šta asistent sme da radi",
-    body: "Prilikom povezivanja prijavljujete se na stranici LobbyStack-a, pa asistent nikada ne vidi Vašu lozinku. Izaberete firmu, isključite ono što ne sme da radi i kliknete na Dozvoli pristup. Asistent zatim radi samo za tu firmu.",
+    body: "Prilikom povezivanja prijavljujete se na stranici CallCenter-a, pa asistent nikada ne vidi Vašu lozinku. Izaberete firmu, isključite ono što ne sme da radi i kliknete na Dozvoli pristup. Asistent zatim radi samo za tu firmu.",
     points: [
       "Samo vlasnici i administratori firme mogu da povežu asistenta sa njom",
       "Veza prestaje posle 30 dana bez korišćenja ili kada je Vi prekinete",
@@ -636,7 +636,7 @@ const sr: McpCopy = {
     body: "Odeljak MCP veze, u Podešavanja > API ključevi, prikazuje svakog asistenta, ko ga je povezao, šta sme da radi i kada je poslednji put poslao zahtev. Kliknite na Prekini vezu i asistent odmah gubi pristup.",
     points: [
       "Svaka izmena se upisuje u dnevnik revizije, sa vezom i osobom koja ju je odobrila",
-      "LobbyStack nalaže asistentu da proveri sa Vama pre nego što zakaže, otkaže ili pomeri termin ili zameni radno vreme",
+      "Digital Construct nalaže asistentu da proveri sa Vama pre nego što zakaže, otkaže ili pomeri termin ili zameni radno vreme",
       "Ako osoba koja ga je povezala više nije vlasnik ili administrator, veza prestaje da radi",
     ],
   },
@@ -644,7 +644,7 @@ const sr: McpCopy = {
     eyebrow: "Alati",
     title: "Alati Vašeg asistenta",
     intro:
-      "Asistent vidi samo alate koje mu dozvole omogućavaju. LobbyStack označava alate koji samo čitaju, kao i one koji otkazuju, pomeraju ili zamenjuju podatke, kako bi asistent prvo pitao Vas.",
+      "Asistent vidi samo alate koje mu dozvole omogućavaju. Digital Construct označava alate koji samo čitaju, kao i one koji otkazuju, pomeraju ili zamenjuju podatke, kako bi asistent prvo pitao Vas.",
     groups: {
       calls: {
         title: "Pozivi i poruke",
@@ -667,7 +667,7 @@ const sr: McpCopy = {
   agencies: {
     eyebrow: "Za agencije",
     title: "Vodite svoje white-label klijente iz četa",
-    body: "Ako prodajete LobbyStack pod svojim brendom, povežite asistenta sa partnerskim nalogom umesto sa jednom firmom. Zamolite ga da napravi demo od sajta potencijalnog klijenta, da podesi klijenta iz šablona na jednom od Vaših paketa ili da pozove kolegu. Radi sa Vašom ulogom u timu.",
+    body: "Ako prodajete Digital Construct pod svojim brendom, povežite asistenta sa partnerskim nalogom umesto sa jednom firmom. Zamolite ga da napravi demo od sajta potencijalnog klijenta, da podesi klijenta iz šablona na jednom od Vaših paketa ili da pozove kolegu. Radi sa Vašom ulogom u timu.",
     points: [
       "Prijavite se i izaberite svoju agenciju na stranici za saglasnost, ili koristite partnerski platformski ključ",
       "Alati za demo verzije, firme klijenata, pakete, šablone, brend i Vaš tim, uz naplatu za vlasnike",
@@ -685,32 +685,32 @@ const sr: McpCopy = {
         label: "Claude",
         steps: [
           "Kopirajte URL servera iznad.",
-          "U Claude-u otvorite Customize > Connectors, kliknite na + Add, pa na Add custom connector. Nazovite ga LobbyStack, nalepite URL i kliknite na Continue.",
-          "Prijavite se na LobbyStack, izaberite firmu i kliknite na Dozvoli pristup. Na Team i Enterprise planovima vlasnik prvo dodaje konektor u Organization settings > Connectors.",
+          "U Claude-u otvorite Customize > Connectors, kliknite na + Add, pa na Add custom connector. Nazovite ga Digital Construct, nalepite URL i kliknite na Continue.",
+          "Prijavite se na Digital Construct, izaberite firmu i kliknite na Dozvoli pristup. Na Team i Enterprise planovima vlasnik prvo dodaje konektor u Organization settings > Connectors.",
         ],
       },
       chatgpt: {
         label: "ChatGPT",
         steps: [
           "Kopirajte URL servera iznad.",
-          "U ChatGPT-ju otvorite Plugins, kliknite na +, pa na Add custom MCP server. Nazovite ga LobbyStack, nalepite URL, izaberite OAuth i kliknite na Create as a plugin.",
-          "Prijavite se na LobbyStack, izaberite firmu i kliknite na Dozvoli pristup. U Business prostoru server dodaje administrator ili vlasnik.",
+          "U ChatGPT-ju otvorite Plugins, kliknite na +, pa na Add custom MCP server. Nazovite ga Digital Construct, nalepite URL, izaberite OAuth i kliknite na Create as a plugin.",
+          "Prijavite se na Digital Construct, izaberite firmu i kliknite na Dozvoli pristup. U Business prostoru server dodaje administrator ili vlasnik.",
         ],
       },
       codex: {
         label: "Codex",
         steps: [
-          "Pokrenite `codex mcp add lobbystack --url https://app.lobbystack.com/api/mcp`.",
-          "Pokrenite `codex mcp login lobbystack`. Codex otvara LobbyStack u pregledaču.",
+          "Pokrenite `codex mcp add callcenter --url https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`.",
+          "Pokrenite `codex mcp login callcenter`. Codex otvara Digital Construct u pregledaču.",
           "Prijavite se, izaberite firmu i kliknite na Dozvoli pristup. ChatGPT aplikacija za računar i Codex dodatak za IDE koriste istu vezu.",
         ],
       },
       cursor: {
         label: "Cursor",
         steps: [
-          "Dodajte LobbyStack u `~/.cursor/mcp.json` pod `mcpServers`: `\"lobbystack\": { \"url\": \"https://app.lobbystack.com/api/mcp\" }`.",
+          "Dodajte Digital Construct u `~/.cursor/mcp.json` pod `mcpServers`: `\"callcenter\": { \"url\": \"https://app.callcenter.srv1912542.hstgr.cloud/api/mcp\" }`.",
           "Otvorite MCP podešavanja u Cursor-u, pod Customize. Cursor traži da se prijavite.",
-          "Prijavite se na LobbyStack, izaberite firmu i kliknite na Dozvoli pristup.",
+          "Prijavite se na Digital Construct, izaberite firmu i kliknite na Dozvoli pristup.",
         ],
       },
       other: {
@@ -718,7 +718,7 @@ const sr: McpCopy = {
         steps: [
           "Kopirajte URL servera iznad.",
           "Dodajte ga u klijent kao udaljeni MCP server preko Streamable HTTP-a.",
-          "Prijavite se na LobbyStack ako klijent podržava OAuth. Ako ne podržava, pošaljite API ključ iz Podešavanja > API ključevi kao Bearer token.",
+          "Prijavite se na Digital Construct ako klijent podržava OAuth. Ako ne podržava, pošaljite API ključ iz Podešavanja > API ključevi kao Bearer token.",
         ],
       },
     },
@@ -726,7 +726,7 @@ const sr: McpCopy = {
   faqTitle: "Pitanja o MCP serveru",
   closing: {
     titleLines: ["Povežite AI alate svog tima", "sa AI recepcionerom"],
-    body: "Napravite besplatan LobbyStack nalog i podesite recepcionera. Zatim dodajte URL servera u Claude ili ChatGPT i pitajte ko je danas zvao.",
+    body: "Napravite besplatan Digital Construct nalog i podesite recepcionera. Zatim dodajte URL servera u Claude ili ChatGPT i pitajte ko je danas zvao.",
     primaryCta: "Isprobajte besplatno",
     secondaryCta: "Pročitajte MCP dokumentaciju",
   },
@@ -738,7 +738,7 @@ const sr: McpCopy = {
     bookRequest: "Zakaži čišćenje za Danu Whitfield u utorak",
     appointmentBooked: "Termin zakazan",
     cleaning: "Čišćenje",
-    connectTitle: "Povežite Claude sa LobbyStack-om",
+    connectTitle: "Povežite Claude sa CallCenter-om",
     business: "Firma",
     permissions: "Šta Claude sme da radi",
     scopeCalls: "Čitanje poziva, rezimea i transkripata",
@@ -762,10 +762,10 @@ export function getMcpCopy(locale: Locale): McpCopy {
 /** The Help Center guide for agencies, which lives with the white label pages. */
 export function mcpAgencyDocsUrl(locale: Locale) {
   const prefix = locale === "fr" || locale === "es" ? `/${locale}` : ""
-  return `https://docs.lobbystack.com${prefix}/white-label/mcp-for-agencies`
+  return `https://docs.callcenter.srv1912542.hstgr.cloud${prefix}/white-label/mcp-for-agencies`
 }
 
 export function mcpDocsUrl(locale: Locale, page: "mcp" | "connect-claude" | "connect-chatgpt" | "connect-other-clients") {
   const prefix = locale === "fr" || locale === "es" ? `/${locale}` : ""
-  return `https://docs.lobbystack.com${prefix}/ai/${page}`
+  return `https://docs.callcenter.srv1912542.hstgr.cloud${prefix}/ai/${page}`
 }

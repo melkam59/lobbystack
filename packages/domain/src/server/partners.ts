@@ -2,7 +2,7 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 import { and, asc, eq, inArray, isNotNull, isNull, ne, notInArray, or, sql } from "drizzle-orm";
 
-import { auditLogs, billingAccounts, businesses, businessInvitations, businessMemberships, enqueueOutbox, outboxMessages, partnerDomains, partnerInvitations, partnerMembers, partners, partnerSignupInvitations, phoneNumbers, storageObjects, webhookEndpoints, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { auditLogs, billingAccounts, businesses, businessInvitations, businessMemberships, enqueueOutbox, outboxMessages, partnerDomains, partnerInvitations, partnerMembers, partners, partnerSignupInvitations, phoneNumbers, storageObjects, webhookEndpoints, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import {
   brandLogoContentType,
   currentPartnerSubdomain,
@@ -29,7 +29,7 @@ import {
   type EmailBrandReference,
   type PartnerAccessLevel,
   type PartnerRole,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import { appBaseUrl } from "./appBaseUrl";
@@ -701,7 +701,7 @@ export async function listPartnerBusinesses(context: DomainContext, actor: Partn
   const periodKey = periodKeyFor();
   return await withBusinessTransaction(context.db, { ...partnerRls(member), actorType: "operator" }, async (tx) => {
     const role = await currentRole(tx, member);
-    // Members never see billing. Without Stripe Connect, every business is billed outside LobbyStack.
+    // Members never see billing. Without Stripe Connect, every business is billed outside Digital Construct Call Center.
     const billing = role === "member" ? null : context.stripeConnect ? await listPartnerBusinessBillingIn(tx, member.partnerId) : new Map<string, PartnerBusinessBilling>();
     // The partner's members aren't on its businesses' teams, so RLS shows them none; these functions answer instead.
     const rows = await tx.execute<{ businessId: string; name: string; accessLevel: PartnerAccessLevel; onboardingStage: string; createdAt: string; ownerEmail: string | null; invitedEmail: string | null; invitationExpiresAt: string | null }>(
@@ -736,7 +736,7 @@ export type PartnerBusinessInput = {
   accessLevel: string;
   /** Who to invite to own the business. Only a partner's platform key can leave it out, for a business with no owner. */
   ownerEmail?: string | undefined;
-  /** The package the business is sold, or null or absent to bill it outside LobbyStack. */
+  /** The package the business is sold, or null or absent to bill it outside Digital Construct Call Center. */
   packageId?: string | null | undefined;
   slug?: string | undefined;
   defaultLocale?: string | undefined;
@@ -760,7 +760,7 @@ export type PartnerBusinessInput = {
  * or its own verified domain: they show on no other. It never counts toward the cap of 10 businesses an account can
  * own. With a package, the owner's invitation opens a checkout on the
  * partner's Stripe account; without one, the business is billed outside
- * LobbyStack. The caller passes the app role's context, since only it can act
+ * Digital Construct Call Center. The caller passes the app role's context, since only it can act
  * as the system.
  *
  * With one of the partner's templates, the business starts with its setup,
@@ -797,7 +797,7 @@ export async function createPartnerBusiness(
   const ownerEmail = input.ownerEmail === undefined ? null : normalizeAuthEmail(input.ownerEmail);
   if (ownerEmail === null ? actor.kind === "member" : !isInvitableEmailAddress(ownerEmail)) throw failure("Enter one valid email address for the owner.", 400, "invalid_email");
   const packageId = input.packageId ?? null;
-  if (packageId !== null && !isUuid(packageId)) throw failure("packageId must be a UUID, or null to bill the business outside LobbyStack.", 400, "invalid_package");
+  if (packageId !== null && !isUuid(packageId)) throw failure("packageId must be a UUID, or null to bill the business outside Digital Construct Call Center.", 400, "invalid_package");
   if (packageId !== null && ownerEmail === null) throw failure("A package's checkout opens from the owner's invitation, so send owner_email with package_id.", 400, "invalid_email");
   const applier = input.templateId === undefined ? null : templateApplier(actor);
   if (applier && !setup) throw new Error("Applying a template needs the worker's context and storage.");

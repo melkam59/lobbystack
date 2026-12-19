@@ -70,7 +70,7 @@ export const ALERT_CONDITIONS: AlertCondition[] = [
     ].join("\n"),
     recoveryCommand: [
       "1. Restore PostgreSQL and confirm the alert resolves and durable processing resumes.",
-      "2. Check REPLACEMENT_DISPATCHER_DATABASE_URL, the lobbystack_dispatcher role, PostgreSQL readiness, connection limits, and network.",
+      "2. Check REPLACEMENT_DISPATCHER_DATABASE_URL, the callcenter_dispatcher role, PostgreSQL readiness, connection limits, and network.",
       "Pending durable work remains in PostgreSQL and resumes automatically after recovery.",
     ].join("\n"),
     safeguards: ["Do not delete or drain the outbox.", "Never point at production."],

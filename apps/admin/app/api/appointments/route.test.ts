@@ -7,7 +7,7 @@ const fixture = vi.hoisted(() => {
   return { book: vi.fn(), list: vi.fn(), between: vi.fn(), BookingUnavailableError };
 });
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ bookAppointmentForOperator: fixture.book, listCurrentAppointments: fixture.list, listAppointmentsBetween: fixture.between, MAX_APPOINTMENT_RANGE_DAYS: 45, BookingUnavailableError: fixture.BookingUnavailableError }));
+vi.mock("@callcenter/domain", () => ({ bookAppointmentForOperator: fixture.book, listCurrentAppointments: fixture.list, listAppointmentsBetween: fixture.between, MAX_APPOINTMENT_RANGE_DAYS: 45, BookingUnavailableError: fixture.BookingUnavailableError }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET, POST } from "./route";

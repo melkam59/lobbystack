@@ -5,7 +5,7 @@ import { countFixedWindows, fixedWindowCounter, FIXED_WINDOW_SCRIPT } from "./fi
 describe("fixedWindowCounter", () => {
   it("hashes the key and names the window it falls in", () => {
     const counter = fixedWindowCounter("sms-codes", "business-day", "business-1", 100, 86_400, 86_400_000 * 3 + 5);
-    expect(counter.key).toMatch(/^lobbystack:sms-codes:business-day:[0-9a-f]{64}:3$/);
+    expect(counter.key).toMatch(/^callcenter:sms-codes:business-day:[0-9a-f]{64}:3$/);
     expect(counter).toMatchObject({ name: "business-day", limit: 100, windowSeconds: 86_400 });
   });
 });

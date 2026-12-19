@@ -61,7 +61,7 @@ AS $$
   LIMIT GREATEST(max_rows, 0)
 $$;
 REVOKE ALL ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.due_business_number_charges(timestamptz, integer, uuid[]) TO callcenter_worker;
 
 -- Reserves the number the worker picked for an approved registration, as the
 -- business's first number. A business that pays by now gets it as a paid
@@ -119,7 +119,7 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_registered_number_claim(uuid, uuid, text, jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_registered_number_claim(uuid, uuid, text, jsonb) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.reserve_registered_number_claim(uuid, uuid, text, jsonb) TO callcenter_worker;
 
 -- Starts the monthly charges of a number bought under the business's own
 -- registration, at the price the claim carries, from now. The worker calls it
@@ -148,4 +148,4 @@ BEGIN
   RETURN inserted_id IS NOT NULL;
 END $$;
 REVOKE ALL ON FUNCTION app.start_registered_number_charge(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.start_registered_number_charge(uuid, uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.start_registered_number_charge(uuid, uuid) TO callcenter_worker;

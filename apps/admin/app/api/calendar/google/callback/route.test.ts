@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ session: vi.fn(), consume: vi.fn(), exchange: vi.fn(), connect: vi.fn(), switchWorkspace: vi.fn(), report: vi.fn(), rate: vi.fn() }));
-vi.mock("@lobbystack/domain", () => ({ connectCalendar: mocks.connect, switchWorkspace: mocks.switchWorkspace }));
-vi.mock("@lobbystack/providers", () => ({ GoogleCalendarProvider: class {
+vi.mock("@callcenter/domain", () => ({ connectCalendar: mocks.connect, switchWorkspace: mocks.switchWorkspace }));
+vi.mock("@callcenter/providers", () => ({ GoogleCalendarProvider: class {
   exchangeCode = mocks.exchange;
   async getAccount() { return { id: "account", email: "owner@example.invalid" }; }
 }, SecretBox: class { encrypt(token: string) { return `encrypted:${token}`; } } }));

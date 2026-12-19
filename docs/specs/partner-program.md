@@ -4,11 +4,11 @@ Status: ready-for-agent
 
 ## Problem Statement
 
-Agencies, consultants, MSPs, and phone companies want to sell an AI receptionist to the small businesses they already serve, under their own name. Today they can't do that with LobbyStack. A company that sets up businesses through a platform key hands each one to its owner, who then sees LobbyStack's brand and pays LobbyStack. The company keeps no relationship and earns nothing on the business's usage.
+Agencies, consultants, MSPs, and phone companies want to sell an AI receptionist to the small businesses they already serve, under their own name. Today they can't do that with Digital Construct Call Center. A company that sets up businesses through a platform key hands each one to its owner, who then sees Digital Construct Call Center's brand and pays Digital Construct Call Center. The company keeps no relationship and earns nothing on the business's usage.
 
 Several problems follow from that:
 
-- **The product shows LobbyStack everywhere.** Every business sees the same dashboard, the same domain, the same sign-in page, and LobbyStack's emails.
+- **The product shows Digital Construct Call Center everywhere.** Every business sees the same dashboard, the same domain, the same sign-in page, and Digital Construct Call Center's emails.
 - **Branding only works for a whole deployment.** It applies to every business on a self-hosted deployment, and the cloud turns it off.
 - **Nothing lets a reseller run its clients.** It has no console to create and manage many businesses, set prices, bill them, or see their usage.
 - **Self-hosters have no way to resell to many clients**, even though the MIT license lets them, because the product has no partner model.
@@ -17,7 +17,7 @@ Competitors already sell this (Trillet, Autocalls, Famulor, echowin, GoHighLevel
 
 ## Solution
 
-A partner signs up, puts its own brand on the product, and resells LobbyStack to businesses it keeps:
+A partner signs up, puts its own brand on the product, and resells Digital Construct Call Center to businesses it keeps:
 
 - **Each partner gets a branded dashboard on its own address**: a subdomain of the host's neutral domain (`receptionistportal.com` on the cloud), or its own custom domain on paid tiers. Sign-in, the dashboard, and the emails all show the partner's brand.
 - **The partner runs its businesses from a console.** It creates businesses there, opens any of them, sets each one's access level, sells packages, and sees usage.
@@ -43,15 +43,15 @@ A partner signs up, puts its own brand on the product, and resells LobbyStack to
 
 ### Branding and domains
 
-11. As a partner admin, I want to set my company's name, logo, favicon, and brand color, so that my clients see my brand and not LobbyStack's.
+11. As a partner admin, I want to set my company's name, logo, favicon, and brand color, so that my clients see my brand and not Digital Construct Call Center's.
 12. As a partner admin, I want my terms, privacy, and support links on the sign-in page and the dashboard, so that my clients find my policies and my support.
-13. As a partner on the free tier, I want a subdomain of the host's neutral domain, such as `acme.receptionistportal.com`, so that my clients have an address that never says LobbyStack.
+13. As a partner on the free tier, I want a subdomain of the host's neutral domain, such as `acme.receptionistportal.com`, so that my clients have an address that never says Digital Construct Call Center.
 14. As a partner on a paid tier, I want to connect my own subdomain, such as `app.acmeagency.com`, so that the dashboard lives on my own website's domain.
 15. As a partner admin adding a custom domain, I want to see exactly which DNS records to add and whether each one checks out, so that I can finish the setup without contacting support.
 16. As a partner admin, I want my custom domain to get a certificate automatically, so that my clients never see a security warning.
 17. As a partner's client, I want the sign-in page, the dashboard, and the browser tab to show my partner's brand, so that I know I'm in the right place.
 18. As a partner's client, I want every email I get to come from my partner's name, with my partner's support address as the reply address, so that I reply to the people who serve me.
-19. As a partner's client, I want never to receive LobbyStack's marketing, onboarding, or founder emails, so that my partner's relationship with me isn't undermined.
+19. As a partner's client, I want never to receive Digital Construct Call Center's marketing, onboarding, or founder emails, so that my partner's relationship with me isn't undermined.
 20. As a partner's client, I want to sign in with email and password on my partner's domain, so that I never see another company's Google sign-in screen.
 21. As a partner's client, I want my website chat widget's script to load from my partner's domain, so that my website's source doesn't name another company.
 22. As a host, I want an unknown hostname to get a "not found" page, so that nobody can point a domain at my deployment and serve the dashboard under it.
@@ -86,13 +86,13 @@ A partner signs up, puts its own brand on the product, and resells LobbyStack to
 45. As a partner admin, I want each package priced in my Stripe account's currency, so that I can sell outside the United States.
 46. As a partner admin, I want to turn overage on or off for each business, so that some clients pay a fixed monthly amount and others pay for extra usage.
 47. As a partner admin, I want to set each business's overage rate and a monthly overage cap in money, so that no client gets a surprise bill.
-48. As a partner admin, I want to mark a business "billed outside LobbyStack", so that I can serve comped clients, annual contracts, or clients I bill another way.
+48. As a partner admin, I want to mark a business "billed outside Digital Construct Call Center", so that I can serve comped clients, annual contracts, or clients I bill another way.
 49. As a business owner invited by a partner, I want to pay from my partner's domain at a checkout in my partner's name, so that I subscribe to my partner, not to an unfamiliar company.
 50. As a business owner at a partner, I want invoices and receipts in my partner's name from Stripe, so that my bookkeeping shows who I actually pay.
 51. As a business owner at a partner, I want my billing page to open my partner's Stripe customer portal, so that I can update my card and download invoices.
 52. As a partner admin, I want Stripe to retry failed payments, so that I don't chase every declined card myself.
 53. As a partner admin, I want to handle refunds and disputes in my own Stripe dashboard, so that I keep control of my customer relationships.
-54. As a partner on a deployment without Stripe Connect, I want every business billed outside LobbyStack, so that I can still resell and bill however I like.
+54. As a partner on a deployment without Stripe Connect, I want every business billed outside Digital Construct Call Center, so that I can still resell and bill however I like.
 
 ### What the partner pays the host
 
@@ -123,7 +123,7 @@ A partner signs up, puts its own brand on the product, and resells LobbyStack to
 
 74. As a partner's developer, I want to make platform keys in the console, so that I can automate creating and managing my partner's businesses.
 75. As a partner's developer, I want my keys to reach only my partner's businesses, so that a leaked key can't touch anyone else's data.
-76. As a partner's developer, I want to use `lobbystack onboard` with my partner's key, so that I can set up businesses from a file.
+76. As a partner's developer, I want to use `callcenter onboard` with my partner's key, so that I can set up businesses from a file.
 77. As a partner owner, I want a revoked key to stop working at once and its webhooks to turn off, so that I can cut off access cleanly.
 78. As a self-hoster with existing platform keys, I want my current `PLATFORM_API_KEYS` entries to keep working after the field rename, so that upgrading doesn't break my integrations.
 79. As a self-hoster, I want each partner feature to turn on when I configure its provider account, so that I can adopt the program piece by piece.
@@ -140,7 +140,7 @@ A partner signs up, puts its own brand on the product, and resells LobbyStack to
 
 ## Implementation Decisions
 
-The product decisions are settled in "How partners resell LobbyStack", the billing design in ADR 0009, and the platform key design in ADR 0010. "Understand the partner program's architecture" defines the modules, their interfaces, and the data flows. This list summarizes the decisions an implementer must follow.
+The product decisions are settled in "How partners resell Digital Construct Call Center", the billing design in ADR 0009, and the platform key design in ADR 0010. "Understand the partner program's architecture" defines the modules, their interfaces, and the data flows. This list summarizes the decisions an implementer must follow.
 
 **Terms.** Code, docs, and dashboard copy use the glossary's words: partner, partner member, host, operator, business, tier, pool, package, allowance, plan, platform key, claim, and release. The dashboard says "partner", not "agency".
 
@@ -154,7 +154,7 @@ The product decisions are settled in "How partners resell LobbyStack", the billi
 - **Usage metering** keeps its current interface. The pool sits behind it, so callers in calls, web calls, chat, alert texts, and transfers don't change.
 - **Partner lifecycle** is a pure state function (active, past due, ending, paused, deleted) plus one module that applies each change to the partner's businesses and numbers.
 - **Platform keys** resolve from the environment first, then the database, behind one interface.
-- **Business templates** export a business's setup in the `lobbystack onboard` file format and apply one. Applying runs through a setup port with two adapters: in-process for the admin, HTTP for the CLI.
+- **Business templates** export a business's setup in the `callcenter onboard` file format and apply one. Applying runs through a setup port with two adapters: in-process for the admin, HTTP for the CLI.
 - **Billing reconcile** maps Polar tier events and Stripe package events into partner and business state.
 - **Stripe Connect provider** and **custom hostname provider** are new outside-service interfaces. The custom hostname provider has a Cloudflare for SaaS adapter for the cloud and a Caddy adapter with a DNS check for self-hosting.
 
@@ -174,7 +174,7 @@ The product decisions are settled in "How partners resell LobbyStack", the billi
   - Platform keys made in the console
   - Business templates
 - New columns on businesses: the partner and the access level.
-- New billing account fields: package (none means billed outside LobbyStack), overage switch, rates in minor units, cap, and Stripe customer and subscription.
+- New billing account fields: package (none means billed outside Digital Construct Call Center), overage switch, rates in minor units, cap, and Stripe customer and subscription.
 - Usage events record the terms in force when they happened, with separate sync status for Polar and Stripe.
 - Number trials gain a partner, with at most one trial per partner.
 - Number claims record whether a partner member made them, so only the partner's claim quotas count a partner member's claims.
@@ -237,7 +237,7 @@ Partner signup switches between open and invite. The cloud defaults to invite un
 **Order of work.** Build in the five phases of "Build the partner program":
 
 0. Groundwork that keeps today's behavior
-1. Partners, subdomains, and the console, with businesses billed outside LobbyStack and no pool limit. This phase ships first and works self-hosted.
+1. Partners, subdomains, and the console, with businesses billed outside Digital Construct Call Center and no pool limit. This phase ships first and works self-hosted.
 2. Tiers and the pool
 3. Packages on the partner's Stripe
 4. Custom domains, console-made keys, templates, demos, and OAuth callbacks on partner domains
@@ -293,7 +293,7 @@ The program won't do these at all:
 
 The decisions behind this spec, all in the repository:
 
-- "How partners resell LobbyStack" (`docs/white-label.md`)
+- "How partners resell Digital Construct Call Center" (`docs/white-label.md`)
 - "Build the partner program" (`docs/white-label-build-plan.md`)
 - "Understand the partner program's architecture" (`docs/architecture/partners.md`)
 - ADR 0009 and ADR 0010 (`docs/adr/`)

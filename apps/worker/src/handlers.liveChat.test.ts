@@ -2,11 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { expireTeamRequest } from "@lobbystack/domain";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { expireTeamRequest } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/domain")>()),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/domain")>()),
   expireTeamRequest: vi.fn(),
 }));
 

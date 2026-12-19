@@ -1,12 +1,12 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, knowledgeChunks, knowledgeDocuments, users, websiteIngestionJobs, withBusinessTransaction } from "@lobbystack/db";
-import { createKnowledgeDocument, createUpload, finalizeUpload, cancelKnowledgeDocument, deleteKnowledgeDocument, getKnowledgeDocumentContent, indexCrawledWebsitePage, markKnowledgeDocumentFailed, retryKnowledgeDocument, searchKnowledge, setKnowledgeDocumentActive } from "@lobbystack/domain";
+import { businesses, businessMemberships, createDatabaseClient, knowledgeChunks, knowledgeDocuments, users, websiteIngestionJobs, withBusinessTransaction } from "@callcenter/db";
+import { createKnowledgeDocument, createUpload, finalizeUpload, cancelKnowledgeDocument, deleteKnowledgeDocument, getKnowledgeDocumentContent, indexCrawledWebsitePage, markKnowledgeDocumentFailed, retryKnowledgeDocument, searchKnowledge, setKnowledgeDocumentActive } from "@callcenter/domain";
 import { handleJob } from "../apps/worker/src/handlers";
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { EMBEDDING_DIMENSIONS } from "@lobbystack/providers/ai/embeddingProvider";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { EMBEDDING_DIMENSIONS } from "@callcenter/providers/ai/embeddingProvider";
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const auth = createDatabaseClient("lobbystack_auth"), worker = createDatabaseClient("lobbystack_worker"), app = createDatabaseClient("lobbystack_app");
+const auth = createDatabaseClient("callcenter_auth"), worker = createDatabaseClient("callcenter_worker"), app = createDatabaseClient("callcenter_app");
 const userId = randomUUID(), viewerId = randomUUID(), businessId = randomUUID(), foreignBusinessId = randomUUID();
 let documentId = "";
 try {

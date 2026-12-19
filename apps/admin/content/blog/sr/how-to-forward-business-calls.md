@@ -4,7 +4,7 @@ seoTitle: "Preusmeravanje poziva: kodovi i podešavanja po operateru"
 description: "Preusmeravanje poziva sa poslovne linije: kodovi za sve pozive, zauzeto i bez odgovora kod AT&T, Verizon, T-Mobile, Comcast, Bell, Rogers i TELUS, plus VoIP sistemi."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/how-to-forward-business-calls-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "how-to-forward-business-calls"
 
 **Preusmeravanje poziva sa poslovne linije** uključujete kodom Vašeg operatera ili u podešavanjima Vašeg telefonskog sistema. Na mnogim američkim linijama `*72` i broj preusmeravaju sve pozive, a `*73` isključuje preusmeravanje. Ako želite da preusmerite samo propuštene pozive, koristite kodove za zauzeto i bez odgovora, kao što je Verizonov `*71`.
 
-Svaki kod, putanju u meniju i cenu preuzeli smo sa stranice podrške samog operatera 10. oktobra 2026. i povezali svaku od njih. Operateri menjaju kodove i pakete, zato otvorite stranicu za svoju liniju pre nego što pozovete kod. Vodič pokriva operatere u SAD i Kanadi. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera na koga možete da preusmerite pozive.
+Svaki kod, putanju u meniju i cenu preuzeli smo sa stranice podrške samog operatera 10. oktobra 2026. i povezali svaku od njih. Operateri menjaju kodove i pakete, zato otvorite stranicu za svoju liniju pre nego što pozovete kod. Vodič pokriva operatere u SAD i Kanadi. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera na koga možete da preusmerite pozive.
 
 ## Koje vrste preusmeravanja poziva postoje?
 
@@ -125,7 +125,7 @@ U [Grasshopper administratorskom portalu](https://support.grasshopper.com/help/f
 
 Uključite preusmeravanje kada je zauzeto i bez odgovora na broj usluge, a preusmeravanje svih poziva ostavite isključeno. Vaš telefon prvi zvoni, a usluga dobija pozive koje Vaš tim ne stigne da primi. Dodajte preusmeravanje kada ste nedostupni ako želite da pokrijete i isključen telefon ili telefon bez signala.
 
-1. **Nabavite broj usluge.** Kod LobbyStack-a to je Vaš LobbyStack broj, dostupan u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu. Izaberite broj u zemlji svoje linije: AT&T, Verizon, T-Mobile i Spectrum Mobile ne preusmeravaju na međunarodne brojeve, a TELUS preusmerava samo unutar Severne Amerike.
+1. **Nabavite broj usluge.** Kod CallCenter-a to je Vaš Digital Construct broj, dostupan u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu. Izaberite broj u zemlji svoje linije: AT&T, Verizon, T-Mobile i Spectrum Mobile ne preusmeravaju na međunarodne brojeve, a TELUS preusmerava samo unutar Severne Amerike.
 2. **Uključite preusmeravanje kada je zauzeto i bez odgovora.** Koristite kodove iznad, ili podešavanje Busy Line & Missed Calls ili Missed calls u svom portalu. Za višak poziva ne koristite `*72`, jer on preusmerava svaki poziv pre nego što telefon zazvoni.
 3. **Podesite vreme zvonjenja.** T-Mobile nudi od 5 do 30 sekundi, a TELUS 10, 20 ili 30. Grasshopper podrazumevano koristi 25 sekundi, a Ooma Office 12. Verizonov `*71` preusmerava posle 3 do 6 zvonjenja, a `*92` kod Bell Business Phone posle 4. Kratko čekanje šalje pozive koje je Vaš tim mogao da primi; dugo tera pozivaoca da čeka.
 4. **Proverite govornu poštu.** AT&T kaže da preusmeravanje zamenjuje govornu poštu, a Spectrum Mobile da neodgovoreni pozivi više ne idu na nju. Rogers navodi da uslovno preusmeravanje ne radi dok je govorna pošta uključena, pa ako kodovi ne prolaze, zamolite Rogers da je isključi na toj liniji.
@@ -135,11 +135,11 @@ Uključite preusmeravanje kada je zauzeto i bez odgovora na broj usluge, a preus
 
 Za pokrivanje vremena kada ste zatvoreni, uključite preusmeravanje svih poziva pri zatvaranju i isključite ga pri otvaranju: kod Verizona `*72` i broj u 18 h, pa `*73` u 8 h. Neki sistemi Vam dozvoljavaju da umesto toga podesite raspored, kao što su After hours pravila u RingCentral-u i rasporedi preusmeravanja u Grasshopper-u. Za stalno odgovaranje ostavite preusmeravanje svih poziva uključeno. Naša stranica o [odgovaranju na pozive van radnog vremena](/sr/solutions/after-hours-answering-service/) objašnjava pravila za hitne slučajeve noću i vikendom.
 
-### Gde se uklapa LobbyStack
+### Gde se uklapa Digital Construct
 
-LobbyStack odgovara na pozive koje Vaš operater preusmeri na njegov broj. Nema ugrađen raspored za višak poziva, pa Vaše pravilo preusmeravanja određuje koje pozive dobija. Pozivalac koga propustite i dalje može da dobije odgovore iz podataka o Vašoj firmi i da zakaže termin u Vašem Google Calendar-u, Cal.com-u ili Calendly-ju. Recepcioner prima i poruke, šalje Vašem timu obaveštenje imejlom i preusmerava hitne pozive na Vaš broj za preusmeravanje. Za svaki poziv ostaju rezime, transkript i snimak na kontrolnoj tabli. LobbyStack govori više od 70 jezika uz OpenAI GPT-Live, uključujući srpski.
+Digital Construct odgovara na pozive koje Vaš operater preusmeri na njegov broj. Nema ugrađen raspored za višak poziva, pa Vaše pravilo preusmeravanja određuje koje pozive dobija. Pozivalac koga propustite i dalje može da dobije odgovore iz podataka o Vašoj firmi i da zakaže termin u Vašem Google Calendar-u, Cal.com-u ili Calendly-ju. Recepcioner prima i poruke, šalje Vašem timu obaveštenje imejlom i preusmerava hitne pozive na Vaš broj za preusmeravanje. Za svaki poziv ostaju rezime, transkript i snimak na kontrolnoj tabli. Digital Construct govori više od 70 jezika uz OpenAI GPT-Live, uključujući srpski.
 
-Za broj za prebacivanje izaberite telefon koji svoje propuštene pozive ne preusmerava nazad na LobbyStack. Inače se prebačen poziv na koji se niko ne javi može vratiti recepcioneru. Da biste odlučili šta treba da kaže na svakom pozivu, krenite od ovih [skripti za javljanje na telefon](/sr/blog/phone-answering-script/). Ako i dalje birate između osobe i softvera, pročitajte [šta je usluga odgovaranja na pozive](/sr/blog/what-is-a-phone-answering-service/) i [kada je govorna pošta dovoljna](/sr/blog/ai-receptionist-vs-voicemail/).
+Za broj za prebacivanje izaberite telefon koji svoje propuštene pozive ne preusmerava nazad na Digital Construct. Inače se prebačen poziv na koji se niko ne javi može vratiti recepcioneru. Da biste odlučili šta treba da kaže na svakom pozivu, krenite od ovih [skripti za javljanje na telefon](/sr/blog/phone-answering-script/). Ako i dalje birate između osobe i softvera, pročitajte [šta je usluga odgovaranja na pozive](/sr/blog/what-is-a-phone-answering-service/) i [kada je govorna pošta dovoljna](/sr/blog/ai-receptionist-vs-voicemail/).
 
 ## Da li preusmeravanje poziva košta dodatno?
 
@@ -153,7 +153,7 @@ Može da košta. Neki operateri naplaćuju preusmerene pozive kao minute iz pake
 | [TELUS mobilna](https://www.telus.com/en/support/article/call-forward-mobile) | Opcije preusmeravanja za Severnu Ameriku uključuju 3.000 minuta mesečno ka kanadskim ili američkim brojevima, zatim 75 ¢ po minutu. Bez te opcije u paketu TELUS naplaćuje preusmerene minute po korišćenju |
 | AT&T Phone for Business, T-Mobile, Comcast Business, Spectrum Mobile, Bell Business Phone, Rogers | Stranice koje smo proverili ne navode naknadu za preusmeravanje. Pitajte svog operatera |
 
-Bell i TELUS navode cene u kanadskim dolarima. Po Bellovoj ceni za plaćanje po korišćenju, 40 propuštenih poziva od po 3 minuta (120 minuta) dodalo bi C$30 na račun za mobilni. Na LobbyStack paketu Starter tih 120 minuta staje u 150 uključenih minuta za $30 mesečno. LobbyStack meri korišćenje u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi.
+Bell i TELUS navode cene u kanadskim dolarima. Po Bellovoj ceni za plaćanje po korišćenju, 40 propuštenih poziva od po 3 minuta (120 minuta) dodalo bi C$30 na račun za mobilni. Na Digital Construct paketu Starter tih 120 minuta staje u 150 uključenih minuta za $30 mesečno. Digital Construct meri korišćenje u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi.
 
 ## Pitanja o preusmeravanju poslovnih poziva
 
@@ -175,8 +175,8 @@ Zavisi od operatera. Verizon kaže da preusmeravanjem upravljate sa mobilnog tel
 
 ### Mogu li da preusmerim poslovne pozive na AI recepcionera?
 
-Da. Preusmeravate na broj AI recepcionera kao na bilo koji drugi broj. Ooma Office traži deljenu spoljnu liniju (Pro Plus) da bi stigao do spoljnog broja. Google Voice je izuzetak: Google ne podržava preusmeravanje na automatizovani sistem. Kod LobbyStack-a preusmerite na svoj LobbyStack broj. Paket Free uključuje broj telefona na 14 dana, a uz Starter ili Pro ga zadržavate.
+Da. Preusmeravate na broj AI recepcionera kao na bilo koji drugi broj. Ooma Office traži deljenu spoljnu liniju (Pro Plus) da bi stigao do spoljnog broja. Google Voice je izuzetak: Google ne podržava preusmeravanje na automatizovani sistem. Kod CallCenter-a preusmerite na svoj Digital Construct broj. Paket Free uključuje broj telefona na 14 dana, a uz Starter ili Pro ga zadržavate.
 
 ## Poslušajte recepcionera pre nego što preusmerite liniju
 
-Paket Free u LobbyStack-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Pozovite svoj kod za preusmeravanje bez odgovora, šaljite mu samo propuštene pozive i pogledajte kako ih vodi. Ako želite da zadržite broj, Starter košta $30 mesečno ($24 mesečno uz godišnje plaćanje) za 150 minuta, bez naknade za aktivaciju, a pretplatu otkazujete bez naknade. [Počnite besplatno](https://app.lobbystack.com/sr/signup) ili [uporedite pakete](/sr/pricing/).
+Paket Free u CallCenter-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Pozovite svoj kod za preusmeravanje bez odgovora, šaljite mu samo propuštene pozive i pogledajte kako ih vodi. Ako želite da zadržite broj, Starter košta $30 mesečno ($24 mesečno uz godišnje plaćanje) za 150 minuta, bez naknade za aktivaciju, a pretplatu otkazujete bez naknade. [Počnite besplatno](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) ili [uporedite pakete](/sr/pricing/).

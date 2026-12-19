@@ -16,7 +16,7 @@ import { parseArgs } from "node:util";
 
 import { eq, sql } from "drizzle-orm";
 
-import { appointments, businesses as businessTable, createDatabaseClient, roleDatabaseUrl, users, withBusinessTransaction } from "@lobbystack/db";
+import { appointments, businesses as businessTable, createDatabaseClient, roleDatabaseUrl, users, withBusinessTransaction } from "@callcenter/db";
 import {
   createAgentRule,
   createBusiness,
@@ -27,7 +27,7 @@ import {
   replaceBusinessHoursInTransaction,
   saveAgentSettingsInTransaction,
   updateBusiness,
-} from "@lobbystack/domain";
+} from "@callcenter/domain";
 
 for (const file of [".env.local", ".env"]) {
   try {
@@ -638,7 +638,7 @@ const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]", "postgres
 // Demo data belongs in a development database. Checks every connection the script opens.
 function assertSafeDatabase() {
   if (process.env.NODE_ENV === "production") throw new Error("Refusing to seed with NODE_ENV=production.");
-  for (const role of ["lobbystack_app", "lobbystack_auth"] as const) {
+  for (const role of ["callcenter_app", "callcenter_auth"] as const) {
     const url = new URL(roleDatabaseUrl(role));
     const database = decodeURIComponent(url.pathname.slice(1));
     if (!LOCAL_HOSTS.has(url.hostname) && !database.endsWith("_test")) {
@@ -672,8 +672,8 @@ async function main() {
 
   if (!values.email) throw new Error("Pass --email with the address of the account to seed into.");
   assertSafeDatabase();
-  const auth = createDatabaseClient("lobbystack_auth");
-  const app = createDatabaseClient("lobbystack_app");
+  const auth = createDatabaseClient("callcenter_auth");
+  const app = createDatabaseClient("callcenter_app");
   try {
     const [account] = await auth.db
       .select({ id: users.id, email: users.email })

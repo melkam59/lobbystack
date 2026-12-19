@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 
 import type { Locale } from "@/marketing/i18n"
 

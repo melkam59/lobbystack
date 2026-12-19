@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { inboxItems } from "@lobbystack/db";
+import { inboxItems } from "@callcenter/db";
 
 export const EXPIRED_FOLLOW_UP_TITLE = "Expired voice message";
 // The stored placeholder is kept stable for migration reconciliation. Shown text

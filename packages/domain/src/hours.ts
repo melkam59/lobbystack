@@ -1,4 +1,4 @@
-import type { HoursWindow } from "@lobbystack/shared";
+import type { HoursWindow } from "@callcenter/shared";
 import { DateTime } from "luxon";
 
 // Weekly opening hours: zero or more windows per weekday, in local minutes

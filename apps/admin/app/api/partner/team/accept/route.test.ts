@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ accept: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ acceptPartnerInvitation: fixture.accept, hashPartnerToken: (token: string) => createHash("sha256").update(token).digest("hex") }));
+vi.mock("@callcenter/domain", () => ({ acceptPartnerInvitation: fixture.accept, hashPartnerToken: (token: string) => createHash("sha256").update(token).digest("hex") }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

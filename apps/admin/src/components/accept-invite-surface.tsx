@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { PackageSubscriptionStatus } from "@lobbystack/shared";
+import type { PackageSubscriptionStatus } from "@callcenter/shared";
 
 import { useBranding } from "./branding-provider";
 import { ReplacementOnboardingShell } from "./replacement-onboarding-shell";

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 
-import { businesses, createDatabaseClient } from "@lobbystack/db";
+import { businesses, createDatabaseClient } from "@callcenter/db";
 
 import agent from "../public/locales/en/agent.json" with { type: "json" };
 import onboarding from "../public/locales/en/onboarding.json" with { type: "json" };
@@ -19,7 +19,7 @@ const PROFILE = "Harbor Dental is a family dental clinic in Toronto.\nPlans and 
 function migrator() {
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  return createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  return createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
 }
 
 // Removes only this test's user and business, so copies running in parallel keep theirs.
@@ -36,7 +36,7 @@ test("Business details leaves the business profile out and the API refuses one",
   const email = `${prefix}-${randomUUID()}@example.invalid`;
   let businessId: string | undefined;
   try {
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
     await isolateAuthRateLimit(page, email, testInfo);
     await page.goto("/en/signup");
     await page.locator('input[type="email"]').fill(email);

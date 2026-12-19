@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { agents, appointmentChangeVerifications, appointments, auditLogs, businesses, businessHours, contacts, createDatabaseClient, outboxMessages, phoneNumbers, services, smsConsentEvents, staff, defaultAgentIdOf } from "@lobbystack/db";
-import { bookAppointment, cancelAppointmentForCaller, claimAppointmentChangeOtp, createAppointmentChangeVerification, issueAppointmentChangeOtp, markAppointmentChangeOtpSent, releaseAppointmentChangeOtp, rescheduleAppointmentForCaller, verifyAppointmentChangeOtp } from "@lobbystack/domain";
+import { agents, appointmentChangeVerifications, appointments, auditLogs, businesses, businessHours, contacts, createDatabaseClient, outboxMessages, phoneNumbers, services, smsConsentEvents, staff, defaultAgentIdOf } from "@callcenter/db";
+import { bookAppointment, cancelAppointmentForCaller, claimAppointmentChangeOtp, createAppointmentChangeVerification, issueAppointmentChangeOtp, markAppointmentChangeOtpSent, releaseAppointmentChangeOtp, rescheduleAppointmentForCaller, verifyAppointmentChangeOtp } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -19,7 +19,7 @@ function bookingSlot(daysFromNow: number): Date {
 }
 
 async function main(): Promise<void> {
-  const db = createDatabaseClient("lobbystack_migrator");
+  const db = createDatabaseClient("callcenter_migrator");
   const businessId = randomUUID();
   const foreignBusinessId = randomUUID();
   const callerPhone = "+14165550991";

@@ -4,7 +4,7 @@ seoTitle: "Cotización de recepcionista virtual: 13 precios para pymes"
 description: "Cotización de atención telefónica: tarifa mensual más un precio por minuto o por llamada. Con 40 llamadas al mes, va de $127 a $497 con personas y de $25.25 a $99 con IA."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/best-answering-service-for-small-business-hero.webp"
@@ -13,9 +13,9 @@ locale: "es"
 canonicalSlug: "best-answering-service-for-small-business"
 ---
 
-El mejor servicio de recepcionista virtual para una pequeña empresa es PATLive si quiere un servicio de atención telefónica con una persona en cada llamada, Smith.ai si busca IA con agentes humanos detrás, y una recepcionista con IA como AI-Receptionist.com, LobbyStack o Upfirst si el costo decide. Con 40 llamadas de tres minutos al mes, la cotización de los servicios con personas de abajo va de $127 a $497, y la de los servicios de IA de $25.25 a $99. Para cada tarifa y las facturas con 100 y 200 llamadas, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
+El mejor servicio de recepcionista virtual para una pequeña empresa es PATLive si quiere un servicio de atención telefónica con una persona en cada llamada, Smith.ai si busca IA con agentes humanos detrás, y una recepcionista con IA como AI-Receptionist.com, Digital Construct o Upfirst si el costo decide. Con 40 llamadas de tres minutos al mes, la cotización de los servicios con personas de abajo va de $127 a $497, y la de los servicios de IA de $25.25 a $99. Para cada tarifa y las facturas con 100 y 200 llamadas, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
-Revisamos los precios el 7 de diciembre de 2026 en la página de precios de cada proveedor, en dólares estadounidenses y sin impuestos. Si su negocio está en Francia, compare proveedores con precios en euros en nuestra guía de [secretaria virtual en Francia](/es/blog/outsourced-phone-answering-france/). LobbyStack escribió esta lista y vende una recepcionista con IA. Por eso aparece en la sección de IA, marcada como nuestra.
+Revisamos los precios el 7 de diciembre de 2026 en la página de precios de cada proveedor, en dólares estadounidenses y sin impuestos. Si su negocio está en Francia, compare proveedores con precios en euros en nuestra guía de [secretaria virtual en Francia](/es/blog/outsourced-phone-answering-france/). Digital Construct escribió esta lista y vende una recepcionista con IA. Por eso aparece en la sección de IA, marcada como nuestra.
 
 ## ¿Cuál es el mejor servicio de recepcionista virtual para pequeñas empresas?
 
@@ -34,7 +34,7 @@ Nuestro patrón de llamadas: 40 llamadas al mes de 3 minutos cada una, es decir,
 | Llamadas largas, cobro por llamada | [Smith.ai Virtual Front Desk](https://smith.ai/pricing/receptionists) | Personas | $300 por 30 llamadas | $415 |
 | IA con agentes humanos detrás | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA, que escala a personas | $50 por 25 llamadas | $95 en Basic, $150 en Pro |
 | Personas e IA en un mismo plan | [Abby Connect](https://www.abby.com/pricing/) | Personas e IA | $164 por 50 Abby Minutes | $394.30 |
-| IA para clientes que hablan muchos idiomas, con reservas (nuestro) | [LobbyStack Starter](/es/pricing/) | IA | $30 por 150 min | $30 |
+| IA para clientes que hablan muchos idiomas, con reservas (nuestro) | [Digital Construct Starter](/es/pricing/) | IA | $30 por 150 min | $30 |
 | IA con cobro por llamada | [Upfirst](https://upfirst.ai/pricing) | IA | $24.95 por 30 llamadas | $39.95 |
 | IA para clientes que llaman a menudo | [Goodcall](https://www.goodcall.com/pricing) | IA | $79 por 100 personas distintas que llaman | $79 |
 
@@ -46,7 +46,7 @@ Un servicio con personas pone a una persona al teléfono y cobra por minuto o po
 
 **Los servicios con personas** encajan con llamadas que exigen criterio, como un cliente molesto, una entrevista inicial larga o alguien que pide hablar con una persona. Usted paga ese tiempo, y los planes con personas de esta lista cuestan de $127 a $497 con 40 llamadas.
 
-**Los servicios con IA** cuestan menos con el mismo volumen: de $25.25 a $99 con 40 llamadas en los planes de IA e híbridos de esta lista. LobbyStack Starter cuesta $30 por 150 minutos y contesta 10 llamadas a la vez. La IA sigue las reglas que usted escribe: decida cuándo debe transferir una llamada o tomar un mensaje.
+**Los servicios con IA** cuestan menos con el mismo volumen: de $25.25 a $99 con 40 llamadas en los planes de IA e híbridos de esta lista. Digital Construct Starter cuesta $30 por 150 minutos y contesta 10 llamadas a la vez. La IA sigue las reglas que usted escribe: decida cuándo debe transferir una llamada o tomar un mensaje.
 
 **Los servicios híbridos** vienen de empresas que tienen recepcionistas humanas y con IA, de modo que un cliente molesto o una pregunta inusual pueden llegar a una persona. Smith.ai y Moneypenny venden planes de IA por llamada que pasan llamadas a su personal, y Abby Connect descuenta minutos humanos y de IA de un mismo plan.
 
@@ -145,7 +145,7 @@ Al 7 de diciembre de 2026, Moneypenny cobra $165 al mes por 50 minutos de atenci
 
 ## Mejores servicios de atención telefónica con IA
 
-Una recepcionista con IA contesta con software y después reserva, transfiere o toma un mensaje según sus reglas. Nuestra página de [atención telefónica con IA para pequeñas empresas](/es/solutions/ai-phone-answering/) muestra cómo LobbyStack atiende una llamada. Los cinco de abajo van en orden de costo con 40 llamadas. No hicimos un perfil de Dialzara: cuesta $29 por 60 minutos más $0.48 por minuto adicional, o $57.80 con 40 llamadas, y contesta en 10 idiomas, entre ellos el inglés y el español.
+Una recepcionista con IA contesta con software y después reserva, transfiere o toma un mensaje según sus reglas. Nuestra página de [atención telefónica con IA para pequeñas empresas](/es/solutions/ai-phone-answering/) muestra cómo Digital Construct atiende una llamada. Los cinco de abajo van en orden de costo con 40 llamadas. No hicimos un perfil de Dialzara: cuesta $29 por 60 minutos más $0.48 por minuto adicional, o $57.80 con 40 llamadas, y contesta en 10 idiomas, entre ellos el inglés y el español.
 
 ### AI-Receptionist.com
 
@@ -153,17 +153,17 @@ Una recepcionista con IA contesta con software y después reserva, transfiere o 
 - **Con 40 llamadas:** $25.25 con 45 minutos Booster. Usted compra los minutos Booster en paquetes, y no caducan.
 - **Incluye:** reservas en Google Calendar y transferencias en el plan de $14, que atiende 2 llamadas a la vez. La lista de planes muestra mensajes de texto desde el plan Solopreneur de $99.
 - **Idiomas y alcance:** más de 55 idiomas, solo en Estados Unidos y Canadá, y una prueba de 7 días con 30 minutos en vivo y sin tarjeta.
-- **Dónde gana:** tiene el precio de entrada más bajo que encontramos, unos $0.187 por minuto, por debajo de los $0.20 de LobbyStack Starter.
+- **Dónde gana:** tiene el precio de entrada más bajo que encontramos, unos $0.187 por minuto, por debajo de los $0.20 de Digital Construct Starter.
 - **Elíjalo si** quiere el punto de partida más barato y no necesita mensajes de texto.
 
-### LobbyStack (nuestro)
+### Digital Construct (nuestro)
 
-- **Precio (revisado el 7 de diciembre de 2026):** Starter cuesta $30 al mes por 150 minutos, y después $0.20 por minuto. Vea los [precios de LobbyStack](/es/pricing/).
+- **Precio (revisado el 7 de diciembre de 2026):** Starter cuesta $30 al mes por 150 minutos, y después $0.20 por minuto. Vea los [precios de Digital Construct](/es/pricing/).
 - **Cómo factura:** por segundo, sin redondeo: una llamada de 90 segundos usa 1.5 minutos. No cuentan las llamadas de menos de 10 segundos ni las que la recepcionista corta por spam.
 - **Incluye:** reservas en Google Calendar, Cal.com o Calendly según su horario, sus servicios y su personal; SMS de confirmación y de recordatorio 24 horas antes a números de Estados Unidos, Canadá y Puerto Rico cuando quien llama lo acepta; y 20 intentos de transferencia al mes.
 - **Idiomas:** cada llamada empieza en el idioma predeterminado del negocio, y la recepcionista cambia de idioma cuando quien llama habla otro, entre más de 70 idiomas con OpenAI GPT-Live.
 - **Números y configuración:** números en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda, o desvíe su número actual. Free contesta 5 llamadas a la vez, Starter 10 y Pro no tiene límite. No hay tarifa de configuración en ningún plan, y puede cancelar en cualquier momento sin cargos por cancelación. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta.
-- **Dónde se queda corto:** no hay una persona al teléfono, no conecta más calendarios que Google Calendar, Cal.com y Calendly, y no se sincroniza con software de gestión de consultorios ni de servicios de campo. LobbyStack transfiere sin anunciar la llamada. La IA no responde mensajes de texto, y LobbyStack no afirma cumplir HIPAA.
+- **Dónde se queda corto:** no hay una persona al teléfono, no conecta más calendarios que Google Calendar, Cal.com y Calendly, y no se sincroniza con software de gestión de consultorios ni de servicios de campo. Digital Construct transfiere sin anunciar la llamada. La IA no responde mensajes de texto, y Digital Construct no afirma cumplir HIPAA.
 - **Elíjalo si** quiere que la recepcionista conteste cada llamada y reserve citas por $30 al mes, su propio equipo se encarga de las transferencias urgentes y sus clientes hablan muchos idiomas.
 
 ### Upfirst
@@ -172,7 +172,7 @@ Una recepcionista con IA contesta con software y después reserva, transfiere o 
 - **Incluye en todos los planes:** reservas en Google, Outlook, Clio, Acuity, Calendly o Square, además de transferencias asistidas y mensajes de texto en ambos sentidos.
 - **No cobra:** las llamadas de spam que bloquea su IA.
 - **Idiomas y prueba:** más de 30 idiomas, una prueba de 14 días sin tarjeta y portabilidad del número sin costo adicional.
-- **Dónde gana:** conecta más calendarios que LobbyStack e incluye reservas, transferencias y mensajes de texto en su plan más barato.
+- **Dónde gana:** conecta más calendarios que Digital Construct e incluye reservas, transferencias y mensajes de texto en su plan más barato.
 - **Elíjalo si** reserva en Outlook, Clio, Acuity o Square, o si sus llamadas son largas.
 
 ### Rosie
@@ -180,7 +180,7 @@ Una recepcionista con IA contesta con software y después reserva, transfiere o 
 - **Precio (revisado el 7 de diciembre de 2026):** $49 por 250 minutos, o $149 por 1,000. Vea los [precios de Rosie](https://heyrosie.com/pricing).
 - **Límites:** las reservas en calendario, las transferencias y los mensajes de texto durante la llamada empiezan en $149, y el plan de $49 envía enlaces de reserva por mensaje de texto. Lea [cómo funcionan los planes y límites de Rosie](/es/blog/rosie-ai-alternative/).
 - **Idiomas y prueba:** inglés y español, con una prueba de 7 días.
-- **Dónde gana:** unos $0.196 por minuto en el plan de entrada, por debajo de la tarifa de LobbyStack Starter.
+- **Dónde gana:** unos $0.196 por minuto en el plan de entrada, por debajo de la tarifa de Digital Construct Starter.
 - **Elíjalo si** necesita tomar mensajes más que reservar citas.
 
 ### Goodcall
@@ -212,45 +212,45 @@ Decida primero quién debe contestar: una persona, la IA o la IA con una persona
 
 ### Ajuste la unidad de cobro a la duración de sus llamadas
 
-Los planes por minuto favorecen las llamadas cortas, los planes por llamada favorecen las largas (Smith.ai, Upfirst) y los planes por persona que llama favorecen a los clientes que llaman a menudo (Goodcall). El redondeo también cambia la factura. SAS, Davinci Virtual y LobbyStack facturan por segundo, y PATLive en tramos de 6 segundos después de un minuto mínimo. Abby Connect, Ambs Call Center y Moneypenny redondean a 30 segundos, Ruby a 60 segundos, y MAP Communications, The Perfect Answer y Answering Service Care al minuto completo. Con redondeo a 60 segundos, una llamada de 40 segundos cuesta un minuto entero.
+Los planes por minuto favorecen las llamadas cortas, los planes por llamada favorecen las largas (Smith.ai, Upfirst) y los planes por persona que llama favorecen a los clientes que llaman a menudo (Goodcall). El redondeo también cambia la factura. SAS, Davinci Virtual y Digital Construct facturan por segundo, y PATLive en tramos de 6 segundos después de un minuto mínimo. Abby Connect, Ambs Call Center y Moneypenny redondean a 30 segundos, Ruby a 60 segundos, y MAP Communications, The Perfect Answer y Answering Service Care al minuto completo. Con redondeo a 60 segundos, una llamada de 40 segundos cuesta un minuto entero.
 
 ### Revise el horario de cobertura y los idiomas
 
-Ruby, PATLive y AnswerFirst no cobran extra por noches, fines de semana ni días festivos, y Abby Connect no cobra extra los fines de semana. Las preguntas frecuentes de Davinci Virtual sitúan a su equipo en vivo de lunes a viernes, de 8 a. m. a 8 p. m., hora del Este, mientras que su página de recepcionistas en vivo dice 24/7, así que pregunte antes de contar con las noches. La mayoría de los servicios con personas de esta lista atienden en inglés y español. Entre los servicios con IA, Upfirst indica más de 30 idiomas y AI-Receptionist.com más de 55. LobbyStack cambia al idioma de quien llama, entre más de 70.
+Ruby, PATLive y AnswerFirst no cobran extra por noches, fines de semana ni días festivos, y Abby Connect no cobra extra los fines de semana. Las preguntas frecuentes de Davinci Virtual sitúan a su equipo en vivo de lunes a viernes, de 8 a. m. a 8 p. m., hora del Este, mientras que su página de recepcionistas en vivo dice 24/7, así que pregunte antes de contar con las noches. La mayoría de los servicios con personas de esta lista atienden en inglés y español. Entre los servicios con IA, Upfirst indica más de 30 idiomas y AI-Receptionist.com más de 55. Digital Construct cambia al idioma de quien llama, entre más de 70.
 
 ### Pregunte cuánto cuestan las reservas, las transferencias y los mensajes de texto
 
-Las recepcionistas humanas de Smith.ai cobran $1.50 por llamada para reservar, y Davinci Virtual solo reserva en los planes Premium desde $249. SAS cobra $0.10 por minuto y Ambs Call Center $0.06 por minuto mientras le pasan una llamada a usted. PATLive cobra $50 una sola vez para activar los mensajes de texto. LobbyStack envía por SMS confirmaciones y recordatorios de reserva a números de Estados Unidos, Canadá y Puerto Rico, pero su IA no responde mensajes de texto.
+Las recepcionistas humanas de Smith.ai cobran $1.50 por llamada para reservar, y Davinci Virtual solo reserva en los planes Premium desde $249. SAS cobra $0.10 por minuto y Ambs Call Center $0.06 por minuto mientras le pasan una llamada a usted. PATLive cobra $50 una sola vez para activar los mensajes de texto. Digital Construct envía por SMS confirmaciones y recordatorios de reserva a números de Estados Unidos, Canadá y Puerto Rico, pero su IA no responde mensajes de texto.
 
 ### Revise la tarifa de configuración
 
-Davinci Virtual cobra $95 por configurar la atención con personas, Ambs Call Center $85 y Answering Service Care $50, y la hoja de precios de 2025 de AnswerConnect indica $49.99. Moneypenny y Nexa cobran una tarifa de configuración sin publicar el importe. La mayoría de los demás no indican ninguna, y LobbyStack no cobra ninguna en ningún plan.
+Davinci Virtual cobra $95 por configurar la atención con personas, Ambs Call Center $85 y Answering Service Care $50, y la hoja de precios de 2025 de AnswerConnect indica $49.99. Moneypenny y Nexa cobran una tarifa de configuración sin publicar el importe. La mayoría de los demás no indican ninguna, y Digital Construct no cobra ninguna en ningún plan.
 
 ## Preguntas frecuentes
 
 ### ¿Qué servicios de atención telefónica contestan en español?
 
-Ruby, PATLive y Abby Connect incluyen recepcionistas que hablan español sin costo adicional, y Moneypenny, MAP Communications, The Perfect Answer y Ambs Call Center indican el español o la atención bilingüe en todos sus planes. Smith.ai cobra $1 por llamada por una línea en español, Answering Service Care $1 por minuto por la traducción en vivo, y la hoja de precios de 2025 de AnswerConnect lo incluye como complemento. LobbyStack abre cada llamada en el idioma predeterminado del negocio y después cambia al idioma de quien llama, entre más de 70 idiomas, incluido el español. Nuestra guía de [servicios de recepcionista bilingüe](/es/blog/bilingual-answering-service/) compara horarios en español y precios.
+Ruby, PATLive y Abby Connect incluyen recepcionistas que hablan español sin costo adicional, y Moneypenny, MAP Communications, The Perfect Answer y Ambs Call Center indican el español o la atención bilingüe en todos sus planes. Smith.ai cobra $1 por llamada por una línea en español, Answering Service Care $1 por minuto por la traducción en vivo, y la hoja de precios de 2025 de AnswerConnect lo incluye como complemento. Digital Construct abre cada llamada en el idioma predeterminado del negocio y después cambia al idioma de quien llama, entre más de 70 idiomas, incluido el español. Nuestra guía de [servicios de recepcionista bilingüe](/es/blog/bilingual-answering-service/) compara horarios en español y precios.
 
 ### ¿Puedo conservar el número de teléfono de mi negocio?
 
-Sí. Con la mayoría de los servicios, usted configura en su operador el desvío de llamadas a un número que le da el servicio, y sus clientes siguen marcando el número que conocen. Upfirst también porta números sin costo adicional. Con LobbyStack, usted desvía su número actual a su número de LobbyStack, o contacta al equipo si prefiere portarlo.
+Sí. Con la mayoría de los servicios, usted configura en su operador el desvío de llamadas a un número que le da el servicio, y sus clientes siguen marcando el número que conocen. Upfirst también porta números sin costo adicional. Con Digital Construct, usted desvía su número actual a su número de Digital Construct, o contacta al equipo si prefiere portarlo.
 
 ### ¿Los servicios de atención telefónica exigen contrato?
 
-La mayoría no. PATLive, SAS, Smith.ai y Abby Connect funcionan mes a mes. Davinci Virtual pide 30 días de aviso por escrito para cancelar, Moneypenny 30 días, y los planes de IA de Smith.ai 30 días. Con LobbyStack, usted cancela en cualquier momento desde la configuración de facturación, sin cargos por cancelación.
+La mayoría no. PATLive, SAS, Smith.ai y Abby Connect funcionan mes a mes. Davinci Virtual pide 30 días de aviso por escrito para cancelar, Moneypenny 30 días, y los planes de IA de Smith.ai 30 días. Con Digital Construct, usted cancela en cualquier momento desde la configuración de facturación, sin cargos por cancelación.
 
 ### ¿Un servicio de atención telefónica puede reservar citas?
 
-Sí, aunque el precio varía. Las recepcionistas humanas de Smith.ai cobran $1.50 por cada llamada con reserva, Davinci Virtual solo reserva en los planes Premium desde $249, y Rosie reserva en un calendario desde $149. Upfirst, AI-Receptionist.com y LobbyStack reservan en sus planes de pago más baratos. LobbyStack reserva en Google Calendar, Cal.com o Calendly, los únicos calendarios que conecta.
+Sí, aunque el precio varía. Las recepcionistas humanas de Smith.ai cobran $1.50 por cada llamada con reserva, Davinci Virtual solo reserva en los planes Premium desde $249, y Rosie reserva en un calendario desde $149. Upfirst, AI-Receptionist.com y Digital Construct reservan en sus planes de pago más baratos. Digital Construct reserva en Google Calendar, Cal.com o Calendly, los únicos calendarios que conecta.
 
 ### ¿Los servicios de atención telefónica cobran las llamadas de spam?
 
-Algunos no. Las recepcionistas de Smith.ai no cobran el spam cuando sus líneas transmiten el identificador de llamadas, y su IA bloquea los números de spam conocidos y le deja quitar hasta el 10% de las llamadas del mes como spam. The Perfect Answer, Upfirst y Goodcall dejan el spam fuera de la factura. LobbyStack no cuenta las llamadas de menos de 10 segundos ni las que su recepcionista corta por spam. Ambs Call Center, en cambio, descuenta de sus minutos las llamadas de vendedores.
+Algunos no. Las recepcionistas de Smith.ai no cobran el spam cuando sus líneas transmiten el identificador de llamadas, y su IA bloquea los números de spam conocidos y le deja quitar hasta el 10% de las llamadas del mes como spam. The Perfect Answer, Upfirst y Goodcall dejan el spam fuera de la factura. Digital Construct no cuenta las llamadas de menos de 10 segundos ni las que su recepcionista corta por spam. Ambs Call Center, en cambio, descuenta de sus minutos las llamadas de vendedores.
 
 ### ¿Hay un servicio de atención telefónica gratuito para pequeñas empresas?
 
-Ningún servicio con personas de esta lista es gratuito, y los planes de IA de Smith.ai empiezan en $50 al mes. LobbyStack Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, y Goodcall ofrece un agente de demostración gratuito. Nuestra guía del [costo de una recepcionista con IA, con planes gratuitos y pruebas](/es/blog/ai-receptionist-savings/) recoge el resto.
+Ningún servicio con personas de esta lista es gratuito, y los planes de IA de Smith.ai empiezan en $50 al mes. Digital Construct Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, y Goodcall ofrece un agente de demostración gratuito. Nuestra guía del [costo de una recepcionista con IA, con planes gratuitos y pruebas](/es/blog/ai-receptionist-savings/) recoge el resto.
 
 ## Veredicto
 
@@ -258,8 +258,8 @@ Elija según quién debe contestar su teléfono.
 
 - **Una persona en cada llamada:** PATLive por su tarifa publicada y su prueba de 14 días, Specialty Answering Service por la facturación por segundo y un excedente bajo, o Ruby por su personal premium 24/7 con español incluido. AnswerNet tiene los planes por minuto publicados más baratos si sus clientes hablan inglés.
 - **IA con personas detrás:** Smith.ai si quiere un plan de IA por llamada desde $50, o Abby Connect si prefiere que un solo equipo gestione la atención humana y la de IA.
-- **Solo IA:** LobbyStack si quiere que la recepcionista conteste cada llamada y reserve en Google Calendar, Cal.com o Calendly por $30 al mes, su propio equipo se encarga de las transferencias urgentes y sus clientes hablan muchos idiomas. AI-Receptionist.com tiene un plan de pago más barato ($14), Upfirst conecta más calendarios y Goodcall encaja con clientes que llaman a menudo.
+- **Solo IA:** Digital Construct si quiere que la recepcionista conteste cada llamada y reserve en Google Calendar, Cal.com o Calendly por $30 al mes, su propio equipo se encarga de las transferencias urgentes y sus clientes hablan muchos idiomas. AI-Receptionist.com tiene un plan de pago más barato ($14), Upfirst conecta más calendarios y Goodcall encaja con clientes que llaman a menudo.
 
-Si necesita una persona en cada llamada o sincronización con software de gestión de consultorios o de servicios de campo, LobbyStack no le conviene. Elija un servicio con personas o uno hecho para su sector.
+Si necesita una persona en cada llamada o sincronización con software de gestión de consultorios o de servicios de campo, Digital Construct no le conviene. Elija un servicio con personas o uno hecho para su sector.
 
-**[Pruebe LobbyStack gratis](https://app.lobbystack.com/es/signup).** Añada los datos de su negocio y su saludo, y pruebe la recepcionista con 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Para conservar el número, Starter cuesta $30 al mes sin tarifa de configuración, y puede cancelar en cualquier momento. Compare los planes en los [precios de LobbyStack](/es/pricing/).
+**[Pruebe Digital Construct gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup).** Añada los datos de su negocio y su saludo, y pruebe la recepcionista con 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Para conservar el número, Starter cuesta $30 al mes sin tarifa de configuración, y puede cancelar en cualquier momento. Compare los planes en los [precios de Digital Construct](/es/pricing/).

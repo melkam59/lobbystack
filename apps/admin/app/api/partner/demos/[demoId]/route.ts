@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { deletePartnerDemo, publishPartnerDemo, revokePartnerDemo, rotatePartnerDemoToken } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { deletePartnerDemo, publishPartnerDemo, revokePartnerDemo, rotatePartnerDemoToken } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 import { withStripeConnect } from "@/lib/stripe-connect";

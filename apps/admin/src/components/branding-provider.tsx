@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { i18n as I18nextInstance } from "i18next";
 
 import { setI18nAppName } from "@/i18n";
-import { BRANDING_API_PATH, DEFAULT_BRANDING_SNAPSHOT, brandLogoSrc, parseBrandingResponse, type BrandingSnapshot, type PartnerBranding } from "@/lib/branding-snapshot";
+import { BRANDING_API_PATH, DEFAULT_BRANDING_SNAPSHOT, brandTabIconSrc, parseBrandingResponse, type BrandingSnapshot, type PartnerBranding } from "@/lib/branding-snapshot";
 
 type BrandingContextValue = {
   appName: string;
@@ -45,8 +45,8 @@ function useDocumentBranding(rendered: BrandingSnapshot, shown: Shown) {
   const { appName: shownName, logoUrl: shownLogo, ready } = shown;
   useEffect(() => {
     if (!ready || (renderedName === shownName && renderedLogo === shownLogo)) return;
-    const renderedIcon = brandLogoSrc({ appName: renderedName, logoUrl: renderedLogo });
-    const shownIcon = brandLogoSrc({ appName: shownName, logoUrl: shownLogo }) ?? NO_ICON;
+    const renderedIcon = brandTabIconSrc({ appName: renderedName, logoUrl: renderedLogo });
+    const shownIcon = brandTabIconSrc({ appName: shownName, logoUrl: shownLogo }) ?? NO_ICON;
     let appliedTitle: string | null = null;
     const apply = () => {
       const title = document.title;

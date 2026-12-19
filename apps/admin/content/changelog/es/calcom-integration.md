@@ -9,6 +9,6 @@ category: "Producto"
 
 Ahora puede conectar Cal.com desde **Integraciones**. Elija un tipo de evento, y cada cita que reserve su recepcionista de IA aparecerá en Cal.com como una reserva de ese tipo. Sus otras reservas de Cal.com, y los calendarios que Cal.com revisa, bloquean esas horas para quienes llaman.
 
-Los cambios que haga en Cal.com vuelven a LobbyStack. Si cancela una reserva allí, LobbyStack cancela la cita. Si mueve una, LobbyStack mueve la cita y su recordatorio. En ambos casos recibe una alerta, y usted avisa a la persona de la nueva hora.
+Los cambios que haga en Cal.com vuelven a Digital Construct. Si cancela una reserva allí, Digital Construct cancela la cita. Si mueve una, Digital Construct mueve la cita y su recordatorio. En ambos casos recibe una alerta, y usted avisa a la persona de la nueva hora.
 
-Cal.com recibe el nombre y el teléfono de quien llama y una dirección de correo sustituta, así que no le envía correos. Su correo real queda en las notas de la reserva para su equipo. Para conectar su cuenta, empiece por la [guía de integraciones](https://docs.lobbystack.com/es/integrations/overview).
+Cal.com recibe el nombre y el teléfono de quien llama y una dirección de correo sustituta, así que no le envía correos. Su correo real queda en las notas de la reserva para su equipo. Para conectar su cuenta, empiece por la [guía de integraciones](https://docs.callcenter.srv1912542.hstgr.cloud/es/integrations/overview).

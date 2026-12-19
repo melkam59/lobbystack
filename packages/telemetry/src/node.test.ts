@@ -111,13 +111,13 @@ describe("OTel exception redaction", () => {
 
   it("initializes as a no-op when no OTLP endpoint is configured", async () => {
     vi.stubEnv("OTEL_EXPORTER_OTLP_ENDPOINT", "");
-    await expect(initializeTelemetry({ serviceName: "lobbystack-test" })).resolves.toBeUndefined();
+    await expect(initializeTelemetry({ serviceName: "callcenter-test" })).resolves.toBeUndefined();
     await expect(shutdownTelemetry()).resolves.toBeUndefined();
   });
 
   it("leaves no timer pending after a fast shutdown", async () => {
     vi.stubEnv("OTEL_EXPORTER_OTLP_ENDPOINT", "");
-    await initializeTelemetry({ serviceName: "lobbystack-test" });
+    await initializeTelemetry({ serviceName: "callcenter-test" });
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
       await shutdownTelemetry();
@@ -141,7 +141,7 @@ describe("OTel exception redaction", () => {
     if (!address || typeof address === "string") throw new Error("OTLP test receiver did not start.");
 
     try {
-      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "lobbystack-test" });
+      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "callcenter-test" });
       getLogger("telemetry-test").emit({ body: "shut down quickly" });
       vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
       const startedAt = Date.now();
@@ -171,7 +171,7 @@ describe("OTel exception redaction", () => {
     if (!address || typeof address === "string") throw new Error("OTLP test receiver did not start.");
 
     try {
-      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "lobbystack-test" });
+      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "callcenter-test" });
       getLogger("telemetry-test").emit({ body: "flush before exit" });
 
       await forceFlushTelemetryLogs();
@@ -203,7 +203,7 @@ describe("OTel exception redaction", () => {
     const consoleWarn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
     try {
-      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "lobbystack-test" });
+      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "callcenter-test" });
       console.error("[worker] job failed for %s", "person@example.com");
       console.warn("[admin] slow query");
 

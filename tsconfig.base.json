@@ -16,17 +16,17 @@
     "declarationMap": true,
     "sourceMap": true,
     "paths": {
-      "@lobbystack/agent-core": ["./packages/agent-core/src"],
-      "@lobbystack/agent-core/*": ["./packages/agent-core/src/*"],
-      "@lobbystack/contracts": ["./packages/contracts/src"],
-      "@lobbystack/db": ["./packages/db/src"],
-      "@lobbystack/domain": ["./packages/domain/src"],
-      "@lobbystack/jobs": ["./packages/jobs/src"],
-      "@lobbystack/providers": ["./packages/providers/src"],
-      "@lobbystack/providers/*": ["./packages/providers/src/*"],
-      "@lobbystack/shared": ["./packages/shared/src"],
-      "@lobbystack/telemetry": ["./packages/telemetry/src"],
-      "@lobbystack/telemetry/*": ["./packages/telemetry/src/*"]
+      "@callcenter/agent-core": ["./packages/agent-core/src"],
+      "@callcenter/agent-core/*": ["./packages/agent-core/src/*"],
+      "@callcenter/contracts": ["./packages/contracts/src"],
+      "@callcenter/db": ["./packages/db/src"],
+      "@callcenter/domain": ["./packages/domain/src"],
+      "@callcenter/jobs": ["./packages/jobs/src"],
+      "@callcenter/providers": ["./packages/providers/src"],
+      "@callcenter/providers/*": ["./packages/providers/src/*"],
+      "@callcenter/shared": ["./packages/shared/src"],
+      "@callcenter/telemetry": ["./packages/telemetry/src"],
+      "@callcenter/telemetry/*": ["./packages/telemetry/src/*"]
     }
   }
 }

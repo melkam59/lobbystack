@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, calls, contacts, createDatabaseClient, users, withBusinessTransaction } from "@lobbystack/db";
-import { deleteContact, listContacts } from "@lobbystack/domain";
+import { businesses, businessMemberships, calls, contacts, createDatabaseClient, users, withBusinessTransaction } from "@callcenter/db";
+import { deleteContact, listContacts } from "@callcenter/domain";
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 async function main() {
-  const auth = createDatabaseClient("lobbystack_auth"); const worker = createDatabaseClient("lobbystack_worker"); const app = createDatabaseClient("lobbystack_app");
+  const auth = createDatabaseClient("callcenter_auth"); const worker = createDatabaseClient("callcenter_worker"); const app = createDatabaseClient("callcenter_app");
   const userId = randomUUID(); const businessId = randomUUID(); const foreignId = randomUUID();
   const ids = Array.from({ length: 101 }, () => randomUUID());
   const baseline = new Date("2026-01-01T12:00:00Z"); const callAt = new Date("2026-02-01T12:00:00Z");

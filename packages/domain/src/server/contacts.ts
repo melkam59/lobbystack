@@ -1,6 +1,6 @@
 import { and, asc, count, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
 
-import { appointments, auditLogs, calls, contacts, conversations, enqueueOutbox, inOrder, messages, services, staff, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, auditLogs, calls, contacts, conversations, enqueueOutbox, inOrder, messages, services, staff, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { loadContactAddressInTransaction, normalizeContactAddress, saveContactAddressInTransaction, type ContactAddress } from "./contactAddresses";

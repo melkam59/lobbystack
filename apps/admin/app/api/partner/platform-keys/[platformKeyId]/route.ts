@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { revokePartnerPlatformKey, updatePartnerPlatformKey } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { revokePartnerPlatformKey, updatePartnerPlatformKey } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 

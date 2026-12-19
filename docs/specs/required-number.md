@@ -12,7 +12,7 @@ Onboarding also asks questions that don't move the owner closer to an answered c
 
 ## Solution
 
-A direct customer signs up, gives their website, and picks a number. Onboarding no longer asks for their mobile or for a goal. The only way past the number step without a number is a country where LobbyStack sells none.
+A direct customer signs up, gives their website, and picks a number. Onboarding no longer asks for their mobile or for a goal. The only way past the number step without a number is a country where Digital Construct Call Center sells none.
 
 After **Meet your agent**, the owner's first call, onboarding shows the plans as its last step, with no way to close them. The first card, **Start 14-day free trial**, needs no card. **Starter** and **Pro** follow with **Subscribe**. While the trial runs, the sidebar shows **Free trial · Nd left** with **View plans**.
 
@@ -24,7 +24,7 @@ Home's Getting started changes for a business that has, or had, a number:
 4. Add opening hours, only when the agent books directly and no hours are saved
 5. Add more sources
 
-Step 3 finishes on its own when LobbyStack sees the first forwarded call, and shows the line it learned: "Forwarding from +1 …".
+Step 3 finishes on its own when Digital Construct Call Center sees the first forwarded call, and shows the line it learned: "Forwarding from +1 …".
 
 Partners' businesses and white-label businesses keep their onboarding, their Getting started and their trial-number rules.
 
@@ -32,24 +32,24 @@ Partners' businesses and white-label businesses keep their onboarding, their Get
 
 The product owner made these calls. Each one is settled.
 
-- **No skip for direct customers.** A direct customer can't skip the number step. The only fallback is a country where LobbyStack can't provide numbers. The server trusts the country the owner picks and logs it.
+- **No skip for direct customers.** A direct customer can't skip the number step. The only fallback is a country where Digital Construct Call Center can't provide numbers. The server trusts the country the owner picks and logs it.
 - **Self-hosted keeps the skip.** A self-hosted direct business keeps "I'll add a number later".
 - **Partners don't change.** Partners' businesses and white-label businesses keep their flow and their trial-number rules exactly.
-- **Plans after Meet your agent.** Onboarding asks for no payment before the owner hears their agent. Direct onboarding runs: business name, website, language, Pick your agent's phone number, How did you hear about LobbyStack (required), Meet your agent, then the plans screen (`choose_plan`) as the last step before Home.
+- **Plans after Meet your agent.** Onboarding asks for no payment before the owner hears their agent. Direct onboarding runs: business name, website, language, Pick your agent's phone number, How did you hear about Digital Construct Call Center (required), Meet your agent, then the plans screen (`choose_plan`) as the last step before Home.
 - **One plans moment.** The plans offer that opened after the first test that worked, on Meet your agent and on Home, is gone, so nobody sees the plans twice.
 - **Meet your agent stays as it is.** Its UI, copy and behavior don't change. Only where its button leads changes: the plans screen for a trial nobody pays for yet, Home otherwise.
-- **Country fallback only for a country without numbers.** The way on without a number appears only after the owner picks a country where LobbyStack sells no numbers. It's no general skip, and the server refuses it for a country with numbers.
+- **Country fallback only for a country without numbers.** The way on without a number appears only after the owner picks a country where Digital Construct Call Center sells no numbers. It's no general skip, and the server refuses it for a country with numbers.
 - **Existing calls count.** A direct business that already has a number and answered a real phone call, at any time, sees **Call your number** done.
 - **Plans screen.** It has no close button. The first card reads **Start 14-day free trial** and needs no card. It only moves onboarding on, because the trial clock started when the worker bought the number. **Starter** and **Pro** follow with **Subscribe**. Plan names don't change.
 - **Refused trial.** When the trial was refused (already used, network limited, unsupported country), the number step shows Starter, Pro and Enterprise, and no Free card.
 - **Sidebar chip.** While the trial runs, the sidebar footer shows **Free trial · Nd left** with **View plans**, which opens the existing upgrade dialog. In the trial's last week the chip shows alone: the top banner no longer counts down.
-- **After 14 days with no plan.** LobbyStack releases the number as it does today. The business drops to Free without a number: 30 minutes, browser and chat.
+- **After 14 days with no plan.** Digital Construct Call Center releases the number as it does today. The business drops to Free without a number: 30 minutes, browser and chat.
 - **Getting started for a business with a number,** in order: Read the rest of your site (manual, unchanged); Call your number (done on the first answered real phone call); Forward calls from your current number (opens the existing forwarding dialog, done on the first detected forwarded call, shows "Forwarding from +1 …", with an **It works** button after the test call as the fallback); Add opening hours (only when the agent books directly and no hours are saved, as today); Add more sources.
 - **Free after the trial.** With no number, the forwarding step says to choose a plan to get the number back.
 - **Classic list.** Partners' businesses and businesses that never had a number keep today's steps.
 - **No phone step for direct customers.** Onboarding drops "Verify your phone" (stage `verify_phone`) for direct customers. Partners keep it.
 - **No goal step.** Onboarding drops "What do you want your agent to do first?" (stage `goal`) for everyone. After the plans, onboarding goes to the attribution question.
-- **Attribution is required.** "How did you hear about LobbyStack?" has no Skip link, and the server refuses to move past it without an answer. Partners never see the step, as today.
+- **Attribution is required.** "How did you hear about Digital Construct Call Center?" has no Skip link, and the server refuses to move past it without an answer. Partners never see the step, as today.
 - **Back to dashboard.** A person who creates another workspace from the workspace switcher gets **Back to dashboard** in the onboarding header when they have a finished workspace. It opens that workspace's Home and leaves the new one as it is.
 - **Number step title.** The title names the agent: "Pick your agent's phone number". A new workspace's number goes to its default agent.
 
@@ -104,7 +104,7 @@ A request to move a direct business to `verify_phone` moves it to `phone_number`
 
 The number step loses "I'll add a number later" for direct cloud businesses. Its title reads "Pick your agent's phone number".
 
-**Country fallback:** the picker's **Country** list ends with **Other country**, which opens a list of the countries where LobbyStack sells no numbers. Beside the paid plans of a refused trial, a **Country** list holds every country, and picking one without numbers opens the same fallback. Only once the owner has picked such a country do the waitlist and **Continue without a number** show. The business's time zone doesn't open it; only a deployment that sells numbers nowhere opens it by itself. Continuing calls `POST /api/onboarding/phone-numbers/skip` with the country.
+**Country fallback:** the picker's **Country** list ends with **Other country**, which opens a list of the countries where Digital Construct Call Center sells no numbers. Beside the paid plans of a refused trial, a **Country** list holds every country, and picking one without numbers opens the same fallback. Only once the owner has picked such a country do the waitlist and **Continue without a number** show. The business's time zone doesn't open it; only a deployment that sells numbers nowhere opens it by itself. Continuing calls `POST /api/onboarding/phone-numbers/skip` with the country.
 
 `skipOnboardingNumber` enforces the rule on the server:
 
@@ -128,7 +128,7 @@ A direct owner no longer verifies a mobile in onboarding. The dashboard's trial 
 Where the dashboard asked for a mobile before, it now refuses the trial and shows the paid plans:
 
 - The network started a trial in the last 30 days: `trial_ip_limited`.
-- The request has no trusted address or no usable country, so LobbyStack can't check the network: `trial_not_available`.
+- The request has no trusted address or no usable country, so Digital Construct Call Center can't check the network: `trial_not_available`.
 
 Partners' businesses still verify a mobile, because their trial and their calls forward to it. The public API still requires a verified mobile for an API-claimed trial.
 

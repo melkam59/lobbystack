@@ -2,7 +2,7 @@ import { expect, test, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 
-import { numberTrials, phoneNumbers } from "@lobbystack/db";
+import { numberTrials, phoneNumbers } from "@callcenter/db";
 import common from "../../public/locales/en/common.json" with { type: "json" };
 import dashboard from "../../public/locales/en/dashboard.json" with { type: "json" };
 import onboarding from "../../public/locales/en/onboarding.json" with { type: "json" };

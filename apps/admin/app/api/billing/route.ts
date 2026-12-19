@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { and, desc, eq, sql } from "drizzle-orm";
 
-import { billingAccounts, billingTransactions, billingUsageEvents, billingUsageMonths } from "@lobbystack/db";
-import { billingAccess, getKnowledgeStorageUsageBytes, loadBillingContext, scheduledSubscriptionEndInTransaction, setOverageSpendingCap } from "@lobbystack/domain";
+import { billingAccounts, billingTransactions, billingUsageEvents, billingUsageMonths } from "@callcenter/db";
+import { billingAccess, getKnowledgeStorageUsageBytes, loadBillingContext, scheduledSubscriptionEndInTransaction, setOverageSpendingCap } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { hostedCheckoutOptions } from "@/lib/hosted-checkout";
 import type { BillingUsageViewModel } from "@/lib/page-view-models";

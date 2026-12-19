@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { agentRules, agents, billingAccounts, businessContextSnapshots, businesses, contacts, conversations, createDatabaseClient, outboxMessages, phoneNumbers, widgetKeys, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import type { BusinessContextSnapshot } from "@lobbystack/shared";
+import { agentRules, agents, billingAccounts, businessContextSnapshots, businesses, contacts, conversations, createDatabaseClient, outboxMessages, phoneNumbers, widgetKeys, type Database, type DatabaseTransaction } from "@callcenter/db";
+import type { BusinessContextSnapshot } from "@callcenter/shared";
 
 import { snapshotForAgent } from "../snapshot";
 import { archiveAgentInTransaction, createAgentInTransaction, moveChannelInTransaction, pausedAgentIds, setDefaultAgentInTransaction } from "./agents";
@@ -13,14 +13,14 @@ import { refreshBusinessSnapshot } from "./knowledge";
 // the migrator inside a transaction that always rolls back.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 type World = { tx: DatabaseTransaction; businessId: string; defaultAgent: string; numberId: string; widgetId: string };

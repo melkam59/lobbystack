@@ -11,28 +11,28 @@ type HeroSectionProps = {
 
 const heroCopy = {
   en: {
-    h1Start: "LobbyStack is the AI receptionist that turns",
+    h1Start: "Digital Construct is the AI receptionist that turns",
     h1Emphasis: "missed calls",
     h1End: "into booked work.",
     googleSignup: "Sign up with Google",
     body: "It answers your phone, books appointments, and sends urgent calls to your team. Use it for every call, or only when you're busy.",
   },
   fr: {
-    h1Start: "LobbyStack est le réceptionniste IA qui transforme les",
+    h1Start: "Digital Construct est le réceptionniste IA qui transforme les",
     h1Emphasis: "appels manqués",
     h1End: "en rendez‑vous.",
     googleSignup: "S’inscrire avec Google",
     body: "Il répond au téléphone, planifie les rendez‑vous et transfère les appels urgents à votre équipe. Activez-le pour tous vos appels ou seulement quand vous êtes occupé."
   },
   es: {
-    h1Start: "LobbyStack es la recepcionista con IA que convierte las",
+    h1Start: "Digital Construct es la recepcionista con IA que convierte las",
     h1Emphasis: "llamadas perdidas",
     h1End: "en citas confirmadas.",
     googleSignup: "Regístrese con Google",
     body: "Atiende su teléfono, reserva citas y pasa las llamadas urgentes a su equipo. Úsela para todas las llamadas o solo cuando esté ocupado.",
   },
   sr: {
-    h1Start: "LobbyStack je AI recepcioner koji pretvara",
+    h1Start: "Digital Construct je AI recepcioner koji pretvara",
     h1Emphasis: "propuštene pozive",
     h1End: "u zakazane poslove.",
     googleSignup: "Registrujte se preko Google naloga",

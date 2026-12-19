@@ -19,7 +19,7 @@ AS $$
   FROM public.businesses b
   JOIN public.business_memberships m ON m.business_id = b.id AND m.role = 'business_owner' AND m.status = 'active'
   JOIN public.users u ON u.id = m.user_id
-  WHERE session_user = 'lobbystack_worker'
+  WHERE session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND b.id = target_business_id
@@ -40,4 +40,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_onboarding_followup_recipient(uuid, timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_onboarding_followup_recipient(uuid, timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_onboarding_followup_recipient(uuid, timestamptz) TO callcenter_worker;

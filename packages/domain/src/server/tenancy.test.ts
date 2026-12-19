@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PgDialect } from "drizzle-orm/pg-core";
 import type { SQL } from "drizzle-orm";
 
-import { agents, businesses, closures, staff } from "@lobbystack/db";
-import { defaultGreeting } from "@lobbystack/shared";
+import { agents, businesses, closures, staff } from "@callcenter/db";
+import { defaultGreeting } from "@callcenter/shared";
 
 const mocks = vi.hoisted(() => ({ enqueueOutbox: vi.fn(), tx: undefined as unknown }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), enqueueOutbox: mocks.enqueueOutbox, withBusinessTransaction: async (_db: unknown, _context: unknown, callback: (tx: unknown) => unknown) => await callback(mocks.tx) }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), enqueueOutbox: mocks.enqueueOutbox, withBusinessTransaction: async (_db: unknown, _context: unknown, callback: (tx: unknown) => unknown) => await callback(mocks.tx) }));
 vi.mock("../authz", async (original) => ({ ...(await original<typeof import("../authz")>()), requireBusinessAdmin: vi.fn() }));
 
 import { createBusiness, ianaTimeZone, inviteMember, isInvitableEmailAddress, slugAfterRename, slugFromBusinessName, updateBusiness, updateBusinessInTransaction } from "./tenancy";
@@ -161,18 +161,18 @@ describe("business slug", () => {
   });
 
   it("follows a rename while the slug is still the one made from the old name", () => {
-    expect(slugAfterRename("old-name", "Old Name", "LobbyStack")).toBe("lobbystack");
-    expect(slugAfterRename("old-name-3fa9c21b04de", "Old Name", "LobbyStack")).toBe("lobbystack");
+    expect(slugAfterRename("old-name", "Old Name", "Digital Construct Call Center")).toBe("digital-construct-call-center");
+    expect(slugAfterRename("old-name-3fa9c21b04de", "Old Name", "Digital Construct Call Center")).toBe("digital-construct-call-center");
   });
 
   it("keeps a slug someone chose", () => {
-    expect(slugAfterRename("my-shop", "Old Name", "LobbyStack")).toBeNull();
-    expect(slugAfterRename("old-name-online", "Old Name", "LobbyStack")).toBeNull();
+    expect(slugAfterRename("my-shop", "Old Name", "Digital Construct Call Center")).toBeNull();
+    expect(slugAfterRename("old-name-online", "Old Name", "Digital Construct Call Center")).toBeNull();
   });
 
   it("leaves a slug that already follows the new name alone", () => {
-    expect(slugAfterRename("lobbystack", "LobbyStack", "LobbyStack!")).toBeNull();
-    expect(slugAfterRename("lobbystack-3fa9c21b04de", "LobbyStack", "LobbyStack!")).toBeNull();
+    expect(slugAfterRename("digital-construct-call-center", "Digital Construct Call Center", "Digital Construct Call Center!")).toBeNull();
+    expect(slugAfterRename("digital-construct-call-center-3fa9c21b04de", "Digital Construct Call Center", "Digital Construct Call Center!")).toBeNull();
   });
 
   /** isTaken says whether another business holds a slug: the update that sets one fails on the unique index, as Postgres does. */
@@ -193,20 +193,20 @@ describe("business slug", () => {
 
   it("changes the slug together with the name", async () => {
     const { tx, updates } = useRename({ name: "Old Name", slug: "old-name" });
-    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "LobbyStack" });
-    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "LobbyStack", slug: "lobbystack" }) });
+    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "Digital Construct Call Center" });
+    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "Digital Construct Call Center", slug: "digital-construct-call-center" }) });
   });
 
   it("keeps the slug when someone chose it", async () => {
     const { tx, updates } = useRename({ name: "Old Name", slug: "my-shop" });
-    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "LobbyStack" });
-    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "LobbyStack" }) });
+    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "Digital Construct Call Center" });
+    expect(updates[0]).toEqual({ table: businesses, values: expect.objectContaining({ name: "Digital Construct Call Center" }) });
     expect(updates[0]!.values).not.toHaveProperty("slug");
   });
 
   it("keeps the slug when the name is saved unchanged", async () => {
-    const { tx, updates } = useRename({ name: "LobbyStack", slug: "old-slug" });
-    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "LobbyStack" });
+    const { tx, updates } = useRename({ name: "Digital Construct Call Center", slug: "old-slug" });
+    await updateBusinessInTransaction(tx, { businessId: "biz-1", name: "Digital Construct Call Center" });
     expect(updates[0]!.values).not.toHaveProperty("slug");
   });
 

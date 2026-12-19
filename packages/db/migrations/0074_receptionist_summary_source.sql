@@ -23,7 +23,7 @@ END
 $$;
 
 -- Existing summaries other than the sign-up defaults came from a person.
--- Defaults: "<name> uses LobbyStack to answer calls." (and the older "to handle
+-- Defaults: "<name> uses Digital Construct Call Center to answer calls." (and the older "to handle
 -- calls and SMS."), a demo's "<name> virtual receptionist", and the business
 -- name the agent settings API used when it created a profile.
 -- The backfill needs a role that sees every row, like 0073.
@@ -42,7 +42,7 @@ BEGIN
   WHERE business.id = profile.business_id
     AND profile.summary_source = 'placeholder'
     AND btrim(profile.summary) <> ''
-    AND profile.summary !~* 'uses LobbyStack to (answer calls|handle calls and SMS)\.?\s*$'
+    AND profile.summary !~* 'uses Digital Construct Call Center to (answer calls|handle calls and SMS)\.?\s*$'
     AND profile.summary !~* 'virtual receptionist\s*$'
     AND btrim(profile.summary) <> btrim(business.name);
   GET DIAGNOSTICS marked = ROW_COUNT;

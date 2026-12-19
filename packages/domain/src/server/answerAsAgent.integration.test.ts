@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { agents, billingAccounts, businessContextSnapshots, businesses, calls, contacts, conversations, createDatabaseClient, instagramAccounts, messages, outboxMessages, phoneNumbers, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { agents, billingAccounts, businessContextSnapshots, businesses, calls, contacts, conversations, createDatabaseClient, instagramAccounts, messages, outboxMessages, phoneNumbers, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 
 import { businessHasPhoneNumber } from "../snapshot";
 import { getOrCreateWidgetConversation } from "./conversations";
@@ -21,14 +21,14 @@ import { loadTextReplyContext } from "./textReplies";
 // rolls back. Nothing else is faked.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const LINE_A = "+15145550101";
@@ -66,7 +66,7 @@ async function withTwoAgents(run: (world: World, db: Database) => Promise<void>,
     await client!.db.transaction(async (tx) => {
       const fixture = await world(tx, input);
       await refreshBusinessSnapshot({ db: tx as unknown as Database }, { businessId: fixture.businessId });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       await run(fixture, tx as unknown as Database);
       await tx.execute(sql`reset role`);
       // The composite foreign keys are deferred: a cross-business write fails here.
@@ -83,7 +83,7 @@ const asMigrator = async <T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_worker`);
+    await tx.execute(sql`set local role callcenter_worker`);
   }
 };
 
@@ -177,11 +177,11 @@ describe.skipIf(!testUrl)("each channel answers as its own agent", () => {
 
   it("test call: records the agent the operator chose, with no agent meaning the default", async () => {
     await withTwoAgents(async ({ tx, businessId, agentA, agentB }, db) => {
-      const chosen = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "lobbystack-dashboard-test-call", billable: false, agentId: agentB });
+      const chosen = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "callcenter-dashboard-test-call", billable: false, agentId: agentB });
       expect(chosen.agentId).toBe(agentB);
       expect((await callRow(tx, chosen.callId)).agentId).toBe(agentB);
       expect(await conversationAgent(tx, chosen.conversationId)).toBe(agentB);
-      expect((await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "lobbystack-dashboard-test-call", billable: false })).agentId).toBe(agentA);
+      expect((await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "callcenter-dashboard-test-call", billable: false })).agentId).toBe(agentA);
     });
   });
 
@@ -193,7 +193,7 @@ describe.skipIf(!testUrl)("each channel answers as its own agent", () => {
         return other;
       });
       const [foreign] = await asMigrator(tx, async () => await tx.insert(agents).values({ businessId: otherBusinessId, greeting: "Hi", tone: "warm", bookingPolicy: "Book", transferMode: "never" }).returning({ id: agents.id }));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const find = (agentId: string) => withBusinessTransaction(db, { businessId, actorType: "system" }, (inner) => activeAgentExistsInTransaction(inner, { businessId, agentId }));
       expect(await find(agentB)).toBe(true);
       expect(await find(foreign!.id)).toBe(false);
@@ -202,9 +202,9 @@ describe.skipIf(!testUrl)("each channel answers as its own agent", () => {
         await tx.update(phoneNumbers).set({ status: "released" }).where(eq(phoneNumbers.agentId, agentB));
         await tx.update(agents).set({ archivedAt: new Date() }).where(eq(agents.id, agentB));
       });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       expect(await find(agentB)).toBe(false);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
     });
   });
 
@@ -266,7 +266,7 @@ describe.skipIf(!testUrl)("each channel answers as its own agent", () => {
 
   it("archived mid-call: a call under way finishes as its agent, and nothing new does", async () => {
     await withTwoAgents(async ({ tx, businessId, agentA, agentB, numberB }, db) => {
-      const call = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "lobbystack-dashboard-test-call", billable: false, agentId: agentB });
+      const call = await startLiveWebCall({ db }, { businessId, sessionId: `web_${randomUUID()}`, widgetId: "callcenter-dashboard-test-call", billable: false, agentId: agentB });
       await asMigrator(tx, async () => {
         await tx.update(phoneNumbers).set({ agentId: agentA }).where(eq(phoneNumbers.id, numberB));
         await tx.update(agents).set({ archivedAt: new Date() }).where(eq(agents.id, agentB));
@@ -338,7 +338,7 @@ describe.skipIf(!testUrl)("a business with one agent", () => {
       const [agent] = await tx.insert(agents).values({ businessId, isDefault: true, greeting: "Hello", tone: "warm", bookingPolicy: "Book", transferMode: "on_request", transferNumber: TRANSFER_A }).returning({ id: agents.id });
       await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: LINE_A, providerPhoneId: `PN${randomUUID()}`, status: "active", voiceEnabled: true, smsEnabled: true });
       await refreshBusinessSnapshot({ db: tx as unknown as Database }, { businessId });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
 
       const flat = (await getBusinessSnapshotForAgent({ db }, { businessId }))!;

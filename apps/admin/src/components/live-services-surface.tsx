@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { formatServicePrice, intlLocale, isDiscountPercent, servicePriceFromColumns, servicePriceTypes, type ServicePriceType } from "@lobbystack/shared";
+import { formatServicePrice, intlLocale, isDiscountPercent, servicePriceFromColumns, servicePriceTypes, type ServicePriceType } from "@callcenter/shared";
 import { HeaderActions } from "@/components/header-actions";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
 import { useActiveBusiness } from "@/hooks/use-active-business";

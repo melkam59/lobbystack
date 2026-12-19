@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { and, count, desc, eq, inArray, isNotNull, lt, or, sql } from "drizzle-orm";
 
-import { auditLogs, enqueueOutbox, idempotencyKeys, webhookDeliveries, webhookDeliveryAttempts, webhookEndpoints, webhookEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { auditLogs, enqueueOutbox, idempotencyKeys, webhookDeliveries, webhookDeliveryAttempts, webhookEndpoints, webhookEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import {
   PUBLIC_API_IDEMPOTENCY_TTL_HOURS,
   PUBLIC_API_VERSION,
@@ -16,8 +16,8 @@ import {
   type ApiWebhookEndpoint,
   type ApiWebhookEventPayload,
   type WebhookEventType,
-} from "@lobbystack/shared";
-import { getMeter, recordException } from "@lobbystack/telemetry/node";
+} from "@callcenter/shared";
+import { getMeter, recordException } from "@callcenter/telemetry/node";
 
 import { requireBusinessAdmin } from "../../authz";
 import { requireBusinessCapability } from "../businessAccess";
@@ -30,10 +30,10 @@ import { loadAppointmentResource, loadCallResource, loadContactResource, loadMes
 import { assertWebhookUrlAllowed } from "./webhookNetwork";
 import { decryptWebhookSecret, encryptWebhookSecret, generateWebhookSecret, type WebhookSender } from "./webhookTransport";
 
-const meter = getMeter("lobbystack-webhooks");
-const emitFailures = meter.createCounter("lobbystack.webhooks.emit_failures", { unit: "{event}" });
-const deliveryAttempts = meter.createCounter("lobbystack.webhooks.delivery_attempts", { unit: "{attempt}" });
-const endpointsDisabled = meter.createCounter("lobbystack.webhooks.endpoints_disabled", { unit: "{endpoint}" });
+const meter = getMeter("callcenter-webhooks");
+const emitFailures = meter.createCounter("callcenter.webhooks.emit_failures", { unit: "{event}" });
+const deliveryAttempts = meter.createCounter("callcenter.webhooks.delivery_attempts", { unit: "{attempt}" });
+const endpointsDisabled = meter.createCounter("callcenter.webhooks.endpoints_disabled", { unit: "{endpoint}" });
 
 /**
  * Who is managing an endpoint: a signed-in owner or admin, or an API key or
@@ -262,7 +262,7 @@ export async function sendWebhookTestEvent(context: DomainContext, input: { busi
     if (!endpoint) throw notFound("Webhook endpoint");
     const eventId = randomUUID();
     const createdAt = new Date();
-    await tx.insert(webhookEvents).values({ id: eventId, businessId: input.businessId, type: WEBHOOK_TEST_EVENT_TYPE, payload: buildEventPayload({ id: eventId, type: WEBHOOK_TEST_EVENT_TYPE, businessId: input.businessId, createdAt, data: { endpoint_id: endpoint.id, message: "This is a test event from LobbyStack." } }), createdAt });
+    await tx.insert(webhookEvents).values({ id: eventId, businessId: input.businessId, type: WEBHOOK_TEST_EVENT_TYPE, payload: buildEventPayload({ id: eventId, type: WEBHOOK_TEST_EVENT_TYPE, businessId: input.businessId, createdAt, data: { endpoint_id: endpoint.id, message: "This is a test event from Digital Construct Call Center." } }), createdAt });
     const deliveryId = await queueDelivery(tx, { businessId: input.businessId, endpointId: endpoint.id, eventId });
     return { event_id: eventId, delivery_id: deliveryId };
   });
@@ -393,7 +393,7 @@ export async function processWebhookDelivery(
       eventKind: "webhookDisabled",
       eventKey: `webhookDisabled:${endpoint.id}:${at.getTime()}`,
       subject: "A webhook endpoint was turned off",
-      body: `LobbyStack stopped sending events to ${new URL(endpoint.url).host} after every delivery failed for about a day. Fix the endpoint, then turn it back on in Integrations > Webhooks.`,
+      body: `Digital Construct Call Center stopped sending events to ${new URL(endpoint.url).host} after every delivery failed for about a day. Fix the endpoint, then turn it back on in Integrations > Webhooks.`,
     });
     endpointsDisabled.add(1);
     return { outcome: "failed" as const, endpointDisabled: true };

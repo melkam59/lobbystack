@@ -4,7 +4,7 @@ seoTitle: "Bilingual answering service: 2026 prices and Spanish hours"
 description: "Compare bilingual answering services, live and AI, priced in November 2026: Spanish hours, Spanish line fees, other languages and the cost at 40 and 100 calls."
 pubDate: 2026-11-26T09:00:00-05:00
 updatedDate: 2026-11-26T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/bilingual-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "bilingual-answering-service"
 
 A bilingual answering service answers your business calls in English and a second language, almost always Spanish. In November 2026, live services such as PATLive, Specialty Answering Service and Ruby cost $188 to $485 for 40 calls a month, and several limit Spanish to daytime hours. AI receptionists answer in Spanish at any hour and cost $30 to $149 for the same calls.
 
-LobbyStack publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It has no human agents, so a Spanish-speaking caller who asks for a person reaches your own team.
+Digital Construct publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It has no human agents, so a Spanish-speaking caller who asks for a person reaches your own team.
 
 **Prices checked November 26, 2026.** We read every price on the vendor's own website that day, in US dollars before tax, along with each vendor's bilingual or language page. For the wider market, see [how much an answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Pick by two questions: when do your Spanish-speaking customers call, and do they
 - **Posh, best for weekday Spanish coverage:** bilingual receptionists Monday to Friday, 8am to 6pm Eastern, from $130 a month for 50 minutes.
 - **Smith.ai receptionists, best for intake-heavy calls:** 24/7 live agents in English or Spanish, billed per call, plus $1.00 a call for a dedicated Spanish line.
 - **Upfirst, best low-cost AI for many languages:** 35+ languages with transcripts translated into yours, from $24.95 a month for 30 calls.
-- **LobbyStack (ours), best for callers who speak more than Spanish:** 70+ languages, booking and transfers for $30 a month for 150 minutes.
+- **Digital Construct (ours), best for callers who speak more than Spanish:** 70+ languages, booking and transfers for $30 a month for 150 minutes.
 
 ## How do bilingual answering services compare?
 
@@ -48,7 +48,7 @@ The table covers five live services and five AI ones. They bill per minute, per 
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI | English, Spanish | 24/7 | None | $45 | $212.50 |
 | [Rosie](https://heyrosie.com/pricing) | AI | English, Spanish | 24/7 | None | $49, or $149 to book | $149 |
 | [My AI Front Desk](https://www.myaifrontdesk.com/pricing) | AI | 20+ | 24/7 | None | $99 | Up to $124 |
-| [LobbyStack](/pricing/) (ours) | AI | 70+ | 24/7 | None | $30 | $60 |
+| [Digital Construct](/pricing/) (ours) | AI | 70+ | 24/7 | None | $30 | $60 |
 
 The cost section below shows the plan and the math behind each cell. Abby Connect isn't in the table because its pricing page doesn't list an overage rate.
 
@@ -100,9 +100,9 @@ Rosie costs $49 a month for 250 minutes, $149 for 1,000 and $299 for 2,000, with
 
 My AI Front Desk costs $99 a month, or $79 billed annually, for 200 voice minutes, web chat, two-way texting and a built-in CRM ([pricing page](https://www.myaifrontdesk.com/pricing)). The page lists 20+ languages and a 7-day trial. Past 200 minutes, a voice minute costs 25 credits, or $0.25. The plan also includes a monthly credit allowance that can lower that, which is why the table says "up to $124" at 100 calls.
 
-### LobbyStack (ours): best for callers who speak more than Spanish
+### Digital Construct (ours): best for callers who speak more than Spanish
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds.
 
 Each call opens in your business's default language, which can be English or Spanish, and the receptionist switches when a caller speaks another one, across 70+ languages on OpenAI GPT-Live. A separate team language setting decides the language of the messages, notes and requests it writes for you, so a Vietnamese or Spanish call still reaches you in English. It books into Google Calendar, Cal.com or Calendly, texts confirmations to US, Canadian and Puerto Rican numbers when the caller agrees, and transfers urgent calls to your team.
 
@@ -125,13 +125,13 @@ Each line shows the cheapest option for 40 calls (120 minutes), then for 100 cal
 - **Smith.ai AI Receptionist:** 25 free + 15 x $3.00 = $45; $150 + 25 x $2.50 = $212.50
 - **Rosie:** $49 for messages and booking links, or $149 to book and transfer; $149, since 300 minutes passes the $49 plan's 250
 - **My AI Front Desk:** $99; $99 + 100 x $0.25 = $124 before its monthly credit allowance
-- **LobbyStack (ours):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (ours):** $30; $30 + 150 x $0.20 = $60
 
 ### Fees that change the bill
 
 Smith.ai charges $1.50 a call for booking and $1.00 a call for the Spanish line, so a booked Spanish call costs $2.50 on top of the call itself. SAS charges $0.10 a minute to patch a caller to you. Upfirst charges $9.95 a month for each extra agent. Ruby and Posh bill per minute, so long Spanish calls that need a repeat or a spelling check cost more there than at Smith.ai.
 
-LobbyStack has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and LobbyStack sets none by default. Once spending reaches the cap, new calls get a busy signal.
+Digital Construct has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and Digital Construct sets none by default. Once spending reaches the cap, new calls get a busy signal.
 
 ## What happens to a Spanish call outside Spanish hours?
 
@@ -150,10 +150,10 @@ A person handles the hard calls better: a caller with a strong regional accent, 
 | What the call needs | Live service | AI receptionist |
 |---|---|---|
 | Spanish at 2am | Ruby, Smith.ai, maybe SAS | All of them |
-| A language other than Spanish | None of the five live services here | Upfirst (35+), My AI Front Desk (20+), LobbyStack (70+) |
+| A language other than Spanish | None of the five live services here | Upfirst (35+), My AI Front Desk (20+), Digital Construct (70+) |
 | A person who uses judgment | Yes | Transfers to your team |
-| Booking in Spanish | Yes; Smith.ai charges $1.50 a call | Rosie from $149, Upfirst, Smith.ai AI, LobbyStack |
-| A message written in English | Ruby relays messages in English | Upfirst translates the transcript; LobbyStack writes in your team language |
+| Booking in Spanish | Yes; Smith.ai charges $1.50 a call | Rosie from $149, Upfirst, Smith.ai AI, Digital Construct |
+| A message written in English | Ruby relays messages in English | Upfirst translates the transcript; Digital Construct writes in your team language |
 | Predictable cost at 100 calls | $384 to $1,160 | $60 to $212.50 |
 
 If your business is in Quebec or elsewhere in Canada, your second language is likely French, not Spanish. The five live services here name only English and Spanish on the pages we checked, and Ruby's help center says it [doesn't offer other languages](https://rubyhelpcenter.helpjuice.com/do-you-offer-receptionist-service-in-languages-other-than-english-or-spanish). Our guide to [phone answering services in Quebec](/blog/phone-answering-service-quebec/) covers services that answer in French and English.
@@ -174,7 +174,7 @@ Call as a new customer asking for a quote, as an existing customer moving an app
 
 ### 4. Keep your business number
 
-Ask each finalist whether it answers through call forwarding from your existing number. LobbyStack does, so your customers keep dialing the number on your truck, website and Google profile.
+Ask each finalist whether it answers through call forwarding from your existing number. Digital Construct does, so your customers keep dialing the number on your truck, website and Google profile.
 
 ## Questions about bilingual answering services
 
@@ -192,15 +192,15 @@ Ruby and Smith.ai's live receptionists say they answer in Spanish 24/7, and SAS 
 
 ### Can an answering service answer in languages other than Spanish?
 
-The five live services in this list name only English and Spanish on the pages we checked. AI receptionists go further: My AI Front Desk lists 20+ languages, Upfirst 35+ and LobbyStack 70+.
+The five live services in this list name only English and Spanish on the pages we checked. AI receptionists go further: My AI Front Desk lists 20+ languages, Upfirst 35+ and Digital Construct 70+.
 
 ### Can an AI receptionist switch languages in the middle of a call?
 
-Yes. Upfirst says its receptionist switches languages automatically, and Smith.ai says its AI detects English or Spanish and continues in that language. LobbyStack switches when a caller asks or clearly speaks another language. Test it by starting a call in English and switching to Spanish.
+Yes. Upfirst says its receptionist switches languages automatically, and Smith.ai says its AI detects English or Spanish and continues in that language. Digital Construct switches when a caller asks or clearly speaks another language. Test it by starting a call in English and switching to Spanish.
 
 ## How we checked these services
 
-We read every price and claim on November 26, 2026, on the vendor's own site. We compare different billing units only at the call pattern above and leave out vendors whose overage rate we couldn't find. A language or hours entry in the table means the vendor's site says so; we didn't test each service's Spanish. LobbyStack's figures come from its [pricing page](/pricing/). Our next price check is February 2027.
+We read every price and claim on November 26, 2026, on the vendor's own site. We compare different billing units only at the call pattern above and leave out vendors whose overage rate we couldn't find. A language or hours entry in the table means the vendor's site says so; we didn't test each service's Spanish. Digital Construct's figures come from its [pricing page](/pricing/). Our next price check is February 2027.
 
 Sources:
 
@@ -218,7 +218,7 @@ Sources:
 
 - **A person on every Spanish call, day or night:** Ruby, or Smith.ai if your calls are long intake calls.
 - **A person on Spanish calls during the day, on a budget:** PATLive or Specialty Answering Service.
-- **Spanish at any hour for the lowest bill:** Upfirst or LobbyStack.
-- **Callers who speak Vietnamese, Portuguese, Polish or another language besides Spanish, with bookings in Google Calendar, Cal.com or Calendly for $30 to $100 a month:** LobbyStack.
+- **Spanish at any hour for the lowest bill:** Upfirst or Digital Construct.
+- **Callers who speak Vietnamese, Portuguese, Polish or another language besides Spanish, with bookings in Google Calendar, Cal.com or Calendly for $30 to $100 a month:** Digital Construct.
 
-Want to hear LobbyStack switch to Spanish before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Then compare plans on [LobbyStack pricing](/pricing/), or see the full market in [the best answering services for small business](/blog/best-answering-service-for-small-business/).
+Want to hear Digital Construct switch to Spanish before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Then compare plans on [Digital Construct pricing](/pricing/), or see the full market in [the best answering services for small business](/blog/best-answering-service-for-small-business/).

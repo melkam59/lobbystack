@@ -69,7 +69,7 @@ for (const path of [
   requireFile(path);
 }
 
-if (!readText("packages/db/migrations/0012_dispatcher_runtime.sql").includes("lobbystack_dispatcher")) {
+if (!readText("packages/db/migrations/0012_dispatcher_runtime.sql").includes("callcenter_dispatcher")) {
   errors.push("dispatcher runtime migration is missing dispatcher role configuration");
 }
 if (!readText("apps/worker/src/index.ts").includes("new OutboxDispatcher(dispatcherDatabase.db")) {
@@ -84,7 +84,7 @@ const adminNextConfig = readText("apps/admin/next.config.ts");
 if (telemetryIndex.includes('export * from "./node"') || telemetryIndex.includes('export * from "./browser"')) {
   errors.push("telemetry root entrypoint re-exports runtime-specific modules");
 }
-if (!adminNextConfig.includes('"@lobbystack/telemetry/node"')) {
+if (!adminNextConfig.includes('"@callcenter/telemetry/node"')) {
   errors.push("admin Next.js config does not externalize Node telemetry");
 }
 const contracts = readText("packages/contracts/src/index.ts");

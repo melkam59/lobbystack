@@ -1,24 +1,24 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { createDatabaseClient } from "@lobbystack/db";
-import { firecrawlDropsHiddenContent } from "@lobbystack/providers/crawling/firecrawl";
+import { createDatabaseClient } from "@callcenter/db";
+import { firecrawlDropsHiddenContent } from "@callcenter/providers/crawling/firecrawl";
 
 import { deleteBenchmarkBusinesses, indexBenchmarkCorpus, REPORT_HEADER, reportRow, runKnowledgeSearchCases, type BenchmarkReport } from "./benchmark";
 import { knowledgeSearchCases } from "./cases.v1";
 import { knowledgeSearchCorpus } from "./corpus";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("The knowledge search benchmark requires a dedicated local test database.");
   }
 }
-const owner = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const owner = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 // Searches run as the worker role under RLS, as on a call.
-const worker = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-worker?.pool.on("connect", (client) => { void client.query("set session authorization lobbystack_worker"); });
+const worker = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+worker?.pool.on("connect", (client) => { void client.query("set session authorization callcenter_worker"); });
 
 /**
  * The benchmark on keywords alone, as search runs when the query's embedding

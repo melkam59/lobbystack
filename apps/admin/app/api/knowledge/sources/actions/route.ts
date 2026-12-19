@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { applyKnowledgeAction, knowledgeActions, knowledgeItemTypes } from "@lobbystack/domain";
+import { applyKnowledgeAction, knowledgeActions, knowledgeItemTypes } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

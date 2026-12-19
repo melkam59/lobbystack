@@ -1,5 +1,5 @@
-import { isHostDomainHost, resolveHostBrand } from "@lobbystack/domain";
-import { normalizeHostname } from "@lobbystack/shared";
+import { isHostDomainHost, resolveHostBrand } from "@callcenter/domain";
+import { normalizeHostname } from "@callcenter/shared";
 
 import { listenForBrandChangesOnce } from "@/lib/brand-changes";
 import { getDatabase } from "@/lib/databases";
@@ -42,7 +42,7 @@ export async function GET(request: Request): Promise<Response> {
   listenForBrandChangesOnce();
   try {
     // Nobody is signed in, so the app role reads partners' domains through a definer function.
-    const brand = await resolveHostBrand({ db: getDatabase("lobbystack_app").db }, hostname);
+    const brand = await resolveHostBrand({ db: getDatabase("callcenter_app").db }, hostname);
     return brand ? answer(200, "Approved.") : answer(404, "Not found.");
   } catch (error) {
     reportLookupFailure(error);

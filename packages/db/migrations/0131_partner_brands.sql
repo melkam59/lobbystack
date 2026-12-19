@@ -37,7 +37,7 @@ DROP POLICY IF EXISTS partners_admin_update ON public.partners;
 CREATE POLICY partners_admin_update ON public.partners FOR UPDATE
   USING (app.current_actor_type() = 'system' OR (app.current_actor_type() = 'operator' AND app.partner_role(id) IN ('owner', 'admin')))
   WITH CHECK (app.current_actor_type() = 'system' OR (app.current_actor_type() = 'operator' AND app.partner_role(id) IN ('owner', 'admin')));
-GRANT UPDATE (name, logo, logo_content_type, favicon, favicon_content_type, brand_color, terms_url, privacy_url, support_url, support_email, updated_at) ON public.partners TO lobbystack_app;
+GRANT UPDATE (name, logo, logo_content_type, favicon, favicon_content_type, brand_color, terms_url, privacy_url, support_url, support_email, updated_at) ON public.partners TO callcenter_app;
 
 -- When the host changes PARTNER_BASE_DOMAIN, the system actor moves each
 -- partner's subdomain row under the new one, since a partner keeps one
@@ -47,7 +47,7 @@ DROP POLICY IF EXISTS partner_domains_system_update ON public.partner_domains;
 CREATE POLICY partner_domains_system_update ON public.partner_domains FOR UPDATE
   USING (app.current_actor_type() = 'system')
   WITH CHECK (app.current_actor_type() = 'system');
-GRANT UPDATE (hostname, verified_at, updated_at) ON public.partner_domains TO lobbystack_app;
+GRANT UPDATE (hostname, verified_at, updated_at) ON public.partner_domains TO callcenter_app;
 
 -- What a partner's pages and emails show of it, with its subdomain. 0128
 -- returned only the name and slug, and a function's columns can't change in
@@ -79,7 +79,7 @@ AS $$
   WHERE partner.id = p_partner_id
 $$;
 REVOKE ALL ON FUNCTION app.partner_brand(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_brand(uuid) TO callcenter_app, callcenter_worker;
 
 -- A partner's saved logo or favicon, for the admin to serve to anyone: they
 -- show on its sign-in pages and in its emails, before anyone signs in.
@@ -100,7 +100,7 @@ AS $$
     AND CASE p_image WHEN 'logo' THEN partner.logo IS NOT NULL ELSE partner.favicon IS NOT NULL END
 $$;
 REVOKE ALL ON FUNCTION app.partner_brand_image(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_brand_image(uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.partner_brand_image(uuid, text) TO callcenter_app;
 
 -- The partner a verified hostname belongs to, and its kind, for answering a
 -- request before anyone signs in. Brands decides whether a subdomain row still
@@ -118,7 +118,7 @@ AS $$
     AND domain.verified_at IS NOT NULL
 $$;
 REVOKE ALL ON FUNCTION app.partner_for_host(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_for_host(text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.partner_for_host(text) TO callcenter_app;
 
 -- A business's partner, or null for a direct business, so its emails and pages
 -- take the partner's brand. The worker asks with no business in its context.
@@ -132,4 +132,4 @@ AS $$
   SELECT business.partner_id FROM public.businesses business WHERE business.id = p_business_id
 $$;
 REVOKE ALL ON FUNCTION app.business_partner(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.business_partner(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.business_partner(uuid) TO callcenter_app, callcenter_worker;

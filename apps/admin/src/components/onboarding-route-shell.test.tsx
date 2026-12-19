@@ -43,7 +43,7 @@ describe("back to dashboard", () => {
   it("switches back to the finished workspace the person came from and opens Home", async () => {
     const fetchMock = vi.fn(async () => Response.json({ ok: true }));
     vi.stubGlobal("fetch", fetchMock);
-    window.sessionStorage.setItem("lobbystack.onboarding.returnTo", "first");
+    window.sessionStorage.setItem("callcenter.onboarding.returnTo", "first");
     fixture.pathname = "/onboarding/website";
     const client = new QueryClient({ defaultOptions: { queries: { enabled: false } } });
     client.setQueryData(["businesses"], { businesses: [

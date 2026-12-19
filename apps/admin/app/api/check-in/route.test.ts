@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ recordCheckInAnswer: vi.fn() }));
-vi.mock("@lobbystack/domain", () => ({ recordCheckInAnswer: mocks.recordCheckInAnswer }));
+vi.mock("@callcenter/domain", () => ({ recordCheckInAnswer: mocks.recordCheckInAnswer }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
 
 import { POST } from "./route";

@@ -10,9 +10,9 @@ description: ${meta.description}
 url: ${absoluteUrl("/sr/pricing/")}
 ---
 
-# LobbyStack cene
+# Digital Construct cene
 
-LobbyStack nudi pakete Free, Starter, Pro i Enterprise. Paketi rastu sa potrošnjom, umesto da osnovne funkcije recepcionera budu zaključane u skupljim paketima.
+Digital Construct nudi pakete Free, Starter, Pro i Enterprise. Paketi rastu sa potrošnjom, umesto da osnovne funkcije recepcionera budu zaključane u skupljim paketima.
 
 ## Paketi
 
@@ -45,7 +45,7 @@ Starter košta $30 mesečno ili $288 godišnje i uključuje 150 minuta razgovora
 
 ### Da li se spam pozivi računaju u potrošnju?
 
-Ne. LobbyStack ne računa spam pozive u potrošnju, pa pogrešni brojevi, automatski pozivi i spam ne troše uključene minute i ne prave prekoračenja na plaćenim paketima.
+Ne. Digital Construct ne računa spam pozive u potrošnju, pa pogrešni brojevi, automatski pozivi i spam ne troše uključene minute i ne prave prekoračenja na plaćenim paketima.
 
 ### Da li se naplaćuju pozivi kraći od 10 sekundi?
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { loadPronunciationsInTransaction, PronunciationsInvalidError, readPronunciationsInput, replacePronunciationsInTransaction } from "@lobbystack/domain";
+import { loadPronunciationsInTransaction, PronunciationsInvalidError, readPronunciationsInput, replacePronunciationsInTransaction } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

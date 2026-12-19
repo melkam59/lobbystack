@@ -1,10 +1,10 @@
-import { createLobbyStackMcpHttpHandler } from "@/lib/mcp/handler";
+import { createCallCenterMcpHttpHandler } from "@/lib/mcp/handler";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// The LobbyStack MCP server (Streamable HTTP, stateless). See mintlify/ai/mcp.mdx.
-const handler = createLobbyStackMcpHttpHandler();
+// The Digital Construct Call Center MCP server (Streamable HTTP, stateless). See mintlify/ai/mcp.mdx.
+const handler = createCallCenterMcpHttpHandler();
 
 export const GET = handler;
 export const POST = handler;

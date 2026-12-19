@@ -741,7 +741,7 @@ export function redactSensitiveUrlValue(value: string): string {
   try {
     const url = new URL(
       embeddedRedacted,
-      absolute ? undefined : "https://lobbystack.local",
+      absolute ? undefined : "https://callcenter.local",
     );
     if (DEMO_PATH_TOKEN_PATTERN.test(url.pathname)) {
       url.pathname = url.pathname.replace(

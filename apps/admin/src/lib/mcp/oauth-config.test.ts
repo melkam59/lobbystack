@@ -1,4 +1,4 @@
-import { oauthGrantableScopes, oauthPartnerGrantableScopes } from "@lobbystack/shared";
+import { oauthGrantableScopes, oauthPartnerGrantableScopes } from "@callcenter/shared";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { MCP_OAUTH_SCOPES, mcpBearerChallenge, mcpResourceUrl, oauthIssuer, protectedResourceMetadata, protectedResourceMetadataUrl, tokenAudienceMatches } from "./oauth-config";
@@ -24,7 +24,7 @@ describe("MCP OAuth configuration", () => {
       authorization_servers: ["https://app.example.com/api/auth"],
       scopes_supported: [...MCP_OAUTH_SCOPES],
       bearer_methods_supported: ["header"],
-      resource_documentation: "https://docs.lobbystack.com/ai/mcp",
+      resource_documentation: "https://docs.callcenter.srv1912542.hstgr.cloud/ai/mcp",
     });
     expect(MCP_OAUTH_SCOPES).not.toContain("webhooks:manage");
     expect(MCP_OAUTH_SCOPES).toContain("offline_access");
@@ -45,7 +45,7 @@ describe("MCP OAuth configuration", () => {
   });
 
   it("points 401 challenges at the metadata", () => {
-    expect(mcpBearerChallenge(undefined, env)).toBe(`Bearer realm="LobbyStack MCP", resource_metadata="https://app.example.com/.well-known/oauth-protected-resource/api/mcp", scope="${MCP_OAUTH_SCOPES.join(" ")}"`);
+    expect(mcpBearerChallenge(undefined, env)).toBe(`Bearer realm="Digital Construct Call Center MCP", resource_metadata="https://app.example.com/.well-known/oauth-protected-resource/api/mcp", scope="${MCP_OAUTH_SCOPES.join(" ")}"`);
     expect(mcpBearerChallenge("invalid_token", env)).toContain('error="invalid_token"');
   });
 

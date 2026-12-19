@@ -4,7 +4,7 @@ seoTitle: "Agent vocal IA en marque blanche : comparatif 2026"
 description: "Comparez six plateformes d'agent vocal IA en marque blanche : prix partenaire, marque, domaine, facturation des clients, API et auto-hébergement, en octobre 2026."
 pubDate: 2026-10-27T11:00:00-04:00
 updatedDate: 2026-10-27T11:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/white-label-ai-voice-agent-platforms-hero.webp"
@@ -15,13 +15,13 @@ canonicalSlug: "white-label-ai-voice-agent-platforms"
 
 Une plateforme d'**agent vocal IA en marque blanche** permet à une agence de vendre des agents téléphoniques IA à ses clients sous sa propre marque. La plateforme gère les appels. L'agence met son nom, son logo et son domaine sur le portail client, fixe les prix et facture le client. Dans ce comparatif, les prix partenaires vont de 0 $ à 30 000 $ par an, en octobre 2026.
 
-Nous avons comparé LobbyStack à cinq plateformes que les agences mettent sur leur liste : Frontdesk (anciennement My AI Front Desk), Synthflow, Trillet, VoiceAIWrapper et Assistable, avec une note sur Retell. Nous avons vérifié les pages de prix et d'aide de chaque fournisseur le 27 octobre 2026, et chaque fait renvoie à sa page source. LobbyStack vend son propre programme, [White Label](/fr/white-label/) : gardez-le en tête en lisant.
+Nous avons comparé Digital Construct à cinq plateformes que les agences mettent sur leur liste : Frontdesk (anciennement My AI Front Desk), Synthflow, Trillet, VoiceAIWrapper et Assistable, avec une note sur Retell. Nous avons vérifié les pages de prix et d'aide de chaque fournisseur le 27 octobre 2026, et chaque fait renvoie à sa page source. Digital Construct vend son propre programme, [White Label](/fr/white-label/) : gardez-le en tête en lisant.
 
 ## Les plateformes d'agent vocal IA en marque blanche en un coup d'œil
 
 | Plateforme | Prix partenaire | Marque et domaine | Paiement des clients | API | Auto-hébergement ou code source |
 | --- | --- | --- | --- | --- | --- |
-| LobbyStack | Palier gratuit, puis 49 $, 199 $ ou 499 $ par mois avec une réserve de minutes partagée | Logo, favicon, couleur, courriels ; votre propre domaine sur les paliers payants | Votre compte Stripe par Stripe Connect, ou facturation hors plateforme | Clés de plateforme, API v1, outil en ligne de commande | Licence MIT, chaque fonction partenaire auto-hébergeable |
+| Digital Construct | Palier gratuit, puis 49 $, 199 $ ou 499 $ par mois avec une réserve de minutes partagée | Logo, favicon, couleur, courriels ; votre propre domaine sur les paliers payants | Votre compte Stripe par Stripe Connect, ou facturation hors plateforme | Clés de plateforme, API v1, outil en ligne de commande | Licence MIT, chaque fonction partenaire auto-hébergeable |
 | Frontdesk | Sur mesure, à partir de 500 $ par mois | Sous-domaines seulement selon son tutoriel revendeur | Intégration Stripe intégrée, à vos prix | Sur les offres Partner et Enterprise | Non indiqué |
 | Synthflow | Contrats Enterprise à partir de 30 000 $ par an | Domaine personnalisé, logo, nom du site | Hors de Synthflow depuis le 15 septembre 2026 | API Subaccounts | Non indiqué |
 | Trillet | 99 $ (Studio) ou 299 $ (Agency) par mois | Domaine personnalisé et courriel à votre marque sur Agency | Facturation et factures Stripe sur chaque offre | Clé d'API plateforme sur chaque offre | Non indiqué |
@@ -32,21 +32,21 @@ Nous avons comparé LobbyStack à cinq plateformes que les agences mettent sur l
 
 Nous avons aussi voulu inclure CallFluent. Son site ne s'est pas chargé chez nous le 27 octobre 2026, et nous l'avons laissé de côté plutôt que de citer des avis tiers.
 
-## LobbyStack : une réceptionniste IA en marque blanche avec une réserve partagée
+## Digital Construct : une réceptionniste IA en marque blanche avec une réserve partagée
 
-[LobbyStack White Label](/fr/white-label/) vend un seul produit : une réceptionniste IA qui répond aux appels et aux clavardages du site, prend les rendez-vous dans Google Agenda, Cal.com ou Calendly, envoie des confirmations par texto et transfère les appels urgents. Vous ne construisez pas d'agents de zéro. Vous configurez la réceptionniste de chaque client, ou vous partez d'un modèle.
+[Digital Construct White Label](/fr/white-label/) vend un seul produit : une réceptionniste IA qui répond aux appels et aux clavardages du site, prend les rendez-vous dans Google Agenda, Cal.com ou Calendly, envoie des confirmations par texto et transfère les appels urgents. Vous ne construisez pas d'agents de zéro. Vous configurez la réceptionniste de chaque client, ou vous partez d'un modèle.
 
 **Prix partenaire.** Le palier Gratuit coûte 0 $ et comprend 30 minutes vocales et 50 clavardages par mois, plus un numéro d'essai de 14 jours. Starter coûte 49 $ par mois pour 250 minutes et 1 000 clavardages, Growth 199 $ pour 1 300 minutes et 5 000 clavardages, et Scale 499 $ pour 4 000 minutes et 10 000 clavardages. Chaque client puise dans cette réserve unique, sans frais par entreprise. Au-delà, la minute coûte 0,20 $, 0,15 $ ou 0,12 $ selon le palier.
 
-**Marque et domaine.** Vos clients se connectent sur un sous-domaine de `receptionistportal.com` sur tous les paliers, ou sur un sous-domaine de votre propre site sur les paliers payants. Ils voient votre nom, votre logo, votre favicon et votre couleur, et les courriels partent à votre nom. Le premier texto envoyé à chaque client et les réponses HELP nomment encore LobbyStack, comme l'exigent les opérateurs.
+**Marque et domaine.** Vos clients se connectent sur un sous-domaine de `receptionistportal.com` sur tous les paliers, ou sur un sous-domaine de votre propre site sur les paliers payants. Ils voient votre nom, votre logo, votre favicon et votre couleur, et les courriels partent à votre nom. Le premier texto envoyé à chaque client et les réponses HELP nomment encore Digital Construct, comme l'exigent les opérateurs.
 
 **Facturation des clients.** Vous connectez votre compte Stripe par Stripe Connect, créez des formules avec un prix mensuel, une allocation et des frais d'installation facultatifs, et réglez le dépassement de chaque client jusqu'à un plafond. Vos clients paient sur une page de paiement à votre nom.
 
-**API.** Les clés de plateforme que vous créez dans la console n'atteignent que vos entreprises, par l'[API v1](/fr/docs/api/) et la commande `lobbystack onboard`.
+**API.** Les clés de plateforme que vous créez dans la console n'atteignent que vos entreprises, par l'[API v1](/fr/docs/api/) et la commande `callcenter onboard`.
 
-**Code source.** Le [code est sous licence MIT](https://github.com/lobbystack/lobbystack), et chaque fonction partenaire marche sur vos propres serveurs. Le [récit de la construction](/fr/blog/white-label-ai-receptionist/) explique le fonctionnement interne du programme.
+**Code source.** Le [code est sous licence MIT](https://github.com/melkam59/callcenter), et chaque fonction partenaire marche sur vos propres serveurs. Le [récit de la construction](/fr/blog/white-label-ai-receptionist/) explique le fonctionnement interne du programme.
 
-**Limites.** LobbyStack est une réceptionniste : elle ne lance pas de campagnes d'appels sortants et ne vous laisse pas concevoir des parcours d'appel pour d'autres usages. La prise de rendez-vous se fait uniquement dans Google Agenda, Cal.com et Calendly.
+**Limites.** Digital Construct est une réceptionniste : elle ne lance pas de campagnes d'appels sortants et ne vous laisse pas concevoir des parcours d'appel pour d'autres usages. La prise de rendez-vous se fait uniquement dans Google Agenda, Cal.com et Calendly.
 
 ## Frontdesk (anciennement My AI Front Desk)
 
@@ -102,11 +102,11 @@ Vérifiez ensuite ces cinq points :
 2. **Qui facture le client.** Certaines plateformes facturent vos clients pour vous par votre compte Stripe. Synthflow laisse maintenant cette tâche à votre propre système. Si vous n'avez pas de logiciel de facturation, ce point décide beaucoup.
 3. **Ce que voit votre client.** Connectez-vous à un portail d'essai sur le domaine personnalisé, lancez une réinitialisation de mot de passe, et lisez les courriels et textos que votre client recevrait. Cherchez le nom du fournisseur.
 4. **L'API et la vitesse de mise en place.** Mesurez le temps nécessaire pour un nouveau client. Les modèles et une API de création de clients comptent dès que vous dépassez dix clients.
-5. **Ce qui se passe si vous partez.** Demandez si vous pouvez exporter vos clients, faire tourner le logiciel vous-même, ou rendre un client au fournisseur. Parmi les plateformes comparées ici, seul LobbyStack indique un code source public.
+5. **Ce qui se passe si vous partez.** Demandez si vous pouvez exporter vos clients, faire tourner le logiciel vous-même, ou rendre un client au fournisseur. Parmi les plateformes comparées ici, seul Digital Construct indique un code source public.
 
-## Choisissez LobbyStack si
+## Choisissez Digital Construct si
 
-Choisissez LobbyStack si vous vendez une réceptionniste IA aux petites entreprises et voulez commencer sans payer : le palier Gratuit ne demande aucune carte et inclut un numéro d'essai pour un vrai appel de démo. Le palier Starter à 49 $ comprend une réserve partagée, deux numéros et votre propre domaine. Vos clients vous paient par votre propre compte Stripe, et la licence MIT vous permet de déplacer plus tard tout le programme sur vos serveurs.
+Choisissez Digital Construct si vous vendez une réceptionniste IA aux petites entreprises et voulez commencer sans payer : le palier Gratuit ne demande aucune carte et inclut un numéro d'essai pour un vrai appel de démo. Le palier Starter à 49 $ comprend une réserve partagée, deux numéros et votre propre domaine. Vos clients vous paient par votre propre compte Stripe, et la licence MIT vous permet de déplacer plus tard tout le programme sur vos serveurs.
 
 Choisissez une autre plateforme si vous avez besoin de campagnes d'appels sortants, de parcours d'appel sur mesure pour d'autres usages, de courriels envoyés depuis votre propre domaine, ou de GoHighLevel au centre de vos outils. Notre [comparatif avec GoHighLevel](/fr/blog/gohighlevel-ai-receptionist-alternative/) couvre ce dernier cas, et notre guide pour [vendre un agent IA en marque blanche](/fr/blog/white-label-ai-agent/) compare un tableau de bord à votre marque et votre propre interface.
 
@@ -118,12 +118,12 @@ C'est un agent IA, pour les appels ou le clavardage, qu'un revendeur vend sous s
 
 ### Quelle est la plateforme d'agent vocal IA en marque blanche la moins chère ?
 
-LobbyStack et VoiceAIWrapper commencent tous les deux à 0 $, en octobre 2026. Le palier Gratuit de LobbyStack inclut 30 minutes par mois et un numéro d'essai de 14 jours. L'offre Pay as You Go de VoiceAIWrapper couvre un client avec des crédits de test uniques.
+Digital Construct et VoiceAIWrapper commencent tous les deux à 0 $, en octobre 2026. Le palier Gratuit de Digital Construct inclut 30 minutes par mois et un numéro d'essai de 14 jours. L'offre Pay as You Go de VoiceAIWrapper couvre un client avec des crédits de test uniques.
 
 ### Peut-on auto-héberger une réceptionniste IA en marque blanche ?
 
-Avec LobbyStack, oui. Le code est sous licence MIT et chaque fonction partenaire tourne sur vos propres serveurs. Les autres plateformes comparées ici sont hébergées, et aucune n'indique d'accès au code source sur les pages que nous avons lues.
+Avec Digital Construct, oui. Le code est sous licence MIT et chaque fonction partenaire tourne sur vos propres serveurs. Les autres plateformes comparées ici sont hébergées, et aucune n'indique d'accès au code source sur les pages que nous avons lues.
 
 ## Verdict
 
-Pour un constructeur d'agents vocaux IA polyvalent avec contrat, regardez Synthflow. Trillet publie les prix les plus clairs pour les agences qui consomment beaucoup de minutes, et Assistable convient aux agences bâties sur GoHighLevel. Pour une réceptionniste IA à votre marque, facturée par votre propre Stripe et que vous pouvez faire tourner vous-même au besoin, [commencez LobbyStack White Label sur le palier Gratuit](/fr/white-label/). Le [guide pour créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) couvre la suite, une fois la plateforme choisie.
+Pour un constructeur d'agents vocaux IA polyvalent avec contrat, regardez Synthflow. Trillet publie les prix les plus clairs pour les agences qui consomment beaucoup de minutes, et Assistable convient aux agences bâties sur GoHighLevel. Pour une réceptionniste IA à votre marque, facturée par votre propre Stripe et que vous pouvez faire tourner vous-même au besoin, [commencez Digital Construct White Label sur le palier Gratuit](/fr/white-label/). Le [guide pour créer une agence IA de réceptionnistes](/fr/blog/start-ai-receptionist-business/) couvre la suite, une fois la plateforme choisie.

@@ -9,7 +9,7 @@ import { getNumberClaimTokenSecret } from "./telephony";
  * to the trial checks. Clearing cookies gets a new one, so it's one signal
  * among the network, the time zone and the account's quotas.
  */
-export const TRIAL_DEVICE_COOKIE = "lobbystack.device";
+export const TRIAL_DEVICE_COOKIE = "callcenter.device";
 
 // Chrome caps a cookie's lifetime at 400 days.
 const lifetimeSeconds = 400 * 86_400;

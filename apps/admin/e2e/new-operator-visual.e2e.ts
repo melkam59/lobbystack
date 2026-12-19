@@ -11,7 +11,7 @@ for (const route of ["appointments", "demos"] as const) for (const state of ["em
     test.skip(!storageState || !process.env.OPERATOR_BASELINE_BASE_URL, "Requires disposable operator fixtures and an explicit local baseline target.");
     const context = await browser.newContext({ storageState: storageState!, viewport, locale, colorScheme: theme, timezoneId: "America/Toronto" });
     try {
-      await context.addInitScript(({ locale, theme }) => { localStorage.setItem("lobbystack.locale", locale); localStorage.setItem("theme", theme); }, { locale, theme });
+      await context.addInitScript(({ locale, theme }) => { localStorage.setItem("callcenter.locale", locale); localStorage.setItem("theme", theme); }, { locale, theme });
       await context.route(route === "demos" ? "**/api/demos" : "**/api/appointments?*", async request => {
         if (state === "loading") return;
         if (state === "error") { await request.fulfill({ status: 503, json: { error: "Fixture unavailable" } }); return; }
@@ -28,7 +28,7 @@ for (const route of ["appointments", "demos"] as const) for (const state of ["em
         ? state === "error" ? demos.operator.errors.load : state === "loading" ? demos.operator.loading : state === "empty" ? demos.operator.empty : "Acme Dental"
         : state === "error" ? common.appointments.unavailable : state === "loading" ? common.appointments.loading : state === "empty" ? common.appointments.empty : "Alex Martin";
       await expect(page.getByText(expected, { exact: true })).toBeVisible({ timeout: 15_000 });
-      await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe(locale);
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale"))).toBe(locale);
       await expect.poll(() => page.locator("html").evaluate(element => element.classList.contains("dark"))).toBe(theme === "dark");
       await page.evaluate(() => document.fonts.ready);
       const name = `${route}-${state}-${locale}-${theme}-${viewport.name}`;

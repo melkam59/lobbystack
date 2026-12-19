@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 
-import { createConversationAgent } from "@lobbystack/agent-core/agent";
-import { createAgentModel, describeAgentUsage } from "@lobbystack/agent-core/model";
-import { activeAgentExistsInTransaction, getBusinessSnapshotForAgent, recordAiGenerationEvent } from "@lobbystack/domain";
-import { normalizeRuntimeLocale, runtimeLocaleName, testChatRequestSchema } from "@lobbystack/shared";
+import { createConversationAgent } from "@callcenter/agent-core/agent";
+import { createAgentModel, describeAgentUsage } from "@callcenter/agent-core/model";
+import { activeAgentExistsInTransaction, getBusinessSnapshotForAgent, recordAiGenerationEvent } from "@callcenter/domain";
+import { normalizeRuntimeLocale, runtimeLocaleName, testChatRequestSchema } from "@callcenter/shared";
 
 import { jsonError } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { Database } from "@lobbystack/db";
+import type { Database } from "@callcenter/db";
 
 import { classifySmsConsentUpdate, classifySmsKeywordReply, normalizeSmsKeyword, receiveSharedSenderSms, sharedSenderHelpReply, sharedSenderStartReply, smsBusinessList, smsHelpReply, smsStartReply } from "./sms";
 
@@ -46,7 +46,7 @@ describe("SMS HELP and START replies", () => {
   });
 
   it("name the host and the business on a business's own number", () => {
-    expect(smsHelpReply({ businessName: "Axum Barbershop" })).toBe("LobbyStack sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+    expect(smsHelpReply({ businessName: "Axum Barbershop" })).toBe("Digital Construct sends appointment texts for Axum Barbershop. For help, contact Axum Barbershop. Reply STOP to opt out.");
     expect(smsStartReply({ appName: "Acme Desk", businessName: "Axum Barbershop" })).toBe("Acme Desk: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
   });
 
@@ -54,17 +54,17 @@ describe("SMS HELP and START replies", () => {
     vi.stubEnv("NEXT_PUBLIC_LANDING_SITE_URL", "https://acme.example");
     vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "support@acme.example");
     expect(smsHelpReply({ appName: "Acme Desk", businessName: "Axum Barbershop" })).toBe("Acme Desk sends appointment texts for Axum Barbershop. For help, contact support@acme.example or visit https://acme.example. Reply STOP to opt out.");
-    expect(sharedSenderHelpReply()).toBe("LobbyStack: For help with an appointment, call the business you booked with. For anything else, email support@acme.example. Reply STOP to opt out.");
+    expect(sharedSenderHelpReply()).toBe("Digital Construct: For help with an appointment, call the business you booked with. For anything else, email support@acme.example. Reply STOP to opt out.");
   });
 
   it("name the businesses that text the shared sender's number", () => {
-    expect(sharedSenderHelpReply({ businessNames: ["Axum Barbershop"] })).toBe("LobbyStack sends appointment texts for Axum Barbershop. For help with an appointment, call Axum Barbershop. For anything else, email hello@lobbystack.com. Reply STOP to opt out.");
-    expect(sharedSenderHelpReply({ appName: "Acme Desk", businessNames: ["Axum Barbershop", "Bella Salon"] })).toBe("Acme Desk sends appointment texts for Axum Barbershop and Bella Salon. For help with an appointment, call the business you booked with. For anything else, email hello@lobbystack.com. Reply STOP to opt out.");
-    expect(sharedSenderStartReply({ businessNames: ["Axum Barbershop"] })).toBe("LobbyStack: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
+    expect(sharedSenderHelpReply({ businessNames: ["Axum Barbershop"] })).toBe("Digital Construct sends appointment texts for Axum Barbershop. For help with an appointment, call Axum Barbershop. Reply STOP to opt out.");
+    expect(sharedSenderHelpReply({ appName: "Acme Desk", businessNames: ["Axum Barbershop", "Bella Salon"] })).toBe("Acme Desk sends appointment texts for Axum Barbershop and Bella Salon. For help with an appointment, call the business you booked with. Reply STOP to opt out.");
+    expect(sharedSenderStartReply({ businessNames: ["Axum Barbershop"] })).toBe("Digital Construct: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
   });
 
   it("name only the host when no business texts the number", () => {
-    expect(sharedSenderHelpReply({ appName: "Acme Desk" })).toBe("Acme Desk: For help with an appointment, call the business you booked with. For anything else, email hello@lobbystack.com. Reply STOP to opt out.");
+    expect(sharedSenderHelpReply({ appName: "Acme Desk" })).toBe("Acme Desk: For help with an appointment, call the business you booked with. Reply STOP to opt out.");
     expect(sharedSenderStartReply({ appName: "Acme Desk" })).toBe("Acme Desk: You can get texts from this number again. Reply HELP for help or STOP to opt out.");
   });
 

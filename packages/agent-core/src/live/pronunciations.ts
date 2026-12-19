@@ -1,5 +1,5 @@
-import { countKnowledgeTokens } from "@lobbystack/domain";
-import { storedPronunciations, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { countKnowledgeTokens } from "@callcenter/domain";
+import { storedPronunciations, type BusinessContextSnapshot } from "@callcenter/shared";
 
 // The business's list fits well inside GPT-Live's 16,384-token instructions;
 // this keeps a full list of long entries from crowding out the facts.

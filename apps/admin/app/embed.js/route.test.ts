@@ -6,7 +6,7 @@ vi.mock("@/lib/widget-policy", () => ({ enforceWidgetLoaderRateLimits: mocks.enf
 
 import { GET } from "./route";
 
-const PRELUDE_PREFIX = 'window["__lobbyStackWidgetAppearance"]=';
+const PRELUDE_PREFIX = 'window["__callCenterWidgetAppearance"]=';
 // Shaped like the keys the dashboard makes: "wk_live_" and 32 base64url characters.
 const KEY = "wk_live_abc-_1defghijklmnopqrstuvwxyz012";
 
@@ -30,12 +30,12 @@ describe("widget loader", () => {
     const response = await GET(new Request(`https://admin.test/embed.js?key=${KEY}`));
     const body = await response.text();
     expect(mocks.loadWidgetAppearance).toHaveBeenCalledWith(KEY);
-    expect(body.startsWith(`${PRELUDE_PREFIX}window["__lobbyStackWidgetAppearance"]||{};window["__lobbyStackWidgetAppearance"]["${KEY}"]={"color":"#112233","position":"bottom-left"};\n`)).toBe(true);
+    expect(body.startsWith(`${PRELUDE_PREFIX}window["__callCenterWidgetAppearance"]||{};window["__callCenterWidgetAppearance"]["${KEY}"]={"color":"#112233","position":"bottom-left"};\n`)).toBe(true);
     expect(response.headers.get("cache-control")).toBe("public, max-age=60, s-maxage=60");
     // The prelude runs as script and fills the global the loader reads.
     const scope: Record<string, unknown> = {};
     new Function("window", body.split("\n")[0]!)(scope);
-    expect(scope.__lobbyStackWidgetAppearance).toEqual({ [KEY]: { color: "#112233", position: "bottom-left" } });
+    expect(scope.__callCenterWidgetAppearance).toEqual({ [KEY]: { color: "#112233", position: "bottom-left" } });
   });
 
   it("serves the plain loader for an unknown key or a failed lookup", async () => {

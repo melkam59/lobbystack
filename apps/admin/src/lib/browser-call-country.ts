@@ -1,4 +1,4 @@
-import { browserCallAllowed, businessHasPhoneNumber, getBusinessSnapshotForAgent, hashWidgetKey, type CoveredBrowserCall } from "@lobbystack/domain";
+import { browserCallAllowed, businessHasPhoneNumber, getBusinessSnapshotForAgent, hashWidgetKey, type CoveredBrowserCall } from "@callcenter/domain";
 
 import { MARKETING_CHAT_WIDGET_KEY } from "@/marketing/lib/chat-widget";
 
@@ -8,7 +8,7 @@ import { trustedClientCountry } from "./trusted-client-ip";
 const HOST_SITE_WIDGET_KEY_HASH = hashWidgetKey(MARKETING_CHAT_WIDGET_KEY);
 
 /**
- * Whether a widget key is LobbyStack's own chat on lobbystack.com, the one
+ * Whether a widget key is Digital Construct Call Center's own chat on callcenter.srv1912542.hstgr.cloud, the one
  * widget whose calls the country rule covers.
  */
 export function isHostSiteWidgetKeyHash(keyHash: string | null | undefined): boolean {

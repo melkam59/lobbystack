@@ -1,5 +1,5 @@
 -- "Agent" in the seven caller languages added after Dutch. defaultAgentName in
--- @lobbystack/shared is the same list. Filipino's tag, fil, counts as Tagalog,
+-- @callcenter/shared is the same list. Filipino's tag, fil, counts as Tagalog,
 -- as normalizeRuntimeLocale does.
 CREATE OR REPLACE FUNCTION app.default_agent_name(p_locale text)
 RETURNS text
@@ -28,4 +28,4 @@ AS $$
   END
 $$;
 REVOKE ALL ON FUNCTION app.default_agent_name(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.default_agent_name(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.default_agent_name(text) TO callcenter_app, callcenter_worker;

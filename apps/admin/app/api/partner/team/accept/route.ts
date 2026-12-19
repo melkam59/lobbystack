@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { acceptPartnerInvitation, hashPartnerToken } from "@lobbystack/domain";
+import { acceptPartnerInvitation, hashPartnerToken } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { signedInRoute } from "@/lib/operator-request";
 

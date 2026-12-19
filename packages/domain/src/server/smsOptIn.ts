@@ -1,6 +1,6 @@
 import { and, eq, isNull } from "drizzle-orm";
 
-import { contacts, withBusinessTransaction } from "@lobbystack/db";
+import { contacts, withBusinessTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 

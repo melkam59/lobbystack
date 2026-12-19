@@ -1,6 +1,6 @@
 import { and, desc, eq, ilike, inArray, lt, or, sql, type Column, type SQL } from "drizzle-orm";
 
-import { agentOfRow, agents, calls, contacts, conversations, conversationSessions, messages, widgetVisitors, withBusinessTransaction } from "@lobbystack/db";
+import { agentOfRow, agents, calls, contacts, conversations, conversationSessions, messages, widgetVisitors, withBusinessTransaction } from "@callcenter/db";
 
 import { requireBusinessMembership } from "../authz";
 import { listActiveAgentsInTransaction } from "./agents";

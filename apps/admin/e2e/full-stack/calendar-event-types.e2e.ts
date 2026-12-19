@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
 
-import { appointments, calendarConnections, contacts, services } from "@lobbystack/db";
-import { bookForCaller } from "@lobbystack/domain";
+import { appointments, calendarConnections, contacts, services } from "@callcenter/db";
+import { bookForCaller } from "@callcenter/domain";
 
 import { migrator, removeFixtures, setPlan, signUpOwner, type Migrator } from "../fixtures/full-stack";
 import { CALENDLY_EVENT_TYPE, startThirdParties, type ThirdParties } from "../fixtures/third-parties";

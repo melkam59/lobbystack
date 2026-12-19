@@ -122,7 +122,7 @@ AS $$
     OR (current_setting('app.actor_type', true) = 'operator' AND app.partner_role(target_partner_id) IS NOT NULL)
 $$;
 REVOKE ALL ON FUNCTION app.partner_number_standing(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_number_standing(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_number_standing(uuid) TO callcenter_app, callcenter_worker;
 
 -- The business that holds the partner's trial number while it can still
 -- become one of the partner's numbers: running, or ended with the number not
@@ -145,16 +145,16 @@ AS $$
   LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.partner_number_trial_business(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_number_trial_business(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_number_trial_business(uuid) TO callcenter_worker;
 
 -- 0127's trial claim, which refused a business that's live. A partner's
--- business is live while it's billed outside LobbyStack, so only a direct
+-- business is live while it's billed outside Digital Construct Call Center, so only a direct
 -- business's live entitlement makes the trial unneeded now.
 CREATE OR REPLACE FUNCTION app.reserve_trial_number_claim(target_business_id uuid, target_user_id uuid, target_e164 text, selection jsonb, token_hash text, request_key text, request_ip_hash text)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; user_phone text; user_phone_verified_at timestamptz;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));
   -- The once-per-user, per-phone and per-network checks below read other businesses' trials,
   -- so trial claims take turns: two workspaces claiming at once can't both pass them.
@@ -185,7 +185,7 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_trial_number_claim(uuid,uuid,text,jsonb,text,text,text) TO callcenter_app;
 
 -- 0147's check on every claim, which now lets a partner's trial number
 -- through. 0135 refused every number for a partner's business on the cloud

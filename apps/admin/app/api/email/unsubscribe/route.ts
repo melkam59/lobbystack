@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { setMarketingEmailsSubscribedWithToken } from "@lobbystack/domain";
+import { setMarketingEmailsSubscribedWithToken } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { getAuthDatabase } from "@/lib/auth";
 import { enforceEmailUnsubscribeRateLimits } from "@/lib/email-unsubscribe-limit";

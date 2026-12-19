@@ -2,8 +2,8 @@ import { createHash, createHmac, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { agents, auditLogs, businesses, businessInvitations, createDatabaseClient, onboardingNumberClaimEvents, operatorNotificationDeliveries, outboxMessages, partnerNumberCharges, phoneNumbers, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import type { ApiKeyScope } from "@lobbystack/shared";
+import { agents, auditLogs, businesses, businessInvitations, createDatabaseClient, onboardingNumberClaimEvents, operatorNotificationDeliveries, outboxMessages, partnerNumberCharges, phoneNumbers, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import type { ApiKeyScope } from "@callcenter/shared";
 
 import { forgetCachedBrands } from "./brands";
 import type { DomainContext } from "./context";
@@ -25,14 +25,14 @@ import { acceptInvitation } from "./tenancy";
 // RLS. Each claim goes through the check on the claim that counts the tier.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner key number integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -56,7 +56,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   await expect(client!.db.transaction(async (tx) => {
     // Tests that write the deployment's one tier billing row take this first, as partnerNumbers's do.
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('test:partner_tier_billing', 0))`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     await run(tx);
     throw rollback;
   })).rejects.toBe(rollback);
@@ -67,22 +67,22 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
 /** Runs as the worker role, as the v1 API does. Security-definer functions trust session_user, so this switches it. */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
-/** The context the v1 routes run operations on: each transaction runs as lobbystack_worker. */
+/** The context the v1 routes run operations on: each transaction runs as callcenter_worker. */
 function workerContext(tx: DatabaseTransaction): DomainContext {
   const db = {
     async transaction<T>(callback: (inner: DatabaseTransaction) => Promise<T>): Promise<T> {

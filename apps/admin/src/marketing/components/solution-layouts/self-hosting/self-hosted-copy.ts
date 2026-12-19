@@ -16,7 +16,7 @@ export const selfHostedLayoutCopy = {
   run: {
     eyebrow: "What you run",
     title: "Four jobs your team takes on",
-    intro: "Self-hosting moves these jobs from LobbyStack to you. The production checklist in the Docker Compose guide covers each one.",
+    intro: "Self-hosting moves these jobs from Digital Construct to you. The production checklist in the Docker Compose guide covers each one.",
     cards: [
       {
         title: "Backups and restores",

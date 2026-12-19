@@ -1,6 +1,6 @@
 import { createRequire } from "node:module";
 
-import { runtimeLocales } from "@lobbystack/shared";
+import { runtimeLocales } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { hasFlagComponent } from "./country-flag-components";

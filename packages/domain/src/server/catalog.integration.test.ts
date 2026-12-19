@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { appointments, businessMemberships, businesses, contacts, createDatabaseClient, outboxMessages, services, staff, staffServiceAssignments, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, businessMemberships, businesses, contacts, createDatabaseClient, outboxMessages, services, staff, staffServiceAssignments, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { assignStaffToService, createService, deleteService, listCatalog, updateService } from "./catalog";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Catalog integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {

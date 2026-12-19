@@ -1,13 +1,13 @@
-# How partners resell LobbyStack
+# How partners resell Digital Construct Call Center
 
-A partner resells LobbyStack to businesses under its own brand, domain, and bills. This page records what v1 of the partner program does, as decided on 2026-10-24. The code builds it, except where a line below says otherwise, and the Help Center's [white label pages](../mintlify/white-label/overview.mdx) describe it for partners. [`GLOSSARY.md`](../GLOSSARY.md) defines the terms. [Build the partner program](white-label-build-plan.md) lays out the work in phases, and [the partner architecture](architecture/partners.md) defines its modules.
+A partner resells Digital Construct Call Center to businesses under its own brand, domain, and bills. This page records what v1 of the partner program does, as decided on 2026-10-24. The code builds it, except where a line below says otherwise, and the Help Center's [white label pages](../mintlify/white-label/overview.mdx) describe it for partners. [`GLOSSARY.md`](../GLOSSARY.md) defines the terms. [Build the partner program](white-label-build-plan.md) lays out the work in phases, and [the partner architecture](architecture/partners.md) defines its modules.
 
 ## Terms
 
 The code, the docs, and the dashboard all use these words:
 
-- **Host**: the company that runs a deployment. LobbyStack hosts the cloud, and a self-hoster hosts its own.
-- **Partner**: a company that resells LobbyStack under its own brand and keeps the businesses it sets up.
+- **Host**: the company that runs a deployment. Digital Construct Call Center hosts the cloud, and a self-hoster hosts its own.
+- **Partner**: a company that resells Digital Construct Call Center under its own brand and keeps the businesses it sets up.
 - **Operator**: a person on a business's team who uses its dashboard.
 - **Tier** and **pool**: what a partner buys from the host. A tier is a monthly fee plus a pool of minutes and chats that all the partner's businesses share.
 - **Package** and **allowance**: what a partner sells to a business. A package is a price plus an allowance of minutes and chats.
@@ -27,7 +27,7 @@ The host bills each partner through Polar ([ADR 0009](adr/0009-partners-bill-thr
 - Tiers don't limit simultaneous calls, because a cap on an inbound receptionist sends callers to a busy signal.
 - The free tier needs no card. It includes one 14-day number trial per partner, ever, with the same 30 minutes and rules as direct Free. The business's owner or admin, or a partner member working in the business, can claim it after verifying their own mobile, and the trial's calls transfer to that mobile.
 
-LobbyStack's cloud sells these tiers. The code reads them from `partnerTierCatalog` in `packages/shared/src/billing.ts`, and `pnpm docs:partner-tiers` writes the Help Center's tier table from it:
+Digital Construct Call Center's cloud sells these tiers. The code reads them from `partnerTierCatalog` in `packages/shared/src/billing.ts`, and `pnpm docs:partner-tiers` writes the Help Center's tier table from it:
 
 | Tier | Monthly price | Annual price | Pool | Numbers | Minute overage | Chat overage |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ A partner bills its businesses through its own Stripe account, connected with St
 - A package has a name, a monthly price, an optional one-time setup fee, and an allowance. It uses the currency of the partner's Stripe account.
 - Every package renews on the 1st of the month, in UTC. The first invoice charges the rest of that month, so each invoice covers the month the allowance and the overage cap count.
 - For each business, the partner turns overage on or off and sets the overage rate and a monthly cap in money.
-- A partner can mark a business "billed outside LobbyStack", which the console calls "You bill it yourself". Its usage still draws on the pool, and Stripe charges it nothing.
+- A partner can mark a business "billed outside Digital Construct Call Center", which the console calls "You bill it yourself". Its usage still draws on the pool, and Stripe charges it nothing.
 
 When a business runs out of allowance with overage off, or reaches its cap:
 
@@ -78,11 +78,11 @@ The console has these pages in v1:
 ## Businesses under a partner
 
 - A person has one account across every brand. Each domain lists only its own brand's businesses.
-- The partner creates each business in the console and sends the owner a link. The link opens on the partner's domain and sends the owner to Stripe Checkout on the partner's Stripe account, under the partner's name, or to sign-in for a business billed outside LobbyStack.
+- The partner creates each business in the console and sends the owner a link. The link opens on the partner's domain and sends the owner to Stripe Checkout on the partner's Stripe account, under the partner's name, or to sign-in for a business billed outside Digital Construct Call Center.
 - The partner gives each business one of two access levels. Full access has today's owner and admin powers, minus billing, API keys, and MCP. Activity only shows calls, chats, appointments, contacts, and messages.
 - The partner's own team can run the console from an AI assistant. Someone on the team connects an MCP client to the partner by signing in, or the partner uses one of its platform keys, and the client then works on the partner's businesses with that person's role, or an admin's for a key ([ADR 0011](adr/0011-agency-mcp-grants.md)).
 - The business's billing page opens the partner's Stripe customer portal, at either access level, since the business pays the partner itself. Its dashboard shows usage against its allowance, and only Stripe invoices show prices.
-- Partners can save a business's setup as a template in the `lobbystack onboard` file format, then apply it to new businesses.
+- Partners can save a business's setup as a template in the `callcenter onboard` file format, then apply it to new businesses.
 - Partners can make prospect demos under their own brand.
 
 A business stays with its partner:
@@ -96,7 +96,7 @@ A business stays with its partner:
 
 Partners make their own platform keys in the console ([ADR 0010](adr/0010-partners-make-their-own-platform-keys.md)):
 
-- A partner's keys reach only its businesses, through today's Platform endpoints and `lobbystack onboard`.
+- A partner's keys reach only its businesses, through today's Platform endpoints and `callcenter onboard`.
 - With the partner scopes, a partner's key also does what the console does through the v1 Partner endpoints: demos, packages, brand, domain, templates, team, Stripe and tier billing. It acts as an admin, and only an owner grants the billing scopes.
 - Keys in `PLATFORM_API_KEYS` belong to the host.
 - Each entry's `partner` field becomes `group`, and `platform_partner_businesses` becomes `platform_key_businesses`. Entries keep accepting `partner`, so existing self-hosted keys keep working.
@@ -143,15 +143,15 @@ The partner agreement makes each partner responsible for its businesses' legal d
 
 Every partner feature works on any deployment. Each piece turns on when the host configures what it needs:
 
-- **Stripe Connect**: packages bill on partners' Stripe accounts. Without it, every partner business is billed outside LobbyStack.
+- **Stripe Connect**: packages bill on partners' Stripe accounts. Without it, every partner business is billed outside Digital Construct Call Center.
 - **Tier products in Polar**: partners pay for tiers. Without them, a partner's pool has no limit unless the host sets one with `pnpm partner-pool:set`. Nothing prices overage then, so the pool is the limit: no overage and no cap. At the pool, the partner's businesses fall back as an exhausted pool does. The partner's owners and admins get alerts at 80% and 100%.
 - **A partner base domain**: partners get default subdomains, and their emails go out from it. Without it, each partner needs a custom domain.
 - **On-demand TLS in the proxy, or Cloudflare for SaaS**: partners' custom domains get certificates. Self-hosted Compose already runs Caddy, which can issue them.
 
-On LobbyStack's cloud:
+On Digital Construct Call Center's cloud:
 
 - The partner base domain is `receptionistportal.com`. It's its own Cloudflare zone, with a wildcard record that points at the same server as the dashboard.
-- Partners' custom domains go through Cloudflare for SaaS. A partner points a CNAME at LobbyStack, and Cloudflare issues the certificate. The first 100 custom domains are free, and each one after that costs $0.10.
+- Partners' custom domains go through Cloudflare for SaaS. A partner points a CNAME at Digital Construct Call Center, and Cloudflare issues the certificate. The first 100 custom domains are free, and each one after that costs $0.10.
 - Traefik has one catch-all route that sends every partner hostname to the admin.
 
 ## After v1

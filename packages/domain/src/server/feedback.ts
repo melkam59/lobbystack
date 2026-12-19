@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, feedbackSubmissions, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { HOST_EMAIL_BRAND } from "@lobbystack/shared";
+import { businesses, enqueueOutbox, feedbackSubmissions, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { HOST_EMAIL_BRAND } from "@callcenter/shared";
 
 import { requireBusinessMembership } from "../authz";
 import type { DomainContext } from "./context";
@@ -65,7 +65,7 @@ export async function submitFeedback(
           template: "feedback_submission",
           feedbackSubmissionId: submission.id,
           to: recipientEmail,
-          subject: `LobbyStack feedback from ${safeSubjectText(businessName ?? user.name ?? user.email)}`,
+          subject: `Digital Construct Call Center feedback from ${safeSubjectText(businessName ?? user.name ?? user.email)}`,
           variables: { body: message },
           // Feedback reaches the host's own inbox, whichever brand the sender uses.
           brand: HOST_EMAIL_BRAND,

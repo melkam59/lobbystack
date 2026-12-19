@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 
-import { countKnowledgeTokens } from "@lobbystack/domain";
-import { defaultGreeting } from "@lobbystack/shared";
+import { countKnowledgeTokens } from "@callcenter/domain";
+import { defaultGreeting } from "@callcenter/shared";
 import { NoObjectGeneratedError } from "ai";
 import type { SidebandWSClientOptions } from "openai/resources/live/sideband/ws";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

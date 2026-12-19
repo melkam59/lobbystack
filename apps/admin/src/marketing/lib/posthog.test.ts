@@ -35,7 +35,7 @@ function stubBrowser(storedConsent: string | null) {
     localStorage,
     sessionStorage: localStorage,
     document: { addEventListener: vi.fn(), cookie: "" },
-    location: { hostname: "lobbystack.com" },
+    location: { hostname: "callcenter.srv1912542.hstgr.cloud" },
     dispatchEvent: vi.fn(),
     addEventListener: vi.fn(),
   })

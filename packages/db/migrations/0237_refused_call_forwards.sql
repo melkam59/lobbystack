@@ -27,6 +27,6 @@ CREATE POLICY refused_call_forwards_tenant_isolation ON public.refused_call_forw
   USING (business_id = app.current_business_id() AND app.current_actor_type() IN ('system', 'worker'))
   WITH CHECK (business_id = app.current_business_id() AND app.current_actor_type() IN ('system', 'worker'));
 
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.refused_call_forwards TO lobbystack_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.refused_call_forwards TO lobbystack_worker;
-GRANT SELECT ON public.refused_call_forwards TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.refused_call_forwards TO callcenter_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.refused_call_forwards TO callcenter_worker;
+GRANT SELECT ON public.refused_call_forwards TO callcenter_readonly;

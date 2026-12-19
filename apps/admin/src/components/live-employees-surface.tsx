@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 
-import { isTransferCountry, type HoursWindow } from "@lobbystack/shared";
+import { isTransferCountry, type HoursWindow } from "@callcenter/shared";
 import { requestJson } from "@/lib/request-json";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import { useActiveBusiness } from "@/hooks/use-active-business";

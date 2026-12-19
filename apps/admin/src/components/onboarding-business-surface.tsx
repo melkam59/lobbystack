@@ -5,7 +5,7 @@ import { requestJson } from "@/lib/request-json";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { useStepNavigation } from "@/lib/use-step-navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { normalizeRuntimeLocale } from "@lobbystack/shared";
+import { normalizeRuntimeLocale } from "@callcenter/shared";
 import { Building2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 

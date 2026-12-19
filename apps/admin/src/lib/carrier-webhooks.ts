@@ -2,9 +2,9 @@ import "server-only";
 
 import { sql } from "drizzle-orm";
 
-import { isSharedSmsSender, receiveInboundSms, receiveSharedSenderSms, resolveRefusedCallForward, updateNotificationDeliveryStatus, updateOperatorNotificationDeliveryStatus, updateSmsDeliveryStatus } from "@lobbystack/domain";
-import type { FallbackCallEvent, InboundSmsEvent, SmsStatusEvent } from "@lobbystack/providers/telephony/events";
-import type { CarrierId } from "@lobbystack/providers/telephony/types";
+import { isSharedSmsSender, receiveInboundSms, receiveSharedSenderSms, resolveRefusedCallForward, updateNotificationDeliveryStatus, updateOperatorNotificationDeliveryStatus, updateSmsDeliveryStatus } from "@callcenter/domain";
+import type { FallbackCallEvent, InboundSmsEvent, SmsStatusEvent } from "@callcenter/providers/telephony/events";
+import type { CarrierId } from "@callcenter/providers/telephony/types";
 
 import { getAppDatabase } from "./api-helpers";
 import { createWorkerDomainContext } from "./domain-context";

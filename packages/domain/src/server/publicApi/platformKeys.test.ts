@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 
-import { apiKeyScopes, businessApiKeyScopes, isPartnerScope, isUuid } from "@lobbystack/shared";
+import { apiKeyScopes, businessApiKeyScopes, isPartnerScope, isUuid } from "@callcenter/shared";
 import { describe, expect, it, vi } from "vitest";
 
 import { callerAudit, callerPrincipalId, platformBusinessId, type PlatformKeyCaller } from "./operations";
@@ -74,7 +74,7 @@ describe("platform keys", () => {
   });
 
   it("warns that a key reaching every business, and its owner account, are root credentials", () => {
-    const { entry } = generatePlatformKey({ name: "Operator", group: "lobbystack", ownerEmail: "ops@example.com", access: "all" });
+    const { entry } = generatePlatformKey({ name: "Operator", group: "callcenter", ownerEmail: "ops@example.com", access: "all" });
     const warning = rootCredentialWarning(entry);
     expect(warning).toContain("ROOT CREDENTIAL");
     expect(warning).toContain("acts as ops@example.com on every business");

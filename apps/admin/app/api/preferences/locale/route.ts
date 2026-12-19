@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { users } from "@lobbystack/db";
-import { isInterfaceLocale } from "@lobbystack/shared";
+import { users } from "@callcenter/db";
+import { isInterfaceLocale } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { getAuthDatabase } from "@/lib/auth";
 import { SUPPORTED_LOCALES } from "@/lib/locale";

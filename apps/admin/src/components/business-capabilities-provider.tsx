@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext } from "react";
 
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 
 /** Everything a direct business gives its operators, before their role's rules. */

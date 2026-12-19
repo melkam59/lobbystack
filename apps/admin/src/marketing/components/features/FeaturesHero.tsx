@@ -11,11 +11,11 @@ const featuresHeroCopy = {
   en: {
     h1Start: "The AI receptionist that answers,",
     h1Emphasis: "books and follows up",
-    body: "LobbyStack picks up every call in 70+ languages, books the job, quotes your prices and transfers the urgent ones. You train it in plain English.",
+    body: "Digital Construct picks up every call in 70+ languages, books the job, quotes your prices and transfers the urgent ones. You train it in plain English.",
     workflowLabel: "Write the workflow",
     workflowText:
       "When someone asks for a quote, ask what service they need, where they are located, their timeline, and their budget. Give our approved price range for standard jobs. If they need exact pricing, book an on-site estimate and attach the summary for the team.",
-    callLabel: "LobbyStack handles the call",
+    callLabel: "Digital Construct handles the call",
     quoteTitle: "Quote request from Sarah M.",
     service: "Service: Renovation estimate",
     budget: "Budget: $8,000 to $12,000",
@@ -33,11 +33,11 @@ const featuresHeroCopy = {
   fr: {
     h1Start: "Le réceptionniste IA qui répond,",
     h1Emphasis: "réserve et assure le suivi",
-    body: "LobbyStack décroche chaque appel dans plus de 70 langues, prend le rendez‑vous, donne vos prix et transfère les urgences. Vous le formez en langage courant.",
+    body: "Digital Construct décroche chaque appel dans plus de 70 langues, prend le rendez‑vous, donne vos prix et transfère les urgences. Vous le formez en langage courant.",
     workflowLabel: "Décrivez vos règles",
     workflowText:
       "Si quelqu’un demande un devis, demandez le service, l’adresse, le délai souhaité et le budget. Donnez la fourchette approuvée pour les demandes standards. Si le prix doit être confirmé, planifiez une visite d’estimation et joignez le résumé pour l’équipe.",
-    callLabel: "LobbyStack prend l’appel",
+    callLabel: "Digital Construct prend l’appel",
     quoteTitle: "Demande de devis - Sarah M.",
     service: "Service : estimation de rénovation",
     budget: "Budget : 8 000 $ à 12 000 $",
@@ -55,11 +55,11 @@ const featuresHeroCopy = {
   es: {
     h1Start: "La recepcionista con IA que contesta,",
     h1Emphasis: "reserva y da seguimiento",
-    body: "LobbyStack contesta cada llamada en más de 70 idiomas, reserva la cita, da sus precios y transfiere las urgencias. Usted la instruye en lenguaje sencillo.",
+    body: "Digital Construct contesta cada llamada en más de 70 idiomas, reserva la cita, da sus precios y transfiere las urgencias. Usted la instruye en lenguaje sencillo.",
     workflowLabel: "Escriba el flujo",
     workflowText:
       "Cuando alguien pida un presupuesto, pregunte qué servicio necesita, dónde se encuentra, su plazo y su presupuesto. Dé nuestro rango de precios aprobado para trabajos estándar. Si necesita un precio exacto, reserve una visita de estimación y adjunte el resumen para el equipo.",
-    callLabel: "LobbyStack atiende la llamada",
+    callLabel: "Digital Construct atiende la llamada",
     quoteTitle: "Solicitud de presupuesto de Sarah M.",
     service: "Servicio: estimación de reforma",
     budget: "Presupuesto: $8,000 a $12,000",
@@ -77,11 +77,11 @@ const featuresHeroCopy = {
   sr: {
     h1Start: "AI recepcioner koji se javlja,",
     h1Emphasis: "zakazuje i prati svaki poziv",
-    body: "LobbyStack se javlja na svaki poziv na više od 70 jezika, zakazuje termin, navodi Vaše cene i preusmerava hitne pozive. Obučavate ga običnim jezikom.",
+    body: "Digital Construct se javlja na svaki poziv na više od 70 jezika, zakazuje termin, navodi Vaše cene i preusmerava hitne pozive. Obučavate ga običnim jezikom.",
     workflowLabel: "Napišite tok rada",
     workflowText:
       "Kada neko traži ponudu, pitajte koja mu usluga treba, gde se nalazi, kakav mu je rok i budžet. Za standardne poslove navedite naš odobreni raspon cena. Ako mu treba tačna cena, zakažite procenu na licu mesta i priložite rezime za tim.",
-    callLabel: "LobbyStack obrađuje poziv",
+    callLabel: "Digital Construct obrađuje poziv",
     quoteTitle: "Zahtev za ponudu: Sarah M.",
     service: "Usluga: procena renoviranja",
     budget: "Budžet: $8,000 do $12,000",

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { skipOnboardingNumber } from "@lobbystack/domain";
+import { skipOnboardingNumber } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";
 import { trustedClientCountry } from "@/lib/trusted-client-ip";

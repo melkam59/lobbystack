@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { apiOperations, type ApiOperationId } from "@lobbystack/shared";
+import { apiOperations, type ApiOperationId } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { login, logout, profiles, whoami } from "./account";
@@ -39,7 +39,7 @@ describe("one command per endpoint", () => {
   it("sends path values, flags and positionals where the operation takes them", async () => {
     const api = fakeApi({ [`PATCH /api/v1/rules/${ruleId}`]: { body: { data: { id: ruleId, title: "Hours", content: "x", active: false } } } });
     expect((await runCli(["rules", "update", ruleId, "--title", "Hours", "--no-active"], { fetch: api.fetch })).code).toBe(exitCodes.ok);
-    expect(api.sent[0]).toMatchObject({ method: "PATCH", path: `/api/v1/rules/${ruleId}`, body: { title: "Hours", active: false }, headers: { "LobbyStack-Business": BUSINESS } });
+    expect(api.sent[0]).toMatchObject({ method: "PATCH", path: `/api/v1/rules/${ruleId}`, body: { title: "Hours", active: false }, headers: { "CallCenter-Business": BUSINESS } });
 
     const services = fakeApi({ "POST /api/v1/services": { status: 201, body: { data: { id: otherId, name: "Cut" } } } });
     await runCli(["services", "add", "Cut", "--duration-minutes", "30", "--staff-ids", `${ruleId},${otherId}`], { fetch: services.fetch });
@@ -155,7 +155,7 @@ describe("one command per endpoint", () => {
     const created = fakeApi({ "POST /api/v1/businesses": { status: 201, body: { data: { id: otherId, name: "Acme" } } } });
     await runCli(["business", "create", "Acme", "--timezone", "America/Toronto"], { fetch: created.fetch });
     expect(created.sent[0]!.headers["idempotency-key"]).toMatch(/^[0-9a-f-]{36}$/);
-    expect(created.sent[0]!.headers).not.toHaveProperty("LobbyStack-Business");
+    expect(created.sent[0]!.headers).not.toHaveProperty("CallCenter-Business");
 
     const failed = fakeApi({ "POST /api/v1/businesses": { status: 500, body: { error: { code: "internal_error", message: "Something went wrong on our side." } } } });
     const result = await runCli(["business", "create", "Acme", "--timezone", "America/Toronto"], { fetch: failed.fetch });
@@ -170,7 +170,7 @@ describe("one command per endpoint", () => {
   it("runs the Partner endpoints with no business header, from positionals and flags", async () => {
     const release = fakeApi({ [`POST /api/v1/partner/businesses/${otherId}/release`]: { body: { data: { id: otherId, released: true, owner_user_id: ruleId } } } });
     expect((await runCli(["partner", "release", otherId], { fetch: release.fetch })).code).toBe(exitCodes.ok);
-    expect(release.sent[0]!.headers).not.toHaveProperty("LobbyStack-Business");
+    expect(release.sent[0]!.headers).not.toHaveProperty("CallCenter-Business");
 
     const invite = fakeApi({ "POST /api/v1/partner/team/invitations": { status: 201, body: { data: { id: otherId, email: "sam@example.com", role: "member" } } } });
     await runCli(["partner-team", "invite", "sam@example.com", "member"], { fetch: invite.fetch });

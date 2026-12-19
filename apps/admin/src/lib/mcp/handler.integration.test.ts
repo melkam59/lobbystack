@@ -5,12 +5,12 @@ import { and, eq, inArray } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { agents, apiKeys, appointments, auditLogs, businessHours, businesses, calls, contacts, createDatabaseClient, outboxMessages, services, staff } from "@lobbystack/db";
-import { generateApiKey, type DomainContext } from "@lobbystack/domain";
-import type { ApiKeyScope } from "@lobbystack/shared";
+import { agents, apiKeys, appointments, auditLogs, businessHours, businesses, calls, contacts, createDatabaseClient, outboxMessages, services, staff } from "@callcenter/db";
+import { generateApiKey, type DomainContext } from "@callcenter/domain";
+import type { ApiKeyScope } from "@callcenter/shared";
 
 import { v1 } from "../public-api/routes";
-import { createLobbyStackMcpHttpHandler } from "./handler";
+import { createCallCenterMcpHttpHandler } from "./handler";
 
 vi.mock("../error-reporting", () => ({ reportServerError: vi.fn(async () => undefined) }));
 // The phone number routes' server-only modules, which these tests never reach.
@@ -21,11 +21,11 @@ const shared = vi.hoisted(() => ({ context: undefined as undefined | (() => unkn
 vi.mock("../domain-context", () => ({ createWorkerDomainContext: () => { if (!shared.context) throw new Error("No test database."); return shared.context(); } }));
 
 // The MCP endpoint end to end against PostgreSQL with RLS: a real MCP client,
-// real API keys resolved by hash, and the lobbystack_worker role the admin
+// real API keys resolved by hash, and the callcenter_worker role the admin
 // uses for /api/v1 and /api/mcp.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -39,8 +39,8 @@ function roleUrl(role: string): string {
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 if (worker) shared.context = () => ({ db: worker.db });
 
 type Fixture = { businessId: string; serviceId: string; apiKeyId: string; key: string };
@@ -66,14 +66,14 @@ async function createFixture(label: string): Promise<Fixture> {
   return { businessId, serviceId: service!.id, apiKeyId: key.id, key: key.key };
 }
 
-const handler = testUrl ? createLobbyStackMcpHttpHandler({ context: () => ({ db: worker!.db }) as DomainContext, rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
+const handler = testUrl ? createCallCenterMcpHttpHandler({ context: () => ({ db: worker!.db }) as DomainContext, rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
 
 async function connect(key: string): Promise<Client> {
   const transport = new StreamableHTTPClientTransport(new URL("http://localhost/api/mcp"), {
     requestInit: { headers: { authorization: `Bearer ${key}` } },
     fetch: async (input, init) => await handler!(new Request(input, init)),
   });
-  const client = new Client({ name: "lobbystack-integration", version: "1.0.0" });
+  const client = new Client({ name: "callcenter-integration", version: "1.0.0" });
   await client.connect(transport);
   clients.push(client);
   return client;

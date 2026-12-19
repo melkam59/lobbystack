@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it } from "vitest";
-import { agents, businesses, createDatabaseClient, outboxMessages, withBusinessTransaction } from "@lobbystack/db";
-import { apiBusinessSchema, SNAPSHOT_SCHEMA_VERSION } from "@lobbystack/shared";
+import { agents, businesses, createDatabaseClient, outboxMessages, withBusinessTransaction } from "@callcenter/db";
+import { apiBusinessSchema, SNAPSHOT_SCHEMA_VERSION } from "@callcenter/shared";
 
 import { snapshotForAgent } from "../snapshot";
 import { loadLatestBusinessSnapshot, refreshBusinessSnapshot } from "./knowledge";
@@ -11,7 +11,7 @@ import { PublicApiError } from "./publicApi/errors";
 import { getBusinessForApi, updateBusinessForApi } from "./publicApi/operations";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -25,9 +25,9 @@ function roleUrl(role: string): string {
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 // The dashboard and /api/v1 both save through roles bound by row-level security.
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 afterAll(async () => { await Promise.all([admin?.pool.end(), worker?.pool.end()]); });
 
 describe.skipIf(!admin)("business pronunciations", () => {

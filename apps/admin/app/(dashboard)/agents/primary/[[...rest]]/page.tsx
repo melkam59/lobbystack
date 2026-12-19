@@ -1,6 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 
-import { listAgents } from "@lobbystack/domain";
+import { listAgents } from "@callcenter/domain";
 import { readDashboardRequest } from "@/lib/dashboard-request";
 import { createDomainContext } from "@/lib/domain-context";
 import { withSearchParams, type PageSearchParams } from "@/lib/search-params";

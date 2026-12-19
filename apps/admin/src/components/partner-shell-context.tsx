@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from "react";
 
-import type { PartnerRole } from "@lobbystack/shared";
+import type { PartnerRole } from "@callcenter/shared";
 
 /** A partner as the console shows it. */
 export type ConsolePartner = { partnerId: string; name: string; role: PartnerRole };

@@ -21,14 +21,14 @@ async function main(): Promise<void> {
   if (emails.some((email) => !email || !/^[a-z0-9._+-]+@example\.invalid$/i.test(email)) || emails[0] === emails[1]) throw new Error("Two distinct example.invalid fixture emails are required");
   if (process.env.PROSPECT_DEMO_OPERATOR_EMAIL !== emails[0]) throw new Error("The FR fixture must be the configured demo operator");
   // Writes go through the same roles the app uses: auth owns users, the worker owns tenant rows.
-  for (const name of ["LOBBYSTACK_AUTH_DATABASE_URL", "LOBBYSTACK_WORKER_DATABASE_URL"]) {
+  for (const name of ["CALLCENTER_AUTH_DATABASE_URL", "CALLCENTER_WORKER_DATABASE_URL"]) {
     const url = new URL(process.env[name] ?? "");
     if (!["localhost", "127.0.0.1", "[::1]"].includes(url.hostname) || !url.pathname.startsWith("/parity_cert_")) throw new Error(`Fixture writes require ${name} on a local parity_cert_ database`);
   }
-  const { createDatabaseClient, businesses, businessMemberships, users, withBusinessTransaction } = await import("@lobbystack/db");
+  const { createDatabaseClient, businesses, businessMemberships, users, withBusinessTransaction } = await import("@callcenter/db");
   const { and, eq } = await import("drizzle-orm");
-  const auth = createDatabaseClient("lobbystack_auth");
-  const worker = createDatabaseClient("lobbystack_worker");
+  const auth = createDatabaseClient("callcenter_auth");
+  const worker = createDatabaseClient("callcenter_worker");
   const browser = await chromium.launch();
   const fixtures: Record<string, { userId: string; businessId: string; email: string; storageState: string }> = {};
   try {
@@ -57,7 +57,7 @@ async function main(): Promise<void> {
           await tx.insert(businessMemberships).values({ businessId, userId, role: "business_owner", status: "active" });
         });
         await auth.db.update(users).set({ activeBusinessId: businessId }).where(eq(users.id, userId));
-        await context.addCookies([{ name: "lobbystack.locale", value: locale, url: base.origin }]);
+        await context.addCookies([{ name: "callcenter.locale", value: locale, url: base.origin }]);
         const storageState = `${root}/operator-${locale}.json`;
         await writePrivateJson(storageState, await context.storageState());
         fixtures[locale] = { userId, businessId, email, storageState };

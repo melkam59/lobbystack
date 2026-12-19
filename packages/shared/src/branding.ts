@@ -1,11 +1,19 @@
-// The name and logo a deployment shows in place of LobbyStack.
+// The name and logo a deployment shows in place of Digital Construct Call Center.
 //
 // A deployment sets them with BRAND_APP_NAME and BRAND_LOGO_URL, or its first
 // owner picks them in onboarding and the database keeps them. For each field
-// the environment variable wins over the saved value, and LobbyStack fills in
+// the environment variable wins over the saved value, and Digital Construct Call Center fills in
 // whatever neither sets.
 
-export const DEFAULT_APP_NAME = "LobbyStack";
+export const DEFAULT_APP_NAME = "Digital Construct Call Center";
+
+/** The name where space is tight: text messages, and labels that also carry an id (Twilio keeps 64 characters). */
+export const SHORT_APP_NAME = "Digital Construct";
+
+/** The name a text message gives. The full default name would push the opt-in confirmation into a second, separately billed segment. */
+export function smsAppName(appName: string): string {
+  return appName === DEFAULT_APP_NAME ? SHORT_APP_NAME : appName;
+}
 
 /** The environment variables that set a deployment's branding. */
 export const BRANDING_ENVIRONMENT = {
@@ -31,7 +39,7 @@ export const BRAND_LOGO_PATH = "/api/branding/logo";
 
 export type Branding = {
   appName: string;
-  /** The logo's URL, or null for the built-in LobbyStack mark. */
+  /** The logo's URL, or null for the built-in Digital Construct Call Center mark. */
   logoUrl: string | null;
   sources: Record<BrandingField, BrandingSource>;
 };
@@ -98,7 +106,7 @@ export function savedBrandLogoUrl(logoVersion: string): string {
   return `${BRAND_LOGO_PATH}?v=${encodeURIComponent(logoVersion)}`;
 }
 
-/** Each field from the environment, else the saved choice, else LobbyStack. */
+/** Each field from the environment, else the saved choice, else Digital Construct Call Center. */
 export function resolveBranding(input: { environment: Pick<BrandingEnvironment, "appName" | "logoUrl">; saved: SavedBranding | null }): Branding {
   const savedName = normalizeAppName(input.saved?.appName);
   const savedLogo = input.saved?.logoVersion ? savedBrandLogoUrl(input.saved.logoVersion) : null;

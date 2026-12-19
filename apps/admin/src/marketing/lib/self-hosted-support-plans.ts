@@ -1,4 +1,4 @@
-import { selfHostedSupportCatalog, type SelfHostedSupportAudience } from "@lobbystack/shared"
+import { selfHostedSupportCatalog, type SelfHostedSupportAudience } from "@callcenter/shared"
 
 import type { BillingInterval } from "@/marketing/components/BillingIntervalSwitch"
 import type { Locale } from "@/marketing/i18n"
@@ -22,9 +22,9 @@ const docsLocales = new Set<Locale>(["fr", "es"])
 
 /** The self-hosting guide in the reader's language, where the docs have one. */
 export const selfHostingGuideUrl = (locale: Locale) =>
-  `https://docs.lobbystack.com/${docsLocales.has(locale) ? `${locale}/` : ""}self-hosting/overview`
+  `https://docs.callcenter.srv1912542.hstgr.cloud/${docsLocales.has(locale) ? `${locale}/` : ""}self-hosting/overview`
 
-export const selfHostedSupportEmail = "mailto:support@lobbystack.com?subject=Self-hosted%20support"
+export const selfHostedSupportEmail = "mailto:support@callcenter.srv1912542.hstgr.cloud?subject=Self-hosted%20support"
 
 const audienceCopy = (locale: Locale, audience: SelfHostedSupportAudience): SupportAudienceCopy => {
   const copy = getSelfHostedSupportCopy(locale)

@@ -4,17 +4,17 @@ export const homeServicesFaqs: FaqItem[] = [
   {
     question: "What is an AI receptionist for home services?",
     answer:
-      "It's a voice AI that answers the phone for a plumbing, HVAC, electrical, roofing or other trade business. LobbyStack picks up when your crew can't, collects the address and the problem, books visits into Google Calendar, Cal.com or Calendly, answers questions from your details and transfers emergencies to your on-call number.",
+      "It's a voice AI that answers the phone for a plumbing, HVAC, electrical, roofing or other trade business. Digital Construct picks up when your crew can't, collects the address and the problem, books visits into Google Calendar, Cal.com or Calendly, answers questions from your details and transfers emergencies to your on-call number.",
   },
   {
     question: "How is it different from a home services answering service?",
     answer:
-      "LobbyStack books the visit during the call, where a live answering service has a person read your script and take a message. It also transfers emergencies while the caller is on the line and saves a summary, transcript and recording of each call. You pay for the minutes you use, and a call at night costs the same as one at noon.",
+      "Digital Construct books the visit during the call, where a live answering service has a person read your script and take a message. It also transfers emergencies while the caller is on the line and saves a summary, transcript and recording of each call. You pay for the minutes you use, and a call at night costs the same as one at noon.",
   },
   {
     question: "Can it handle emergency calls at night?",
     answer:
-      "Yes. You write what counts as an emergency, such as no heat, an active leak or a sewer backup. LobbyStack asks the questions your rule needs, then transfers the call to your on-call number. If the transfer doesn't connect, it offers to take a message and your team can get an alert.",
+      "Yes. You write what counts as an emergency, such as no heat, an active leak or a sewer backup. Digital Construct asks the questions your rule needs, then transfers the call to your on-call number. If the transfer doesn't connect, it offers to take a message and your team can get an alert.",
   },
   {
     question: "Will it book jobs while I'm on a job site?",

@@ -33,5 +33,5 @@ CREATE POLICY feedback_submissions_access ON public.feedback_submissions
     app.current_actor_type() IN ('system', 'worker')
     OR (user_id = app.current_user_id() AND (business_id IS NULL OR (business_id = app.current_business_id() AND app.has_business_membership(business_id))))
   );
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_submissions TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.feedback_submissions TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.feedback_submissions TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.feedback_submissions TO callcenter_readonly;

@@ -9,7 +9,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 // auth emails it queues are read back from the outbox.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -21,9 +21,9 @@ const setup = vi.hoisted(() => {
       return withRole.toString();
     };
     process.env.DATABASE_URL = testUrl;
-    process.env.LOBBYSTACK_AUTH_DATABASE_URL = roleUrl("lobbystack_auth");
-    process.env.LOBBYSTACK_APP_DATABASE_URL = roleUrl("lobbystack_app");
-    process.env.LOBBYSTACK_WORKER_DATABASE_URL = roleUrl("lobbystack_worker");
+    process.env.CALLCENTER_AUTH_DATABASE_URL = roleUrl("callcenter_auth");
+    process.env.CALLCENTER_APP_DATABASE_URL = roleUrl("callcenter_app");
+    process.env.CALLCENTER_WORKER_DATABASE_URL = roleUrl("callcenter_worker");
     process.env.APP_BASE_URL = "http://localhost:3000";
     process.env.PARTNER_BASE_DOMAIN = "partners.localhost";
     process.env.REQUIRE_EMAIL_VERIFICATION = "true";
@@ -40,7 +40,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("./error-reporting", () => ({ reportServerError: vi.fn(async () => undefined) }));
 vi.mock("next/headers", async (original) => ({ ...await original<typeof import("next/headers")>(), headers: async () => setup.headers }));
 
-import { accounts, createDatabaseClient, outboxMessages, users, verifications } from "@lobbystack/db";
+import { accounts, createDatabaseClient, outboxMessages, users, verifications } from "@callcenter/db";
 
 import { getAuth } from "./auth";
 import { getDatabase } from "./databases";
@@ -49,8 +49,8 @@ import { hashReplacementPassword } from "./password";
 const partnerId = randomUUID();
 const acme = "http://acme.partners.localhost:3000";
 // What the proxy hands on for a request to acme's subdomain.
-const acmeHeaders = { host: "acme.partners.localhost:3000", "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": acme };
-const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const acmeHeaders = { host: "acme.partners.localhost:3000", "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": acme };
+const admin = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const createdEmails: string[] = [];
 let nextIp = 1;
 
@@ -79,7 +79,7 @@ async function userWithPassword(): Promise<{ email: string; current: string }> {
   const email = newEmail();
   const current = password();
   const hash = await hashReplacementPassword(current);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "callcenter-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   return { email, current };
 }
@@ -122,7 +122,7 @@ afterAll(async () => {
     if (ids.length) await admin.db.delete(users).where(inArray(users.id, ids));
     await admin.db.delete(verifications).where(like(verifications.identifier, "%partner-host-it-%"));
   }
-  await Promise.all([admin?.pool.end(), getDatabase("lobbystack_auth").pool.end(), getDatabase("lobbystack_app").pool.end()]);
+  await Promise.all([admin?.pool.end(), getDatabase("callcenter_auth").pool.end(), getDatabase("callcenter_app").pool.end()]);
 });
 
 describe.skipIf(!setup.testUrl)("auth on a partner's subdomain", () => {

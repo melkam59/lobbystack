@@ -9,19 +9,19 @@ import { PageJsonLd, type MarketingPageSeo } from "@/marketing/seo/page-seo"
 
 const pageCopy = {
   en: {
-    h1: "Search LobbyStack",
+    h1: "Search Digital Construct",
     placeholder: "Search product pages, pricing, and posts",
   },
   fr: {
-    h1: "Rechercher dans LobbyStack",
+    h1: "Rechercher dans Digital Construct",
     placeholder: "Rechercher pages produit, tarifs et articles",
   },
   es: {
-    h1: "Buscar en LobbyStack",
+    h1: "Buscar en Digital Construct",
     placeholder: "Busque páginas del producto, precios y artículos",
   },
   sr: {
-    h1: "Pretražite LobbyStack",
+    h1: "Pretražite Digital Construct",
     placeholder: "Pretražite stranice proizvoda, cene i članke",
   },
 } satisfies Record<Locale, { h1: string; placeholder: string }>
@@ -64,7 +64,7 @@ export function SearchPage({ locale }: { locale: Locale }) {
           </SectionTitle>
           <div className="mt-8">
             <PagefindSearch
-              className="lobbystack-search"
+              className="callcenter-search"
               configOptions={{
                 "excerpt-length": 24,
               }}

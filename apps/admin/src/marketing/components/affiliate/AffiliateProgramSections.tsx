@@ -20,16 +20,16 @@ import {
 } from "lucide-react"
 
 const AFFILIATE_DOCS_URL =
-  "https://docs.lobbystack.com/billing/affiliate-program"
+  "https://docs.callcenter.srv1912542.hstgr.cloud/billing/affiliate-program"
 
 const copy = {
   en: {
     hero: {
       headingPrefix: "Become a",
-      headingAccent: "LobbyStack",
+      headingAccent: "Digital Construct",
       headingSuffix: "affiliate",
       subhead:
-        "Refer businesses to LobbyStack hosted plans and earn 20% of their payments for 12 months. Referrals save 5% when they sign up through your link.",
+        "Refer businesses to Digital Construct hosted plans and earn 20% of their payments for 12 months. Referrals save 5% when they sign up through your link.",
       cta: "Join the program",
     },
     benefits: {
@@ -44,7 +44,7 @@ const copy = {
         {
           title: "5% off for referrals",
           description:
-            "Referrals get 5% off hosted LobbyStack plans at signup.",
+            "Referrals get 5% off hosted Digital Construct plans at signup.",
           icon: Gift,
         },
         {
@@ -92,7 +92,7 @@ const copy = {
           </>,
         ],
         whiteLabel: {
-          prefix: "To sell LobbyStack under your own brand, see the ",
+          prefix: "To sell Digital Construct under your own brand, see the ",
           link: "white-label partner program",
           suffix: ".",
         },
@@ -104,7 +104,7 @@ const copy = {
         {
           title: "Keep it honest",
           description:
-            "Describe LobbyStack accurately. Recommend it for missed calls, after-hours coverage, booking, and routing problems you have actually seen.",
+            "Describe Digital Construct accurately. Recommend it for missed calls, after-hours coverage, booking, and routing problems you have actually seen.",
         },
         {
           title: "Disclose compensation",
@@ -114,18 +114,18 @@ const copy = {
         {
           title: "No paid search on our trademarks",
           description:
-            "Do not bid on LobbyStack trademarks or confusingly similar terms in paid search ads.",
+            "Do not bid on Digital Construct trademarks or confusingly similar terms in paid search ads.",
         },
         {
           title: "No spam or abuse",
           description:
-            "No fake reviews, misleading claims, self-referrals, coupon abuse, fake traffic, or pretending to be LobbyStack.",
+            "No fake reviews, misleading claims, self-referrals, coupon abuse, fake traffic, or pretending to be Digital Construct.",
         },
         {
           title: "Termination rights",
           descriptionPrefix: "Attribution, holds, refunds, and payout rules are in our",
           termsLabel: "Terms of Service",
-          descriptionSuffix: "LobbyStack can change or pause the program at any time.",
+          descriptionSuffix: "Digital Construct can change or pause the program at any time.",
         },
       ],
       footerPrefix: "Questions? Email",
@@ -136,10 +136,10 @@ const copy = {
   fr: {
     hero: {
       headingPrefix: "Devenez affilié",
-      headingAccent: "LobbyStack",
+      headingAccent: "Digital Construct",
       headingSuffix: "",
       subhead:
-        "Parrainez des entreprises vers les forfaits hébergés LobbyStack et touchez 20 % de leurs paiements pendant 12 mois. Les parrainages obtiennent 5 % de rabais lorsqu'ils s'inscrivent via votre lien.",
+        "Parrainez des entreprises vers les forfaits hébergés Digital Construct et touchez 20 % de leurs paiements pendant 12 mois. Les parrainages obtiennent 5 % de rabais lorsqu'ils s'inscrivent via votre lien.",
       cta: "Rejoindre le programme",
     },
     benefits: {
@@ -154,7 +154,7 @@ const copy = {
         {
           title: "5 % de rabais pour les parrainages",
           description:
-            "Les parrainages obtiennent 5 % de rabais sur les forfaits hébergés LobbyStack à l'inscription.",
+            "Les parrainages obtiennent 5 % de rabais sur les forfaits hébergés Digital Construct à l'inscription.",
           icon: Gift,
         },
         {
@@ -203,7 +203,7 @@ const copy = {
           </>,
         ],
         whiteLabel: {
-          prefix: "Pour vendre LobbyStack sous votre propre marque, consultez le ",
+          prefix: "Pour vendre Digital Construct sous votre propre marque, consultez le ",
           link: "programme partenaire en marque blanche",
           suffix: ".",
         },
@@ -215,7 +215,7 @@ const copy = {
         {
           title: "Restez honnête",
           description:
-            "Décrivez LobbyStack avec précision. Recommandez-le pour les appels manqués, la couverture hors horaires, la réservation et le routage que vous avez vus sur le terrain.",
+            "Décrivez Digital Construct avec précision. Recommandez-le pour les appels manqués, la couverture hors horaires, la réservation et le routage que vous avez vus sur le terrain.",
         },
         {
           title: "Divulguez votre rémunération",
@@ -225,18 +225,18 @@ const copy = {
         {
           title: "Pas de recherche payante sur nos marques",
           description:
-            "N'enchérissez pas sur les marques LobbyStack ou des termes similaires pouvant prêter à confusion dans les annonces de recherche payante.",
+            "N'enchérissez pas sur les marques Digital Construct ou des termes similaires pouvant prêter à confusion dans les annonces de recherche payante.",
         },
         {
           title: "Pas de spam ni d'abus",
           description:
-            "Pas de faux avis, d'allégations trompeuses, d'auto-parrainage, d'abus de coupons, de trafic artificiel ni d'usurpation de LobbyStack.",
+            "Pas de faux avis, d'allégations trompeuses, d'auto-parrainage, d'abus de coupons, de trafic artificiel ni d'usurpation de Digital Construct.",
         },
         {
           title: "Droit de résiliation",
           descriptionPrefix: "L'attribution, les retenues, les remboursements et les règles de paiement sont dans nos",
           termsLabel: "Conditions d'utilisation",
-          descriptionSuffix: "LobbyStack peut modifier ou suspendre le programme à tout moment.",
+          descriptionSuffix: "Digital Construct peut modifier ou suspendre le programme à tout moment.",
         },
       ],
       footerPrefix: "Des questions ? Écrivez à",
@@ -247,10 +247,10 @@ const copy = {
   es: {
     hero: {
       headingPrefix: "Hágase afiliado de",
-      headingAccent: "LobbyStack",
+      headingAccent: "Digital Construct",
       headingSuffix: "",
       subhead:
-        "Recomiende los planes alojados de LobbyStack a otros negocios y gane el 20% de sus pagos durante 12 meses. Sus referidos ahorran un 5% al registrarse con su enlace.",
+        "Recomiende los planes alojados de Digital Construct a otros negocios y gane el 20% de sus pagos durante 12 meses. Sus referidos ahorran un 5% al registrarse con su enlace.",
       cta: "Unirse al programa",
     },
     benefits: {
@@ -265,7 +265,7 @@ const copy = {
         {
           title: "5% de descuento para referidos",
           description:
-            "Sus referidos obtienen un 5% de descuento en los planes alojados de LobbyStack al registrarse.",
+            "Sus referidos obtienen un 5% de descuento en los planes alojados de Digital Construct al registrarse.",
           icon: Gift,
         },
         {
@@ -314,7 +314,7 @@ const copy = {
           </>,
         ],
         whiteLabel: {
-          prefix: "Para vender LobbyStack con su propia marca, consulte el ",
+          prefix: "Para vender Digital Construct con su propia marca, consulte el ",
           link: "programa de socios de marca blanca",
           suffix: ".",
         },
@@ -326,7 +326,7 @@ const copy = {
         {
           title: "Sea honesto",
           description:
-            "Describa LobbyStack con precisión. Recomiéndelo para problemas de llamadas perdidas, atención fuera de horario, reservas y enrutamiento que haya visto de verdad.",
+            "Describa Digital Construct con precisión. Recomiéndelo para problemas de llamadas perdidas, atención fuera de horario, reservas y enrutamiento que haya visto de verdad.",
         },
         {
           title: "Declare su comisión",
@@ -336,12 +336,12 @@ const copy = {
         {
           title: "Sin anuncios de búsqueda con nuestras marcas",
           description:
-            "No puje por las marcas de LobbyStack ni por términos parecidos que generen confusión en anuncios de búsqueda de pago.",
+            "No puje por las marcas de Digital Construct ni por términos parecidos que generen confusión en anuncios de búsqueda de pago.",
         },
         {
           title: "Sin spam ni abusos",
           description:
-            "Nada de reseñas falsas, afirmaciones engañosas, autorreferidos, abuso de cupones, tráfico falso ni hacerse pasar por LobbyStack.",
+            "Nada de reseñas falsas, afirmaciones engañosas, autorreferidos, abuso de cupones, tráfico falso ni hacerse pasar por Digital Construct.",
         },
         {
           title: "Derecho de terminación",
@@ -349,7 +349,7 @@ const copy = {
             "Las reglas de atribución, retenciones, reembolsos y pagos están en nuestros",
           termsLabel: "Términos del servicio",
           descriptionSuffix:
-            "LobbyStack puede cambiar o pausar el programa en cualquier momento.",
+            "Digital Construct puede cambiar o pausar el programa en cualquier momento.",
         },
       ],
       footerPrefix: "¿Tiene preguntas? Escriba a",
@@ -360,10 +360,10 @@ const copy = {
   sr: {
     hero: {
       headingPrefix: "Preporučite",
-      headingAccent: "LobbyStack",
+      headingAccent: "Digital Construct",
       headingSuffix: "i zaradite",
       subhead:
-        "Preporučite hostovane LobbyStack pakete drugim firmama i zaradite 20% njihovih uplata tokom 12 meseci. Preporučeni klijenti štede 5% kada se registruju preko Vašeg linka.",
+        "Preporučite hostovane Digital Construct pakete drugim firmama i zaradite 20% njihovih uplata tokom 12 meseci. Preporučeni klijenti štede 5% kada se registruju preko Vašeg linka.",
       cta: "Pridružite se programu",
     },
     benefits: {
@@ -378,7 +378,7 @@ const copy = {
         {
           title: "5% popusta za preporučene",
           description:
-            "Preporučeni klijenti dobijaju 5% popusta na hostovane LobbyStack pakete pri registraciji.",
+            "Preporučeni klijenti dobijaju 5% popusta na hostovane Digital Construct pakete pri registraciji.",
           icon: Gift,
         },
         {
@@ -426,7 +426,7 @@ const copy = {
           </>,
         ],
         whiteLabel: {
-          prefix: "Da biste prodavali LobbyStack pod svojim brendom, pogledajte ",
+          prefix: "Da biste prodavali Digital Construct pod svojim brendom, pogledajte ",
           link: "white-label partnerski program",
           suffix: ".",
         },
@@ -438,7 +438,7 @@ const copy = {
         {
           title: "Budite iskreni",
           description:
-            "Opišite LobbyStack tačno. Preporučite ga za propuštene pozive, pokrivanje van radnog vremena, zakazivanje i usmeravanje poziva tamo gde ste te probleme zaista videli.",
+            "Opišite Digital Construct tačno. Preporučite ga za propuštene pozive, pokrivanje van radnog vremena, zakazivanje i usmeravanje poziva tamo gde ste te probleme zaista videli.",
         },
         {
           title: "Navedite da dobijate proviziju",
@@ -448,12 +448,12 @@ const copy = {
         {
           title: "Bez plaćenih oglasa na naše žigove",
           description:
-            "Ne licitirajte za LobbyStack žigove ni za slične izraze koji mogu da zbune u plaćenim oglasima na pretraživačima.",
+            "Ne licitirajte za Digital Construct žigove ni za slične izraze koji mogu da zbune u plaćenim oglasima na pretraživačima.",
         },
         {
           title: "Bez spama i zloupotreba",
           description:
-            "Bez lažnih recenzija, obmanjujućih tvrdnji, samopreporuka, zloupotrebe kupona, lažnog saobraćaja i lažnog predstavljanja kao LobbyStack.",
+            "Bez lažnih recenzija, obmanjujućih tvrdnji, samopreporuka, zloupotrebe kupona, lažnog saobraćaja i lažnog predstavljanja kao Digital Construct.",
         },
         {
           title: "Pravo na raskid",
@@ -461,7 +461,7 @@ const copy = {
             "Pravila o pripisivanju, zadržavanju, povraćaju novca i isplatama nalaze se u našim",
           termsLabel: "Uslovima korišćenja",
           descriptionSuffix:
-            "LobbyStack može da izmeni ili pauzira program u bilo kom trenutku.",
+            "Digital Construct može da izmeni ili pauzira program u bilo kom trenutku.",
         },
       ],
       footerPrefix: "Imate pitanja? Pišite na",
@@ -696,10 +696,10 @@ export function AffiliateProgramGuidelines({
         <p className="body-copy mt-16 text-center text-muted-foreground">
           {t.footerPrefix}{" "}
           <a
-            href="mailto:support@lobbystack.com"
+            href="mailto:support@callcenter.srv1912542.hstgr.cloud"
             className="text-foreground underline underline-offset-4 hover:text-primary"
           >
-            support@lobbystack.com
+            support@callcenter.srv1912542.hstgr.cloud
           </a>{" "}
           {t.footerMiddle}{" "}
           <a

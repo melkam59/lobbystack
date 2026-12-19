@@ -1,7 +1,7 @@
 import { and, eq, gt, inArray, isNotNull, ne, or, sql } from "drizzle-orm";
-import { canVisitOnboardingStage, HOST_EMAIL_BRAND, normalizeInterfaceLocale, normalizeOnboardingStage, onboardingSteps, type InterfaceLocale, type OnboardingBusiness, type OnboardingStage, type PartnerAccessLevel } from "@lobbystack/shared";
+import { canVisitOnboardingStage, HOST_EMAIL_BRAND, normalizeInterfaceLocale, normalizeOnboardingStage, onboardingSteps, type InterfaceLocale, type OnboardingBusiness, type OnboardingStage, type PartnerAccessLevel } from "@callcenter/shared";
 
-import { businesses, enqueueOutbox, numberTrials, onboardingNumberClaimEvents, phoneNumbers, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, enqueueOutbox, numberTrials, onboardingNumberClaimEvents, phoneNumbers, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { requireBusinessAdmin } from "../authz";
 import { appBaseUrl } from "./appBaseUrl";
@@ -15,7 +15,7 @@ import { readActiveBusinessIdInTransaction } from "./tenancy";
 import { greetingName } from "./emailGreeting";
 import { schedulePlanReminderInTransaction } from "./planReminder";
 
-export { canVisitOnboardingStage, isOnboardingStage, normalizeOnboardingStage, onboardingSteps, resolveOnboardingRoute, type OnboardingBusiness, type OnboardingStage } from "@lobbystack/shared";
+export { canVisitOnboardingStage, isOnboardingStage, normalizeOnboardingStage, onboardingSteps, resolveOnboardingRoute, type OnboardingBusiness, type OnboardingStage } from "@callcenter/shared";
 
 /**
  * What the owner wanted their agent to do first, as they answered at the goal
@@ -328,10 +328,10 @@ const WELCOME_RETRY_MS = 30_000;
 export type WelcomeEmailResult = { status: "queued" | "skipped" } | { status: "waiting"; retryAt: Date };
 
 const WELCOME_SUBJECTS: Record<InterfaceLocale, (firstName: string) => string> = {
-  en: (name) => (name ? `Welcome to LobbyStack, ${name}` : "Welcome to LobbyStack"),
-  fr: (name) => (name ? `Bienvenue chez LobbyStack, ${name}` : "Bienvenue chez LobbyStack"),
-  es: (name) => (name ? `Le damos la bienvenida a LobbyStack, ${name}` : "Le damos la bienvenida a LobbyStack"),
-  sr: (name) => (name ? `Dobro došli u LobbyStack, ${name}` : "Dobro došli u LobbyStack"),
+  en: (name) => (name ? `Welcome to Digital Construct Call Center, ${name}` : "Welcome to Digital Construct Call Center"),
+  fr: (name) => (name ? `Bienvenue chez Digital Construct Call Center, ${name}` : "Bienvenue chez Digital Construct Call Center"),
+  es: (name) => (name ? `Le damos la bienvenida a Digital Construct Call Center, ${name}` : "Le damos la bienvenida a Digital Construct Call Center"),
+  sr: (name) => (name ? `Dobro došli u Digital Construct Call Center, ${name}` : "Dobro došli u Digital Construct Call Center"),
 };
 
 /** Where the welcome email's button lands: Home, with the phone step open on its forwarding steps or its number picker. */

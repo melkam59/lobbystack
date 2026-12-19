@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { defaultGreeting, demoSnapshot, type BusinessContextSnapshot, type RuntimeLocale } from "@lobbystack/shared";
+import { defaultGreeting, demoSnapshot, type BusinessContextSnapshot, type RuntimeLocale } from "@callcenter/shared";
 
 const mocks = vi.hoisted(() => ({
   withBusinessTransaction: vi.fn(),
@@ -11,8 +11,8 @@ const mocks = vi.hoisted(() => ({
   recordSize: vi.fn(),
 }));
 
-vi.mock("@lobbystack/telemetry/node", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/telemetry/node")>();
+vi.mock("@callcenter/telemetry/node", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/telemetry/node")>();
   return {
     ...actual,
     getMeter: (name?: string) => {
@@ -22,8 +22,8 @@ vi.mock("@lobbystack/telemetry/node", async (importOriginal) => {
   };
 });
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
   enqueueOutbox: mocks.enqueueOutbox,
 }));
@@ -96,7 +96,7 @@ let deleted: { table: string; where: { sql: string; params: unknown[] } }[] = []
 beforeEach(() => {
   vi.clearAllMocks();
   deleted = [];
-  vi.stubEnv("REDIS_PREFIX", "lobbystack");
+  vi.stubEnv("REDIS_PREFIX", "callcenter");
   mocks.withBusinessTransaction.mockImplementation(async (_db, _ctx, callback) => await callback(makeTx({ businesses: [businessRow], agents: [profileRow] })));
   mocks.enqueueOutbox.mockResolvedValue(undefined);
   mocks.resolveSmsSender.mockResolvedValue(null);

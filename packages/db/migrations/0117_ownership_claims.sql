@@ -22,4 +22,4 @@ BEGIN
   UPDATE public.users SET active_business_id = NULL, updated_at = now() WHERE id = p_sender_user_id AND active_business_id = p_business_id;
 END $$;
 REVOKE ALL ON FUNCTION app.finish_business_handover(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.finish_business_handover(uuid, uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.finish_business_handover(uuid, uuid) TO callcenter_app;

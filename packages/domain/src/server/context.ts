@@ -1,5 +1,5 @@
-import type { Database } from "@lobbystack/db";
-import type { StripeConnectProvider } from "@lobbystack/providers";
+import type { Database } from "@callcenter/db";
+import type { StripeConnectProvider } from "@callcenter/providers";
 
 import type { BrandChangePublisher } from "./brands";
 import type { SmsCodeCounter } from "./smsCodeLimits";

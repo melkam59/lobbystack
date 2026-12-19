@@ -4,8 +4,8 @@ import { parseArgs } from "node:util";
 
 import { eq } from "drizzle-orm";
 
-import { createDatabaseClient, users } from "@lobbystack/db";
-import { createProspectDemo, getProspectDemoStatus, publishProspectDemo, revokeProspectDemo, setProspectDemoPrompts } from "@lobbystack/domain";
+import { createDatabaseClient, users } from "@callcenter/db";
+import { createProspectDemo, getProspectDemoStatus, publishProspectDemo, revokeProspectDemo, setProspectDemoPrompts } from "@callcenter/domain";
 
 type Command = "create" | "status" | "publish" | "revoke" | "set-prompts";
 
@@ -18,8 +18,8 @@ function printUsage(): void {
   pnpm prospect-demo:revoke <demoId>
 
 Required env:
-  DATABASE_URL or LOBBYSTACK_APP_DATABASE_URL
-  DATABASE_URL or LOBBYSTACK_AUTH_DATABASE_URL
+  DATABASE_URL or CALLCENTER_APP_DATABASE_URL
+  DATABASE_URL or CALLCENTER_AUTH_DATABASE_URL
   PROSPECT_DEMO_OPERATOR_EMAIL
 `);
 }
@@ -71,8 +71,8 @@ async function main(): Promise<void> {
   const prompts = flags.prompt ?? [];
   const operatorEmail = process.env.PROSPECT_DEMO_OPERATOR_EMAIL?.trim().toLowerCase();
   if (!operatorEmail) throw new Error("PROSPECT_DEMO_OPERATOR_EMAIL is required.");
-  const auth = createDatabaseClient("lobbystack_auth");
-  const app = createDatabaseClient("lobbystack_app");
+  const auth = createDatabaseClient("callcenter_auth");
+  const app = createDatabaseClient("callcenter_app");
   try {
     const operator = (await auth.db.select({ id: users.id }).from(users).where(eq(users.normalizedEmail, operatorEmail)).limit(1))[0];
     if (!operator) throw new Error(`Operator user not found for ${operatorEmail}.`);

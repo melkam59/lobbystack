@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 
-import type { Database, DatabaseTransaction } from "@lobbystack/db";
+import type { Database, DatabaseTransaction } from "@callcenter/db";
 
 // The host's own emails to the businesses it serves directly: the welcome
 // email after onboarding, the reminder to choose a plan, the number trial

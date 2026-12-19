@@ -1,38 +1,38 @@
 ---
 title: "Onboard a business from the command line"
-description: "Describe a business in one file, and let the lobbystack command set up its knowledge, agent, plan, phone number and owner."
+description: "Describe a business in one file, and let the callcenter command set up its knowledge, agent, plan, phone number and owner."
 sidebarTitle: "Command line"
 contentType: "How-to"
 ---
 
-The `lobbystack` command works with LobbyStack through the [API](/api/overview). `lobbystack onboard` reads one file that describes a business and makes the business match it. It creates the business, adds its knowledge, sets up the agent and services, picks a plan, claims a phone number, and sends the owner a link to take over. When you change the file and run it again, it changes only what differs.
+The `callcenter` command works with Digital Construct Call Center through the [API](/api/overview). `callcenter onboard` reads one file that describes a business and makes the business match it. It creates the business, adds its knowledge, sets up the agent and services, picks a plan, claims a phone number, and sends the owner a link to take over. When you change the file and run it again, it changes only what differs.
 
 ## Install the command
 
-The command is part of the [LobbyStack repository](https://github.com/lobbystack/lobbystack). You need Node.js 26 and pnpm 10.
+The command is part of the [Digital Construct Call Center repository](https://github.com/melkam59/callcenter). You need Node.js 26 and pnpm 10.
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/melkam59/callcenter.git
+cd callcenter
 pnpm install
-pnpm --filter "@lobbystack/cli..." build
+pnpm --filter "@callcenter/cli..." build
 ```
 
 The build is one file, `packages/cli/dist/bin.js`, which runs with Node.js alone. Copy it anywhere, or point an alias at it:
 
 ```bash
-alias lobbystack="node $PWD/packages/cli/dist/bin.js"
+alias callcenter="node $PWD/packages/cli/dist/bin.js"
 ```
 
 ## Sign in
 
-`lobbystack login` checks a key and saves it, with the dashboard's address, as a profile:
+`callcenter login` checks a key and saves it, with the dashboard's address, as a profile:
 
 ```bash
-lobbystack login --url https://app.lobbystack.com --key-stdin < key.txt
+callcenter login --url https://app.callcenter.srv1912542.hstgr.cloud --key-stdin < key.txt
 ```
 
-`--key-stdin` keeps the key out of your shell history. On a self-hosted deployment, use your `APP_BASE_URL`. `lobbystack whoami` shows the key in use and its business.
+`--key-stdin` keeps the key out of your shell history. On a self-hosted deployment, use your `APP_BASE_URL`. `callcenter whoami` shows the key in use and its business.
 
 Which key you use decides what `onboard` can do:
 
@@ -40,7 +40,7 @@ Which key you use decides what `onboard` can do:
 - **A host's platform key** creates new businesses. Whoever runs the deployment makes these keys; see [Platform keys](/api/authentication#platform-keys). A key with access to every business can also give a business a plan and a number. A key with group access can't: the owner pays for both, and once they claim the business, the key can't reach it. Leave `plan` and `phone_number` out of its manifest, and the owner picks them in the dashboard. A key with group access also leaves the full read of a website to the owner.
 - **A partner's platform key**, from the partner console's **API keys** page, creates businesses for the partner. Give it `businesses:create`, `business:read`, `business:write`, `knowledge:read`, `knowledge:write` and `team:manage`, plus `phone_numbers:manage` and `phone_numbers:purchase` for a number, which needs a paid tier. With `owner` in its manifest, the partner invites the owner as it creates the business. Without it, nobody gets an invitation and the business has no owner. `business.access_level` sets what the business's own team can use. Leave `plan` out, because a partner's businesses don't buy the host's plans.
 
-In a script or CI, set `LOBBYSTACK_URL` and `LOBBYSTACK_API_KEY` instead of signing in.
+In a script or CI, set `CALLCENTER_URL` and `CALLCENTER_API_KEY` instead of signing in.
 
 ## Describe the business
 
@@ -106,14 +106,14 @@ owner:
 | `onboarding` | Onboarding finishes once nothing it needs is missing, unless the key has group access, or belongs to a partner and the business has an owner or an invitation to one: then it stays open for the owner. `skip_number: true` finishes it without a number, `complete` sets whether it finishes, and `source` records where the business came from. |
 | `owner` | The `email` of the person who will own the business. They get a link to claim it. With a partner's key, they get an invitation to sign in on the partner's dashboard instead, sent as the key creates the business. A partner's key can leave `owner` out. |
 
-The command never deletes what the file leaves out. To remove a service, a rule or knowledge, use the dashboard or the other `lobbystack` commands.
+The command never deletes what the file leaves out. To remove a service, a rule or knowledge, use the dashboard or the other `callcenter` commands.
 
 ## Preview the changes
 
 `--plan` prints what a run would change, and changes nothing:
 
 ```bash
-lobbystack onboard acme.yaml --plan
+callcenter onboard acme.yaml --plan
 ```
 
 ```text
@@ -134,7 +134,7 @@ A mistake in the file, or a document that's missing or outside the manifest's fo
 ## Run it
 
 ```bash
-lobbystack onboard acme.yaml
+callcenter onboard acme.yaml
 ```
 
 Each line says what a step did:
@@ -150,7 +150,7 @@ files          uploaded     docs/price-list.pdf
 
 A checkout and a phone number cost money, so the command asks before it starts either one. Pass `--yes` to skip the questions, which a script needs: without a terminal to ask in, the command stops instead.
 
-To set up a business that already exists, put its ID in `business.id`. `--business <id>` works too when the business already has the manifest's name. The command ignores `LOBBYSTACK_BUSINESS` and a profile's saved business, so a new manifest never lands on one by mistake.
+To set up a business that already exists, put its ID in `business.id`. `--business <id>` works too when the business already has the manifest's name. The command ignores `CALLCENTER_BUSINESS` and a profile's saved business, so a new manifest never lands on one by mistake.
 
 The claim link goes out once everything else is done, or before the checkout when a key with access to every business sets up a plan the owner pays for. When the owner accepts it, a key with group access and the API key that sent it can't reach the business any more, and a rerun says so. A key with access to every business still can.
 
@@ -174,7 +174,7 @@ The command keeps the IDs it makes in a state file next to the manifest, such as
 
 - After a failure, the next run picks up where the last one stopped. It sends the same requests again, so it gets back the business, number or checkout it already made instead of a second one.
 - Files are uploaded once. When a file's contents, title or tags change, the next run uploads the new version and deletes the old one. A file you move within the folder keeps its upload.
-- A document or website that couldn't be read is read once more on the next run. If it fails the same way again, the command reports it, and `lobbystack knowledge retry <id>` reads it again once it's fixed.
+- A document or website that couldn't be read is read once more on the next run. If it fails the same way again, the command reports it, and `callcenter knowledge retry <id>` reads it again once it's fixed.
 - A state file made against one dashboard is refused against another. Pass `--state <path>` to keep one per dashboard.
 
 Without a state file, a platform key won't create a business when you already onboarded one with the same name. Put that business's ID in `business.id` to set it up, or give the new business another name. Once its owner claims a business, `GET /businesses` stops listing it, even for a key with access to every business, so keep the state file, or copy the ID the first run prints into `business.id`.
@@ -186,44 +186,44 @@ Without a state file, a platform key won't create a business when you already on
 | `0` | The business matches the file. |
 | `1` | The API or the network failed, or a number claim or a website read failed. Run it again later. |
 | `2` | The file or an option needs changes, or a question was answered no or couldn't be asked: pass `--yes` in scripts. |
-| `3` | LobbyStack refused the key, or the key lacks a scope. |
+| `3` | Digital Construct Call Center refused the key, or the key lacks a scope. |
 | `4` | Not finished: the rest waits on a payment or the owner's claim. |
 
 `--json` prints the business ID, the state file, every change and what the run waits on as JSON instead.
 
 ## Other commands
 
-`lobbystack` has a command for every API endpoint, grouped like the API: `lobbystack services list`, `lobbystack knowledge upload`, `lobbystack numbers search`, and so on. `lobbystack --help` lists the groups, and `--help` after any command lists its options. With a partner's key, eight more groups run the [Partner endpoints](/api/authentication#partner-endpoints): `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` and `payments`. For example, `lobbystack demos list` lists your prospect demos.
+`callcenter` has a command for every API endpoint, grouped like the API: `callcenter services list`, `callcenter knowledge upload`, `callcenter numbers search`, and so on. `callcenter --help` lists the groups, and `--help` after any command lists its options. With a partner's key, eight more groups run the [Partner endpoints](/api/authentication#partner-endpoints): `partner`, `demos`, `packages`, `brand`, `domain`, `templates`, `partner-team` and `payments`. For example, `callcenter demos list` lists your prospect demos.
 
 An option that turns something on or off takes `true`, `false` or no value. `--active`, `--active true` and `--active=true` turn it on, and `--no-active`, `--active false` and `--active=false` turn it off:
 
 ```bash
-lobbystack services update <service_id> --active false
+callcenter services update <service_id> --active false
 ```
 
-If the command still needs an argument, a `true` or `false` after the option fills it: `lobbystack services add --active false` adds a service named `false`. Put the argument first, as in `lobbystack services add Haircut --active false`.
+If the command still needs an argument, a `true` or `false` after the option fills it: `callcenter services add --active false` adds a service named `false`. Put the argument first, as in `callcenter services add Haircut --active false`.
 
-`lobbystack agents list` shows the business's agents. `lobbystack receptionist` and `lobbystack rules` change the default agent. `lobbystack rules add --channel sms` adds a rule for texts only, and `lobbystack rules list` shows each rule's channel.
+`callcenter agents list` shows the business's agents. `callcenter receptionist` and `callcenter rules` change the default agent. `callcenter rules add --channel sms` adds a rule for texts only, and `callcenter rules list` shows each rule's channel.
 
 ### Check what the agent knows
 
-`lobbystack knowledge search` looks a question up the way the agent does on a call and prints what it would read: passages of your website and files, with each page's address, and the text entries and FAQs that match, best match first. `lobbystack knowledge questions` lists what callers asked that the agent couldn't answer. Answer one with `lobbystack knowledge answer`, which saves your answer as a shared FAQ, or take it off the list with `lobbystack knowledge dismiss`:
+`callcenter knowledge search` looks a question up the way the agent does on a call and prints what it would read: passages of your website and files, with each page's address, and the text entries and FAQs that match, best match first. `callcenter knowledge questions` lists what callers asked that the agent couldn't answer. Answer one with `callcenter knowledge answer`, which saves your answer as a shared FAQ, or take it off the list with `callcenter knowledge dismiss`:
 
 ```bash
-lobbystack knowledge search "How much is a water heater install?"
-lobbystack knowledge questions
-lobbystack knowledge answer <question_id> "Yes, on Saturdays from 9 to 3."
+callcenter knowledge search "How much is a water heater install?"
+callcenter knowledge questions
+callcenter knowledge answer <question_id> "Yes, on Saturdays from 9 to 3."
 ```
 
-`lobbystack messages done <message_id>` marks a message handled. `lobbystack calls recording <call_id>` prints a link that downloads the call's recording for 5 minutes. `lobbystack knowledge source <source_id>` shows the text LobbyStack read from a page or file, and `lobbystack knowledge sources --parent-id <source_id>` lists the pages a website's read saved.
+`callcenter messages done <message_id>` marks a message handled. `callcenter calls recording <call_id>` prints a link that downloads the call's recording for 5 minutes. `callcenter knowledge source <source_id>` shows the text Digital Construct Call Center read from a page or file, and `callcenter knowledge sources --parent-id <source_id>` lists the pages a website's read saved.
 
 ### Buy a number for another agent
 
-`lobbystack numbers search-extra` lists numbers you can buy for another agent, each with its monthly price. Extra numbers need the extra phone numbers add-on, which bills monthly apart from the plan. The first time, run `lobbystack billing extra-numbers --wait` and send the page it prints to whoever pays. Then buy a number at the price the search showed:
+`callcenter numbers search-extra` lists numbers you can buy for another agent, each with its monthly price. Extra numbers need the extra phone numbers add-on, which bills monthly apart from the plan. The first time, run `callcenter billing extra-numbers --wait` and send the page it prints to whoever pays. Then buy a number at the price the search showed:
 
 ```bash
-lobbystack numbers search-extra --country CA
-lobbystack numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
+callcenter numbers search-extra --country CA
+callcenter numbers buy-extra <offer_token> --agent-id <agent_id> --accept-monthly-price-cents 115 --wait
 ```
 
-`--accept-monthly-price-cents` has to match the offer's price, or the API refuses the purchase. Send `null` for an offer with no price, as on a self-hosted server. `lobbystack numbers list` shows each number's agent and monthly price. `--kind toll_free` searches toll-free numbers in the US and Canada, which cost $2.15 a month.
+`--accept-monthly-price-cents` has to match the offer's price, or the API refuses the purchase. Send `null` for an offer with no price, as on a self-hosted server. `callcenter numbers list` shows each number's agent and monthly price. `--kind toll_free` searches toll-free numbers in the US and Canada, which cost $2.15 a month.

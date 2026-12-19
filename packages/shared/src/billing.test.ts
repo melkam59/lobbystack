@@ -256,7 +256,7 @@ describe("billableVoiceSeconds with provider rounding", () => {
   });
 });
 
-describe("a partner business billed outside LobbyStack", () => {
+describe("a partner business billed outside Digital Construct Call Center", () => {
   it("is live, with no allowance, overage or number limit, and draws on its partner's pool", () => {
     expect(billedOutsideEntitlement("partner-1")).toEqual({
       live: true,

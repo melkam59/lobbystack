@@ -5,17 +5,17 @@ import { resolveBrandLinks } from "./brandLinks";
 import { LINEAR_TIME_TEST_TIMEOUT_MS, expectLinearTime } from "./linearTime.testing";
 
 describe("the host brand", () => {
-  it("is LobbyStack's on a deployment that sets nothing", () => {
+  it("is Digital Construct Call Center's on a deployment that sets nothing", () => {
     expect(hostBrand({ environment: {}, saved: null, links: resolveBrandLinks({}) })).toEqual({
       kind: "host",
       partnerId: null,
-      name: "LobbyStack",
+      name: "Digital Construct Call Center",
       logoUrl: null,
       faviconUrl: null,
       color: null,
       origin: "http://localhost:3000",
-      links: { website: "https://lobbystack.com", terms: "https://lobbystack.com/terms", privacy: "https://lobbystack.com/privacy", support: "mailto:support@lobbystack.com" },
-      email: { fromName: "LobbyStack", fromAddress: "no-reply@localhost", replyTo: null },
+      links: { website: null, terms: null, privacy: null, support: null },
+      email: { fromName: "Digital Construct Call Center", fromAddress: "no-reply@localhost", replyTo: null },
     });
   });
 
@@ -30,13 +30,13 @@ describe("the host brand", () => {
       logoUrl: "/api/branding/logo?v=abc",
       faviconUrl: "/api/branding/logo?v=abc",
       origin: "https://desk.example.test",
-      links: { website: "https://desk.example.test", terms: "https://desk.example.test/terms", privacy: "https://legal.example.test/privacy", support: "mailto:team@desk.example.test" },
+      links: { website: "https://desk.example.test", terms: null, privacy: "https://legal.example.test/privacy", support: "mailto:team@desk.example.test" },
       email: { fromName: "Front Desk", fromAddress: "hello@desk.example.test", replyTo: "help@desk.example.test" },
     });
   });
 
   it("reads a sender with or without a display name", () => {
-    expect(parseEmailSender("LobbyStack <no-reply@localhost>")).toEqual({ name: "LobbyStack", address: "no-reply@localhost" });
+    expect(parseEmailSender("Digital Construct Call Center <no-reply@localhost>")).toEqual({ name: "Digital Construct Call Center", address: "no-reply@localhost" });
     expect(parseEmailSender('"Acme, Inc." <a@example.test>')).toEqual({ name: "Acme, Inc.", address: "a@example.test" });
     expect(parseEmailSender(" a@example.test ")).toEqual({ name: "", address: "a@example.test" });
     expect(parseEmailSender("<a@example.test>")).toEqual({ name: "", address: "a@example.test" });
@@ -81,7 +81,7 @@ describe("the brand an email goes out under", () => {
 });
 
 describe("an email's sender and Reply-To", () => {
-  const host = hostBrand({ environment: { EMAIL_FROM: "LobbyStack <no-reply@example.test>", EMAIL_REPLY_TO: "support@example.test" }, saved: null, links: resolveBrandLinks({}) });
+  const host = hostBrand({ environment: { EMAIL_FROM: "Digital Construct Call Center <no-reply@example.test>", EMAIL_REPLY_TO: "support@example.test" }, saved: null, links: resolveBrandLinks({}) });
 
   it("leaves the host's sender to EMAIL_FROM as written, with the host's Reply-To", () => {
     expect(emailSender(host, {})).toEqual({ replyTo: "support@example.test" });

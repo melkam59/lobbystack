@@ -17,7 +17,7 @@ ALTER TABLE public.agent_rules
 
 -- A rule's title in a business's default language (businesses.default_locale,
 -- as stored), for the rules this file and its trigger write. channelRuleTitle
--- in @lobbystack/shared is the same list, and a test checks the two match. An
+-- in @callcenter/shared is the same list, and a test checks the two match. An
 -- unknown language gets English.
 CREATE OR REPLACE FUNCTION app.channel_rule_title(p_channel text, p_default_locale text)
 RETURNS text

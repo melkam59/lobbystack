@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ domain: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ skipOnboardingNumber: fixture.domain }));
+vi.mock("@callcenter/domain", () => ({ skipOnboardingNumber: fixture.domain }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

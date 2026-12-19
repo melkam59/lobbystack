@@ -1,5 +1,5 @@
-import { parseDeploymentMode } from "@lobbystack/shared";
-import type { DeploymentMode } from "@lobbystack/telemetry";
+import { parseDeploymentMode } from "@callcenter/shared";
+import type { DeploymentMode } from "@callcenter/telemetry";
 
 /**
  * Reads the deployment mode the server runs with. The browser gets it from the

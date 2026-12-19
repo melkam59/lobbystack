@@ -1,4 +1,4 @@
-import { demoSnapshot } from "@lobbystack/shared";
+import { demoSnapshot } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { buildBrowserSessionConfig, buildPhoneSessionConfig } from "./session";

@@ -5,8 +5,8 @@ const mocks = vi.hoisted(() => ({
   withBusinessTransaction: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
 }));
 
@@ -14,7 +14,7 @@ vi.mock("./productEvents", () => ({ recordProductEventInTransaction: mocks.recor
 // What a plan change does to the business's numbers has its own tests.
 vi.mock("./numberTrials", () => ({ keepBusinessNumbersInTransaction: vi.fn(), scheduleNumberReleaseInTransaction: vi.fn(), queuePlanCancelNoticeInTransaction: vi.fn() }));
 
-import { validateTelemetryEvent } from "@lobbystack/telemetry";
+import { validateTelemetryEvent } from "@callcenter/telemetry";
 
 import { detectSubscriptionStart, reconcileBillingProviderEvent } from "./billing";
 

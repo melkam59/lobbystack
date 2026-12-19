@@ -4,7 +4,7 @@ seoTitle: "Telefonska služba za pogrebne usluge: cene 2026"
 description: "Telefonska služba za pogrebne usluge, uživo ili AI: uporedite cene iz decembra 2026, prijave smrti, prebacivanje dežurnom direktoru i pitanja o cenama noću."
 pubDate: 2026-12-07T09:00:00-05:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/funeral-home-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "funeral-home-answering-service"
 
 Telefonska služba za **pogrebne usluge** odgovara na pozive kada niko u pogrebnom preduzeću ne može: prijava smrti u 3 ujutru, medicinska sestra iz hospisa sa podacima za preuzimanje pokojnika, porodica koja pita koliko košta direktna kremacija. U decembru 2026, u SAD, usluge uživo iz ovog poređenja koje objavljuju cene koštaju od 107,50 do 187,80 dolara za 30 poziva mesečno. Tri AI recepcionera, Upfirst, Rosie i naš, koštaju od 24,95 do 149 dolara za iste pozive.
 
-LobbyStack objavljuje ovaj spisak i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa ograničenjima navedenim bez ulepšavanja. Nema integraciju sa softverom za pogrebna preduzeća ni raspored dežurstava, i iza njega ne stoji nijedna osoba.
+Digital Construct objavljuje ovaj spisak i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa ograničenjima navedenim bez ulepšavanja. Nema integraciju sa softverom za pogrebna preduzeća ni raspored dežurstava, i iza njega ne stoji nijedna osoba.
 
 **Cene proverene 7. decembra 2026.** Svaku cenu smo pročitali tog dana na sajtu samog dobavljača, u američkim dolarima bez poreza. Za cene usluga javljanja na pozive van pogrebne delatnosti, pogledajte [koliko košta usluga javljanja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
@@ -28,7 +28,7 @@ Prvo odlučite dve stvari. Treba li osoba da razgovara sa svakom ožalošćenom 
 - **Specialty Answering Service, najbolji za plaćanje po minutu uz besplatnu probu:** stranica za pogrebna preduzeća koja pokriva prve prijave smrti i prebacivanje poziva Vašim direktorima, od 44 dolara mesečno plus 1,54 dolara po minutu.
 - **Upfirst, najbolji jeftini AI sa najavljenim prebacivanjem:** najavljeno i kaskadno prebacivanje na svakom paketu, od 24,95 dolara mesečno za 30 poziva.
 - **Rosie, najbolji AI za mesece sa mnogo minuta:** 149 dolara mesečno za 1.000 minuta na paketu koji prebacuje pozive.
-- **LobbyStack (naš), najbolji kada svakog direktora treba dobiti po imenu:** 30 dolara mesečno za 150 minuta bez naknade za podešavanje, ako Vam ne trebaju raspored dežurstava ni sinhronizacija sa softverom za pogrebna preduzeća.
+- **Digital Construct (naš), najbolji kada svakog direktora treba dobiti po imenu:** 30 dolara mesečno za 150 minuta bez naknade za podešavanje, ako Vam ne trebaju raspored dežurstava ni sinhronizacija sa softverom za pogrebna preduzeća.
 
 ## Kako se porede telefonske službe za pogrebna preduzeća?
 
@@ -43,7 +43,7 @@ Tabela obuhvata tri usluge uživo i tri AI usluge. Naplaćuju po pozivu ili po m
 | [Specialty Answering Service](https://www.specialtyansweringservice.net/pricing/) | Uživo | Ne | 44 $/mes. + 1,54 $/min | Po minutu | Da | 187,80 $ | 528,20 $ |
 | [Upfirst](https://upfirst.ai/pricing) | AI | Ne | 24,95 $/mes. za 30 poziva | Po pozivu | Najavljeno prebacivanje | 24,95 $ | 69,95 $ |
 | [Rosie](https://heyrosie.com/pricing) | AI | Ne | 49 $/mes. za 250 min | Minuti | Od 149 $ | 149 $ | 149 $ |
-| [LobbyStack](/sr/pricing/) (naš) | AI | Ne | 30 $/mes. za 150 min | Po sekundi | Da, na jedan broj ili direktoru po imenu | 30 $ | 80 $ |
+| [Digital Construct](/sr/pricing/) (naš) | AI | Ne | 30 $/mes. za 150 min | Po sekundi | Da, na jedan broj ili direktoru po imenu | 30 $ | 80 $ |
 
 Odeljak o troškovima niže prikazuje paket i računicu iza svakog polja.
 
@@ -69,7 +69,7 @@ Njegova [stranica sa cenama](https://www.funeralhomeanswering.com/features) napl
 
 ## Može li AI da odgovara na telefon pogrebnog preduzeća?
 
-Može, na pozive koje mu prepustite. Upfirst i Rosie prodaju AI recepcionere sa stranicama za pogrebna preduzeća, a i LobbyStack radi za njih. Uobičajeno podešavanje šalje svaku prijavu smrti pravo dežurnom direktoru, a AI preuzima ostalo: vreme ispraćaja, kako stići, pitanja o čitulji i upite o ugovorima za sahranu unapred. Neke porodice možda će poželeti osobu čim čuju AI, pa dodajte pravilo koje prebacuje svakoga ko to zatraži.
+Može, na pozive koje mu prepustite. Upfirst i Rosie prodaju AI recepcionere sa stranicama za pogrebna preduzeća, a i Digital Construct radi za njih. Uobičajeno podešavanje šalje svaku prijavu smrti pravo dežurnom direktoru, a AI preuzima ostalo: vreme ispraćaja, kako stići, pitanja o čitulji i upite o ugovorima za sahranu unapred. Neke porodice možda će poželeti osobu čim čuju AI, pa dodajte pravilo koje prebacuje svakoga ko to zatraži.
 
 ### Upfirst: najbolji jeftini AI sa najavljenim prebacivanjem
 
@@ -79,13 +79,13 @@ Upfirst-ova [stranica sa cenama](https://upfirst.ai/pricing) naplaćuje po poziv
 
 Rosie-jeva [stranica sa cenama](https://heyrosie.com/pricing) počinje od 49 dolara mesečno za 250 minuta. Taj paket prima poruke i šalje pozivaocima link za zakazivanje porukom, ali ne prebacuje pozive. Scale, za 149 dolara i 1.000 minuta, dodaje najavljeno prebacivanje, gde Rosie ukratko obavesti Vašeg direktora pre povezivanja, i prebacivanje uživo. Growth, za 299 dolara i 2.000 minuta, pokušava više brojeva dok se neko ne javi. Svaki paket odgovara na engleskom i španskom, i svaki počinje besplatnom probom od 7 dana. Rosie-jeva [stranica za pogrebna preduzeća](https://heyrosie.com/industries/funeral-homes) navodi da Vas odmah obaveštava o skorašnjoj smrti.
 
-### LobbyStack (naš): najbolji kada svakog direktora treba dobiti po imenu
+### Digital Construct (naš): najbolji kada svakog direktora treba dobiti po imenu
 
-LobbyStack-ov paket Starter košta 30 dolara mesečno za 150 minuta, zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, zatim 0,18 dolara. Uz godišnje plaćanje izlaze 24 i 80 dolara mesečno, i nijedan paket nema naknadu za podešavanje. LobbyStack meri korišćenje u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi.
+CallCenter-ov paket Starter košta 30 dolara mesečno za 150 minuta, zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, zatim 0,18 dolara. Uz godišnje plaćanje izlaze 24 i 80 dolara mesečno, i nijedan paket nema naknadu za podešavanje. Digital Construct meri korišćenje u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi.
 
-Odgovara na sve pozive ili samo na one koje Vaš operater preusmeri, kao što su pozivi van radnog vremena i pozivi koje Vaš tim ne može da primi tokom ispraćaja. Napišite pravilo običnim jezikom, na primer „Ako pozivalac prijavljuje smrt, zabeleži ime pokojnika, mesto i broj pozivaoca, pa prebaci poziv“, i agent ga šalje na Vaš podrazumevani broj za prebacivanje. Dodajte svakog direktora kao zaposlenog sa brojem telefona, i pozivalac koji traži direktora po imenu stiže na telefon tog direktora. Otpremite svoj opšti cenovnik kao PDF i odgovaraće na pitanja o cenama iz njega. Ako prebacivanje ne uspe, LobbyStack može da Vas upozori SMS porukom ili imejlom, i šalje Vam imejlom sažetak svakog poziva na koji odgovori. Recepcioner govori 70+ jezika na OpenAI GPT-Live.
+Odgovara na sve pozive ili samo na one koje Vaš operater preusmeri, kao što su pozivi van radnog vremena i pozivi koje Vaš tim ne može da primi tokom ispraćaja. Napišite pravilo običnim jezikom, na primer „Ako pozivalac prijavljuje smrt, zabeleži ime pokojnika, mesto i broj pozivaoca, pa prebaci poziv“, i agent ga šalje na Vaš podrazumevani broj za prebacivanje. Dodajte svakog direktora kao zaposlenog sa brojem telefona, i pozivalac koji traži direktora po imenu stiže na telefon tog direktora. Otpremite svoj opšti cenovnik kao PDF i odgovaraće na pitanja o cenama iz njega. Ako prebacivanje ne uspe, Digital Construct može da Vas upozori SMS porukom ili imejlom, i šalje Vam imejlom sažetak svakog poziva na koji odgovori. Recepcioner govori 70+ jezika na OpenAI GPT-Live.
 
-Ograničenja su važna za pogrebno preduzeće. LobbyStack nema raspored dežurstava, pa podrazumevani broj za prebacivanje usmerite na telefon onoga ko je dežuran. Nema integraciju sa softverom za pogrebna preduzeća; pozive i kontakte šalje u Vaše alate preko webhook-ova, REST API-ja i Zapier-a. Ne obaveštava direktora pre prebacivanja, i iza njega ne stoji nijedan recepcioner uživo. Starter uključuje 20 pokušaja prebacivanja mesečno, zatim 0,02 dolara po pokušaju, i prima 10 poziva istovremeno; Pro uključuje 100 pokušaja i nema ograničenje istovremenih poziva. Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice.
+Ograničenja su važna za pogrebno preduzeće. Digital Construct nema raspored dežurstava, pa podrazumevani broj za prebacivanje usmerite na telefon onoga ko je dežuran. Nema integraciju sa softverom za pogrebna preduzeća; pozive i kontakte šalje u Vaše alate preko webhook-ova, REST API-ja i Zapier-a. Ne obaveštava direktora pre prebacivanja, i iza njega ne stoji nijedan recepcioner uživo. Starter uključuje 20 pokušaja prebacivanja mesečno, zatim 0,02 dolara po pokušaju, i prima 10 poziva istovremeno; Pro uključuje 100 pokušaja i nema ograničenje istovremenih poziva. Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice.
 
 ## Koliko košta telefonska služba za pogrebna preduzeća?
 
@@ -99,13 +99,13 @@ Svaki red prikazuje najjeftiniju opciju za 30 poziva (120 minuta), pa za 100 poz
 - **Specialty Answering Service:** 159 $ + 20 x 1,44 $ = 187,80 $; 269 $ + 180 x 1,44 $ = 528,20 $
 - **Upfirst:** 24,95 $; 59,95 $ + 10 x 1 $ = 69,95 $
 - **Rosie:** 149 $ za oba obima, na paketu Scale, koji prebacuje pozive
-- **LobbyStack (naš):** 30 $; 30 $ + 250 x 0,20 $ = 80 $
+- **Digital Construct (naš):** 30 $; 30 $ + 250 x 0,20 $ = 80 $
 
 ### Naknade koje menjaju račun
 
 Paketi po minutu naplaćuju svaki minut koji operater provede sa ožalošćenom porodicom, a prve prijave smrti traju dugo. Paketi po pozivu naplaćuju isto za pitanje „u koliko je sati ispraćaj?“ od 30 sekundi kao za prvu prijavu od 10 minuta. TCB naplaćuje 0,10 dolara za svaku SMS poruku koju Vam pošalje, a Rosie-jev paket od 49 dolara ne prebacuje pozive, pa poređenje koristi Scale.
 
-LobbyStack nema naknadu za podešavanje ni na jednom paketu. Na paketima Starter i Pro, vlasnik može da postavi mesečni limit potrošnje na prekoračenja, a LobbyStack ga podrazumevano ne postavlja. Kada potrošnja dostigne limit, pozivi se preusmeravaju na Vaš podrazumevani broj za prebacivanje.
+Digital Construct nema naknadu za podešavanje ni na jednom paketu. Na paketima Starter i Pro, vlasnik može da postavi mesečni limit potrošnje na prekoračenja, a Digital Construct ga podrazumevano ne postavlja. Kada potrošnja dostigne limit, pozivi se preusmeravaju na Vaš podrazumevani broj za prebacivanje.
 
 ## Šta telefonska služba za pogrebne usluge treba da uradi na svakom pozivu?
 
@@ -122,7 +122,7 @@ Napišite uputstva pre probe, vrstu po vrstu poziva, rečima koje biste koristil
 | Cvećara ili drugo pogrebno preduzeće | Dati vreme i adresu ispraćaja, ili primiti poruku za direktora |
 | Pozivalac u krizi | Odmah prebaciti osobi; ako pozivalac govori o samopovređivanju, dati mu broj 988, američku liniju za sprečavanje samoubistva i krizne situacije |
 
-U LobbyStack-u svaki red postaje pravilo napisano običnim jezikom na Vašem agentu, bez dijagrama toka. Naše [skripte za javljanje na telefon](/sr/blog/phone-answering-script/) daju formulacije koje možete prilagoditi za pozdrav i primanje poruka.
+U CallCenter-u svaki red postaje pravilo napisano običnim jezikom na Vašem agentu, bez dijagrama toka. Naše [skripte za javljanje na telefon](/sr/blog/phone-answering-script/) daju formulacije koje možete prilagoditi za pozdrav i primanje poruka.
 
 ## Mora li telefonska služba da daje cene po pravilu Funeral Rule?
 
@@ -138,7 +138,7 @@ Izvucite mesec dana evidencije poziva sa telefona ili od operatera i prebrojte p
 
 ### 2. Odlučite ko se prvi javlja
 
-Možete i dalje sami da se javljate i šaljete službi samo neodgovorene pozive, ili da joj šaljete sve pozive van radnog vremena. LobbyStack-ovo podešavanje Staff answers first prvo pozove dežurni telefon pa tek onda odgovara recepcioner, a Vi pritisnete 1 da preuzmete poziv. Potreban je plaćeni paket.
+Možete i dalje sami da se javljate i šaljete službi samo neodgovorene pozive, ili da joj šaljete sve pozive van radnog vremena. CallCenter-ovo podešavanje Staff answers first prvo pozove dežurni telefon pa tek onda odgovara recepcioner, a Vi pritisnete 1 da preuzmete poziv. Potreban je plaćeni paket.
 
 ### 3. Zadržite svoj broj
 
@@ -146,7 +146,7 @@ Preusmerite postojeći broj kod svog operatera, da bi porodice i dalje zvale bro
 
 ### 4. Obavite tri probna poziva
 
-Pozovite svaku službu iz uže selekcije tri puta: porodica prijavljuje smrt kod kuće u 2 ujutru, sestra iz hospisa zove zbog preuzimanja pokojnika, i neko pita koliko košta direktna kremacija. Jedan poziv obavite na španskom ako ga porodice kojima služite govore. Proverite sažetak, koliko je brzo zazvonio pravi telefon i da li se cena poklapa sa cenovnikom. Probe: ASD najmanje 30 dana, Specialty Answering Service 14 dana, Upfirst 14 dana ili 100 poziva, Rosie 7 dana, i LobbyStack Free, sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
+Pozovite svaku službu iz uže selekcije tri puta: porodica prijavljuje smrt kod kuće u 2 ujutru, sestra iz hospisa zove zbog preuzimanja pokojnika, i neko pita koliko košta direktna kremacija. Jedan poziv obavite na španskom ako ga porodice kojima služite govore. Proverite sažetak, koliko je brzo zazvonio pravi telefon i da li se cena poklapa sa cenovnikom. Probe: ASD najmanje 30 dana, Specialty Answering Service 14 dana, Upfirst 14 dana ili 100 poziva, Rosie 7 dana, i Digital Construct Free, sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
 
 ## Pitanja o telefonskim službama za pogrebna preduzeća
 
@@ -160,19 +160,19 @@ Prvi poziv je poziv koji prijavljuje smrt i pokreće posao pogrebnog preduzeća,
 
 ### Može li telefonska služba da dobije dežurnog direktora?
 
-Može. ASD omogućava direktorima da se uključe u pozive i priključe prijavama smrti iz svoje aplikacije. TCB i Specialty Answering Service prebacuju pozive Vašim direktorima, Upfirst nudi najavljeno i kaskadno prebacivanje na svakom paketu, a Rosie prebacuje od paketa od 149 dolara. LobbyStack prebacuje na jedan podrazumevani broj ili direktoru kog pozivalac imenuje, bez rasporeda dežurstava.
+Može. ASD omogućava direktorima da se uključe u pozive i priključe prijavama smrti iz svoje aplikacije. TCB i Specialty Answering Service prebacuju pozive Vašim direktorima, Upfirst nudi najavljeno i kaskadno prebacivanje na svakom paketu, a Rosie prebacuje od paketa od 149 dolara. Digital Construct prebacuje na jedan podrazumevani broj ili direktoru kog pozivalac imenuje, bez rasporeda dežurstava.
 
 ### Mogu li da zadržim broj svog pogrebnog preduzeća?
 
-Možete. Podesite operatera da tokom dana preusmerava neodgovorene pozive, a van radnog vremena sve pozive. LobbyStack odgovara na sve što mu operater preusmeri, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
+Možete. Podesite operatera da tokom dana preusmerava neodgovorene pozive, a van radnog vremena sve pozive. Digital Construct odgovara na sve što mu operater preusmeri, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
 
 ### Može li telefonska služba za pogrebna preduzeća da odgovara na španskom?
 
-Može. Rosie odgovara na engleskom i španskom na svakom paketu, Upfirst navodi više od 35 jezika, a LobbyStack 70+. Za radno vreme i naknade za španski kod usluga uživo, pogledajte naš vodič za [dvojezične usluge javljanja na pozive](/sr/blog/bilingual-answering-service/).
+Može. Rosie odgovara na engleskom i španskom na svakom paketu, Upfirst navodi više od 35 jezika, a Digital Construct 70+. Za radno vreme i naknade za španski kod usluga uživo, pogledajte naš vodič za [dvojezične usluge javljanja na pozive](/sr/blog/bilingual-answering-service/).
 
 ## Kako smo proverili ove usluge
 
-Svaku cenu i tvrdnju pročitali smo 7. decembra 2026, na sajtu dobavljača. Različite jedinice naplate poredimo samo za gornji obrazac poziva i nismo testirali kvalitet poziva. LobbyStack-ove brojke potiču sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena planiramo za mart 2027.
+Svaku cenu i tvrdnju pročitali smo 7. decembra 2026, na sajtu dobavljača. Različite jedinice naplate poredimo samo za gornji obrazac poziva i nismo testirali kvalitet poziva. CallCenter-ove brojke potiču sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena planiramo za mart 2027.
 
 Izvori:
 
@@ -190,6 +190,6 @@ Izvori:
 - **Operateri sa naplatom po minutu i besplatnom probom od 14 dana:** Specialty Answering Service.
 - **AI sa najavljenim prebacivanjem i SMS porukama u oba smera za manje od 70 dolara mesečno:** Upfirst.
 - **AI koji obavesti Vašeg direktora pre prebacivanja:** Rosie na paketu Scale.
-- **Noćni pozivi i višak poziva odgovoreni, prijave smrti prebačene dežurnom direktoru i pitanja o cenama odgovorena iz Vašeg opšteg cenovnika za 30 do 100 dolara mesečno:** LobbyStack.
+- **Noćni pozivi i višak poziva odgovoreni, prijave smrti prebačene dežurnom direktoru i pitanja o cenama odgovorena iz Vašeg opšteg cenovnika za 30 do 100 dolara mesečno:** Digital Construct.
 
-Želite da čujete kako LobbyStack prima prijavu smrti pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [LobbyStack stranici sa cenama](/sr/pricing/), ili pogledajte kako odgovara na noćne pozive na stranici [odgovaranje van radnog vremena](/sr/solutions/after-hours-answering-service/).
+Želite da čujete kako Digital Construct prima prijavu smrti pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [Digital Construct stranici sa cenama](/sr/pricing/), ili pogledajte kako odgovara na noćne pozive na stranici [odgovaranje van radnog vremena](/sr/solutions/after-hours-answering-service/).

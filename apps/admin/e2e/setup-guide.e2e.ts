@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, createDatabaseClient, withBusinessTransaction } from "@callcenter/db";
 
 const state = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_FR;
 const userId = process.env.PARITY_OPERATOR_USER_ID;
 test("setup skips persist concurrently and require tenant administration", async ({ browser, baseURL }) => {
   test.skip(!state || !userId, "Requires an authenticated disposable operator fixture.");
-  const database = createDatabaseClient("lobbystack_worker");
+  const database = createDatabaseClient("callcenter_worker");
   const businessId = randomUUID();
   const context = await browser.newContext({ storageState: state! });
   const url = `${baseURL}/api/setup?businessId=${businessId}`;

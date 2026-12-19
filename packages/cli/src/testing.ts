@@ -37,7 +37,7 @@ export function fakeApi(routes: Record<string, Route | Route[]>) {
 }
 
 export async function tempDir(): Promise<{ path: string; remove(): Promise<void> }> {
-  const path = await mkdtemp(join(tmpdir(), "lobbystack-cli-"));
+  const path = await mkdtemp(join(tmpdir(), "callcenter-cli-"));
   return { path, remove: () => rm(path, { recursive: true, force: true }) };
 }
 
@@ -51,7 +51,7 @@ export async function runCli(argv: string[], options: { fetch?: typeof fetch; en
   const code = await main({
     argv,
     // Next.js types NODE_ENV as required, so the admin's tests see a ProcessEnv only through this cast.
-    env: { XDG_CONFIG_HOME: options.configHome ?? join(tmpdir(), "lobbystack-cli-unused"), LOBBYSTACK_URL: "https://app.example.com", LOBBYSTACK_API_KEY: KEY, LOBBYSTACK_BUSINESS: BUSINESS, ...options.env } as unknown as NodeJS.ProcessEnv,
+    env: { XDG_CONFIG_HOME: options.configHome ?? join(tmpdir(), "callcenter-cli-unused"), CALLCENTER_URL: "https://app.example.com", CALLCENTER_API_KEY: KEY, CALLCENTER_BUSINESS: BUSINESS, ...options.env } as unknown as NodeJS.ProcessEnv,
     out: (text) => out.push(text),
     err: (text) => err.push(text),
     sleep: async () => undefined,

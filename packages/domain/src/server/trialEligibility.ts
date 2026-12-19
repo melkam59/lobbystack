@@ -1,5 +1,5 @@
 import { disposableEmailBlocklistSet } from "disposable-email-domains-js";
-import { isBlockedCountry, SANCTIONED_COUNTRIES } from "@lobbystack/shared";
+import { isBlockedCountry, SANCTIONED_COUNTRIES } from "@callcenter/shared";
 
 import { countryCodeForTimezone, numberCountryOf } from "./phoneNumberMarket";
 

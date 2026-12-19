@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { analyticsGranularities, getAnalytics, type AnalyticsGranularity } from "@lobbystack/domain";
+import { analyticsGranularities, getAnalytics, type AnalyticsGranularity } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

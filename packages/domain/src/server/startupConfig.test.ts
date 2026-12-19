@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const telemetry = vi.hoisted(() => ({ emitInfoLog: vi.fn(), emitWarnLog: vi.fn() }));
-vi.mock("@lobbystack/telemetry/node", async (importOriginal) => ({ ...await importOriginal<object>(), ...telemetry }));
+vi.mock("@callcenter/telemetry/node", async (importOriginal) => ({ ...await importOriginal<object>(), ...telemetry }));
 
 import { logStartupConfig, startupConfig, startupConfigAttributes } from "./startupConfig";
 
@@ -166,9 +166,9 @@ describe("logStartupConfig", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     logStartupConfig("worker", { TELEPHONY_NUMBERS: "ES:telnyx", SERVICE_VERSION: "deadbeef" });
     expect(JSON.parse(info.mock.calls[0]![0] as string)).toMatchObject({ event: "startup.config", service: "worker", version: "deadbeef" });
-    expect(telemetry.emitInfoLog).toHaveBeenCalledWith("lobbystack-worker", "startup.config", expect.objectContaining({ service: "worker", carriers: JSON.stringify({ twilio: false, telnyx: false }) }));
+    expect(telemetry.emitInfoLog).toHaveBeenCalledWith("callcenter-worker", "startup.config", expect.objectContaining({ service: "worker", carriers: JSON.stringify({ twilio: false, telnyx: false }) }));
     expect(JSON.parse(warn.mock.calls[0]![0] as string)).toMatchObject({ event: "startup.config_warning", carriersUnconfigured: { "numbers:ES": "telnyx" } });
-    expect(telemetry.emitWarnLog).toHaveBeenCalledWith("lobbystack-worker", "startup.config_warning", expect.objectContaining({ carriersUnconfigured: JSON.stringify({ "numbers:ES": "telnyx" }) }));
+    expect(telemetry.emitWarnLog).toHaveBeenCalledWith("callcenter-worker", "startup.config_warning", expect.objectContaining({ carriersUnconfigured: JSON.stringify({ "numbers:ES": "telnyx" }) }));
     info.mockRestore();
     warn.mockRestore();
   });

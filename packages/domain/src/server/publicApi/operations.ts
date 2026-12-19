@@ -1,10 +1,10 @@
-import { calendarProviderLabel } from "@lobbystack/providers/calendar";
+import { calendarProviderLabel } from "@callcenter/providers/calendar";
 import { createHash, randomUUID } from "node:crypto";
 
 import { and, asc, count, desc, eq, inArray, isNotNull, isNull, ne, notExists, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { agentRules, agents, apiKeys, appointments, auditLogs, calls, inboxItems, knowledgeChunks, billingAccounts, billingCheckoutRequests, billingUsageMonths, businesses, businessInvitations, businessMemberships, calendarConnections, contactPasscodes, contacts, defaultAgentIdOf, defaultAgentOf, knowledgeDocuments, inOrder, knowledgeSnippets, phoneNumbers, platformKeyBusinesses, services, storageObjects, users, websiteIngestionJobs, widgetKeys, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { agentRules, agents, apiKeys, appointments, auditLogs, calls, inboxItems, knowledgeChunks, billingAccounts, billingCheckoutRequests, billingUsageMonths, businesses, businessInvitations, businessMemberships, calendarConnections, contactPasscodes, contacts, defaultAgentIdOf, defaultAgentOf, knowledgeDocuments, inOrder, knowledgeSnippets, phoneNumbers, platformKeyBusinesses, services, storageObjects, users, websiteIngestionJobs, widgetKeys, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import {
   PROFILE_READ_ONLY_MESSAGE,
   CONTACT_PASSCODE_DEFAULT_LENGTH,
@@ -107,7 +107,7 @@ import {
   type ApiWidgetKeyCreate,
   type ApiWidgetKeyCreated,
   type ApiWidgetKeyUpdate,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { AuthorizationError, requireTeamMembership } from "../../authz";
 import { refusalReason } from "../publicRefusals";
@@ -208,7 +208,7 @@ export type ApiKeyCaller = { businessId: string; apiKeyId: string; grantId?: und
 export type OAuthGrantCaller = { businessId: string; grantId: string; userId: string; apiKeyId?: undefined; platformKeyId?: undefined; partnerId?: undefined; actor: "mcp" };
 /**
  * A REST request authenticated with a platform key. It acts on the business
- * in the LobbyStack-Business header. A host's key from PLATFORM_API_KEYS acts
+ * in the CallCenter-Business header. A host's key from PLATFORM_API_KEYS acts
  * as the account its owner_email names. A key a partner made in its console
  * acts as the partner, which has no account, so it has no acting user. The
  * key's group travels with it for attribution.
@@ -290,7 +290,7 @@ function keyOwnerInactive(): PublicApiError {
 }
 
 function partnerPlatformKeyActsAsPartner(): PublicApiError {
-  return new PublicApiError(403, "forbidden", "This platform key acts as its partner, which has no LobbyStack account, so it can't do this.");
+  return new PublicApiError(403, "forbidden", "This platform key acts as its partner, which has no Digital Construct Call Center account, so it can't do this.");
 }
 
 /**
@@ -483,7 +483,7 @@ export async function createCheckoutForApi(context: DomainContext, caller: ApiCa
   const userId = await checkoutPayerId(context, caller);
   return await inBusiness(context, caller, async (tx) => {
     const [account] = await tx.select({ source: billingAccounts.source, subscriptionState: billingAccounts.subscriptionState }).from(billingAccounts).where(eq(billingAccounts.businessId, caller.businessId)).limit(1);
-    if (isManagedBillingAccount(account)) throw conflict("This business is on a managed plan, so LobbyStack bills it directly.");
+    if (isManagedBillingAccount(account)) throw conflict("This business is on a managed plan, so Digital Construct Call Center bills it directly.");
     // Only a business on the free plan buys one: a self-hosted server's businesses have no limit to buy off.
     const entitlement = await loadEntitlement(tx, caller.businessId);
     if (entitlement.live || entitlement.source === "unlimited") throw conflict("This business already pays for a plan. Change it in the billing portal.");
@@ -1183,7 +1183,7 @@ type AccountCalendar = Awaited<ReturnType<CalendarAccess["listCalendars"]>>[numb
 /** The path that connects a provider again. */
 const connectPath = (provider: string) => `POST /calendars/${provider === "calcom" || provider === "calendly" ? provider : "google"}/connect`;
 
-/** LobbyStack adds appointments to the calendar it reads, so it needs one it may write to, as in the dashboard. */
+/** Digital Construct Call Center adds appointments to the calendar it reads, so it needs one it may write to, as in the dashboard. */
 function isWritableCalendar(calendar: AccountCalendar): boolean {
   return calendar.accessRole === "owner" || calendar.accessRole === "writer";
 }
@@ -1257,7 +1257,7 @@ export async function updateCalendarConnectionForApi(context: DomainContext, cal
   if (calendarId !== undefined) {
     const picked = (await accountCalendars(context, caller, connectionId, current.provider, access(current.provider))).find((calendar) => calendar.id === calendarId);
     if (!picked) throw invalidRequest("The connected account has no calendar with this id.", [{ path: "calendar_id", message: "Use an id from GET /calendars/{connection_id}/calendars." }]);
-    if (!isWritableCalendar(picked)) throw invalidRequest(picked.unwritableReason ?? "LobbyStack can't add appointments to this calendar. Pick one the account can change.", [{ path: "calendar_id", message: "Not writable." }]);
+    if (!isWritableCalendar(picked)) throw invalidRequest(picked.unwritableReason ?? "Digital Construct Call Center can't add appointments to this calendar. Pick one the account can change.", [{ path: "calendar_id", message: "Not writable." }]);
   }
   return await inBusiness(context, caller, async (tx) => {
     // Held to the end, so a disconnect can't land between the checks and the changes.
@@ -1556,7 +1556,7 @@ export async function updateReceptionistForApi(context: DomainContext, caller: A
  * A UUIDv8 from SHA-256: other keys can't produce it.
  */
 export function platformBusinessId(platformKeyId: string, idempotencyKey: string): string {
-  const bytes = createHash("sha256").update(`lobbystack:platform-business:v1:${platformKeyId}:${idempotencyKey}`).digest().subarray(0, 16);
+  const bytes = createHash("sha256").update(`callcenter:platform-business:v1:${platformKeyId}:${idempotencyKey}`).digest().subarray(0, 16);
   bytes[6] = (bytes[6]! & 0x0f) | 0x80;
   bytes[8] = (bytes[8]! & 0x3f) | 0x80;
   const hex = bytes.toString("hex");
@@ -1619,7 +1619,7 @@ const partnerBusinessFields: Record<string, string> = { invalid_name: "name", in
  * the partner operation the console uses: with no owner yet, at the access
  * level the request picks, and with an invitation the partner emails to
  * owner_email. A partner's key can leave owner_email out, so the business runs
- * on the partner's own product and nobody hears from LobbyStack; a person on
+ * on the partner's own product and nobody hears from Digital Construct Call Center; a person on
  * its team sends one, as in the console. As for a host's key, the Idempotency-Key decides the business
  * id, so a retry returns the business it made, and a different body with the
  * same key is idempotency_key_reused. The audit row keeps the request's hash

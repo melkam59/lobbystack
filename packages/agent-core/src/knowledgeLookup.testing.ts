@@ -4,7 +4,7 @@ type Evidence = { outcome: "found" | "empty" | "unavailable"; matches: Knowledge
 
 /**
  * A stand-in for the domain's searchAgentKnowledge in tests that mock
- * @lobbystack/domain: it calls the mocked passage search as the domain does,
+ * @callcenter/domain: it calls the mocked passage search as the domain does,
  * and merges with the real ranking code.
  */
 export function knowledgeLookupWith(searchKnowledgeEvidence: (context: unknown, input: object) => unknown) {

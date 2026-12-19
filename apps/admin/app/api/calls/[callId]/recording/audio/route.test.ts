@@ -13,11 +13,11 @@ const fixture = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => fixture.session }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
-vi.mock("@lobbystack/db", async (original) => ({
-  ...await original<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (original) => ({
+  ...await original<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, _context: unknown, callback: (tx: unknown) => unknown) => await callback({}),
 }));
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   readActiveBusinessId: async () => null,
   requireBusinessAccess: async (_tx: unknown, { businessId }: { businessId: string }) => {
     if (!fixture.memberOf.includes(businessId)) throw Object.assign(new Error("Business not found."), { status: 404 });
@@ -30,7 +30,7 @@ vi.mock("@lobbystack/domain", () => ({
   findDownloadableObject: async (_domain: unknown, { objectId }: { objectId: string }) => ({ objectKey: `recordings/${objectId}.wav`, fileName: "Call à 9h.wav", contentType: "audio/wav", contentLength: fixture.bytes.byteLength }),
 }));
 vi.mock("@/lib/storage", async () => {
-  const { byteRange } = await import("@lobbystack/providers/storage/range");
+  const { byteRange } = await import("@callcenter/providers/storage/range");
   return {
     getStorageProvider: () => ({
       openObject: async (input: { key: string; range?: string }) => {

@@ -1,4 +1,4 @@
--- The app name and logo this deployment shows in place of LobbyStack. Its
+-- The app name and logo this deployment shows in place of Digital Construct Call Center. Its
 -- first owner picks them in onboarding, and BRAND_APP_NAME and BRAND_LOGO_URL
 -- on the admin win over them field by field. The table holds at most one row;
 -- a null column leaves that field to the environment or the default.
@@ -21,7 +21,7 @@ ALTER TABLE public.deployment_branding FORCE ROW LEVEL SECURITY;
 -- read it. Nothing writes it except app.save_initial_branding below.
 DROP POLICY IF EXISTS deployment_branding_read ON public.deployment_branding;
 CREATE POLICY deployment_branding_read ON public.deployment_branding FOR SELECT USING (true);
-GRANT SELECT ON public.deployment_branding TO lobbystack_app, lobbystack_worker, lobbystack_readonly;
+GRANT SELECT ON public.deployment_branding TO callcenter_app, callcenter_worker, callcenter_readonly;
 
 -- The deployment's name and logo are chosen once, in onboarding, by someone
 -- who owns every business on it. On a fresh deployment there are no
@@ -36,7 +36,7 @@ SET search_path = public, pg_catalog
 AS $$
   SELECT app.current_user_id() IS NOT NULL
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     -- The check below must see every business. Refuse rather than allow if
     -- row level security would hide some from this function's owner.
@@ -57,7 +57,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.can_save_initial_branding() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.can_save_initial_branding() TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.can_save_initial_branding() TO callcenter_app;
 
 -- Saves the choice and answers 'saved', 'already_saved' when someone chose
 -- first, or 'not_allowed'. Null arguments leave a field to the default.
@@ -86,4 +86,4 @@ END;
 $$;
 
 REVOKE ALL ON FUNCTION app.save_initial_branding(text, bytea, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.save_initial_branding(text, bytea, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.save_initial_branding(text, bytea, text) TO callcenter_app;

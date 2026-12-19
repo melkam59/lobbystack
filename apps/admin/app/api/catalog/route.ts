@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { createService, listCatalog } from "@lobbystack/domain";
-import type { ServicePriceType } from "@lobbystack/shared";
+import { createService, listCatalog } from "@callcenter/domain";
+import type { ServicePriceType } from "@callcenter/shared";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

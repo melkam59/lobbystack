@@ -400,8 +400,8 @@ describe("the sign-up agreement line", () => {
 
   it("keeps the host's terms and privacy on the host's domain", () => {
     render(<AuthCard mode="signup" />);
-    expect(screen.getByRole("link", { name: "signup.legal.terms" }).getAttribute("href")).toMatch(/^https:\/\/lobbystack\.com\/(en\/)?terms\/$/);
-    expect(screen.getByRole("link", { name: "signup.legal.privacy" }).getAttribute("href")).toMatch(/^https:\/\/lobbystack\.com\/(en\/)?privacy\/$/);
+    expect(screen.getByRole("link", { name: "signup.legal.terms" }).getAttribute("href")).toMatch(/^https:\/\/callcenter\.com\/(en\/)?terms\/$/);
+    expect(screen.getByRole("link", { name: "signup.legal.privacy" }).getAttribute("href")).toMatch(/^https:\/\/callcenter\.com\/(en\/)?privacy\/$/);
   });
 });
 

@@ -1,4 +1,4 @@
-import { redisSnapshotCache, type SnapshotCacheClient } from "@lobbystack/domain";
+import { redisSnapshotCache, type SnapshotCacheClient } from "@callcenter/domain";
 
 import { getRedis } from "./redis";
 

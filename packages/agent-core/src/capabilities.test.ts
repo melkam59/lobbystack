@@ -1,4 +1,4 @@
-import { demoSnapshot, type AppointmentChangePolicy, type BookingMode, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, type AppointmentChangePolicy, type BookingMode, type BusinessContextSnapshot } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { agentCapabilities, toolUse, type Conversation } from "./capabilities";

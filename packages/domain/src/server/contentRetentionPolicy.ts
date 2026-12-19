@@ -1,12 +1,12 @@
 import { z } from "zod";
 
-import type { DatabaseTransaction } from "@lobbystack/db";
+import type { DatabaseTransaction } from "@callcenter/db";
 import {
   contentRetentionDaysForPlan,
   type BillingPlanSlug,
   type ContentRetentionCategory,
   type ContentRetentionOverrides,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { loadBillingContext } from "./usage";
 

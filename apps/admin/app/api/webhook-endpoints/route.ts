@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createWebhookEndpoint, listWebhookEndpoints } from "@lobbystack/domain";
+import { createWebhookEndpoint, listWebhookEndpoints } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

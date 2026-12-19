@@ -4,7 +4,7 @@ seoTitle: "Answering service for contractors: 2026 prices"
 description: "Compare each answering service for contractors and construction companies, live and AI, with prices checked in December 2026, estimate booking and storm surges."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/best-answering-services-for-contractors-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-answering-services-for-contractors"
 
 An answering service for contractors answers your calls, books estimate visits and gets urgent jobs, such as an active roof leak, to the right person. As of December 7, 2026, live services cost $279 to $530 a month for 50 four-minute calls, and AI receptionists cost $40 to $125. PATLive and AnswerForce put live agents on your calls and name Jobber, Housecall Pro and ServiceTitan. AnswerHero sells the cheapest live minutes in this list. Jobber and Housecall Pro shops can add their software's own AI receptionist.
 
-LobbyStack publishes this list and sells an AI receptionist. You'll find it in the AI section with its limits spelled out, including the one many contractors care about most: it doesn't sync with Jobber, Housecall Pro, ServiceTitan or JobNimbus.
+Digital Construct publishes this list and sells an AI receptionist. You'll find it in the AI section with its limits spelled out, including the one many contractors care about most: it doesn't sync with Jobber, Housecall Pro, ServiceTitan or JobNimbus.
 
 **Prices checked December 7, 2026.** We read every price on the vendor's own site, in US dollars before tax. This list covers general contractors, remodelers, roofers and electricians. HVAC and plumbing companies have their own lists: the [best HVAC answering services](/blog/best-hvac-answering-services/) and the [best plumbing answering services](/blog/best-plumbing-answering-services/).
 
@@ -30,7 +30,7 @@ Start with the call that costs you the most when it reaches voicemail. For a rem
 - **Jobber Receptionist, best for Jobber shops:** a $99 add-on with 100 conversations a month.
 - **Sameday AI, best for roofers on JobNimbus or AccuLynx with a budget:** an AI phone system from $449 a month for 500 minutes.
 - **OnCrew, lowest AI bill in our storm month:** $49 a month for 250 minutes, or $149 for 1,000.
-- **LobbyStack (ours), best for shops on Google Calendar, Cal.com or Calendly with a small budget:** $30 a month for 150 minutes with no setup fee. It answers each caller in their own language, from 70+ languages.
+- **Digital Construct (ours), best for shops on Google Calendar, Cal.com or Calendly with a small budget:** $30 a month for 150 minutes with no setup fee. It answers each caller in their own language, from 70+ languages.
 
 ## How do these contractor answering services compare?
 
@@ -50,7 +50,7 @@ These services bill per minute, per call or per conversation. The last two colum
 | [Sameday AI](https://sameday.ai/pricing) | AI for home services | From $449/mo for 500 min | Not stated | Not stated | From $449 | From $789 |
 | [OnCrew](https://oncrew.ai/pricing) | AI for trades | $49/mo for 250 min | Per minute | None listed | $49 | $149 |
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, with live escalation | $50/mo for 25 calls | Per call | None listed | $125 | $385 |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $40 | $154 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $40 | $154 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -90,7 +90,7 @@ Posh bills on a calendar-month cycle rather than every 28 days and says every pl
 
 ## What are some AI answering services available for contractors?
 
-Jobber and Housecall Pro sell AI receptionists inside their own software. Sameday AI lists ServiceTitan, JobNimbus and AccuLynx among its connections. OnCrew is built for trades and bills by the minute. Smith.ai puts live receptionists behind its AI. LobbyStack books into Google Calendar, Cal.com or Calendly and transfers urgent calls to your transfer number. Pick the AI service that books where your jobs already live.
+Jobber and Housecall Pro sell AI receptionists inside their own software. Sameday AI lists ServiceTitan, JobNimbus and AccuLynx among its connections. OnCrew is built for trades and bills by the minute. Smith.ai puts live receptionists behind its AI. Digital Construct books into Google Calendar, Cal.com or Calendly and transfers urgent calls to your transfer number. Pick the AI service that books where your jobs already live.
 
 ### Jobber Receptionist: best for Jobber shops
 
@@ -118,13 +118,13 @@ Spanish is a free setting, and the pricing page says English and Spanish are the
 
 Smith.ai's [AI Receptionist](https://smith.ai/pricing/ai-receptionist) Basic plan costs $50 a month for 25 calls, then $3.00 a call, with a 30-day money-back guarantee. Pro charges $2.00 a call for 75 calls ($150), $1.80 for 150 and $1.67 for 300, with extra calls at $2.17 to $2.50. Calls can transfer to a live receptionist in North America, and the pricing page lists no fee for that. Plans run month to month with 30 days' notice to cancel, and you can remove up to 10% of each cycle's calls from the bill as spam.
 
-### LobbyStack (ours): best for shops on Google Calendar, Cal.com or Calendly with a small budget
+### Digital Construct (ours): best for shops on Google Calendar, Cal.com or Calendly with a small budget
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds. Starter answers 10 calls at once, and Pro has no limit.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds. Starter answers 10 calls at once, and Pro has no limit.
 
 You get a number in the US, Canada, Puerto Rico, the UK, Australia or New Zealand and can forward your existing business number to it. It answers every call or only overflow or after-hours calls. It books estimate visits into Google Calendar, Cal.com or Calendly and, with the caller's consent, texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers. Every call's summary, transcript and recording lands in the dashboard, and you get an email when it takes a message, with text alerts optional. The receptionist speaks 70+ languages on OpenAI GPT-Live, Spanish included. The code is MIT open source, and you can self-host it.
 
-It has no integration with Jobber, Housecall Pro, ServiceTitan, JobNimbus or any CRM, and it books only into Google Calendar, Cal.com or Calendly. Signed webhooks for 6 events and a REST API can send call data elsewhere, but you build that connection. Transfers are blind and go to your transfer number, or to an employee the caller asks for by name, without a briefing. If a transfer can't go through, it tells the caller, offers to take a message, and your team can get a "Live call transfer failed" alert. No human agents back it up, and the AI doesn't reply to texts. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. During the trial, transfers go only to the mobile number you verified. See how it handles storm calls on the [roofing answering service](/solutions/roofing-answering-service/) page. LobbyStack also has pages for [garage door companies](/solutions/ai-receptionist-for-garage-door-repair/), [restoration companies](/solutions/ai-receptionist-for-restoration-companies/), [appliance repair](/solutions/ai-receptionist-for-appliance-repair/) and [locksmiths](/solutions/ai-receptionist-for-locksmiths/).
+It has no integration with Jobber, Housecall Pro, ServiceTitan, JobNimbus or any CRM, and it books only into Google Calendar, Cal.com or Calendly. Signed webhooks for 6 events and a REST API can send call data elsewhere, but you build that connection. Transfers are blind and go to your transfer number, or to an employee the caller asks for by name, without a briefing. If a transfer can't go through, it tells the caller, offers to take a message, and your team can get a "Live call transfer failed" alert. No human agents back it up, and the AI doesn't reply to texts. Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card. During the trial, transfers go only to the mobile number you verified. See how it handles storm calls on the [roofing answering service](/solutions/roofing-answering-service/) page. Digital Construct also has pages for [garage door companies](/solutions/ai-receptionist-for-garage-door-repair/), [restoration companies](/solutions/ai-receptionist-for-restoration-companies/), [appliance repair](/solutions/ai-receptionist-for-appliance-repair/) and [locksmiths](/solutions/ai-receptionist-for-locksmiths/).
 
 ## How much does an answering service for contractors cost?
 
@@ -143,19 +143,19 @@ Each line shows the cheapest option for 200 minutes, then for 800 minutes:
 - **Jobber Receptionist:** $99; $99 + 100 x $0.79 = $178, plus a Jobber plan
 - **OnCrew:** $49 for 250 minutes; $149 for 1,000 minutes on Pro
 - **Sameday AI:** from $449; from $789 for 1,000 minutes, because Sameday publishes no overage rate for the 500-minute plan
-- **LobbyStack (ours):** $30 + 50 x $0.20 = $40; $100 + 300 x $0.18 = $154
+- **Digital Construct (ours):** $30 + 50 x $0.20 = $40; $100 + 300 x $0.18 = $154
 
-Per-call pricing favors long calls, and per-minute pricing favors short ones. OnCrew and LobbyStack both bill by the minute: LobbyStack costs less in our normal month ($40 against $49), and OnCrew's 1,000 included minutes on Pro make it $5 cheaper in our storm month ($149 against $154).
+Per-call pricing favors long calls, and per-minute pricing favors short ones. OnCrew and Digital Construct both bill by the minute: Digital Construct costs less in our normal month ($40 against $49), and OnCrew's 1,000 included minutes on Pro make it $5 cheaper in our storm month ($149 against $154).
 
 ### Fees that change the bill
 
 AnswerHero charges $0.06 a minute for live transfers and rounds calls up to the quarter minute. Smith.ai's live plans charge $1.50 a call for booking and $1.00 a call for a dedicated Spanish line. PATLive charges $50 once to turn on business texting. Jobber Receptionist needs a Jobber plan, which starts at $29 a month billed annually for Core.
 
-LobbyStack has no setup fee on any plan. If you set a monthly overage spending cap and reach it, new calls get a busy signal, so set the cap with your storm months in mind.
+Digital Construct has no setup fee on any plan. If you set a monthly overage spending cap and reach it, new calls get a busy signal, so set the cap with your storm months in mind.
 
 ## Which services book estimates into Jobber, Housecall Pro, ServiceTitan or JobNimbus?
 
-PATLive names all four across its construction and HVAC pages. AnswerForce names Jobber, Housecall Pro and ServiceTitan. Sameday AI lists ServiceTitan, Housecall Pro and JobNimbus. Jobber and Housecall Pro build their own receptionists. LobbyStack connects to none of them and books into Google Calendar, Cal.com or Calendly.
+PATLive names all four across its construction and HVAC pages. AnswerForce names Jobber, Housecall Pro and ServiceTitan. Sameday AI lists ServiceTitan, Housecall Pro and JobNimbus. Jobber and Housecall Pro build their own receptionists. Digital Construct connects to none of them and books into Google Calendar, Cal.com or Calendly.
 
 | Service | Jobber | Housecall Pro | ServiceTitan | JobNimbus | Other contractor tools named |
 |---|---|---|---|---|---|
@@ -168,11 +168,11 @@ PATLive names all four across its construction and HVAC pages. AnswerForce names
 | Housecall Pro CSR AI | No | Built in | No | No | Housecall Pro only |
 | Sameday AI | Not named | Named | Certified app | Named | AccuLynx, FieldRoutes, Service Fusion |
 | OnCrew | Listed | Listed | Listed | Not named | Google Calendar booking; FieldEdge, Service Fusion listed |
-| LobbyStack (ours) | No | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks for 6 events; REST API |
+| Digital Construct (ours) | No | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks for 6 events; REST API |
 
 "Named" means the vendor lists the tool on its own page. It doesn't tell you whether an agent types the job in by hand or the booking lands on your schedule during the call. Ask each finalist to book a test estimate into your software, then check the customer record, job type, address and notes.
 
-With LobbyStack, someone in your office copies each booking from Google Calendar, Cal.com, Calendly or the call summary into your software, or you build that step with the webhooks and API.
+With Digital Construct, someone in your office copies each booking from Google Calendar, Cal.com, Calendly or the call summary into your software, or you build that step with the webhooks and API.
 
 ## What happens after hours and during a storm surge?
 
@@ -188,13 +188,13 @@ Every service here answers nights and weekends, and none of the ones that state 
 | Housecall Pro CSR AI | A number you choose or a Housecall Pro Assist Rep | 24/7 |
 | Sameday AI | "Emergency line" rings every team member | Night, weekend and after-hours queues |
 | OnCrew | Text and email to the on-call team; transfers announce the caller | 24/7 |
-| LobbyStack (ours) | Your rules decide what's urgent; blind transfer to your transfer number; message and alert if it fails | Answers whatever your carrier forwards |
+| Digital Construct (ours) | Your rules decide what's urgent; blind transfer to your transfer number; message and alert if it fails | Answers whatever your carrier forwards |
 
 ### What a storm does to each kind of service
 
 A regional storm hits every contractor in town at once, and a live service's other clients in your area may call at the same moment you need it. Ask each one how it staffs a storm. PATLive's construction page mentions weather-related surges and overflow handling. Sameday's homepage shows staff asking its agent to rebook every job cancelled during a storm.
 
-LobbyStack Starter answers 10 calls at once, and Pro has no limit. If you set an overage cap and reach it, new calls get a busy signal. Price your storm month from the cost table before the season starts.
+Digital Construct Starter answers 10 calls at once, and Pro has no limit. If you set an overage cap and reach it, new calls get a busy signal. Price your storm month from the cost table before the season starts.
 
 ## Is an answering service worth it for a contractor?
 
@@ -202,7 +202,7 @@ It pays when the jobs you'd save cover the bill. Count the estimate requests tha
 
 Take an example with made-up inputs: 6 missed estimate requests, 1 in 3 signing and $1,500 of margin per job come to $3,000. A normal month costs $40 to $530 on the services with complete prices above. Try your own numbers in the [missed-call revenue calculator](/missed-call-revenue-calculator/).
 
-Run the numbers for your slow season too. Low base fees keep a quiet month cheap: PATLive's pay-as-you-go plan starts at $49, AnswerHero's Economy plan at $39 and LobbyStack's Starter at $30.
+Run the numbers for your slow season too. Low base fees keep a quiet month cheap: PATLive's pay-as-you-go plan starts at $49, AnswerHero's Economy plan at $39 and Digital Construct's Starter at $30.
 
 ## How do you choose an answering service for your trade?
 
@@ -212,7 +212,7 @@ Pull call counts and average call length for your busiest and slowest months fro
 
 ### 2. Place three test calls before you sign
 
-Call each finalist three times: a bathroom remodel estimate request, a 9 p.m. call about an active leak, and a Spanish-speaking caller. Check who answered, what the summary said, and whether the urgent call reached your phone. Trials: PATLive 14 days, OnCrew 14 days, Housecall Pro's free trial, a 30-day money-back guarantee on Smith.ai's AI Basic plan, and LobbyStack Free, with 30 minutes a month and a phone number free for 14 days.
+Call each finalist three times: a bathroom remodel estimate request, a 9 p.m. call about an active leak, and a Spanish-speaking caller. Check who answered, what the summary said, and whether the urgent call reached your phone. Trials: PATLive 14 days, OnCrew 14 days, Housecall Pro's free trial, a 30-day money-back guarantee on Smith.ai's AI Basic plan, and Digital Construct Free, with 30 minutes a month and a phone number free for 14 days.
 
 ### 3. Watch a booking land in your software
 
@@ -220,33 +220,33 @@ Ask each finalist to book a test estimate into Jobber, Housecall Pro, ServiceTit
 
 ### 4. Keep your number with call forwarding
 
-Forward your existing number from your carrier for overflow, after-hours or every call, so the number on your trucks and yard signs stays the same. Jobber Receptionist needs a Jobber phone number, and you forward your business line to it. With LobbyStack, your carrier's forwarding rule decides which calls it answers. Calls from your Google listing follow the same rule, and our guide to [Google Business Profile calls](/blog/google-business-profile-calls/) shows how to track them.
+Forward your existing number from your carrier for overflow, after-hours or every call, so the number on your trucks and yard signs stays the same. Jobber Receptionist needs a Jobber phone number, and you forward your business line to it. With Digital Construct, your carrier's forwarding rule decides which calls it answers. Calls from your Google listing follow the same rule, and our guide to [Google Business Profile calls](/blog/google-business-profile-calls/) shows how to track them.
 
 ## Questions about answering services for contractors
 
 ### Is there a free answering service for contractors?
 
-No live service in this list is free; trials come closest. Smith.ai's AI plans start at $50 a month for 25 calls, then $3.00 a call. LobbyStack Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card, so it can answer your business line for two weeks if you forward it.
+No live service in this list is free; trials come closest. Smith.ai's AI plans start at $50 a month for 25 calls, then $3.00 a call. Digital Construct Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card, so it can answer your business line for two weeks if you forward it.
 
 ### Can an answering service book estimates for contractors?
 
-Yes. PATLive, AnswerForce and Smith.ai say their receptionists book estimates, and Smith.ai lists the intake questions it asks. Jobber Receptionist and Housecall Pro CSR AI book inside their own software. OnCrew books jobs on your Google Calendar. LobbyStack books estimate visits into Google Calendar, Cal.com or Calendly.
+Yes. PATLive, AnswerForce and Smith.ai say their receptionists book estimates, and Smith.ai lists the intake questions it asks. Jobber Receptionist and Housecall Pro CSR AI book inside their own software. OnCrew books jobs on your Google Calendar. Digital Construct books estimate visits into Google Calendar, Cal.com or Calendly.
 
 ### Can I use a contractor answering service only after hours?
 
-Yes. Set your carrier to forward calls once you close, and the service answers only those calls. PATLive charges its listed price around the clock, and AnswerHero lists no weekend or holiday fees. LobbyStack answers whatever your carrier forwards, so your forwarding rule sets its hours, whether that's nights, weekends or only the calls your office misses.
+Yes. Set your carrier to forward calls once you close, and the service answers only those calls. PATLive charges its listed price around the clock, and AnswerHero lists no weekend or holiday fees. Digital Construct answers whatever your carrier forwards, so your forwarding rule sets its hours, whether that's nights, weekends or only the calls your office misses.
 
-### Does LobbyStack work with Jobber, ServiceTitan or JobNimbus?
+### Does Digital Construct work with Jobber, ServiceTitan or JobNimbus?
 
-No. LobbyStack has no integration with Jobber, Housecall Pro, ServiceTitan, JobNimbus or any CRM, and it books only into Google Calendar, Cal.com or Calendly. Signed webhooks for 6 events and a REST API can send call data to other tools, but someone has to build that connection. If the job must land in your software during the call, pick another vendor.
+No. Digital Construct has no integration with Jobber, Housecall Pro, ServiceTitan, JobNimbus or any CRM, and it books only into Google Calendar, Cal.com or Calendly. Signed webhooks for 6 events and a REST API can send call data to other tools, but someone has to build that connection. If the job must land in your software during the call, pick another vendor.
 
 ### Can a contractor answering service answer in Spanish?
 
-Yes. PATLive, AnswerForce and OnCrew list English and Spanish, AnswerHero lists bilingual agents on every plan, and Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. LobbyStack speaks 70+ languages, Spanish included.
+Yes. PATLive, AnswerForce and OnCrew list English and Spanish, AnswerHero lists bilingual agents on every plan, and Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. Digital Construct speaks 70+ languages, Spanish included.
 
 ## How we checked these services
 
-Updated December 7, 2026. We re-read each price, billing unit and setup fee on the vendor's own pricing page or help center on December 7, 2026. Industry-page details come from October 9 or 10, 2026. We compare different billing units only at the call pattern above. We couldn't confirm AnswerForce's US prices or the currency of Posh's prices that day, so both show as quote on request. AnswerPro, which also ranks for this search, publishes no prices. A Message Center, MAP Communications, Specialty Answering Service and Ruby appear in our HVAC and plumbing lists. LobbyStack's figures come from its [pricing page](/pricing/). Our next price check is March 2027.
+Updated December 7, 2026. We re-read each price, billing unit and setup fee on the vendor's own pricing page or help center on December 7, 2026. Industry-page details come from October 9 or 10, 2026. We compare different billing units only at the call pattern above. We couldn't confirm AnswerForce's US prices or the currency of Posh's prices that day, so both show as quote on request. AnswerPro, which also ranks for this search, publishes no prices. A Message Center, MAP Communications, Specialty Answering Service and Ruby appear in our HVAC and plumbing lists. Digital Construct's figures come from its [pricing page](/pricing/). Our next price check is March 2027.
 
 Sources, with pricing pages read December 7, 2026, and other pages October 9 or 10, 2026:
 
@@ -267,6 +267,6 @@ Sources, with pricing pages read December 7, 2026, and other pages October 9 or 
 - **Live agents at the lowest per-minute price:** AnswerHero.
 - **Already on Jobber or Housecall Pro:** try the built-in receptionist first.
 - **A roofer on JobNimbus or AccuLynx who wants AI:** Sameday AI.
-- **Booking into Google Calendar, Cal.com or Calendly for $30 to $100 a month, with callers in many languages:** LobbyStack.
+- **Booking into Google Calendar, Cal.com or Calendly for $30 to $100 a month, with callers in many languages:** Digital Construct.
 
-Want to hear LobbyStack take an estimate request before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Paid plans have no setup fee. Then see how it covers nights and weekends on the [after-hours answering for contractors](/solutions/after-hours-answering-service-for-contractors/) page.
+Want to hear Digital Construct take an estimate request before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Paid plans have no setup fee. Then see how it covers nights and weekends on the [after-hours answering for contractors](/solutions/after-hours-answering-service-for-contractors/) page.

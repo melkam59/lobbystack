@@ -9,7 +9,7 @@ import { desc, eq, inArray } from "drizzle-orm";
 //
 // Run it with the same ENCRYPTION_KEY as the admin app, which peppers the key hash.
 //
-//   DATABASE_URL=postgres://postgres:...@127.0.0.1:5432/lobbystack pnpm zapier:seed-local
+//   DATABASE_URL=postgres://postgres:...@127.0.0.1:5432/callcenter pnpm zapier:seed-local
 //   DATABASE_URL=... pnpm zapier:seed-local signed-delivery <webhook endpoint id>
 
 export const ZAPIER_LOCAL_API_KEY = "lsk_2a91e0c7_zapierLocalDevOnlyKeyNotForProd1";
@@ -24,10 +24,10 @@ async function main(): Promise<void> {
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
     throw new Error("seed-zapier-local only writes to a database on localhost.");
   }
-  const { apiKeys, businessHours, businesses, createDatabaseClient, agents, services, staff, webhookDeliveries, webhookEndpoints, webhookEvents } = await import("@lobbystack/db");
-  const { businessApiKeyScopes } = await import("@lobbystack/shared");
-  const { hashApiKey } = await import("@lobbystack/domain");
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: raw });
+  const { apiKeys, businessHours, businesses, createDatabaseClient, agents, services, staff, webhookDeliveries, webhookEndpoints, webhookEvents } = await import("@callcenter/db");
+  const { businessApiKeyScopes } = await import("@callcenter/shared");
+  const { hashApiKey } = await import("@callcenter/domain");
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: raw });
   try {
     const [command, endpointId] = process.argv.slice(2);
     if (command === "signed-delivery") {
@@ -35,7 +35,7 @@ async function main(): Promise<void> {
       // endpoint, signed with the endpoint's real secret by the server's own
       // signing code, so the Zapier trigger can verify it.
       if (!endpointId) throw new Error("Name an endpoint id.");
-      const { decryptWebhookSecret, webhookHeaders } = await import("@lobbystack/domain");
+      const { decryptWebhookSecret, webhookHeaders } = await import("@callcenter/domain");
       const [row] = await database.db.select({ eventId: webhookEvents.id, payload: webhookEvents.payload, encryptedSecret: webhookEndpoints.encryptedSecret })
         .from(webhookDeliveries)
         .innerJoin(webhookEndpoints, eq(webhookEndpoints.id, webhookDeliveries.endpointId))

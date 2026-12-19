@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ reserve: vi.fn(async () => 2) }));
-vi.mock("@lobbystack/domain", () => ({ reserveMissingPartnerSubdomains: mocks.reserve }));
+vi.mock("@callcenter/domain", () => ({ reserveMissingPartnerSubdomains: mocks.reserve }));
 vi.mock("./domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
 
 import { reserveMissingPartnerSubdomainsAtStartup } from "./partner-subdomains";
@@ -22,7 +22,7 @@ describe("reserving partner subdomains at startup", () => {
     ["no partner base domain", startup({ NODE_ENV: "production" })],
     ["an unusable partner base domain", startup({ PARTNER_BASE_DOMAIN: "https://portal.example.test" })],
     ["a production build", startup({ PARTNER_BASE_DOMAIN: "portal.example.test" }, "phase-production-build")],
-    ["maintenance mode", startup({ PARTNER_BASE_DOMAIN: "portal.example.test", LOBBYSTACK_MAINTENANCE_MODE: "true" })],
+    ["maintenance mode", startup({ PARTNER_BASE_DOMAIN: "portal.example.test", CALLCENTER_MAINTENANCE_MODE: "true" })],
     ["the edge runtime", { runtime: "edge", phase: undefined, environment: { PARTNER_BASE_DOMAIN: "portal.example.test" } }],
   ])("does nothing with %s", async (_case, context) => {
     expect(await reserveMissingPartnerSubdomainsAtStartup(context)).toBeNull();

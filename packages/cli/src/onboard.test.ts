@@ -137,7 +137,7 @@ function fakeWorld(mode: Mode = { key: "platform", access: "all" }) {
 
   function handle(method: string, path: string, url: URL, headers: Headers, body: Row | undefined): { status: number; body: unknown } {
     const route = `${method} ${path}`;
-    const header = headers.get("lobbystack-business");
+    const header = headers.get("callcenter-business");
     const reachable = world.businesses.includes(BUSINESS) && (mode.key !== "platform" || mode.access === "all" || world.groupLinked);
     if (mode.key === "business") {
       if (route === "POST /businesses" || route === "GET /businesses" || route === "POST /billing/managed-plan") return error(403, "forbidden", "Only platform keys can call this endpoint.");
@@ -328,7 +328,7 @@ afterEach(async () => { await dir.remove(); });
 async function onboard(args: string[], fetch: typeof globalThis.fetch, options: { confirm?: (question: string) => Promise<boolean>; env?: NodeJS.ProcessEnv } = {}) {
   const out: string[] = [];
   const err: string[] = [];
-  const code = await main({ argv: ["onboard", manifest, ...args], env: { XDG_CONFIG_HOME: dir.path, LOBBYSTACK_URL: ORIGIN, LOBBYSTACK_API_KEY: KEY, ...options.env }, out: (text) => out.push(text), err: (text) => err.push(text), fetch, sleep: async () => undefined, ...(options.confirm ? { confirm: options.confirm } : {}) });
+  const code = await main({ argv: ["onboard", manifest, ...args], env: { XDG_CONFIG_HOME: dir.path, CALLCENTER_URL: ORIGIN, CALLCENTER_API_KEY: KEY, ...options.env }, out: (text) => out.push(text), err: (text) => err.push(text), fetch, sleep: async () => undefined, ...(options.confirm ? { confirm: options.confirm } : {}) });
   return { code, out: out.join("\n"), err: err.join("\n") };
 }
 
@@ -372,7 +372,7 @@ describe("the manifest", () => {
   });
 });
 
-describe("lobbystack onboard", () => {
+describe("callcenter onboard", () => {
   it("sets up the whole business with an operator's key, then changes nothing on a rerun", async () => {
     const { world, fetch } = fakeWorld();
     const first = await onboard(["--yes"], fetch);
@@ -593,7 +593,7 @@ describe("lobbystack onboard", () => {
 
     // Accepting the link revokes the key, and a rerun says why.
     world.acceptClaim();
-    const after = await onboard([], fetch, { env: { LOBBYSTACK_API_KEY: "lsk_1a2b3c4d_abcdefghijklmnopqrstuvwxyzABCDEF" } });
+    const after = await onboard([], fetch, { env: { CALLCENTER_API_KEY: "lsk_1a2b3c4d_abcdefghijklmnopqrstuvwxyzABCDEF" } });
     expect(after.code).toBe(exitCodes.auth);
     expect(after.err).toContain("owner@acmeplumbing.ca has a claim link for this business, and this key can't reach it any more (The API key is missing, unknown or revoked.)");
   });
@@ -822,7 +822,7 @@ describe("lobbystack onboard", () => {
     const reported = await onboard([], fetch);
     expect(reported.code).toBe(exitCodes.ok);
     expect(world.writes).toEqual([]);
-    expect(reported.out).toContain(`The business matches the manifest, except:\n- https://acmeplumbing.ca couldn't be read: The site refused the crawler. lobbystack knowledge retry ${String(site!.id)} reads it again.`);
+    expect(reported.out).toContain(`The business matches the manifest, except:\n- https://acmeplumbing.ca couldn't be read: The site refused the crawler. callcenter knowledge retry ${String(site!.id)} reads it again.`);
   });
 
   it("reads a website whose first read failed once it's fixed", async () => {
@@ -870,9 +870,9 @@ describe("lobbystack onboard", () => {
     expect(world.writes).toEqual([]);
   });
 
-  it("ignores LOBBYSTACK_BUSINESS, which other commands use", async () => {
+  it("ignores CALLCENTER_BUSINESS, which other commands use", async () => {
     const { world, fetch } = fakeWorld();
-    expect((await onboard(["--yes"], fetch, { env: { LOBBYSTACK_BUSINESS: "6e1ce0b5-8f2d-4b62-8b61-9f2c3d4e5f60" } })).code).toBe(exitCodes.ok);
+    expect((await onboard(["--yes"], fetch, { env: { CALLCENTER_BUSINESS: "6e1ce0b5-8f2d-4b62-8b61-9f2c3d4e5f60" } })).code).toBe(exitCodes.ok);
     expect(world.writes[0]).toBe("POST /businesses");
   });
 

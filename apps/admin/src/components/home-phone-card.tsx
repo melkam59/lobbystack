@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import type { StaffFirstMode } from "@lobbystack/shared";
+import type { StaffFirstMode } from "@callcenter/shared";
 
 import { Badge } from "@/components/ui/badge";
 import { Surface } from "@/components/ui/surface";

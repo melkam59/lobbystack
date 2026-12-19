@@ -195,7 +195,7 @@ The phone script runs it too, but it can't check the replies, so read the call's
 
 ### Profile scenarios
 
-`PROFILE_SCENARIOS` check questions about the receptionist itself and answers the business profile already holds. Most use Northwind Desk, a software business shaped like LobbyStack's own. Its profile says "The receptionist uses OpenAI's GPT-Live voice technology.", the sentence in LobbyStack's production profile, and lists its plans and partner tiers. One text entry covers self-hosting, and the last two scenarios add entries on Teams forwarding and the self-hosting server. They change the business, so only the eval runs them, by name:
+`PROFILE_SCENARIOS` check questions about the receptionist itself and answers the business profile already holds. Most use Northwind Desk, a software business shaped like Digital Construct Call Center's own. Its profile says "The receptionist uses OpenAI's GPT-Live voice technology.", the sentence in Digital Construct Call Center's production profile, and lists its plans and partner tiers. One text entry covers self-hosting, and the last two scenarios add entries on Teams forwarding and the self-hosting server. They change the business, so only the eval runs them, by name:
 
 | Scenario | What it checks |
 | --- | --- |

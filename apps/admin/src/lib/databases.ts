@@ -2,7 +2,7 @@ import {
   createDatabaseClient,
   type DatabaseClient,
   type DatabaseRole,
-} from "@lobbystack/db";
+} from "@callcenter/db";
 
 const databases = new Map<DatabaseRole, DatabaseClient>();
 

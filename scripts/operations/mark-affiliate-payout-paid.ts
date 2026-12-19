@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { affiliatePayoutItems, createDatabaseClient, withDispatcherTransaction } from "@lobbystack/db";
+import { affiliatePayoutItems, createDatabaseClient, withDispatcherTransaction } from "@callcenter/db";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -26,7 +26,7 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
   const { values } = parseArgs({ args: argv, options: { "payout-item-id": { type: "string" }, "amount-cents": { type: "string" }, reference: { type: "string" }, apply: { type: "boolean" } } });
   const options = optionsSchema.parse({ payoutItemId: values["payout-item-id"], amountCents: values["amount-cents"], reference: values.reference, apply: values.apply ?? false });
 
-  const database = createDatabaseClient("lobbystack_dispatcher");
+  const database = createDatabaseClient("callcenter_dispatcher");
   try {
     const item = await withDispatcherTransaction(database.db, async (tx) =>
       (await tx.select({ status: affiliatePayoutItems.status, amountCents: affiliatePayoutItems.amountCents, currency: affiliatePayoutItems.currency }).from(affiliatePayoutItems).where(eq(affiliatePayoutItems.id, options.payoutItemId)).limit(1))[0]);

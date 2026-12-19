@@ -1,5 +1,5 @@
 import { getAppDatabase, getWorkerDatabase } from "./api-helpers";
-import { createEmbeddingProvider, createKnowledgeReranker } from "@lobbystack/providers";
+import { createEmbeddingProvider, createKnowledgeReranker } from "@callcenter/providers";
 
 import { redisBrandChanges } from "./brand-changes";
 import { adminSmsCodeCounter } from "./fixed-window-limit";

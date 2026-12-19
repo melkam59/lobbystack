@@ -5,13 +5,13 @@ sidebarTitle: "Modifications de rendez-vous"
 contentType: "How-to"
 ---
 
-Quand un appelant doit annuler ou déplacer un rendez-vous, LobbyStack peut traiter la demande pendant l'appel.
+Quand un appelant doit annuler ou déplacer un rendez-vous, Digital Construct Call Center peut traiter la demande pendant l'appel.
 
 Votre équipe n'a plus à lire un message, vérifier le calendrier et répondre à la main : l'agent IA peut retrouver le rendez-vous, confirmer la demande et mettre à jour la réservation pour vous.
 
 ## Ce que l'IA peut faire
 
-LobbyStack peut aider vos clients à :
+Digital Construct Call Center peut aider vos clients à :
 
 - Retrouver leur prochain rendez-vous.
 - Annuler un rendez-vous dont ils n'ont plus besoin.
@@ -23,7 +23,7 @@ Cette fonction vise les modifications de rendez-vous courantes, qui détournent 
 
 ## Confirmation intégrée avant toute modification
 
-Une simple demande en passant ne suffit pas pour modifier un rendez-vous. LobbyStack demande assez de détails pour s'assurer que le client modifie le bon rendez-vous.
+Une simple demande en passant ne suffit pas pour modifier un rendez-vous. Digital Construct Call Center demande assez de détails pour s'assurer que le client modifie le bon rendez-vous.
 
 Par défaut, l'agent utilise :
 
@@ -35,7 +35,7 @@ Par défaut, l'agent utilise :
 Si l'agent ne parvient pas à confirmer le rendez-vous avec certitude, il ne fait pas la modification automatiquement. Il peut plutôt transmettre la conversation à votre équipe.
 
 <Note>
-  LobbyStack vous aide à appliquer des étapes de confirmation cohérentes, mais ne remplace pas votre propre analyse juridique ou de confidentialité. Configurez le niveau de vérification adapté à votre entreprise, à votre région et au type de rendez-vous.
+  Digital Construct Call Center vous aide à appliquer des étapes de confirmation cohérentes, mais ne remplace pas votre propre analyse juridique ou de confidentialité. Configurez le niveau de vérification adapté à votre entreprise, à votre région et au type de rendez-vous.
 </Note>
 
 ## Choisir comment vérifier l'appelant
@@ -62,30 +62,30 @@ Avec **Code PIN sur le clavier**, l'agent demande à l'appelant de saisir son co
     Dans l'onglet **Détails**, sous **Code PIN**, sélectionnez **Définir un code PIN**. Saisissez de 4 à 8 chiffres, ou sélectionnez **Générer**, puis enregistrez.
   </Step>
   <Step title="Communiquez le code PIN au client">
-    LobbyStack enregistre le code PIN de façon sécurisée et ne peut plus l'afficher. Si le client l'oublie, définissez-en un nouveau.
+    Digital Construct Call Center enregistre le code PIN de façon sécurisée et ne peut plus l'afficher. Si le client l'oublie, définissez-en un nouveau.
   </Step>
 </Steps>
 
-Pour donner un code PIN à de nombreux clients à la fois, utilisez la [ligne de commande](/fr/api/cli) ou l'[API](/fr/api/overview). `lobbystack contacts generate-pins --all` crée un code PIN pour chaque contact qui a un numéro de téléphone et aucun code PIN, et affiche chaque code PIN cette seule fois. `lobbystack contacts set-pins` définit les codes PIN que vous choisissez. Dans l'API, ce sont `POST /contacts/passcodes/generate` et `POST /contacts/passcodes`.
+Pour donner un code PIN à de nombreux clients à la fois, utilisez la [ligne de commande](/fr/api/cli) ou l'[API](/fr/api/overview). `callcenter contacts generate-pins --all` crée un code PIN pour chaque contact qui a un numéro de téléphone et aucun code PIN, et affiche chaque code PIN cette seule fois. `callcenter contacts set-pins` définit les codes PIN que vous choisissez. Dans l'API, ce sont `POST /contacts/passcodes/generate` et `POST /contacts/passcodes`.
 
 L'appelant peut essayer son code PIN 3 fois par modification. Après 5 codes PIN erronés d'affilée, même sur plusieurs appels, le code PIN est bloqué et la fiche contact l'indique. Définir un nouveau code PIN le débloque.
 
 Un appelant sans code PIN, ou dont le code PIN est bloqué, ne peut pas modifier ses rendez-vous par téléphone. L'agent transmet plutôt sa demande d'annulation ou de report à votre équipe. Chaque demande apparaît sous **Action requise** sur **Accueil**, et un clic dessus ouvre l'appel dans la **Boîte de réception**. Dans l'onglet **Détails** de l'appel, cliquez sur **Approuver l’annulation** pour annuler le rendez-vous, ou sur **Approuver le report** pour le déplacer à l'horaire demandé par l'appelant. Cliquez sur **Autre heure** pour choisir un autre horaire. Si cet horaire n'est plus libre, le rendez-vous reste inchangé et la demande reste ouverte.
 
 <Warning>
-  Sur une installation auto-hébergée de LobbyStack, les codes PIN sont vérifiés avec le `OTP_HASH_SECRET` du serveur (ou `ENCRYPTION_KEY` s'il n'est pas défini). Si ce secret change, tous les codes PIN enregistrés cessent de fonctionner et doivent être redéfinis.
+  Sur une installation auto-hébergée de Digital Construct Call Center, les codes PIN sont vérifiés avec le `OTP_HASH_SECRET` du serveur (ou `ENCRYPTION_KEY` s'il n'est pas défini). Si ce secret change, tous les codes PIN enregistrés cessent de fonctionner et doivent être redéfinis.
 </Warning>
 
 ## Mises à jour automatiques du calendrier
 
-Quand une modification est approuvée, LobbyStack met à jour la fiche du rendez-vous et synchronise le changement avec votre calendrier connecté.
+Quand une modification est approuvée, Digital Construct Call Center met à jour la fiche du rendez-vous et synchronise le changement avec votre calendrier connecté.
 
-Pour une annulation, LobbyStack marque le rendez-vous comme annulé, puis met à jour ou supprime l'événement selon la connexion au calendrier.
+Pour une annulation, Digital Construct Call Center marque le rendez-vous comme annulé, puis met à jour ou supprime l'événement selon la connexion au calendrier.
 
-Pour un déplacement, LobbyStack vérifie les disponibilités avant de proposer un nouveau créneau. Si le créneau est libre, LobbyStack déplace le rendez-vous et actualise la synchronisation avec le calendrier.
+Pour un déplacement, Digital Construct Call Center vérifie les disponibilités avant de proposer un nouveau créneau. Si le créneau est libre, Digital Construct Call Center déplace le rendez-vous et actualise la synchronisation avec le calendrier.
 
 <Tip>
-  Connectez Google Calendar avant de compter sur le déplacement automatique des rendez-vous. LobbyStack évite ainsi de proposer des créneaux déjà occupés.
+  Connectez Google Calendar avant de compter sur le déplacement automatique des rendez-vous. Digital Construct Call Center évite ainsi de proposer des créneaux déjà occupés.
 </Tip>
 
 ## Activer ou désactiver les modifications de rendez-vous
@@ -115,7 +115,7 @@ Vous décidez si l'agent peut annuler ou déplacer des rendez-vous, et comment i
 Pour offrir la meilleure expérience à vos clients :
 
 - Ajoutez des services clairement décrits pour que les clients puissent dire ce qu'ils ont réservé.
-- Connectez Google Calendar pour que LobbyStack puisse vérifier les disponibilités et synchroniser les modifications.
+- Connectez Google Calendar pour que Digital Construct Call Center puisse vérifier les disponibilités et synchroniser les modifications.
 - Tenez votre numéro de transfert à jour pour les cas qui demandent une vérification humaine.
 - Utilisez un code unique par SMS ou un code PIN sur le clavier pour les rendez-vous sensibles ou de grande valeur.
 
@@ -124,6 +124,6 @@ Pour offrir la meilleure expérience à vos clients :
     Ajoutez des types de rendez-vous et des détails sur vos services pour aider les clients à identifier leur réservation.
   </Card>
   <Card title="Connecter Google Calendar" icon="calendar" href="/fr/integrations/google-calendar">
-    Laissez LobbyStack vérifier les disponibilités et synchroniser automatiquement les modifications de réservation.
+    Laissez Digital Construct Call Center vérifier les disponibilités et synchroniser automatiquement les modifications de réservation.
   </Card>
 </CardGroup>

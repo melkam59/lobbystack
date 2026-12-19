@@ -1,4 +1,4 @@
-import { isHostDomainHost, resolveHostBrand } from "@lobbystack/domain";
+import { isHostDomainHost, resolveHostBrand } from "@callcenter/domain";
 
 import { listenForBrandChangesOnce } from "./brand-changes";
 import { getDatabase } from "./databases";
@@ -17,7 +17,7 @@ export async function resolveRequestHost(host: string, env: Readonly<Record<stri
   if (isHostDomainHost(host)) return { kind: "host" };
   // Visitors are nobody yet, so the app role reads partner hosts through a definer function.
   listenForBrandChangesOnce();
-  const brand = await resolveHostBrand({ db: getDatabase("lobbystack_app").db }, host);
+  const brand = await resolveHostBrand({ db: getDatabase("callcenter_app").db }, host);
   if (!brand) return null;
   if (brand.kind !== "partner" || !brand.partnerId) return { kind: "host" };
   const origin = visitorOrigin(host, env);

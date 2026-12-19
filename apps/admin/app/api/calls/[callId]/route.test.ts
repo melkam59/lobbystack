@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ detail: vi.fn(), complete: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/storage", () => ({ getStorageProvider: () => ({}) }));
-vi.mock("@lobbystack/domain", () => ({ getCallDetail: fixture.detail, completeVoiceFollowUpTasks: fixture.complete, createObjectDownload: vi.fn() }));
+vi.mock("@callcenter/domain", () => ({ getCallDetail: fixture.detail, completeVoiceFollowUpTasks: fixture.complete, createObjectDownload: vi.fn() }));
 
 import { GET as getRecording } from "./recording/route";
 import { GET, PATCH } from "./route";

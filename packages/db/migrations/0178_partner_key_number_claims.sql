@@ -26,7 +26,7 @@ $$;
 -- The v1 API's claim for a partner's platform key: app.reserve_api_number_claim
 -- (0159) with the key in place of a person, and no trial. The per-business
 -- limits are the ones that function applies to a platform key. Only
--- lobbystack_worker, which serves /api/v1, may execute this.
+-- callcenter_worker, which serves /api/v1, may execute this.
 CREATE OR REPLACE FUNCTION app.reserve_partner_key_number_claim(target_business_id uuid, target_platform_key_id uuid, claim_purpose text, replacing_number_id uuid, target_e164 text, selection jsonb, token_hash text, request_key text)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; claim_reserved_at timestamptz; old_number_e164 text; business_row public.businesses%ROWTYPE; tier_billing boolean;
@@ -90,4 +90,4 @@ BEGIN
   RETURN new_claim_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_partner_key_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_partner_key_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.reserve_partner_key_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text) TO callcenter_worker;

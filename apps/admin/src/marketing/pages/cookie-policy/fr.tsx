@@ -6,30 +6,30 @@ const updatedAt = "26 septembre 2026"
 const cookieRows = [
   {
     category: "Nécessaire",
-    source: "LobbyStack",
-    name: "lobbystack.cookieConsent.v1",
+    source: "Digital Construct",
+    name: "callcenter.cookieConsent.v1",
     duration: "Jusqu'à suppression par l'utilisateur",
     purpose:
       "Enregistre si vous avez accepté ou refusé les cookies analytiques optionnels.",
-    storage: "Stockage local sur lobbystack.com",
+    storage: "Stockage local sur callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Nécessaire",
-    source: "LobbyStack",
-    name: "lobbystack.webVoiceVisitorId",
+    source: "Digital Construct",
+    name: "callcenter.webVoiceVisitorId",
     duration: "Jusqu'à suppression par l'utilisateur",
     purpose:
       "Aide à relier les sessions de démonstration vocale lorsque vous choisissez de démarrer un appel depuis le navigateur.",
-    storage: "Stockage local sur lobbystack.com",
+    storage: "Stockage local sur callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Nécessaire",
-    source: "LobbyStack",
-    name: "lobbystack.locale",
+    source: "Digital Construct",
+    name: "callcenter.locale",
     duration: "1 an",
     purpose:
       "Retient la langue que vous choisissez dans le pied de page pour vous l'afficher lors de votre prochaine visite.",
-    storage: "Cookie sur lobbystack.com",
+    storage: "Cookie sur callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Nécessaire",
@@ -38,7 +38,7 @@ const cookieRows = [
     duration: "Session à 1 an, selon le cookie",
     purpose:
       "Soutient la sécurité, la détection des robots, le routage du trafic et la prévention des abus.",
-    storage: "Cookie sur lobbystack.com ou domaines gérés par Cloudflare",
+    storage: "Cookie sur callcenter.srv1912542.hstgr.cloud ou domaines gérés par Cloudflare",
   },
   {
     category: "Analytique et performance",
@@ -47,7 +47,7 @@ const cookieRows = [
     duration: "Variable selon l'identifiant et les paramètres du navigateur",
     purpose:
       "Mesure les pages vues, clics CTA, usages, erreurs et performances après votre acceptation.",
-    storage: "Cookie ou stockage local sur lobbystack.com",
+    storage: "Cookie ou stockage local sur callcenter.srv1912542.hstgr.cloud",
   },
   {
     category: "Analytique et performance",
@@ -62,9 +62,9 @@ const cookieRows = [
 
 export function cookiePolicySeoFr(): MarketingPageSeo {
   return {
-    title: "Politique relative aux cookies - LobbyStack",
+    title: "Politique relative aux cookies - Digital Construct",
     description:
-      "Politique relative aux cookies de LobbyStack, couvrant cookies nécessaires, stockage analytique, contrôles navigateur et préférences cookies.",
+      "Politique relative aux cookies de Digital Construct, couvrant cookies nécessaires, stockage analytique, contrôles navigateur et préférences cookies.",
     canonicalPath: "/fr/cookie-policy/",
     locale: "fr",
     noindex: true,
@@ -78,10 +78,10 @@ export function cookiePolicySeoFr(): MarketingPageSeo {
         "@context": "https://schema.org",
         "@type": "WebPage",
         "@id": absoluteUrl("/fr/cookie-policy/#webpage"),
-        name: "Politique relative aux cookies - LobbyStack",
+        name: "Politique relative aux cookies - Digital Construct",
         url: absoluteUrl("/fr/cookie-policy/"),
         description:
-          "Politique relative aux cookies de LobbyStack, couvrant cookies nécessaires, stockage analytique, contrôles navigateur et préférences cookies.",
+          "Politique relative aux cookies de Digital Construct, couvrant cookies nécessaires, stockage analytique, contrôles navigateur et préférences cookies.",
       },
     ],
   }
@@ -102,10 +102,10 @@ export function CookiePolicyMainFr() {
           <p
             className="mt-6 max-w-3xl text-lg leading-[1.6] text-muted-foreground"
           >
-            Cette Politique explique comment Lobbystack Inc. ("LobbyStack",
+            Cette Politique explique comment Digital Construct Inc. ("Digital Construct",
             "nous", "notre" ou "nos") utilise les cookies et technologies
             similaires lorsque vous visitez notre site ou interagissez avec les
-            services LobbyStack.
+            services Digital Construct.
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-6 text-muted-foreground">
             Cette page est fournie à des fins de transparence et doit être lue
@@ -156,7 +156,7 @@ export function CookiePolicyMainFr() {
             <h3>Technologies internes</h3>
             <p>
               Les cookies et le stockage local internes sont définis par
-              LobbyStack sur nos propres domaines. Ils peuvent mémoriser votre
+              Digital Construct sur nos propres domaines. Ils peuvent mémoriser votre
               choix relatif aux cookies, soutenir les fonctions de base du site et
               faire fonctionner les fonctionnalités que vous choisissez d'utiliser.
             </p>
@@ -214,7 +214,7 @@ export function CookiePolicyMainFr() {
               la mémorisation de votre choix de confidentialité et le
               fonctionnement des fonctionnalités que vous choisissez d'utiliser.
               Ils ne peuvent pas être désactivés depuis la bannière cookies de
-              LobbyStack.
+              Digital Construct.
             </p>
           </section>
 
@@ -246,7 +246,7 @@ export function CookiePolicyMainFr() {
           <section id="dashboard">
             <h2>6. Le tableau de bord et le widget pour sites Web</h2>
             <p>
-              Lorsque vous vous connectez au tableau de bord LobbyStack, nous
+              Lorsque vous vous connectez au tableau de bord Digital Construct, nous
               définissons des cookies nécessaires qui maintiennent votre session
               et protègent votre compte. Le tableau de bord utilise l'analytique
               de produit de PostHog seulement lorsqu'elle est activée dans vos
@@ -254,9 +254,9 @@ export function CookiePolicyMainFr() {
             </p>
             <p>
               Lorsqu'une entreprise installe le widget de clavardage et d'appel de
-              LobbyStack sur son site Web, le widget enregistre un identifiant de
+              Digital Construct sur son site Web, le widget enregistre un identifiant de
               visiteur aléatoire dans le stockage local
-              (<strong>lobbystack.visitorId.*</strong>) pour qu'une conversation
+              (<strong>callcenter.visitorId.*</strong>) pour qu'une conversation
               puisse se poursuivre d'une page à l'autre. Cette entreprise est
               responsable des avis ou consentements relatifs aux cookies que son
               site exige.
@@ -294,8 +294,8 @@ export function CookiePolicyMainFr() {
             <h2>9. Nous contacter</h2>
             <p>
               Envoyez vos questions sur cette Politique ou nos pratiques de
-              confidentialité à Lobbystack Inc., à
-              <a href="mailto:support@lobbystack.com">support@lobbystack.com</a>.
+              confidentialité à Digital Construct Inc., à
+              <a href="mailto:support@callcenter.srv1912542.hstgr.cloud">support@callcenter.srv1912542.hstgr.cloud</a>.
             </p>
           </section>
         </article>

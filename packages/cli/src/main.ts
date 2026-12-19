@@ -22,13 +22,13 @@ function list(entries: ReadonlyArray<readonly [string, string]>): string[] {
 
 function helpText(): string {
   return [
-    "Usage: lobbystack <command> [options]",
-    "       lobbystack <group> <command> [options]",
+    "Usage: callcenter <command> [options]",
+    "       callcenter <group> <command> [options]",
     "",
     "Getting started:",
     ...list(Object.entries(accountCommands).map(([name, command]) => [name, command.summary] as const)),
     "",
-    "Groups (run lobbystack <group> to see its commands):",
+    "Groups (run callcenter <group> to see its commands):",
     ...list(Object.entries(groups).map(([name, group]) => [name, group.summary] as const)),
     "",
     "Options for every command:",
@@ -37,16 +37,16 @@ function helpText(): string {
     "  --json            Print JSON, for scripts.",
     "  -h, --help        Show help for a command.",
     "",
-    "LOBBYSTACK_URL with LOBBYSTACK_API_KEY take the place of a profile, and LOBBYSTACK_BUSINESS picks the business.",
+    "CALLCENTER_URL with CALLCENTER_API_KEY take the place of a profile, and CALLCENTER_BUSINESS picks the business.",
     "",
-    "Exit codes: 0 done. 1 LobbyStack or the network failed, or a rate limit: try again later.",
+    "Exit codes: 0 done. 1 Digital Construct Call Center or the network failed, or a rate limit: try again later.",
     "2 the command or its input is wrong. 3 the API key is missing or invalid, or isn't allowed to do this.",
     "4 not finished: the rest waits on someone else, such as a payment. Run it again once they're done.",
   ].join("\n");
 }
 
 function groupHelp(name: string, group: Group): string {
-  return [`${group.summary}`, "", `Usage: lobbystack ${name} <command> [options]`, "", "Commands:", ...list(Object.entries(group.commands).map(([command, entry]) => [command, entry.summary] as const)), "", `Run lobbystack ${name} <command> --help for a command's options.`].join("\n");
+  return [`${group.summary}`, "", `Usage: callcenter ${name} <command> [options]`, "", "Commands:", ...list(Object.entries(group.commands).map(([command, entry]) => [command, entry.summary] as const)), "", `Run callcenter ${name} <command> --help for a command's options.`].join("\n");
 }
 
 function reportError(io: Io, json: boolean, error: CliError): void {
@@ -66,7 +66,7 @@ function findCommand(argv: readonly string[]): { command: Command; rest: string[
   const account = accountCommands[first];
   if (account) return { command: account, rest: afterFirst };
   const group = groups[first];
-  if (!group) throw new CliError(`There's no ${first} command. Run lobbystack help to see them.`);
+  if (!group) throw new CliError(`There's no ${first} command. Run callcenter help to see them.`);
   const [name, ...afterName] = afterFirst;
   if (name === undefined || name === "help" || name === "--help" || name === "-h") return { text: groupHelp(first, group) };
   const command = group.commands[name];

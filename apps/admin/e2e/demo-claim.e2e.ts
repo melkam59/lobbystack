@@ -1,14 +1,14 @@
 import { createHash, randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, prospectDemos, users, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, createDatabaseClient, prospectDemos, users, withBusinessTransaction } from "@callcenter/db";
 
 test("demo claim transfers ownership automatically and re-entry preserves onboarding", async ({ browser, baseURL }) => {
   const state = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_FR;
   const userId = process.env.PARITY_OPERATOR_USER_ID;
   test.skip(!state || !userId, "Requires an authenticated disposable operator fixture.");
-  const database = createDatabaseClient("lobbystack_worker");
-  const auth = createDatabaseClient("lobbystack_auth");
+  const database = createDatabaseClient("callcenter_worker");
+  const auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID();
   const operatorId = randomUUID();
   const token = `demo-cert-${randomUUID()}`;

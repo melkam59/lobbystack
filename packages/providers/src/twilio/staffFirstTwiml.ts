@@ -1,4 +1,4 @@
-import type { RuntimeLocale } from "@lobbystack/shared";
+import type { RuntimeLocale } from "@callcenter/shared";
 import twilio from "twilio";
 
 import { FORWARDED_CALL_LIMIT_SECONDS } from "../telephony/transferPhone";
@@ -92,7 +92,7 @@ export function ringStaffTwiml(input: { staffPhone: string; ringSeconds: number;
 }
 
 /**
- * Hands the call to GPT-Live. X-LobbyStack-Called is how /api/webhooks/openai/live
+ * Hands the call to GPT-Live. X-CallCenter-Called is how /api/webhooks/openai/live
  * learns the dialled number, and `referUrl` is how a transfer leaves this leg:
  * without it, Twilio refuses the REFER with error 13802.
  */
@@ -100,7 +100,7 @@ export function dialAgentTwiml(input: { sipAddress: string; called: string; mess
   return respond((response) => {
     say(response, input.locale, input.message);
     const dial = response.dial({ answerOnBridge: true, action: input.actionUrl, method: "POST", referUrl: input.referUrl, referMethod: "POST" });
-    dial.sip(`${input.sipAddress}?X-LobbyStack-Called=tel:${input.called}`);
+    dial.sip(`${input.sipAddress}?X-CallCenter-Called=tel:${input.called}`);
   });
 }
 

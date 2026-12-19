@@ -11,7 +11,7 @@ import {
 // intake questions and the FAQ. landingPageMarkdown places these around the
 // page's sections, in the page's order.
 
-const speakers = { caller: "Caller", lobbystack: "LobbyStack" } as const
+const speakers = { caller: "Caller", callcenter: "Digital Construct" } as const
 
 /** The example call and the call rules, which come before the sections on the page. */
 export function tradeMarkdownBeforeSections(slug: string) {

@@ -4,7 +4,7 @@ seoTitle: "Script de llamadas para negocios: guion telefónico gratis"
 description: "Guion telefónico y script de llamadas para su negocio: saludo, recados, citas, precios, fuera de horario, urgencias, clientes molestos y versiones por giro."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/phone-answering-script-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-script"
 
 Un buen **guion telefónico** para contestar llamadas tiene cuatro partes: un saludo, el nombre del negocio, su nombre y una oferta de ayuda. "Buenos días, gracias por llamar a [nombre del negocio]. Le atiende [su nombre]. ¿En qué le puedo ayudar?" Las plantillas de este script de llamadas parten de ahí y cubren recados, citas, precios, llamadas fuera de horario, urgencias, transferencias, clientes molestos, ventas no solicitadas y números equivocados.
 
-Cambie los [corchetes] por sus datos, lea cada guion en voz alta una vez y cambie cualquier frase que no suene a usted. La sección por giro agrega frases para oficios, consultorios, salones de belleza y despachos de abogados. Al final, convertirá los mismos guiones en reglas en lenguaje sencillo para una recepcionista con IA. LobbyStack escribió esta guía y vende una recepcionista con IA, pero cada guion sirve también para una persona que conteste su teléfono.
+Cambie los [corchetes] por sus datos, lea cada guion en voz alta una vez y cambie cualquier frase que no suene a usted. La sección por giro agrega frases para oficios, consultorios, salones de belleza y despachos de abogados. Al final, convertirá los mismos guiones en reglas en lenguaje sencillo para una recepcionista con IA. Digital Construct escribió esta guía y vende una recepcionista con IA, pero cada guion sirve también para una persona que conteste su teléfono.
 
 ## ¿Qué debe incluir un guion telefónico?
 
@@ -59,7 +59,7 @@ Diga el nombre del negocio, luego su nombre y después ofrezca ayuda: "Gracias p
 
 > "Gracias por llamar a [nombre del negocio]. Esta llamada puede ser grabada para tomar bien sus datos. ¿En qué le puedo ayudar?"
 
-Las reglas sobre grabar llamadas cambian según el país, el estado o la provincia, y algunas exigen avisar a la persona o pedir el consentimiento de todos en la llamada. Revise la regla que aplica a usted y a quienes le llaman antes de grabar. LobbyStack graba cada llamada, así que agregue el aviso a su saludo donde su ley local lo pida.
+Las reglas sobre grabar llamadas cambian según el país, el estado o la provincia, y algunas exigen avisar a la persona o pedir el consentimiento de todos en la llamada. Revise la regla que aplica a usted y a quienes le llaman antes de grabar. Digital Construct graba cada llamada, así que agregue el aviso a su saludo donde su ley local lo pida.
 
 ### Saludo para una recepcionista con IA
 
@@ -253,9 +253,9 @@ Para reglas de recepción de clientes, horarios de cobertura y costos, vea nuest
 
 Divida cada guion en tres partes. La frase de apertura se vuelve el saludo. Los datos, como horario, precios y zona de servicio, van en la base de conocimiento. Las instrucciones, es decir qué preguntar, cuándo transferir y qué no decir nunca, se vuelven reglas cortas en lenguaje sencillo. La IA arma sus respuestas alrededor de esas reglas en lugar de leer frases.
 
-En LobbyStack, cada parte del guion tiene su lugar:
+En Digital Construct, cada parte del guion tiene su lugar:
 
-| Parte del guion | Dónde va en LobbyStack | Ejemplo |
+| Parte del guion | Dónde va en Digital Construct | Ejemplo |
 | --- | --- | --- |
 | Frase de apertura | Saludo | "Gracias por llamar a [nombre del negocio]. ¿En qué le ayudo?" |
 | Horario, precios, zona de servicio, políticas | Base de conocimiento: escríbalo, suba un archivo PDF, Word, de texto o Markdown, o importe su sitio web | "La visita de diagnóstico cuesta [precio] y se descuenta de la reparación." |
@@ -263,11 +263,11 @@ En LobbyStack, cada parte del guion tiene su lugar:
 | Qué preguntar, cuándo transferir, qué no decir | Reglas, en orden de prioridad | "Si alguien reporta agua que cae del techo, trata la llamada como urgente y transfiérela." |
 | Quién recibe las transferencias | Número de transferencia, uno por negocio | Su celular de guardia |
 
-LobbyStack lee la base de conocimiento como material de consulta y no toma instrucciones de ella. Una frase de "si pasa esto, haz aquello" dentro de un documento de preguntas frecuentes no cambia lo que hace la recepcionista, así que ponga esas frases en Reglas.
+Digital Construct lee la base de conocimiento como material de consulta y no toma instrucciones de ella. Una frase de "si pasa esto, haz aquello" dentro de un documento de preguntas frecuentes no cambia lo que hace la recepcionista, así que ponga esas frases en Reglas.
 
 ### Los guiones anteriores, convertidos en reglas
 
-Ponga primero la regla más importante, porque LobbyStack aplica sus reglas en el orden que usted fije.
+Ponga primero la regla más importante, porque Digital Construct aplica sus reglas en el orden que usted fije.
 
 ```text
 Urgencias: Si alguien reporta que no tiene calefacción, una tubería rota,
@@ -300,19 +300,19 @@ Números equivocados: Si buscaban otro negocio, di que se comunicaron a
 
 ### Qué cambia cuando contesta una IA
 
-Con LobbyStack como ejemplo (más detalles en la página de [atención telefónica con IA](/es/solutions/ai-phone-answering/)):
+Con Digital Construct como ejemplo (más detalles en la página de [atención telefónica con IA](/es/solutions/ai-phone-answering/)):
 
 - **Saludo e idioma.** Cada llamada empieza con su saludo. La recepcionista habla más de 70 idiomas con OpenAI GPT-Live, entre ellos el español y el serbio.
 - **Citas.** Agenda en Google Calendar, Cal.com o Calendly, los únicos calendarios que conecta. Con el consentimiento de la persona, envía por mensaje de texto una confirmación y un recordatorio 24 horas antes de la cita a números de Estados Unidos, Canadá y Puerto Rico.
 - **Transferencias.** Las transferencias son directas y van a su número de transferencia, o a un empleado que quien llama pide por su nombre, así que la recepcionista no le presenta la llamada a quien contesta. Conteste las llamadas transferidas con el nombre del negocio y pregunte el motivo. Si una transferencia no entra, la recepcionista se lo dice a la persona y ofrece tomar un recado, y su equipo puede recibir la alerta "Live call transfer failed".
-- **Recados.** Usted recibe una alerta por correo cuando toma un recado, con alertas por mensaje de texto como opción. LobbyStack guarda en el panel un resumen, una transcripción y la grabación de cada llamada.
-- **Llamadas basura.** LobbyStack no cobra las llamadas de spam ni las de menos de 10 segundos.
+- **Recados.** Usted recibe una alerta por correo cuando toma un recado, con alertas por mensaje de texto como opción. Digital Construct guarda en el panel un resumen, una transcripción y la grabación de cada llamada.
+- **Llamadas basura.** Digital Construct no cobra las llamadas de spam ni las de menos de 10 segundos.
 - **Mensajes de texto.** La IA no responde mensajes de texto, así que deje a una persona a cargo de cualquier línea de mensajes que anuncie.
-- **Números.** LobbyStack tiene números de teléfono en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda, y usted puede desviar a él el número actual de su negocio.
+- **Números.** Digital Construct tiene números de teléfono en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda, y usted puede desviar a él el número actual de su negocio.
 
 ### Pruebe las reglas antes de que las escuchen sus clientes
 
-Llame a su recepcionista y haga de cada cliente: una urgencia, una cita, una pregunta de precio, un cliente molesto y un número equivocado. El plan Free de LobbyStack le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, suficiente para probar cada escenario más de una vez. Durante la prueba, las transferencias solo van al celular que usted verificó, así que revise las transferencias a su equipo en un plan de pago antes de depender de ellas.
+Llame a su recepcionista y haga de cada cliente: una urgencia, una cita, una pregunta de precio, un cliente molesto y un número equivocado. El plan Free de Digital Construct le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, suficiente para probar cada escenario más de una vez. Durante la prueba, las transferencias solo van al celular que usted verificó, así que revise las transferencias a su equipo en un plan de pago antes de depender de ellas.
 
 Corrija la regla detrás de cualquier respuesta que no le guste. Luego [desvíe el número de su negocio](/es/blog/how-to-forward-business-calls/) para todas las llamadas, solo para las que no alcanza a contestar o para las de fuera de horario. Para más ejemplos de reglas, vea [flujos de una recepcionista con IA en lenguaje sencillo](/es/blog/ai-receptionist-workflows/).
 
@@ -340,4 +340,4 @@ Desvíe el número de su negocio a un servicio de atención telefónica o a una 
 
 ## Pruebe sus guiones con una recepcionista con IA
 
-Escriba sus reglas en una tarde y pruébelas esa misma noche. El plan Free de LobbyStack le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Cuando las llamadas le convenzan, Starter cuesta $30 dólares estadounidenses al mes por 150 minutos y un número para su negocio (Estados Unidos, Canadá, Puerto Rico, Reino Unido, Australia o Nueva Zelanda), y después $0.20 por minuto, sin tarifa de configuración. [Empiece gratis](https://app.lobbystack.com/es/signup) y pruebe su primer guion en el navegador.
+Escriba sus reglas en una tarde y pruébelas esa misma noche. El plan Free de Digital Construct le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Cuando las llamadas le convenzan, Starter cuesta $30 dólares estadounidenses al mes por 150 minutos y un número para su negocio (Estados Unidos, Canadá, Puerto Rico, Reino Unido, Australia o Nueva Zelanda), y después $0.20 por minuto, sin tarifa de configuración. [Empiece gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruebe su primer guion en el navegador.

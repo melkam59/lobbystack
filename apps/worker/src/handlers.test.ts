@@ -3,23 +3,23 @@ import { randomUUID } from "node:crypto";
 import { afterEach, describe, expect, it } from "vitest";
 import { vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { billingCheckoutLeaseEndsAt, claimBillingCheckoutRequest, countPublishableOutboxMessages, deferBillingCheckoutRequest, deleteCallRecordingForRetention, deleteSentProductEventsBefore, deliverOutbound, expireProspectDemos, generateAffiliatePayoutRun, loadBillingCheckoutRequest, loadBillingUsageEvent, loadPendingProductEvents, markBillingCheckoutCreated, markBillingCheckoutFailed, markBillingUsageSynced, loadLiveCallForPricing, recordCallProviderPricing, recordProductEvent, recordSmsProviderPricing, reconcileBillingProviderEvent, runPrivacyRetentionSweep } from "@lobbystack/domain";
-import { queueDailyOperatorSummaries, queuePlanReminderEmail, queueWelcomeEmail } from "@lobbystack/domain";
-import { NUMBER_ORDER_MAX_WAIT_MS, claimNumberProvisioning, completeNumberProvisioning, deferNumberProvisioning, failNumberProvisioning, numberProvisioningLeaseEndsAt } from "@lobbystack/domain";
-import { PolarRequestError } from "@lobbystack/providers/polar/polarBilling";
-import { CarrierNumberMissingError, NumberOrderPendingError } from "@lobbystack/providers/telephony/types";
-import { brandForEmail, businessExists, businessGetsHostEmails, forgetCachedBrands, marketingEmailRecipient, readMarketingUnsubscribeToken, loadNumberReleaseEmail, loadNumberTrialEmail, queueNumberWaitlistEmails, type Brand } from "@lobbystack/domain";
-import { advancePartnerLifecycles, claimPartnerCheckoutRequest, deferPartnerCheckoutRequest, keepPartnerTrialNumber, loadPartnerCheckoutRequest, loadPoolUsageEvent, markPartnerCheckoutCreated, markPartnerCheckoutFailed, partnerCheckoutLeaseEndsAt, PartnerLifecycleError, reconcilePartnerTier, settleExtraNumberCharges, settlePartnerNumberCharges, extraNumbersSubscriptionChange, loadExtraNumbersCheckoutRequest, syncPolarBilling } from "@lobbystack/domain";
-import { checkPartnerCustomDomains, provisionPartnerCustomDomain, removePartnerCustomHostname, syncBusinessOverage } from "@lobbystack/domain";
-import { FakeCustomHostnames, FakeTxtRecords } from "@lobbystack/providers/customHostnames/fakeCustomHostnames";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
-import { SmtpEmailProvider } from "@lobbystack/providers/email/smtp";
-import { createTelephony } from "@lobbystack/providers/telephony/registry";
-import { createTwilioCarrier } from "@lobbystack/providers/twilio/twilioCarrier";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { billingCheckoutLeaseEndsAt, claimBillingCheckoutRequest, countPublishableOutboxMessages, deferBillingCheckoutRequest, deleteCallRecordingForRetention, deleteSentProductEventsBefore, deliverOutbound, expireProspectDemos, generateAffiliatePayoutRun, loadBillingCheckoutRequest, loadBillingUsageEvent, loadPendingProductEvents, markBillingCheckoutCreated, markBillingCheckoutFailed, markBillingUsageSynced, loadLiveCallForPricing, recordCallProviderPricing, recordProductEvent, recordSmsProviderPricing, reconcileBillingProviderEvent, runPrivacyRetentionSweep } from "@callcenter/domain";
+import { queueDailyOperatorSummaries, queuePlanReminderEmail, queueWelcomeEmail } from "@callcenter/domain";
+import { NUMBER_ORDER_MAX_WAIT_MS, claimNumberProvisioning, completeNumberProvisioning, deferNumberProvisioning, failNumberProvisioning, numberProvisioningLeaseEndsAt } from "@callcenter/domain";
+import { PolarRequestError } from "@callcenter/providers/polar/polarBilling";
+import { CarrierNumberMissingError, NumberOrderPendingError } from "@callcenter/providers/telephony/types";
+import { brandForEmail, businessExists, businessGetsHostEmails, forgetCachedBrands, marketingEmailRecipient, readMarketingUnsubscribeToken, loadNumberReleaseEmail, loadNumberTrialEmail, queueNumberWaitlistEmails, type Brand } from "@callcenter/domain";
+import { advancePartnerLifecycles, claimPartnerCheckoutRequest, deferPartnerCheckoutRequest, keepPartnerTrialNumber, loadPartnerCheckoutRequest, loadPoolUsageEvent, markPartnerCheckoutCreated, markPartnerCheckoutFailed, partnerCheckoutLeaseEndsAt, PartnerLifecycleError, reconcilePartnerTier, settleExtraNumberCharges, settlePartnerNumberCharges, extraNumbersSubscriptionChange, loadExtraNumbersCheckoutRequest, syncPolarBilling } from "@callcenter/domain";
+import { checkPartnerCustomDomains, provisionPartnerCustomDomain, removePartnerCustomHostname, syncBusinessOverage } from "@callcenter/domain";
+import { FakeCustomHostnames, FakeTxtRecords } from "@callcenter/providers/customHostnames/fakeCustomHostnames";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
+import { SmtpEmailProvider } from "@callcenter/providers/email/smtp";
+import { createTelephony } from "@callcenter/providers/telephony/registry";
+import { createTwilioCarrier } from "@callcenter/providers/twilio/twilioCarrier";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     ...actual,
     billingCheckoutLeaseEndsAt: vi.fn(),
@@ -105,7 +105,7 @@ function savedBranding(appName: string | null) {
   return { select: () => ({ from: () => ({ limit: async () => (appName ? [{ appName, logoVersion: "abc" }] : []) }) }), execute: async () => ({ rows: [{ partner_id: null }] }) } as never;
 }
 
-import { queueForJobType } from "@lobbystack/contracts";
+import { queueForJobType } from "@callcenter/contracts";
 import { handleJob } from "./handlers";
 
 function billingJob(payload: Record<string, unknown>): JobEnvelope {
@@ -156,7 +156,7 @@ describe("worker handlers", () => {
     const sendTemplate = vi.fn();
     const job = { jobId: randomUUID(), type: "onboarding.sendFollowup" as const, queue: "default" as const, businessId, payload: {}, trace: {}, idempotencyKey: `onboarding-followup:${businessId}`, scheduled: false };
     await expect(handleJob(job, { domain: { db: undefined as never }, email: { sendTemplate } })).resolves.toEqual({ status: "skipped" });
-    const queued = { template: "onboarding_followup", to: "owner@example.test", from: "Raphael <raphael@lobbystack.com>", subject: "Acme's agent hasn't had a real conversation yet", variables: { businessName: "Acme" }, brand: { kind: "host" }, replyTo: null };
+    const queued = { template: "onboarding_followup", to: "owner@example.test", from: "Raphael <raphael@callcenter.srv1912542.hstgr.cloud>", subject: "Acme's agent hasn't had a real conversation yet", variables: { businessName: "Acme" }, brand: { kind: "host" }, replyTo: null };
     await expect(handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload: queued, trace: {}, idempotencyKey: `onboarding-followup:${businessId}:email`, scheduled: false }, { domain: { db: undefined as never }, email: { sendTemplate } })).resolves.toMatchObject({ status: "skipped" });
     expect(sendTemplate).not.toHaveBeenCalled();
     expect(queueWelcomeEmail).not.toHaveBeenCalled();
@@ -187,18 +187,18 @@ describe("worker handlers", () => {
     await expect(handleJob({ ...job, payload: { reminder: "second" }, idempotencyKey: `onboarding-plan-reminder:${businessId}:second` }, { domain, email: { sendTemplate: vi.fn() } })).resolves.toEqual({ status: "completed", entityId: businessId });
     expect(queuePlanReminderEmail).toHaveBeenLastCalledWith(domain, { businessId, reminder: "second" });
   });
-  it("sends an email queued before payloads carried a brand exactly as one queued under a brand, LobbyStack included", async () => {
+  it("sends an email queued before payloads carried a brand exactly as one queued under a brand, Digital Construct Call Center included", async () => {
     vi.stubEnv("APP_BASE_URL", "https://app.example.test");
     vi.stubEnv("EMAIL_REPLY_TO", "support@example.test");
     const warn = vi.spyOn(console, "warn");
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
-    const send = (payload: Record<string, unknown>) => handleJob({ jobId: randomUUID(), businessId: null, type: "email.send", queue: "default", payload, trace: {}, idempotencyKey: "auth-email:verification-code:user:1", scheduled: false }, { domain: { db: savedBranding("Saved Desk") }, email });
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
+    const send = (payload: Record<string, unknown>) => handleJob({ jobId: randomUUID(), businessId: null, type: "email.send", queue: "default", payload, trace: {}, idempotencyKey: "auth-email:verification-code:user:1", scheduled: false }, { domain: { db: savedBranding(null) }, email });
     // Before: each producer wrote the subject. Now: the worker writes it under the brand.
     const pairs = [
-      [{ template: "verify_email", to: "owner@example.test", subject: "Your LobbyStack verification code", variables: { code: "123456" } }, { template: "verify_email", to: "owner@example.test", variables: { code: "123456" }, brand: { kind: "host" }, replyTo: null }],
+      [{ template: "verify_email", to: "owner@example.test", subject: "Your Digital Construct Call Center verification code", variables: { code: "123456" } }, { template: "verify_email", to: "owner@example.test", variables: { code: "123456" }, brand: { kind: "host" }, replyTo: null }],
       [{ invitationId: "i-1", email: "teammate@example.test", token: "t", template: "invitation", url: "https://app.example.test/accept-invite?token=t" }, { invitationId: "i-1", email: "teammate@example.test", token: "t", template: "invitation", url: "https://app.example.test/accept-invite?token=t", brand: { kind: "business", businessId: randomUUID() }, replyTo: null }],
-      [{ template: "verify_email", to: "owner@example.test", subject: "Confirm your LobbyStack email change", variables: { url: "https://app.example.test/api/auth/verify-email?token=t" } }, { template: "verify_email", to: "owner@example.test", variables: { url: "https://app.example.test/api/auth/verify-email?token=t", purpose: "email_change" }, brand: { kind: "host" }, replyTo: null }],
+      [{ template: "verify_email", to: "owner@example.test", subject: "Confirm your Digital Construct Call Center email change", variables: { url: "https://app.example.test/api/auth/verify-email?token=t" } }, { template: "verify_email", to: "owner@example.test", variables: { url: "https://app.example.test/api/auth/verify-email?token=t", purpose: "email_change" }, brand: { kind: "host" }, replyTo: null }],
     ] as const;
     for (const [legacy, branded] of pairs) {
       await send(legacy);
@@ -207,10 +207,10 @@ describe("worker handlers", () => {
     const sent = sendMail.mock.calls.map((call) => call[0]);
     for (let index = 0; index < sent.length; index += 2) expect(sent[index + 1]).toEqual(sent[index]);
     const [code, , invitation, , change] = sent;
-    expect(code).toMatchObject({ from: "LobbyStack <no-reply@example.test>", replyTo: "support@example.test", subject: "Your LobbyStack verification code", text: "Your LobbyStack email verification code is: 123456. It expires in 10 minutes." });
-    expect(code.html).toContain('aria-label="LobbyStack"');
-    expect(invitation).toMatchObject({ to: "teammate@example.test", subject: "Join the LobbyStack team", text: expect.stringContaining("Accept the invitation: https://app.example.test/accept-invite?token=t") });
-    expect(change.subject).toBe("Confirm your LobbyStack email change");
+    expect(code).toMatchObject({ from: "Digital Construct Call Center <no-reply@example.test>", replyTo: "support@example.test", subject: "Your Digital Construct Call Center verification code", text: "Your Digital Construct Call Center email verification code is: 123456. It expires in 10 minutes." });
+    expect(code.html).toContain(">Digital Construct Call Center</p>");
+    expect(invitation).toMatchObject({ to: "teammate@example.test", subject: "Join the Digital Construct Call Center team", text: expect.stringContaining("Accept the invitation: https://app.example.test/accept-invite?token=t") });
+    expect(change.subject).toBe("Confirm your Digital Construct Call Center email change");
     // The saved branding was read, and the deployment's own name stays out of the host's emails.
     for (const message of sent) expect(JSON.stringify(message)).not.toContain("Saved Desk");
     expect(warn).not.toHaveBeenCalled();
@@ -220,7 +220,7 @@ describe("worker handlers", () => {
     const partner: Brand = { kind: "partner", partnerId: "partner-1", name: "Bright Desk", logoUrl: null, faviconUrl: null, color: null, origin: "https://bright.example.test", links: { website: null, terms: null, privacy: null, support: null }, email: { fromName: "Bright Desk", fromAddress: "no-reply@bright.example.test", replyTo: "help@bright.example.test" } };
     vi.mocked(brandForEmail).mockResolvedValue(partner);
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     const payload = { email: "owner@example.test", template: "business_deleted", variables: { businessName: "Harbor Dental" }, brand: { kind: "partner", partnerId: "partner-1" }, replyTo: null };
     await handleJob({ jobId: randomUUID(), businessId: null, type: "email.sendNotice", queue: "default", payload, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: undefined as never }, email });
     expect(sendMail.mock.lastCall?.[0]).toMatchObject({ to: "owner@example.test", subject: "Bright Desk deleted Harbor Dental" });
@@ -269,7 +269,7 @@ describe("worker handlers", () => {
     const partner: Brand = { kind: "partner", partnerId: "partner-1", name: "Bright Desk", logoUrl: null, faviconUrl: null, color: null, origin: "https://bright.example.test", links: { website: null, terms: null, privacy: null, support: null }, email: { fromName: "Bright Desk", fromAddress: "no-reply@bright.example.test", replyTo: "help@bright.example.test" } };
     vi.mocked(brandForEmail).mockResolvedValue(partner);
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     const send = (payload: Record<string, unknown>) => handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: undefined as never }, email });
     // Queued with the host's link; the business's brand moved since.
     await send({ invitationId: randomUUID(), email: "teammate@example.test", token: "t", template: "invitation", url: "https://app.example.test/accept-invite?token=t", brand: { kind: "business", businessId }, replyTo: null });
@@ -291,7 +291,7 @@ describe("worker handlers", () => {
     const execute = vi.fn().mockResolvedValue({ rows: [row] });
     const db = { select: () => ({ from: () => ({ limit: async () => [] }) }), execute } as never;
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     // The payload invitePartnerMember queues: no business, the partner's brand, and a link on the host's domain.
     const send = () => handleJob({ jobId: randomUUID(), businessId: null, type: "email.send", queue: "default", payload: { invitationId: randomUUID(), email: "teammate@example.test", template: "invitation", url: "https://app.example.test/partner/accept-invite?token=t", brand: { kind: "partner", partnerId }, replyTo: null }, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db }, email });
     await send();
@@ -347,16 +347,16 @@ describe("worker handlers", () => {
     warn.mockRestore();
   });
 
-  it("links a number release email to the plan page on the host brand's origin, from LobbyStack and not the founder", async () => {
+  it("links a number release email to the plan page on the host brand's origin, under the saved name and not the founder's", async () => {
     vi.stubEnv("APP_BASE_URL", "https://app.example.test/");
     const businessId = randomUUID(); const phoneNumberId = randomUUID();
     vi.mocked(loadNumberReleaseEmail).mockResolvedValue({ to: "owner@example.test", locale: "en", firstName: "Sam", number: "+14165550199", timezone: "UTC" } as never);
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     await handleJob({ jobId: randomUUID(), businessId, type: "phoneNumber.releaseEmail", queue: "default", payload: { phoneNumberId, kind: "release_soon", releaseAt: "2026-11-08T00:00:00.000Z" }, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: savedBranding("Saved Desk") }, email });
     const sent = sendMail.mock.lastCall?.[0];
-    expect(sent).toMatchObject({ from: "LobbyStack <no-reply@example.test>", subject: "We release +14165550199 on November 8" });
-    expect(sent.text).toContain("Keep my number: https://app.example.test/workspace/billing\n\nLobbyStack");
+    expect(sent).toMatchObject({ from: "Digital Construct Call Center <no-reply@example.test>", subject: "We release +14165550199 on November 8" });
+    expect(sent.text).toContain("Keep my number: https://app.example.test/workspace/billing\n\nSaved Desk");
     expect(sent.text).not.toContain("Raphael");
     expect(sent.html).not.toContain("Raphael");
   });
@@ -371,34 +371,34 @@ describe("worker handlers", () => {
     expect(queueNumberWaitlistEmails).toHaveBeenCalledWith(domain, { businessId });
   });
 
-  it("sends a trial email from LobbyStack", async () => {
+  it("sends a trial email under the saved name", async () => {
     const businessId = randomUUID(); const trialId = randomUUID();
     vi.mocked(loadNumberTrialEmail).mockResolvedValue({ to: "owner@example.test", locale: "en", firstName: "Sam", businessName: "Acme", trialNumber: "+14165550123", forwardTo: null, endsAt: new Date("2026-11-10T05:00:00Z"), callsAnswered: 3, timezone: "UTC" } as never);
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     await expect(handleJob({ jobId: randomUUID(), businessId, type: "numberTrial.sendEmail", queue: "default", payload: { trialId, email: "day13" }, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: savedBranding("Saved Desk") }, email })).resolves.toMatchObject({ status: "completed" });
     const sent = sendMail.mock.lastCall?.[0];
-    expect(sent).toMatchObject({ from: "LobbyStack <no-reply@example.test>", to: "owner@example.test" });
-    expect(sent.text.trimEnd().endsWith("LobbyStack")).toBe(true);
+    expect(sent).toMatchObject({ from: "Digital Construct Call Center <no-reply@example.test>", to: "owner@example.test" });
+    expect(sent.text.trimEnd().endsWith("Saved Desk")).toBe(true);
   });
 
-  it("sends the welcome email from LobbyStack, with replies going to the shared inbox", async () => {
+  it("sends the welcome email from Digital Construct Call Center, with replies going to the shared inbox", async () => {
     vi.stubEnv("EMAIL_REPLY_TO", "support@example.test");
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
-    const payload = { template: "welcome", to: "owner@example.test", subject: "Welcome to LobbyStack, Ryan", variables: { locale: "en", firstName: "Ryan", businessName: "Metroprint", goal: "", number: "", url: "https://app.example.test/?setup=phoneNumber" }, brand: { kind: "host" }, replyTo: null };
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
+    const payload = { template: "welcome", to: "owner@example.test", subject: "Welcome to Digital Construct Call Center, Ryan", variables: { locale: "en", firstName: "Ryan", businessName: "Metroprint", goal: "", number: "", url: "https://app.example.test/?setup=phoneNumber" }, brand: { kind: "host" }, replyTo: null };
     await handleJob({ jobId: randomUUID(), businessId: randomUUID(), type: "email.send", queue: "default", payload, trace: {}, idempotencyKey: "onboarding-welcome:x:email", scheduled: false }, { domain: { db: savedBranding("Saved Desk") }, email });
-    expect(sendMail.mock.lastCall?.[0]).toMatchObject({ from: "LobbyStack <no-reply@example.test>", replyTo: "support@example.test", subject: "Welcome to LobbyStack, Ryan", text: expect.stringContaining("Answer my missed calls: https://app.example.test/?setup=phoneNumber") });
+    expect(sendMail.mock.lastCall?.[0]).toMatchObject({ from: "Digital Construct Call Center <no-reply@example.test>", replyTo: "support@example.test", subject: "Welcome to Digital Construct Call Center, Ryan", text: expect.stringContaining("Answer my missed calls: https://app.example.test/?setup=phoneNumber") });
   });
 
   describe("marketing emails", () => {
     const userId = "7d0c2a51-1f7b-4bd4-9c43-2d1e3f4a5b6c";
     const workerDb = savedBranding(null);
-    const welcome = { template: "welcome", to: "Owner@Example.test", subject: "Welcome to LobbyStack", variables: { locale: "fr", firstName: "Ryan", businessName: "Metroprint", goal: "", number: "", url: "https://app.example.test/?setup=phoneNumber" }, brand: { kind: "host" }, replyTo: null };
+    const welcome = { template: "welcome", to: "Owner@Example.test", subject: "Welcome to Digital Construct Call Center", variables: { locale: "fr", firstName: "Ryan", businessName: "Metroprint", goal: "", number: "", url: "https://app.example.test/?setup=phoneNumber" }, brand: { kind: "host" }, replyTo: null };
     const reminder = { template: "plan_reminder", to: "owner@example.test", variables: { locale: "en", kind: "second", firstName: "Ryan", businessName: "Metroprint", number: "+15550100123", url: "https://app.example.test/onboarding/plan" }, brand: { kind: "host" }, replyTo: null };
     function provider() {
       const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-      return { sendMail, email: new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never) };
+      return { sendMail, email: new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never) };
     }
     const send = (payload: Record<string, unknown>, email: Pick<SmtpEmailProvider, "sendTemplate">, businessId = randomUUID()) => handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: workerDb }, email });
 
@@ -464,7 +464,7 @@ describe("worker handlers", () => {
     vi.mocked(businessGetsHostEmails).mockResolvedValueOnce(false);
     vi.mocked(brandForEmail).mockResolvedValue({ kind: "partner", partnerId: randomUUID(), name: "Acme Reception", logoUrl: null, faviconUrl: null, color: null, origin: "https://acme.portal.example.test", links: { website: null, terms: null, privacy: null, support: null }, email: { fromName: "Acme Reception", fromAddress: "no-reply@portal.example.test", replyTo: null } });
     const send = (payload: Record<string, unknown>) => handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db }, email: { sendTemplate } });
-    await expect(send({ template: "welcome", to: "owner@example.test", subject: "Welcome to LobbyStack", variables: { businessName: "Harbor Dental" }, brand: { kind: "host" }, replyTo: null })).resolves.toMatchObject({ status: "skipped" });
+    await expect(send({ template: "welcome", to: "owner@example.test", subject: "Welcome to Digital Construct Call Center", variables: { businessName: "Harbor Dental" }, brand: { kind: "host" }, replyTo: null })).resolves.toMatchObject({ status: "skipped" });
     expect(businessGetsHostEmails).toHaveBeenCalledWith(db, businessId);
     expect(sendTemplate).not.toHaveBeenCalled();
     await send({ template: "operator_alert", to: "owner@example.test", subject: "Missed call", variables: { message: "Call back +14165550100." }, brand: { kind: "business", businessId }, replyTo: null });
@@ -474,7 +474,7 @@ describe("worker handlers", () => {
     const businessId = randomUUID();
     vi.mocked(brandForEmail).mockResolvedValue({ kind: "partner", partnerId: "partner-1", name: "Bright Desk", logoUrl: null, faviconUrl: null, color: null, origin: "https://bright.example.test", links: { website: null, terms: null, privacy: null, support: null }, email: { fromName: "Bright Desk", fromAddress: "no-reply@bright.example.test", replyTo: "help@bright.example.test" } });
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     // The payload queueBusinessAllowanceAlertsInTransaction queues when a call takes the business to 80% of its minutes.
     const variables = { locale: "en", firstName: "Mia", businessName: "Cedar Clinic", kind: "minutes", threshold: "80", used: "8", included: "10", overage: "on", capped: "", month: "October", url: "https://app.example.test/settings/usage" };
     const send = () => handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload: { template: "business_allowance_alert", to: "mia@cedar.example.test", variables, brand: { kind: "business", businessId }, replyTo: null }, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: undefined as never }, email });
@@ -501,14 +501,14 @@ describe("worker handlers", () => {
     const partnerId = randomUUID();
     vi.mocked(businessGetsHostEmails).mockResolvedValue(false);
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     // The payload queuePartnerPoolAlertsInTransaction queues inside the business whose call crossed 80% of the pool.
     const variables = { locale: "en", firstName: "Ana", partnerName: "Acme Reception", kind: "minutes", threshold: "80", used: "200", included: "250", overage: "on", cap: "$50.00", month: "October", url: `https://app.example.test/partner/${partnerId}/billing` };
     // The alert is for the partner's people, so it never asks whether the business that queued it is still there.
     vi.mocked(businessExists).mockClear();
     await expect(handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload: { template: "partner_pool_alert", to: "ana@acme.example.test", variables, brand: { kind: "host" }, replyTo: null }, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: savedBranding("Saved Desk") }, email })).resolves.toEqual({ status: "completed" });
     const sent = sendMail.mock.lastCall?.[0];
-    expect(sent).toMatchObject({ to: "ana@acme.example.test", from: "LobbyStack <no-reply@example.test>", replyTo: "support@example.test", subject: "Your businesses used 80% of this month's minutes" });
+    expect(sent).toMatchObject({ to: "ana@acme.example.test", from: "Digital Construct Call Center <no-reply@example.test>", replyTo: "support@example.test", subject: "Your businesses used 80% of this month's minutes" });
     expect(sent.text).toBe([
       "Hi Ana,",
       "",
@@ -518,7 +518,7 @@ describe("worker handlers", () => {
       "",
       `Raise your cap or pick a bigger tier on the Billing page: https://app.example.test/partner/${partnerId}/billing`,
       "",
-      "LobbyStack",
+      "Saved Desk",
     ].join("\n"));
     expect(businessExists).not.toHaveBeenCalled();
     vi.mocked(businessGetsHostEmails).mockResolvedValue(true);
@@ -530,17 +530,17 @@ describe("worker handlers", () => {
     const partnerId = randomUUID();
     vi.mocked(businessGetsHostEmails).mockResolvedValue(false);
     const sendMail = vi.fn().mockResolvedValue({ messageId: "provider-id" });
-    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail } as never);
+    const email = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail } as never);
     // The payload queueBusinessAllowanceAlertsInTransaction queues for the partner when a call takes Cedar to all its minutes.
     const variables = { locale: "en", firstName: "Ana", businessName: "Cedar Clinic", kind: "minutes", threshold: "100", used: "10", included: "10", overage: "on", capped: "yes", month: "October", url: `https://app.example.test/partner/${partnerId}/businesses` };
     const send = () => handleJob({ jobId: randomUUID(), businessId, type: "email.send", queue: "default", payload: { template: "partner_business_allowance_alert", to: "ana@acme.example.test", variables, brand: { kind: "host" }, replyTo: null }, trace: {}, idempotencyKey: randomUUID(), scheduled: false }, { domain: { db: savedBranding("Saved Desk") }, email });
     await expect(send()).resolves.toEqual({ status: "completed" });
     expect(sendMail.mock.lastCall?.[0]).toMatchObject({
       to: "ana@acme.example.test",
-      from: "LobbyStack <no-reply@example.test>",
+      from: "Digital Construct Call Center <no-reply@example.test>",
       replyTo: "support@example.test",
       subject: "Cedar Clinic used all of its package's minutes",
-      text: ["Hi Ana,", "", "Cedar Clinic used all 10 minutes in its package for October.", "", "Its agent keeps answering calls until its overage reaches the monthly cap you set, and you bill the business for each extra minute.", "", `Change its overage on the Businesses page: https://app.example.test/partner/${partnerId}/businesses`, "", "LobbyStack"].join("\n"),
+      text: ["Hi Ana,", "", "Cedar Clinic used all 10 minutes in its package for October.", "", "Its agent keeps answering calls until its overage reaches the monthly cap you set, and you bill the business for each extra minute.", "", `Change its overage on the Businesses page: https://app.example.test/partner/${partnerId}/businesses`, "", "Saved Desk"].join("\n"),
     });
 
     // The alert is about the business, so once the business is deleted there's nothing left to tell its partner.
@@ -579,7 +579,7 @@ describe("worker handlers", () => {
 
     expect(purchasePhoneNumber).toHaveBeenCalledWith({
       e164: "+14165550199",
-      friendlyName: `LobbyStack ${businessId}`,
+      friendlyName: `Digital Construct ${businessId}`,
       smsUrl: "https://app.example.test/api/webhooks/twilio/sms",
       statusCallbackUrl: "https://app.example.test/api/webhooks/twilio/status",
     });
@@ -834,7 +834,7 @@ describe("worker handlers", () => {
 
   it("waits for a deleted business's number to be released before it deletes the registration, and fails after a day", async () => {
     const domain = { db: undefined as never };
-    const { RegistrationDiscardError } = await import("@lobbystack/providers/telephony/numberRegistration");
+    const { RegistrationDiscardError } = await import("@callcenter/providers/telephony/numberRegistration");
     const discard = vi.fn(async () => { throw new RegistrationDiscardError(1); });
     const telephony = { forNumber: vi.fn(() => ({ registrar: { discard } })) } as never;
     const job: JobEnvelope = { jobId: randomUUID(), type: "numberRegistration.discard", queue: "maintenance", businessId: null, payload: { carrier: "twilio", registrationId: "BU1", documentIds: [] }, trace: {}, idempotencyKey: `number-registration:${randomUUID()}:discard-deleted`, scheduled: false };

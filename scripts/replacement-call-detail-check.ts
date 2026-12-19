@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { businesses, businessMemberships, calls, createDatabaseClient, storageObjects, users, withBusinessTransaction } from "@lobbystack/db";
-import { completeCall, getCallDetail, listCalls, persistCallRecording, startCall, upsertTranscript } from "@lobbystack/domain";
+import { businesses, businessMemberships, calls, createDatabaseClient, storageObjects, users, withBusinessTransaction } from "@callcenter/db";
+import { completeCall, getCallDetail, listCalls, persistCallRecording, startCall, upsertTranscript } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -22,9 +22,9 @@ function testStorage() {
 }
 
 async function main(): Promise<void> {
-  const auth = createDatabaseClient("lobbystack_auth");
-  const worker = createDatabaseClient("lobbystack_worker");
-  const app = createDatabaseClient("lobbystack_app");
+  const auth = createDatabaseClient("callcenter_auth");
+  const worker = createDatabaseClient("callcenter_worker");
+  const app = createDatabaseClient("callcenter_app");
   const userId = randomUUID();
   const businessId = randomUUID();
   const foreignBusinessId = randomUUID();

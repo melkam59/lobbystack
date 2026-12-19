@@ -1,6 +1,6 @@
 import { isFreshPendingRecord } from "./pending-analytics";
 
-const storageKey = "lobbystack.pending-partner-signup";
+const storageKey = "callcenter.pending-partner-signup";
 
 /** What web.partner.signup_succeeded reports, kept until the new partner's consent is known. */
 export type PendingPartnerSignup = {

@@ -1,4 +1,4 @@
-import { LIVE_MODEL, normalizeAgentVoice, type BusinessContextSnapshot, type AgentVoice } from "@lobbystack/shared";
+import { LIVE_MODEL, normalizeAgentVoice, type BusinessContextSnapshot, type AgentVoice } from "@callcenter/shared";
 import type { BuiltInVoice, MediaSessionConfig } from "openai/resources/live/live";
 import type { SessionAcceptParams } from "openai/resources/live/sessions";
 

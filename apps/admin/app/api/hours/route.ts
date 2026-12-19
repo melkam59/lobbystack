@@ -2,9 +2,9 @@ import { and, asc, eq, gt, isNull } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { NextResponse } from "next/server";
 
-import { agents, businesses, businessHours, closures, defaultAgentOf, inOrder, type DatabaseTransaction } from "@lobbystack/db";
-import { replaceBusinessHoursInTransaction } from "@lobbystack/domain";
-import { normalizeBookingMode } from "@lobbystack/shared";
+import { agents, businesses, businessHours, closures, defaultAgentOf, inOrder, type DatabaseTransaction } from "@callcenter/db";
+import { replaceBusinessHoursInTransaction } from "@callcenter/domain";
+import { normalizeBookingMode } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

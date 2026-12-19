@@ -11,7 +11,7 @@ import frCommon from "../../public/locales/fr/common.json";
 import enKnowledge from "../../public/locales/en/knowledge.json";
 import frKnowledge from "../../public/locales/fr/knowledge.json";
 import fr from "../../public/locales/fr/dashboard.json";
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 import { ALL_CAPABILITIES, BusinessCapabilitiesProvider } from "./business-capabilities-provider";
 import { LiveOverviewSurface } from "./live-overview-surface";
 import { SETUP_SKELETON_STEPS } from "@/lib/setup-guide";

@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
   resolveBusinessByInstagramAccount: vi.fn(),
 }));
 
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   receiveInstagramMessage: mocks.receiveInstagramMessage,
   resolveBusinessByInstagramAccount: mocks.resolveBusinessByInstagramAccount,
 }));

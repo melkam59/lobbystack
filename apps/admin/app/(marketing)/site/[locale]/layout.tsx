@@ -25,8 +25,8 @@ const skipLabels: Record<Locale, string> = {
 };
 
 // No metadataBase: every URL the pages give is absolute already, and resolving
-// through it would turn the home page's canonical https://lobbystack.com/ into
-// https://lobbystack.com.
+// through it would turn the home page's canonical https://callcenter.srv1912542.hstgr.cloud/ into
+// https://callcenter.srv1912542.hstgr.cloud.
 export const metadata: Metadata = {
   icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
   verification: {
@@ -49,7 +49,7 @@ export default async function MarketingLayout({
     <html lang={meta.tag} dir={meta.dir}>
       <head>
         <link rel="sitemap" href="/sitemap-index.xml" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="LobbyStack RSS feed" />
+        <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Digital Construct Call Center RSS feed" />
         <link rel="nlweb" href="/.well-known/api-catalog" />
       </head>
       <body className="antialiased">
@@ -60,7 +60,7 @@ export default async function MarketingLayout({
         {children}
         <CookieConsentBanner locale={locale} />
         <SiteBehaviors />
-        {/* LobbyStack's own chat, on the production site only. */}
+        {/* Digital Construct Call Center's own chat, on the production site only. */}
         {isIndexableMarketingSite() ? <ChatWidget /> : null}
         <script src="/webmcp.js" defer />
       </body>

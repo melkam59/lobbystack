@@ -2,11 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ insert: vi.fn(), conflict: vi.fn(), update: vi.fn(), businessUpdate: vi.fn(), enqueue: vi.fn(), business: {} as Record<string, unknown>, profile: undefined as Record<string, unknown> | undefined }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/db", async (original) => ({ ...await original<typeof import("@lobbystack/db")>(), enqueueOutbox: fixture.enqueue }));
+vi.mock("@callcenter/db", async (original) => ({ ...await original<typeof import("@callcenter/db")>(), enqueueOutbox: fixture.enqueue }));
 const domain = vi.hoisted(() => ({ requireActiveAgentInTransaction: vi.fn(), staffFirstBlockInTransaction: vi.fn() }));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), ...domain }));
-import { agents, businesses } from "@lobbystack/db";
-import { defaultGreeting, runtimeLocales } from "@lobbystack/shared";
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), ...domain }));
+import { agents, businesses } from "@callcenter/db";
+import { defaultGreeting, runtimeLocales } from "@callcenter/shared";
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET, PATCH } from "./route";
 const patch = (body: unknown) => PATCH(new Request("http://localhost:3000/api/agent", { method: "PATCH", body: JSON.stringify(body) }));

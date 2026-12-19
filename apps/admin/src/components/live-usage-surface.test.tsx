@@ -49,7 +49,7 @@ describe("a partner's business, which has no billing", () => {
     expect(client.getQueryData(["billing", "business"])).toBeUndefined();
   }
 
-  it("shows its minutes and chats this month with no limit while it's billed outside LobbyStack, without the host's plans", () => {
+  it("shows its minutes and chats this month with no limit while it's billed outside Digital Construct Call Center, without the host's plans", () => {
     setupPartner({ periodKey: "2026-10", resetsAt: "2026-11-01T00:00:00.000Z", voiceSeconds: { used: 750, included: null, blocked: false }, chats: { used: 34, included: null, blocked: false } });
     expect(screen.getByText("billing.usage.allowanceTitle")).toBeTruthy();
     expect(screen.getByText("billing.usage.voiceTitle")).toBeTruthy();
@@ -116,7 +116,7 @@ describe("usage loading states", () => {
     expect(skeletons()).toBe(0);
   });
 
-  it("shows two meter placeholders under the allowance title for a business billed outside LobbyStack", () => {
+  it("shows two meter placeholders under the allowance title for a business billed outside Digital Construct Call Center", () => {
     renderPending(["activity"]);
     expect(screen.queryByRole("heading", { name: "billing.usage.allowanceTitle" })).toBeNull();
     expect(screen.getByText("billing.usage.allowanceTitle").className).toContain("invisible");

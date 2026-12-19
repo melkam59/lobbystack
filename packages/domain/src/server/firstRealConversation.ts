@@ -1,8 +1,8 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { calls, contacts, conversations, firstRealConversations, messages, transcripts, type DatabaseTransaction } from "@lobbystack/db";
-import { isNonBillableCallDisposition, WIDGET_VOICE_ID } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@lobbystack/telemetry";
+import { calls, contacts, conversations, firstRealConversations, messages, transcripts, type DatabaseTransaction } from "@callcenter/db";
+import { isNonBillableCallDisposition, WIDGET_VOICE_ID } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@callcenter/telemetry";
 
 import { recordProductEventInTransaction } from "./productEvents";
 

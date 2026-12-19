@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), set: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/stripe-connect", () => ({ withStripeConnect: (context: object) => ({ ...context, stripeConnect: "stripe" }) }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, setPartnerBusinessBilling: fixture.set }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, setPartnerBusinessBilling: fixture.set }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { PUT } from "./route";
@@ -21,7 +21,7 @@ beforeEach(() => {
   fixture.set.mockResolvedValue({ kind: "package", packageId, packageName: "Front desk", status: "awaiting_payment" });
 });
 
-it("sells a business a package, or bills it outside LobbyStack, through the partner operation", async () => {
+it("sells a business a package, or bills it outside Digital Construct Call Center, through the partner operation", async () => {
   const response = await put({ businessId, packageId });
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ billing: { kind: "package", packageId, packageName: "Front desk", status: "awaiting_payment" } });

@@ -2,8 +2,8 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 
-const SEEN_EVENT = "lobbystack:appointments-seen";
-const storageKey = (businessId: string) => `lobbystack:appointments-seen:${businessId}`;
+const SEEN_EVENT = "callcenter:appointments-seen";
+const storageKey = (businessId: string) => `callcenter:appointments-seen:${businessId}`;
 
 /** When the owner last looked at the appointments page, in milliseconds, or null if they never have. */
 export function readAppointmentsSeenAt(businessId: string): number | null {

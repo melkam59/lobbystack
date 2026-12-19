@@ -57,8 +57,8 @@ const forcedExportRedactionKeys = new Set([
   "http.request.body",
   "http.target",
   "http.url",
-  "lobbystack.prompt",
-  "lobbystack.transcript",
+  "callcenter.prompt",
+  "callcenter.transcript",
   "messaging.message.body",
   "url.full",
   "url.path",
@@ -158,8 +158,8 @@ export async function initializeTelemetry(
   }
 
   const resource = resourceFromAttributes({
-    "service.namespace": "lobbystack",
-    "service.name": options.serviceName ?? process.env.OTEL_SERVICE_NAME ?? "lobbystack-service",
+    "service.namespace": "callcenter",
+    "service.name": options.serviceName ?? process.env.OTEL_SERVICE_NAME ?? "callcenter-service",
     "service.version": telemetryRelease(),
     "deployment.environment": process.env.NODE_ENV ?? "development",
   });
@@ -195,7 +195,7 @@ export async function initializeTelemetry(
     await sdk.start();
     const delay = monitorEventLoopDelay({ resolution: 20 });
     delay.enable();
-    const meter = getMeter("lobbystack-runtime");
+    const meter = getMeter("callcenter-runtime");
     const heap = meter.createObservableGauge("process.memory.heap_used_bytes", { unit: "By" });
     const rss = meter.createObservableGauge("process.memory.rss_bytes", { unit: "By" });
     const external = meter.createObservableGauge("process.memory.external_bytes", { unit: "By" });
@@ -223,7 +223,7 @@ export async function initializeTelemetry(
 // Console warnings and errors also go out as OTel logs, tied to the active
 // trace. The redacting processor scrubs them like any other log.
 function forwardConsoleToLogs(): () => void {
-  const logger = getLogger("lobbystack.console");
+  const logger = getLogger("callcenter.console");
   const originals = { warn: console.warn, error: console.error };
   const severities = { warn: SeverityNumber.WARN, error: SeverityNumber.ERROR };
   for (const level of ["warn", "error"] as const) {
@@ -264,15 +264,15 @@ export async function forceFlushTelemetryLogs(): Promise<void> {
   await Promise.all(activeLogRecordProcessors.map((processor) => processor.forceFlush()));
 }
 
-export function getTracer(name = "lobbystack"): ReturnType<typeof trace.getTracer> {
+export function getTracer(name = "callcenter"): ReturnType<typeof trace.getTracer> {
   return trace.getTracer(name);
 }
 
-export function getMeter(name = "lobbystack"): ReturnType<typeof metrics.getMeter> {
+export function getMeter(name = "callcenter"): ReturnType<typeof metrics.getMeter> {
   return metrics.getMeter(name);
 }
 
-export function getLogger(name = "lobbystack"): Logger {
+export function getLogger(name = "callcenter"): Logger {
   return logs.getLogger(name);
 }
 

@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq, sql } from "drizzle-orm";
-import { createDatabaseClient, users } from "@lobbystack/db";
+import { createDatabaseClient, users } from "@callcenter/db";
 import { completeSignupEmailVerification, isolateAuthRateLimit } from "./fixtures/email-verification";
 
 test("signup and login preserve a demo claim return destination", async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(120_000);
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("Disposable E2E database required.");
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   const email = `return-to-${randomUUID()}@example.invalid`;
   const password = "Return-To-Certification-123!";
   const context = await browser.newContext({ locale: "en" });

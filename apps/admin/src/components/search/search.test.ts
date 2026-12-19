@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accessCapabilities, capabilityNames, type Capability } from "@lobbystack/domain";
+import { accessCapabilities, capabilityNames, type Capability } from "@callcenter/domain";
 
 import englishNav from "../../../public/locales/en/nav.json";
 import frenchNav from "../../../public/locales/fr/nav.json";

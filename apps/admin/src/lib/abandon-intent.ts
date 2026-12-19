@@ -5,7 +5,7 @@
  * the upgrade prompt.
  */
 
-export const ABANDON_INTENT_STORAGE_KEY = "lobbystack.activation.abandonPrompted";
+export const ABANDON_INTENT_STORAGE_KEY = "callcenter.activation.abandonPrompted";
 
 /** A month between asks. Anyone still stuck will be back before then. */
 export const ABANDON_INTENT_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1_000;

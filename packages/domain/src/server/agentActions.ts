@@ -1,9 +1,9 @@
 import { and, asc, eq, gt, gte, isNull, lt, ne } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { agentOrDefaultOf, agents, appointments, calls, contacts, conversationSessions, inOrder, services, staffServiceAssignments, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { normalizeAppointmentChangePolicy } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { agentOrDefaultOf, agents, appointments, calls, contacts, conversationSessions, inOrder, services, staffServiceAssignments, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { normalizeAppointmentChangePolicy } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { BookingUnavailableError, type UnavailableReason } from "../availability";
 import { createAppointmentChangeVerification, verifyAppointmentChangeOtp, verifyAppointmentChangePasscode } from "./appointmentChanges";

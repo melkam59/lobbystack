@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { eq } from "drizzle-orm";
 
-import { accounts, createDatabaseClient, users } from "@lobbystack/db";
+import { accounts, createDatabaseClient, users } from "@callcenter/db";
 
 import { hashReplacementPassword, replacementPasswordPrefix } from "../apps/admin/src/lib/password";
 
@@ -19,7 +19,7 @@ function cookieFromResponse(response: Response): string {
 
 async function main(): Promise<void> {
   const adminBaseUrl = process.env.ADMIN_BASE_URL ?? "http://127.0.0.1:13000";
-  const auth = createDatabaseClient("lobbystack_auth");
+  const auth = createDatabaseClient("callcenter_auth");
   const userId = randomUUID();
   const email = `${userId}@auth-check.invalid`;
   const password = `Legacy-Pass-${randomUUID()}!`;
@@ -39,7 +39,7 @@ async function main(): Promise<void> {
 
     await new Promise((resolve) => setTimeout(resolve, 300));
     const stored = (await auth.db.select({ accountPassword: accounts.password }).from(accounts).where(eq(accounts.userId, userId)).limit(1))[0];
-    assert(stored?.accountPassword?.startsWith("lobbystack-scrypt-v1:"), "Legacy password was not rehashed after sign-in.");
+    assert(stored?.accountPassword?.startsWith("callcenter-scrypt-v1:"), "Legacy password was not rehashed after sign-in.");
 
     const session = await fetch(`${adminBaseUrl}/api/auth/get-session`, { headers: { cookie } });
     const sessionBody = await session.json() as { user?: { id?: string } } | null;

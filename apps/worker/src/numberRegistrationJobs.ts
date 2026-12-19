@@ -1,6 +1,6 @@
-import { applyNumberRegistrationState, approvedNumberRegistration, dueNumberRegistrations, enqueueNumberRegistrationSync, failStaleNumberRegistrationSubmissions, numberRegistrationToSync, reserveRegisteredNumberClaim, type DomainContext } from "@lobbystack/domain";
-import { isRegistrationDiscardError, isRegistrationMissingError, type CarrierRegistration } from "@lobbystack/providers/telephony/numberRegistration";
-import type { Telephony } from "@lobbystack/providers/telephony/registry";
+import { applyNumberRegistrationState, approvedNumberRegistration, dueNumberRegistrations, enqueueNumberRegistrationSync, failStaleNumberRegistrationSubmissions, numberRegistrationToSync, reserveRegisteredNumberClaim, type DomainContext } from "@callcenter/domain";
+import { isRegistrationDiscardError, isRegistrationMissingError, type CarrierRegistration } from "@callcenter/providers/telephony/numberRegistration";
+import type { Telephony } from "@callcenter/providers/telephony/registry";
 
 // A business's own registration with a carrier (docs/specs/international-numbers.md):
 // read its review, and once the carrier approves, pick a number in the area

@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 
-import { businesses, calls, contacts, transcripts, type DatabaseTransaction } from "@lobbystack/db";
-import type { CallSummaryEmailDetails, CallSummaryOutcome } from "@lobbystack/shared";
+import { businesses, calls, contacts, transcripts, type DatabaseTransaction } from "@callcenter/db";
+import type { CallSummaryEmailDetails, CallSummaryOutcome } from "@callcenter/shared";
 
 import { appBaseUrl } from "./appBaseUrl";
 import type { CallOutcome } from "./callOutcome";

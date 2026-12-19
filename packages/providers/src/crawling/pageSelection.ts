@@ -1,4 +1,4 @@
-import { primaryLanguage, websitePageKind, websitePageKindOrder, websitePathLanguage, withoutTrailingSlashes } from "@lobbystack/shared";
+import { primaryLanguage, websitePageKind, websitePageKindOrder, websitePathLanguage, withoutTrailingSlashes } from "@callcenter/shared";
 
 /** A page a crawl could read, with the language its sitemap or `<html lang>` gives it, and its sitemap `<lastmod>`. */
 export type CandidatePage = { url: string; language?: string | null | undefined; lastModified?: string | null | undefined };

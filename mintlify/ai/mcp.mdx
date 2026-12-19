@@ -1,11 +1,11 @@
 ---
 title: "Run your agent from an AI assistant"
-description: "Connect Claude, ChatGPT and other MCP clients to LobbyStack to read calls, book appointments and update what your agent knows."
+description: "Connect Claude, ChatGPT and other MCP clients to Digital Construct Call Center to read calls, book appointments and update what your agent knows."
 sidebarTitle: "MCP server"
 contentType: "Reference"
 ---
 
-LobbyStack runs a Model Context Protocol (MCP) server. Connect an AI assistant to it and ask in plain language: "Who called yesterday and didn't book?", "Book Dana Whitfield for a cleaning on Tuesday morning", or "Close on Saturdays from now on."
+Digital Construct Call Center runs a Model Context Protocol (MCP) server. Connect an AI assistant to it and ask in plain language: "Who called yesterday and didn't book?", "Book Dana Whitfield for a cleaning on Tuesday morning", or "Close on Saturdays from now on."
 
 The assistant works through the same rules as the [REST API](/api/overview). It sees one business, it can do only what its API key allows, and every change it makes lands in the business's audit log.
 
@@ -15,25 +15,25 @@ White label partners can connect an assistant to their partner instead of one bu
 
 | Setting | Value |
 | --- | --- |
-| Server URL | `https://app.lobbystack.com/api/mcp` |
+| Server URL | `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp` |
 | Transport | Streamable HTTP |
-| Authentication | Sign in with LobbyStack (OAuth), or `Authorization: Bearer <API key>` |
-| Registry name | `io.github.lobbystack/lobbystack` in the [official MCP Registry](https://registry.modelcontextprotocol.io) |
+| Authentication | Sign in with Digital Construct Call Center (OAuth), or `Authorization: Bearer <API key>` |
+| Registry name | `io.github.callcenter/callcenter` in the [official MCP Registry](https://registry.modelcontextprotocol.io) |
 
-Self-hosted deployments serve the same path on their own domain, for example `https://lobbystack.example.com/api/mcp`.
+Self-hosted deployments serve the same path on their own domain, for example `https://callcenter.example.com/api/mcp`.
 
 Assistants connect one of two ways:
 
-- **Sign in with LobbyStack.** Add the server URL to the assistant. It opens a LobbyStack page where you sign in, pick the business, and choose what the assistant can do. Use this for Claude, ChatGPT, Claude Code, Codex, Cursor and VS Code.
+- **Sign in with Digital Construct Call Center.** Add the server URL to the assistant. It opens a Digital Construct Call Center page where you sign in, pick the business, and choose what the assistant can do. Use this for Claude, ChatGPT, Claude Code, Codex, Cursor and VS Code.
 - **API key.** Create a key in **Settings** > **API keys** and put it in the assistant's configuration. Use this for scripts, CI, and clients that can't sign in with OAuth but let you set request headers. See [Authentication](/api/authentication).
 
 Follow the guide for [Claude](/ai/connect-claude), [ChatGPT](/ai/connect-chatgpt) or [another MCP client](/ai/connect-other-clients).
 
-## Sign in with LobbyStack
+## Sign in with Digital Construct Call Center
 
-LobbyStack runs an OAuth 2.1 authorization server for MCP clients, as the [MCP authorization spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) describes. Your assistant finds it on its own from the server URL.
+Digital Construct Call Center runs an OAuth 2.1 authorization server for MCP clients, as the [MCP authorization spec](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) describes. Your assistant finds it on its own from the server URL.
 
-When you connect, LobbyStack asks you to:
+When you connect, Digital Construct Call Center asks you to:
 
 1. Sign in, if you aren't signed in already.
 2. Pick the business. You see only businesses where you're an owner or admin. If you're on a white label partner's team, you can pick the partner under **Your agencies** instead.
@@ -47,11 +47,11 @@ Owners and admins see every connected assistant for the business under **MCP con
   | Item | Value |
   | --- | --- |
   | Protected resource metadata | `/.well-known/oauth-protected-resource/api/mcp` |
-  | Authorization server issuer | `https://app.lobbystack.com/api/auth` |
+  | Authorization server issuer | `https://app.callcenter.srv1912542.hstgr.cloud/api/auth` |
   | Authorization server metadata | `/.well-known/oauth-authorization-server/api/auth` |
   | Client registration | Client ID Metadata Documents (HTTPS `client_id`) or dynamic client registration at `/api/auth/oauth2/register` |
   | Grants | `authorization_code` with PKCE (`S256`, required), `refresh_token` |
-  | Resource indicator | Send `resource=https://app.lobbystack.com/api/mcp`. Tokens for other resources are rejected. |
+  | Resource indicator | Send `resource=https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`. Tokens for other resources are rejected. |
   | Scopes | The tool scopes in the table below, plus `offline_access` for refresh tokens |
   | Revocation | `/api/auth/oauth2/revoke` (RFC 7009) |
 
@@ -164,10 +164,10 @@ Each tool call counts against a limit of 120 requests per minute. An API key sha
 
 ## Audit log
 
-LobbyStack records each change made through the MCP server in the business's audit log with the actor `mcp` and the API key's ID, or for OAuth, the connection's ID and the person who approved it. It never logs keys or tokens. To cut off an assistant, disconnect it under **MCP connections** in **Settings** > **API keys**, or revoke its key on the same page.
+Digital Construct Call Center records each change made through the MCP server in the business's audit log with the actor `mcp` and the API key's ID, or for OAuth, the connection's ID and the person who approved it. It never logs keys or tokens. To cut off an assistant, disconnect it under **MCP connections** in **Settings** > **API keys**, or revoke its key on the same page.
 
 ## Guide for AI agents
 
-The [LobbyStack skill](/ai/lobbystack-skill) explains the tools, common workflows and error handling in a form you can give to an agent as instructions.
+The [Digital Construct Call Center skill](/ai/callcenter-skill) explains the tools, common workflows and error handling in a form you can give to an agent as instructions.
 
 To set up a receptionist from scratch, paste a [setup prompt](/ai/setup-prompts) into your assistant.

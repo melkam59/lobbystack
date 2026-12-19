@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createSchemaReadiness, databaseHealthCheck, type SchemaReadiness, type SchemaStatus } from "@lobbystack/db";
+import { createSchemaReadiness, databaseHealthCheck, type SchemaReadiness, type SchemaStatus } from "@callcenter/db";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { readyRedis } from "@/lib/redis";
 import { getStorageProvider } from "@/lib/storage";
@@ -29,12 +29,12 @@ export async function GET() {
     const ok = database.ok && schema.state === "current" && storage && redis;
     return NextResponse.json({
       ok,
-      service: "lobbystack-admin",
+      service: "callcenter-admin",
       checks: { database: database.ok ? "ok" : "failed", schema: schemaCheck(schema), storage: storage ? "ok" : "failed", redis: redis ? "ok" : "failed" },
       ...(schema.state === "behind" && schema.missingMigrations !== null ? { missingMigrations: schema.missingMigrations } : {}),
     }, { status: ok ? 200 : 503 });
   } catch {
-    return NextResponse.json({ ok: false, service: "lobbystack-admin", checks: { database: "failed", schema: "failed", storage: "failed", redis: "failed" } }, { status: 503 });
+    return NextResponse.json({ ok: false, service: "callcenter-admin", checks: { database: "failed", schema: "failed", storage: "failed", redis: "failed" } }, { status: 503 });
   }
 }
 

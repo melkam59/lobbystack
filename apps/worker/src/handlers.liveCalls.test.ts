@@ -2,11 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope, JobType } from "@lobbystack/contracts";
-import { LIVE_RECORDING_ATTEMPTS, TRANSFERRED_CALL_MAX_MS, listBusinessesWithOpenLiveCalls, listOpenLiveCalls, liveCallHasRecording, loadTransferredCall, persistCallRecording, retryLiveCallRecording, type OpenLiveCall } from "@lobbystack/domain";
+import type { JobEnvelope, JobType } from "@callcenter/contracts";
+import { LIVE_RECORDING_ATTEMPTS, TRANSFERRED_CALL_MAX_MS, listBusinessesWithOpenLiveCalls, listOpenLiveCalls, liveCallHasRecording, loadTransferredCall, persistCallRecording, retryLiveCallRecording, type OpenLiveCall } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/domain")>()),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/domain")>()),
   listBusinessesWithOpenLiveCalls: vi.fn(),
   listOpenLiveCalls: vi.fn(),
   liveCallHasRecording: vi.fn(async () => false),

@@ -48,7 +48,7 @@ const pageCopy = {
       },
       {
         title: "Open-source stack",
-        body: "How LobbyStack packages calls, booking, transcripts, dashboards, billing, and self-hosting in one receptionist stack.",
+        body: "How Digital Construct packages calls, booking, transcripts, dashboards, billing, and self-hosting in one receptionist stack.",
         href: "/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -101,7 +101,7 @@ const pageCopy = {
       },
       {
         title: "Pile open source",
-        body: "Comment LobbyStack regroupe appels, réservation, transcriptions, tableaux de bord, facturation et auto-hébergement.",
+        body: "Comment Digital Construct regroupe appels, réservation, transcriptions, tableaux de bord, facturation et auto-hébergement.",
         href: "/fr/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -154,7 +154,7 @@ const pageCopy = {
       },
       {
         title: "Stack de código abierto",
-        body: "Cómo LobbyStack reúne llamadas, reservas, transcripciones, paneles, facturación y autoalojamiento en un solo stack de recepción.",
+        body: "Cómo Digital Construct reúne llamadas, reservas, transcripciones, paneles, facturación y autoalojamiento en un solo stack de recepción.",
         href: "/es/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -207,7 +207,7 @@ const pageCopy = {
       },
       {
         title: "Rešenje otvorenog koda",
-        body: "Kako LobbyStack objedinjuje pozive, zakazivanje, transkripte, kontrolne table, naplatu i samostalno hostovanje u jednom sistemu.",
+        body: "Kako Digital Construct objedinjuje pozive, zakazivanje, transkripte, kontrolne table, naplatu i samostalno hostovanje u jednom sistemu.",
         href: "/sr/blog/open-source-ai-receptionist-stack/",
       },
       {
@@ -357,7 +357,7 @@ export async function BlogIndexPage({ locale }: { locale: Locale }) {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <span className="font-heading text-4xl text-muted-foreground/30">LobbyStack</span>
+                        <span className="font-heading text-4xl text-muted-foreground/30">Digital Construct</span>
                       </div>
                     )}
                   </div>

@@ -2,14 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ withBusinessTransaction: vi.fn() }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
 }));
 
-import { calls, storageObjects } from "@lobbystack/db";
+import { calls, storageObjects } from "@callcenter/db";
 
-import { KNOWLEDGE_UPLOAD_MAX_BYTES } from "@lobbystack/shared";
+import { KNOWLEDGE_UPLOAD_MAX_BYTES } from "@callcenter/shared";
 
 import { deleteCallRecordingForRetention, deleteExpiredObjectsForBusiness, persistCallRecording, planUpload } from "./storage";
 

@@ -24,7 +24,7 @@ function renderWith(respond: (url: string, init?: RequestInit) => Response) {
   return fetchMock;
 }
 
-it("tells a business its partner bills outside LobbyStack to ask the partner", async () => {
+it("tells a business its partner bills outside Digital Construct Call Center to ask the partner", async () => {
   renderWith(() => Response.json({ billing: "outside" }));
   expect(await screen.findByText("subscription.outside")).toBeTruthy();
   expect(screen.queryByRole("button")).toBeNull();

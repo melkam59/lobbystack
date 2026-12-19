@@ -1,6 +1,6 @@
-import type { DatabaseTransaction } from "@lobbystack/db";
-import { normalizeTwilioMessageStatus } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import type { DatabaseTransaction } from "@callcenter/db";
+import { normalizeTwilioMessageStatus } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { recordProductEventInTransaction } from "./productEvents";
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { listCalls } from "@lobbystack/domain";
+import { listCalls } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

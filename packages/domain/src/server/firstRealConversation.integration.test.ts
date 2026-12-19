@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, businessMemberships, conversations, contacts, createDatabaseClient, firstRealConversations, numberTrials, productEvents, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "@lobbystack/shared";
+import { businesses, businessMemberships, conversations, contacts, createDatabaseClient, firstRealConversations, numberTrials, productEvents, users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID } from "@callcenter/shared";
 
 import { appendMessage, getOrCreateWidgetConversation } from "./conversations";
 import { receiveInstagramMessage, saveInstagramReply } from "./instagram";
@@ -13,14 +13,14 @@ import { completeCall } from "./voice";
 import { readFirstRealConversationAt } from "./firstRealConversation";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("First real conversation tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -36,7 +36,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 async function asWorker<T>(tx: DatabaseTransaction, run: (db: Database) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run(tx as unknown as Database);
   } finally {
@@ -168,7 +168,7 @@ describe.skipIf(!testUrl)("first real conversation against PostgreSQL under prod
     await rollbackTest(async (tx) => {
       const { businessId, ownerId } = await seedBusiness(tx);
       const conversationId = await widgetChat(tx, businessId, { reply: false });
-      await tx.execute(sql`set local session authorization lobbystack_app`);
+      await tx.execute(sql`set local session authorization callcenter_app`);
       await appendMessage({ db: tx as unknown as Database }, { businessId, conversationId, body: "Yes, until nine.", direction: "outbound", channel: "web_chat", userId: ownerId });
       await tx.execute(sql`reset session authorization`);
       expect((await events(tx, businessId))[0]?.properties).toMatchObject({ channel: "web_chat", conversationId });
@@ -235,7 +235,7 @@ describe.skipIf(!testUrl)("first real conversation against PostgreSQL under prod
     it("ignores the landing page's demo call", async () => {
       await rollbackTest(async (tx) => {
         const { businessId } = await seedBusiness(tx);
-        await webCall(tx, businessId, "lobbystack-landing");
+        await webCall(tx, businessId, "callcenter-landing");
         await expectNothing(tx, businessId);
       });
     });
@@ -373,7 +373,7 @@ describe.skipIf(!testUrl)("the new-account Home's switch", () => {
 
   it("gives the app role no way to delete or change the row", async () => {
     await rollbackTest(async (tx) => {
-      const [{ del, upd }] = (await tx.execute<{ del: boolean; upd: boolean }>(sql`select has_table_privilege('lobbystack_app', 'public.first_real_conversations', 'DELETE') as del, has_table_privilege('lobbystack_app', 'public.first_real_conversations', 'UPDATE') as upd`)).rows as [{ del: boolean; upd: boolean }];
+      const [{ del, upd }] = (await tx.execute<{ del: boolean; upd: boolean }>(sql`select has_table_privilege('callcenter_app', 'public.first_real_conversations', 'DELETE') as del, has_table_privilege('callcenter_app', 'public.first_real_conversations', 'UPDATE') as upd`)).rows as [{ del: boolean; upd: boolean }];
       expect([del, upd]).toEqual([false, false]);
     });
   });

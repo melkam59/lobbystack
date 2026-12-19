@@ -66,7 +66,7 @@ AS $$
     OR (current_setting('app.actor_type', true) = 'operator' AND app.partner_role(target_partner_id) IS NOT NULL)
 $$;
 REVOKE ALL ON FUNCTION app.partner_pool_month(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_pool_month(uuid, text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_pool_month(uuid, text) TO callcenter_app, callcenter_worker;
 
 -- Takes the pool's lock for the month and answers as app.partner_pool_month
 -- does. Usage metering calls it after it takes the business's own lock, so
@@ -104,7 +104,7 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.lock_partner_pool(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.lock_partner_pool(uuid, text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.lock_partner_pool(uuid, text) TO callcenter_worker;
 
 -- The host sets the partner's pool, a null kind having no limit, or clears
 -- it with two nulls. Only the host's own tooling acts as the system actor,
@@ -143,4 +143,4 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.set_partner_host_pool(uuid, integer, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.set_partner_host_pool(uuid, integer, integer) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.set_partner_host_pool(uuid, integer, integer) TO callcenter_app;

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { Database } from "@lobbystack/db";
+import type { Database } from "@callcenter/db";
 
 const mocks = vi.hoisted(() => ({
   claimOutboxBatch: vi.fn(),
@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   counterAdds: [] as Array<{ name: string; attributes: Record<string, unknown> }>,
 }));
 
-vi.mock("@lobbystack/telemetry/node", () => ({
+vi.mock("@callcenter/telemetry/node", () => ({
   getMeter: () => ({
     createCounter: (name: string) => ({ add: (_value: number, attributes: Record<string, unknown>) => mocks.counterAdds.push({ name, attributes }) }),
     createHistogram: (name: string) => ({ record: (_value: number, attributes: Record<string, unknown>) => mocks.histogramRecords.push({ name, attributes }) }),
@@ -20,16 +20,16 @@ vi.mock("@lobbystack/telemetry/node", () => ({
   redactOtelExceptionText: (value: string) => value,
 }));
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/db")>()),
   claimOutboxBatch: mocks.claimOutboxBatch,
   markOutboxPublished: mocks.markOutboxPublished,
   markOutboxFailed: mocks.markOutboxFailed,
   prunePublishedOutbox: mocks.prunePublishedOutbox,
 }));
 
-vi.mock("@lobbystack/jobs", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/jobs")>()),
+vi.mock("@callcenter/jobs", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/jobs")>()),
   enqueueJob: mocks.enqueueJob,
 }));
 
@@ -76,8 +76,8 @@ describe("OutboxDispatcher", () => {
     const queues = new Map(["critical", "default", "bulk", "maintenance"].map((name) => [name, {} as never]));
     await new OutboxDispatcher({} as Database, queues).dispatchOnce();
     expect(mocks.markOutboxPublished).toHaveBeenCalledWith(expect.anything(), row);
-    expect(mocks.counterAdds.some((entry) => entry.name === "lobbystack.outbox.published")).toBe(false);
-    expect(mocks.histogramRecords).toContainEqual({ name: "lobbystack.outbox.publish_duration_ms", attributes: { topic: "notification.dispatch", outcome: "fenced" } });
+    expect(mocks.counterAdds.some((entry) => entry.name === "callcenter.outbox.published")).toBe(false);
+    expect(mocks.histogramRecords).toContainEqual({ name: "callcenter.outbox.publish_duration_ms", attributes: { topic: "notification.dispatch", outcome: "fenced" } });
   });
 
   it("retries polling after a transient database failure", async () => {

@@ -3,7 +3,7 @@ import { sql, type SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 
 const mocks = vi.hoisted(() => ({ transaction: vi.fn(), enqueue: vi.fn(), alert: vi.fn(), earlyText: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.transaction, enqueueOutbox: mocks.enqueue }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.transaction, enqueueOutbox: mocks.enqueue }));
 vi.mock("./notifications", () => ({ queueOperatorAlertInTransaction: mocks.alert }));
 vi.mock("./publicApi/webhooks", () => ({ emitWebhookEventInTransaction: vi.fn() }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: vi.fn() }));
@@ -88,22 +88,22 @@ describe("HELP and START replies", () => {
     return inserts.find((row) => row.providerStatus === "compliance_reply")?.body;
   };
 
-  it("names LobbyStack and the business when the deployment has no name of its own", async () => {
-    expect(await reply("HELP", [])).toBe("LobbyStack sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+  it("names Digital Construct Call Center and the business when the deployment has no name of its own", async () => {
+    expect(await reply("HELP", [])).toBe("Digital Construct sends appointment texts for Axum Barbershop. For help, contact Axum Barbershop. Reply STOP to opt out.");
   });
 
   it("names the deployment its first owner chose", async () => {
-    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Acme Desk sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Acme Desk sends appointment texts for Axum Barbershop. For help, contact Axum Barbershop. Reply STOP to opt out.");
   });
 
   it("prefers BRAND_APP_NAME without reading the database", async () => {
     vi.stubEnv("BRAND_APP_NAME", "Front Desk");
-    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Front Desk sends appointment texts for Axum Barbershop. For help, contact hello@lobbystack.com or visit https://lobbystack.com. Reply STOP to opt out.");
+    expect(await reply("HELP", [{ appName: "Acme Desk", logoVersion: null }])).toBe("Front Desk sends appointment texts for Axum Barbershop. For help, contact Axum Barbershop. Reply STOP to opt out.");
     expect(selects).toEqual([[{ appName: "Acme Desk", logoVersion: null }]]);
   });
 
   it("confirms the opt-in on START, naming the business", async () => {
-    expect(await reply("START", [])).toBe("LobbyStack: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
+    expect(await reply("START", [])).toBe("Digital Construct: You can get appointment texts from Axum Barbershop again. Msg frequency varies. Msg & data rates may apply. Reply HELP for help or STOP to opt out.");
   });
 });
 

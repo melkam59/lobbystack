@@ -4,7 +4,7 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 import { eq } from "drizzle-orm";
 import { Webhook } from "standardwebhooks";
 
-import { billingAccounts, businessNumberCharges, phoneNumbers } from "@lobbystack/db";
+import { billingAccounts, businessNumberCharges, phoneNumbers } from "@callcenter/db";
 
 import nav from "../../public/locales/en/nav.json" with { type: "json" };
 import settings from "../../public/locales/en/settings.json" with { type: "json" };

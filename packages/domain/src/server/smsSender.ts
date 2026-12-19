@@ -1,12 +1,12 @@
 import { and, desc, eq, ne, sql } from "drizzle-orm";
 
-import { billingAccounts, businesses, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { alertSmsFrom } from "@lobbystack/providers/telephony/config";
+import { billingAccounts, businesses, phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { alertSmsFrom } from "@callcenter/providers/telephony/config";
 
 import type { DomainContext } from "./context";
 
 /**
- * LobbyStack's own verified number, which texts for every cloud business. No
+ * Digital Construct Call Center's own verified number, which texts for every cloud business. No
  * business owns it, so inbound texts to it don't resolve to a business.
  */
 export function sharedSmsSender(): string | null {

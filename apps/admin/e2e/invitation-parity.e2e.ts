@@ -15,7 +15,7 @@ for (const state of states) for (const locale of ["en", "fr"] as const) for (con
     const invitation = { businessName: "Parity Dental", email: "invitee@example.invalid", expired: state === "expired", status: "pending" };
     const copy = (locale === "fr" ? fr : en).acceptInvite;
     try {
-      await context.addInitScript(({ locale, theme }) => { localStorage.setItem("lobbystack.locale", locale); localStorage.setItem("theme", theme); }, { locale, theme });
+      await context.addInitScript(({ locale, theme }) => { localStorage.setItem("callcenter.locale", locale); localStorage.setItem("theme", theme); }, { locale, theme });
       if (side === "reference") {
         await context.routeWebSocket("**/sync", socket => {
           const server = socket.connectToServer(); const queries = new Set<number>();

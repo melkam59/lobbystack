@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 
-import { apiContactCreateSchema } from "@lobbystack/shared";
+import { apiContactCreateSchema } from "@callcenter/shared";
 
 import { PhoneField, type PhoneFieldValue } from "@/components/phone-field";
 import { Button } from "@/components/ui/button";

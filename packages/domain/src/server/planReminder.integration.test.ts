@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, businessMemberships, businesses, createDatabaseClient, defaultAgentIdOf, numberTrials, outboxMessages, partners, phoneNumbers, platformKeyBusinesses, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { billingAccounts, businessMemberships, businesses, createDatabaseClient, defaultAgentIdOf, numberTrials, outboxMessages, partners, phoneNumbers, platformKeyBusinesses, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 import { createBusiness } from "./tenancy";
 import { advanceOnboardingStage } from "./onboarding";
 import { planReminderDedupeKey, planReminderDueAt, queuePlanReminderEmail, schedulePlanReminderInTransaction, type PlanReminder } from "./planReminder";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -34,7 +34,7 @@ async function trialAtMeet(tx: DatabaseTransaction, options: { timezone?: string
   const userId = randomUUID();
   const email = `${randomUUID()}@example.invalid`;
   await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner", preferredLocale: "fr" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Acme ${randomUUID()}`, timezone: options.timezone ?? "UTC", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "meet", deploymentMode: "cloud" }).where(eq(businesses.id, businessId));
@@ -44,7 +44,7 @@ async function trialAtMeet(tx: DatabaseTransaction, options: { timezone?: string
 }
 
 async function advance(tx: DatabaseTransaction, input: { userId: string; businessId: string }) {
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   try {
     return await advanceOnboardingStage({ db: tx as unknown as Database }, { ...input, to: "complete" });
   } finally {
@@ -63,7 +63,7 @@ async function reminderEmails(tx: DatabaseTransaction, businessId: string) {
 
 // The owner resolver trusts only the worker's login identity, so switch session_user rather than the current role.
 async function runAsWorker(tx: DatabaseTransaction, businessId: string, reminder: PlanReminder = "first") {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return (await queuePlanReminderEmail({ db: tx as unknown as Database }, { businessId, reminder })).status;
   } finally {

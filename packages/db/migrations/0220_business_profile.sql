@@ -25,7 +25,7 @@ $$;
 -- One statement moves each summary and marks its business, so a save from the
 -- previous release can't land between the copy and the switch and be lost.
 -- Sign-up defaults aren't a person's words and stay behind, as 0074 decided:
--- "<name> uses LobbyStack to answer calls." (and the older "to handle calls
+-- "<name> uses Digital Construct Call Center to answer calls." (and the older "to handle calls
 -- and SMS."), a demo's "<name> virtual receptionist", and the business name.
 WITH switched AS (
   UPDATE public.businesses
@@ -57,7 +57,7 @@ SELECT switched.id,
   switched.text
 FROM switched
 WHERE switched.text IS NOT NULL
-  AND switched.text !~* 'uses LobbyStack to (answer calls|handle calls and SMS)\.?$'
+  AND switched.text !~* 'uses Digital Construct Call Center to (answer calls|handle calls and SMS)\.?$'
   AND switched.text !~* 'virtual receptionist$'
   AND switched.text <> btrim(switched.name);
 
@@ -85,6 +85,6 @@ AS $$
       EXISTS (SELECT 1 FROM public.knowledge_snippets s WHERE s.business_id = b.id AND s.active)
       OR EXISTS (SELECT 1 FROM public.knowledge_documents d WHERE d.business_id = b.id AND d.active AND d.status = 'indexed')
     )
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;

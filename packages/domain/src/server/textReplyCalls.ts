@@ -1,8 +1,8 @@
 import { and, asc, desc, eq, gt, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { businesses, calls, conversationSessions, inboxItems, type DatabaseTransaction } from "@lobbystack/db";
-import { CANCELLATION_REQUEST, RESCHEDULE_REQUEST, WIDGET_VOICE_ID } from "@lobbystack/shared";
+import { businesses, calls, conversationSessions, inboxItems, type DatabaseTransaction } from "@callcenter/db";
+import { CANCELLATION_REQUEST, RESCHEDULE_REQUEST, WIDGET_VOICE_ID } from "@callcenter/shared";
 
 import { resolveCallOutcome, STAFF_ANSWERED_DISPOSITION } from "./callOutcome";
 

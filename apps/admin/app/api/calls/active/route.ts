@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { and, eq, inArray, isNotNull } from "drizzle-orm";
-import { calls } from "@lobbystack/db";
+import { calls } from "@callcenter/db";
 
 import { operatorRoute } from "@/lib/operator-request";
 import { countActiveVoiceCalls, getVoicePresenceCallIds, removeCompletedVoicePresence } from "@/lib/voice-presence";

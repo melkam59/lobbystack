@@ -1,4 +1,4 @@
-import type { ProductUpdateCopy, ProductUpdateEntry } from "@lobbystack/shared"
+import type { ProductUpdateCopy, ProductUpdateEntry } from "@callcenter/shared"
 
 import { SUPPORTED_LOCALES } from "@/marketing/i18n/config"
 import { SITE_URL } from "@/marketing/lib/seo"
@@ -42,7 +42,7 @@ export function productUpdatesModuleSource(updates: readonly ProductUpdateEntry[
   return [
     "// Generated from apps/admin/content/changelog by `pnpm product-updates:generate`. Don't edit by hand.",
     "// The changelog entries marked notify: true, which the worker posts to each business's notification bell.",
-    'import type { ProductUpdateEntry } from "@lobbystack/shared";',
+    'import type { ProductUpdateEntry } from "@callcenter/shared";',
     "",
     `export const PRODUCT_UPDATE_ENTRIES: readonly ProductUpdateEntry[] = ${JSON.stringify(updates, null, 2)};`,
     "",

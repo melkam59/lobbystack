@@ -325,31 +325,31 @@ importers:
       '@jdevalk/seo-graph-core':
         specifier: ^0.7.0
         version: 0.7.0
-      '@lobbystack/agent-core':
+      '@callcenter/agent-core':
         specifier: workspace:*
         version: link:../../packages/agent-core
-      '@lobbystack/contracts':
+      '@callcenter/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@lobbystack/db':
+      '@callcenter/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@lobbystack/domain':
+      '@callcenter/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      '@lobbystack/jobs':
+      '@callcenter/jobs':
         specifier: workspace:*
         version: link:../../packages/jobs
-      '@lobbystack/providers':
+      '@callcenter/providers':
         specifier: workspace:*
         version: link:../../packages/providers
-      '@lobbystack/shared':
+      '@callcenter/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@lobbystack/telemetry':
+      '@callcenter/telemetry':
         specifier: workspace:*
         version: link:../../packages/telemetry
-      '@lobbystack/web-voice':
+      '@callcenter/web-voice':
         specifier: workspace:*
         version: link:../../packages/web-voice
       '@modelcontextprotocol/server':
@@ -554,28 +554,28 @@ importers:
 
   apps/worker:
     dependencies:
-      '@lobbystack/agent-core':
+      '@callcenter/agent-core':
         specifier: workspace:*
         version: link:../../packages/agent-core
-      '@lobbystack/contracts':
+      '@callcenter/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@lobbystack/db':
+      '@callcenter/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@lobbystack/domain':
+      '@callcenter/domain':
         specifier: workspace:*
         version: link:../../packages/domain
-      '@lobbystack/jobs':
+      '@callcenter/jobs':
         specifier: workspace:*
         version: link:../../packages/jobs
-      '@lobbystack/providers':
+      '@callcenter/providers':
         specifier: workspace:*
         version: link:../../packages/providers
-      '@lobbystack/shared':
+      '@callcenter/shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@lobbystack/telemetry':
+      '@callcenter/telemetry':
         specifier: workspace:*
         version: link:../../packages/telemetry
       bullmq:
@@ -636,10 +636,10 @@ importers:
       '@ai-sdk/openai-compatible':
         specifier: ^3.0.100
         version: 3.0.100(zod@4.6.7)
-      '@lobbystack/domain':
+      '@callcenter/domain':
         specifier: workspace:*
         version: link:../domain
-      '@lobbystack/shared':
+      '@callcenter/shared':
         specifier: workspace:*
         version: link:../shared
       ai:
@@ -670,7 +670,7 @@ importers:
 
   packages/cli:
     dependencies:
-      '@lobbystack/shared':
+      '@callcenter/shared':
         specifier: workspace:*
         version: link:../shared
       yaml:
@@ -702,10 +702,10 @@ importers:
 
   packages/db:
     dependencies:
-      '@lobbystack/contracts':
+      '@callcenter/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@lobbystack/telemetry':
+      '@callcenter/telemetry':
         specifier: workspace:*
         version: link:../telemetry
       dotenv:
@@ -736,19 +736,19 @@ importers:
 
   packages/domain:
     dependencies:
-      '@lobbystack/contracts':
+      '@callcenter/contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@lobbystack/db':
+      '@callcenter/db':
         specifier: workspace:*
         version: link:../db
-      '@lobbystack/providers':
+      '@callcenter/providers':
         specifier: workspace:*
         version: link:../providers
-      '@lobbystack/shared':
+      '@callcenter/shared':
         specifier: workspace:*
         version: link:../shared
-      '@lobbystack/telemetry':
+      '@callcenter/telemetry':
         specifier: workspace:*
         version: link:../telemetry
       disposable-email-domains-js:
@@ -785,7 +785,7 @@ importers:
 
   packages/jobs:
     dependencies:
-      '@lobbystack/contracts':
+      '@callcenter/contracts':
         specifier: workspace:*
         version: link:../contracts
       bullmq:
@@ -810,10 +810,10 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: ^3.1178.0
         version: 3.1178.0
-      '@lobbystack/shared':
+      '@callcenter/shared':
         specifier: workspace:*
         version: link:../shared
-      '@lobbystack/telemetry':
+      '@callcenter/telemetry':
         specifier: workspace:*
         version: link:../telemetry
       ai:

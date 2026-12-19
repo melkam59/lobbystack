@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { addPartnerCustomDomain, getPartnerDomains, removePartnerCustomDomain } from "@lobbystack/domain";
+import { addPartnerCustomDomain, getPartnerDomains, removePartnerCustomDomain } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 

@@ -4,25 +4,31 @@ import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { LOBBYSTACK_DOCS_URL, brandLinks, type CheckInAnswer } from "@lobbystack/shared";
+import { CALLCENTER_DOCS_URL, brandLinks, type CheckInAnswer } from "@callcenter/shared";
 
 import { forwardingHelpUrl } from "@/lib/forwarding-help";
 import { resolveLocale } from "@/lib/locale";
 import { ReplacementOnboardingShell } from "./replacement-onboarding-shell";
 import { Button } from "./ui/button";
 
-function agentDocsUrl(language: string): string {
+function agentDocsUrl(language: string): string | null {
   const { docsUrl } = brandLinks();
-  const localized = docsUrl === LOBBYSTACK_DOCS_URL && (language === "fr" || language === "es");
+  if (!docsUrl) return null;
+  const localized = docsUrl === CALLCENTER_DOCS_URL && (language === "fr" || language === "es");
   return `${docsUrl}${localized ? `/${language}` : ""}/agent/overview`;
+}
+
+/** A docs page, or a page of the dashboard on a deployment without docs. */
+function docsStep(docs: string | null, page: string): { href: string; external: boolean } {
+  return docs ? { href: docs, external: true } : { href: page, external: false };
 }
 
 /** Where each answer sends the owner next. */
 function nextStep(answer: CheckInAnswer, language: string): { href: string; external: boolean } {
   if (answer === "still_testing") return { href: "/", external: false };
-  if (answer === "connect_number") return { href: forwardingHelpUrl(language), external: true };
+  if (answer === "connect_number") return docsStep(forwardingHelpUrl(language), "/agents");
   if (answer === "test_call_mistakes") return { href: "/business/knowledge", external: false };
-  return { href: agentDocsUrl(language), external: true };
+  return docsStep(agentDocsUrl(language), "/agents");
 }
 
 export function CheckInSurface({ answer, token }: { answer: CheckInAnswer | null; token: string }) {

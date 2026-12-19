@@ -134,7 +134,7 @@ DROP TRIGGER IF EXISTS instagram_accounts_assign_agent ON public.instagram_accou
 CREATE TRIGGER instagram_accounts_assign_agent
   BEFORE INSERT OR UPDATE ON public.instagram_accounts
   FOR EACH ROW WHEN (NEW.agent_id IS NULL) EXECUTE FUNCTION app.assign_default_agent();
-GRANT SELECT (agent_id) ON public.instagram_accounts TO lobbystack_readonly;
+GRANT SELECT (agent_id) ON public.instagram_accounts TO callcenter_readonly;
 
 -- agent_rules
 ALTER TABLE public.agent_rules

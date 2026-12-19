@@ -1,5 +1,5 @@
-import type { SmsCodeCounter } from "@lobbystack/domain";
-import { countFixedWindows, createRedisConnection, fixedWindowCounter } from "@lobbystack/jobs";
+import type { SmsCodeCounter } from "@callcenter/domain";
+import { countFixedWindows, createRedisConnection, fixedWindowCounter } from "@callcenter/jobs";
 
 // The worker's connection retries forever, so a call waits at most this long for Redis before the domain refuses the code.
 const COUNT_TIMEOUT_MS = 2_000;
@@ -9,7 +9,7 @@ let store: ReturnType<typeof createRedisConnection> | undefined;
 /** The domain's verification-code counters over the worker's Redis. A slow or failing Redis throws, and the domain refuses the send. */
 export const workerSmsCodeCounter: SmsCodeCounter = async (limits) => {
   if (!store) {
-    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "callcenter" });
     store.on("error", () => undefined);
   }
   let timer: ReturnType<typeof setTimeout> | undefined;

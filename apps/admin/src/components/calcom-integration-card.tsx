@@ -6,7 +6,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { CALENDAR_RECONNECT_ERROR, intlLocale } from "@lobbystack/shared";
+import { CALENDAR_RECONNECT_ERROR, intlLocale } from "@callcenter/shared";
 
 import type { CalcomEventTypeWarningViewModel, IntegrationsViewModel } from "@/lib/page-view-models";
 import { requestJson } from "@/lib/request-json";

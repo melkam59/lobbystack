@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 import { Bell, Building2, CreditCard, Palette, Tag } from "lucide-react"
 
 import { Badge, Footprint, GuideLines, Illustration, plane, planes, Tile } from "@/marketing/components/system/art"

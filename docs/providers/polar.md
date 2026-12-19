@@ -46,7 +46,7 @@ When a partner's paid tier ends or a payment fails, its businesses keep answerin
 
 ## Sell self-hosted support
 
-LobbyStack Cloud sells Premium support and Enterprise support to people who run LobbyStack on their own servers. Buyers pay through Polar checkout links and need no LobbyStack account. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the eight products' IDs, prices and checkout links. The marketing site's `/pricing/self-hosted/` and `/white-label/` pages link to them, so change the catalog when you change one of these products in Polar.
+Digital Construct Call Center Cloud sells Premium support and Enterprise support to people who run Digital Construct Call Center on their own servers. Buyers pay through Polar checkout links and need no Digital Construct Call Center account. `selfHostedSupportCatalog` in `packages/shared/src/selfHostedSupport.ts` holds the eight products' IDs, prices and checkout links. The marketing site's `/pricing/self-hosted/` and `/white-label/` pages link to them, so change the catalog when you change one of these products in Polar.
 
 | Plan | Price | Sold to |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ In the countries where a business sends the carrier its documents ([Internationa
 
 ### When billing stops
 
-- **The plan ends.** As before, the business keeps its numbers for 30 days, then LobbyStack releases them, and their months stop when the plan ends. Reconcile queues `billing.syncExtraNumbersSubscription`, which sets the add-on to cancel at the end of its period, so Polar still bills the months already reported. If the plan starts again before then, the same job takes the cancellation back.
+- **The plan ends.** As before, the business keeps its numbers for 30 days, then Digital Construct Call Center releases them, and their months stop when the plan ends. Reconcile queues `billing.syncExtraNumbersSubscription`, which sets the add-on to cancel at the end of its period, so Polar still bills the months already reported. If the plan starts again before then, the same job takes the cancellation back.
 - **The add-on ends while the plan is live**, such as when the customer cancels it in Polar's portal or a payment fails for good. The extra numbers are scheduled for release 30 days later, with the reclaim reason `extra_numbers_ended`, and their months wait instead of settling. If the business sets up the add-on again first, the release is called off and the waiting months are charged on the new add-on.
 - **A managed plan** starts and ends the same way, and the worker keeps the add-on in step with it.
 
@@ -222,7 +222,7 @@ Configure Polar to send subscription and order webhooks to `https://app.example.
 
 Set `POLAR_WEBHOOK_SECRET` in production. The route rejects missing secrets and invalid signatures with HTTP 401.
 
-Signed webhooks resolve `business:<legacy-id>` customer references from before the PostgreSQL move through the `businesses.legacy_convex_id` column. Set `POLAR_ACCEPT_LEGACY_BUSINESS_IDS=false` to turn that off. Staging, the admin whose `APP_BASE_URL` is `staging.lobbystack.com`, leaves legacy references alone unless the setting is `true`, so the shared Polar organization can't route production customer events into the staging database.
+Signed webhooks resolve `business:<legacy-id>` customer references from before the PostgreSQL move through the `businesses.legacy_convex_id` column. Set `POLAR_ACCEPT_LEGACY_BUSINESS_IDS=false` to turn that off. Staging, the admin whose `APP_BASE_URL` is `staging.callcenter.srv1912542.hstgr.cloud`, leaves legacy references alone unless the setting is `true`, so the shared Polar organization can't route production customer events into the staging database.
 
 ## Understand the billing flow
 

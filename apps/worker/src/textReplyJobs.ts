@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 
-import { createAgentModel, createConversationAgent, describeAgentUsage } from "@lobbystack/agent-core";
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { withBusinessTransaction } from "@lobbystack/db";
-import { alertUnansweredText, getBusinessSnapshotForAgent, loadTextReplyContext, recordAgentReplyFinished, recordAiGenerationEvent, reserveTextReplyUsageInTransaction, saveTextReply, type DomainContext } from "@lobbystack/domain";
-import { normalizeRuntimeLocale, runtimeLocaleName, type RuntimeLocale } from "@lobbystack/shared";
+import { createAgentModel, createConversationAgent, describeAgentUsage } from "@callcenter/agent-core";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { withBusinessTransaction } from "@callcenter/db";
+import { alertUnansweredText, getBusinessSnapshotForAgent, loadTextReplyContext, recordAgentReplyFinished, recordAiGenerationEvent, reserveTextReplyUsageInTransaction, saveTextReply, type DomainContext } from "@callcenter/domain";
+import { normalizeRuntimeLocale, runtimeLocaleName, type RuntimeLocale } from "@callcenter/shared";
 
 import { instagramReplyText, NO_REPLY_INSTRUCTIONS } from "./instagramJobs";
 

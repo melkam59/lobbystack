@@ -2,7 +2,7 @@
 -- calendar is the source of truth for a linked service: its name, length,
 -- description and price follow the event type, and its open times are the
 -- event type's slots, which the reconcile job copies here every 15 minutes.
--- Unlinked services keep sync_source 'manual' and LobbyStack's own
+-- Unlinked services keep sync_source 'manual' and Digital Construct Call Center's own
 -- availability. The existing services RLS policy covers the new columns.
 
 SET LOCAL lock_timeout = '5s';

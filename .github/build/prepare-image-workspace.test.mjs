@@ -6,7 +6,7 @@ import { resolve, join } from "node:path";
 import { test } from "node:test";
 
 test("image projection preserves the lockfile and excludes local tooling", () => {
-  const directory = mkdtempSync(join(tmpdir(), "lobbystack-image-lock-"));
+  const directory = mkdtempSync(join(tmpdir(), "callcenter-image-lock-"));
   try {
     for (const file of ["pnpm-lock.yaml", "pnpm-workspace.yaml", "patches"]) {
       cpSync(file, join(directory, file), { recursive: true });

@@ -12,8 +12,8 @@ const mocks = vi.hoisted(() => ({
   select: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
 }));
 

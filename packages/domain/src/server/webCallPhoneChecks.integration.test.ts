@@ -2,19 +2,19 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { businesses, calls, contacts, conversations, createDatabaseClient, outboxMessages, webCallPhoneChecks, widgetVisitors, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, calls, contacts, conversations, createDatabaseClient, outboxMessages, webCallPhoneChecks, widgetVisitors, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { issueWebCallPhoneCode, markWebCallPhoneCodeSent, requestWebCallPhoneCode, verifyWebCallPhoneCode, webCallPhoneConfirmed, WEB_CALL_CODES_PER_CALL, WEB_CALL_CODES_PER_PHONE_DAY, WEB_CALL_CODES_PER_VISITOR_DAY } from "./webCallPhoneChecks";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Website call phone check tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 // A cloud business texts customers from the shared toll-free sender.
 beforeEach(() => { vi.stubEnv("TELEPHONY_ALERT_SMS_FROM", "+18885550100"); });
@@ -44,7 +44,7 @@ async function seed(tx: DatabaseTransaction, more = 0) {
   const callId = await call();
   const others = [];
   for (let index = 0; index < more; index += 1) others.push(await call());
-  await tx.execute(sql`set local role lobbystack_worker`);
+  await tx.execute(sql`set local role callcenter_worker`);
   return { businessId, callId, others, context: { db: tx as unknown as Database } };
 }
 
@@ -125,7 +125,7 @@ describe.skipIf(!client)("website call phone codes against PostgreSQL", () => {
         const [conversation] = await tx.insert(conversations).values({ businessId, channel: "web_voice" }).returning({ id: conversations.id });
         callIds.push((await tx.insert(calls).values({ businessId, conversationId: conversation!.id, providerCallId: randomUUID(), transport: "web", startedAt: new Date() }).returning({ id: calls.id }))[0]!.id);
       }
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       for (const id of callIds.slice(0, WEB_CALL_CODES_PER_PHONE_DAY)) expect(await requestWebCallPhoneCode(context, { businessId, callId: id, phone })).toMatchObject({ ok: true });
       expect(await requestWebCallPhoneCode(context, { businessId, callId: callIds.at(-1)!, phone })).toEqual({ ok: false, reason: "too_many_for_number" });
     });
@@ -142,7 +142,7 @@ describe.skipIf(!client)("website call phone codes against PostgreSQL", () => {
       expect(counter).toHaveBeenLastCalledWith([expect.objectContaining({ name: "business-day", key: businessId }), expect.objectContaining({ name: "all-hour" })]);
       await tx.execute(sql`reset role`);
       expect(await tx.select({ id: webCallPhoneChecks.id }).from(webCallPhoneChecks).where(eq(webCallPhoneChecks.businessId, businessId))).toEqual([]);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       expect(await requestWebCallPhoneCode(limited, { businessId, callId, phone })).toMatchObject({ ok: true });
     });
   });
@@ -163,7 +163,7 @@ describe.skipIf(!client)("website call phone codes against PostgreSQL", () => {
       const { businessId, callId, context } = await seed(tx);
       await tx.execute(sql`reset role`);
       await tx.insert(contacts).values({ businessId, phone, smsConsentStatus: "opted_out" });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       expect(await requestWebCallPhoneCode(context, { businessId, callId, phone })).toEqual({ ok: false, reason: "opted_out" });
       // The toll-free sender reaches only +1 numbers.
       expect(await requestWebCallPhoneCode(context, { businessId, callId, phone: "+381695021111" })).toEqual({ ok: false, reason: "cannot_text" });

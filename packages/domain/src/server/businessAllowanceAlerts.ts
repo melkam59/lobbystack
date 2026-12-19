@@ -1,9 +1,9 @@
 import { DateTime } from "luxon";
 import { and, eq, sql } from "drizzle-orm";
 
-import { billingUsageEvents, billingUsageMonths, businesses, enqueueOutbox, operatorNotificationPreferences, type DatabaseTransaction } from "@lobbystack/db";
-import { conversationCeilingFor, HOST_EMAIL_BRAND, intlLocale, normalizeInterfaceLocale, type BillingPlanSlug, type EmailBrandReference, type Entitlement } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { billingUsageEvents, billingUsageMonths, businesses, enqueueOutbox, operatorNotificationPreferences, type DatabaseTransaction } from "@callcenter/db";
+import { conversationCeilingFor, HOST_EMAIL_BRAND, intlLocale, normalizeInterfaceLocale, type BillingPlanSlug, type EmailBrandReference, type Entitlement } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { appBaseUrl } from "./appBaseUrl";
 import { postBusinessNotificationInTransaction, resolveBusinessNotificationsInTransaction } from "./businessNotifications";

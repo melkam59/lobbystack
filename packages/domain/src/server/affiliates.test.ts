@@ -3,7 +3,7 @@ import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 
 const mocks = vi.hoisted(() => ({ transaction: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...await original<typeof import("@lobbystack/db")>(), withDispatcherTransaction: mocks.transaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...await original<typeof import("@callcenter/db")>(), withDispatcherTransaction: mocks.transaction }));
 import { markAffiliatePayoutItemPaid } from "./affiliates";
 
 it("marks a payout item paid only while it still holds the amount that was sent", async () => {

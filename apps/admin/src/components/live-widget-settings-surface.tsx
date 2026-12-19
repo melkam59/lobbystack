@@ -6,7 +6,7 @@ import { Check, CircleCheck, Copy, Globe, MoreHorizontal, Pause, Pencil, Play, P
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { isInterfaceLocale, parseWebsiteAddress, widgetEmbedSnippet, type InterfaceLocale } from "@lobbystack/shared";
+import { isInterfaceLocale, parseWebsiteAddress, widgetEmbedSnippet, type InterfaceLocale } from "@callcenter/shared";
 
 import { requestJson } from "@/lib/request-json";
 import { useActiveBusiness } from "@/hooks/use-active-business";

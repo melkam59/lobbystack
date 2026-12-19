@@ -25,7 +25,7 @@ vi.mock("@/lib/databases", async () => {
 });
 vi.mock("@/lib/error-reporting", () => ({ reportServerError: fixture.report }));
 
-const { forgetCachedBrands } = await import("@lobbystack/domain");
+const { forgetCachedBrands } = await import("@callcenter/domain");
 const { config, proxy } = await import("./proxy");
 
 const visit = async (...args: ConstructorParameters<typeof NextRequest>) => await proxy(new NextRequest(...args));
@@ -106,9 +106,9 @@ it("lets mail providers POST a one-click unsubscribe without an Origin, and stil
 });
 
 it("overwrites supplied locale headers and tolerates malformed cookies", async () => {
-  const response = (await visit("http://localhost:3210/fr/login", { headers: { cookie: "lobbystack.locale=%E0%A4%A", "accept-language": "en", "x-lobbystack-locale": "en", "x-lobbystack-pathname": "/settings" } }));
-  expect(response.headers.get("x-middleware-request-x-lobbystack-locale")).toBe("fr");
-  expect(response.headers.get("x-middleware-request-x-lobbystack-pathname")).toBe("/fr/login");
+  const response = (await visit("http://localhost:3210/fr/login", { headers: { cookie: "callcenter.locale=%E0%A4%A", "accept-language": "en", "x-callcenter-locale": "en", "x-callcenter-pathname": "/settings" } }));
+  expect(response.headers.get("x-middleware-request-x-callcenter-locale")).toBe("fr");
+  expect(response.headers.get("x-middleware-request-x-callcenter-pathname")).toBe("/fr/login");
   expect(response.headers.get("cache-control")).toBe("public, s-maxage=300, stale-while-revalidate=3600");
   expect(response.headers.get("content-language")).toBe("fr");
   expect(response.headers.get("vary")).toBe("Accept-Encoding");
@@ -116,11 +116,11 @@ it("overwrites supplied locale headers and tolerates malformed cookies", async (
 
 it("serves Spanish and Serbian public pages with their language tags", async () => {
   const spanish = (await visit("http://localhost:3210/es/login"));
-  expect(spanish.headers.get("x-middleware-request-x-lobbystack-locale")).toBe("es");
+  expect(spanish.headers.get("x-middleware-request-x-callcenter-locale")).toBe("es");
   expect(spanish.headers.get("content-language")).toBe("es");
 
   const serbian = (await visit("http://localhost:3210/sr/signup"));
-  expect(serbian.headers.get("x-middleware-request-x-lobbystack-locale")).toBe("sr");
+  expect(serbian.headers.get("x-middleware-request-x-callcenter-locale")).toBe("sr");
   // Serbian pages are written in Latin script only.
   expect(serbian.headers.get("content-language")).toBe("sr-Latn");
 
@@ -130,36 +130,36 @@ it("serves Spanish and Serbian public pages with their language tags", async () 
 
   const explicit = (await visit("http://localhost:3210/fr/login?lng=es"));
   expect(explicit.headers.get("location")).toBe("http://localhost:3210/es/login");
-  expect(explicit.headers.get("set-cookie")).toContain("lobbystack.locale=es");
+  expect(explicit.headers.get("set-cookie")).toContain("callcenter.locale=es");
 });
 
 it("opens the website widget's chat in the language its loader names, without saving it as the visitor's", async () => {
-  const chat = (await visit("http://localhost:3210/embed/wk_live_key?color=%230f766e&locale=fr", { headers: { cookie: "lobbystack.locale=es", "accept-language": "en-US" } }));
-  expect(chat.headers.get("x-middleware-request-x-lobbystack-locale")).toBe("fr");
+  const chat = (await visit("http://localhost:3210/embed/wk_live_key?color=%230f766e&locale=fr", { headers: { cookie: "callcenter.locale=es", "accept-language": "en-US" } }));
+  expect(chat.headers.get("x-middleware-request-x-callcenter-locale")).toBe("fr");
   expect(chat.headers.get("set-cookie")).toBeNull();
 
   // An older loader names no language, and a language the chat doesn't offer
   // is ignored: the chat starts in the visitor's.
   for (const url of ["/embed/wk_live_key?color=%230f766e", "/embed/wk_live_key?locale=de"]) {
     const older = (await visit(`http://localhost:3210${url}`, { headers: { "accept-language": "es-MX" } }));
-    expect(older.headers.get("x-middleware-request-x-lobbystack-locale"), url).toBe("es");
+    expect(older.headers.get("x-middleware-request-x-callcenter-locale"), url).toBe("es");
   }
   // Only the widget's chat takes the language from its address.
   const dashboard = (await visit("http://localhost:3210/calls?locale=fr", { headers: { "accept-language": "en-US" } }));
-  expect(dashboard.headers.get("x-middleware-request-x-lobbystack-locale")).toBe("en");
+  expect(dashboard.headers.get("x-middleware-request-x-callcenter-locale")).toBe("en");
 });
 
 it("redirects legacy public URLs to a canonical locale while preserving safe query values", async () => {
   const explicit = (await visit("http://localhost:3210/login?lng=fr&returnTo=%2Fsettings&campaign=fall", {
-    headers: { cookie: "lobbystack.locale=en", "accept-language": "en-US" },
+    headers: { cookie: "callcenter.locale=en", "accept-language": "en-US" },
   }));
   expect(explicit.status).toBe(308);
   expect(explicit.headers.get("location")).toBe("http://localhost:3210/fr/login?returnTo=%2Fsettings&campaign=fall");
-  expect(explicit.headers.get("set-cookie")).toContain("lobbystack.locale=fr");
+  expect(explicit.headers.get("set-cookie")).toContain("callcenter.locale=fr");
   expect(explicit.headers.get("cache-control")).toBe("private, no-store");
 
   const fromCookie = (await visit("http://localhost:3210/signup", {
-    headers: { cookie: "lobbystack.locale=fr", "accept-language": "en-US" },
+    headers: { cookie: "callcenter.locale=fr", "accept-language": "en-US" },
   }));
   expect(fromCookie.headers.get("location")).toBe("http://localhost:3210/fr/signup");
 
@@ -198,7 +198,7 @@ it("keeps sensitive and dynamic responses private while caching fixed public pag
 });
 
 it("fails closed for API requests during maintenance while leaving health reads available", async () => {
-  vi.stubEnv("LOBBYSTACK_MAINTENANCE_MODE", "true");
+  vi.stubEnv("CALLCENTER_MAINTENANCE_MODE", "true");
 
   const mutation = (await visit("http://localhost:3210/api/contacts", { method: "POST" }));
   expect(mutation.status).toBe(503);
@@ -210,7 +210,7 @@ it("fails closed for API requests during maintenance while leaving health reads 
 });
 
 it("rejects webhooks before their handlers can acknowledge events during maintenance", async () => {
-  vi.stubEnv("LOBBYSTACK_MAINTENANCE_MODE", "true");
+  vi.stubEnv("CALLCENTER_MAINTENANCE_MODE", "true");
 
   const response = (await visit("http://localhost:3210/api/webhooks/twilio/sms", { method: "POST" }));
   expect(response.status).toBe(503);
@@ -218,9 +218,9 @@ it("rejects webhooks before their handlers can acknowledge events during mainten
 });
 
 it("hides the marketing site's internal routes on the dashboard host", async () => {
-  vi.stubEnv("MARKETING_HOSTS", "lobbystack.com");
-  vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.com");
-  for (const url of ["http://localhost:3210/site", "http://localhost:3210/site/en/pricing", "https://app.lobbystack.com/site/en"]) {
+  vi.stubEnv("MARKETING_HOSTS", "callcenter.srv1912542.hstgr.cloud");
+  vi.stubEnv("APP_BASE_URL", "https://app.callcenter.srv1912542.hstgr.cloud");
+  for (const url of ["http://localhost:3210/site", "http://localhost:3210/site/en/pricing", "https://app.callcenter.srv1912542.hstgr.cloud/site/en"]) {
     const response = (await visit(url));
     expect(response.status).toBe(404);
     expect(response.headers.get("cache-control")).toBe("private, no-store");
@@ -242,12 +242,12 @@ it("drops trailing slashes on dashboard and API paths now that Next.js leaves th
 });
 
 it("routes the marketing hosts away from the dashboard proxy", async () => {
-  vi.stubEnv("MARKETING_HOSTS", "lobbystack.com");
-  vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.com");
-  const marketing = (await visit("https://lobbystack.com/pricing/", { headers: { "accept-language": "en" } }));
+  vi.stubEnv("MARKETING_HOSTS", "callcenter.srv1912542.hstgr.cloud");
+  vi.stubEnv("APP_BASE_URL", "https://app.callcenter.srv1912542.hstgr.cloud");
+  const marketing = (await visit("https://callcenter.srv1912542.hstgr.cloud/pricing/", { headers: { "accept-language": "en" } }));
   expect(new URL(marketing.headers.get("x-middleware-rewrite") ?? "").pathname).toBe("/site/en/pricing");
   expect(marketing.headers.get("x-frame-options")).toBe("DENY");
-  const dashboard = (await visit("https://app.lobbystack.com/calls"));
+  const dashboard = (await visit("https://app.callcenter.srv1912542.hstgr.cloud/calls"));
   expect(dashboard.headers.get("x-middleware-rewrite")).toBeNull();
   expect(dashboard.headers.get("cache-control")).toBe("private, no-store");
 });
@@ -278,15 +278,15 @@ describe("hostnames", () => {
     hostWithPartners();
     const host = await visit("https://app.example.test/calls");
     expect(host.status).toBe(200);
-    expect(forwarded(host, "x-lobbystack-brand")).toBe("host");
-    expect(forwarded(host, "x-lobbystack-brand-origin")).toBeNull();
+    expect(forwarded(host, "x-callcenter-brand")).toBe("host");
+    expect(forwarded(host, "x-callcenter-brand-origin")).toBeNull();
 
     // Case, a trailing dot and the port don't matter.
     for (const hostname of ["bright.portal.example.test", "Bright.Portal.Example.Test.", "bright.portal.example.test:443"]) {
       const partner = await visit("https://bright.portal.example.test/calls", { headers: { host: hostname } });
       expect(partner.status, hostname).toBe(200);
-      expect(forwarded(partner, "x-lobbystack-brand"), hostname).toBe(`partner:${partnerId}`);
-      expect(forwarded(partner, "x-lobbystack-brand-origin"), hostname).toBe("https://bright.portal.example.test");
+      expect(forwarded(partner, "x-callcenter-brand"), hostname).toBe(`partner:${partnerId}`);
+      expect(forwarded(partner, "x-callcenter-brand-origin"), hostname).toBe("https://bright.portal.example.test");
       expect(partner.headers.get("cache-control"), hostname).toBe("private, no-store");
     }
   });
@@ -298,7 +298,7 @@ describe("hostnames", () => {
       expect(response.status, hostname).toBe(404);
       expect(await response.text(), hostname).toBe("Not found.");
       expect(response.headers.get("cache-control"), hostname).toBe("private, no-store");
-      expect(forwarded(response, "x-lobbystack-brand"), hostname).toBeNull();
+      expect(forwarded(response, "x-callcenter-brand"), hostname).toBeNull();
     }
     // Pointing a domain at the deployment gets no API either.
     expect((await visit("https://evil.example/api/branding")).status).toBe(404);
@@ -308,43 +308,43 @@ describe("hostnames", () => {
   it("never lets a client choose the brand by sending the proxy's headers itself", async () => {
     hostWithPartners();
     vi.stubEnv("MARKETING_HOSTS", "www.example.test");
-    const forgedPartner = { "x-lobbystack-brand": `partner:${otherPartnerId}`, "x-lobbystack-brand-origin": "https://other.portal.example.test" };
+    const forgedPartner = { "x-callcenter-brand": `partner:${otherPartnerId}`, "x-callcenter-brand-origin": "https://other.portal.example.test" };
 
     const host = await visit("https://app.example.test/calls", { headers: forgedPartner });
-    expect(forwarded(host, "x-lobbystack-brand")).toBe("host");
-    expect(forwarded(host, "x-lobbystack-brand-origin")).toBeNull();
+    expect(forwarded(host, "x-callcenter-brand")).toBe("host");
+    expect(forwarded(host, "x-callcenter-brand-origin")).toBeNull();
 
     const partner = await visit("https://bright.portal.example.test/calls", { headers: forgedPartner });
-    expect(forwarded(partner, "x-lobbystack-brand")).toBe(`partner:${partnerId}`);
-    expect(forwarded(partner, "x-lobbystack-brand-origin")).toBe("https://bright.portal.example.test");
-    const asHost = await visit("https://bright.portal.example.test/calls", { headers: { "x-lobbystack-brand": "host" } });
-    expect(forwarded(asHost, "x-lobbystack-brand")).toBe(`partner:${partnerId}`);
+    expect(forwarded(partner, "x-callcenter-brand")).toBe(`partner:${partnerId}`);
+    expect(forwarded(partner, "x-callcenter-brand-origin")).toBe("https://bright.portal.example.test");
+    const asHost = await visit("https://bright.portal.example.test/calls", { headers: { "x-callcenter-brand": "host" } });
+    expect(forwarded(asHost, "x-callcenter-brand")).toBe(`partner:${partnerId}`);
 
     // A forged header gets no brand onto a hostname nobody has.
     expect((await visit("https://evil.example/calls", { headers: forgedPartner })).status).toBe(404);
     // Where no brand answers, as for a health check through a tunnel, the client's copy is still dropped.
     const probe = await visit("https://a1b2.ngrok-free.app/api/health/live", { headers: forgedPartner });
     expect(probe.status).toBe(200);
-    expect(forwarded(probe, "x-lobbystack-brand")).toBeNull();
-    expect(forwarded(probe, "x-lobbystack-brand-origin")).toBeNull();
-    expect(probe.headers.get("x-middleware-override-headers")?.split(",")).not.toContain("x-lobbystack-brand");
+    expect(forwarded(probe, "x-callcenter-brand")).toBeNull();
+    expect(forwarded(probe, "x-callcenter-brand-origin")).toBeNull();
+    expect(probe.headers.get("x-middleware-override-headers")?.split(",")).not.toContain("x-callcenter-brand");
   });
 
   it("sends the host brand to pages on the marketing hosts, whether or not the build has the site", async () => {
     hostWithPartners();
     vi.stubEnv("MARKETING_HOSTS", "www.example.test");
-    const forged = { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test", "accept-language": "en" };
+    const forged = { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test", "accept-language": "en" };
     const marketing = await visit("https://www.example.test/pricing/", { headers: forged });
     expect(rewrittenPath(marketing)).toBe("/site/en/pricing");
-    expect(forwarded(marketing, "x-lobbystack-brand")).toBe("host");
-    expect(forwarded(marketing, "x-lobbystack-brand-origin")).toBeNull();
+    expect(forwarded(marketing, "x-callcenter-brand")).toBe("host");
+    expect(forwarded(marketing, "x-callcenter-brand-origin")).toBeNull();
 
     // An image built without the marketing site serves the dashboard there, as before.
     vi.stubEnv("MARKETING_SITE_BUILT", "false");
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const dashboard = await visit("https://www.example.test/calls", { headers: forged });
     expect(dashboard.status).toBe(200);
-    expect(forwarded(dashboard, "x-lobbystack-brand")).toBe("host");
+    expect(forwarded(dashboard, "x-callcenter-brand")).toBe("host");
     warn.mockRestore();
   });
 });
@@ -363,7 +363,7 @@ describe("what reaches the admin on other hostnames", () => {
     expect((await visit("http://127.0.0.1/api/health/live", { headers: { host: "app.example.test" } })).status).toBe(200);
     expect((await visit("http://127.0.0.1/", { headers: { host: "app.example.test" } })).status).toBe(200);
     // During maintenance a health check still answers on any hostname.
-    vi.stubEnv("LOBBYSTACK_MAINTENANCE_MODE", "true");
+    vi.stubEnv("CALLCENTER_MAINTENANCE_MODE", "true");
     expect((await visit("http://127.0.0.1:3000/api/health/live")).status).toBe(200);
   });
 
@@ -378,7 +378,7 @@ describe("what reaches the admin on other hostnames", () => {
     for (const url of ["http://127.0.0.1:3000/api/health/live", "http://127.0.0.1:3000/api/health/ready", "https://bright.portal.example.test/api/health/live"]) {
       const response = await Promise.race([visit(url), waited()]);
       expect(response.status, url).toBe(200);
-      expect(forwarded(response, "x-lobbystack-brand"), url).toBeNull();
+      expect(forwarded(response, "x-callcenter-brand"), url).toBeNull();
     }
   });
 
@@ -388,7 +388,7 @@ describe("what reaches the admin on other hostnames", () => {
     for (const url of ["https://a1b2.ngrok-free.app/api/webhooks/twilio/voice", "https://a1b2.ngrok-free.app/api/webhooks/openai/live", "https://a1b2.ngrok-free.app/api/webhooks/polar", "https://a1b2.ngrok-free.app/api/webhooks/instagram"]) {
       const response = await visit(url, { method: "POST" });
       expect(response.status, url).toBe(200);
-      expect(forwarded(response, "x-lobbystack-brand"), url).toBeNull();
+      expect(forwarded(response, "x-callcenter-brand"), url).toBeNull();
     }
     expect((await visit("http://127.0.0.1:13000/api/webhooks/twilio/sms", { method: "POST" })).status).toBe(200);
     vi.stubEnv("NODE_ENV", "production");
@@ -403,7 +403,7 @@ describe("what reaches the admin on other hostnames", () => {
     for (const url of ["http://localhost:13000/calls", "http://127.0.0.1:13000/calls", "http://[::1]:13000/calls", "https://a1b2.ngrok-free.app/calls"]) {
       const response = await visit(url);
       expect(response.status, url).toBe(200);
-      expect(forwarded(response, "x-lobbystack-brand"), url).toBe("host");
+      expect(forwarded(response, "x-callcenter-brand"), url).toBe("host");
     }
     expect((await visit("http://unknown.localhost:13000/calls")).status).toBe(404);
   });
@@ -438,10 +438,10 @@ describe("a partner's own domain", () => {
       forgetCachedBrands();
       const response = await visit("https://app.bright.example/calls");
       expect(response.status).toBe(200);
-      expect(forwarded(response, "x-lobbystack-brand")).toBe(`partner:${partnerId}`);
-      expect(forwarded(response, "x-lobbystack-brand-origin")).toBe("https://app.bright.example");
+      expect(forwarded(response, "x-callcenter-brand")).toBe(`partner:${partnerId}`);
+      expect(forwarded(response, "x-callcenter-brand-origin")).toBe("https://app.bright.example");
       // Its subdomain keeps working beside it, and another hostname still gets the 404.
-      expect(forwarded(await visit("https://bright.portal.example.test/calls"), "x-lobbystack-brand-origin")).toBe("https://bright.portal.example.test");
+      expect(forwarded(await visit("https://bright.portal.example.test/calls"), "x-callcenter-brand-origin")).toBe("https://bright.portal.example.test");
       expect((await visit("https://app.unknown.example/calls")).status).toBe(404);
       vi.unstubAllEnvs();
       hostWithPartners();
@@ -468,12 +468,12 @@ describe("the TLS ask", () => {
     fixture.databaseHangs = true;
     const waited = () => new Promise<never>((_, reject) => setTimeout(() => reject(new Error("waited on the database")), 1_000));
     for (const maintenance of ["false", "true"]) {
-      vi.stubEnv("LOBBYSTACK_MAINTENANCE_MODE", maintenance);
+      vi.stubEnv("CALLCENTER_MAINTENANCE_MODE", maintenance);
       for (const method of ["GET", "HEAD"]) {
         const response = await Promise.race([visit("http://admin:3000/api/tls/ask?domain=app.bright.example", { method }), waited()]);
         expect(response.status, `${method} in maintenance ${maintenance}`).toBe(200);
         expect(response.headers.get("x-middleware-next"), `${method} in maintenance ${maintenance}`).toBe("1");
-        expect(forwarded(response, "x-lobbystack-brand")).toBeNull();
+        expect(forwarded(response, "x-callcenter-brand")).toBeNull();
       }
     }
     // Only reads: maintenance still refuses anything else on the path.
@@ -523,17 +523,17 @@ describe("a partner's host", () => {
 
   it("hands sign-in on a partner's host to Better Auth with the partner's brand and origin, whatever the client sent", async () => {
     hostWithPartners();
-    const forged = { "x-lobbystack-brand": "host", "x-lobbystack-brand-origin": "https://evil.example" };
+    const forged = { "x-callcenter-brand": "host", "x-callcenter-brand-origin": "https://evil.example" };
     for (const [path, method] of [["/api/auth/sign-up/email", "POST"], ["/api/auth/sign-in/email", "POST"], ["/api/auth/email-otp/verify-email", "POST"], ["/api/auth/email-otp/request-password-reset", "POST"], ["/api/auth/change-email", "POST"], ["/api/auth/verify-email?token=t", "GET"], ["/api/auth/get-session", "GET"]] as const) {
       const response = await visit(`https://bright.portal.example.test${path}`, { method, headers: { ...forged, origin: "https://bright.portal.example.test" } });
       expect(response.status, path).toBe(200);
-      expect(forwarded(response, "x-lobbystack-brand"), path).toBe(`partner:${partnerId}`);
-      expect(forwarded(response, "x-lobbystack-brand-origin"), path).toBe("https://bright.portal.example.test");
+      expect(forwarded(response, "x-callcenter-brand"), path).toBe(`partner:${partnerId}`);
+      expect(forwarded(response, "x-callcenter-brand-origin"), path).toBe("https://bright.portal.example.test");
     }
     // On the host's domain a forged partner header gives way to the host's.
-    const host = await visit("https://app.example.test/api/auth/sign-in/email", { method: "POST", headers: { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test", origin: "https://app.example.test" } });
-    expect(forwarded(host, "x-lobbystack-brand")).toBe("host");
-    expect(forwarded(host, "x-lobbystack-brand-origin")).toBeNull();
+    const host = await visit("https://app.example.test/api/auth/sign-in/email", { method: "POST", headers: { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test", origin: "https://app.example.test" } });
+    expect(forwarded(host, "x-callcenter-brand")).toBe("host");
+    expect(forwarded(host, "x-callcenter-brand-origin")).toBeNull();
     // Sign-in on a hostname no brand answers for never reaches Better Auth.
     expect((await visit("https://unknown.portal.example.test/api/auth/sign-in/email", { method: "POST", headers: forged })).status).toBe(404);
   });
@@ -545,7 +545,7 @@ describe("a partner's host", () => {
       expect(rewrittenPath(page), path).toBe(`/partner-site/${partnerId}${path}`);
       expect(new URL(page.headers.get("x-middleware-rewrite")!).search, path).toBe("?campaign=fall");
       expect(page.headers.get("cache-control"), path).toBe("public, s-maxage=60, stale-while-revalidate=60");
-      expect(forwarded(page, "x-lobbystack-brand"), path).toBe(`partner:${partnerId}`);
+      expect(forwarded(page, "x-callcenter-brand"), path).toBe(`partner:${partnerId}`);
     }
     const french = await visit("https://bright.portal.example.test/fr/login");
     expect(french.headers.get("content-language")).toBe("fr");

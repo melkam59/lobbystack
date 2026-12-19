@@ -26,12 +26,12 @@ function Controls() {
 }
 
 beforeEach(() => {
-  const storage = new Map<string, string>([["lobbystack.locale", "en"]]);
+  const storage = new Map<string, string>([["callcenter.locale", "en"]]);
   vi.stubGlobal("localStorage", {
     getItem: (key: string) => storage.get(key) ?? null,
     setItem: (key: string, value: string) => { storage.set(key, value); },
   });
-  document.cookie = "lobbystack.locale=en; path=/";
+  document.cookie = "callcenter.locale=en; path=/";
 });
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
@@ -60,7 +60,7 @@ it("keeps the language the operator picks instead of restoring the one stored at
   expect(screen.getByRole("heading").textContent).toBe("Réglages");
   expect(screen.getByTestId("locale").textContent).toBe("fr");
   expect(i18n.language).toBe("fr");
-  expect(window.localStorage.getItem("lobbystack.locale")).toBe("fr");
-  expect(document.cookie).toContain("lobbystack.locale=fr");
+  expect(window.localStorage.getItem("callcenter.locale")).toBe("fr");
+  expect(document.cookie).toContain("callcenter.locale=fr");
   expect(fetchMock).toHaveBeenCalledWith("/api/preferences/locale", expect.objectContaining({ method: "PATCH", body: JSON.stringify({ locale: "fr" }) }));
 });

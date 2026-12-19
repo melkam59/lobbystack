@@ -3,13 +3,13 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 
 const markdown = `---
 title: Tarifs de réceptionniste IA pour petites entreprises
-description: Comparez les forfaits Free, Starter, Pro et Enterprise de LobbyStack, avec minutes vocales, facturation annuelle, notifications SMS et tarifs de dépassement.
+description: Comparez les forfaits Free, Starter, Pro et Enterprise de Digital Construct, avec minutes vocales, facturation annuelle, notifications SMS et tarifs de dépassement.
 url: ${absoluteUrl("/fr/pricing/")}
 ---
 
-# Tarifs LobbyStack
+# Tarifs Digital Construct
 
-LobbyStack propose Free, Starter, Pro et Enterprise. Les forfaits évoluent surtout selon le volume plutôt qu’en bloquant les fonctions de base.
+Digital Construct propose Free, Starter, Pro et Enterprise. Les forfaits évoluent surtout selon le volume plutôt qu’en bloquant les fonctions de base.
 
 ## Forfaits
 
@@ -34,5 +34,5 @@ export const GET = () =>
     canonical: absoluteUrl("/fr/pricing/"),
     title: "Tarifs de réceptionniste IA pour petites entreprises",
     description:
-      "Comparez les forfaits Free, Starter, Pro et Enterprise de LobbyStack, avec minutes vocales, facturation annuelle, notifications SMS et tarifs de dépassement.",
+      "Comparez les forfaits Free, Starter, Pro et Enterprise de Digital Construct, avec minutes vocales, facturation annuelle, notifications SMS et tarifs de dépassement.",
   })

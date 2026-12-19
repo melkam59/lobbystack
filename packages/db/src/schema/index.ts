@@ -154,7 +154,7 @@ export const verifications = pgTable(
   (table) => [index("verifications_identifier_idx").on(table.identifier)],
 );
 
-// A company that resells LobbyStack under its own brand. Its slug is also its
+// A company that resells Digital Construct Call Center under its own brand. Its slug is also its
 // subdomain's label under the partner base domain.
 export const partners = pgTable(
   "partners",
@@ -440,7 +440,7 @@ export const partnerPlatformKeys = pgTable(
   ],
 );
 
-// A partner's templates (migration 0148): a business's setup in the lobbystack onboard file format, which the
+// A partner's templates (migration 0148): a business's setup in the callcenter onboard file format, which the
 // partner starts new businesses from. Saved once, never changed.
 export const businessTemplates = pgTable(
   "business_templates",
@@ -620,7 +620,7 @@ export const services = pgTable(
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     // A Cal.com or Calendly event type the service follows (migration 0221): its
     // name, length, description and price, and its open times, which the
-    // reconcile job copies into calendarSlots. "manual" services keep LobbyStack's availability.
+    // reconcile job copies into calendarSlots. "manual" services keep Digital Construct Call Center's availability.
     // No action on delete: a disconnect unlinks its services first (migration 0221).
     calendarConnectionId: uuid("calendar_connection_id").references((): AnyPgColumn => calendarConnections.id),
     calendarEventTypeId: text("calendar_event_type_id"),
@@ -1332,7 +1332,7 @@ export const knowledgeDocuments = pgTable(
 
 /**
  * A 4-digit code texted to the number a website caller gave, which they read
- * back before LobbyStack records their yes to texts (migration 0224). Only the
+ * back before Digital Construct Call Center records their yes to texts (migration 0224). Only the
  * code's hash is kept.
  */
 export const webCallPhoneChecks = pgTable(
@@ -1523,7 +1523,7 @@ export const agentRules = pgTable(
     // The agent this rule shapes.
     agentId: uuid("agent_id").notNull(),
     // The one channel the rule applies on (voice covers browser calls too). Null: every channel.
-    // agent_rules_channel_check holds it to ruleChannels in @lobbystack/shared.
+    // agent_rules_channel_check holds it to ruleChannels in @callcenter/shared.
     channel: varchar("channel", { length: 16 }).$type<"voice" | "sms" | "web_chat" | "instagram">(),
     ...legacyId,
     ...timestamps,
@@ -1738,7 +1738,7 @@ export const billingAccounts = pgTable(
     currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
     overageSpendingCapCents: integer("overage_spending_cap_cents"),
     // A partner's business (migration 0142): the package its partner sells it,
-    // or null when the partner bills it outside LobbyStack, and its
+    // or null when the partner bills it outside Digital Construct Call Center, and its
     // subscription on the partner's Stripe account. Only the system actor
     // writes these.
     packageId: uuid("package_id").references(() => partnerPackages.id, { onDelete: "set null" }),
@@ -2440,7 +2440,7 @@ export const apiKeys = pgTable(
   ],
 );
 
-// The app name and logo the deployment shows in place of LobbyStack, chosen
+// The app name and logo the deployment shows in place of Digital Construct Call Center, chosen
 // once in onboarding. One row at most; BRAND_APP_NAME and BRAND_LOGO_URL win
 // over it. Only app.save_initial_branding writes it.
 export const deploymentBranding = pgTable("deployment_branding", {
@@ -2548,7 +2548,7 @@ export const webhookDeliveryAttempts = pgTable(
 );
 
 // OAuth 2.1 for MCP clients, owned by Better Auth's oauth-provider plugin and
-// written with the lobbystack_auth role. Property names are the plugin's field
+// written with the callcenter_auth role. Property names are the plugin's field
 // names. A grant is an oauth_consents row: one client, one user, one business
 // (reference_id holds the business id).
 const oauthId = { id: text("id").primaryKey().default(sql`gen_random_uuid()::text`) };
@@ -2700,9 +2700,9 @@ export const oauthConsents = pgTable(
     scopes: text("scopes").array().notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }),
     updatedAt: timestamp("updated_at", { withTimezone: true }),
-    // LobbyStack's own column: when the grant last made an MCP request.
+    // Digital Construct Call Center's own column: when the grant last made an MCP request.
     lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
-    // LobbyStack's own column: which MCP tools the grant reaches, 1 for the hand-written ones (migration 0223).
+    // Digital Construct Call Center's own column: which MCP tools the grant reaches, 1 for the hand-written ones (migration 0223).
     mcpToolsVersion: smallint("mcp_tools_version").default(2).notNull(),
   },
   (table) => [index("oauth_consents_grant_idx").on(table.clientId, table.userId, table.referenceId), index("oauth_consents_reference_idx").on(table.referenceId)],

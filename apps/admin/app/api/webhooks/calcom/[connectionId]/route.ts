@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
-import { getCalendarWebhook, queueCalendarWebhookSync, resolveBusinessByCalendarWebhook } from "@lobbystack/domain";
-import { CALCOM_WEBHOOK_TRIGGERS, SecretBox, verifyCalcomWebhookSignature } from "@lobbystack/providers";
+import { getCalendarWebhook, queueCalendarWebhookSync, resolveBusinessByCalendarWebhook } from "@callcenter/domain";
+import { CALCOM_WEBHOOK_TRIGGERS, SecretBox, verifyCalcomWebhookSignature } from "@callcenter/providers";
 import { asApiResponse } from "@/lib/api-helpers";
 import { enforceCalendarWebhookClientLimit, enforceCalendarWebhookConnectionLimit } from "@/lib/calendar-webhook-limit";
 import { createWorkerDomainContext } from "@/lib/domain-context";

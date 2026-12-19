@@ -4,7 +4,7 @@ seoTitle: "Virtuelni asistent za stomatologe: cene 2026"
 description: "Virtuelni asistent ili usluga uživo za stomatološku ordinaciju: uporedite cene, HIPAA, zakazivanje u Dentrix ili Open Dental i hitne pozive noću. Novembar 2026."
 pubDate: 2026-11-23T09:00:00-05:00
 updatedDate: 2026-11-23T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/dental-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "dental-answering-service"
 
 Usluga javljanja na pozive za **stomatološku ordinaciju**, sa agentom uživo ili kao AI **virtuelni asistent**, odgovara na telefon ordinacije kada recepcija ne može: za vreme pauze, posle radnog vremena ili kada stigne više pacijenata odjednom. U novembru 2026, u SAD, usluge uživo kao što su Ruby i Specialty Answering Service koštaju od 188 do 485 dolara za 40 poziva mesečno i kažu da pozive obrađuju u skladu sa HIPAA. AI recepcioneri napravljeni za stomatologe, kao što su Dentina i Viva, koštaju od 299 do 699 dolara mesečno i zakazuju termine u Vašem softveru za vođenje ordinacije.
 
-LobbyStack je sastavio ovaj spisak i prodaje AI recepcionera, pa ga nalazite u AI delu, zajedno sa njegovim ograničenjima. Ne tvrdi da je usklađen sa HIPAA i ne povezuje se ni sa jednim softverom za vođenje ordinacije.
+Digital Construct je sastavio ovaj spisak i prodaje AI recepcionera, pa ga nalazite u AI delu, zajedno sa njegovim ograničenjima. Ne tvrdi da je usklađen sa HIPAA i ne povezuje se ni sa jednim softverom za vođenje ordinacije.
 
 **Cene smo proverili 23. novembra 2026.** Tog dana smo svaku cenu pročitali na sajtu dobavljača, u američkim dolarima bez poreza, zajedno sa njegovom stranicom za stomatologe ili zdravstvo. Ove usluge su namenjene ordinacijama u SAD, a HIPAA je američki zakon o zdravstvenim podacima. U Srbiji tražite lokalne cene i zaštitu koju propisuje zakon o zaštiti podataka o ličnosti, pa ih uporedite sa načinima naplate iz ovog teksta. Za celo tržište pogledajte [koliko košta usluga javljanja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Birajte prema dva pitanja. Da li Vaš odgovorni za usklađenost traži dobavlja�
 - **Dentina, najbolji AI za zakazivanje u softveru ordinacije:** neograničeni pozivi od 299 dolara po ordinaciji mesečno uz godišnju naplatu, sa upisom u 11 sistema.
 - **Viva AI, najbolji AI za mnogo jezika i kampanje:** HIPAA i SOC 2 Type II sa potpisanim BAA ugovorom, više od 100 jezika, od 349 dolara mesečno.
 - **Peerlogic, najbolji AI uz stomatološku telefonsku centralu:** AI recepcioner dolazi sa njegovim VoIP telefonima u Premium paketu od 699 dolara.
-- **LobbyStack (naš), najbolji za ordinacije na Google Calendar-u, Cal.com-u ili Calendly-ju:** 30 dolara mesečno za 150 minuta, bez naknade za podešavanje, ako Vaša provera usklađenosti prihvata dobavljača koji ne tvrdi da poštuje HIPAA.
+- **Digital Construct (naš), najbolji za ordinacije na Google Calendar-u, Cal.com-u ili Calendly-ju:** 30 dolara mesečno za 150 minuta, bez naknade za podešavanje, ako Vaša provera usklađenosti prihvata dobavljača koji ne tvrdi da poštuje HIPAA.
 
 ## Kako se porede usluge za stomatološke ordinacije?
 
@@ -46,7 +46,7 @@ Tabela obuhvata tri usluge uživo i pet AI usluga. Naplaćuju po minutu, po kred
 | [Viva AI](https://www.getviva.ai/) | AI, samo stomatologija | 349 $/mes. za 4.000 kredita | 10 kredita po minutu AI poziva | Da, uz BAA | „Svi glavni" | 349 $ | 349 $ |
 | [Peerlogic](https://www.peerlogic.com/pricing-page) | AI uz svoju centralu | 699 $/mes. za Premium | Mesečni paket | Da | Sinhronizacija u svakom paketu | 699 $ | 699 $ |
 | [Arini](https://www.arini.ai/) | AI, samo stomatologija | Cena na upit | Nije objavljena | Nema na početnoj stranici | „Vaši postojeći sistemi" | Cena na upit | Cena na upit |
-| [LobbyStack](/sr/pricing/) (naš) | AI | 30 $/mes. za 150 min | Po sekundi | Ne tvrdi | Ne | 30 $ | 60 $ |
+| [Digital Construct](/sr/pricing/) (naš) | AI | 30 $/mes. za 150 min | Po sekundi | Ne tvrdi | Ne | 30 $ | 60 $ |
 
 Deo o troškovima, niže, pokazuje paket i račun iza svakog polja.
 
@@ -74,7 +74,7 @@ Dvojezični recepcioneri primaju pozive na španskom od 8 do 22 časa po istočn
 
 ## Postoji li AI virtuelni asistent za stomatologe?
 
-Postoji. Dentina, Viva AI, Peerlogic i Arini prodaju AI recepcionere napravljene samo za stomatološke i druge zdravstvene ordinacije, i sva četiri kažu da rade sa Vašim softverom za vođenje ordinacije. Opšti AI recepcioneri kao što je LobbyStack koštaju manje i umesto toga zakazuju u kalendar.
+Postoji. Dentina, Viva AI, Peerlogic i Arini prodaju AI recepcionere napravljene samo za stomatološke i druge zdravstvene ordinacije, i sva četiri kažu da rade sa Vašim softverom za vođenje ordinacije. Opšti AI recepcioneri kao što je Digital Construct koštaju manje i umesto toga zakazuju u kalendar.
 
 ### Dentina: najbolji AI za zakazivanje u softveru ordinacije
 
@@ -96,17 +96,17 @@ Peerlogic prodaje stomatološku telefonsku centralu sa AI-jem ([stranica sa cena
 
 [Arini](https://www.arini.ai/) pravi AI za stomatološke grupe, od jedne ordinacije do DSO mreža sa više od 100 lokacija. Prima pozive kada je linija zauzeta i posle radnog vremena, i vodi kampanje za vraćanje pacijenata i potvrde termina. Početna stranica kaže da se agenti povezuju sa Vašim postojećim sistemima, a Arini ne objavljuje cene.
 
-### LobbyStack (naš): najbolji za ordinacije na Google Calendar-u, Cal.com-u ili Calendly-ju
+### Digital Construct (naš): najbolji za ordinacije na Google Calendar-u, Cal.com-u ili Calendly-ju
 
-LobbyStack paket Starter košta 30 dolara mesečno za 150 minuta, zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, zatim 0,18 dolara. Uz godišnju naplatu koštaju 24 i 80 dolara mesečno, a nijedan paket nema naknadu za podešavanje. LobbyStack meri potrošnju u sekundama i ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
+Digital Construct paket Starter košta 30 dolara mesečno za 150 minuta, zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, zatim 0,18 dolara. Uz godišnju naplatu koštaju 24 i 80 dolara mesečno, a nijedan paket nema naknadu za podešavanje. Digital Construct meri potrošnju u sekundama i ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
 
 Javlja se na liniju Vaše ordinacije kada je preusmerite: kada je zauzeto, za vreme pauze, posle radnog vremena ili na svaki poziv. Beleži ime novog pacijenta, osiguravača i razlog posete, pa zakazuje slobodan termin u Google Calendar-u, Cal.com-u ili Calendly-ju u okviru Vašeg radnog vremena. Ako pacijent pristane, šalje SMS potvrdu i podsetnik 24 sata ranije na brojeve iz SAD, Kanade i Portorika. Vi određujete koji su simptomi hitni, na primer otok, temperatura ili izbijen zub, a on te pozive prebacuje na Vaš broj za preusmeravanje, na primer mobilni dežurnog stomatologa. Svaki poziv počinje na podrazumevanom jeziku ordinacije, a recepcioner menja jezik kada pacijent govori neki drugi, na više od 70 jezika preko OpenAI GPT-Live modela.
 
-Ograničenja su u stomatološkoj ordinaciji važnija nego u većini firmi. LobbyStack ne tvrdi da je usklađen sa HIPAA. Ne povezuje se sa Dentrix-om, Open Dental-om, Eaglesoft-om ni sa jednim drugim softverom za ordinacije, pa Vaš tim prepisuje termine. Ne proverava osiguranje, ne vodi kampanje za podsećanje i ne odgovara na SMS poruke pacijenata. Samostalni hosting čuva LobbyStack kopiju zapisa o pozivima na Vašim serverima, ali Twilio i OpenAI i dalje obrađuju zvuk. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Stranica [AI recepcioner za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/) opisuje podešavanje.
+Ograničenja su u stomatološkoj ordinaciji važnija nego u većini firmi. Digital Construct ne tvrdi da je usklađen sa HIPAA. Ne povezuje se sa Dentrix-om, Open Dental-om, Eaglesoft-om ni sa jednim drugim softverom za ordinacije, pa Vaš tim prepisuje termine. Ne proverava osiguranje, ne vodi kampanje za podsećanje i ne odgovara na SMS poruke pacijenata. Samostalni hosting čuva Digital Construct kopiju zapisa o pozivima na Vašim serverima, ali Twilio i OpenAI i dalje obrađuju zvuk. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Stranica [AI recepcioner za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/) opisuje podešavanje.
 
 ## Koliko košta usluga javljanja na pozive za stomatološku ordinaciju?
 
-Za 40 poziva od po tri minuta mesečno, usluge uživo sa ovog spiska koštaju od 187,80 do 485 dolara, a AI usluge od 30 do 699 dolara. Za 100 poziva usluge uživo koštaju od 384,20 do 1.160 dolara, dok Dentina, Viva i Peerlogic ostaju na fiksnoj ceni, a LobbyStack košta 60 dolara. Arini ne objavljuje cene, pa ga nismo uračunali.
+Za 40 poziva od po tri minuta mesečno, usluge uživo sa ovog spiska koštaju od 187,80 do 485 dolara, a AI usluge od 30 do 699 dolara. Za 100 poziva usluge uživo koštaju od 384,20 do 1.160 dolara, dok Dentina, Viva i Peerlogic ostaju na fiksnoj ceni, a Digital Construct košta 60 dolara. Arini ne objavljuje cene, pa ga nismo uračunali.
 
 ### Mesec poziva posle radnog vremena (40 poziva) i mesec gužve (100 poziva)
 
@@ -118,13 +118,13 @@ Svaki red prikazuje najjeftiniju opciju za 40 poziva (120 minuta), pa za 100 poz
 - **Dentina:** 299 $ za oba obima uz godišnju naplatu, ili 399 $ za prebacivanje i prosleđivanje hitnih poziva
 - **Viva AI:** 349 $ za oba obima, jer 300 minuta troši 3.000 od 4.000 kredita u paketu Gold
 - **Peerlogic:** 699 $ za oba obima, sa uključenom centralom
-- **LobbyStack (naš):** 30 $; 30 $ + 150 x 0,20 $ = 60 $
+- **Digital Construct (naš):** 30 $; 30 $ + 150 x 0,20 $ = 60 $
 
 ### Naknade koje menjaju račun
 
 SAS naplaćuje 0,10 dolara po minutu da Vam prebaci pacijenta. Dentinine cene podrazumevaju godišnju naplatu, a odlazne kampanje se plaćaju posebno. Viva naplaćuje 0,10 dolara po kreditu iznad Vaše kvote, a Peerlogic dodaje 35 dolara mesečno za svaku dodatnu glasovnu liniju. Ordinacija sa tri stomatologa plaća 650 dolara mesečno u Vivinom paketu Unlimited.
 
-LobbyStack nema naknadu za podešavanje ni u jednom paketu. Na Starter i Pro paketu vlasnik može da postavi mesečnu granicu potrošnje za prekoračenje, a LobbyStack je podrazumevano ne postavlja. Kada potrošnja dostigne granicu, novi pozivi dobijaju signal zauzeća.
+Digital Construct nema naknadu za podešavanje ni u jednom paketu. Na Starter i Pro paketu vlasnik može da postavi mesečnu granicu potrošnje za prekoračenje, a Digital Construct je podrazumevano ne postavlja. Kada potrošnja dostigne granicu, novi pozivi dobijaju signal zauzeća.
 
 ## Da li usluga za stomatološku ordinaciju mora da bude usklađena sa HIPAA?
 
@@ -139,13 +139,13 @@ U SAD, uglavnom da. Pacijenti telefonom govore zdravstvene detalje, kao što su 
 | Viva AI | Usklađena sa HIPAA i SOC 2 Type II, uz BAA potpisan sa svakom ordinacijom |
 | Peerlogic | Usklađenost sa HIPAA i sertifikat SOC 2 u svakom paketu |
 | Arini | Nema pominjanja HIPAA na početnoj stranici |
-| LobbyStack (naš) | Ne tvrdi da je usklađen sa HIPAA |
+| Digital Construct (naš) | Ne tvrdi da je usklađen sa HIPAA |
 
-Tvrdnja na sajtu ne zamenjuje potpisan ugovor. Tražite BAA od svakog finaliste pre nego što pacijenti počnu da zovu, i proverite gde čuva snimke i koliko dugo. LobbyStack čuva snimke i transkripte 90 dana na plaćenim paketima.
+Tvrdnja na sajtu ne zamenjuje potpisan ugovor. Tražite BAA od svakog finaliste pre nego što pacijenti počnu da zovu, i proverite gde čuva snimke i koliko dugo. Digital Construct čuva snimke i transkripte 90 dana na plaćenim paketima.
 
 ## Koje usluge zakazuju u Dentrix, Open Dental ili Eaglesoft?
 
-Dentina navodi sva tri među 11 sistema. Viva kaže da se povezuje sa svim glavnim sistemima, a Peerlogic navodi sinhronizaciju u svakom paketu, ali nijedan od njih ne navodi sisteme na stranicama koje smo pročitali. Usluge uživo zakazuju u kalendar, a PATLive softver za vođenje ordinacije pominje samo uopšteno. LobbyStack se ne povezuje ni sa jednim.
+Dentina navodi sva tri među 11 sistema. Viva kaže da se povezuje sa svim glavnim sistemima, a Peerlogic navodi sinhronizaciju u svakom paketu, ali nijedan od njih ne navodi sisteme na stranicama koje smo pročitali. Usluge uživo zakazuju u kalendar, a PATLive softver za vođenje ordinacije pominje samo uopšteno. Digital Construct se ne povezuje ni sa jednim.
 
 | Usluga | Dentrix | Open Dental | Eaglesoft | Kako |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ Dentina navodi sva tri među 11 sistema. Viva kaže da se povezuje sa svim glavn
 | PATLive | Nije naveden | Nije naveden | Nije naveden | Ugrađene integracije sa softverom za ordinacije |
 | Specialty Answering Service | Nije naveden | Nije naveden | Nije naveden | Vaš onlajn kalendar ili kalendar SAS-a |
 | Ruby | Nije naveden | Nije naveden | Nije naveden | Zapier i kalendari; potvrditi pri uvođenju |
-| LobbyStack (naš) | Ne | Ne | Ne | Google Calendar, Cal.com, Calendly; webhookovi i REST API |
+| Digital Construct (naš) | Ne | Ne | Ne | Google Calendar, Cal.com, Calendly; webhookovi i REST API |
 
 Ako Vam raspored živi u Dentrix-u i želite da tu upišete nove pacijente tokom poziva, počnite od Dentine, Vive ili Peerlogic-a. Tražite od svakog da tokom probe zakaže probni termin u Vašem softveru.
 
@@ -169,7 +169,7 @@ Usluge se razlikuju po tome ko odlučuje šta je hitno, kako dežurni stomatolog
 - **PATLive:** agenti prenose hitne detalje Vašem dežurnom timu.
 - **Dentina:** prosleđivanje hitnih poziva i poziva posle radnog vremena i prebacivanje uz sažetak dolaze sa paketom Premium.
 - **Viva AI:** hitni slučajevi pokreću upozorenja, a Platinum navodi prebacivanje poziva uživo.
-- **LobbyStack (naš):** Vi određujete pitanja za trijažu i koji odgovori znače hitno, a on prebacuje hitne pozive na Vaš broj za preusmeravanje. Ako prebacivanje ne uspe, nudi da zabeleži poruku, a Vaš tim može da dobije upozorenje „Live call transfer failed".
+- **Digital Construct (naš):** Vi određujete pitanja za trijažu i koji odgovori znače hitno, a on prebacuje hitne pozive na Vaš broj za preusmeravanje. Ako prebacivanje ne uspe, nudi da zabeleži poruku, a Vaš tim može da dobije upozorenje „Live call transfer failed".
 
 U skriptu unesite sopstvena uputstva za pozive posle radnog vremena, svojim rečima, i neka ih Vaš stomatolog odobri. Pre potpisivanja testirajte jedan hitan poziv kod svakog finaliste.
 
@@ -185,7 +185,7 @@ Ako Vaša ordinacija traži BAA, odbacite svakog dobavljača koji ga ne potpisuj
 
 ### 3. Obavite tri probna poziva
 
-Pozovite svakog finalistu tri puta: kao novi pacijent koji pita da li primate njegovo osiguranje, kao pacijent sa otokom u 21 čas i kao pacijent koji pomera čišćenje kamenca. Jedan poziv obavite na srpskom ili španskom ako Vaši pacijenti govore te jezike. Proverite šta piše u sažetku, gde je završio termin i da li je zazvonio dežurni telefon. Probe: SAS 14 dana, Dentina i Viva 30 dana, besplatna proba kod PATLive-a i LobbyStack Free, sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
+Pozovite svakog finalistu tri puta: kao novi pacijent koji pita da li primate njegovo osiguranje, kao pacijent sa otokom u 21 čas i kao pacijent koji pomera čišćenje kamenca. Jedan poziv obavite na srpskom ili španskom ako Vaši pacijenti govore te jezike. Proverite šta piše u sažetku, gde je završio termin i da li je zazvonio dežurni telefon. Probe: SAS 14 dana, Dentina i Viva 30 dana, besplatna proba kod PATLive-a i Digital Construct Free, sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
 
 ### 4. Zadržite broj ordinacije
 
@@ -195,27 +195,27 @@ Preusmerite postojeći broj kod svog operatera za zauzetu liniju, vreme posle za
 
 ### Koliko mesečno košta usluga javljanja za stomatološku ordinaciju?
 
-Za 40 poziva od po tri minuta, usluge uživo sa ovog spiska koštaju od 187,80 do 485 dolara mesečno, a stomatološki AI recepcioneri od 299 do 699 dolara. LobbyStack košta 30 dolara. Za 100 poziva usluge uživo koštaju od 384,20 do 1.160 dolara, jer naplaćuju po minutu.
+Za 40 poziva od po tri minuta, usluge uživo sa ovog spiska koštaju od 187,80 do 485 dolara mesečno, a stomatološki AI recepcioneri od 299 do 699 dolara. Digital Construct košta 30 dolara. Za 100 poziva usluge uživo koštaju od 384,20 do 1.160 dolara, jer naplaćuju po minutu.
 
 ### Može li usluga za stomatologe da zakazuje termine?
 
-Može. Usluge uživo zakazuju u Vaš onlajn kalendar ili u svoj, a Dentina, Viva i Peerlogic zakazuju u Vaš softver za vođenje ordinacije tokom poziva. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly, ili čuva željeno vreme kao zahtev koji Vaš tim potvrđuje.
+Može. Usluge uživo zakazuju u Vaš onlajn kalendar ili u svoj, a Dentina, Viva i Peerlogic zakazuju u Vaš softver za vođenje ordinacije tokom poziva. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly, ili čuva željeno vreme kao zahtev koji Vaš tim potvrđuje.
 
 ### Da li je AI recepcioner bezbedan za stomatološku ordinaciju?
 
-To zavisi od Vaših zahteva za usklađenost. Viva kaže da potpisuje BAA sa svakom ordinacijom, a Dentina i Peerlogic kažu da su usklađeni sa HIPAA. LobbyStack ne tvrdi da je usklađen sa HIPAA, pa se posavetujte sa odgovornim za usklađenost pre nego što pacijenti počnu da ga zovu.
+To zavisi od Vaših zahteva za usklađenost. Viva kaže da potpisuje BAA sa svakom ordinacijom, a Dentina i Peerlogic kažu da su usklađeni sa HIPAA. Digital Construct ne tvrdi da je usklađen sa HIPAA, pa se posavetujte sa odgovornim za usklađenost pre nego što pacijenti počnu da ga zovu.
 
 ### Mogu li da koristim uslugu samo za vreme pauze i posle radnog vremena?
 
-Možete. Podesite operatera da prosleđuje neodgovorene pozive za vreme pauze i sve pozive posle zatvaranja. Ruby, SAS, PATLive i Dentina opisuju pokrivanje zauzete linije i vremena posle zatvaranja. LobbyStack odgovara na ono što mu operater prosledi, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
+Možete. Podesite operatera da prosleđuje neodgovorene pozive za vreme pauze i sve pozive posle zatvaranja. Ruby, SAS, PATLive i Dentina opisuju pokrivanje zauzete linije i vremena posle zatvaranja. Digital Construct odgovara na ono što mu operater prosledi, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
 
 ### Može li usluga za stomatologe da odgovara na drugim jezicima?
 
-Može. Ruby nudi španski 24/7, PATLive od 8 do 22 časa po istočnom vremenu, a SAS zapošljava agente koji govore engleski i španski. Dentina pokriva engleski i španski u paketu Standard i do 57 jezika u paketu Premium, a Viva navodi više od 100. LobbyStack odgovara na jeziku pacijenta, na više od 70 jezika, uključujući srpski. Radno vreme na španskom i doplate drugih usluga poredimo u vodiču za [dvojezične usluge odgovaranja na pozive](/sr/blog/bilingual-answering-service/).
+Može. Ruby nudi španski 24/7, PATLive od 8 do 22 časa po istočnom vremenu, a SAS zapošljava agente koji govore engleski i španski. Dentina pokriva engleski i španski u paketu Standard i do 57 jezika u paketu Premium, a Viva navodi više od 100. Digital Construct odgovara na jeziku pacijenta, na više od 70 jezika, uključujući srpski. Radno vreme na španskom i doplate drugih usluga poredimo u vodiču za [dvojezične usluge odgovaranja na pozive](/sr/blog/bilingual-answering-service/).
 
 ## Kako smo proverili ove usluge
 
-Svaku cenu i tvrdnju pročitali smo 23. novembra 2026, na sajtu samog dobavljača. Usluge bez objavljene cene označavamo kao „cena na upit", a različite jedinice naplate poredimo samo za broj poziva naveden gore. Pominjanje HIPAA u tabeli znači da to tvrdi sajt dobavljača; nijednog dobavljača nismo proveravali. LobbyStack brojke potiču sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena planiramo za februar 2027.
+Svaku cenu i tvrdnju pročitali smo 23. novembra 2026, na sajtu samog dobavljača. Usluge bez objavljene cene označavamo kao „cena na upit", a različite jedinice naplate poredimo samo za broj poziva naveden gore. Pominjanje HIPAA u tabeli znači da to tvrdi sajt dobavljača; nijednog dobavljača nismo proveravali. Digital Construct brojke potiču sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena planiramo za februar 2027.
 
 Izvori:
 
@@ -232,6 +232,6 @@ Izvori:
 - **Ljudi na svakom pozivu i potpisan BAA:** Ruby, ili Specialty Answering Service za manji račun.
 - **Termini upisani u Dentrix, Open Dental ili Eaglesoft:** Dentina ili Viva AI.
 - **Nova telefonska centrala sa uključenim AI-jem:** Peerlogic.
-- **Pozivi kada je zauzeto i posle radnog vremena, zakazani u Google Calendar, Cal.com ili Calendly za 30 do 100 dolara mesečno, bez zahteva za HIPAA iz Vaše provere usklađenosti:** LobbyStack.
+- **Pozivi kada je zauzeto i posle radnog vremena, zakazani u Google Calendar, Cal.com ili Calendly za 30 do 100 dolara mesečno, bez zahteva za HIPAA iz Vaše provere usklađenosti:** Digital Construct.
 
-Želite da čujete kako LobbyStack prima poziv novog pacijenta pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [LobbyStack stranici sa cenama](/sr/pricing/) ili pročitajte kako prima pozive pacijenata na stranici [AI recepcioner za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/).
+Želite da čujete kako Digital Construct prima poziv novog pacijenta pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [Digital Construct stranici sa cenama](/sr/pricing/) ili pročitajte kako prima pozive pacijenata na stranici [AI recepcioner za stomatološke ordinacije](/sr/solutions/ai-receptionist-for-dental-offices/).

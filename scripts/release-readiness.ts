@@ -70,7 +70,7 @@ const coreE2eGate: Gate = {
   commandName: "playwright-functional-fixtures",
   executable: "pnpm",
   args: [
-    "--filter", "@lobbystack/admin", "exec", "playwright", "test",
+    "--filter", "@callcenter/admin", "exec", "playwright", "test",
     "--reporter=json",
   ],
   e2e: true,
@@ -97,7 +97,7 @@ const stagingRequired = [
 
 const e2eRequired = [
   "RELEASE_E2E_WORKER_PAUSED", "PLAYWRIGHT_BASE_URL", "REPLACEMENT_E2E_DATABASE_URL",
-  "LOBBYSTACK_APP_DATABASE_URL", "LOBBYSTACK_AUTH_DATABASE_URL", "LOBBYSTACK_WORKER_DATABASE_URL", "LOBBYSTACK_DISPATCHER_DATABASE_URL", "WIDGET_E2E", "PASSWORD_RECOVERY_E2E",
+  "CALLCENTER_APP_DATABASE_URL", "CALLCENTER_AUTH_DATABASE_URL", "CALLCENTER_WORKER_DATABASE_URL", "CALLCENTER_DISPATCHER_DATABASE_URL", "WIDGET_E2E", "PASSWORD_RECOVERY_E2E",
   "WEBSITE_IMPORT_E2E", "DEMO_OPERATOR_E2E", "PARITY_PORT_OPERATOR_STORAGE_STATE_FR",
   "PARITY_PORT_OPERATOR_STORAGE_STATE_EN", "PARITY_OPERATOR_USER_ID",
   "PROSPECT_DEMO_OPERATOR_EMAIL", "BETTER_AUTH_SECRET",
@@ -159,7 +159,7 @@ export function stagingConfigurationProblems(environment: NodeJS.ProcessEnv): st
   for (const name of ["DATABASE_URL", "REPLACEMENT_MIGRATOR_DATABASE_URL", "REPLACEMENT_APP_DATABASE_URL", "REPLACEMENT_WORKER_DATABASE_URL"]) {
     if (environment[name] && (urlIsLocal(environment[name]) || !databaseHasCertificationName(environment[name]))) problems.push(`${name} (must target a non-local certification database)`);
   }
-  for (const [name, role] of [["REPLACEMENT_MIGRATOR_DATABASE_URL", "lobbystack_migrator"], ["REPLACEMENT_APP_DATABASE_URL", "lobbystack_app"], ["REPLACEMENT_WORKER_DATABASE_URL", "lobbystack_worker"]] as const) {
+  for (const [name, role] of [["REPLACEMENT_MIGRATOR_DATABASE_URL", "callcenter_migrator"], ["REPLACEMENT_APP_DATABASE_URL", "callcenter_app"], ["REPLACEMENT_WORKER_DATABASE_URL", "callcenter_worker"]] as const) {
     if (environment[name] && !databaseRoleMatches(environment[name], role)) problems.push(`${name} (must use ${role})`);
   }
   const databaseTargets = ["DATABASE_URL", "REPLACEMENT_MIGRATOR_DATABASE_URL", "REPLACEMENT_APP_DATABASE_URL", "REPLACEMENT_WORKER_DATABASE_URL"]
@@ -177,7 +177,7 @@ export function e2eConfigurationProblems(environment: NodeJS.ProcessEnv): string
     if (environment[name] && environment[name] !== "1") problems.push(`${name} (must be 1)`);
   }
   if (environment.PLAYWRIGHT_BASE_URL && !urlIsLocal(environment.PLAYWRIGHT_BASE_URL)) problems.push("PLAYWRIGHT_BASE_URL (must be local)");
-  const roleUrls = [["REPLACEMENT_E2E_DATABASE_URL", "lobbystack_migrator"], ["LOBBYSTACK_APP_DATABASE_URL", "lobbystack_app"], ["LOBBYSTACK_AUTH_DATABASE_URL", "lobbystack_auth"], ["LOBBYSTACK_WORKER_DATABASE_URL", "lobbystack_worker"], ["LOBBYSTACK_DISPATCHER_DATABASE_URL", "lobbystack_dispatcher"]] as const;
+  const roleUrls = [["REPLACEMENT_E2E_DATABASE_URL", "callcenter_migrator"], ["CALLCENTER_APP_DATABASE_URL", "callcenter_app"], ["CALLCENTER_AUTH_DATABASE_URL", "callcenter_auth"], ["CALLCENTER_WORKER_DATABASE_URL", "callcenter_worker"], ["CALLCENTER_DISPATCHER_DATABASE_URL", "callcenter_dispatcher"]] as const;
   for (const [name, role] of roleUrls) {
     if (environment[name] && (!urlIsLocal(environment[name]) || !databaseRoleMatches(environment[name], role))) problems.push(`${name} (must be a local ${role} database)`);
     if (environment[name] && !isDisposableE2eDatabase(environment[name])) problems.push(`${name} (must use a disposable parity_cert_ database)`);

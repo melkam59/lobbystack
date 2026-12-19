@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { MAX_BRAND_LOGO_BYTES, PARTNER_NAME_MAX_LENGTH, brandLogoContentType, brandLogoContentTypes, normalizeBrandColor, type BrandImage, type PartnerRole } from "@lobbystack/shared";
+import { MAX_BRAND_LOGO_BYTES, PARTNER_NAME_MAX_LENGTH, brandLogoContentType, brandLogoContentTypes, normalizeBrandColor, type BrandImage, type PartnerRole } from "@callcenter/shared";
 import { BrandLockup } from "@/components/brand-mark";
 import { PageHeader } from "@/components/page-header";
 import { PartnerDomainSettings } from "@/components/partner-domain-settings";

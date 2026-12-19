@@ -1,4 +1,4 @@
-import { defaultGreeting, normalizeRuntimeLocale, type BusinessContextSnapshot, type RuntimeLocale } from "@lobbystack/shared";
+import { defaultGreeting, normalizeRuntimeLocale, type BusinessContextSnapshot, type RuntimeLocale } from "@callcenter/shared";
 
 /**
  * The snapshot for a call that starts in a language the caller picked, as on the

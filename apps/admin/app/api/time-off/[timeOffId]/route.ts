@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { deleteTimeOff, saveTimeOff } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { deleteTimeOff, saveTimeOff } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

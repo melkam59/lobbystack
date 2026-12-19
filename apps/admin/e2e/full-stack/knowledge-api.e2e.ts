@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { unansweredQuestions } from "@lobbystack/db";
+import { unansweredQuestions } from "@callcenter/db";
 
 import { migrator, removeFixtures, signUpOwner, type Migrator } from "../fixtures/full-stack";
 import { startThirdParties, type ThirdParties } from "../fixtures/third-parties";

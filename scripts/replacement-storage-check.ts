@@ -2,21 +2,21 @@ import { randomUUID } from "node:crypto";
 
 import { eq } from "drizzle-orm";
 
-import { createDatabaseClient, businesses, businessMemberships, outboxMessages, users } from "@lobbystack/db";
-import { createObjectDownload, createUpload, finalizeUpload } from "@lobbystack/domain";
-import { S3StorageProvider } from "@lobbystack/providers";
+import { createDatabaseClient, businesses, businessMemberships, outboxMessages, users } from "@callcenter/db";
+import { createObjectDownload, createUpload, finalizeUpload } from "@callcenter/domain";
+import { S3StorageProvider } from "@callcenter/providers";
 
 const postgresPort = process.env.POSTGRES_PORT ?? "15433";
-const appPassword = process.env.LOBBYSTACK_APP_PASSWORD ?? "replace-with-app-password";
+const appPassword = process.env.CALLCENTER_APP_PASSWORD ?? "replace-with-app-password";
 const postgresPassword = process.env.POSTGRES_PASSWORD ?? "replace-with-a-long-local-password";
-const migrator = createDatabaseClient("lobbystack_migrator", {
-  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+const migrator = createDatabaseClient("callcenter_migrator", {
+  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/callcenter`,
 });
-const app = createDatabaseClient("lobbystack_app", {
-  DATABASE_URL: process.env.REPLACEMENT_APP_DATABASE_URL ?? `postgres://lobbystack_app:${appPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+const app = createDatabaseClient("callcenter_app", {
+  DATABASE_URL: process.env.REPLACEMENT_APP_DATABASE_URL ?? `postgres://callcenter_app:${appPassword}@127.0.0.1:${postgresPort}/callcenter`,
 });
 const storage = new S3StorageProvider({
-  bucket: process.env.S3_BUCKET ?? "lobbystack",
+  bucket: process.env.S3_BUCKET ?? "callcenter",
   region: process.env.S3_REGION ?? "us-east-1",
   endpoint: process.env.REPLACEMENT_S3_ENDPOINT ?? "http://127.0.0.1:9000",
   accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "minioadmin",

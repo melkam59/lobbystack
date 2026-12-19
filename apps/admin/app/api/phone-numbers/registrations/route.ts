@@ -1,7 +1,8 @@
+import { SHORT_APP_NAME } from "@callcenter/shared";
 import { NextResponse } from "next/server";
 
-import { abandonNumberRegistration, assertNumberRegistrationCountry, beginNumberRegistration, listNumberRegistrations, recordNumberRegistrationSubmitted } from "@lobbystack/domain";
-import { isRegistrationInvalidError } from "@lobbystack/providers/telephony/numberRegistration";
+import { abandonNumberRegistration, assertNumberRegistrationCountry, beginNumberRegistration, listNumberRegistrations, recordNumberRegistrationSubmitted } from "@callcenter/domain";
+import { isRegistrationInvalidError } from "@callcenter/providers/telephony/numberRegistration";
 import { asApiResponse, jsonError } from "@/lib/api-helpers";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";
 import { maxSubmissionBytes, readSelection, readSubmission, registrarFor, registrationFieldsError, registrationRequirements, registrationStatusCallbackUrl } from "@/lib/number-registrations";
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
     const price = await getTelephony().carriers[carrier]?.inventory?.getPhoneNumberMonthlyPrice({ countryCode, kind }).catch(() => null);
     const { id } = await beginNumberRegistration(domain, { userId, businessId, countryCode, carrier, selection: readSelection(form.get("selection")), ...(price ? { monthlyPriceCents: price.monthlyCents } : {}), ipCountry: trustedClientCountry(request), browserTimezone: requestBrowserTimezone(request), deviceHash: requestTrialDeviceHash(request) });
     try {
-      const submission = await readSubmission(form, requirements, { label: `LobbyStack ${id}`, ...(carrier === "twilio" ? { statusCallbackUrl: registrationStatusCallbackUrl({ businessId, registrationId: id }) } : {}) });
+      const submission = await readSubmission(form, requirements, { label: `${SHORT_APP_NAME} ${id}`, ...(carrier === "twilio" ? { statusCallbackUrl: registrationStatusCallbackUrl({ businessId, registrationId: id }) } : {}) });
       const registration = await registrar.submit(submission);
       try {
         await recordNumberRegistrationSubmitted(domain, { userId, businessId, registrationId: id, registration });

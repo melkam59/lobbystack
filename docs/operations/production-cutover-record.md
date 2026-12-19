@@ -11,8 +11,8 @@ Legacy Convex production was migrated to the Railway replacement (Next.js admin,
 
 ## Target
 
-- Railway project `lobbystack`, environment `production` (`17162691-75e0-494a-8318-0233cbecf2e0`).
-- Services: `admin`, `worker`, `voice-gateway`, `migrator`, `Postgres`, `Redis-production`, bucket `lobbystack-production`.
+- Railway project `callcenter`, environment `production` (`17162691-75e0-494a-8318-0233cbecf2e0`).
+- Services: `admin`, `worker`, `voice-gateway`, `migrator`, `Postgres`, `Redis-production`, bucket `callcenter-production`.
 
 ## Execution
 
@@ -26,22 +26,22 @@ Legacy Convex production was migrated to the Railway replacement (Next.js admin,
 
 ## Traffic and provider changes
 
-- DNS (`lobbystack.com` zone):
-  - `app.lobbystack.com` CNAME → Railway admin (`pdpg2pbh.up.railway.app`), proxied.
-  - `voice.lobbystack.com` CNAME → Railway voice gateway (`pk6kpy7i.up.railway.app`), proxied.
+- DNS (`callcenter.srv1912542.hstgr.cloud` zone):
+  - `app.callcenter.srv1912542.hstgr.cloud` CNAME → Railway admin (`pdpg2pbh.up.railway.app`), proxied.
+  - `voice.callcenter.srv1912542.hstgr.cloud` CNAME → Railway voice gateway (`pk6kpy7i.up.railway.app`), proxied.
   - Added Railway verification TXT records for both.
-- Twilio (production numbers `+12136686869`, `+18446562290`): SMS webhook → `https://app.lobbystack.com/api/webhooks/twilio/sms`; voice webhook remains `https://voice.lobbystack.com/twilio/voice/inbound` and now resolves to Railway. Development number `+15812027906` was left untouched.
-- Verification: `https://app.lobbystack.com/api/health/ready` 200, `/login` 200; `https://voice.lobbystack.com/health/ready` 200; unsigned Twilio inbound 403.
+- Twilio (production numbers `+12136686869`, `+18446562290`): SMS webhook → `https://app.callcenter.srv1912542.hstgr.cloud/api/webhooks/twilio/sms`; voice webhook remains `https://voice.callcenter.srv1912542.hstgr.cloud/twilio/voice/inbound` and now resolves to Railway. Development number `+15812027906` was left untouched.
+- Verification: `https://app.callcenter.srv1912542.hstgr.cloud/api/health/ready` 200, `/login` 200; `https://voice.callcenter.srv1912542.hstgr.cloud/health/ready` 200; unsigned Twilio inbound 403.
 
 ## Rollback posture
 
-Legacy Convex production remains **paused** (frozen). Before the no-return point, rollback is: restore the two DNS CNAMEs to the legacy targets (`lobbystack-app.pages.dev`, `lepk6x3.lobbystack-voice-prod.fly.dev`), restore the Twilio SMS webhook, and resume the Convex deployment. The imported replacement database is authoritative once writes are accepted there.
+Legacy Convex production remains **paused** (frozen). Before the no-return point, rollback is: restore the two DNS CNAMEs to the legacy targets (`callcenter-app.pages.dev`, `lepk6x3.callcenter-voice-prod.fly.dev`), restore the Twilio SMS webhook, and resume the Convex deployment. The imported replacement database is authoritative once writes are accepted there.
 
 ## Provider endpoints switched
 
-- Twilio (production numbers `+12136686869`, `+18446562290`): SMS webhook now `https://app.lobbystack.com/api/webhooks/twilio/sms`; voice webhook remains `https://voice.lobbystack.com/twilio/voice/inbound`, which resolves to Railway.
-- Polar: the production webhook endpoint ("Convex Polar Events") was repointed to `https://app.lobbystack.com/api/webhooks/polar` (confirmed "Webhook Endpoint Updated"); its secret is unchanged.
-- Google Cloud OAuth client ("AI Receptionist Dev"): added authorized redirect URI `https://app.lobbystack.com/api/calendar/google/callback` (confirmed "OAuth client saved").
+- Twilio (production numbers `+12136686869`, `+18446562290`): SMS webhook now `https://app.callcenter.srv1912542.hstgr.cloud/api/webhooks/twilio/sms`; voice webhook remains `https://voice.callcenter.srv1912542.hstgr.cloud/twilio/voice/inbound`, which resolves to Railway.
+- Polar: the production webhook endpoint ("Convex Polar Events") was repointed to `https://app.callcenter.srv1912542.hstgr.cloud/api/webhooks/polar` (confirmed "Webhook Endpoint Updated"); its secret is unchanged.
+- Google Cloud OAuth client ("AI Receptionist Dev"): added authorized redirect URI `https://app.callcenter.srv1912542.hstgr.cloud/api/calendar/google/callback` (confirmed "OAuth client saved").
 - Resend: only if a delivery webhook is configured; the current API key is send-only and no production delivery webhook was found, so no change was made.
 
 ## Post-cutover corrections
@@ -49,7 +49,7 @@ Legacy Convex production remains **paused** (frozen). Before the no-return point
 - **Twilio account (2026-09-17).** The primary `TWILIO_ACCOUNT_SID`/`TWILIO_AUTH_TOKEN` on `admin`, `worker`, and `voice-gateway` pointed at the staging Twilio account, which owns no phone numbers. Twilio signs webhook requests with the number-owning account's auth token, so `/twilio/voice/inbound` and the SMS webhook returned `403` and callers heard “Application error occurred.” We set the primary credentials and `TWILIO_VERIFY_SERVICE_SID` to the production account that owns the numbers, redeployed the three services, and confirmed the environment and health checks. The alert account already used the correct account.
 - **Email verification on imported users (2026-09-17).** The importer set `email_verified = false` for legacy accounts without an `emailVerificationTime` (82 of 85 users), and `REQUIRE_EMAIL_VERIFICATION=true` made Better Auth reject their sign-ins. We ran `0053_legacy_email_verified_backfill.sql` in production; all 85 accounts are verified and the requirement stays enabled for new sign-ups.
 
-- **Voice gateway removed (later).** Phone calls now reach GPT-Live through the number's carrier, so the voice gateway service is gone ([ADR 0008](../adr/0008-gpt-live-voice.md)). `voice.lobbystack.com` has no DNS record, and the voice entries above describe the cutover only.
+- **Voice gateway removed (later).** Phone calls now reach GPT-Live through the number's carrier, so the voice gateway service is gone ([ADR 0008](../adr/0008-gpt-live-voice.md)). `voice.callcenter.srv1912542.hstgr.cloud` has no DNS record, and the voice entries above describe the cutover only.
 
 ## Outstanding
 

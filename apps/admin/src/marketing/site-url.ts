@@ -1,8 +1,8 @@
-import { LOBBYSTACK_SITE_URL, brandLinks } from "@lobbystack/shared";
+import { CALLCENTER_SITE_URL, brandLinks } from "@callcenter/shared";
 
 /** The marketing site's origin for canonical URLs, sitemaps, and feeds. */
 export function marketingSiteUrl(): string {
-  return brandLinks().siteUrl.replace(/\/$/, "");
+  return (brandLinks().siteUrl ?? "https://callcenter.srv1912542.hstgr.cloud").replace(/\/$/, "");
 }
 
 /**
@@ -10,5 +10,5 @@ export function marketingSiteUrl(): string {
  * serves the same pages under its own origin and keeps them out of search.
  */
 export function isIndexableMarketingSite(): boolean {
-  return marketingSiteUrl() === LOBBYSTACK_SITE_URL;
+  return marketingSiteUrl() === CALLCENTER_SITE_URL;
 }

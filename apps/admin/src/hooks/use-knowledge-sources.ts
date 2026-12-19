@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import type { KnowledgeAction, KnowledgeItem, KnowledgePage, KnowledgeSource } from "@lobbystack/domain";
+import type { KnowledgeAction, KnowledgeItem, KnowledgePage, KnowledgeSource } from "@callcenter/domain";
 import { requestJson } from "@/lib/request-json";
 
 export type { KnowledgeAction, KnowledgeItem, KnowledgePage, KnowledgeSource };

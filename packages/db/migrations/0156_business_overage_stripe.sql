@@ -49,7 +49,7 @@ SECURITY INVOKER
 SET search_path = public, pg_catalog
 AS $$
 BEGIN
-  IF current_user IN ('lobbystack_app', 'lobbystack_worker') AND app.current_actor_type() NOT IN ('system', 'worker') THEN
+  IF current_user IN ('callcenter_app', 'callcenter_worker') AND app.current_actor_type() NOT IN ('system', 'worker') THEN
     RAISE EXCEPTION 'package_billing_locked' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
@@ -95,11 +95,11 @@ AS $$
   FROM public.businesses business
   INNER JOIN public.business_memberships membership ON membership.business_id = business.id AND membership.status = 'active' AND membership.role IN ('business_owner', 'business_admin')
   INNER JOIN public.users person ON person.id = membership.user_id
-  WHERE session_user = 'lobbystack_worker'
+  WHERE session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND business.id = target_business_id
   ORDER BY membership.created_at, person.id
 $$;
 REVOKE ALL ON FUNCTION app.business_allowance_alert_recipients(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.business_allowance_alert_recipients(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.business_allowance_alert_recipients(uuid) TO callcenter_worker;

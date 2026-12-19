@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { disconnectInstagramAccount, getInstagramAccount } from "@lobbystack/domain";
+import { disconnectInstagramAccount, getInstagramAccount } from "@callcenter/domain";
 import { createDomainContext } from "@/lib/domain-context";
 import { instagramConfigured } from "@/lib/instagram-oauth";
 import { operatorRoute } from "@/lib/operator-request";

@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ get: vi.fn(), checkout: vi.fn(), portal: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/stripe-connect", () => ({ withStripeConnect: (context: object) => ({ ...context, stripeConnect: "stripe" }) }));
-vi.mock("@lobbystack/domain", () => ({ getPackageBilling: fixture.get, startPackageCheckout: fixture.checkout, openPackagePortal: fixture.portal }));
+vi.mock("@callcenter/domain", () => ({ getPackageBilling: fixture.get, startPackageCheckout: fixture.checkout, openPackagePortal: fixture.portal }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST as checkout } from "./checkout/route";
@@ -11,7 +11,7 @@ import { POST as portal } from "./portal/route";
 import { GET } from "./route";
 
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
-const onPartnerHost = { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://acme.portal.example.test" };
+const onPartnerHost = { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://acme.portal.example.test" };
 const call = (handler: (request: Request) => Promise<Response>, path: string, method: string, headers: Record<string, string> = onPartnerHost) => handler(new Request(`https://acme.portal.example.test${path}`, { method, headers }));
 
 beforeEach(() => {
@@ -47,8 +47,8 @@ it("opens the partner's customer portal, which returns to the billing page", asy
 });
 
 it("opens neither on the host's own domain, where no partner's business shows", async () => {
-  expect((await call(checkout, "/api/package-billing/checkout", "POST", { "x-lobbystack-brand": "host" })).status).toBe(404);
-  expect((await call(portal, "/api/package-billing/portal", "POST", { "x-lobbystack-brand": "host" })).status).toBe(404);
+  expect((await call(checkout, "/api/package-billing/checkout", "POST", { "x-callcenter-brand": "host" })).status).toBe(404);
+  expect((await call(portal, "/api/package-billing/portal", "POST", { "x-callcenter-brand": "host" })).status).toBe(404);
   expect(fixture.checkout).not.toHaveBeenCalled();
   expect(fixture.portal).not.toHaveBeenCalled();
 });

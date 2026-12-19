@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
-import { billingAccounts, businesses, providerEvents, withBusinessTransaction, withDispatcherTransaction, type Database } from "@lobbystack/db";
-import { buildReconcileReport, readAllSubscriptions, type AppBusiness, type BillingSyncChange, type ReconcileReport, type SubscriptionPages } from "@lobbystack/shared";
+import { billingAccounts, businesses, providerEvents, withBusinessTransaction, withDispatcherTransaction, type Database } from "@callcenter/db";
+import { buildReconcileReport, readAllSubscriptions, type AppBusiness, type BillingSyncChange, type ReconcileReport, type SubscriptionPages } from "@callcenter/shared";
 import { reconcileBillingProviderEvent } from "./billing";
 import type { DomainContext } from "./context";
 

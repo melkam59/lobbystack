@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ list: [] as Array<{ word: string; sayAs: string }>, replace: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", async () => {
-  const shared = await import("@lobbystack/shared");
+vi.mock("@callcenter/domain", async () => {
+  const shared = await import("@callcenter/shared");
   class PronunciationsInvalidError extends Error {
     readonly status = 400;
     readonly code = "invalid_pronunciations";

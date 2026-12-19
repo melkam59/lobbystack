@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { enqueueOutbox } from "@lobbystack/db";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { enqueueOutbox } from "@callcenter/db";
 
 const mocks = vi.hoisted(() => {
   const numberId = "8b0f0f5e-3a43-4f4e-9d39-6f1f0c2b7a11";
@@ -11,8 +11,8 @@ const mocks = vi.hoisted(() => {
   return { numberId, select: () => query };
 });
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => await callback({ select: mocks.select }),
   enqueueOutbox: vi.fn(async () => randomUUID()),
 }));

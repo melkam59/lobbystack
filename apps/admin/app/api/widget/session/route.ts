@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { loadWidgetChatLimits, registerWidgetVisitor } from "@lobbystack/domain";
-import { widgetSessionRequestSchema, widgetSessionResponseSchema } from "@lobbystack/shared";
+import { loadWidgetChatLimits, registerWidgetVisitor } from "@callcenter/domain";
+import { widgetSessionRequestSchema, widgetSessionResponseSchema } from "@callcenter/shared";
 import { readJson } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 import { trustedClientIp } from "@/lib/trusted-client-ip";

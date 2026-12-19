@@ -13,7 +13,7 @@ export const container = "mx-auto w-full max-w-site px-6"
 
 export const sectionSpacing = "pt-20 md:pt-30"
 
-export const githubUrl = "https://github.com/lobbystack/lobbystack"
+export const githubUrl = "https://github.com/melkam59/callcenter"
 
 /** Link attributes for a page outside the site, opened in a new tab. */
 export function externalLink(href: string, section: string, action: string) {

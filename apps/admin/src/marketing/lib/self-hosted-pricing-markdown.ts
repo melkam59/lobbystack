@@ -1,4 +1,4 @@
-import type { SelfHostedSupportAudience } from "@lobbystack/shared"
+import type { SelfHostedSupportAudience } from "@callcenter/shared"
 
 import { localizePath, type Locale } from "@/marketing/i18n"
 import { localizedRouteMeta } from "@/marketing/lib/localized-markdown"
@@ -52,7 +52,7 @@ ${supportPlansTable(locale, "business")}
 
 - [${t.cloudLink}](${absoluteUrl(localizePath(locale, "/pricing/"))})
 - [${t.clientsLink}](${absoluteUrl(localizePath(locale, "/white-label/"))}#self-hosted-tiers)
-- [${t.questionsLink}](mailto:support@lobbystack.com)
+- [${t.questionsLink}](mailto:support@callcenter.srv1912542.hstgr.cloud)
 
 ## ${t.faqHeading}
 

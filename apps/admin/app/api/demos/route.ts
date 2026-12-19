@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createProspectDemo, listProspectDemos } from "@lobbystack/domain";
+import { createProspectDemo, listProspectDemos } from "@callcenter/domain";
 import { asApiResponse, readJson, requireProspectDemoOperator } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 

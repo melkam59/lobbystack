@@ -7,9 +7,9 @@ import {
   resolveBranding,
   type BrandLogoContentType,
   type SavedBranding,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
-import { deploymentBranding, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { deploymentBranding, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 
@@ -28,7 +28,7 @@ export async function getSavedBranding(db: Database | DatabaseTransaction): Prom
 
 /**
  * The name the deployment gives itself in text it sends, such as SMS replies:
- * BRAND_APP_NAME, then what onboarding saved, then LobbyStack. The database
+ * BRAND_APP_NAME, then what onboarding saved, then Digital Construct Call Center. The database
  * isn't read when the environment sets the name.
  */
 export async function deploymentAppName(db: Database | DatabaseTransaction, environment: Record<string, string | undefined> = process.env): Promise<string> {
@@ -61,7 +61,7 @@ export async function canSaveInitialBranding(context: DomainContext, input: { us
 
 /**
  * Saves the deployment's name and logo, once. A missing field stays on the
- * default, so saving neither keeps LobbyStack and still ends the choice.
+ * default, so saving neither keeps Digital Construct Call Center and still ends the choice.
  */
 export async function saveInitialBranding(
   context: DomainContext,

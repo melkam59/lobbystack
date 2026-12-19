@@ -2,8 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
-import { receiveInstagramMessage, resolveBusinessByInstagramAccount } from "@lobbystack/domain";
-import { verifyInstagramWebhookSignature } from "@lobbystack/providers";
+import { receiveInstagramMessage, resolveBusinessByInstagramAccount } from "@callcenter/domain";
+import { verifyInstagramWebhookSignature } from "@callcenter/providers";
 import { asApiResponse } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 

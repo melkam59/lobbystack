@@ -4,7 +4,7 @@ seoTitle: "AI phone assistant: set one up in French in 6 steps"
 description: "An AI phone assistant answers your calls, books appointments and transfers urgent ones. Here's how to set one up in French for a Quebec small business, in 6 steps."
 pubDate: 2026-11-03T10:00:00-05:00
 updatedDate: 2026-11-03T10:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/ai-phone-assistant-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "ai-phone-assistant"
 
 An **AI phone assistant** is software that answers your business calls in a natural voice. It answers questions from your information, books appointments into your calendar, transfers urgent calls to a person and sends you a summary of each call. You can set one up in French in an evening, then test it before a customer ever calls.
 
-*LobbyStack wrote this guide and sells an AI phone assistant. The steps follow its dashboard, and the same questions apply to other tools.*
+*Digital Construct wrote this guide and sells an AI phone assistant. The steps follow its dashboard, and the same questions apply to other tools.*
 
 ## How does an AI phone assistant work?
 
@@ -34,17 +34,17 @@ An AI phone assistant knows only what you give it. If your prices change and nob
 
 ## How do you set up an AI phone assistant in French?
 
-The six steps below follow LobbyStack. Give it an evening.
+The six steps below follow Digital Construct. Give it an evening.
 
 ### 1. Make French the default language
 
-In the AI settings, the **default customer language** decides the language each call opens in. Choose French. When a caller asks for English or clearly speaks another language, LobbyStack switches for the rest of the call. The **team language** decides the language of the summaries and messages you receive.
+In the AI settings, the **default customer language** decides the language each call opens in. Choose French. When a caller asks for English or clearly speaks another language, Digital Construct switches for the rest of the call. The **team language** decides the language of the summaries and messages you receive.
 
 In Quebec this choice matters: since Bill 96, article 50.2 of the [Charter of the French Language](https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11) requires a business serving consumers to respect their right to be served in French. Our comparison of [phone answering services in Quebec](/blog/phone-answering-service-quebec/) explains what the article means for your line.
 
 ### 2. Give it your website and documents
 
-Paste your website address, and LobbyStack reads the pages and answers from them. Then add what your site doesn't say: your prices, hours, service area and cancellation policies, as text or PDFs. Write them in French, in your customers' words.
+Paste your website address, and Digital Construct reads the pages and answers from them. Then add what your site doesn't say: your prices, hours, service area and cancellation policies, as text or PDFs. Write them in French, in your customers' words.
 
 ### 3. Write your greeting
 
@@ -62,7 +62,7 @@ A rule tells the assistant what to do on one kind of call. For example:
 - "If the caller wants a quote for a bathroom, ask for the town and book a visit."
 - "For a billing question, take a message for Julie."
 
-Enter the default transfer number, the one that rings for emergencies. If nobody picks up, LobbyStack tells the caller and offers to take a message.
+Enter the default transfer number, the one that rings for emergencies. If nobody picks up, Digital Construct tells the caller and offers to take a message.
 
 ### 6. Test it, then forward your line
 
@@ -70,13 +70,13 @@ Call the assistant from your browser and play your hardest calls: a customer in 
 
 ## How much does an AI phone assistant cost?
 
-Prices run by the minute or by the call. On November 3, 2026, LobbyStack Starter cost US$30 a month for 150 minutes, then US$0.20 a minute, and Pro US$100 a month for 500 minutes. Calls under 10 seconds and calls ended as spam don't count. To compare with other offers, see our guide to [what an AI receptionist costs](/blog/ai-receptionist-savings/).
+Prices run by the minute or by the call. On November 3, 2026, Digital Construct Starter cost US$30 a month for 150 minutes, then US$0.20 a minute, and Pro US$100 a month for 500 minutes. Calls under 10 seconds and calls ended as spam don't count. To compare with other offers, see our guide to [what an AI receptionist costs](/blog/ai-receptionist-savings/).
 
 ## Questions about AI phone assistants
 
 ### Does an AI phone assistant speak French?
 
-Yes, if the product supports it. LobbyStack speaks 70+ languages, French included, with OpenAI's GPT-Live. We don't promise a Quebec accent, so listen to it with your own expressions before you forward your line.
+Yes, if the product supports it. Digital Construct speaks 70+ languages, French included, with OpenAI's GPT-Live. We don't promise a Quebec accent, so listen to it with your own expressions before you forward your line.
 
 ### What's the difference between an AI phone assistant and an AI voice agent?
 
@@ -88,8 +88,8 @@ Yes. You turn on call forwarding with your phone provider to the assistant's num
 
 ### Can I try it for free?
 
-Yes. LobbyStack's free plan includes 30 voice minutes a month and a phone number free for 14 days, with no card. During the trial, transfers go only to the cell phone you verified.
+Yes. Digital Construct's free plan includes 30 voice minutes a month and a phone number free for 14 days, with no card. During the trial, transfers go only to the cell phone you verified.
 
 ## Set yours up tonight
 
-Start with steps 1 to 3: the language, your website and your greeting. Then call it from your browser before you touch your line. [Create a free account](https://app.lobbystack.com/en/signup) or read our page on the [AI receptionist for Quebec businesses](/solutions/ai-receptionist-quebec/).
+Start with steps 1 to 3: the language, your website and your greeting. Then call it from your browser before you touch your line. [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or read our page on the [AI receptionist for Quebec businesses](/solutions/ai-receptionist-quebec/).

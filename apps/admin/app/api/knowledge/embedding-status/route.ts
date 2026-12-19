@@ -1,8 +1,8 @@
 import { and, count, eq, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { inOrder, knowledgeChunks } from "@lobbystack/db";
-import { createEmbeddingProvider } from "@lobbystack/providers";
+import { inOrder, knowledgeChunks } from "@callcenter/db";
+import { createEmbeddingProvider } from "@callcenter/providers";
 
 import { operatorRoute } from "@/lib/operator-request";
 

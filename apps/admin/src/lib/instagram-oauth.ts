@@ -3,9 +3,9 @@ import { randomUUID } from "node:crypto";
 import { normalizeIP } from "@better-auth/core/utils/ip";
 import { and, eq, gt } from "drizzle-orm";
 
-import { verifications } from "@lobbystack/db";
-import { InstagramProvider } from "@lobbystack/providers";
-import { isUuid } from "@lobbystack/shared";
+import { verifications } from "@callcenter/db";
+import { InstagramProvider } from "@callcenter/providers";
+import { isUuid } from "@callcenter/shared";
 
 import { getAuthDatabase } from "./auth";
 import { enforceFixedWindow, fixedWindowLimit, type FixedWindowLimit } from "./fixed-window-limit";

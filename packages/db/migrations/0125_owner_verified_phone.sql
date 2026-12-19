@@ -12,7 +12,7 @@ AS $$
   SELECT u.phone
   FROM public.business_memberships m
   JOIN public.users u ON u.id = m.user_id
-  WHERE session_user = 'lobbystack_worker'
+  WHERE session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
     AND target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
     AND m.business_id = target_business_id
@@ -24,4 +24,4 @@ AS $$
   LIMIT 1
 $$;
 REVOKE ALL ON FUNCTION app.resolve_business_owner_verified_phone(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_owner_verified_phone(uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_owner_verified_phone(uuid) TO callcenter_worker;

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { bookAppointmentForOperator, BookingUnavailableError, listAppointmentsBetween, listCurrentAppointments, MAX_APPOINTMENT_RANGE_DAYS } from "@lobbystack/domain";
-import { apiAppointmentCreateSchema, isUuid } from "@lobbystack/shared";
+import { bookAppointmentForOperator, BookingUnavailableError, listAppointmentsBetween, listCurrentAppointments, MAX_APPOINTMENT_RANGE_DAYS } from "@callcenter/domain";
+import { apiAppointmentCreateSchema, isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

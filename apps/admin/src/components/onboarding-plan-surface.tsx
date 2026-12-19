@@ -5,10 +5,10 @@ import { requestJson } from "@/lib/request-json";
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { useStepNavigation } from "@/lib/use-step-navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { brandLinks, contactEmailFor, errorCode } from "@lobbystack/shared";
+import { brandLinks, errorCode } from "@callcenter/shared";
 import { ArrowRight, Check } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { planCards, billingErrorCodes } from "@lobbystack/shared";
+import { planCards, billingErrorCodes } from "@callcenter/shared";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -142,7 +142,7 @@ export function OnboardingPlanSurface({ variant }: { variant: "trial" | "paid" }
       telemetry.track("web.onboarding.plan_checkout_started", { businessId: business.businessId, plan });
       startCheckout.mutate(plan);
     }
-    else window.location.assign(`mailto:${contactEmailFor(brandLinks(), "sales")}?subject=${encodeURIComponent(t("plan.enterpriseSubject"))}`);
+    else window.location.assign(`mailto:${brandLinks().contactEmail ?? ""}?subject=${encodeURIComponent(t("plan.enterpriseSubject"))}`);
   }
 
   return (

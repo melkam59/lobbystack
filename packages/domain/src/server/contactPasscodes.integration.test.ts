@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { agents, apiKeys, appointmentChangeVerifications, appointments, auditLogs, businesses, businessHours, businessMemberships, calls, contactPasscodes, contacts, createDatabaseClient, services, staff, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { CONTACT_PASSCODES_MAX_PER_REQUEST, isGuessableContactPasscode, type ApiContactPasscodesGenerate, type ApiContactPasscodesUpdate, type AppointmentChangeVerificationMode } from "@lobbystack/shared";
+import { agents, apiKeys, appointmentChangeVerifications, appointments, auditLogs, businesses, businessHours, businessMemberships, calls, contactPasscodes, contacts, createDatabaseClient, services, staff, users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { CONTACT_PASSCODES_MAX_PER_REQUEST, isGuessableContactPasscode, type ApiContactPasscodesGenerate, type ApiContactPasscodesUpdate, type AppointmentChangeVerificationMode } from "@callcenter/shared";
 
 import { createAppointmentChangeVerification, issueAppointmentChangeOtp, verifyAppointmentChangePasscode } from "./appointmentChanges";
 import { cancelAppointmentForCaller, rescheduleAppointmentForCaller } from "./booking";
@@ -14,14 +14,14 @@ import { generateApiKey } from "./publicApi/apiKeys";
 import { generateContactPasscodesForApi, getContactForApi, listContactsForApi, setContactPasscodesForApi, type ApiKeyCaller } from "./publicApi/operations";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Contact passcode integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -62,7 +62,7 @@ async function seed(tx: DatabaseTransaction, verificationMode: AppointmentChange
   const [milan] = await tx.insert(contacts).values({ businessId, name: "Milan", phone, smsConsentStatus: "subscribed" }).returning();
   const [appointment] = await tx.insert(appointments).values({ businessId, contactId: milan!.id, staffId: member!.id, serviceId: service!.id, startsAt: tomorrow.toJSDate(), endsAt: tomorrow.plus({ minutes: 30 }).toJSDate(), timezone, status: "confirmed", sourceChannel: "voice" }).returning();
   const db = tx as unknown as Database;
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
+  const as = async (role: "callcenter_worker" | "callcenter_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
   const asOwner = async () => { await tx.execute(sql`reset role`); };
   const contactId = milan!.id;
   const appointmentId = appointment!.id;
@@ -72,15 +72,15 @@ async function seed(tx: DatabaseTransaction, verificationMode: AppointmentChange
     appointmentId,
     userIds,
     setPin: async (passcode: string, userId = userIds.admin, forContact = contactId) => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await setContactPasscode({ db }, { userId, businessId, contactId: forContact, passcode });
     },
     removePin: async () => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await removeContactPasscode({ db }, { userId: userIds.admin, businessId, contactId });
     },
     detail: async () => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await getContactDetail({ db }, { userId: userIds.scheduler, businessId, contactId });
     },
     row: async (forContact = contactId) => {
@@ -107,19 +107,19 @@ async function seed(tx: DatabaseTransaction, verificationMode: AppointmentChange
     },
     // What a phone call from the booking number runs, as the worker.
     verify: async (action: "cancel" | "reschedule" = "cancel", callId?: string) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await createAppointmentChangeVerification({ db }, { businessId, callerPhone: phone, action, serviceName: "Cut", ...(callId ? { callId } : {}) });
     },
     type: async (verificationId: string, passcode: string) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await verifyAppointmentChangePasscode({ db }, { businessId, verificationId, passcode });
     },
     cancel: async (verificationId: string) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await cancelAppointmentForCaller({ db }, { businessId, appointmentId, callerPhone: phone, verificationId });
     },
     reschedule: async (verificationId: string) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await rescheduleAppointmentForCaller({ db }, { businessId, appointmentId, callerPhone: phone, verificationId, startsAt: tomorrow.plus({ days: 1 }).toISO()! });
     },
     verification: async (verificationId: string) => {
@@ -139,7 +139,7 @@ async function seed(tx: DatabaseTransaction, verificationMode: AppointmentChange
       return (await tx.select({ status: appointments.status }).from(appointments).where(eq(appointments.id, appointmentId)))[0]?.status;
     },
     deleteContact: async (forContact: string) => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await deleteContact({ db }, { userId: userIds.admin, businessId, contactId: forContact });
     },
   };
@@ -340,7 +340,7 @@ describe.skipIf(!client)("appointment changes that need the keypad PIN", () => {
       const { businessId, setPin, verify } = await seed(tx);
       await setPin(pin);
       const pending = (await verify())!;
-      await tx.execute(sql.raw("set local role lobbystack_worker"));
+      await tx.execute(sql.raw("set local role callcenter_worker"));
       expect(await issueAppointmentChangeOtp({ db: tx as unknown as Database }, { businessId, verificationId: pending.verificationId })).toMatchObject({ ok: false, status: "passcode_pending" });
     });
   });
@@ -379,7 +379,7 @@ async function seedApi(tx: DatabaseTransaction) {
   const [key] = await tx.insert(apiKeys).values({ businessId: seeded.businessId, name: "PINs", prefix: generated.prefix, keyHash: generated.keyHash, scopes: ["contacts:read", "contacts:write"], createdByUserId: seeded.userIds.admin }).returning({ id: apiKeys.id });
   const caller: ApiKeyCaller = { businessId: seeded.businessId, apiKeyId: key!.id };
   const db = tx as unknown as Database;
-  const asWorker = async () => { await tx.execute(sql`set local role lobbystack_worker`); };
+  const asWorker = async () => { await tx.execute(sql`set local role callcenter_worker`); };
   const asOwner = async () => { await tx.execute(sql`reset role`); };
   return {
     ...seeded,

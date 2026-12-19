@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { BookingUnavailableError, rescheduleAppointment } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { BookingUnavailableError, rescheduleAppointment } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

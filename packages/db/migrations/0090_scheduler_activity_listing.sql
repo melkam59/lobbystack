@@ -22,12 +22,12 @@ AS $$
     AND c.provider = 'openai_live'
     AND c.started_at > p_started_after
     AND c.started_at < p_started_before
-    AND session_user = 'lobbystack_worker'
+    AND session_user = 'callcenter_worker'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'worker'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_open_live_call_businesses(timestamptz, timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_open_live_call_businesses(timestamptz, timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.list_open_live_call_businesses(timestamptz, timestamptz) TO callcenter_worker;
 
 -- A business is active when it has an active member and either finished
 -- onboarding or, in the last 30 days, had a call, a message, or a member who
@@ -56,14 +56,14 @@ AS $$
       )
     )
   FROM public.businesses b
-  WHERE session_user = 'lobbystack_dispatcher'
+  WHERE session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_scheduler_businesses() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_scheduler_businesses() TO lobbystack_dispatcher;
+GRANT EXECUTE ON FUNCTION app.list_scheduler_businesses() TO callcenter_dispatcher;
 
 -- 0081 let the dispatcher read memberships for the same listing. The function
 -- above replaces that, so take the access back.
 DROP POLICY IF EXISTS business_memberships_dispatcher_select ON public.business_memberships;
-REVOKE SELECT (business_id, status) ON public.business_memberships FROM lobbystack_dispatcher;
+REVOKE SELECT (business_id, status) ON public.business_memberships FROM callcenter_dispatcher;

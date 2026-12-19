@@ -4,7 +4,7 @@ seoTitle: "White-label AI glasovni agent: poređenje platformi"
 description: "Uporedite šest platformi za white-label AI glasovnog agenta po partnerskoj ceni, brendu, domenu, naplati klijentima, API-ju i hostovanju, prema stanju iz oktobra 2026."
 pubDate: 2026-10-27T11:00:00-04:00
 updatedDate: 2026-10-27T11:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/white-label-ai-voice-agent-platforms-hero.webp"
@@ -15,13 +15,13 @@ canonicalSlug: "white-label-ai-voice-agent-platforms"
 
 Platforma za **white-label AI glasovnog agenta** omogućava agenciji da svojim klijentima prodaje AI telefonske agente pod sopstvenim brendom. Platforma vodi pozive. Agencija stavlja svoje ime, logo i domen na portal za klijente, određuje cene i naplaćuje klijentu. Partnerske cene u ovom poređenju kreću se od $0 do $30,000 godišnje, prema stanju iz oktobra 2026.
 
-Uporedili smo LobbyStack sa pet platformi koje agencije stavljaju na uži spisak: Frontdesk (ranije My AI Front Desk), Synthflow, Trillet, VoiceAIWrapper i Assistable, uz napomenu o Retell-u. Stranice sa cenama i pomoći svakog dobavljača proverili smo 27. oktobra 2026, a svaka činjenica vodi na stranicu sa koje potiče. LobbyStack prodaje sopstveni program, [White Label](/sr/white-label/), pa ovo čitajte imajući to u vidu.
+Uporedili smo Digital Construct sa pet platformi koje agencije stavljaju na uži spisak: Frontdesk (ranije My AI Front Desk), Synthflow, Trillet, VoiceAIWrapper i Assistable, uz napomenu o Retell-u. Stranice sa cenama i pomoći svakog dobavljača proverili smo 27. oktobra 2026, a svaka činjenica vodi na stranicu sa koje potiče. Digital Construct prodaje sopstveni program, [White Label](/sr/white-label/), pa ovo čitajte imajući to u vidu.
 
 ## Platforme za white-label AI glasovne agente na prvi pogled
 
 | Platforma | Partnerska cena | Brend i domen | Kako klijenti plaćaju | API | Samostalno hostovanje ili kod |
 | --- | --- | --- | --- | --- | --- |
-| LobbyStack | Nivo Free, zatim $49, $199 ili $499 mesečno sa zajedničkim fondom minuta | Logo, favikon, boja, imejlovi; sopstveni domen na plaćenim nivoima | Vaš Stripe nalog preko Stripe Connect-a, ili naplata van platforme | Platformski ključevi, v1 API, CLI | MIT licenca, svaka partnerska funkcija se može sama hostovati |
+| Digital Construct | Nivo Free, zatim $49, $199 ili $499 mesečno sa zajedničkim fondom minuta | Logo, favikon, boja, imejlovi; sopstveni domen na plaćenim nivoima | Vaš Stripe nalog preko Stripe Connect-a, ili naplata van platforme | Platformski ključevi, v1 API, CLI | MIT licenca, svaka partnerska funkcija se može sama hostovati |
 | Frontdesk | Po dogovoru, od $500 mesečno | Samo poddomeni, prema uputstvu za preprodavce | Ugrađena Stripe integracija, vaše cene | Na paketima Partner i Enterprise | Nije navedeno |
 | Synthflow | Enterprise ugovori od $30,000 godišnje | Sopstveni domen, logo, ime sajta | Van Synthflow-a od 15. septembra 2026 | Subaccounts API | Nije navedeno |
 | Trillet | $99 Studio ili $299 Agency mesečno | Sopstveni domen i imejl sa brendom na paketu Agency | Stripe naplata i fakturisanje na svakom paketu | Platformski API ključ na svakom paketu | Nije navedeno |
@@ -32,21 +32,21 @@ Uporedili smo LobbyStack sa pet platformi koje agencije stavljaju na uži spisak
 
 Pokušali smo da uključimo i CallFluent. Njegov sajt nam se nije učitao 27. oktobra 2026, pa smo ga izostavili umesto da prenosimo tuđe recenzije.
 
-## LobbyStack: white-label AI recepcioner sa zajedničkim fondom
+## Digital Construct: white-label AI recepcioner sa zajedničkim fondom
 
-[LobbyStack White Label](/sr/white-label/) prodaje jedan proizvod: AI recepcionera koji odgovara na pozive i četove sa sajta, zakazuje u Google Calendar, Cal.com ili Calendly, šalje potvrde SMS-om i prebacuje hitne pozive. Agente ne pravite od nule. Podešavate recepcionera za svakog klijenta, ili ga pokrećete iz šablona.
+[Digital Construct White Label](/sr/white-label/) prodaje jedan proizvod: AI recepcionera koji odgovara na pozive i četove sa sajta, zakazuje u Google Calendar, Cal.com ili Calendly, šalje potvrde SMS-om i prebacuje hitne pozive. Agente ne pravite od nule. Podešavate recepcionera za svakog klijenta, ili ga pokrećete iz šablona.
 
 **Partnerska cena.** Nivo Free košta $0 i uključuje 30 minuta razgovora i 50 četova mesečno, uz jedan probni broj na 14 dana. Starter košta $49 mesečno za 250 minuta i 1,000 četova, Growth $199 za 1,300 minuta i 5,000 četova, a Scale $499 za 4,000 minuta i 10,000 četova. Svi klijenti troše taj jedan fond, bez naknade po firmi. Posle fonda minut košta $0.20, $0.15 ili $0.12, zavisno od nivoa.
 
-**Brend i domen.** Klijenti se prijavljuju na poddomenu `receptionistportal.com` na svakom nivou, ili na poddomenu vašeg sajta na plaćenim nivoima. Vide vaše ime, logo, favikon i boju, a imejlovi stižu pod vašim imenom. Prva SMS poruka svakom kupcu i odgovori na HELP i dalje navode LobbyStack, jer to operateri zahtevaju.
+**Brend i domen.** Klijenti se prijavljuju na poddomenu `receptionistportal.com` na svakom nivou, ili na poddomenu vašeg sajta na plaćenim nivoima. Vide vaše ime, logo, favikon i boju, a imejlovi stižu pod vašim imenom. Prva SMS poruka svakom kupcu i odgovori na HELP i dalje navode Digital Construct, jer to operateri zahtevaju.
 
 **Naplata klijentima.** Povezujete svoj Stripe nalog preko Stripe Connect-a, pravite ponude sa mesečnom cenom, paketom minuta i opcionom naknadom za podešavanje, i za svakog klijenta podešavate prekoračenje do limita. Klijenti plaćaju na stranici za plaćanje pod vašim imenom.
 
-**API.** Platformski ključevi koje pravite u konzoli dopiru samo do vaših firmi, preko [v1 API-ja](/sr/docs/api/) i komande `lobbystack onboard`.
+**API.** Platformski ključevi koje pravite u konzoli dopiru samo do vaših firmi, preko [v1 API-ja](/sr/docs/api/) i komande `callcenter onboard`.
 
-**Kod.** [Kod je pod MIT licencom](https://github.com/lobbystack/lobbystack), i svaka partnerska funkcija radi na vašim serverima. [Priča o izradi](/sr/blog/white-label-ai-receptionist/) objašnjava kako program radi iznutra.
+**Kod.** [Kod je pod MIT licencom](https://github.com/melkam59/callcenter), i svaka partnerska funkcija radi na vašim serverima. [Priča o izradi](/sr/blog/white-label-ai-receptionist/) objašnjava kako program radi iznutra.
 
-**Ograničenja.** LobbyStack je recepcioner, pa ne vodi odlazne kampanje i ne daje vam da dizajnirate tokove poziva za druge poslove. Zakazivanje radi samo sa Google Calendar-om, Cal.com-om i Calendly-jem.
+**Ograničenja.** Digital Construct je recepcioner, pa ne vodi odlazne kampanje i ne daje vam da dizajnirate tokove poziva za druge poslove. Zakazivanje radi samo sa Google Calendar-om, Cal.com-om i Calendly-jem.
 
 ## Frontdesk (ranije My AI Front Desk)
 
@@ -102,11 +102,11 @@ Zatim proverite ovih pet stvari:
 2. **Ko naplaćuje klijentu.** Neke platforme naplaćuju klijentima umesto vas, preko vašeg Stripe naloga. Synthflow to sada prepušta vašem sistemu. Ako nemate softver za naplatu, to mnogo odlučuje.
 3. **Šta vaš klijent vidi.** Prijavite se na probni portal na sopstvenom domenu, pokrenite resetovanje lozinke i pročitajte imejlove i SMS poruke koje bi klijent dobio. Tražite ime dobavljača.
 4. **API i brzina podešavanja.** Izmerite koliko traje jedan novi klijent. Šabloni i API za pravljenje klijenata postaju važni kad pređete deset.
-5. **Šta se dešava ako odete.** Pitajte da li možete da izvezete klijente, sami pokrenete softver ili predate klijenta dobavljaču. Od platformi ovde, samo LobbyStack navodi javni kod.
+5. **Šta se dešava ako odete.** Pitajte da li možete da izvezete klijente, sami pokrenete softver ili predate klijenta dobavljaču. Od platformi ovde, samo Digital Construct navodi javni kod.
 
-## Izaberite LobbyStack kada
+## Izaberite Digital Construct kada
 
-Izaberite LobbyStack kada prodajete AI recepcionera malim firmama i želite da počnete bez plaćanja: nivo Free ne traži karticu i uključuje probni broj za pravi demo poziv. Nivo Starter od $49 donosi zajednički fond, dva broja i sopstveni domen. Klijenti vam plaćaju preko vašeg Stripe naloga, a MIT licenca vam dozvoljava da ceo program kasnije preselite na svoje servere.
+Izaberite Digital Construct kada prodajete AI recepcionera malim firmama i želite da počnete bez plaćanja: nivo Free ne traži karticu i uključuje probni broj za pravi demo poziv. Nivo Starter od $49 donosi zajednički fond, dva broja i sopstveni domen. Klijenti vam plaćaju preko vašeg Stripe naloga, a MIT licenca vam dozvoljava da ceo program kasnije preselite na svoje servere.
 
 Izaberite drugu platformu kada vam trebaju odlazne kampanje, prilagođeni tokovi poziva za druge poslove, imejl sa brendom sa vašeg domena, ili GoHighLevel u centru vašeg sistema. Naše [poređenje sa GoHighLevel-om](/sr/blog/gohighlevel-ai-receptionist-alternative/) pokriva taj poslednji slučaj, a naš vodič za [prodaju white label AI agenta](/sr/blog/white-label-ai-agent/) upoređuje kontrolnu tablu sa brendom i vaš sopstveni UI.
 
@@ -118,12 +118,12 @@ To je AI agent, za glasovne pozive ili čet, koji preprodavac prodaje pod svojim
 
 ### Koja je najjeftinija platforma za white-label AI glasovnog agenta?
 
-LobbyStack i VoiceAIWrapper počinju od $0, prema stanju iz oktobra 2026. LobbyStack nivo Free uključuje 30 minuta mesečno i probni broj na 14 dana. VoiceAIWrapper Pay as You Go pokriva jednog klijenta sa jednokratnim kreditima za testiranje.
+Digital Construct i VoiceAIWrapper počinju od $0, prema stanju iz oktobra 2026. Digital Construct nivo Free uključuje 30 minuta mesečno i probni broj na 14 dana. VoiceAIWrapper Pay as You Go pokriva jednog klijenta sa jednokratnim kreditima za testiranje.
 
 ### Mogu li sam da hostujem white-label AI recepcionera?
 
-Sa LobbyStack-om možete. Kod je pod MIT licencom i svaka partnerska funkcija radi na vašim serverima. Ostale platforme ovde su hostovane, i nijedna na stranicama koje smo pročitali ne navodi pristup kodu.
+Sa CallCenter-om možete. Kod je pod MIT licencom i svaka partnerska funkcija radi na vašim serverima. Ostale platforme ovde su hostovane, i nijedna na stranicama koje smo pročitali ne navodi pristup kodu.
 
 ## Zaključak
 
-Za širok alat za pravljenje AI glasovnih agenata uz ugovor, pogledajte Synthflow. Trillet nudi najjasnije objavljene cene za agencije sa mnogo minuta, a Assistable odgovara agencijama izgrađenim na GoHighLevel-u. Za AI recepcionera kom možete da date svoj brend, kog naplaćujete preko svog Stripe-a i koji po potrebi sami pokrećete, [počnite LobbyStack White Label na nivou Free](/sr/white-label/). [Vodič za pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) pokriva ono što dolazi kad izaberete platformu.
+Za širok alat za pravljenje AI glasovnih agenata uz ugovor, pogledajte Synthflow. Trillet nudi najjasnije objavljene cene za agencije sa mnogo minuta, a Assistable odgovara agencijama izgrađenim na GoHighLevel-u. Za AI recepcionera kom možete da date svoj brend, kog naplaćujete preko svog Stripe-a i koji po potrebi sami pokrećete, [počnite Digital Construct White Label na nivou Free](/sr/white-label/). [Vodič za pokretanje AI agencije za recepcionere](/sr/blog/start-ai-receptionist-business/) pokriva ono što dolazi kad izaberete platformu.

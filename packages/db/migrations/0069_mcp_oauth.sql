@@ -1,12 +1,12 @@
 -- OAuth 2.1 for MCP clients (Better Auth oauth-provider plugin).
 --
--- Better Auth reads and writes these tables with the lobbystack_auth role.
+-- Better Auth reads and writes these tables with the callcenter_auth role.
 -- A grant is an oauth_consents row: one client, one user, one business, with
 -- reference_id holding the business id. Access and refresh tokens carry the
 -- same reference_id. Tokens and client secrets are stored hashed or encrypted.
 --
--- The dashboard (lobbystack_app) lists and revokes grants for the business in
--- its RLS context. The MCP endpoint (lobbystack_worker) resolves an access
+-- The dashboard (callcenter_app) lists and revokes grants for the business in
+-- its RLS context. The MCP endpoint (callcenter_worker) resolves an access
 -- token through a SECURITY DEFINER function, as it does for API keys.
 
 CREATE TABLE IF NOT EXISTS public.oauth_clients (
@@ -159,8 +159,8 @@ BEGIN
     EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', table_name);
     EXECUTE format('ALTER TABLE public.%I FORCE ROW LEVEL SECURITY', table_name);
     EXECUTE format('DROP POLICY IF EXISTS %I_auth_access ON public.%I', table_name, table_name);
-    EXECUTE format('CREATE POLICY %I_auth_access ON public.%I TO lobbystack_auth USING (true) WITH CHECK (true)', table_name, table_name);
-    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO lobbystack_auth', table_name);
+    EXECUTE format('CREATE POLICY %I_auth_access ON public.%I TO callcenter_auth USING (true) WITH CHECK (true)', table_name, table_name);
+    EXECUTE format('GRANT SELECT, INSERT, UPDATE, DELETE ON public.%I TO callcenter_auth', table_name);
   END LOOP;
 END
 $$;
@@ -181,28 +181,28 @@ AS $$
 $$;
 
 DROP POLICY IF EXISTS oauth_consents_operator ON public.oauth_consents;
-CREATE POLICY oauth_consents_operator ON public.oauth_consents TO lobbystack_app
+CREATE POLICY oauth_consents_operator ON public.oauth_consents TO callcenter_app
   USING (app.can_manage_oauth_reference(reference_id))
   WITH CHECK (app.can_manage_oauth_reference(reference_id));
-GRANT SELECT, DELETE ON public.oauth_consents TO lobbystack_app;
+GRANT SELECT, DELETE ON public.oauth_consents TO callcenter_app;
 
 DROP POLICY IF EXISTS oauth_access_tokens_operator ON public.oauth_access_tokens;
-CREATE POLICY oauth_access_tokens_operator ON public.oauth_access_tokens TO lobbystack_app
+CREATE POLICY oauth_access_tokens_operator ON public.oauth_access_tokens TO callcenter_app
   USING (app.can_manage_oauth_reference(reference_id))
   WITH CHECK (app.can_manage_oauth_reference(reference_id));
-GRANT SELECT (id, client_id, user_id, reference_id, expires_at, created_at, revoked), UPDATE (revoked) ON public.oauth_access_tokens TO lobbystack_app;
+GRANT SELECT (id, client_id, user_id, reference_id, expires_at, created_at, revoked), UPDATE (revoked) ON public.oauth_access_tokens TO callcenter_app;
 
 DROP POLICY IF EXISTS oauth_refresh_tokens_operator ON public.oauth_refresh_tokens;
-CREATE POLICY oauth_refresh_tokens_operator ON public.oauth_refresh_tokens TO lobbystack_app
+CREATE POLICY oauth_refresh_tokens_operator ON public.oauth_refresh_tokens TO callcenter_app
   USING (app.can_manage_oauth_reference(reference_id))
   WITH CHECK (app.can_manage_oauth_reference(reference_id));
-GRANT SELECT (id, client_id, user_id, reference_id, expires_at, created_at, revoked), UPDATE (revoked) ON public.oauth_refresh_tokens TO lobbystack_app;
+GRANT SELECT (id, client_id, user_id, reference_id, expires_at, created_at, revoked), UPDATE (revoked) ON public.oauth_refresh_tokens TO callcenter_app;
 
 -- Client names and links for the business's connected apps. Secrets stay hidden.
 DROP POLICY IF EXISTS oauth_clients_operator ON public.oauth_clients;
-CREATE POLICY oauth_clients_operator ON public.oauth_clients FOR SELECT TO lobbystack_app
+CREATE POLICY oauth_clients_operator ON public.oauth_clients FOR SELECT TO callcenter_app
   USING (EXISTS (SELECT 1 FROM public.oauth_consents consent WHERE consent.client_id = oauth_clients.client_id AND app.can_manage_oauth_reference(consent.reference_id)));
-GRANT SELECT (id, client_id, name, uri, client_discovery_id, disabled) ON public.oauth_clients TO lobbystack_app;
+GRANT SELECT (id, client_id, name, uri, client_discovery_id, disabled) ON public.oauth_clients TO callcenter_app;
 
 -- Who connected each app. users_self_access lets the app role read only its
 -- own users row, so the connected apps list reads grantor names through this
@@ -220,14 +220,14 @@ AS $$
   JOIN public.users person ON person.id = consent.user_id
   WHERE consent.reference_id = p_business_id::text
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     AND app.current_business_id() = p_business_id
     AND app.has_business_membership(p_business_id)
 $$;
 
 REVOKE ALL ON FUNCTION app.list_oauth_grantors(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_oauth_grantors(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_oauth_grantors(uuid) TO callcenter_app;
 
 -- MCP requests arrive without a tenant context. This resolver maps an access
 -- token hash to its grant and business. It returns nothing when the token is
@@ -262,7 +262,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_oauth_access_token(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_oauth_access_token(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_oauth_access_token(text) TO callcenter_worker;
 
 -- Records when a grant was last used, at most once a minute.
 CREATE OR REPLACE FUNCTION app.touch_oauth_grant(p_grant_id text)
@@ -278,4 +278,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.touch_oauth_grant(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.touch_oauth_grant(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.touch_oauth_grant(text) TO callcenter_worker;

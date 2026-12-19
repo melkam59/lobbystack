@@ -14,7 +14,7 @@ import {
   type BucketLocationConstraint,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { registerStorageHttpEndpoint, withSpan } from "@lobbystack/telemetry/node";
+import { registerStorageHttpEndpoint, withSpan } from "@callcenter/telemetry/node";
 
 import { InvalidByteRangeError, type OpenedObject } from "./range";
 

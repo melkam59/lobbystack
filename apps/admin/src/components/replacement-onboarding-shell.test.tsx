@@ -46,14 +46,14 @@ describe("the shell's brand", () => {
     const i18n = { options: {} } as unknown as I18nextInstance;
     return render(<BrandingProvider i18n={i18n} initial={branding}><OnboardingShell legalFooter={legalFooter} progress={null} title="Sign in"><div /></OnboardingShell></BrandingProvider>);
   }
-  const partner = (links: { terms: string | null; privacy: string | null; support: string | null }): BrandingSnapshot => ({ appName: "LobbyStack", logoUrl: null, final: true, partner: { faviconUrl: null, color: null, links } });
+  const partner = (links: { terms: string | null; privacy: string | null; support: string | null }): BrandingSnapshot => ({ appName: "Digital Construct Call Center", logoUrl: null, final: true, partner: { faviconUrl: null, color: null, links } });
 
   it("shows a partner's own terms and privacy links and never the host's mark", () => {
     renderUnder(partner({ terms: "https://bright.example.test/terms", privacy: "https://bright.example.test/privacy", support: null }));
     expect(screen.getByRole("link", { name: "shell.terms" }).getAttribute("href")).toBe("https://bright.example.test/terms");
     expect(screen.getByRole("link", { name: "shell.privacy" }).getAttribute("href")).toBe("https://bright.example.test/privacy");
-    // Even a partner named LobbyStack gets no LobbyStack mark beside its name.
-    expect(screen.getByLabelText("LobbyStack").querySelector("img")).toBeNull();
+    // Even a partner named Digital Construct Call Center gets no Digital Construct Call Center mark beside its name.
+    expect(screen.getByLabelText("Digital Construct Call Center").querySelector("img")).toBeNull();
   });
 
   it("leaves out a link the partner didn't set rather than showing the host's", () => {
@@ -83,9 +83,9 @@ describe("the shell's brand", () => {
   });
 
   it("keeps the host's links on the host's pages", () => {
-    renderUnder({ appName: "LobbyStack", logoUrl: null, final: true });
+    renderUnder({ appName: "Digital Construct Call Center", logoUrl: null, final: true });
     expect(screen.getByRole("link", { name: "shell.terms" }).getAttribute("href")).toMatch(/\/terms\/$/);
     expect(screen.queryByRole("link", { name: "shell.support" })).toBeNull();
-    expect(screen.getByLabelText("LobbyStack").querySelector("img")).not.toBeNull();
+    expect(screen.getByLabelText("Digital Construct Call Center").querySelector("img")).not.toBeNull();
   });
 });

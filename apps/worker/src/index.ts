@@ -1,25 +1,25 @@
 import type { Server } from "node:http";
 
-import { assertDatabaseRole, businesses, createDatabaseClient, createSchemaReadiness, databaseHealthCheck, enqueueOutbox, listSchedulerBusinesses, listSummaryBackfillBusinesses, withBusinessTransaction, withDispatcherTransaction } from "@lobbystack/db";
-import { createBusinessHoursExtractor, createBusinessProfileWriter, createCallSummarizer } from "@lobbystack/agent-core";
-import { DEFAULT_EMAIL_FROM, assertProductionSecrets, isMaintenanceMode, partnerFeatureWarnings, partnerFeatures } from "@lobbystack/shared";
-import { brandChangesChannel, encodeBrandChange, listenForBrandChanges, logStartupConfig, recordPartnerTierBilling, type BrandChangePublisher } from "@lobbystack/domain";
-import { createQueue, createRedisConnection, createWorkerOptions, enqueueJob, isKnownJobType, jobQueues, type JobEnvelope, type JobQueue } from "@lobbystack/jobs";
-import { createEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
-import { createKnowledgeReranker } from "@lobbystack/providers/ai/knowledgeReranker";
-import { FirecrawlProvider } from "@lobbystack/providers/crawling/firecrawl";
-import { createPublicTextFetcher } from "@lobbystack/providers/crawling/publicFetch";
-import { createCustomHostnameProvider, systemTxtLookup } from "@lobbystack/providers/customHostnames/customHostnames";
-import { SmtpEmailProvider } from "@lobbystack/providers/email/smtp";
-import { CalcomCalendarProvider, calcomCalendarConfigFromEnv, calcomCalendarConfigProblem } from "@lobbystack/providers/calcom/calendar";
-import { CalendlyCalendarProvider, calendlyCalendarConfigFromEnv, calendlyCalendarConfigProblem } from "@lobbystack/providers/calendly/calendar";
-import { GoogleCalendarProvider } from "@lobbystack/providers/google/calendar";
-import { InstagramProvider } from "@lobbystack/providers/instagram/instagram";
-import { SecretBox } from "@lobbystack/providers/crypto/secretBox";
-import { PolarBillingProvider, PolarSubscriptionReader } from "@lobbystack/providers/polar/polarBilling";
-import { createStorageProvider } from "@lobbystack/providers/storage/provider";
-import { createTelephony } from "@lobbystack/providers/telephony/registry";
-import { getMeter, initializeTelemetry, redactOtelExceptionText, shutdownTelemetry, withExtractedTraceContext, withSpan } from "@lobbystack/telemetry/node";
+import { assertDatabaseRole, businesses, createDatabaseClient, createSchemaReadiness, databaseHealthCheck, enqueueOutbox, listSchedulerBusinesses, listSummaryBackfillBusinesses, withBusinessTransaction, withDispatcherTransaction } from "@callcenter/db";
+import { createBusinessHoursExtractor, createBusinessProfileWriter, createCallSummarizer } from "@callcenter/agent-core";
+import { DEFAULT_EMAIL_FROM, assertProductionSecrets, isMaintenanceMode, partnerFeatureWarnings, partnerFeatures } from "@callcenter/shared";
+import { brandChangesChannel, encodeBrandChange, listenForBrandChanges, logStartupConfig, recordPartnerTierBilling, type BrandChangePublisher } from "@callcenter/domain";
+import { createQueue, createRedisConnection, createWorkerOptions, enqueueJob, isKnownJobType, jobQueues, type JobEnvelope, type JobQueue } from "@callcenter/jobs";
+import { createEmbeddingProvider } from "@callcenter/providers/ai/embeddingProvider";
+import { createKnowledgeReranker } from "@callcenter/providers/ai/knowledgeReranker";
+import { FirecrawlProvider } from "@callcenter/providers/crawling/firecrawl";
+import { createPublicTextFetcher } from "@callcenter/providers/crawling/publicFetch";
+import { createCustomHostnameProvider, systemTxtLookup } from "@callcenter/providers/customHostnames/customHostnames";
+import { SmtpEmailProvider } from "@callcenter/providers/email/smtp";
+import { CalcomCalendarProvider, calcomCalendarConfigFromEnv, calcomCalendarConfigProblem } from "@callcenter/providers/calcom/calendar";
+import { CalendlyCalendarProvider, calendlyCalendarConfigFromEnv, calendlyCalendarConfigProblem } from "@callcenter/providers/calendly/calendar";
+import { GoogleCalendarProvider } from "@callcenter/providers/google/calendar";
+import { InstagramProvider } from "@callcenter/providers/instagram/instagram";
+import { SecretBox } from "@callcenter/providers/crypto/secretBox";
+import { PolarBillingProvider, PolarSubscriptionReader } from "@callcenter/providers/polar/polarBilling";
+import { createStorageProvider } from "@callcenter/providers/storage/provider";
+import { createTelephony } from "@callcenter/providers/telephony/registry";
+import { getMeter, initializeTelemetry, redactOtelExceptionText, shutdownTelemetry, withExtractedTraceContext, withSpan } from "@callcenter/telemetry/node";
 import { redactJobError } from "./redactJobError";
 import { enqueueStaleKnowledgeEmbeddings } from "./knowledgeEmbeddings";
 import type { CalendarProviders } from "./calendarJobs";
@@ -136,10 +136,10 @@ async function main(): Promise<void> {
   if (calcomProblem) console.warn(`[calendar] ${calcomProblem}`);
   const calendlyProblem = calendlyCalendarConfigProblem(process.env);
   if (calendlyProblem) console.warn(`[calendar] ${calendlyProblem}`);
-  await initializeTelemetry({ serviceName: "lobbystack-worker" });
+  await initializeTelemetry({ serviceName: "callcenter-worker" });
   logStartupConfig("worker");
-  const database = createDatabaseClient("lobbystack_worker");
-  const dispatcherDatabase = createDatabaseClient("lobbystack_dispatcher");
+  const database = createDatabaseClient("callcenter_worker");
+  const dispatcherDatabase = createDatabaseClient("callcenter_dispatcher");
   await Promise.all([assertDatabaseRole(database), assertDatabaseRole(dispatcherDatabase)]);
   const state: WorkerHealthState = { ready: false, schema: "unknown", redis: false, database: false, storage: false, activeJobs: 0, draining: false };
   // Until the worker has started, call routes answer 503 so the admin retries elsewhere.
@@ -152,9 +152,9 @@ async function main(): Promise<void> {
   await waitForSchema(schemaReadiness, state);
   // The number claims read whether this deployment bills tiers from the database, which only the environment knows.
   await recordPartnerTierBilling({ db: database.db }, { enabled: partnerFeatures(process.env).tierBilling });
-  const realtime = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+  const realtime = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "callcenter" });
   // A partner's saved brand reaches emails at once rather than when the brand cache runs out.
-  const brandChanges = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+  const brandChanges = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "callcenter" });
   // A subscribed connection runs nothing else, so the worker announces its own changes, such as a partner's domain going live, on the realtime one.
   const brandChangePublisher: BrandChangePublisher = { publish: async (change) => { await realtime.publish(brandChangesChannel(), encodeBrandChange(change)); } };
   listenForBrandChanges(brandChanges).catch((error: unknown) => console.warn(JSON.stringify({ event: "brand_changes.listen_failed", message: redactOtelExceptionText(error instanceof Error ? error.message : String(error)) })));
@@ -233,16 +233,16 @@ async function main(): Promise<void> {
   };
   const failures = createFailureReporter();
   const workers = jobQueues.map((queueName) => {
-    const meter = getMeter("lobbystack-worker");
-    const duration = meter.createHistogram("lobbystack.worker.job_duration_ms", { unit: "ms" });
-    const wait = meter.createHistogram("lobbystack.worker.job_wait_ms", { unit: "ms" });
+    const meter = getMeter("callcenter-worker");
+    const duration = meter.createHistogram("callcenter.worker.job_duration_ms", { unit: "ms" });
+    const wait = meter.createHistogram("callcenter.worker.job_wait_ms", { unit: "ms" });
     const queue = queues.get(queueName);
     if (!queue) {
       throw new Error(`Queue ${queueName} is not configured.`);
     }
     const worker = new Worker<JobEnvelope>(queueName, async (job, token) => {
       // The job span joins the trace of the request that queued the job.
-      const result = await withExtractedTraceContext(job.data.trace, async () => await withSpan(`job.${job.data.type}`, { attributes: { "messaging.system": "bullmq", "messaging.destination.name": queueName, "lobbystack.job_type": job.data.type } }, async () => {
+      const result = await withExtractedTraceContext(job.data.trace, async () => await withSpan(`job.${job.data.type}`, { attributes: { "messaging.system": "bullmq", "messaging.destination.name": queueName, "callcenter.job_type": job.data.type } }, async () => {
         state.activeJobs += 1;
         const started = performance.now();
         let outcome = "success";
@@ -272,10 +272,10 @@ async function main(): Promise<void> {
     // Node treats one as fatal. The reporter sends them to PostHog error
     // tracking and logs them, but only once per window.
     failures.attach(worker, queueName);
-    const failedJobs = getMeter("lobbystack-worker").createCounter("lobbystack.worker.jobs.failed");
+    const failedJobs = getMeter("callcenter-worker").createCounter("callcenter.worker.jobs.failed");
     worker.on("failed", (job) => failedJobs.add(1, {
       "messaging.destination.name": queueName,
-      ...(job?.data.type ? { "lobbystack.job_type": job.data.type } : {}),
+      ...(job?.data.type ? { "callcenter.job_type": job.data.type } : {}),
     }));
     return worker;
   });

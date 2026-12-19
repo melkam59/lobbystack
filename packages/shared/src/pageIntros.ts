@@ -20,7 +20,7 @@ export type PageIntroKey = (typeof PAGE_INTRO_KEYS)[number];
  * behind one. A spec that does sets this cookie. Deployments leave the
  * variable unset and show both to everyone.
  */
-export const PAGE_INTROS_E2E_COOKIE = "lobbystack_e2e_page_intros";
+export const PAGE_INTROS_E2E_COOKIE = "callcenter_e2e_page_intros";
 
 export function isPageIntroKey(value: unknown): value is PageIntroKey {
   return typeof value === "string" && (PAGE_INTRO_KEYS as readonly string[]).includes(value);

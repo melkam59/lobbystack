@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import { describe, expect, it } from "vitest";
 
-import { CANCELLATION_REQUEST } from "@lobbystack/shared";
+import { CANCELLATION_REQUEST } from "@callcenter/shared";
 
 import { describeTextReplyCalls, TEXT_REPLY_CALLS_HEADING, TEXT_REPLY_CALLS_MAX, TEXT_REPLY_CALLS_MAX_CHARS, type TextReplyCall } from "./textReplyCalls";
 

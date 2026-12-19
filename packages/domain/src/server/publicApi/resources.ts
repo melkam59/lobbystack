@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, not, notInArray, or, sql, type SQL } from "drizzle-orm";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
 
-import { agentRules, agents, appointments, businesses, businessNumberCharges, businessHours, calls, contactAddresses, contactPasscodes, contacts, conversations, conversationSessions, defaultAgentOf, inboxItems, inOrder, knowledgeDocuments, knowledgeSnippets, onboardingNumberClaimEvents, phoneNumbers, services, staff, staffServiceAssignments, storageObjects, transcripts, webhookEndpoints, websiteIngestionJobs, type DatabaseTransaction } from "@lobbystack/db";
+import { agentRules, agents, appointments, businesses, businessNumberCharges, businessHours, calls, contactAddresses, contactPasscodes, contacts, conversations, conversationSessions, defaultAgentOf, inboxItems, inOrder, knowledgeDocuments, knowledgeSnippets, onboardingNumberClaimEvents, phoneNumbers, services, staff, staffServiceAssignments, storageObjects, transcripts, webhookEndpoints, websiteIngestionJobs, type DatabaseTransaction } from "@callcenter/db";
 import {
   PUBLIC_API_DEFAULT_PAGE_SIZE,
   PUBLIC_API_MAX_PAGE_SIZE,
@@ -39,7 +39,7 @@ import {
   type ApiWebhookEndpoint,
   type ApiWidgetKey,
   storedPronunciations,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { serializeContactAddress, type ContactAddress } from "../contactAddresses";
 import { resolveCallOutcome, STAFF_ANSWERED_DISPOSITION } from "../callOutcome";

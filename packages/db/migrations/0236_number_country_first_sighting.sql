@@ -39,7 +39,7 @@ REVOKE ALL ON public.number_country_sightings FROM PUBLIC;
 
 -- The request's own user and workspace, as the transaction's RLS context set
 -- them. A workspace the request names has to be the context's, with the user
--- on its team. Only lobbystack_app may call the functions that use this.
+-- on its team. Only callcenter_app may call the functions that use this.
 CREATE OR REPLACE FUNCTION app.assert_number_country_subjects(target_business_id uuid, target_user_id uuid)
 RETURNS void LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
@@ -65,7 +65,7 @@ BEGIN
     FROM public.users u WHERE u.id = target_user_id;
 END $$;
 REVOKE ALL ON FUNCTION app.user_number_country_sighting(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.user_number_country_sighting(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.user_number_country_sighting(uuid) TO callcenter_app;
 
 -- Records the account's first-sighted country once, and returns the one it
 -- holds, which a later call can't change.
@@ -80,7 +80,7 @@ BEGIN
   RETURN kept;
 END $$;
 REVOKE ALL ON FUNCTION app.record_user_number_country(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.record_user_number_country(uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.record_user_number_country(uuid, text) TO callcenter_app;
 
 -- Records the workspace's first-sighted country once, the one its numbers
 -- come from for its whole team, and returns the one it holds, which a later
@@ -99,7 +99,7 @@ BEGIN
   RETURN kept;
 END $$;
 REVOKE ALL ON FUNCTION app.record_business_number_country(uuid, uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.record_business_number_country(uuid, uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.record_business_number_country(uuid, uuid, text) TO callcenter_app;
 
 -- Records that the account, the workspace and the device each reported this
 -- country. Pass NULL for a subject to leave it out; the user may be left out
@@ -114,7 +114,7 @@ BEGIN
   IF request_device_hash IS NOT NULL THEN INSERT INTO public.number_country_sightings (device_hash, country) VALUES (request_device_hash, sighted_country) ON CONFLICT DO NOTHING; END IF;
 END $$;
 REVOKE ALL ON FUNCTION app.record_number_country_sighting(uuid, uuid, text, text, boolean) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.record_number_country_sighting(uuid, uuid, text, text, boolean) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.record_number_country_sighting(uuid, uuid, text, text, boolean) TO callcenter_app;
 
 -- Every country the account, the workspace or the device ever reported.
 CREATE OR REPLACE FUNCTION app.number_country_sightings(target_business_id uuid, target_user_id uuid, request_device_hash text)
@@ -125,7 +125,7 @@ BEGIN
     WHERE user_id = target_user_id OR (target_business_id IS NOT NULL AND business_id = target_business_id) OR (request_device_hash IS NOT NULL AND device_hash = request_device_hash)), ARRAY[]::text[]);
 END $$;
 REVOKE ALL ON FUNCTION app.number_country_sightings(uuid, uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.number_country_sightings(uuid, uuid, text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.number_country_sightings(uuid, uuid, text) TO callcenter_app;
 
 -- The worker's hourly sweep of the trial marks (migration 0230) now also
 -- deletes a device's sightings 12 months after they were first seen.

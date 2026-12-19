@@ -12,7 +12,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "./
 import { Label } from "./ui/label";
 import { intlLocale } from "@/lib/locale";
 
-/** What LobbyStack bills overage in. */
+/** What Digital Construct Call Center bills overage in. */
 const CAP_CURRENCY = "USD";
 
 type SpendingCapStatus = { plan: string; overageSpendingCapCents: number | null; overageSpendCents: number; overageSpendCentsComplete: boolean; overageSpendingCapReached: boolean; hasBillingManagementAccess: boolean };

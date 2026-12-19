@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 
 import { describe, expect, it, vi } from "vitest";
 
-import { initializeTelemetry, shutdownTelemetry, withSpan } from "@lobbystack/telemetry/node";
+import { initializeTelemetry, shutdownTelemetry, withSpan } from "@callcenter/telemetry/node";
 
 import type { DatabaseTransaction } from "./client";
 import { enqueueOutbox, OUTBOX_MAX_ATTEMPTS, shouldDeadLetterOutbox } from "./outbox";
@@ -45,7 +45,7 @@ describe("outbox trace context", () => {
     // Keep every trace, so the stored traceparent carries the sampled flag.
     vi.stubEnv("OTEL_TRACES_SAMPLER_ARG", "1");
     try {
-      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "lobbystack-test" });
+      await initializeTelemetry({ endpoint: `http://127.0.0.1:${address.port}`, serviceName: "callcenter-test" });
       const traceId = await withSpan("api.request", {}, async (span) => {
         await enqueueOutbox(tx, { topic: "sms.send", aggregateType: "message", dedupeKey: "message:1:send", payload: {} });
         return span.spanContext().traceId;

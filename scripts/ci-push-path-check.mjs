@@ -45,7 +45,7 @@ const MAX_DEPTH = 10;
 const PUSH = {
   "github.event_name": "push",
   "github.ref": "refs/heads/main",
-  "github.repository": "lobbystack/lobbystack",
+  "github.repository": "callcenter/callcenter",
 };
 
 // ---- expression partial evaluation -------------------------------------------

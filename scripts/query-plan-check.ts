@@ -2,13 +2,13 @@ import { createHash } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 
-import { createDatabaseClient, type DatabaseClient } from "@lobbystack/db";
+import { createDatabaseClient, type DatabaseClient } from "@callcenter/db";
 
 // Phase 9 query-plan validation. This harness seeds a deterministic synthetic
 // dataset into an isolated local PostgreSQL/pgvector database, then runs
 // EXPLAIN (ANALYZE, BUFFERS) for the production predicates behind retention
 // sweeps, booking availability, and dashboard aggregates. Timed plans run under
-// the real `lobbystack_app`/`lobbystack_worker` logins with the same RLS GUCs
+// the real `callcenter_app`/`callcenter_worker` logins with the same RLS GUCs
 // the runtimes set, so the planner sees the policy predicates it sees in
 // production.
 //
@@ -20,9 +20,9 @@ import { createDatabaseClient, type DatabaseClient } from "@lobbystack/db";
 //
 // Usage:
 //   ALLOW_QUERY_PLAN_CHECK=true \
-//   QUERY_PLAN_CHECK_DATABASE_URL=postgres://owner@127.0.0.1:55432/lobbystack \
-//   QUERY_PLAN_CHECK_APP_DATABASE_URL=postgres://lobbystack_app:pw@127.0.0.1:55432/lobbystack \
-//   QUERY_PLAN_CHECK_WORKER_DATABASE_URL=postgres://lobbystack_worker:pw@127.0.0.1:55432/lobbystack \
+//   QUERY_PLAN_CHECK_DATABASE_URL=postgres://owner@127.0.0.1:55432/callcenter \
+//   QUERY_PLAN_CHECK_APP_DATABASE_URL=postgres://callcenter_app:pw@127.0.0.1:55432/callcenter \
+//   QUERY_PLAN_CHECK_WORKER_DATABASE_URL=postgres://callcenter_worker:pw@127.0.0.1:55432/callcenter \
 //   pnpm exec tsx --tsconfig tsconfig.base.json scripts/query-plan-check.ts --label=before --out=/tmp/qp-before.json
 //
 // Pass --reseed to drop and recreate the synthetic tenants.
@@ -430,9 +430,9 @@ async function main(): Promise<void> {
   const appUrl = loopbackUrl("QUERY_PLAN_CHECK_APP_DATABASE_URL");
   const workerUrl = loopbackUrl("QUERY_PLAN_CHECK_WORKER_DATABASE_URL");
 
-  const migrator = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: migratorUrl });
-  const app = createDatabaseClient("lobbystack_app", { LOBBYSTACK_APP_DATABASE_URL: appUrl });
-  const worker = createDatabaseClient("lobbystack_worker", { LOBBYSTACK_WORKER_DATABASE_URL: workerUrl });
+  const migrator = createDatabaseClient("callcenter_migrator", { DATABASE_URL: migratorUrl });
+  const app = createDatabaseClient("callcenter_app", { CALLCENTER_APP_DATABASE_URL: appUrl });
+  const worker = createDatabaseClient("callcenter_worker", { CALLCENTER_WORKER_DATABASE_URL: workerUrl });
   for (const client of [migrator, app, worker]) {
     client.pool.on("connect", (connection) => {
       void connection.query("set statement_timeout = '60s'").catch(() => undefined);
@@ -441,7 +441,7 @@ async function main(): Promise<void> {
 
   const startedAt = Date.now();
   try {
-    for (const [client, expected] of [[migrator, "lobbystack"], [app, "lobbystack_app"], [worker, "lobbystack_worker"]] as const) {
+    for (const [client, expected] of [[migrator, "callcenter"], [app, "callcenter_app"], [worker, "callcenter_worker"]] as const) {
       const identity = await client.pool.query<{ current_user: string }>("select current_user");
       if (identity.rows[0]?.current_user !== expected) {
         throw new Error(`Expected ${client.role} to connect as ${expected}, got ${identity.rows[0]?.current_user ?? "none"}.`);

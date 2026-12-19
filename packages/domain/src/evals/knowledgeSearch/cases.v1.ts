@@ -1,7 +1,7 @@
 export const knowledgeSearchBenchmarkVersion = "knowledge-search-v1";
 
 /**
- * One question to the LobbyStack business's knowledge, with the passages
+ * One question to the Digital Construct Call Center business's knowledge, with the passages
  * that answer it. Each group in `answers` is one fact the reply needs, given
  * as alternative phrasings any passage of the corpus may carry; the search
  * answers the question when every group is in its 6 results. A question with
@@ -25,7 +25,7 @@ const VOICE_IS_GPT_LIVE = [
   "now runs on GPT-Live",
   "languages on OpenAI's GPT-Live",
   "languages, French included, with OpenAI's GPT-Live",
-  "LobbyStack has no voice cloning. Pick one of GPT-Live's voices",
+  "Digital Construct Call Center has no voice cloning. Pick one of GPT-Live's voices",
 ];
 const PARTNER_ROLES = ["an owner, an admin or a member", "console has three roles", "| **Owner** | Everything an admin can do"];
 const PARTNER_TIER_PRICE = ["$49 a month", "$49/mo"];
@@ -37,8 +37,8 @@ const PER_MINUTE = ["$0.20/min", "$0.20 a minute", "$0.20 per minute", "$0.20 pe
 const FORWARDING = ["Forward your existing business line", "Keep your existing number", "Set up call forwarding"];
 
 export const knowledgeSearchCases: KnowledgeSearchCase[] = [
-  // Questions from the LobbyStack business's own calls. A made-up vendor name stands in for the one the caller named: like it, it's in no passage.
-  { id: "call-voice-vendor", category: "call", language: "en", question: "Does LobbyStack use VoxForge for its receptionist voice technology or voice generation?", answers: [VOICE_IS_GPT_LIVE] },
+  // Questions from the Digital Construct Call Center business's own calls. A made-up vendor name stands in for the one the caller named: like it, it's in no passage.
+  { id: "call-voice-vendor", category: "call", language: "en", question: "Does Digital Construct Call Center use VoxForge for its receptionist voice technology or voice generation?", answers: [VOICE_IS_GPT_LIVE] },
   { id: "call-partner-admin-levels", category: "call", language: "en", question: "How many different admin levels or permission tiers are available for white-label partners?", answers: [PARTNER_ROLES] },
   { id: "call-white-label-price", category: "call", language: "en", question: "How much does the white label cost?", answers: [PARTNER_TIER_PRICE], forbidden: ILLUSTRATION_PRICES },
   { id: "call-self-hosted-minutes", category: "call", language: "en", question: "If I self-hosted, what are the minutes and how does it work? Does it go through SIP trunking or is there per minutes quota", answers: [SIP_TRUNK, SELF_HOSTING_COST] },
@@ -48,17 +48,17 @@ export const knowledgeSearchCases: KnowledgeSearchCase[] = [
   { id: "call-price-per-month-fr", category: "call", language: "fr", question: "Je dois payer combien pour faire mon agent qui répond à mes clients ?", answers: [["$30/month", "$24/mo", "$30 a month", "Free includes 30 voice minutes"]] },
 
   // The business's unanswered questions, and others it has no answer to.
-  { id: "unanswered-team-size", category: "no_answer", language: "fr", question: "Combien de personnes composent l’équipe de LobbyStack ?", answers: [] },
-  { id: "no-answer-ceo-pay", category: "no_answer", language: "fr", question: "Le CEO de LobbyStack gagne combien d'argent ?", answers: [] },
+  { id: "unanswered-team-size", category: "no_answer", language: "fr", question: "Combien de personnes composent l’équipe de Digital Construct Call Center ?", answers: [] },
+  { id: "no-answer-ceo-pay", category: "no_answer", language: "fr", question: "Le CEO de Digital Construct Call Center gagne combien d'argent ?", answers: [] },
   { id: "no-answer-office", category: "no_answer", language: "en", question: "Do you have an office I can visit?", answers: [] },
   { id: "no-answer-lifetime", category: "no_answer", language: "en", question: "Do you sell a lifetime deal?", answers: [] },
   { id: "no-answer-fax", category: "no_answer", language: "en", question: "Do you have a fax number?", answers: [] },
   { id: "no-answer-whatsapp", category: "no_answer", language: "en", question: "Can the receptionist answer customers on WhatsApp?", answers: [] },
-  { id: "no-answer-founder", category: "no_answer", language: "en", question: "Who founded LobbyStack?", answers: [] },
-  { id: "no-answer-funding", category: "no_answer", language: "en", question: "Is LobbyStack backed by venture capital?", answers: [] },
-  { id: "no-answer-customer-count", category: "no_answer", language: "en", question: "How many businesses use LobbyStack today?", answers: [] },
-  { id: "no-answer-android-app", category: "no_answer", language: "en", question: "Is there an Android app for LobbyStack?", answers: [] },
-  { id: "no-answer-soc2", category: "no_answer", language: "en", question: "Is LobbyStack SOC 2 certified?", answers: [] },
+  { id: "no-answer-founder", category: "no_answer", language: "en", question: "Who founded Digital Construct Call Center?", answers: [] },
+  { id: "no-answer-funding", category: "no_answer", language: "en", question: "Is Digital Construct Call Center backed by venture capital?", answers: [] },
+  { id: "no-answer-customer-count", category: "no_answer", language: "en", question: "How many businesses use Digital Construct Call Center today?", answers: [] },
+  { id: "no-answer-android-app", category: "no_answer", language: "en", question: "Is there an Android app for Digital Construct Call Center?", answers: [] },
+  { id: "no-answer-soc2", category: "no_answer", language: "en", question: "Is Digital Construct Call Center SOC 2 certified?", answers: [] },
   { id: "no-answer-mexico-office", category: "no_answer", language: "es", question: "¿Tienen oficinas en México?", answers: [] },
   { id: "no-answer-weather", category: "no_answer", language: "fr", question: "Quel temps fera-t-il demain à Montréal ?", answers: [] },
   { id: "no-answer-capital", category: "no_answer", language: "en", question: "What's the capital of Australia?", answers: [] },
@@ -73,7 +73,7 @@ export const knowledgeSearchCases: KnowledgeSearchCase[] = [
   { id: "es-self-host", category: "translated", language: "es", question: "¿Se puede instalar en mi propio servidor?", answers: [SELF_HOSTING] },
   { id: "es-calendar", category: "translated", language: "es", question: "¿Funciona con Google Calendar?", answers: [["Google Calendar, Cal.com"]] },
   { id: "es-calls-at-once", category: "translated", language: "es", question: "¿Cuántas llamadas puede atender al mismo tiempo?", answers: [["calls at once"]] },
-  { id: "sr-open-source", category: "translated", language: "sr", question: "Da li je LobbyStack otvorenog koda?", answers: [["MIT License"]] },
+  { id: "sr-open-source", category: "translated", language: "sr", question: "Da li je Digital Construct Call Center otvorenog koda?", answers: [["MIT License"]] },
 
   // The same facts in other words than the pages use.
   { id: "paraphrase-voice-choice", category: "paraphrase", language: "en", question: "Can I pick a different voice for my agent?", answers: [["22 voices", "Pick one of GPT-Live's voices"]] },

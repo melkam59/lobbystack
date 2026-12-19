@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/lib/dashboard-request", () => ({ readDashboardRequest: async () => ({ businessId: fixture.businessId, user: { id: "user" }, can: (capability: string) => fixture.capabilities.includes(capability) }) }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({}) }));
-vi.mock("@lobbystack/domain", () => ({ listAgents: vi.fn(async () => fixture.agents) }));
+vi.mock("@callcenter/domain", () => ({ listAgents: vi.fn(async () => fixture.agents) }));
 
 import PrimaryAgentPage from "./page";
 

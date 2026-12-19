@@ -10,7 +10,7 @@ meta:
 
 # Review staging environment repairs
 
-The September 8, 2026 UTC repair covers Railway project `lobbystack-parity-20260907`, environment `staging`. You can use the table below to check the configuration without exposing secret values. Production phone numbers, existing callbacks, and Polar prices remain unchanged.
+The September 8, 2026 UTC repair covers Railway project `callcenter-parity-20260907`, environment `staging`. You can use the table below to check the configuration without exposing secret values. Production phone numbers, existing callbacks, and Polar prices remain unchanged.
 
 ## Configuration changes
 
@@ -23,7 +23,7 @@ The application services now use these settings:
 | Restricted SMS access | Worker | Added `TWILIO_ALERT_API_KEY_SID` and `TWILIO_ALERT_API_KEY_SECRET`. The key allows `/twilio/messaging/messages/create`; it grants no number-management or Voice permissions. |
 | Alert delivery signatures | Admin | Added `TWILIO_ALERT_WEBHOOK_KEY_ID` and `TWILIO_ALERT_WEBHOOK_SECRET`. A Twilio rule applies the signing key to the staging status-callback URL. The main account auth token stays outside staging. |
 | Number claims | Admin | Generated `NUMBER_CLAIM_TOKEN_SECRET`. |
-| Turnstile | Admin | Replaced test credentials with `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` from the existing signup widget. Added the staging hostname; retained `lobbystack.com` and `localhost`. |
+| Turnstile | Admin | Replaced test credentials with `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` from the existing signup widget. Added the staging hostname; retained `callcenter.srv1912542.hstgr.cloud` and `localhost`. |
 | Outgoing email | Worker | Configured `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `EMAIL_FROM` for Resend’s Simple Mail Transfer Protocol (SMTP) service. Created a domain-scoped sending key. |
 | Email verification | Admin | Enabled `REQUIRE_EMAIL_VERIFICATION` and `SEND_VERIFICATION_EMAIL_ON_SIGNUP`. |
 | Feedback email | Admin, worker | Set `FEEDBACK_TO_EMAIL` from main. |
@@ -47,7 +47,7 @@ Keep the following settings for the PostgreSQL runtime:
 | Variables | Reason |
 | --- | --- |
 | `DEPLOYMENT_MODE=cloud` | Controls hosted business behavior and development-only guards. It is not a Convex setting. |
-| `DATABASE_URL`, `LOBBYSTACK_APP_DATABASE_URL`, `LOBBYSTACK_AUTH_DATABASE_URL`, `LOBBYSTACK_WORKER_DATABASE_URL`, `LOBBYSTACK_DISPATCHER_DATABASE_URL`, `LOBBYSTACK_MIGRATOR_DATABASE_URL` | Preserve authentication, runtime-role isolation, worker dispatch, and migrations. Each service keeps its existing subset. |
+| `DATABASE_URL`, `CALLCENTER_APP_DATABASE_URL`, `CALLCENTER_AUTH_DATABASE_URL`, `CALLCENTER_WORKER_DATABASE_URL`, `CALLCENTER_DISPATCHER_DATABASE_URL`, `CALLCENTER_MIGRATOR_DATABASE_URL` | Preserve authentication, runtime-role isolation, worker dispatch, and migrations. Each service keeps its existing subset. |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_USE_SECURE_COOKIES`, `AUTH_TRUSTED_ORIGINS` | Protect authentication and session cookies. |
 | `ENCRYPTION_KEY`, `OTP_HASH_SECRET`, `WIDGET_SESSION_SECRET` | Protect stored credentials, one-time passwords (OTPs), and widget sessions. |
 | `INTERNAL_SERVICE_SECRET`, `INTERNAL_SERVICE_TOKEN` | Authenticate requests between services. |

@@ -4,7 +4,7 @@ seoTitle: "Permanence téléphonique pompes funèbres : prix 2026"
 description: "Permanence téléphonique pompes funèbres : comparez services humains et IA en décembre 2026 sur le prix, les appels de décès, les transferts au directeur de garde."
 pubDate: 2026-12-07T09:00:00-05:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/funeral-home-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "funeral-home-answering-service"
 
 Une **permanence téléphonique pompes funèbres** prend vos appels quand personne au salon funéraire ne peut répondre : un appel de décès à 3 h du matin, une infirmière de soins palliatifs avec les détails du transfert, une famille qui demande le prix d'une crémation directe. En décembre 2026, aux États-Unis, les services humains de ce comparatif qui publient leurs prix coûtent de 107,50 $ à 187,80 $ pour 30 appels par mois. Les trois réceptionnistes IA, Upfirst, Rosie et le nôtre, coûtent de 24,95 $ à 149 $ pour les mêmes appels.
 
-LobbyStack publie ce comparatif et vend un réceptionniste IA : vous le trouverez dans la section IA, avec ses limites écrites noir sur blanc. Il n'a ni intégration avec un logiciel funéraire ni planning de garde, et aucune personne ne prend le relais derrière lui.
+Digital Construct publie ce comparatif et vend un réceptionniste IA : vous le trouverez dans la section IA, avec ses limites écrites noir sur blanc. Il n'a ni intégration avec un logiciel funéraire ni planning de garde, et aucune personne ne prend le relais derrière lui.
 
 **Prix vérifiés le 7 décembre 2026.** Nous avons lu chaque prix sur le site du fournisseur ce jour-là, en dollars américains hors taxes. Pour les prix des permanences téléphoniques hors du secteur funéraire, voyez [combien coûte une permanence téléphonique](/fr/blog/how-much-does-an-answering-service-cost/).
 
@@ -28,7 +28,7 @@ Tranchez d'abord deux questions. Une personne doit-elle parler à chaque famille
 - **Specialty Answering Service, le meilleur pour payer à la minute avec un essai gratuit :** une page funéraire qui couvre les premiers appels de décès et les transferts à vos directeurs, à partir de 44 $ par mois plus 1,54 $ la minute.
 - **Upfirst, la meilleure IA à bas prix avec transferts accompagnés :** transferts accompagnés et en cascade sur chaque forfait, à partir de 24,95 $ par mois pour 30 appels.
 - **Rosie, la meilleure IA pour les mois chargés en minutes :** 149 $ par mois pour 1 000 minutes sur le forfait qui transfère les appels.
-- **LobbyStack (le nôtre), le meilleur pour joindre chaque directeur par son nom :** 30 $ par mois pour 150 minutes sans frais de mise en service, si vous pouvez vous passer d'un planning de garde et d'une synchronisation avec votre logiciel funéraire.
+- **Digital Construct (le nôtre), le meilleur pour joindre chaque directeur par son nom :** 30 $ par mois pour 150 minutes sans frais de mise en service, si vous pouvez vous passer d'un planning de garde et d'une synchronisation avec votre logiciel funéraire.
 
 ## Comment se comparent les permanences téléphoniques pour pompes funèbres ?
 
@@ -43,7 +43,7 @@ Le tableau couvre trois services humains et trois services IA. Ils facturent à 
 | [Specialty Answering Service](https://www.specialtyansweringservice.net/pricing/) | Humain | Non | 44 $/mois + 1,54 $/min | À la minute | Oui | 187,80 $ | 528,20 $ |
 | [Upfirst](https://upfirst.ai/pricing) | IA | Non | 24,95 $/mois pour 30 appels | À l'appel | Transferts accompagnés | 24,95 $ | 69,95 $ |
 | [Rosie](https://heyrosie.com/pricing) | IA | Non | 49 $/mois pour 250 min | Minutes | À partir de 149 $ | 149 $ | 149 $ |
-| [LobbyStack](/fr/pricing/) (le nôtre) | IA | Non | 30 $/mois pour 150 min | À la seconde | Oui, vers un numéro ou un directeur nommé | 30 $ | 80 $ |
+| [Digital Construct](/fr/pricing/) (le nôtre) | IA | Non | 30 $/mois pour 150 min | À la seconde | Oui, vers un numéro ou un directeur nommé | 30 $ | 80 $ |
 
 La section sur les coûts plus bas détaille le forfait et le calcul derrière chaque case.
 
@@ -69,7 +69,7 @@ La [page funéraire](https://www.specialtyansweringservice.net/landing/funeral-a
 
 ## Une IA peut-elle répondre au téléphone d'une entreprise de pompes funèbres ?
 
-Oui, pour les appels que vous lui confiez. Upfirst et Rosie vendent des réceptionnistes IA avec une page dédiée aux entreprises funéraires, et LobbyStack convient aussi. Le réglage courant envoie chaque appel de décès directement au directeur de garde et laisse l'IA traiter le reste : horaires des cérémonies, itinéraires, questions sur les avis de décès et demandes de contrats obsèques. Certaines familles voudront peut-être une personne dès qu'elles entendent une IA : ajoutez une règle qui transfère quiconque le demande.
+Oui, pour les appels que vous lui confiez. Upfirst et Rosie vendent des réceptionnistes IA avec une page dédiée aux entreprises funéraires, et Digital Construct convient aussi. Le réglage courant envoie chaque appel de décès directement au directeur de garde et laisse l'IA traiter le reste : horaires des cérémonies, itinéraires, questions sur les avis de décès et demandes de contrats obsèques. Certaines familles voudront peut-être une personne dès qu'elles entendent une IA : ajoutez une règle qui transfère quiconque le demande.
 
 ### Upfirst : la meilleure IA à bas prix avec transferts accompagnés
 
@@ -79,13 +79,13 @@ La [page de prix](https://upfirst.ai/pricing) d'Upfirst facture à l'appel : 24,
 
 La [page de prix](https://heyrosie.com/pricing) de Rosie commence à 49 $ par mois pour 250 minutes. Ce forfait prend des messages et envoie aux appelants un lien de réservation par texto, mais ne transfère pas les appels. Scale, à 149 $ pour 1 000 minutes, ajoute les transferts accompagnés, où Rosie briefe votre directeur avant de le connecter, et les transferts en direct. Growth, à 299 $ pour 2 000 minutes, essaie plusieurs numéros jusqu'à ce que quelqu'un réponde. Chaque forfait répond en anglais et en espagnol et commence par un essai gratuit de 7 jours. La [page funéraire](https://heyrosie.com/industries/funeral-homes) de Rosie dit qu'elle vous alerte tout de suite d'un décès récent.
 
-### LobbyStack (le nôtre) : le meilleur pour joindre chaque directeur par son nom
+### Digital Construct (le nôtre) : le meilleur pour joindre chaque directeur par son nom
 
-Le forfait Starter de LobbyStack coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. LobbyStack compte l'usage à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
+Le forfait Starter de Digital Construct coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. Digital Construct compte l'usage à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
 
-Il répond à tous les appels ou seulement à ceux que votre opérateur lui renvoie, comme les appels hors horaires et ceux que votre équipe ne peut pas prendre pendant une cérémonie. Écrivez une règle en langage courant, par exemple « Si l'appelant signale un décès, note le nom du défunt, le lieu et le numéro de l'appelant, puis transfère l'appel », et l'agent l'envoie à votre numéro de transfert par défaut. Ajoutez chaque directeur comme employé avec son numéro de téléphone, et un appelant qui demande un directeur par son nom arrive sur le téléphone de ce directeur. Téléversez votre liste générale des prix en PDF, et il répond aux questions de prix à partir de celle-ci. Si un transfert échoue, LobbyStack peut vous alerter par texto ou par courriel, et il vous envoie par courriel le résumé de chaque appel qu'il prend. Le réceptionniste parle plus de 70 langues avec OpenAI GPT-Live.
+Il répond à tous les appels ou seulement à ceux que votre opérateur lui renvoie, comme les appels hors horaires et ceux que votre équipe ne peut pas prendre pendant une cérémonie. Écrivez une règle en langage courant, par exemple « Si l'appelant signale un décès, note le nom du défunt, le lieu et le numéro de l'appelant, puis transfère l'appel », et l'agent l'envoie à votre numéro de transfert par défaut. Ajoutez chaque directeur comme employé avec son numéro de téléphone, et un appelant qui demande un directeur par son nom arrive sur le téléphone de ce directeur. Téléversez votre liste générale des prix en PDF, et il répond aux questions de prix à partir de celle-ci. Si un transfert échoue, Digital Construct peut vous alerter par texto ou par courriel, et il vous envoie par courriel le résumé de chaque appel qu'il prend. Le réceptionniste parle plus de 70 langues avec OpenAI GPT-Live.
 
-Les limites comptent pour une entreprise funéraire. LobbyStack n'a pas de planning de garde : faites pointer le numéro de transfert par défaut vers le téléphone de la personne de garde. Il n'a aucune intégration avec un logiciel funéraire ; il envoie les appels et les contacts vers vos propres outils par webhooks, une API REST et Zapier. Il ne briefe pas le directeur avant un transfert, et aucun réceptionniste humain ne prend le relais. Starter inclut 20 tentatives de transfert par mois, puis 0,02 $ chacune, et prend 10 appels à la fois ; Pro inclut 100 tentatives et n'a pas de limite d'appels simultanés. Free vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte.
+Les limites comptent pour une entreprise funéraire. Digital Construct n'a pas de planning de garde : faites pointer le numéro de transfert par défaut vers le téléphone de la personne de garde. Il n'a aucune intégration avec un logiciel funéraire ; il envoie les appels et les contacts vers vos propres outils par webhooks, une API REST et Zapier. Il ne briefe pas le directeur avant un transfert, et aucun réceptionniste humain ne prend le relais. Starter inclut 20 tentatives de transfert par mois, puis 0,02 $ chacune, et prend 10 appels à la fois ; Pro inclut 100 tentatives et n'a pas de limite d'appels simultanés. Free vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte.
 
 ## Combien coûte une permanence téléphonique pour pompes funèbres ?
 
@@ -99,13 +99,13 @@ Chaque ligne donne l'option la moins chère pour 30 appels (120 minutes), puis p
 - **Specialty Answering Service :** 159 $ + 20 x 1,44 $ = 187,80 $ ; 269 $ + 180 x 1,44 $ = 528,20 $
 - **Upfirst :** 24,95 $ ; 59,95 $ + 10 x 1 $ = 69,95 $
 - **Rosie :** 149 $ aux deux volumes, sur Scale, le forfait qui transfère les appels
-- **LobbyStack (le nôtre) :** 30 $ ; 30 $ + 250 x 0,20 $ = 80 $
+- **Digital Construct (le nôtre) :** 30 $ ; 30 $ + 250 x 0,20 $ = 80 $
 
 ### Les frais qui changent la facture
 
 Les forfaits à la minute facturent chaque minute qu'un opérateur passe avec une famille en deuil, et les premiers appels durent longtemps. Les forfaits à l'appel facturent autant un « à quelle heure est la veillée ? » de 30 secondes qu'un premier appel de 10 minutes. TCB facture 0,10 $ par texto qu'il vous envoie, et le forfait à 49 $ de Rosie ne transfère pas les appels, donc le comparatif retient Scale.
 
-LobbyStack n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro, le propriétaire peut fixer un plafond mensuel de dépassement, et LobbyStack n'en fixe aucun par défaut. Une fois le plafond atteint, les appels sont renvoyés vers votre numéro de transfert par défaut.
+Digital Construct n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro, le propriétaire peut fixer un plafond mensuel de dépassement, et Digital Construct n'en fixe aucun par défaut. Une fois le plafond atteint, les appels sont renvoyés vers votre numéro de transfert par défaut.
 
 ## Que doit faire une permanence téléphonique funéraire à chaque appel ?
 
@@ -122,7 +122,7 @@ LobbyStack n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro
 | Fleuriste ou autre entreprise funéraire | Donner l'heure et l'adresse de la cérémonie, ou prendre un message pour le directeur |
 | Un appelant en détresse | Transférer tout de suite à une personne ; si l'appelant parle de se faire du mal, lui donner le 988, la ligne américaine de prévention du suicide |
 
-Avec LobbyStack, chaque ligne devient une règle en langage courant sur votre agent, sans organigramme à construire. Nos [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/) donnent des formulations à adapter pour l'accueil et la prise de message.
+Avec Digital Construct, chaque ligne devient une règle en langage courant sur votre agent, sans organigramme à construire. Nos [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/) donnent des formulations à adapter pour l'accueil et la prise de message.
 
 ## Une permanence téléphonique doit-elle donner les prix selon la Funeral Rule ?
 
@@ -138,7 +138,7 @@ Récupérez un mois de journaux d'appels de votre téléphone ou de votre opéra
 
 ### 2. Décidez qui répond en premier
 
-Vous pouvez continuer à répondre vous-même et n'envoyer au service que les appels sans réponse, ou lui envoyer tous les appels hors horaires. Le réglage Staff answers first de LobbyStack fait sonner le téléphone de garde avant que le réceptionniste réponde, et vous appuyez sur 1 pour prendre l'appel. Il demande un forfait payant.
+Vous pouvez continuer à répondre vous-même et n'envoyer au service que les appels sans réponse, ou lui envoyer tous les appels hors horaires. Le réglage Staff answers first de Digital Construct fait sonner le téléphone de garde avant que le réceptionniste réponde, et vous appuyez sur 1 pour prendre l'appel. Il demande un forfait payant.
 
 ### 3. Gardez votre numéro
 
@@ -146,7 +146,7 @@ Renvoyez votre numéro actuel depuis votre opérateur, pour que les familles con
 
 ### 4. Passez trois appels de test
 
-Appelez chaque finaliste trois fois : une famille qui signale un décès à domicile à 2 h du matin, une infirmière de soins palliatifs qui appelle pour une remise du corps, et une personne qui demande le prix d'une crémation directe. Passez-en un en espagnol si les familles que vous servez le parlent. Vérifiez le résumé, la vitesse à laquelle le bon téléphone a sonné, et si le prix correspond à votre liste. Essais : ASD au moins 30 jours, Specialty Answering Service 14 jours, Upfirst 14 jours ou 100 appels, Rosie 7 jours, et LobbyStack Free, avec 30 minutes par mois et un numéro de téléphone gratuit pendant 14 jours.
+Appelez chaque finaliste trois fois : une famille qui signale un décès à domicile à 2 h du matin, une infirmière de soins palliatifs qui appelle pour une remise du corps, et une personne qui demande le prix d'une crémation directe. Passez-en un en espagnol si les familles que vous servez le parlent. Vérifiez le résumé, la vitesse à laquelle le bon téléphone a sonné, et si le prix correspond à votre liste. Essais : ASD au moins 30 jours, Specialty Answering Service 14 jours, Upfirst 14 jours ou 100 appels, Rosie 7 jours, et Digital Construct Free, avec 30 minutes par mois et un numéro de téléphone gratuit pendant 14 jours.
 
 ## Questions sur les permanences téléphoniques pour pompes funèbres
 
@@ -160,19 +160,19 @@ Le premier appel est l'appel qui signale un décès et lance le travail de l'ent
 
 ### Une permanence téléphonique peut-elle joindre le directeur de garde ?
 
-Oui. ASD permet aux directeurs de rejoindre les appels et d'entrer dans les appels de décès depuis son application. TCB et Specialty Answering Service transfèrent les appels à vos directeurs, Upfirst propose des transferts accompagnés et en cascade sur chaque forfait, et Rosie transfère à partir de son forfait à 149 $. LobbyStack transfère vers un numéro par défaut ou vers le directeur que l'appelant nomme, sans planning de garde.
+Oui. ASD permet aux directeurs de rejoindre les appels et d'entrer dans les appels de décès depuis son application. TCB et Specialty Answering Service transfèrent les appels à vos directeurs, Upfirst propose des transferts accompagnés et en cascade sur chaque forfait, et Rosie transfère à partir de son forfait à 149 $. Digital Construct transfère vers un numéro par défaut ou vers le directeur que l'appelant nomme, sans planning de garde.
 
 ### Puis-je garder le numéro de mon entreprise funéraire ?
 
-Oui. Réglez votre opérateur pour renvoyer les appels sans réponse en journée et tous les appels hors horaires. LobbyStack répond à tout ce que votre opérateur lui renvoie, donc votre règle de renvoi fixe ses heures.
+Oui. Réglez votre opérateur pour renvoyer les appels sans réponse en journée et tous les appels hors horaires. Digital Construct répond à tout ce que votre opérateur lui renvoie, donc votre règle de renvoi fixe ses heures.
 
 ### Une permanence téléphonique funéraire peut-elle répondre en espagnol ?
 
-Oui. Rosie répond en anglais et en espagnol sur chaque forfait, Upfirst annonce plus de 35 langues, et LobbyStack plus de 70. Pour les horaires et les frais en espagnol des services humains, voyez notre guide des [permanences téléphoniques bilingues](/fr/blog/bilingual-answering-service/).
+Oui. Rosie répond en anglais et en espagnol sur chaque forfait, Upfirst annonce plus de 35 langues, et Digital Construct plus de 70. Pour les horaires et les frais en espagnol des services humains, voyez notre guide des [permanences téléphoniques bilingues](/fr/blog/bilingual-answering-service/).
 
 ## Comment nous avons vérifié ces services
 
-Nous avons lu chaque prix et chaque affirmation le 7 décembre 2026, sur le site du fournisseur. Nous comparons des unités de facturation différentes uniquement avec le volume d'appels ci-dessus, et nous n'avons pas testé la qualité des appels. Les chiffres de LobbyStack viennent de sa [page de prix](/fr/pricing/). Notre prochaine vérification des prix aura lieu en mars 2027.
+Nous avons lu chaque prix et chaque affirmation le 7 décembre 2026, sur le site du fournisseur. Nous comparons des unités de facturation différentes uniquement avec le volume d'appels ci-dessus, et nous n'avons pas testé la qualité des appels. Les chiffres de Digital Construct viennent de sa [page de prix](/fr/pricing/). Notre prochaine vérification des prix aura lieu en mars 2027.
 
 Sources :
 
@@ -190,6 +190,6 @@ Sources :
 - **Des opérateurs facturés à la minute, avec un essai gratuit de 14 jours :** Specialty Answering Service.
 - **Une IA avec transferts accompagnés et textos dans les deux sens pour moins de 70 $ par mois :** Upfirst.
 - **Une IA qui briefe votre directeur avant un transfert :** Rosie sur Scale.
-- **Des appels de nuit et de débordement pris en charge, les appels de décès transférés au directeur de garde, et les questions de prix traitées à partir de votre liste générale des prix pour 30 $ à 100 $ par mois :** LobbyStack.
+- **Des appels de nuit et de débordement pris en charge, les appels de décès transférés au directeur de garde, et les questions de prix traitées à partir de votre liste générale des prix pour 30 $ à 100 $ par mois :** Digital Construct.
 
-Vous voulez entendre LobbyStack prendre un appel de décès avant de payer ? [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Comparez ensuite les forfaits sur la [page de prix de LobbyStack](/fr/pricing/), ou voyez comment il traite les appels du soir sur la page [permanence téléphonique hors horaires](/fr/solutions/after-hours-answering-service/).
+Vous voulez entendre Digital Construct prendre un appel de décès avant de payer ? [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Comparez ensuite les forfaits sur la [page de prix de Digital Construct](/fr/pricing/), ou voyez comment il traite les appels du soir sur la page [permanence téléphonique hors horaires](/fr/solutions/after-hours-answering-service/).

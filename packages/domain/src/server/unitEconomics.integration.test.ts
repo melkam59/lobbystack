@@ -1,19 +1,19 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, createDatabaseClient, unitEconomicsEvents, unitEconomicsRollups, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, createDatabaseClient, unitEconomicsEvents, unitEconomicsRollups, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { refreshUnitEconomicsMonth } from "./unitEconomics";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Unit economics integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -29,7 +29,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 /** Runs `work` in a savepoint as `role`, then returns to the migrator role. */
-async function asRole<T>(tx: DatabaseTransaction, role: "lobbystack_worker", work: (db: Database) => Promise<T>): Promise<T> {
+async function asRole<T>(tx: DatabaseTransaction, role: "callcenter_worker", work: (db: Database) => Promise<T>): Promise<T> {
   await tx.execute(sql.raw(`set local role ${role}`));
   try {
     return await work(tx as unknown as Database);
@@ -48,7 +48,7 @@ describe.skipIf(!testUrl)("unit economics rollups against dedicated PostgreSQL r
         { businessId, monthKey: "2026-09", occurredAt: new Date("2026-09-02T10:01:00Z"), eventKey: "ai-1", eventKind: "voice_ai", channel: "voice", costUsd: 0.25, callId: null },
       ]);
 
-      const rollupId = await asRole(tx, "lobbystack_worker", (db) => refreshUnitEconomicsMonth({ db }, { businessId, monthKey: "2026-09" }));
+      const rollupId = await asRole(tx, "callcenter_worker", (db) => refreshUnitEconomicsMonth({ db }, { businessId, monthKey: "2026-09" }));
 
       expect(rollupId).toEqual(expect.any(String));
       const [rollup] = await tx.select().from(unitEconomicsRollups).where(eq(unitEconomicsRollups.id, rollupId!));
@@ -58,7 +58,7 @@ describe.skipIf(!testUrl)("unit economics rollups against dedicated PostgreSQL r
 
   it("skips a refresh whose business was deleted before the job ran", async () => {
     await rollbackTest(async (tx) => {
-      await expect(asRole(tx, "lobbystack_worker", (db) => refreshUnitEconomicsMonth({ db }, { businessId: randomUUID(), monthKey: "2026-09" }))).resolves.toBeNull();
+      await expect(asRole(tx, "callcenter_worker", (db) => refreshUnitEconomicsMonth({ db }, { businessId: randomUUID(), monthKey: "2026-09" }))).resolves.toBeNull();
     });
   });
 });

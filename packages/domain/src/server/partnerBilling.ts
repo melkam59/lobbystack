@@ -1,6 +1,6 @@
 import { and, desc, eq, gt, inArray, isNotNull, lt, lte, or, sql } from "drizzle-orm";
 
-import { enqueueOutbox, partnerBillingAccounts, partnerCheckoutRequests, partnerDomains, partners, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { enqueueOutbox, partnerBillingAccounts, partnerCheckoutRequests, partnerDomains, partners, providerEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import {
   billingErrorCodes,
   isBillingInterval,
@@ -13,7 +13,7 @@ import {
   type BillingInterval,
   type PaidPartnerTierSlug,
   type PartnerTierSlug,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 import { advancePartnerInTransaction, partnerTierEventKind } from "./partnerLifecycle";

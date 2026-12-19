@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { billingAccounts, businesses, createDatabaseClient, knowledgeChunks, knowledgeDocuments, outboxMessages, users, websiteIngestionJobs, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { fullCrawlPageLimit, getKnowledgeStorageLimitBytes, ONBOARDING_CRAWL_PAGE_LIMIT } from "@lobbystack/shared";
+import { billingAccounts, businesses, createDatabaseClient, knowledgeChunks, knowledgeDocuments, outboxMessages, users, websiteIngestionJobs, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { fullCrawlPageLimit, getKnowledgeStorageLimitBytes, ONBOARDING_CRAWL_PAGE_LIMIT } from "@callcenter/shared";
 
 import { createKnowledgeDocumentInTransaction, deleteKnowledgeDocument, hashContent, searchKnowledgeEvidence, websiteExcludedPageUrls } from "./knowledge";
 import { createBusiness } from "./tenancy";
@@ -15,14 +15,14 @@ import { queueDueWebsiteRefreshes, replaceWebsitePagesInTransaction, reuseUnchan
 // test runs in a transaction that rolls back.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Website crawl integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -33,7 +33,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   })).rejects.toBe(rollback);
 }
 
-async function as(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker" | null) {
+async function as(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker" | null) {
   await tx.execute(sql`reset role`);
   if (role) await tx.execute(sql.raw(`set local role ${role}`));
 }
@@ -43,7 +43,7 @@ const FINGERPRINT = "test-embedding-model";
 async function seed(tx: DatabaseTransaction, plan: "free_cloud" | "starter" = "starter") {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Owner" });
-  await as(tx, "lobbystack_app");
+  await as(tx, "callcenter_app");
   const context = { db: tx as unknown as Database };
   const { businessId } = await createBusiness(context, { userId, name: "Harbor Dental", timezone: "UTC", businessType: "dental" });
   await as(tx, null);
@@ -77,7 +77,7 @@ describe.skipIf(!testUrl)("a website read replaces the website's pages", () => {
       await document({ sourceUrl: null, sourceType: "upload", text: "Insurance we take." });
       await document({ sourceUrl: "https://other.example/pricing", text: "Another site." });
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       const removed = await replaceWebsitePagesInTransaction(context.db as unknown as DatabaseTransaction, { businessId, documentId: root.id, selectedUrls: ["https://harbor.example/", "https://harbor.example/pricing", "https://harbor.example/about"] });
       await as(tx, null);
 
@@ -103,7 +103,7 @@ describe.skipIf(!testUrl)("a website read replaces the website's pages", () => {
       const [source] = await tx.select({ revision: knowledgeDocuments.revision }).from(knowledgeDocuments).where(eq(knowledgeDocuments.id, root.id));
       const input = { businessId, documentId: root.id, sourceRevision: source!.revision, sourceUrl: "https://harbor.example/pricing", title: "Pricing | Harbor", text: "Cleanings cost $120.", embeddingFingerprint: FINGERPRINT };
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await expect(reuseUnchangedWebsitePage(context, input)).resolves.toEqual({ chunkCount: 1 });
       await expect(reuseUnchangedWebsitePage(context, { ...input, text: "Cleanings cost $130." })).resolves.toBeNull();
       await expect(reuseUnchangedWebsitePage(context, { ...input, embeddingFingerprint: "another-model" })).resolves.toBeNull();
@@ -138,7 +138,7 @@ describe.skipIf(!testUrl)("the weekly website refresh", () => {
       for (const id of [stale.id, fresh.id, off.id]) await tx.update(knowledgeDocuments).set({ status: "indexed" }).where(eq(knowledgeDocuments.id, id));
       await tx.update(knowledgeDocuments).set({ sourceActive: false }).where(eq(knowledgeDocuments.id, off.id));
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await expect(queueDueWebsiteRefreshes(context, { businessId, now })).resolves.toEqual([stale.id]);
       // Queued once: the website is being read now.
       await expect(queueDueWebsiteRefreshes(context, { businessId, now })).resolves.toEqual([]);
@@ -160,7 +160,7 @@ describe.skipIf(!testUrl)("the weekly website refresh", () => {
       await tx.update(websiteIngestionJobs).set({ pageLimit: ONBOARDING_CRAWL_PAGE_LIMIT }).where(eq(websiteIngestionJobs.rootDocumentId, sampled.id));
       for (const id of [earlier.id, sampled.id]) await tx.update(knowledgeDocuments).set({ status: "indexed" }).where(eq(knowledgeDocuments.id, id));
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       const queued = await queueDueWebsiteRefreshes(context, { businessId, now });
       await as(tx, null);
       expect(queued.sort()).toEqual([earlier.id, sampled.id].sort());
@@ -176,7 +176,7 @@ describe.skipIf(!testUrl)("the weekly website refresh", () => {
       const now = new Date();
       const stale = await website("https://harbor.example/", new Date(now.getTime() - WEBSITE_REFRESH_INTERVAL_MS - 60_000));
       await tx.update(knowledgeDocuments).set({ status: "indexed" }).where(eq(knowledgeDocuments.id, stale.id));
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await expect(queueDueWebsiteRefreshes(context, { businessId, now })).resolves.toEqual([]);
       await as(tx, null);
     });
@@ -192,7 +192,7 @@ describe.skipIf(!testUrl)("search across a website's pages", () => {
       await document({ sourceUrl: "https://harbor.example/fr/pricing", text: "Price en français : un nettoyage coûte 120 $.", websiteDocumentId: root.id });
       await document({ sourceUrl: "https://harbor.example/pricing", text: "Price list. Price: a cleaning is $120.", websiteDocumentId: root.id });
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       const result = await searchKnowledgeEvidence(context, { businessId, query: "What is the price?" });
       await as(tx, null);
 
@@ -208,21 +208,21 @@ describe.skipIf(!testUrl)("the business's website", () => {
   it("stays when a set-up business adds another site, even from a request that says it's onboarding", async () => {
     await rollbackTest(async (tx) => {
       const { businessId } = await seed(tx);
-      await tx.update(businesses).set({ onboardingStage: "complete", websiteUrl: "https://lobbystack.example/" }).where(eq(businesses.id, businessId));
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.lobbystack.example/" });
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Help", sourceUrl: "https://help.lobbystack.example/", onboarding: true });
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.lobbystack.example/", sample: true });
-      expect(await websiteOf(tx, businessId)).toBe("https://lobbystack.example/");
+      await tx.update(businesses).set({ onboardingStage: "complete", websiteUrl: "https://callcenter.example/" }).where(eq(businesses.id, businessId));
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.callcenter.example/" });
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Help", sourceUrl: "https://help.callcenter.example/", onboarding: true });
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.callcenter.example/", sample: true });
+      expect(await websiteOf(tx, businessId)).toBe("https://callcenter.example/");
     });
   });
 
   it("stays when a business on its website step adds a site from the knowledge page, or through the API once it has one", async () => {
     await rollbackTest(async (tx) => {
       const { businessId } = await seed(tx);
-      await tx.update(businesses).set({ onboardingStage: "website", websiteUrl: "https://lobbystack.example/" }).where(eq(businesses.id, businessId));
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.lobbystack.example/" });
-      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.lobbystack.example/", sample: true });
-      expect(await websiteOf(tx, businessId)).toBe("https://lobbystack.example/");
+      await tx.update(businesses).set({ onboardingStage: "website", websiteUrl: "https://callcenter.example/" }).where(eq(businesses.id, businessId));
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Docs", sourceUrl: "https://docs.callcenter.example/" });
+      await createKnowledgeDocumentInTransaction(tx, { businessId, title: "Shop", sourceUrl: "https://shop.callcenter.example/", sample: true });
+      expect(await websiteOf(tx, businessId)).toBe("https://callcenter.example/");
     });
   });
 
@@ -250,23 +250,23 @@ describe.skipIf(!testUrl)("pages someone deleted from a website", () => {
       const older = await document({ sourceUrl: "https://www.harbor.example/changelog", text: "Version 2." });
       const kept = await document({ sourceUrl: "https://harbor.example/pricing", text: "Cleanings cost $120.", websiteDocumentId: root.id });
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await deleteKnowledgeDocument(context, { userId, businessId, documentId: linked.id });
       await deleteKnowledgeDocument(context, { userId, businessId, documentId: older.id });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await websiteExcludedPageUrls(context, { businessId, documentId: root.id })).toEqual(["https://harbor.example/api-reference/calls?v=2", "https://www.harbor.example/changelog"]);
 
       // A read that leaves a page out isn't someone deleting it.
       await as(tx, null);
       await replaceWebsitePagesInTransaction(tx, { businessId, documentId: root.id, selectedUrls: ["https://harbor.example/"] });
       expect((await tx.select({ id: knowledgeDocuments.id }).from(knowledgeDocuments).where(eq(knowledgeDocuments.id, kept.id)))).toEqual([]);
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await websiteExcludedPageUrls(context, { businessId, documentId: root.id })).toHaveLength(2);
 
       // Deleting the website itself takes its list with it.
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await deleteKnowledgeDocument(context, { userId, businessId, documentId: root.id });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await websiteExcludedPageUrls(context, { businessId, documentId: root.id })).toEqual([]);
     });
   });

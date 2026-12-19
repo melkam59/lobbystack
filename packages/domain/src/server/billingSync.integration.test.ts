@@ -3,21 +3,21 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, businesses, businessNotifications, createDatabaseClient, providerEvents, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import type { PolarSubscriptionSnapshot } from "@lobbystack/shared";
+import { billingAccounts, businesses, businessNotifications, createDatabaseClient, providerEvents, users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import type { PolarSubscriptionSnapshot } from "@callcenter/shared";
 import { reconcileBillingProviderEvent } from "./billing";
 import { syncPolarBilling, type BillingSyncMode } from "./billingSync";
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -33,7 +33,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 }
 
 /** Runs each transaction as the role, as that runtime's own pool would. */
-function asRole(tx: DatabaseTransaction, role: "lobbystack_worker" | "lobbystack_dispatcher" | "lobbystack_app"): Database {
+function asRole(tx: DatabaseTransaction, role: "callcenter_worker" | "callcenter_dispatcher" | "callcenter_app"): Database {
   return { transaction: async (run: (inner: DatabaseTransaction) => Promise<unknown>) => await tx.transaction(async (inner) => {
     await inner.execute(sql.raw(`set local role ${role}`));
     const result = await run(inner);
@@ -48,7 +48,7 @@ async function businessWith(tx: DatabaseTransaction, account: Account): Promise<
   const userId = randomUUID();
   const email = `${randomUUID()}@example.invalid`;
   await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-  const { businessId } = await createBusiness({ db: asRole(tx, "lobbystack_app") }, { userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
+  const { businessId } = await createBusiness({ db: asRole(tx, "callcenter_app") }, { userId, name: `Acme ${randomUUID()}`, timezone: "UTC", businessType: "test" });
   const values = { billingInterval: "monthly", currentPeriodEnd: new Date("2026-06-12T00:00:00.000Z"), ...account };
   await tx.insert(billingAccounts).values({ businessId, billingKey: `business:${businessId}`, ...values }).onConflictDoUpdate({ target: billingAccounts.businessId, set: values });
   return businessId;
@@ -61,9 +61,9 @@ function polar(businessId: string, subscriptionId: string, overrides: Partial<Po
 const ended = { status: "canceled", currentPeriodEnd: "2026-06-12T00:00:00.000Z", endedAt: "2026-06-12T00:00:00.000Z" };
 
 async function sync(tx: DatabaseTransaction, mode: BillingSyncMode, subscriptions: PolarSubscriptionSnapshot[]) {
-  return await syncPolarBilling({ db: asRole(tx, "lobbystack_worker") }, {
+  return await syncPolarBilling({ db: asRole(tx, "callcenter_worker") }, {
     mode,
-    dispatcher: asRole(tx, "lobbystack_dispatcher"),
+    dispatcher: asRole(tx, "callcenter_dispatcher"),
     polar: { listSubscriptions: async () => ({ items: subscriptions, totalCount: subscriptions.length, maxPage: 1 }) },
     env: { POLAR_PRO_MONTHLY_PRODUCT_ID: "prod-pro" },
   });
@@ -136,7 +136,7 @@ describe.skipIf(!testUrl)("the Polar billing sync against PostgreSQL", () => {
     await rollbackTest(async (tx) => {
       const kept = await businessWith(tx, { plan: "pro", subscriptionState: "active", subscriptionId: "sub-kept", planKeptByHand: true });
       const [event] = await tx.insert(providerEvents).values({ provider: "polar", providerEventId: `evt-${randomUUID()}`, eventType: "subscription.revoked", businessId: kept, payload: { billingKey: "business:other", customerId: "cust-other", subscriptionId: "sub-kept", subscriptionState: "canceled", plan: "starter", subscriptionModifiedAt: "2026-11-30T00:00:00.000Z" } }).returning({ id: providerEvents.id });
-      await reconcileBillingProviderEvent({ db: asRole(tx, "lobbystack_worker") }, { businessId: kept, providerEventId: event!.id });
+      await reconcileBillingProviderEvent({ db: asRole(tx, "callcenter_worker") }, { businessId: kept, providerEventId: event!.id });
       expect(await accountOf(tx, kept)).toMatchObject({ plan: "pro", subscriptionState: "active" });
       const [account] = await tx.select({ billingKey: billingAccounts.billingKey, customerId: billingAccounts.customerId }).from(billingAccounts).where(eq(billingAccounts.businessId, kept));
       expect(account).toEqual({ billingKey: `business:${kept}`, customerId: null });
@@ -150,7 +150,7 @@ describe.skipIf(!testUrl)("migration 0234", () => {
     await rollbackTest(async (tx) => {
       const house = await businessWith(tx, { plan: "pro", subscriptionState: "active", subscriptionId: "sub-house" });
       const other = await businessWith(tx, { plan: "pro", subscriptionState: "active", subscriptionId: "sub-other" });
-      await tx.update(businesses).set({ slug: "lobbystack-mp35s9y1" }).where(eq(businesses.id, house));
+      await tx.update(businesses).set({ slug: "callcenter-mp35s9y1" }).where(eq(businesses.id, house));
       // The migration again, now that a business has the slug. It's idempotent.
       await tx.execute(sql.raw(readFileSync(fileURLToPath(new URL("../../../db/migrations/0234_billing_plan_kept_by_hand.sql", import.meta.url)), "utf8")));
       const flag = async (businessId: string) => (await tx.select({ kept: billingAccounts.planKeptByHand }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)))[0]?.kept;
@@ -158,7 +158,7 @@ describe.skipIf(!testUrl)("migration 0234", () => {
       expect(await flag(other)).toBe(false);
 
       await expect(tx.transaction(async (inner) => {
-        await inner.execute(sql`set local role lobbystack_app`);
+        await inner.execute(sql`set local role callcenter_app`);
         await inner.execute(sql`select set_config('app.business_id', ${other}, true), set_config('app.actor_type', 'worker', true)`);
         await inner.update(billingAccounts).set({ planKeptByHand: true }).where(eq(billingAccounts.businessId, other));
       })).rejects.toMatchObject({ cause: expect.objectContaining({ code: "42501", message: "package_billing_locked" }) });

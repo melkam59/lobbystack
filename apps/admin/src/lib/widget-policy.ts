@@ -1,4 +1,4 @@
-import type { WidgetChatRateTier } from "@lobbystack/shared";
+import type { WidgetChatRateTier } from "@callcenter/shared";
 
 import { enforceFixedWindow, fixedWindowLimit, type FixedWindowLimit } from "./fixed-window-limit";
 

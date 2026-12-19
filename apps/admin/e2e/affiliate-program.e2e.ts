@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Browser, type Page, type TestInfo } from "@playwright/test";
 import { eq, like, sql } from "drizzle-orm";
 
-import { affiliateAttributions, affiliateCommissions, affiliatePayoutItems, affiliateProfiles, businesses, createDatabaseClient, providerEvents, users, type Database } from "@lobbystack/db";
-import { createBusiness, generateAffiliatePayoutRun, markAffiliatePayoutItemPaid, reconcileBillingProviderEvent } from "@lobbystack/domain";
+import { affiliateAttributions, affiliateCommissions, affiliatePayoutItems, affiliateProfiles, businesses, createDatabaseClient, providerEvents, users, type Database } from "@callcenter/db";
+import { createBusiness, generateAffiliatePayoutRun, markAffiliatePayoutItemPaid, reconcileBillingProviderEvent } from "@callcenter/domain";
 
 import enAffiliate from "../public/locales/en/affiliate.json" with { type: "json" };
 import frAffiliate from "../public/locales/fr/affiliate.json" with { type: "json" };
@@ -35,7 +35,7 @@ function leafKeys(bundle: Bundle, path = ""): string[] {
 }
 
 async function cleanupFixtures(): Promise<void> {
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl() });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl() });
   try {
     const owned = database.db.select({ id: users.id }).from(users).where(like(users.email, `${prefix}-%@example.invalid`));
     await database.db.execute(sql`delete from public.affiliate_payout_runs where id in (select payout_run_id from public.affiliate_payout_items where affiliate_profile_id in (select id from public.affiliate_profiles where user_id in ${owned}))`);
@@ -114,14 +114,14 @@ test.afterAll(cleanupFixtures);
 
 test("the affiliate program works from referral link to payout", async ({ browser }, testInfo) => {
   test.setTimeout(240_000);
-  const migrator = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl() });
-  const worker = createDatabaseClient("lobbystack_worker");
-  const dispatcher = createDatabaseClient("lobbystack_dispatcher");
+  const migrator = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl() });
+  const worker = createDatabaseClient("callcenter_worker");
+  const dispatcher = createDatabaseClient("callcenter_dispatcher");
   const context = await browser.newContext({ locale: "en-US" });
   try {
     // An operator with a finished workspace opens the affiliate page.
     const page = await context.newPage();
-    await page.addInitScript(() => localStorage.setItem("lobbystack.locale", "en"));
+    await page.addInitScript(() => localStorage.setItem("callcenter.locale", "en"));
     const ownerEmail = await signUp(page, "/en/signup", "owner", testInfo);
     // Watch after signup: the verification fixture expects one 403 sign-in.
     const errors = watchErrors(page);
@@ -143,7 +143,7 @@ test("the affiliate program works from referral link to payout", async ({ browse
     await page.goto("/affiliate?lng=fr");
     await expectFullyTranslated(page, frAffiliate, frCommon.loading.retry);
     await page.screenshot({ path: testInfo.outputPath("affiliate-fr.png"), fullPage: true });
-    await page.getByRole("link", { name: frAffiliate.terms.link }).evaluate((link) => (link as HTMLAnchorElement).href).then((href) => expect(href).toBe("https://lobbystack.com/fr/terms/#affiliate-program"));
+    await page.getByRole("link", { name: frAffiliate.terms.link }).evaluate((link) => (link as HTMLAnchorElement).href).then((href) => expect(href).toBe("https://callcenter.srv1912542.hstgr.cloud/fr/terms/#affiliate-program"));
 
     // Payout settings.
     await page.getByRole("tab", { name: frAffiliate.settings.open }).click();

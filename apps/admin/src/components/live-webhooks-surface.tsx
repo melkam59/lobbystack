@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { webhookEventTypes, type WebhookEventType } from "@lobbystack/shared";
+import { webhookEventTypes, type WebhookEventType } from "@callcenter/shared";
 
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
@@ -68,7 +68,7 @@ function EndpointForm({ initial, onSubmit, pending, submitLabel, onCancel }: { i
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="webhook-url">{t("webhooks.form.urlLabel")}</FieldLabel>
-          <Input id="webhook-url" inputMode="url" onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/webhooks/lobbystack" value={url} />
+          <Input id="webhook-url" inputMode="url" onChange={(event) => setUrl(event.target.value)} placeholder="https://example.com/webhooks/callcenter" value={url} />
           <FieldDescription>{t("webhooks.form.urlHint")}</FieldDescription>
         </Field>
         <Field>

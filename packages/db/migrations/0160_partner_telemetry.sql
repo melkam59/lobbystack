@@ -11,4 +11,4 @@ ALTER TABLE public.partners
 -- Owners and admins change it on the console's Settings page, under 0131's
 -- partners_admin_update policy, as a business's owners and admins change the
 -- business's. Members only read it.
-GRANT UPDATE (telemetry_enabled) ON public.partners TO lobbystack_app;
+GRANT UPDATE (telemetry_enabled) ON public.partners TO callcenter_app;

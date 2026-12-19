@@ -3,7 +3,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { planEntitlement, type BillingPlanSlug } from "@lobbystack/shared";
+import { planEntitlement, type BillingPlanSlug } from "@callcenter/shared";
 import { LivePhoneNumberSettingsSurface } from "./live-phone-number-settings-surface";
 
 const actions = vi.hoisted(() => ({ upgrade: vi.fn(), navigate: vi.fn() }));

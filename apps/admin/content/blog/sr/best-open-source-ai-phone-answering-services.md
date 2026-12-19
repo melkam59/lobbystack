@@ -4,7 +4,7 @@ seoTitle: "Open-source AI recepcioner za telefon: opcije za izradu"
 description: "Open-source opcije za izradu jednostavnog AI telefonskog recepcionera: Asterisk agenti, LiveKit osnova i kompletna platforma, sa licencama proverenim u decembru 2026."
 pubDate: 2026-07-08T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/best-open-source-ai-phone-answering-services-hero.webp"
@@ -12,7 +12,7 @@ locale: "sr"
 canonicalSlug: "best-open-source-ai-phone-answering-services"
 ---
 
-Da, postoje open-source opcije za izradu jednostavnog AI telefonskog recepcionera. AIReceptionist (AGPL-3.0) povezuje telefonsku liniju sa OpenAI Realtime glasom preko LiveKita, AVA (MIT) dodaje glasovnog agenta u Asterisk, a LobbyStack (MIT) oko poziva dodaje zakazivanje, transkripte i kontrolne table. Većina firmi koja traži **open-source AI servis za odgovaranje na telefonske pozive** želi manje propuštenih poziva, urednije predavanje zakazivanja i sistem koji mogu da pregledaju, hostuju i menjaju bez čekanja na plan razvoja nekog dobavljača.
+Da, postoje open-source opcije za izradu jednostavnog AI telefonskog recepcionera. AIReceptionist (AGPL-3.0) povezuje telefonsku liniju sa OpenAI Realtime glasom preko LiveKita, AVA (MIT) dodaje glasovnog agenta u Asterisk, a Digital Construct (MIT) oko poziva dodaje zakazivanje, transkripte i kontrolne table. Većina firmi koja traži **open-source AI servis za odgovaranje na telefonske pozive** želi manje propuštenih poziva, urednije predavanje zakazivanja i sistem koji mogu da pregledaju, hostuju i menjaju bez čekanja na plan razvoja nekog dobavljača.
 
 Open-source deo ovog tržišta deli se na dva tabora. Neki projekti Vam daju glasovnog agenta koga povezujete sa Asteriskom ili LiveKitom. Drugi su bliži open-source virtuelnom recepcioneru: transkripti, kontrolne table, zakazivanje, obaveštenja i poslovna pravila. Izbor pogrešnog tabora je uobičajena greška. Preuzmete glasovni repozitorijum, dobijete pristojan demo, a onda shvatite da Vam i dalje trebaju kalendari, evidencija poziva, pregled od strane osoblja i logika eskalacije pre nego što mu iko poveri pravu telefonsku liniju.
 
@@ -36,19 +36,19 @@ Za svakog finalistu napravite pravi test poziva: zahtev za zakazivanje, pitanje 
 
 ## Najbolje open-source opcije, po nameni
 
-### LobbyStack: najbolja kompletna platforma za recepciju (u oblaku ili samostalno hostovana)
+### Digital Construct: najbolja kompletna platforma za recepciju (u oblaku ili samostalno hostovana)
 
-**GitHub:** [lobbystack/lobbystack](https://github.com/lobbystack/lobbystack)
+**GitHub:** [callcenter/callcenter](https://github.com/melkam59/callcenter)
 
 **Licenca:** MIT
 
 **Najbolje za:** Uslužne firme i agencije koje žele pozive, zakazivanje, transkripte, kontrolne table, naplatu i samostalno hostovanje bez sklapanja deset repozitorijuma
 
-[LobbyStack](https://lobbystack.com/) je opcija na ovoj listi koja je najbliža kompletnom proizvodu za **AI recepcionera**. Pokriva dolazne pozive, zakazivanje i izmene termina, transkripte i rezimee, poslovni kontekst i česta pitanja, SMS poruke o zakazivanju, upozorenja e-poštom i SMS-om, prebacivanje na čoveka, kontrolne table za osoblje, praćenje potrošnje i postavke za klijente. Možete koristiti hostovanu verziju u oblaku, koristiti ga kao [open-source AI recepcionera](/solutions/open-source-ai-receptionist/) ili ga [samostalno hostovati uz Docker](/solutions/self-hosted-ai-receptionist/).
+[Digital Construct](https://callcenter.srv1912542.hstgr.cloud/) je opcija na ovoj listi koja je najbliža kompletnom proizvodu za **AI recepcionera**. Pokriva dolazne pozive, zakazivanje i izmene termina, transkripte i rezimee, poslovni kontekst i česta pitanja, SMS poruke o zakazivanju, upozorenja e-poštom i SMS-om, prebacivanje na čoveka, kontrolne table za osoblje, praćenje potrošnje i postavke za klijente. Možete koristiti hostovanu verziju u oblaku, koristiti ga kao [open-source AI recepcionera](/solutions/open-source-ai-receptionist/) ili ga [samostalno hostovati uz Docker](/solutions/self-hosted-ai-receptionist/).
 
 Kompromis je obim. Dobijate pravi operativni sloj oko poziva, ali i dalje sami obezbeđujete naloge kod dobavljača (Twilio, OpenAI, kalendar, e-pošta i povezane usluge) i odgovorni ste za postavljanje ako hostujete sami. To je iskrena cena izbegavanja SaaS zaključavanja uz zadržavanje dubine proizvoda.
 
-Izaberite LobbyStack kada je Vaš problem „odgovoriti na pozive i završiti posao“, a ne „dokazati glasovni AI u laboratoriji“.
+Izaberite Digital Construct kada je Vaš problem „odgovoriti na pozive i završiti posao“, a ne „dokazati glasovni AI u laboratoriji“.
 
 ### AVA (Asterisk AI voice agent): najbolje za postojeća Asterisk / FreePBX okruženja
 
@@ -110,7 +110,7 @@ Izaberite Hearthline kada su Vaši pozivi specifični za zanat i želite otvoren
 
 | Projekat | Ulazna tačka za telefon | Stil glasa | Dubina proizvoda | Znak zrelosti |
 | --- | --- | --- | --- | --- |
-| LobbyStack | Twilio / glasovni gateway | Realtime glasovni sistem | Kompletna platforma za recepciju | Monorepo usmeren na produkciju |
+| Digital Construct | Twilio / glasovni gateway | Realtime glasovni sistem | Kompletna platforma za recepciju | Monorepo usmeren na produkciju |
 | AVA | Asterisk / FreePBX | Modularni STT/LLM/TTS ili realtime | Glasovni agent + administratorski interfejs | Velika zajednica, česta izdanja |
 | Helix | Asterisk ARI | Lokalni STT/LLM/TTS | Funkcije recepcionera + kontrolna tabla | Plaćena licenca od novembra 2026 |
 | AIReceptionist | LiveKit + SIP trunk | OpenAI Realtime speech-to-speech | Konfiguracija glasovnog agenta | Mali, fokusiran kod |
@@ -130,7 +130,7 @@ Ako birate između pravljenja, kupovine i samostalnog hostovanja, uz ovu listu p
 ## Praktični sledeći koraci
 
 1. **Zapišite pet najčešćih vrsta poziva** (zakazivanje, ponuda, hitan slučaj, postojeći klijent, spam) i ishod koji je potreban za svaku.
-2. **Prvo uskladite telefoniju.** Asterisk okruženje → AVA, ili Helix uz plaćenu licencu. Twilio/LiveKit okruženje → AIReceptionist ili LobbyStack. Kućne usluge → stavite Hearthline u uži izbor.
+2. **Prvo uskladite telefoniju.** Asterisk okruženje → AVA, ili Helix uz plaćenu licencu. Twilio/LiveKit okruženje → AIReceptionist ili Digital Construct. Kućne usluge → stavite Hearthline u uži izbor.
 3. **Uradite test od pet poziva** sa svakim finalistom pre nego što preusmerite broj koji se koristi u produkciji.
 4. **Odlučite ko je zadužen za održavanje.** Samostalno hostovanje traži nekoga ko će svake nedelje instalirati zakrpe, pratiti sistem i preslušavati loše pozive.
 
@@ -138,12 +138,12 @@ Ako birate između pravljenja, kupovine i samostalnog hostovanja, uz ovu listu p
 
 Najbolji **open-source AI servis za odgovaranje na telefonske pozive** za Vas je onaj koji se uklapa u Vaš telefonski sistem i završava poziv onako kako bi to uradilo Vaše osoblje.
 
-- Treba Vam kompletan proizvod za recepciju koji možete samostalno hostovati ili koristiti u oblaku → **LobbyStack**
+- Treba Vam kompletan proizvod za recepciju koji možete samostalno hostovati ili koristiti u oblaku → **Digital Construct**
 - Treba Vam maksimalna fleksibilnost u Asterisku → **AVA**
 - Treba Vam lokalni glas na Asterisku bez zavisnosti od AI u oblaku → **AVA** sa lokalnim lancem obrade, ili **Helix** uz plaćenu licencu
 - Treba Vam vitak Realtime glasovni agent na LiveKitu → **AIReceptionist**
 - Treba Vam recepcija za kućne usluge → **Hearthline**
 
-Ako želite da pregledate kompletan sistem pre nego što preusmerite svoju glavnu liniju, počnite od [LobbyStack GitHub repozitorijuma](https://github.com/lobbystack/lobbystack) ili [pregleda open-source sistema za AI recepcionera](/sr/blog/open-source-ai-receptionist-stack/).
+Ako želite da pregledate kompletan sistem pre nego što preusmerite svoju glavnu liniju, počnite od [Digital Construct GitHub repozitorijuma](https://github.com/melkam59/callcenter) ili [pregleda open-source sistema za AI recepcionera](/sr/blog/open-source-ai-receptionist-stack/).
 
 Ako razmatrate i hostovanu platformu za programere, pročitajte naš [tekst o alternativi za Vapi](/sr/blog/vapi-alternative/).

@@ -13,8 +13,8 @@ import type {
   BookingMode,
   AgentVoice,
   Pronunciation,
-} from "@lobbystack/shared";
-import { CHANNEL_RULE_CONTENT_CALL_MAX_LENGTH, RULE_CONTENT_CALL_MAX_LENGTH, RULE_TITLE_MAX_LENGTH, RULES_CALL_MAX, SNAPSHOT_SCHEMA_VERSION } from "@lobbystack/shared";
+} from "@callcenter/shared";
+import { CHANNEL_RULE_CONTENT_CALL_MAX_LENGTH, RULE_CONTENT_CALL_MAX_LENGTH, RULE_TITLE_MAX_LENGTH, RULES_CALL_MAX, SNAPSHOT_SCHEMA_VERSION } from "@callcenter/shared";
 
 type SnapshotAgentInput = Omit<SnapshotAgent, "voiceInstructions" | "smsInstructions" | "chatInstructions" | "rules"> & {
   voiceInstructions?: string;

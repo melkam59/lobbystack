@@ -1,4 +1,4 @@
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { numberRegistrationCountries } from "./numberRegistrationCountries";
@@ -7,7 +7,7 @@ import { recordProductEventBestEffort } from "./productEvents";
 
 /**
  * The browser calls the country rule covers: the landing site's demo,
- * LobbyStack's own chat widget on that site, dashboard test calls and
+ * Digital Construct Call Center's own chat widget on that site, dashboard test calls and
  * prospect demos. A customer's widget isn't one: its visitors are the
  * customer's callers.
  */

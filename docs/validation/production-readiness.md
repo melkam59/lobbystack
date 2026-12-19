@@ -22,7 +22,7 @@ Current execution evidence: [2026-09-13 progress](./readiness-progress-2026-09-1
 | Isolated staging gates | UNASSIGNED | NOT-RUN | Run `pnpm release:check --staging --evidence <restricted-artifact>` only with the isolated-staging environment contract satisfied; retain the result. |
 | External release gates | UNASSIGNED | BLOCKED | Approved production backup/restore drill, paid-provider verification, and production rollout approval. `release:check` reports these as outstanding external gates and always reports `releaseCertified: false`. |
 | Provider event plan | UNASSIGNED | BLOCKED | Provider-specific pause, retry, and reconciliation plan approved by the responsible provider owners. There is no durable inbound provider-event buffer. |
-| Replacement maintenance | UNASSIGNED | NOT-RUN | Startup and probe evidence showing `LOBBYSTACK_MAINTENANCE_MODE=true` was set before worker startup, worker consumers did not start, admin exposed only health API probes, and the gateway exposed only liveness. |
+| Replacement maintenance | UNASSIGNED | NOT-RUN | Startup and probe evidence showing `CALLCENTER_MAINTENANCE_MODE=true` was set before worker startup, worker consumers did not start, admin exposed only health API probes, and the gateway exposed only liveness. |
 | Traffic cutover and return | UNASSIGNED | BLOCKED | Approved traffic-switch procedure, monitored workflow results, and a separately rehearsed traffic rollback. A database/storage restore is not a traffic rollback. |
 | Security and privacy review | UNASSIGNED | NOT-RUN | Required certification evidence, access review, and confirmation that release artifacts do not expose customer data or secrets. |
 
@@ -36,7 +36,7 @@ Current execution evidence: [2026-09-13 progress](./readiness-progress-2026-09-1
 | Isolated staging release baseline | UNASSIGNED | NOT-RUN | Run `pnpm release:check --staging`; verify the script rejects local targets, database names other than `certification` or `certification_<suffix>`, incorrect database roles, and role URLs that do not share one disposable database target. |
 | Maintenance entry | UNASSIGNED | NOT-RUN | Restart replacement workers with maintenance enabled; verify consumers, schedulers, and provider startup are absent and worker readiness is false. |
 | Maintenance API behavior | UNASSIGNED | NOT-RUN | Verify all admin `/api/*` requests other than `GET` or `HEAD` health probes return `503`, including webhook paths. |
-| Gateway maintenance and readiness | UNASSIGNED | NOT-RUN | Verify the gateway accepts only `/health` and `/health/live` during maintenance; `/health/ready`, every voice route, and media-stream upgrades return or close with `503`. Verify its normal readiness probe is a signed empty-body `GET /voice/ready` and accepts only `{ "ok": true, "service": "lobbystack-voice", "readiness": "ready" }`. |
+| Gateway maintenance and readiness | UNASSIGNED | NOT-RUN | Verify the gateway accepts only `/health` and `/health/live` during maintenance; `/health/ready`, every voice route, and media-stream upgrades return or close with `503`. Verify its normal readiness probe is a signed empty-body `GET /voice/ready` and accepts only `{ "ok": true, "service": "callcenter-voice", "readiness": "ready" }`. |
 | Provider retry window | UNASSIGNED | BLOCKED | Demonstrate an approved provider pause or provider-owned retry/replay procedure without acknowledging events into a nonexistent durable buffer. |
 | Traffic switch | UNASSIGNED | BLOCKED | Block until a switch plan defines DNS/routing, session handling, provider endpoints, observation period, and authority to proceed. |
 | Traffic rollback | UNASSIGNED | BLOCKED | Block until a traffic rollback plan is rehearsed. Restore procedures recover state; they do not automatically restore legacy traffic, provider routing, or in-flight events. |
@@ -51,7 +51,7 @@ The `--e2e` profile requires all of the following before it executes:
 | --- | --- |
 | Worker state | `RELEASE_E2E_WORKER_PAUSED=1` |
 | Browser base URL | `PLAYWRIGHT_BASE_URL` is local |
-| Five role URLs | `REPLACEMENT_E2E_DATABASE_URL` as `lobbystack_migrator`; `LOBBYSTACK_APP_DATABASE_URL` as `lobbystack_app`; `LOBBYSTACK_AUTH_DATABASE_URL` as `lobbystack_auth`; `LOBBYSTACK_WORKER_DATABASE_URL` as `lobbystack_worker`; `LOBBYSTACK_DISPATCHER_DATABASE_URL` as `lobbystack_dispatcher` |
+| Five role URLs | `REPLACEMENT_E2E_DATABASE_URL` as `callcenter_migrator`; `CALLCENTER_APP_DATABASE_URL` as `callcenter_app`; `CALLCENTER_AUTH_DATABASE_URL` as `callcenter_auth`; `CALLCENTER_WORKER_DATABASE_URL` as `callcenter_worker`; `CALLCENTER_DISPATCHER_DATABASE_URL` as `callcenter_dispatcher` |
 | Target matching | Every role URL is local and resolves to the same disposable database target |
 | Fixture flags | `WIDGET_E2E=1`, `PASSWORD_RECOVERY_E2E=1`, `WEBSITE_IMPORT_E2E=1`, and `DEMO_OPERATOR_E2E=1` |
 | Operator fixtures | `PARITY_PORT_OPERATOR_STORAGE_STATE_FR`, `PARITY_PORT_OPERATOR_STORAGE_STATE_EN`, and `PARITY_OPERATOR_USER_ID` are present |

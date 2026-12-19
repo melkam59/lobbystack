@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createApiKey, listApiKeys } from "@lobbystack/domain";
+import { createApiKey, listApiKeys } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

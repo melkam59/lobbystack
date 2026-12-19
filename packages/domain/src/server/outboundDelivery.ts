@@ -1,7 +1,7 @@
-import type { Telephony } from "@lobbystack/providers/telephony/registry";
-import type { CarrierId, SmsSender } from "@lobbystack/providers/telephony/types";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
-import { emailSender, normalizeInterfaceLocale, type EmailBrand } from "@lobbystack/shared";
+import type { Telephony } from "@callcenter/providers/telephony/registry";
+import type { CarrierId, SmsSender } from "@callcenter/providers/telephony/types";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
+import { emailSender, normalizeInterfaceLocale, smsAppName, type EmailBrand } from "@callcenter/shared";
 
 import { appointmentChangeOtpLeaseEndsAt, claimAppointmentChangeOtp, loadAppointmentChangeOtpTarget, markAppointmentChangeOtpSent, releaseAppointmentChangeOtp } from "./appointmentChanges";
 import { correctAlertSmsUsage, enqueueBillingUsageSync, reserveAlertSmsUsage } from "./billing";
@@ -358,7 +358,7 @@ function verificationCodeLease(context: DomainContext, input: { businessId: stri
       to: issued.to,
       from: issued.from,
       // The operator agreed to the host's alerts, so the code names the host.
-      body: verificationCodeSmsBody({ code: issued.code, sender: await deploymentAppName(context.db), locale: normalizeInterfaceLocale(input.locale ?? "") ?? "en" }),
+      body: verificationCodeSmsBody({ code: issued.code, sender: smsAppName(await deploymentAppName(context.db)), locale: normalizeInterfaceLocale(input.locale ?? "") ?? "en" }),
       // The code goes out from the alert sender, so it counts against the alert SMS quota.
       usageSourceKey: `alert_sms:phone_verification:${input.attemptId}`,
     },

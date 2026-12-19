@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-import type { RegistrationRequirements } from "@lobbystack/providers/telephony/numberRegistration";
+import type { RegistrationRequirements } from "@callcenter/providers/telephony/numberRegistration";
 import { readSelection, readSubmission } from "./number-registrations";
 
 const requirements: RegistrationRequirements = {
@@ -34,8 +34,8 @@ async function refusal(run: Promise<unknown>): Promise<{ status: number; body: u
 
 describe("readSubmission", () => {
   it("reads every field, the address and each document against the carrier's requirements", async () => {
-    const submission = await readSubmission(form({ businessName: " Boulangerie Martin ", fields: { business_registration_number: "123456789", ignored: "x" }, address: { street: "12 rue de la Paix", city: "Paris", postalCode: "75002" }, file: kbis(), type: "commercial_registrar_excerpt" }), requirements, { label: "LobbyStack 1" });
-    expect(submission).toMatchObject({ countryCode: "FR", kind: "local", label: "LobbyStack 1", businessName: "Boulangerie Martin", fields: { business_registration_number: "123456789" }, address: { street: "12 rue de la Paix", city: "Paris", postalCode: "75002", countryCode: "FR" } });
+    const submission = await readSubmission(form({ businessName: " Boulangerie Martin ", fields: { business_registration_number: "123456789", ignored: "x" }, address: { street: "12 rue de la Paix", city: "Paris", postalCode: "75002" }, file: kbis(), type: "commercial_registrar_excerpt" }), requirements, { label: "Digital Construct Call Center 1" });
+    expect(submission).toMatchObject({ countryCode: "FR", kind: "local", label: "Digital Construct Call Center 1", businessName: "Boulangerie Martin", fields: { business_registration_number: "123456789" }, address: { street: "12 rue de la Paix", city: "Paris", postalCode: "75002", countryCode: "FR" } });
     expect(submission.fields).not.toHaveProperty("ignored");
     expect(submission.documents).toEqual([expect.objectContaining({ key: "business_name_info", type: "commercial_registrar_excerpt", file: expect.objectContaining({ name: "kbis.pdf", contentType: "application/pdf" }) })]);
   });

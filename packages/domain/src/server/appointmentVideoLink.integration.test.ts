@@ -3,7 +3,7 @@ import { randomInt, randomUUID } from "node:crypto";
 import { and, eq, like, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
-import { appointments, businessHours, businessMemberships, businesses, calendarConnections, contacts, createDatabaseClient, notifications, operatorNotificationDeliveries, outboxMessages, services, staff, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, businessHours, businessMemberships, businesses, calendarConnections, contacts, createDatabaseClient, notifications, operatorNotificationDeliveries, outboxMessages, services, staff, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { bookAppointment, followCalendarBookingChanges, followCalendarVideoLinks, rescheduleAppointmentInTransaction } from "./booking";
 import type { SmsConsentAnswer } from "./contactSmsConsent";
@@ -12,14 +12,14 @@ import { VIDEO_LINK_UPDATE, confirmationRetryAt, resolveNotificationDelivery } f
 import { deliverOutbound } from "./outboundDelivery";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Video link integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 afterEach(() => { vi.unstubAllEnvs(); });
 
@@ -35,7 +35,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   }
 }
 
-async function asWorker(tx: DatabaseTransaction) { await tx.execute(sql`reset session authorization`); await tx.execute(sql`set local session authorization lobbystack_worker`); }
+async function asWorker(tx: DatabaseTransaction) { await tx.execute(sql`reset session authorization`); await tx.execute(sql`set local session authorization callcenter_worker`); }
 async function asOwner(tx: DatabaseTransaction) { await tx.execute(sql`reset session authorization`); }
 
 const OLD_LINK = "https://app.cal.com/video/old";

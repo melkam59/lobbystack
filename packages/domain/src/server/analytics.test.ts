@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
-import { calls } from "@lobbystack/db";
+import { calls } from "@callcenter/db";
 
 import {
   analyticsBookedValueMinor, analyticsBucketExpression, analyticsBucketStarts, analyticsCallChannel, analyticsMessageChannel, analyticsPercent,

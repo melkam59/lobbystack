@@ -4,7 +4,7 @@ seoTitle: "Comment créer un agent IA réceptionniste sans coder"
 description: "Créer un agent IA réceptionniste sans code : importez votre site, testez-le dans le navigateur, puis laissez Claude ou ChatGPT ajouter FAQ, horaires et corrections."
 pubDate: 2026-11-01T13:00:00-05:00
 updatedDate: 2026-11-01T13:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/how-to-create-an-ai-receptionist-hero.webp"
@@ -13,27 +13,27 @@ locale: "fr"
 canonicalSlug: "how-to-create-an-ai-receptionist"
 ---
 
-Pour **créer un agent IA** réceptionniste sans code, inscrivez-vous à un service de réceptionniste, donnez-lui votre site, testez-le dans votre navigateur et connectez Claude ou ChatGPT pour finir la configuration en langage courant. Sur LobbyStack, la première passe prend environ 10 minutes, et vous n'avez pas besoin de carte pour commencer.
+Pour **créer un agent IA** réceptionniste sans code, inscrivez-vous à un service de réceptionniste, donnez-lui votre site, testez-le dans votre navigateur et connectez Claude ou ChatGPT pour finir la configuration en langage courant. Sur Digital Construct, la première passe prend environ 10 minutes, et vous n'avez pas besoin de carte pour commencer.
 
-Votre assistant ne peut pas répondre seul à votre téléphone. LobbyStack répond aux appels sur GPT-Live, le modèle derrière ChatGPT Voice, et votre assistant travaille sur la configuration : il lit vos appels, rédige des FAQ et change vos horaires. Si vous préférez partir de zéro, lisez plutôt [comment construire un réceptionniste IA](/fr/blog/how-to-build-an-ai-receptionist/).
+Votre assistant ne peut pas répondre seul à votre téléphone. Digital Construct répond aux appels sur GPT-Live, le modèle derrière ChatGPT Voice, et votre assistant travaille sur la configuration : il lit vos appels, rédige des FAQ et change vos horaires. Si vous préférez partir de zéro, lisez plutôt [comment construire un réceptionniste IA](/fr/blog/how-to-build-an-ai-receptionist/).
 
 ## Que vous faut-il pour créer un agent IA ?
 
 - l'adresse de votre site, si vous en avez un
-- un téléphone mobile qui peut recevoir un texto, car LobbyStack ne peut pas vérifier les numéros Internet (VoIP)
+- un téléphone mobile qui peut recevoir un texto, car Digital Construct ne peut pas vérifier les numéros Internet (VoIP)
 - un compte Claude ou ChatGPT pour les étapes 5 et 6
 
 ## Étape 1 : créer votre compte et importer votre site
 
-[Inscrivez-vous gratuitement](/fr/pricing/) et nommez votre entreprise. Saisissez l'adresse de votre site, et LobbyStack commence à lire vos pages publiques, comme les services, la présentation, la FAQ, les horaires et le contact. La lecture se fait en arrière-plan : vous pouvez donc passer à la suite pendant qu'elle tourne.
+[Inscrivez-vous gratuitement](/fr/pricing/) et nommez votre entreprise. Saisissez l'adresse de votre site, et Digital Construct commence à lire vos pages publiques, comme les services, la présentation, la FAQ, les horaires et le contact. La lecture se fait en arrière-plan : vous pouvez donc passer à la suite pendant qu'elle tourne.
 
 Pas de site ? Choisissez **Je n'ai pas de site web**, puis téléversez des documents ou collez du texte sur votre entreprise.
 
 ## Étape 2 : définir votre message d'accueil et votre langue
 
-Écrivez la première phrase que les appelants entendront, comme « Merci d'avoir appelé Northside Dental, comment puis-je vous aider ? ». Choisissez la langue de votre message d'accueil. LobbyStack parle plus de 70 langues, et la réceptionniste change de langue quand un appelant le demande ou parle une autre langue.
+Écrivez la première phrase que les appelants entendront, comme « Merci d'avoir appelé Northside Dental, comment puis-je vous aider ? ». Choisissez la langue de votre message d'accueil. Digital Construct parle plus de 70 langues, et la réceptionniste change de langue quand un appelant le demande ou parle une autre langue.
 
-Les nouvelles entreprises commencent avec la voix Marin, et vous pourrez choisir plus tard une autre des [voix de GPT-Live](/fr/blog/openai-voices/). LobbyStack ne clone pas de voix.
+Les nouvelles entreprises commencent avec la voix Marin, et vous pourrez choisir plus tard une autre des [voix de GPT-Live](/fr/blog/openai-voices/). Digital Construct ne clone pas de voix.
 
 ## Étape 3 : l'appeler depuis votre navigateur
 
@@ -43,22 +43,22 @@ Les appels de test comptent dans les 30 minutes vocales mensuelles du forfait Gr
 
 ## Étape 4 : obtenir un numéro de téléphone
 
-Vérifiez votre mobile avec un code à 6 chiffres, puis choisissez un numéro. LobbyStack vend des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Sans forfait payant, votre numéro est gratuit pendant 14 jours, sauf en Australie, où les numéros viennent seulement avec un forfait payant. Pendant l'essai, la réceptionniste transfère les appels uniquement vers le mobile que vous avez vérifié. Appelez le numéro depuis n'importe quel téléphone pour entendre votre message d'accueil.
+Vérifiez votre mobile avec un code à 6 chiffres, puis choisissez un numéro. Digital Construct vend des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Sans forfait payant, votre numéro est gratuit pendant 14 jours, sauf en Australie, où les numéros viennent seulement avec un forfait payant. Pendant l'essai, la réceptionniste transfère les appels uniquement vers le mobile que vous avez vérifié. Appelez le numéro depuis n'importe quel téléphone pour entendre votre message d'accueil.
 
 ## Étape 5 : connecter Claude ou ChatGPT
 
-LobbyStack fait tourner un serveur MCP, une méthode standard qui permet aux assistants IA d'utiliser des outils externes. La [page MCP](/fr/features/mcp/) liste ce qu'un assistant peut faire. L'adresse du serveur est `https://app.lobbystack.com/api/mcp`. Vous n'avez rien à installer pour ces deux assistants :
+Digital Construct fait tourner un serveur MCP, une méthode standard qui permet aux assistants IA d'utiliser des outils externes. La [page MCP](/fr/features/mcp/) liste ce qu'un assistant peut faire. L'adresse du serveur est `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`. Vous n'avez rien à installer pour ces deux assistants :
 
-**Claude.** Allez dans **Customize** > **Connectors**, cliquez sur **+ Add**, puis sur **Add custom connector**. Nommez-le LobbyStack, collez l'adresse et suivez la connexion. Choisissez votre entreprise, et décochez ce que Claude ne doit pas faire. Le forfait Free permet un seul connecteur personnalisé. [Les étapes complètes](https://docs.lobbystack.com/fr/ai/connect-claude) couvrent les forfaits Team et Enterprise.
+**Claude.** Allez dans **Customize** > **Connectors**, cliquez sur **+ Add**, puis sur **Add custom connector**. Nommez-le Digital Construct, collez l'adresse et suivez la connexion. Choisissez votre entreprise, et décochez ce que Claude ne doit pas faire. Le forfait Free permet un seul connecteur personnalisé. [Les étapes complètes](https://docs.callcenter.srv1912542.hstgr.cloud/fr/ai/connect-claude) couvrent les forfaits Team et Enterprise.
 
-**ChatGPT.** Allez dans **Plugins**, cliquez sur **+**, puis sur **Add custom MCP server**. Nommez-le LobbyStack, collez l'adresse et choisissez OAuth. ChatGPT peut modifier vos données avec les forfaits Business, Enterprise et Edu. Avec Pro, il peut seulement lire : il ne peut donc pas ajouter de FAQ. [Les étapes complètes](https://docs.lobbystack.com/fr/ai/connect-chatgpt) montrent chaque écran.
+**ChatGPT.** Allez dans **Plugins**, cliquez sur **+**, puis sur **Add custom MCP server**. Nommez-le Digital Construct, collez l'adresse et choisissez OAuth. ChatGPT peut modifier vos données avec les forfaits Business, Enterprise et Edu. Avec Pro, il peut seulement lire : il ne peut donc pas ajouter de FAQ. [Les étapes complètes](https://docs.callcenter.srv1912542.hstgr.cloud/fr/ai/connect-chatgpt) montrent chaque écran.
 
 ## Étape 6 : laisser votre assistant finir la configuration
 
 Commencez par ce prompt. Copiez-le, remplissez les crochets et envoyez-le :
 
 ```text
-Tu m'aides à configurer ma réceptionniste IA LobbyStack. Appelle d'abord
+Tu m'aides à configurer ma réceptionniste IA Digital Construct. Appelle d'abord
 get_business et dis-moi ce que tu vois, puis liste mes services.
 
 Pose-moi ensuite, une à la fois, les 10 questions que mes appelants posent le
@@ -87,7 +87,7 @@ encore répondre.
 avant de les changer.
 ```
 
-Votre assistant travaille avec les autorisations que vous avez approuvées, et LobbyStack enregistre chacun de ses changements dans votre journal d'audit. Vous pouvez le déconnecter à tout moment sous **Réglages** > **Clés API**.
+Votre assistant travaille avec les autorisations que vous avez approuvées, et Digital Construct enregistre chacun de ses changements dans votre journal d'audit. Vous pouvez le déconnecter à tout moment sous **Réglages** > **Clés API**.
 
 ## Que peut changer votre assistant, et que gardez-vous ?
 
@@ -104,7 +104,7 @@ Votre assistant travaille avec les autorisations que vous avez approuvées, et L
 
 ## Étape 7 : lui envoyer vos vrais appels
 
-Ouvrez **Agent** dans le tableau de bord et vérifiez une dernière fois **Paramètres IA**, **Connaissances**, **Services** et **Règles**. Pour garder le numéro que vos clients composent déjà, [renvoyez votre ligne professionnelle](/fr/blog/how-to-forward-business-calls/) vers votre numéro LobbyStack. Renvoyez d'abord les appels que vous manquez, et passez à tous les appels une fois que vous lui faites confiance.
+Ouvrez **Agent** dans le tableau de bord et vérifiez une dernière fois **Paramètres IA**, **Connaissances**, **Services** et **Règles**. Pour garder le numéro que vos clients composent déjà, [renvoyez votre ligne professionnelle](/fr/blog/how-to-forward-business-calls/) vers votre numéro Digital Construct. Renvoyez d'abord les appels que vous manquez, et passez à tous les appels une fois que vous lui faites confiance.
 
 ## Peut-elle utiliser les couleurs de votre marque ?
 
@@ -127,15 +127,15 @@ La facturation annuelle retire 20 %. Starter et Pro incluent un numéro. Prix en
 
 ### Combien de temps faut-il pour créer une réceptionniste IA ?
 
-Environ 10 minutes pour la première passe sur LobbyStack. Un grand site continue d'être lu en arrière-plan, et les FAQ de l'étape 6 prennent le temps de vos réponses.
+Environ 10 minutes pour la première passe sur Digital Construct. Un grand site continue d'être lu en arrière-plan, et les FAQ de l'étape 6 prennent le temps de vos réponses.
 
 ### ChatGPT peut-il répondre au téléphone de mon entreprise ?
 
-Pas seul. ChatGPT n'a pas de ligne téléphonique pour votre entreprise. Un service comme LobbyStack détient le numéro et répond sur GPT-Live, et vous pouvez connecter ChatGPT ou Claude pour le gérer.
+Pas seul. ChatGPT n'a pas de ligne téléphonique pour votre entreprise. Un service comme Digital Construct détient le numéro et répond sur GPT-Live, et vous pouvez connecter ChatGPT ou Claude pour le gérer.
 
 ### Dois-je savoir coder ?
 
-Non. Chaque étape de ce guide se passe sur un site ou dans une conversation. Si vous voulez qu'un assistant de code construise sur l'[API](https://docs.lobbystack.com/fr/api/overview), vous pourrez le faire plus tard.
+Non. Chaque étape de ce guide se passe sur un site ou dans une conversation. Si vous voulez qu'un assistant de code construise sur l'[API](https://docs.callcenter.srv1912542.hstgr.cloud/fr/api/overview), vous pourrez le faire plus tard.
 
 ### Peut-elle prendre des rendez-vous ?
 
@@ -143,8 +143,8 @@ Oui. Ajoutez vos services, connectez Google Agenda, Cal.com ou Calendly, et rég
 
 ### Peut-elle répondre aux textos ?
 
-Non. LobbyStack envoie des alertes et des textos de rendez-vous, et ne répond pas aux textos entrants avec l'IA.
+Non. Digital Construct envoie des alertes et des textos de rendez-vous, et ne répond pas aux textos entrants avec l'IA.
 
 ## Créez la vôtre maintenant
 
-[Commencez sur le forfait Gratuit](/fr/pricing/) sans carte, importez votre site et appelez votre réceptionniste depuis votre navigateur. Le [guide de configuration](https://docs.lobbystack.com/fr/quickstart) couvre chaque écran.
+[Commencez sur le forfait Gratuit](/fr/pricing/) sans carte, importez votre site et appelez votre réceptionniste depuis votre navigateur. Le [guide de configuration](https://docs.callcenter.srv1912542.hstgr.cloud/fr/quickstart) couvre chaque écran.

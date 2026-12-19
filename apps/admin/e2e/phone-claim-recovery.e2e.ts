@@ -1,15 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { billingAccounts, businesses, businessMemberships, createDatabaseClient, onboardingNumberClaimEvents, phoneNumbers, users, withBusinessTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { billingAccounts, businesses, businessMemberships, createDatabaseClient, onboardingNumberClaimEvents, phoneNumbers, users, withBusinessTransaction, defaultAgentIdOf } from "@callcenter/db";
 import settings from "../public/locales/fr/settings.json" with { type: "json" };
 
 test("a reloaded phone claim finishes without another purchase and remains tenant scoped", async ({ browser, baseURL }) => {
   const state = process.env.PARITY_PORT_OPERATOR_STORAGE_STATE_FR;
   const userId = process.env.PARITY_OPERATOR_USER_ID;
   test.skip(!state || !userId, "Requires an authenticated disposable operator fixture.");
-  const database = createDatabaseClient("lobbystack_worker");
-  const auth = createDatabaseClient("lobbystack_auth");
+  const database = createDatabaseClient("callcenter_worker");
+  const auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID();
   const claimId = randomUUID();
   const context = await browser.newContext({ storageState: state!, locale: "fr" });

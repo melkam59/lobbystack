@@ -2,19 +2,19 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { OPERATOR_SMS_DISCLOSURE_VERSION } from "@lobbystack/shared";
+import { OPERATOR_SMS_DISCLOSURE_VERSION } from "@callcenter/shared";
 
-import { billingAccounts, businessMemberships, businesses, contacts, conversations, createDatabaseClient, messages, operatorNotificationDeliveries, operatorNotificationPreferences, outboxMessages, phoneNumbers, smsConsentEvents, users, withBusinessTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { appendMessage, claimOperatorNotificationDelivery, claimSmsDelivery, defaultOperatorNotificationEventPreferences, getNotificationPreferences, loadOperatorNotificationDelivery, loadSmsDeliveryTarget, queueOperatorAlert, receiveInboundSms, setContactSmsManualBlock, setNotificationPreferences } from "@lobbystack/domain";
+import { billingAccounts, businessMemberships, businesses, contacts, conversations, createDatabaseClient, messages, operatorNotificationDeliveries, operatorNotificationPreferences, outboxMessages, phoneNumbers, smsConsentEvents, users, withBusinessTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { appendMessage, claimOperatorNotificationDelivery, claimSmsDelivery, defaultOperatorNotificationEventPreferences, getNotificationPreferences, loadOperatorNotificationDelivery, loadSmsDeliveryTarget, queueOperatorAlert, receiveInboundSms, setContactSmsManualBlock, setNotificationPreferences } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
 async function main(): Promise<void> {
-  const migrator = createDatabaseClient("lobbystack_migrator");
-  const worker = createDatabaseClient("lobbystack_worker");
-  const app = createDatabaseClient("lobbystack_app");
+  const migrator = createDatabaseClient("callcenter_migrator");
+  const worker = createDatabaseClient("callcenter_worker");
+  const app = createDatabaseClient("callcenter_app");
   const businessId = randomUUID();
   const foreignBusinessId = randomUUID();
   const userId = randomUUID();

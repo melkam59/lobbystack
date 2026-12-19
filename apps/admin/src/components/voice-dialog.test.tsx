@@ -3,7 +3,7 @@ import { act, cleanup, render, screen, waitFor, within } from "@testing-library/
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { AgentVoice } from "@lobbystack/shared";
+import type { AgentVoice } from "@callcenter/shared";
 
 import { VoiceDialog, useVoicePreview } from "./voice-dialog";
 

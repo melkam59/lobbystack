@@ -2,20 +2,20 @@ import { randomUUID } from "node:crypto";
 
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { appointments, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems, services, staff, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { appointments, businesses, calls, contacts, conversations, createDatabaseClient, inboxItems, services, staff, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { closePassedAppointmentRequests } from "./appointmentRequests";
 import { CANCELLATION_REQUEST, countOpenVoiceFollowUps, RESCHEDULE_REQUEST } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Appointment request integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -57,7 +57,7 @@ describe.skipIf(!client)("closing requests about appointments that have passed",
         otherBusiness: await request(other.businessId, { request: CANCELLATION_REQUEST, appointmentId: other.past }),
       };
 
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const context = { db: tx as unknown as Database };
       expect(await closePassedAppointmentRequests(context, { businessId: own.businessId })).toEqual({ closed: 2 });
       // A second run finds nothing left to close.
@@ -89,7 +89,7 @@ describe.skipIf(!client)("closing requests about appointments that have passed",
         item({}),
         item({ status: "done" }),
       ]);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const count = await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, async (inner) => await countOpenVoiceFollowUps(inner, businessId));
       expect(count).toBe(3);
     });

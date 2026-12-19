@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Check, LoaderCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { billingPlanCatalog } from "@lobbystack/shared";
+import { billingPlanCatalog } from "@callcenter/shared";
 
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { formatPhoneNumberDisplay } from "@/lib/phone";
@@ -20,7 +20,7 @@ import { Surface } from "./ui/surface";
 type Checkout = { synced: boolean; target: "starter" | "pro" };
 type Numbers = { phoneNumbers: Array<{ e164: string; reclaimScheduledAt: string | null }> };
 
-const REPORTED_CHECKOUT_KEY = "lobbystack.onboarding.checkoutReported";
+const REPORTED_CHECKOUT_KEY = "callcenter.onboarding.checkoutReported";
 
 /**
  * The funnel should count checkouts, not visits to the return URL. A ref only

@@ -38,10 +38,10 @@ CREATE POLICY partner_business_opens_system_update ON public.partner_business_op
   USING (app.current_actor_type() = 'system' AND user_id = app.current_user_id())
   WITH CHECK (app.current_actor_type() = 'system' AND user_id = app.current_user_id() AND partner_id = app.business_partner(business_id) AND app.partner_role(partner_id) IS NOT NULL);
 
-GRANT SELECT, INSERT ON public.partner_business_opens TO lobbystack_app;
+GRANT SELECT, INSERT ON public.partner_business_opens TO callcenter_app;
 -- Opening again only moves the times: no row moves to another business, person or partner.
-GRANT UPDATE (opened_at, expires_at) ON public.partner_business_opens TO lobbystack_app;
-GRANT SELECT ON public.partner_business_opens TO lobbystack_readonly;
+GRANT UPDATE (opened_at, expires_at) ON public.partner_business_opens TO callcenter_app;
+GRANT SELECT ON public.partner_business_opens TO callcenter_readonly;
 
 -- The current person's role on the business's partner's team, while they
 -- hold an unexpired open of the business and are still on that team, or null.
@@ -64,7 +64,7 @@ AS $$
     AND opened.expires_at > now()
 $$;
 REVOKE ALL ON FUNCTION app.partner_access_role(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_access_role(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.partner_access_role(uuid) TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
 
 -- Whether the current person reaches the business through a partner open.
 CREATE OR REPLACE FUNCTION app.has_partner_access(target_business_id uuid)
@@ -77,7 +77,7 @@ AS $$
   SELECT app.partner_access_role(target_business_id) IS NOT NULL
 $$;
 REVOKE ALL ON FUNCTION app.has_partner_access(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.has_partner_access(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.has_partner_access(uuid) TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
 
 -- Whether the current person is on the business's own team, as
 -- app.has_business_membership answered before partner opens. Functions that
@@ -98,7 +98,7 @@ AS $$
   )
 $$;
 REVOKE ALL ON FUNCTION app.has_team_membership(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.has_team_membership(uuid) TO lobbystack_app, lobbystack_worker, lobbystack_dispatcher, lobbystack_readonly;
+GRANT EXECUTE ON FUNCTION app.has_team_membership(uuid) TO callcenter_app, callcenter_worker, callcenter_dispatcher, callcenter_readonly;
 
 -- Every tenant policy, and every function that checks the current person
 -- through this, now lets a partner open in too. The team's own check comes
@@ -133,7 +133,7 @@ CREATE OR REPLACE FUNCTION app.reserve_phone_verification_attempt(target_busines
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE attempt_id uuid;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR NULLIF(current_setting('app.actor_type', true), '') <> 'operator' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_team_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR NULLIF(current_setting('app.actor_type', true), '') <> 'operator' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_team_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   IF (SELECT count(*) FROM public.onboarding_phone_verifications WHERE user_id = target_user_id AND started_at >= now() - interval '1 hour') >= 5 THEN RAISE EXCEPTION 'verification_user_rate_limited' USING ERRCODE = 'P0001'; END IF;
   IF (SELECT count(*) FROM public.onboarding_phone_verifications WHERE phone_e164 = target_phone AND started_at >= now() - interval '1 hour') >= 3 THEN RAISE EXCEPTION 'verification_phone_rate_limited' USING ERRCODE = 'P0001'; END IF;
   IF EXISTS (SELECT 1 FROM public.onboarding_phone_verifications WHERE user_id = target_user_id AND phone_e164 = target_phone AND started_at >= now() - interval '30 seconds') THEN RAISE EXCEPTION 'verification_cooldown' USING ERRCODE = 'P0001'; END IF;
@@ -141,14 +141,14 @@ BEGIN
   RETURN attempt_id;
 END $$;
 REVOKE ALL ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,text,text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,text,text,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.reserve_phone_verification_attempt(uuid,uuid,text,text,text,text) TO callcenter_app;
 
 -- The same rule for finishing a verification. Everything else is as 0134
 -- defined it.
 CREATE OR REPLACE FUNCTION app.complete_phone_verification(target_business_id uuid, target_user_id uuid, target_attempt_id uuid, provider_status text)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_team_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_team_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   UPDATE public.onboarding_phone_verifications SET status = 'approved', approved_at = now(), updated_at = now(), last_error = NULL WHERE id = target_attempt_id AND business_id = target_business_id AND user_id = target_user_id AND status = 'pending';
   IF NOT FOUND THEN RETURN false; END IF;
   UPDATE public.users SET phone = (SELECT phone_e164 FROM public.onboarding_phone_verifications WHERE id = target_attempt_id), phone_verified_at = now(), updated_at = now() WHERE id = target_user_id;
@@ -156,7 +156,7 @@ BEGIN
   RETURN provider_status = 'approved';
 END $$;
 REVOKE ALL ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.complete_phone_verification(uuid,uuid,uuid,text) TO callcenter_app;
 
 -- The workspace list also gives the businesses the person has open through
 -- their partner, with how they reach each one. Through an open they act with
@@ -228,7 +228,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_user_businesses(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO callcenter_app;
 
 -- A partner's business may have no member yet while the partner sets it up,
 -- and its partner's people work in it through opens, not the team. So a
@@ -266,9 +266,9 @@ AS $$
         AND opened.opened_at > now() - interval '30 days'
     )
   FROM public.businesses b
-  WHERE session_user = 'lobbystack_dispatcher'
+  WHERE session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_scheduler_businesses() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_scheduler_businesses() TO lobbystack_dispatcher;
+GRANT EXECUTE ON FUNCTION app.list_scheduler_businesses() TO callcenter_dispatcher;

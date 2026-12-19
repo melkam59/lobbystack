@@ -2,8 +2,8 @@ import { expect, type Page, type TestInfo } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 
-import { partnerBillingAccounts } from "@lobbystack/db";
-import { recordPartnerPolarEvent } from "@lobbystack/domain";
+import { partnerBillingAccounts } from "@callcenter/db";
+import { recordPartnerPolarEvent } from "@callcenter/domain";
 
 import partnerCopy from "../../public/locales/en/partner.json" with { type: "json" };
 

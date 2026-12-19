@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 
-import { getAgent } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { getAgent } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { AgentShell } from "@/components/agent-shell";
 import { readDashboardRequest } from "@/lib/dashboard-request";
 import { createDomainContext } from "@/lib/domain-context";

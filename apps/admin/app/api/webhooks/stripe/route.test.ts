@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, expect, it, vi, type MockInstance } from "vitest";
 
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
 
 const fixture = vi.hoisted(() => ({ stripe: null as unknown, record: vi.fn() }));
 vi.mock("@/lib/stripe-connect", () => ({ getStripeConnect: () => fixture.stripe }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: "app" }) }));
-vi.mock("@lobbystack/domain", () => ({ recordStripeConnectEvent: fixture.record }));
+vi.mock("@callcenter/domain", () => ({ recordStripeConnectEvent: fixture.record }));
 
 import { POST } from "./route";
 

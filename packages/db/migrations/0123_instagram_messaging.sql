@@ -25,8 +25,8 @@ DROP POLICY IF EXISTS instagram_accounts_tenant_isolation ON public.instagram_ac
 CREATE POLICY instagram_accounts_tenant_isolation ON public.instagram_accounts
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)));
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.instagram_accounts TO lobbystack_app, lobbystack_worker;
-GRANT SELECT (id, business_id, instagram_user_id, username, token_expires_at, status, last_error, created_at, updated_at) ON public.instagram_accounts TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.instagram_accounts TO callcenter_app, callcenter_worker;
+GRANT SELECT (id, business_id, instagram_user_id, username, token_expires_at, status, last_error, created_at, updated_at) ON public.instagram_accounts TO callcenter_readonly;
 
 -- The Instagram-scoped ID of a person who messaged the business on Instagram.
 ALTER TABLE public.contacts ADD COLUMN IF NOT EXISTS instagram_user_id text;
@@ -51,4 +51,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_business_by_instagram_account(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_instagram_account(text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_instagram_account(text) TO callcenter_app, callcenter_worker;

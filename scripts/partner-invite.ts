@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
-import { createDatabaseClient } from "@lobbystack/db";
-import { createPartnerSignupInvitation } from "@lobbystack/domain";
+import { createDatabaseClient } from "@callcenter/db";
+import { createPartnerSignupInvitation } from "@callcenter/domain";
 
 import { writePrivateJson } from "./lib/private-artifact";
 
@@ -20,7 +20,7 @@ Writes the signup link to .partner-invites/<invitation id>.json. Send it to the
 company, then delete the file.
 
 Required env:
-  DATABASE_URL or LOBBYSTACK_APP_DATABASE_URL
+  DATABASE_URL or CALLCENTER_APP_DATABASE_URL
   APP_BASE_URL, so the link points at the dashboard
 `);
 }
@@ -32,7 +32,7 @@ async function main(): Promise<void> {
     process.exitCode = values.help ? 0 : 1;
     return;
   }
-  const app = createDatabaseClient("lobbystack_app");
+  const app = createDatabaseClient("callcenter_app");
   try {
     const invitation = await createPartnerSignupInvitation({ db: app.db }, { email: values.email });
     const secretFile = join(process.cwd(), ".partner-invites", `${invitation.invitationId}.json`);

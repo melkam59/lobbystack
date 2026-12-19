@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
 
-import { agents } from "@lobbystack/db";
+import { agents } from "@callcenter/db";
 
 import commonCopy from "../public/locales/en/common.json" with { type: "json" };
 import navCopy from "../public/locales/en/nav.json" with { type: "json" };

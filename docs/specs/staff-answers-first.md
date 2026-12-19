@@ -4,18 +4,18 @@ Status: built on Twilio, waiting on manual staging calls. Telnyx waits on the op
 
 ## Problem Statement
 
-Many owners want to take their own calls and use the receptionist as a backstop. Today they can only do that with carrier codes: "Calls you miss" in `mintlify/getting-started/forward-calls.mdx`. Those codes leave LobbyStack out of the decision:
+Many owners want to take their own calls and use the receptionist as a backstop. Today they can only do that with carrier codes: "Calls you miss" in `mintlify/getting-started/forward-calls.mdx`. Those codes leave Digital Construct Call Center out of the decision:
 
 - The carrier sets the ring time, and some carriers charge for forwarded calls.
 - Nothing changes with business hours.
 - A setup step on the customer's phone can fail, and support can't see why.
-- A business that gives out its LobbyStack number has no way to ring staff first.
+- A business that gives out its Digital Construct Call Center number has no way to ring staff first.
 
 A competitor offers this as a setting called **Staff answers first**, alongside carrier forwarding.
 
 ## Solution
 
-A business turns on **Staff answers first** in AI settings. A call to its LobbyStack number rings one staff phone for a set time. If the staff member accepts, they talk to the caller. If not, the receptionist answers as usual.
+A business turns on **Staff answers first** in AI settings. A call to its Digital Construct Call Center number rings one staff phone for a set time. If the staff member accepts, they talk to the caller. If not, the receptionist answers as usual.
 
 Carrier forwarding stays as it is. The two work independently, and the Help Center explains when to use each.
 
@@ -68,7 +68,7 @@ Calls ran from scratch numbers against the shared OpenAI project, through stagin
 | Question | Twilio | Telnyx |
 |---|---|---|
 | 1. TLS and SRTP | Yes, with `;transport=tls;secure=true` in the URI. The `secure="true"` attribute fails with `Live SIP calls require SRTP`. Audio ran both ways. | Yes, with the same URI. |
-| 2. Dialled number | Yes, with `X-LobbyStack-Called`. `P-Called-Party-ID` and a URI parameter never reached the webhook. | Yes, with `X-LobbyStack-Called`. |
+| 2. Dialled number | Yes, with `X-CallCenter-Called`. `P-Called-Party-ID` and a URI parameter never reached the webhook. | Yes, with `X-CallCenter-Called`. |
 | 3. Custom headers | Yes. `sip_headers` kept them. | Yes. `sip_headers` kept them. |
 | 4. Caller in `From` | Likely. The leg's `from` holds the caller, but the webhook doesn't log the value. Check the staging call records. | Likely, with the same gap. |
 | 5. Ringing on a second `<Dial>` | Likely. The caller's leg stays unanswered through the staff ring and the second `<Dial>`, then answers when GPT-Live does. Nobody listened. | Open. `/voice` reports `in-progress`, but the caller's Twilio leg stayed unanswered through a staff ring. Nobody tested a second `<Dial>`. |
@@ -79,7 +79,7 @@ Calls ran from scratch numbers against the shared OpenAI project, through stagin
 
 The results change the design in four ways:
 
-- **Dialled number:** `liveRoute` reads `X-LobbyStack-Called`, shipped in #357. Staging and production share an OpenAI project, so an old production route rejects these calls before staging can accept them. Production has to read a new header first.
+- **Dialled number:** `liveRoute` reads `X-CallCenter-Called`, shipped in #357. Staging and production share an OpenAI project, so an old production route rejects these calls before staging can accept them. Production has to read a new header first.
 - **SIP address:** the `sipAddress` helper builds `sip:<project>@sip.api.openai.com;transport=tls;secure=true`.
 - **Voicemail:** when a staff phone answers and nobody presses 1, Twilio reports `DialCallStatus=completed` with `DialBridged=false`, so the `action` webhook has to read `DialBridged`. On Telnyx, the caller's leg connected when the unanswered whisper ended, so voicemail may keep the call. Telnyx sends no `DialBridged`. Solve this before Telnyx ships.
 - **Refusals:** a rejected `<Sip>` leg reaches `action` as `DialCallStatus=failed`. Telnyx adds `SipHangupCause`, but Twilio sent no `SipResponseCode` in these calls, so refusal handling on Twilio can't rely on that field yet. Twilio documents the field as `DialSipResponseCode`, which the spike didn't check. The webhook reads it for a 603 and treats a missing code as a refusal.
@@ -88,7 +88,7 @@ The results change the design in four ways:
 
 ### Call flow
 
-1. The number's voice target is a webhook, so the carrier asks LobbyStack what to do.
+1. The number's voice target is a webhook, so the carrier asks Digital Construct Call Center what to do.
 2. The webhook finds the business and reads its settings. A blocked caller is rejected here, and a trial or plan limit follows today's rules.
 3. Outside the mode's hours, the webhook goes straight to `<Dial><Sip>`.
 4. Otherwise it answers with the optional message and a `<Dial>` to the staff phone, with `timeout` and `action` set.
@@ -119,11 +119,11 @@ The staff phone can't be the dialled number, and can't be a line that forwards t
 - The webhook refuses to ring `ForwardedFrom` on Twilio, or the caller's own number.
 - Twilio can leave `ForwardedFrom` out, so a call from the same caller during their own ring goes to the receptionist. A withheld number can't be matched, and the first `<Dial>`'s timeout limits that loop.
 - Telnyx sends no such field, so its loop guard has to come from a call that re-enters the webhook within the same ring window.
-- The setting's help text warns against entering a phone that forwards to LobbyStack, because a forward on no answer would otherwise bring the call back.
+- The setting's help text warns against entering a phone that forwards to Digital Construct Call Center, because a forward on no answer would otherwise bring the call back.
 
 ### Webhook failure
 
-The trunk answers calls today with no LobbyStack code in the way, and this mode adds a webhook that can fail. Set the number's voice fallback URL to a route that goes straight to `<Dial><Sip>`, so an error sends the caller to the receptionist.
+The trunk answers calls today with no Digital Construct Call Center code in the way, and this mode adds a webhook that can fail. Set the number's voice fallback URL to a route that goes straight to `<Dial><Sip>`, so an error sends the caller to the receptionist.
 
 ### Call records and billing
 

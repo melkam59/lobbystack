@@ -37,14 +37,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:build-config
       - run: pnpm typecheck
-      - run: pnpm --filter @lobbystack/admin lint
+      - run: pnpm --filter @callcenter/admin lint
       - run: pnpm telemetry:coverage
       - run: pnpm build
       - name: Validate the marketing site's SEO
-        run: pnpm --filter @lobbystack/admin marketing:validate
+        run: pnpm --filter @callcenter/admin marketing:validate
       - name: Verify the committed embed loader matches the build
         run: git diff --exit-code -- apps/admin/public/embed/embed.js
-      - name: Check the lobbystack CLI bundle runs with plain node
+      - name: Check the callcenter CLI bundle runs with plain node
         run: |
           node packages/cli/dist/bin.js --help > /dev/null
           status=0
@@ -80,18 +80,18 @@ jobs:
     timeout-minutes: 20
     env:
       NODE_ENV: test
-      LOBBYSTACK_SKIP_ENV_FILES: "true"
-      DATABASE_URL: postgres://postgres:lobbystack@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL: postgres://postgres:lobbystack@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_AUTH_TEST_DATABASE_URL: postgres://postgres:lobbystack@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_APP_DATABASE_URL: postgres://lobbystack_app:app@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_AUTH_DATABASE_URL: postgres://lobbystack_auth:auth@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_WORKER_DATABASE_URL: postgres://lobbystack_worker:worker@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_DISPATCHER_DATABASE_URL: postgres://lobbystack_dispatcher:dispatcher@127.0.0.1:5432/lobbystack_test
-      LOBBYSTACK_APP_PASSWORD: app
-      LOBBYSTACK_AUTH_PASSWORD: auth
-      LOBBYSTACK_WORKER_PASSWORD: worker
-      LOBBYSTACK_DISPATCHER_PASSWORD: dispatcher
+      CALLCENTER_SKIP_ENV_FILES: "true"
+      DATABASE_URL: postgres://postgres:callcenter@127.0.0.1:5432/callcenter_test
+      CALLCENTER_RELIABILITY_TEST_DATABASE_URL: postgres://postgres:callcenter@127.0.0.1:5432/callcenter_test
+      CALLCENTER_AUTH_TEST_DATABASE_URL: postgres://postgres:callcenter@127.0.0.1:5432/callcenter_test
+      CALLCENTER_APP_DATABASE_URL: postgres://callcenter_app:app@127.0.0.1:5432/callcenter_test
+      CALLCENTER_AUTH_DATABASE_URL: postgres://callcenter_auth:auth@127.0.0.1:5432/callcenter_test
+      CALLCENTER_WORKER_DATABASE_URL: postgres://callcenter_worker:worker@127.0.0.1:5432/callcenter_test
+      CALLCENTER_DISPATCHER_DATABASE_URL: postgres://callcenter_dispatcher:dispatcher@127.0.0.1:5432/callcenter_test
+      CALLCENTER_APP_PASSWORD: app
+      CALLCENTER_AUTH_PASSWORD: auth
+      CALLCENTER_WORKER_PASSWORD: worker
+      CALLCENTER_DISPATCHER_PASSWORD: dispatcher
       REDIS_URL: redis://127.0.0.1:6379
       REDIS_TEST_URL: redis://127.0.0.1:6379
       VERIFY_RLS_BEHAVIOR: "true"
@@ -99,11 +99,11 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_PASSWORD: lobbystack
-          POSTGRES_DB: lobbystack_test
+          POSTGRES_PASSWORD: callcenter
+          POSTGRES_DB: callcenter_test
         ports: [5432:5432]
         options: >-
-          --health-cmd="pg_isready -U postgres -d lobbystack_test"
+          --health-cmd="pg_isready -U postgres -d callcenter_test"
           --health-interval=5s --health-timeout=5s --health-retries=20
       redis:
         image: redis:7.4-alpine
@@ -132,16 +132,16 @@ jobs:
         run: |
           for pass in 1 2; do
             pnpm db:migrate
-            pnpm --filter @lobbystack/db exec tsx src/cli.ts bootstrap
+            pnpm --filter @callcenter/db exec tsx src/cli.ts bootstrap
           done
       - run: pnpm db:check
       - run: pnpm db:verify-rls
       - name: Test transactional reliability with PostgreSQL roles
         run: pnpm test:reliability
       - name: Test verification persistence and concurrent quotas
-        run: pnpm --filter @lobbystack/admin exec vitest run src/lib/auth-issuance.integration.test.ts src/lib/email-verification-policy.test.ts
+        run: pnpm --filter @callcenter/admin exec vitest run src/lib/auth-issuance.integration.test.ts src/lib/email-verification-policy.test.ts
       - name: Test live-call presence against Redis
-        run: pnpm --filter @lobbystack/admin exec vitest run src/lib/voice-presence.integration.test.ts
+        run: pnpm --filter @callcenter/admin exec vitest run src/lib/voice-presence.integration.test.ts
 
   e2e:
     runs-on: ubuntu-latest
@@ -163,7 +163,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Install Playwright Chromium
-        run: pnpm --filter @lobbystack/admin exec playwright install --with-deps chromium
+        run: pnpm --filter @callcenter/admin exec playwright install --with-deps chromium
       - name: Run supported browser journeys against an isolated stack
         run: bash scripts/e2e-local.sh
 
@@ -235,7 +235,7 @@ jobs:
   # `latest`, once every check above and the post-merge certification passed.
   # A published release tags its own version (public-images.yml).
   public-images:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'lobbystack/lobbystack'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'callcenter/callcenter'
     needs: [validate, replacement]
     permissions:
       contents: read
@@ -243,11 +243,11 @@ jobs:
     uses: ./.github/workflows/public-images.yml
 
   # Ships each main commit to Dokploy production once every check above and
-  # the post-merge certification passed. It runs only on lobbystack/lobbystack
+  # the post-merge certification passed. It runs only on callcenter/callcenter
   # with the repository variable DOKPLOY_AUTO_RELEASE set to "true", so a fork
   # skips it. docs/deployment/dokploy-release.md explains the release.
   release-production:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'lobbystack/lobbystack' && vars.DOKPLOY_AUTO_RELEASE == 'true'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'callcenter/callcenter' && vars.DOKPLOY_AUTO_RELEASE == 'true'
     needs: [validate, replacement]
     permissions:
       contents: read

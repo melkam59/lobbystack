@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   admitRefusedCallForwardInTransaction: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.withBusinessTransaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.withBusinessTransaction }));
 vi.mock("./productEvents", () => ({ recordProductEventInTransaction: mocks.recordProductEventInTransaction }));
 vi.mock("./concurrentCalls", () => ({ admitRefusedCallForwardInTransaction: mocks.admitRefusedCallForwardInTransaction }));
 

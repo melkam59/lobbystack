@@ -20,5 +20,5 @@ export function captureBrowserError(error: unknown): void {
   const safe = new Error(redact(original.message).slice(0, 500));
   safe.name = original.name;
   if (original.stack) safe.stack = original.stack.split("\n").slice(0, 25).map(redact).join("\n");
-  sink.captureException(safe, { service: "lobbystack-admin-browser", release: process.env.NEXT_PUBLIC_SERVICE_VERSION, environment: process.env.NEXT_PUBLIC_DEPLOYMENT_ENVIRONMENT, ...( "digest" in original ? { digest: String(original.digest) } : {}) });
+  sink.captureException(safe, { service: "callcenter-admin-browser", release: process.env.NEXT_PUBLIC_SERVICE_VERSION, environment: process.env.NEXT_PUBLIC_DEPLOYMENT_ENVIRONMENT, ...( "digest" in original ? { digest: String(original.digest) } : {}) });
 }

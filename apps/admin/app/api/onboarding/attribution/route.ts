@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { readOnboardingAttribution, submitOnboardingAttribution } from "@lobbystack/domain";
+import { readOnboardingAttribution, submitOnboardingAttribution } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

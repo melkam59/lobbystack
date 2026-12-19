@@ -12,7 +12,7 @@ import { migrator, removeFixtures, signUpOwner, type Migrator } from "../fixture
 
 const prefix = "browser-call-countries";
 const app = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:13000";
-const site = `http://lobbystack.localhost:${new URL(app).port || "13000"}`;
+const site = `http://callcenter.localhost:${new URL(app).port || "13000"}`;
 let database: Migrator;
 
 test.beforeAll(() => { database = migrator(); });
@@ -28,7 +28,7 @@ const randomIp = () => `198.51.100.${Math.floor(Math.random() * 250) + 1}`;
 async function answerAvailabilityLocally(page: Page, country: string): Promise<{ answered: Promise<void> }> {
   let markAnswered: () => void = () => undefined;
   const answered = new Promise<void>((resolve) => { markAnswered = resolve; });
-  await page.route("https://app.lobbystack.com/**", async (route) => await route.abort());
+  await page.route("https://app.callcenter.srv1912542.hstgr.cloud/**", async (route) => await route.abort());
   // Registered last, so it answers before the route above.
   await page.route("**/api/voice/live/availability", async (route) => {
     const response = await route.fetch({ url: `${app}/api/voice/live/availability`, headers: { "cf-ipcountry": country, origin: site } });

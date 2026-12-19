@@ -1,4 +1,4 @@
-import { primaryLanguage } from "@lobbystack/shared";
+import { primaryLanguage } from "@callcenter/shared";
 
 import type { PublicTextFetcher } from "./publicFetch";
 

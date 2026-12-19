@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { agents, appointments, businesses, contacts, createDatabaseClient, services, staff, withBusinessTransaction } from "@lobbystack/db";
-import { cancelAppointmentForCaller, createAppointmentChangeVerification } from "@lobbystack/domain";
+import { agents, appointments, businesses, contacts, createDatabaseClient, services, staff, withBusinessTransaction } from "@callcenter/db";
+import { cancelAppointmentForCaller, createAppointmentChangeVerification } from "@callcenter/domain";
 function assert(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
-const worker = createDatabaseClient("lobbystack_worker");
+const worker = createDatabaseClient("callcenter_worker");
 const businessId = randomUUID(), contactId = randomUUID(), serviceId = randomUUID(), staffId = randomUUID(), appointmentId = randomUUID();
 const callerPhone = "+14165550199";
 const policy = { enabled: true, allowCancel: true, allowReschedule: true, verificationMode: "phone_match_and_facts" };

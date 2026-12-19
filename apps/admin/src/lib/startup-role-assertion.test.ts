@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { DatabaseClient, DatabaseRole } from "@lobbystack/db";
+import type { DatabaseClient, DatabaseRole } from "@callcenter/db";
 
 import {
   ADMIN_RUNTIME_DATABASE_ROLES,
@@ -23,10 +23,10 @@ const production: AdminStartupContext = {
 describe("admin startup database role assertion", () => {
   it("covers every runtime role the admin process connects with", () => {
     expect([...ADMIN_RUNTIME_DATABASE_ROLES]).toEqual([
-      "lobbystack_app",
-      "lobbystack_auth",
-      "lobbystack_worker",
-      "lobbystack_dispatcher",
+      "callcenter_app",
+      "callcenter_auth",
+      "callcenter_worker",
+      "callcenter_dispatcher",
     ]);
   });
 
@@ -47,7 +47,7 @@ describe("admin startup database role assertion", () => {
 
   it("rejects when a single runtime client falls back to the privileged base role", async () => {
     const resolveClient = vi.fn((role: DatabaseRole) => (
-      role === "lobbystack_dispatcher"
+      role === "callcenter_dispatcher"
         ? stubClient(role, [{ role: "postgres", privileged: true }]).client
         : stubClient(role, [{ role, privileged: false }]).client
     ));
@@ -61,7 +61,7 @@ describe("admin startup database role assertion", () => {
     let failures = 2;
     const resolveClient = vi.fn((role: DatabaseRole) => {
       const query = vi.fn(async () => {
-        if (role === "lobbystack_dispatcher" && failures-- > 0) throw new Error('password authentication failed for user "lobbystack_dispatcher"');
+        if (role === "callcenter_dispatcher" && failures-- > 0) throw new Error('password authentication failed for user "callcenter_dispatcher"');
         return { rows: [{ role, privileged: false }] };
       });
       return { role, pool: { query } } as unknown as DatabaseClient;
@@ -75,7 +75,7 @@ describe("admin startup database role assertion", () => {
     ["development", { ...production, environment: { NODE_ENV: "development" } }],
     ["production build", { ...production, phase: "phase-production-build" }],
     ["edge runtime", { ...production, runtime: "edge" }],
-    ["maintenance mode", { ...production, environment: { NODE_ENV: "production", LOBBYSTACK_MAINTENANCE_MODE: "true" } }],
+    ["maintenance mode", { ...production, environment: { NODE_ENV: "production", CALLCENTER_MAINTENANCE_MODE: "true" } }],
   ] as const)("skips %s without touching a client", async (_label, context) => {
     const resolveClient = vi.fn();
 

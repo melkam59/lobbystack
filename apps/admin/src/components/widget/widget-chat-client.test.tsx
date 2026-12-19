@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const changeLanguage = vi.hoisted(() => vi.fn());
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "en", changeLanguage }, t: (key: string, options?: { id?: string; name?: string }) => [key, options?.id, options?.name].filter(Boolean).join(" ") }) }));
-vi.mock("@lobbystack/web-voice", () => ({ useWebVoiceCall: vi.fn() }));
+vi.mock("@callcenter/web-voice", () => ({ useWebVoiceCall: vi.fn() }));
 // Cloudflare's challenge, solved or failed by a click.
 vi.mock("@/components/turnstile", () => ({
   Turnstile: ({ siteKey, appearance, onTokenChange, onError }: { siteKey: string; appearance?: string; onTokenChange: (token: string | null) => void; onError?: () => void }) => (
@@ -17,7 +17,7 @@ vi.mock("@/components/turnstile", () => ({
   ),
 }));
 
-import { useWebVoiceCall } from "@lobbystack/web-voice";
+import { useWebVoiceCall } from "@callcenter/web-voice";
 import { threadEntries, WidgetChatClient } from "./widget-chat-client";
 import { readableOn } from "./widget-parts";
 

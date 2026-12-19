@@ -56,7 +56,7 @@ END
 $$;
 
 REVOKE ALL ON FUNCTION app.detach_prospect_demo_operator(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.detach_prospect_demo_operator(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.detach_prospect_demo_operator(uuid) TO callcenter_app;
 
 -- The worker's expiry sweep detaches the operator from each demo it closes.
 -- Data-modifying CTEs always run to completion, so the membership and user
@@ -95,7 +95,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.expire_prospect_demos() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.expire_prospect_demos() TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.expire_prospect_demos() TO callcenter_worker;
 
 -- The workspace switcher and the onboarding fallback list a user's businesses
 -- through this resolver. Leave out demos the user operated that have closed,
@@ -126,4 +126,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_user_businesses(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO callcenter_app;

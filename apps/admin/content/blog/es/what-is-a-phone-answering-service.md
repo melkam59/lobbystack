@@ -4,7 +4,7 @@ seoTitle: "Servicio de atención telefónica: qué es y cómo funciona"
 description: "Un servicio de atención telefónica contesta las llamadas de su negocio cuando usted no puede, con personas, IA o ambas. Cómo funciona, tipos, para quién es y precios."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Guías"
 featured: false
 coverImage: "/illustrations/what-is-a-phone-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "what-is-a-phone-answering-service"
 
 Un **servicio de atención telefónica** es una empresa o un software que contesta las llamadas de su negocio, a nombre de su empresa, cuando usted no puede. Recepcionistas humanas, una IA o ambas saludan a quien llama, responden preguntas, toman recados, agendan citas y le transfieren las llamadas urgentes. Usted desvía su número al servicio y elige qué llamadas recibe: todas, las que su equipo no alcanza a contestar o las de fuera de horario. Lo usan negocios pequeños cuando están en un trabajo, con un cliente o ya cerraron.
 
-*Precios revisados el 7 de diciembre de 2026 en la página de precios de cada proveedor, en dólares estadounidenses y sin impuestos. Son proveedores de Norteamérica, y LobbyStack ofrece números en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda. LobbyStack escribió esta guía y vende una recepcionista con IA, así que nuestro plan aparece como un ejemplo más y lo marcamos como nuestro.*
+*Precios revisados el 7 de diciembre de 2026 en la página de precios de cada proveedor, en dólares estadounidenses y sin impuestos. Son proveedores de Norteamérica, y Digital Construct ofrece números en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia y Nueva Zelanda. Digital Construct escribió esta guía y vende una recepcionista con IA, así que nuestro plan aparece como un ejemplo más y lo marcamos como nuestro.*
 
 ## ¿Qué hace un servicio de atención telefónica?
 
@@ -81,11 +81,11 @@ Recepcionistas capacitadas de una empresa externa contestan con un guion que ust
 
 Un software de IA de voz contesta la llamada, conversa con naturalidad y puede agendar en un calendario conectado. Aplica sus reglas igual en cada llamada y cuesta una fracción de la tarifa por minuto de un servicio con personas (vea la tabla de precios más abajo). No percibe las emociones como una persona capacitada. Los proveedores cobran por minuto, por llamada o por cliente único.
 
-La [atención telefónica con IA](/es/solutions/ai-phone-answering/) de LobbyStack es nuestra. Agenda citas en Google Calendar, Cal.com o Calendly, envía por SMS una confirmación y un recordatorio 24 horas antes de la cita a quienes llaman desde Estados Unidos, Canadá o Puerto Rico y lo aceptan, y guarda una grabación, una transcripción y un resumen de cada llamada. La recepcionista habla más de 70 idiomas con GPT-Live de OpenAI, incluido el español. Sus límites: Google Calendar, Cal.com y Calendly son los únicos calendarios, las transferencias van a su número de transferencia o a un empleado nombrado, sin presentar a quien llama, y la IA no responde mensajes de texto.
+La [atención telefónica con IA](/es/solutions/ai-phone-answering/) de Digital Construct es nuestra. Agenda citas en Google Calendar, Cal.com o Calendly, envía por SMS una confirmación y un recordatorio 24 horas antes de la cita a quienes llaman desde Estados Unidos, Canadá o Puerto Rico y lo aceptan, y guarda una grabación, una transcripción y un resumen de cada llamada. La recepcionista habla más de 70 idiomas con GPT-Live de OpenAI, incluido el español. Sus límites: Google Calendar, Cal.com y Calendly son los únicos calendarios, las transferencias van a su número de transferencia o a un empleado nombrado, sin presentar a quien llama, y la IA no responde mensajes de texto.
 
 ### Servicio híbrido
 
-Primero contesta la IA, y unas personas toman las llamadas que ella no debe atender. A veces esas personas trabajan para el proveedor. Los [planes con IA de Moneypenny](https://www.moneypenny.com/us/pricing/) pasan las llamadas a sus recepcionistas humanas, y [Abby Connect](https://www.abby.com/pricing/) combina atención humana y con IA en un mismo plan, donde un minuto de IA cuenta como medio Abby Minute. En otros casos esas personas son su propio equipo, al que llega una transferencia. Así funciona LobbyStack.
+Primero contesta la IA, y unas personas toman las llamadas que ella no debe atender. A veces esas personas trabajan para el proveedor. Los [planes con IA de Moneypenny](https://www.moneypenny.com/us/pricing/) pasan las llamadas a sus recepcionistas humanas, y [Abby Connect](https://www.abby.com/pricing/) combina atención humana y con IA en un mismo plan, donde un minuto de IA cuenta como medio Abby Minute. En otros casos esas personas son su propio equipo, al que llega una transferencia. Así funciona Digital Construct.
 
 ### Atención fuera de horario
 
@@ -99,7 +99,7 @@ El servicio toma las llamadas que su equipo no contesta, después de cierto núm
 
 ## ¿Cuánto cuesta un servicio de atención telefónica?
 
-Un servicio de atención telefónica con personas cuesta de $1 a $5 por minuto, o de $2 a $10 por llamada en los planes por llamada, al 7 de diciembre de 2026. Con IA cuesta menos por llamada: LobbyStack Starter (el nuestro) sale a $0.20 por minuto, así que una llamada de 3 minutos cuesta $0.60. La tabla calcula un mes de 40 llamadas de 3 minutos, un ejemplo que elegimos, con el plan más barato que lo cubre y sin tarifas de configuración ni recargos por días festivos.
+Un servicio de atención telefónica con personas cuesta de $1 a $5 por minuto, o de $2 a $10 por llamada en los planes por llamada, al 7 de diciembre de 2026. Con IA cuesta menos por llamada: Digital Construct Starter (el nuestro) sale a $0.20 por minuto, así que una llamada de 3 minutos cuesta $0.60. La tabla calcula un mes de 40 llamadas de 3 minutos, un ejemplo que elegimos, con el plan más barato que lo cubre y sin tarifas de configuración ni recargos por días festivos.
 
 | Tipo y cobro | Plan de ejemplo | 40 llamadas de 3 minutos |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Un servicio de atención telefónica con personas cuesta de $1 a $5 por minuto, 
 | Con personas, por minuto | [Ruby](https://www.ruby.com/plans-and-pricing/): $405 por 100 minutos, luego $4.60 por minuto ([centro de ayuda](https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan)) | $497 |
 | Con personas, por llamada | [Smith.ai Virtual Front Desk](https://smith.ai/pricing/receptionists): $300 por 30 llamadas, luego $11.50 por llamada | $415 |
 | Híbrido, por llamada | [Moneypenny AI](https://www.moneypenny.com/us/pricing/): $99 por 50 llamadas, con paso a recepcionistas humanas | $99 |
-| IA, por minuto | [LobbyStack](/es/pricing/) Starter (el nuestro): $30 por 150 minutos, luego $0.20 por minuto | $30 |
+| IA, por minuto | [Digital Construct](/es/pricing/) Starter (el nuestro): $30 por 150 minutos, luego $0.20 por minuto | $30 |
 
 El redondeo, las tarifas de configuración y los días festivos también cambian la factura. Para las tarifas y los cargos de cada proveedor, lea **[cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/)**.
 
@@ -133,7 +133,7 @@ Pregunte adónde llegan los recados y en cuánto tiempo, qué escucha quien llam
 
 ### 5. Pruebe con sus propias llamadas
 
-Use una prueba o un plan gratuito para hacer las llamadas que más le preocupan: una emergencia, una cita y una persona que habla otro idioma. [PATLive](https://www.patlive.com/pricing/) y [Upfirst](https://upfirst.ai/pricing) ofrecen pruebas gratuitas de 14 días. El plan Free de LobbyStack le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Para opciones con nombre y apellido, vea la [mejor recepcionista virtual para pymes](/es/blog/best-answering-service-for-small-business/).
+Use una prueba o un plan gratuito para hacer las llamadas que más le preocupan: una emergencia, una cita y una persona que habla otro idioma. [PATLive](https://www.patlive.com/pricing/) y [Upfirst](https://upfirst.ai/pricing) ofrecen pruebas gratuitas de 14 días. El plan Free de Digital Construct le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Para opciones con nombre y apellido, vea la [mejor recepcionista virtual para pymes](/es/blog/best-answering-service-for-small-business/).
 
 ## Preguntas sobre el servicio de atención telefónica
 
@@ -143,11 +143,11 @@ Sí. PATLive, Ruby, Smith.ai y otras empresas de atención con personas publicab
 
 ### ¿Hay un servicio de atención telefónica gratis?
 
-No muchos. El plan Free de LobbyStack le da 30 minutos de voz al mes, sin tarjeta, y un número de teléfono gratis durante 14 días. Ese número contesta llamadas reales. Los planes de IA de pago empiezan bajo: la [recepcionista con IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) cuesta $50 al mes por 25 llamadas. Vea las [opciones de recepcionista con IA gratis](/es/blog/free-ai-receptionist/).
+No muchos. El plan Free de Digital Construct le da 30 minutos de voz al mes, sin tarjeta, y un número de teléfono gratis durante 14 días. Ese número contesta llamadas reales. Los planes de IA de pago empiezan bajo: la [recepcionista con IA de Smith.ai](https://smith.ai/pricing/ai-receptionist) cuesta $50 al mes por 25 llamadas. Vea las [opciones de recepcionista con IA gratis](/es/blog/free-ai-receptionist/).
 
 ### ¿Puedo conservar el número de mi negocio?
 
-Sí. Usted desvía su número actual al servicio y elige una regla de desvío en su operador: todas las llamadas, el desbordamiento o las llamadas fuera de horario. Algunos servicios también se quedan con su número por portabilidad, y [PATLive](https://www.patlive.com/pricing/) lo hace gratis, tanto de entrada como de salida. Con LobbyStack, usted desvía su número a un número de LobbyStack en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia o Nueva Zelanda.
+Sí. Usted desvía su número actual al servicio y elige una regla de desvío en su operador: todas las llamadas, el desbordamiento o las llamadas fuera de horario. Algunos servicios también se quedan con su número por portabilidad, y [PATLive](https://www.patlive.com/pricing/) lo hace gratis, tanto de entrada como de salida. Con Digital Construct, usted desvía su número a un número de Digital Construct en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia o Nueva Zelanda.
 
 ### ¿Qué diferencia hay entre un servicio de atención telefónica y un call center?
 
@@ -161,4 +161,4 @@ Casi. Los proveedores llaman recepcionista virtual a un servicio con personas qu
 
 Elija la llamada que menos querría que saliera mal, como una emergencia o un cliente nuevo que no sabe bien qué pedir. Hágala con cada servicio de su lista antes de desviar su número, y lea lo que cada uno le envía después.
 
-Si le conviene una opción con IA o híbrida, puede hacer esa prueba hoy mismo en LobbyStack. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Cuando las llamadas suenen bien, el plan Starter cuesta $30 al mes por 150 minutos, luego $0.20 por minuto, y le permite conservar el número, con citas en Google Calendar, Cal.com o Calendly y transferencias a su equipo. Ningún plan tiene cargo de activación. [Pruebe LobbyStack gratis](https://app.lobbystack.com/es/signup) o compare planes en la [página de precios](/es/pricing/).
+Si le conviene una opción con IA o híbrida, puede hacer esa prueba hoy mismo en Digital Construct. El plan Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Cuando las llamadas suenen bien, el plan Starter cuesta $30 al mes por 150 minutos, luego $0.20 por minuto, y le permite conservar el número, con citas en Google Calendar, Cal.com o Calendly y transferencias a su equipo. Ningún plan tiene cargo de activación. [Pruebe Digital Construct gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) o compare planes en la [página de precios](/es/pricing/).

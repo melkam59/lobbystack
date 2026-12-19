@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { createPartnerBusiness, deletePartnerBusiness, listPartnerBusinesses } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { createPartnerBusiness, deletePartnerBusiness, listPartnerBusinesses } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";
@@ -26,7 +26,7 @@ export const POST = partnerRoute(async ({ actor, userId, body, domain }) => {
   if (typeof body.accessLevel !== "string") return jsonError("accessLevel is required.", 400, "invalid_access_level");
   if (typeof body.ownerEmail !== "string" || !body.ownerEmail.trim()) return jsonError("ownerEmail is required.", 400, "invalid_email");
   if (body.businessType !== undefined && typeof body.businessType !== "string") return jsonError("businessType must be a string.", 400, "invalid_business_type");
-  if (body.packageId !== undefined && body.packageId !== null && typeof body.packageId !== "string") return jsonError("packageId must be a package's id, or null to bill the business outside LobbyStack.", 400, "invalid_package");
+  if (body.packageId !== undefined && body.packageId !== null && typeof body.packageId !== "string") return jsonError("packageId must be a package's id, or null to bill the business outside Digital Construct Call Center.", 400, "invalid_package");
   if (body.templateId !== undefined && body.templateId !== null && !isUuid(body.templateId)) return jsonError("templateId must be a UUID.", 400, "invalid_template");
   const templateId = typeof body.templateId === "string" ? body.templateId : undefined;
   // Each business invites its owner by email, so cap how many one account can create.
@@ -39,7 +39,7 @@ export const POST = partnerRoute(async ({ actor, userId, body, domain }) => {
     businessType: typeof body.businessType === "string" && body.businessType.trim() ? body.businessType : "service_company",
     accessLevel: body.accessLevel,
     ownerEmail: body.ownerEmail,
-    // Without one, the business is billed outside LobbyStack.
+    // Without one, the business is billed outside Digital Construct Call Center.
     packageId: typeof body.packageId === "string" ? body.packageId : null,
   };
   const created = templateId

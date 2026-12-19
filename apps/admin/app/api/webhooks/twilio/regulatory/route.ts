@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { enqueueNumberRegistrationSync } from "@lobbystack/domain";
-import { appBaseUrl } from "@lobbystack/providers/telephony/config";
-import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@lobbystack/providers/twilio/webhookSecurity";
+import { enqueueNumberRegistrationSync } from "@callcenter/domain";
+import { appBaseUrl } from "@callcenter/providers/telephony/config";
+import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@callcenter/providers/twilio/webhookSecurity";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 
 export const runtime = "nodejs";

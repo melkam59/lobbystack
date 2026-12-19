@@ -2,9 +2,9 @@ import type {
   DeploymentMode,
   TelemetryEventName,
   TelemetryProperties,
-} from "@lobbystack/telemetry";
-import { createTelemetryRecorder } from "@lobbystack/telemetry/testing";
-import type { BrowserTelemetry } from "@lobbystack/telemetry/browser";
+} from "@callcenter/telemetry";
+import { createTelemetryRecorder } from "@callcenter/telemetry/testing";
+import type { BrowserTelemetry } from "@callcenter/telemetry/browser";
 
 const TEST_DEPLOYMENT_MODE: DeploymentMode = "development";
 

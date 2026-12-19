@@ -1,7 +1,7 @@
 import type { ToolAnnotations } from "@modelcontextprotocol/server";
 import { z } from "zod";
 
-import { apiComponentSchemas, apiOperations, apiPageSchema, type ApiOperation, type ApiOperationId } from "@lobbystack/shared";
+import { apiComponentSchemas, apiOperations, apiPageSchema, type ApiOperation, type ApiOperationId } from "@callcenter/shared";
 
 import { contractSchema } from "./contract-schema";
 import type { McpTool, McpToolRun } from "./tools";

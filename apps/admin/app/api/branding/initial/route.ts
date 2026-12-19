@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { saveInitialBranding } from "@lobbystack/domain";
-import { MAX_BRAND_LOGO_BYTES, readBrandingEnvironment } from "@lobbystack/shared";
+import { saveInitialBranding } from "@callcenter/domain";
+import { MAX_BRAND_LOGO_BYTES, readBrandingEnvironment } from "@callcenter/shared";
 
 import { asApiResponse, getAppDatabase, jsonError, requireApiSession } from "@/lib/api-helpers";
 import { forgetCachedBranding, loadRequestBrand } from "@/lib/branding";
@@ -42,9 +42,9 @@ async function readBody(request: Request): Promise<unknown> {
 
 /**
  * Saves the name and logo the deployment's first owner chose in onboarding:
- * `{ appName, logo }`, the logo in base64. Leaving both out keeps LobbyStack
+ * `{ appName, logo }`, the logo in base64. Leaving both out keeps Digital Construct Call Center
  * and ends the choice. A field the environment sets is not theirs to choose,
- * and LobbyStack's own cloud keeps its brand.
+ * and Digital Construct Call Center's own cloud keeps its brand.
  */
 export async function POST(request: Request) {
   try {

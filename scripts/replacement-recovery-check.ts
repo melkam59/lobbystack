@@ -4,8 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { eq } from "drizzle-orm";
 
-import { createDatabaseClient, enqueueOutbox, outboxMessages, withDispatcherTransaction } from "@lobbystack/db";
-import { createQueue, createRedisConnection, enqueueJob } from "@lobbystack/jobs";
+import { createDatabaseClient, enqueueOutbox, outboxMessages, withDispatcherTransaction } from "@callcenter/db";
+import { createQueue, createRedisConnection, enqueueJob } from "@callcenter/jobs";
 import { OutboxDispatcher } from "../apps/worker/src/outboxDispatcher";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -57,10 +57,10 @@ async function main(): Promise<void> {
   const root = fileURLToPath(new URL("..", import.meta.url));
   const redisUrl = process.env.REDIS_URL ?? "redis://127.0.0.1:16380";
   const workerCheck = process.env.RECOVERY_CHECK_WORKER === "1";
-  const prefix = workerCheck ? (process.env.RECOVERY_WORKER_REDIS_PREFIX ?? process.env.REDIS_PREFIX ?? "lobbystack") : `${process.env.REDIS_PREFIX ?? "lobbystack"}:recovery-${randomUUID()}`;
+  const prefix = workerCheck ? (process.env.RECOVERY_WORKER_REDIS_PREFIX ?? process.env.REDIS_PREFIX ?? "callcenter") : `${process.env.REDIS_PREFIX ?? "callcenter"}:recovery-${randomUUID()}`;
   const recoveryType: "realtime.publish" | "prospectDemo.expire" = workerCheck ? "prospectDemo.expire" : "realtime.publish";
   const recoveryQueueName = workerCheck ? "maintenance" : "default";
-  const dispatcherDatabase = createDatabaseClient("lobbystack_dispatcher");
+  const dispatcherDatabase = createDatabaseClient("callcenter_dispatcher");
   const queue = createQueue(recoveryQueueName, { url: redisUrl, prefix });
   const probe = createRedisConnection({ url: redisUrl, prefix: `${prefix}:probe` });
   let reconnectedProbe: ReturnType<typeof createRedisConnection> | undefined;

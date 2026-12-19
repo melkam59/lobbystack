@@ -1,6 +1,6 @@
 import { and, desc, eq, gt, inArray, isNull, like, lte, or, sql, type SQL } from "drizzle-orm";
 
-import { businesses, businessNotificationReads, businessNotifications, enqueueOutbox, inOrder, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, businessNotificationReads, businessNotifications, enqueueOutbox, inOrder, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import {
   BUSINESS_NOTIFICATION_RULES,
   BUSINESS_NOTIFICATION_UPDATE_LIMIT,
@@ -9,7 +9,7 @@ import {
   type BusinessNotificationItem,
   type BusinessNotificationKind,
   type ProductUpdateEntry,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { hasMinimumRole } from "../authz";
 import type { BusinessAccess } from "./businessAccess";
@@ -20,7 +20,7 @@ import type { DomainContext } from "./context";
 // key that names the condition, and resolve it where the condition clears.
 // Posting a key that's already open changes nothing, so a producer that runs
 // every few minutes can post on each run. Who sees a row, and its copy, come
-// from BUSINESS_NOTIFICATION_RULES in @lobbystack/shared and the dashboard.
+// from BUSINESS_NOTIFICATION_RULES in @callcenter/shared and the dashboard.
 
 export type PostBusinessNotificationInput = {
   businessId: string;
@@ -239,4 +239,5 @@ export async function postProductUpdates(context: DomainContext, input: { busine
   return await withBusinessTransaction(context.db, { businessId: input.businessId, actorType: "worker" }, async (tx) => await postProductUpdatesInTransaction(tx, input));
 }
 
-export { PRODUCT_UPDATE_ENTRIES } from "./productUpdates.generated";
+/** None: upstream's release notes name Digital Construct Call Center and link to its changelog. */
+export const PRODUCT_UPDATE_ENTRIES: readonly ProductUpdateEntry[] = [];

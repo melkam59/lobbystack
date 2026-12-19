@@ -12,7 +12,7 @@ const platformMe = { api_key: { id: "0b7c1d2e-3f40-4a51-8b62-7c83d94ea5b6", name
 const key = "lsp_1a2b3c4d_abcdefghijklmnopqrstuvwxyzABCDEF";
 
 let dir: string;
-beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "lobbystack-cli-")); });
+beforeEach(async () => { dir = await mkdtemp(join(tmpdir(), "callcenter-cli-")); });
 afterEach(async () => { await rm(dir, { recursive: true, force: true }); });
 
 function api(handler: (url: URL, init: RequestInit) => { status: number; body: unknown }) {
@@ -29,10 +29,10 @@ async function run(argv: string[], options: { fetch?: typeof fetch; env?: NodeJS
   return { code, out: out.join("\n"), err: err.join("\n") };
 }
 
-const savedConfig = async () => JSON.parse(await readFile(join(dir, "lobbystack", "config.json"), "utf8")) as unknown;
+const savedConfig = async () => JSON.parse(await readFile(join(dir, "callcenter", "config.json"), "utf8")) as unknown;
 const accepted = () => api(() => ({ status: 200, body: { data: platformMe } }));
 
-describe("lobbystack", () => {
+describe("callcenter", () => {
   it("logs in only with a key the API accepts, and saves it as the profile in use", async () => {
     const fetch = accepted();
     const login = await run(["login", "--url", "https://app.example.com/", "--key", key, "--profile", "staging"], { fetch });
@@ -48,7 +48,7 @@ describe("lobbystack", () => {
   });
 
   it("reads the key from standard input, and checks the business it's given", async () => {
-    const fetch = api((_url, init) => ({ status: 200, body: { data: { ...platformMe, business: { id: (init.headers as Record<string, string>)["LobbyStack-Business"], name: "Acme Dental" } } } }));
+    const fetch = api((_url, init) => ({ status: 200, body: { data: { ...platformMe, business: { id: (init.headers as Record<string, string>)["CallCenter-Business"], name: "Acme Dental" } } } }));
     const login = await run(["login", "--url", "https://app.example.com", "--key-stdin", "--business", business, "--json"], { fetch, stdin: `${key}\n` });
     expect(login.code).toBe(exitCodes.ok);
     expect(JSON.parse(login.out)).toMatchObject({ profile: "default", url: "https://app.example.com", business: { id: business, name: "Acme Dental" } });
@@ -58,12 +58,12 @@ describe("lobbystack", () => {
 
   it("saves the environment's address and key as a pair, and never mixes one with a flag", async () => {
     const fetch = accepted();
-    const env = { LOBBYSTACK_URL: "https://env.example.com", LOBBYSTACK_API_KEY: key };
+    const env = { CALLCENTER_URL: "https://env.example.com", CALLCENTER_API_KEY: key };
     expect((await run(["login", "--profile", "ci"], { fetch, env })).code).toBe(exitCodes.ok);
     expect(await savedConfig()).toEqual({ current: "ci", profiles: { ci: { url: "https://env.example.com", key } } });
     // An exported key with an address given on the command line would send that key elsewhere.
     for (const argv of [["login", "--url", "https://other.example.com"], ["login", "--key", key], ["login", "--url", "https://other.example.com", "--key", key, "--key-stdin"]]) {
-      expect(await run(argv, { fetch, env: { LOBBYSTACK_API_KEY: key } })).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Pass --url with either --key or --key-stdin.") });
+      expect(await run(argv, { fetch, env: { CALLCENTER_API_KEY: key } })).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Pass --url with either --key or --key-stdin.") });
     }
     expect(fetch).toHaveBeenCalledTimes(1);
   });
@@ -86,11 +86,11 @@ describe("lobbystack", () => {
     expect(partnerOut).toMatch(new RegExp(`Partner:\\s+${partnerId}, access to the partner's businesses`));
     expect(partnerOut).not.toContain("Group:");
     expect(JSON.parse((await run(["whoami", "--json"], { fetch })).out)).toMatchObject({ profile: "default", api_key: { prefix: "lsp_1a2b3c4d" } });
-    // --business reaches the API as the LobbyStack-Business header.
+    // --business reaches the API as the CallCenter-Business header.
     await run(["whoami", "--business", business], { fetch });
-    expect((fetch.mock.calls.at(-1)![1]!.headers as Record<string, string>)["LobbyStack-Business"]).toBe(business);
+    expect((fetch.mock.calls.at(-1)![1]!.headers as Record<string, string>)["CallCenter-Business"]).toBe(business);
     // With the environment's pair, whoami says so.
-    expect((await run(["whoami"], { fetch, env: { LOBBYSTACK_URL: "https://env.example.com", LOBBYSTACK_API_KEY: key } })).out).toMatch(/Profile:\s+LOBBYSTACK_URL and LOBBYSTACK_API_KEY \(https:\/\/env\.example\.com\)/);
+    expect((await run(["whoami"], { fetch, env: { CALLCENTER_URL: "https://env.example.com", CALLCENTER_API_KEY: key } })).out).toMatch(/Profile:\s+CALLCENTER_URL and CALLCENTER_API_KEY \(https:\/\/env\.example\.com\)/);
   });
 
   it("lists profiles without their keys, switches between them and forgets one", async () => {
@@ -111,13 +111,13 @@ describe("lobbystack", () => {
   });
 
   it("explains usage mistakes and a missing login with their own exit codes", async () => {
-    expect((await run([])).out).toContain("Usage: lobbystack <command>");
+    expect((await run([])).out).toContain("Usage: callcenter <command>");
     expect(await run(["frobnicate"])).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("There's no frobnicate command") });
-    expect(await run(["whoami", "--nope"])).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Usage: lobbystack whoami") });
+    expect(await run(["whoami", "--nope"])).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Usage: callcenter whoami") });
     expect(await run(["login", "--url", "https://app.example.com"])).toMatchObject({ code: exitCodes.invalid });
     expect(await run(["whoami"])).toMatchObject({ code: exitCodes.auth, err: expect.stringContaining("Log in first") });
-    expect((await run(["login", "--help"])).out).toContain("Usage: lobbystack login");
-    const failed = await run(["whoami", "--json"], { fetch: api(() => ({ status: 500, body: { error: { code: "internal_error", message: "Something went wrong on our side." } } })), env: { LOBBYSTACK_URL: "https://app.example.com", LOBBYSTACK_API_KEY: key } });
+    expect((await run(["login", "--help"])).out).toContain("Usage: callcenter login");
+    const failed = await run(["whoami", "--json"], { fetch: api(() => ({ status: 500, body: { error: { code: "internal_error", message: "Something went wrong on our side." } } })), env: { CALLCENTER_URL: "https://app.example.com", CALLCENTER_API_KEY: key } });
     expect(failed.code).toBe(exitCodes.failed);
     expect(JSON.parse(failed.err)).toEqual({ error: { message: "Something went wrong on our side.", exit_code: exitCodes.failed, status: 500, code: "internal_error", details: [] } });
   });

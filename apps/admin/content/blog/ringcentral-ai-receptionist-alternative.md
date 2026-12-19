@@ -4,7 +4,7 @@ seoTitle: "RingCentral AI Receptionist pricing in 2026: cost and review"
 description: "RingCentral AI Receptionist pricing as of October 9, 2026: $49 standalone or $39 with RingEX for 100 minutes, then $0.50 a minute. Compare costs by volume."
 pubDate: 2026-07-30T10:40:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/ringcentral-ai-receptionist-alternative-hero.webp"
@@ -13,9 +13,9 @@ locale: "en"
 canonicalSlug: "ringcentral-ai-receptionist-alternative"
 ---
 
-As of October 9, 2026, **RingCentral AI Receptionist pricing** starts at $49 a month standalone, or $39 a month as an add-on to a paid RingEX plan. Both include 100 minutes. Extra minutes cost $0.50, and RingCentral rounds each call up to the next 30 seconds. [LobbyStack Starter](/pricing/) costs $30 for 150 minutes, then $0.20 a minute.
+As of October 9, 2026, **RingCentral AI Receptionist pricing** starts at $49 a month standalone, or $39 a month as an add-on to a paid RingEX plan. Both include 100 minutes. Extra minutes cost $0.50, and RingCentral rounds each call up to the next 30 seconds. [Digital Construct Starter](/pricing/) costs $30 for 150 minutes, then $0.20 a minute.
 
-**Prices checked October 9, 2026**, in each vendor's own currency before tax. LobbyStack wrote this page, and we sell a competing AI receptionist. We read RingCentral's US and regional pricing pages, its AI Receptionist FAQ and its service terms that day, and the links are under Sources. If you've seen $59 quoted elsewhere, RingCentral's own pricing page showed $49 on October 9.
+**Prices checked October 9, 2026**, in each vendor's own currency before tax. Digital Construct wrote this page, and we sell a competing AI receptionist. We read RingCentral's US and regional pricing pages, its AI Receptionist FAQ and its service terms that day, and the links are under Sources. If you've seen $59 quoted elsewhere, RingCentral's own pricing page showed $49 on October 9.
 
 ## How much does RingCentral AI Receptionist cost?
 
@@ -50,11 +50,11 @@ RingCentral's add-on service terms add four billing rules:
 
 ## What will RingCentral AI Receptionist cost per month?
 
-At 300 billed minutes a month, standalone AIR costs $149 and LobbyStack Starter costs $60. The table below adds each plan's price to its pay-as-you-go overage, as of October 9, 2026.
+At 300 billed minutes a month, standalone AIR costs $149 and Digital Construct Starter costs $60. The table below adds each plan's price to its pay-as-you-go overage, as of October 9, 2026.
 
 ### Monthly totals from 100 to 500 minutes
 
-| Billed minutes a month | AIR standalone | AIR add-on + RingEX Core seat | LobbyStack Starter (ours) | LobbyStack Pro (ours) |
+| Billed minutes a month | AIR standalone | AIR add-on + RingEX Core seat | Digital Construct Starter (ours) | Digital Construct Pro (ours) |
 | --- | --- | --- | --- | --- |
 | 100 | $49 | $69 | $30 | $100 |
 | 120 (40 three-minute calls) | $59 | $79 | $30 | $100 |
@@ -68,15 +68,15 @@ How we got these totals: AIR standalone is $49 plus $0.50 for each minute over 1
 
 Take 60 calls in a month that each last 2 minutes 10 seconds. RingCentral bills each one as 2 minutes 30 seconds, so the month comes to 150 billed minutes. That's $74 on the standalone plan, or $64 for the AIR line on the add-on ($94 with the RingEX seat).
 
-LobbyStack counts seconds, so the same 60 calls use 130 minutes, inside Starter's 150. Your bill stays at $30.
+Digital Construct counts seconds, so the same 60 calls use 130 minutes, inside Starter's 150. Your bill stays at $30.
 
-LobbyStack doesn't count calls under 10 seconds, or calls the receptionist ends as spam, toward your minutes or overage. RingCentral's pricing page doesn't say how it counts spam, hang-ups or very short calls. If your line gets a lot of robocalls, ask before you buy.
+Digital Construct doesn't count calls under 10 seconds, or calls the receptionist ends as spam, toward your minutes or overage. RingCentral's pricing page doesn't say how it counts spam, hang-ups or very short calls. If your line gets a lot of robocalls, ask before you buy.
 
-## RingCentral AI Receptionist vs LobbyStack
+## RingCentral AI Receptionist vs Digital Construct
 
 Both products as of October 9, 2026:
 
-| | RingCentral AIR | LobbyStack (ours) |
+| | RingCentral AIR | Digital Construct (ours) |
 | --- | --- | --- |
 | Entry price | $49 a month standalone, or $39 plus a RingEX seat | $30 a month on Starter |
 | Included minutes | 100 | 150 on Starter, 500 on Pro ($100) |
@@ -94,13 +94,13 @@ Both products as of October 9, 2026:
 | Setup fee | None stated | None on any plan |
 | Source code and self-hosting | Not advertised | MIT-licensed; self-host with Docker Compose or Railway |
 
-LobbyStack Starter costs $19 less than standalone AIR and includes 50 more minutes. The RingEX add-on brings AIR's own line down to $39, still $9 more than Starter. A business without RingEX also pays $30 for the seat.
+Digital Construct Starter costs $19 less than standalone AIR and includes 50 more minutes. The RingEX add-on brings AIR's own line down to $39, still $9 more than Starter. A business without RingEX also pays $30 for the seat.
 
 AIR does more in five areas: CRM sync, Outlook booking, AI replies to texts, routing across several sites and a choice of eight voices. Its standalone plan also answers calls to the number you already have, so you don't need a RingCentral phone system to use it.
 
 ## Is RingCentral AI Receptionist good?
 
-Yes, for a business that already runs RingEX or needs CRM sync and routing across locations. For an owner watching cost per minute, AIR's $0.50 overage with 30-second rounding costs more than LobbyStack's $0.20 a minute counted by the second. We based this review on RingCentral's own pages and quote no user ratings.
+Yes, for a business that already runs RingEX or needs CRM sync and routing across locations. For an owner watching cost per minute, AIR's $0.50 overage with 30-second rounding costs more than Digital Construct's $0.20 a minute counted by the second. We based this review on RingCentral's own pages and quote no user ratings.
 
 ### Where AIR is strong
 
@@ -109,7 +109,7 @@ Yes, for a business that already runs RingEX or needs CRM sync and routing acros
 - Leads sync to Salesforce, HubSpot and Zoho, and bookings go into Google or Outlook calendars.
 - An AI SMS agent answers texts, though RingCentral notes additional charges may apply.
 - It routes callers by name, location and keyword across several sites, and hands live calls to your team with context.
-- RingCentral describes AIR as designed to support HIPAA compliance and lists SOC 2, though the pricing page doesn't mention a BAA. LobbyStack makes no HIPAA or SOC 2 claim.
+- RingCentral describes AIR as designed to support HIPAA compliance and lists SOC 2, though the pricing page doesn't mention a BAA. Digital Construct makes no HIPAA or SOC 2 claim.
 - Setup is self-serve: you train it from your website, FAQs or documents, and the paid product comes with a 14-day trial.
 
 ### Where AIR costs more or does less
@@ -134,7 +134,7 @@ RingCentral sells AIR in Canada as a standalone plan or an add-on. In the UK, Au
 
 Prices are in Canadian dollars (C$), British pounds (£) and Australian dollars (A$), from RingCentral's regional pricing pages.
 
-LobbyStack bills in US dollars on every plan: $30 a month for Starter and $100 for Pro. It offers local numbers in the US, Canada, Puerto Rico and New Zealand, and mobile numbers in the UK and Australia. On LobbyStack Cloud, booking confirmations, reminders and SMS alerts to your team go to numbers in the US, Canada and Puerto Rico. A UK or Australian business texts from its LobbyStack mobile, so its callers and team in that country get them too. New Zealand numbers don't take texts, so New Zealand callers get no confirmation or reminder texts.
+Digital Construct bills in US dollars on every plan: $30 a month for Starter and $100 for Pro. It offers local numbers in the US, Canada, Puerto Rico and New Zealand, and mobile numbers in the UK and Australia. On Digital Construct Cloud, booking confirmations, reminders and SMS alerts to your team go to numbers in the US, Canada and Puerto Rico. A UK or Australian business texts from its Digital Construct mobile, so its callers and team in that country get them too. New Zealand numbers don't take texts, so New Zealand callers get no confirmation or reminder texts.
 
 ## How does AIR compare with other phone-system AI receptionists?
 
@@ -142,14 +142,14 @@ Zoom, Nextiva, CloudTalk and Quo also sell an AI receptionist next to their phon
 
 - **[Zoom AI Receptionist](/blog/zoom-ai-receptionist-alternative/):** $29.99 a month, billed monthly, for 100 voice minutes, and it doesn't require Zoom Phone. That's $19.01 less than standalone AIR for the same minutes. Zoom doesn't publish a price for extra minutes.
 - **[Nextiva XBert](/blog/nextiva-xbert-alternative/):** $99 a month for 100 interactions, then $0.99 each. An interaction is a call over 30 seconds, or a text or chat thread of three or more messages, so one allowance covers calls, texts and chat. Nextiva's FAQ says you can buy XBert standalone or as an add-on.
-- **CloudTalk AI Receptionist:** $99 a month for 200 minutes, and CloudTalk says your first 50 minutes are free in your first month. CloudTalk doesn't publish an overage rate or state whether you also need a phone seat. It lists 70+ languages, as LobbyStack does, and human agents can answer on the same number.
+- **CloudTalk AI Receptionist:** $99 a month for 200 minutes, and CloudTalk says your first 50 minutes are free in your first month. CloudTalk doesn't publish an overage rate or state whether you also need a phone seat. It lists 70+ languages, as Digital Construct does, and human agents can answer on the same number.
 - **Quo Sona:** $25 a month for 4,000 credits, about 40 calls, then $0.75 a call, on top of a paid Quo plan (Starter is $19 per user, billed monthly). A long call uses the same credits as a short one, which favors Quo teams whose calls run long.
 
 For a wider table that adds AI-first vendors, see [what an AI receptionist costs across vendors](/blog/ai-receptionist-savings/). If you're also weighing a human service, see [what a human answering service costs](/blog/how-much-does-an-answering-service-cost/).
 
 ### Are AI receptionists worth it?
 
-It depends on how many calls you miss and what a booked job is worth to you, so [estimate what missed calls cost you](/missed-call-revenue-calculator/) and check [when an AI receptionist pays for itself](/blog/ai-receptionist-savings/#when-does-an-ai-receptionist-pay-for-itself). To test one on your own questions, LobbyStack's free plan gives you 30 voice minutes a month and a phone number for 14 days, and RingCentral offers a 14-day trial of AIR.
+It depends on how many calls you miss and what a booked job is worth to you, so [estimate what missed calls cost you](/missed-call-revenue-calculator/) and check [when an AI receptionist pays for itself](/blog/ai-receptionist-savings/#when-does-an-ai-receptionist-pay-for-itself). To test one on your own questions, Digital Construct's free plan gives you 30 voice minutes a month and a phone number for 14 days, and RingCentral offers a 14-day trial of AIR.
 
 ## What to ask RingCentral before you buy
 
@@ -162,7 +162,7 @@ Price the whole monthly bill: the AI plan, any phone seats and the overage you e
 5. Does the 14-day trial need a credit card, and what happens when it ends?
 6. Which "additional charges" could apply to your account?
 
-Then place the same three test calls on AIR and on LobbyStack: an after-hours caller who wants to book, a caller who switches to Spanish partway through, and a transfer nobody answers. Check what each product records and how many minutes each call adds to the bill.
+Then place the same three test calls on AIR and on Digital Construct: an after-hours caller who wants to book, a caller who switches to Spanish partway through, and a transfer nobody answers. Check what each product records and how many minutes each call adds to the bill.
 
 ## Choose RingCentral AIR when
 
@@ -172,9 +172,9 @@ Then place the same three test calls on AIR and on LobbyStack: an after-hours ca
 - You route callers by name or location across several sites.
 - You want a choice of voices, or RingCentral's HIPAA-supportive setup.
 
-## Choose LobbyStack when
+## Choose Digital Construct when
 
-LobbyStack fits if you want a lower cost per minute and a free way to test first:
+Digital Construct fits if you want a lower cost per minute and a free way to test first:
 
 - Free gives you 30 voice minutes a month and a phone number free for 14 days, with no card.
 - Starter costs $30 for 150 minutes, then $0.20 a minute, counted by the second. Calls under 10 seconds and calls the receptionist ends as spam don't count.
@@ -184,7 +184,7 @@ LobbyStack fits if you want a lower cost per minute and a free way to test first
 - There's no setup fee on any plan, and you can cancel from billing settings with no cancellation fees.
 - The code is MIT-licensed. You can self-host it with your own OpenAI and Twilio accounts and keep stored recordings and transcripts on servers you control. Twilio and OpenAI still process the live call audio.
 
-You can keep your current number by forwarding it to LobbyStack. [Create a free account](https://app.lobbystack.com/en/signup) to hear the receptionist in your browser, or [compare plans](/pricing/).
+You can keep your current number by forwarding it to Digital Construct. [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) to hear the receptionist in your browser, or [compare plans](/pricing/).
 
 ## Sources
 
@@ -202,9 +202,9 @@ All checked October 9, 2026:
 - [Nextiva XBert](https://www.nextiva.com/products/xbert)
 - [CloudTalk AI Receptionist](https://www.cloudtalk.io/ai-receptionist/)
 - [Quo Sona pricing](https://support.quo.com/core-concepts/ai-automations/sona/sona-pricing)
-- [LobbyStack pricing](/pricing/)
-- [LobbyStack GitHub repository](https://github.com/lobbystack/lobbystack)
+- [Digital Construct pricing](/pricing/)
+- [Digital Construct GitHub repository](https://github.com/melkam59/callcenter)
 
 ## Verdict
 
-For an owner who doesn't use RingCentral, LobbyStack costs less per minute and counts calls by the second, where RingCentral rounds each one up to the next 30 seconds. A RingEX customer who wants AIR's CRM sync, Outlook booking and administration in one place may find the $39 add-on worth paying for. To try LobbyStack with your own questions before you pay anything, [start on the free plan](/pricing/).
+For an owner who doesn't use RingCentral, Digital Construct costs less per minute and counts calls by the second, where RingCentral rounds each one up to the next 30 seconds. A RingEX customer who wants AIR's CRM sync, Outlook booking and administration in one place may find the $39 add-on worth paying for. To try Digital Construct with your own questions before you pay anything, [start on the free plan](/pricing/).

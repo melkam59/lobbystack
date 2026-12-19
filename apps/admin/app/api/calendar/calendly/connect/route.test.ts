@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ operator: vi.fn(), role: vi.fn(), verifyLink: vi.fn(), state: vi.fn(), store: vi.fn(), rate: vi.fn() }));
 
-vi.mock("@lobbystack/providers", () => ({ calendlyCodeChallenge: () => "challenge" }));
+vi.mock("@callcenter/providers", () => ({ calendlyCodeChallenge: () => "challenge" }));
 vi.mock("@/lib/api-helpers", () => ({
   asApiResponse: (error: unknown) => Response.json({ error: "Request failed." }, { status: (error as { status?: number }).status ?? 500 }),
 }));

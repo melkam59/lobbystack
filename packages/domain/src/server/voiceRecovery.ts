@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, isNull, lt, sql } from "drizzle-orm";
 
-import { calls, withBusinessTransaction, type Database } from "@lobbystack/db";
-import { DEFAULT_WEB_CALL_MAX_DURATION_MS } from "@lobbystack/shared";
+import { calls, withBusinessTransaction, type Database } from "@callcenter/db";
+import { DEFAULT_WEB_CALL_MAX_DURATION_MS } from "@callcenter/shared";
 
 import { completeCall } from "./voice";
 

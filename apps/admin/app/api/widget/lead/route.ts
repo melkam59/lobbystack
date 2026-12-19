@@ -1,9 +1,9 @@
 import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { phoneNumbers, withBusinessTransaction } from "@lobbystack/db";
-import { registerWidgetVisitor } from "@lobbystack/domain";
-import { isUuid, widgetLeadRequestSchema } from "@lobbystack/shared";
+import { phoneNumbers, withBusinessTransaction } from "@callcenter/db";
+import { registerWidgetVisitor } from "@callcenter/domain";
+import { isUuid, widgetLeadRequestSchema } from "@callcenter/shared";
 
 import { readJson } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";

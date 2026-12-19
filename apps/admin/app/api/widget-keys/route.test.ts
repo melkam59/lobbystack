@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ insert: vi.fn(), values: vi.fn(), select: vi.f
 
 const domain = vi.hoisted(() => ({ requireActiveAgentInTransaction: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), ...domain }));
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), ...domain }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET, PATCH, POST } from "./route";

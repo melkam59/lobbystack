@@ -1,5 +1,5 @@
-import { brandLogo } from "@lobbystack/domain";
-import { isUuid, type Brand, type BrandImage } from "@lobbystack/shared";
+import { brandLogo } from "@callcenter/domain";
+import { isUuid, type Brand, type BrandImage } from "@callcenter/shared";
 
 import { asApiResponse, getAppDatabase } from "@/lib/api-helpers";
 import { loadRequestBrand } from "@/lib/branding";

@@ -4,7 +4,7 @@ seoTitle: "Secrétariat téléphonique bilingue : prix 2026 et horaires"
 description: "Secrétariat téléphonique bilingue : comparez services humains et IA en novembre 2026 sur les heures en espagnol, les frais de ligne, les langues et le prix à 40 appels."
 pubDate: 2026-11-26T09:00:00-05:00
 updatedDate: 2026-11-26T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/bilingual-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "bilingual-answering-service"
 
 Un **secrétariat téléphonique bilingue** répond aux appels de votre entreprise en anglais et dans une deuxième langue, presque toujours l'espagnol aux États-Unis. En novembre 2026, des services humains comme PATLive, Specialty Answering Service et Ruby coûtent de 188 $ à 485 $ pour 40 appels par mois, et plusieurs limitent l'espagnol aux heures de jour. Les réceptionnistes IA répondent en espagnol à toute heure et coûtent de 30 $ à 149 $ pour les mêmes appels.
 
-LobbyStack publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, avec ses limites détaillées. Il n'a pas d'agents humains : un appelant hispanophone qui demande une personne arrive donc chez votre propre équipe.
+Digital Construct publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, avec ses limites détaillées. Il n'a pas d'agents humains : un appelant hispanophone qui demande une personne arrive donc chez votre propre équipe.
 
 **Prix vérifiés le 26 novembre 2026.** Ce jour-là, nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes, ainsi que sa page bilingue ou linguistique. Ces services visent surtout les entreprises américaines qui reçoivent des appels en espagnol. Au Québec, la deuxième langue est plutôt le français : voyez la section consacrée plus bas. Pour l'ensemble du marché, consultez [combien coûte un service de réponse téléphonique](/fr/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Choisissez selon deux questions. À quelle heure vos clients hispanophones appel
 - **Posh, le meilleur pour l'espagnol en semaine :** réceptionnistes bilingues du lundi au vendredi, de 8 h à 18 h, heure de l'Est, dès 130 $ par mois pour 50 minutes.
 - **Smith.ai (réceptionnistes), le meilleur pour les appels d'accueil détaillés :** agents humains 24 h sur 24 en anglais ou en espagnol, facturés à l'appel, plus 1,00 $ par appel pour une ligne en espagnol.
 - **Upfirst, la meilleure IA à petit prix pour de nombreuses langues :** plus de 35 langues et des transcriptions traduites dans la vôtre, dès 24,95 $ par mois pour 30 appels.
-- **LobbyStack (le nôtre), le meilleur pour les appelants qui parlent d'autres langues que l'espagnol :** plus de 70 langues, la prise de rendez-vous et les transferts pour 30 $ par mois et 150 minutes.
+- **Digital Construct (le nôtre), le meilleur pour les appelants qui parlent d'autres langues que l'espagnol :** plus de 70 langues, la prise de rendez-vous et les transferts pour 30 $ par mois et 150 minutes.
 
 ## Comment se comparent les secrétariats téléphoniques bilingues ?
 
@@ -48,7 +48,7 @@ Le tableau couvre cinq services humains et cinq services IA. Ils facturent à la
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA | Anglais, espagnol | 24 h sur 24 | Aucun | 45 $ | 212,50 $ |
 | [Rosie](https://heyrosie.com/pricing) | IA | Anglais, espagnol | 24 h sur 24 | Aucun | 49 $, ou 149 $ pour réserver | 149 $ |
 | [My AI Front Desk](https://www.myaifrontdesk.com/pricing) | IA | Plus de 20 | 24 h sur 24 | Aucun | 99 $ | Jusqu'à 124 $ |
-| [LobbyStack](/fr/pricing/) (le nôtre) | IA | Plus de 70 | 24 h sur 24 | Aucun | 30 $ | 60 $ |
+| [Digital Construct](/fr/pricing/) (le nôtre) | IA | Plus de 70 | 24 h sur 24 | Aucun | 30 $ | 60 $ |
 
 La section sur les coûts plus bas montre le forfait et le calcul derrière chaque case. Abby Connect ne figure pas au tableau, car sa page tarifaire n'indique pas de tarif de dépassement.
 
@@ -100,9 +100,9 @@ Rosie coûte 49 $ par mois pour 250 minutes, 149 $ pour 1 000 et 299 $ pour 2 00
 
 My AI Front Desk coûte 99 $ par mois, ou 79 $ en facturation annuelle, pour 200 minutes vocales, le clavardage sur le site, les textos dans les deux sens et un CRM intégré ([page tarifaire](https://www.myaifrontdesk.com/pricing)). La page indique plus de 20 langues et un essai de 7 jours. Au-delà de 200 minutes, une minute vocale coûte 25 crédits, soit 0,25 $. Le forfait comprend aussi une réserve mensuelle de crédits qui peut réduire ce montant, d'où le « jusqu'à 124 $ » à 100 appels.
 
-### LobbyStack (le nôtre) : le meilleur pour les appelants qui parlent d'autres langues que l'espagnol
+### Digital Construct (le nôtre) : le meilleur pour les appelants qui parlent d'autres langues que l'espagnol
 
-Le forfait Starter de LobbyStack coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils coûtent 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. LobbyStack compte l'usage à la seconde et ne facture ni les appels indésirables ni les appels de moins de 10 secondes.
+Le forfait Starter de Digital Construct coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils coûtent 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. Digital Construct compte l'usage à la seconde et ne facture ni les appels indésirables ni les appels de moins de 10 secondes.
 
 Chaque appel commence dans la langue par défaut de votre entreprise, qui peut être le français, l'anglais ou l'espagnol, et le réceptionniste change de langue quand un appelant en parle une autre, parmi plus de 70 langues avec OpenAI GPT-Live. Un réglage distinct, la langue de l'équipe, fixe la langue des messages, notes et demandes qu'il rédige pour vous : un appel en vietnamien ou en espagnol vous arrive donc en français. Il réserve dans Google Calendar, Cal.com ou Calendly, envoie des confirmations par texto aux numéros des États-Unis, du Canada et de Porto Rico quand l'appelant accepte, et transfère les appels urgents à votre équipe.
 
@@ -125,13 +125,13 @@ Chaque ligne donne l'option la moins chère pour 40 appels (120 minutes), puis p
 - **Smith.ai AI Receptionist :** 25 appels gratuits + 15 x 3,00 $ = 45 $ ; 150 $ + 25 x 2,50 $ = 212,50 $
 - **Rosie :** 49 $ pour les messages et les liens de réservation, ou 149 $ pour réserver et transférer ; 149 $, car 300 minutes dépassent les 250 du forfait à 49 $
 - **My AI Front Desk :** 99 $ ; 99 $ + 100 x 0,25 $ = 124 $ avant sa réserve mensuelle de crédits
-- **LobbyStack (le nôtre) :** 30 $ ; 30 $ + 150 x 0,20 $ = 60 $
+- **Digital Construct (le nôtre) :** 30 $ ; 30 $ + 150 x 0,20 $ = 60 $
 
 ### Les frais qui changent la facture
 
 Smith.ai facture 1,50 $ par appel pour la prise de rendez-vous et 1,00 $ par appel pour la ligne en espagnol : un appel en espagnol avec rendez-vous coûte donc 2,50 $ de plus que l'appel lui-même. SAS facture 0,10 $ la minute pour vous transférer un appelant. Upfirst facture 9,95 $ par mois pour chaque agent supplémentaire. Ruby et Posh facturent à la minute : un long appel en espagnol où il faut répéter ou épeler coûte plus cher chez eux que chez Smith.ai.
 
-LobbyStack n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro, le propriétaire peut fixer un plafond mensuel de dépassement, et LobbyStack n'en fixe aucun par défaut. Une fois le plafond atteint, les nouveaux appels reçoivent une tonalité d'occupation.
+Digital Construct n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro, le propriétaire peut fixer un plafond mensuel de dépassement, et Digital Construct n'en fixe aucun par défaut. Une fois le plafond atteint, les nouveaux appels reçoivent une tonalité d'occupation.
 
 ## Que devient un appel en espagnol en dehors des heures en espagnol ?
 
@@ -150,10 +150,10 @@ Une personne gère mieux les appels difficiles : un appelant avec un fort accent
 | Ce dont l'appel a besoin | Service humain | Réceptionniste IA |
 |---|---|---|
 | L'espagnol à 2 h du matin | Ruby, Smith.ai, peut-être SAS | Tous |
-| Une autre langue que l'espagnol | Aucun des cinq services humains de ce comparatif | Upfirst (plus de 35), My AI Front Desk (plus de 20), LobbyStack (plus de 70) |
+| Une autre langue que l'espagnol | Aucun des cinq services humains de ce comparatif | Upfirst (plus de 35), My AI Front Desk (plus de 20), Digital Construct (plus de 70) |
 | Une personne qui fait preuve de jugement | Oui | Transfert à votre équipe |
-| La prise de rendez-vous en espagnol | Oui ; Smith.ai facture 1,50 $ par appel | Rosie dès 149 $, Upfirst, Smith.ai AI, LobbyStack |
-| Un message rédigé dans votre langue | Ruby transmet les messages en anglais | Upfirst traduit la transcription ; LobbyStack écrit dans la langue de votre équipe |
+| La prise de rendez-vous en espagnol | Oui ; Smith.ai facture 1,50 $ par appel | Rosie dès 149 $, Upfirst, Smith.ai AI, Digital Construct |
+| Un message rédigé dans votre langue | Ruby transmet les messages en anglais | Upfirst traduit la transcription ; Digital Construct écrit dans la langue de votre équipe |
 | Un coût prévisible à 100 appels | De 384 $ à 1 160 $ | De 60 $ à 212,50 $ |
 
 Si votre entreprise est au Québec ou ailleurs au Canada, votre deuxième langue est sans doute le français, pas l'espagnol. Les cinq services humains de ce comparatif ne nomment que l'anglais et l'espagnol sur les pages que nous avons consultées, et le centre d'aide de Ruby indique qu'il [n'offre pas d'autres langues](https://rubyhelpcenter.helpjuice.com/do-you-offer-receptionist-service-in-languages-other-than-english-or-spanish). Notre guide des [services de réponse téléphonique au Québec](/fr/blog/phone-answering-service-quebec/) présente des services qui répondent en français et en anglais.
@@ -174,7 +174,7 @@ Appelez comme un nouveau client qui demande un devis, comme un client existant q
 
 ### 4. Gardez votre numéro d'entreprise
 
-Demandez à chaque finaliste s'il répond par renvoi d'appel depuis votre numéro actuel. LobbyStack le fait : vos clients continuent de composer le numéro inscrit sur votre camion, votre site et votre fiche Google.
+Demandez à chaque finaliste s'il répond par renvoi d'appel depuis votre numéro actuel. Digital Construct le fait : vos clients continuent de composer le numéro inscrit sur votre camion, votre site et votre fiche Google.
 
 ## Questions sur les secrétariats téléphoniques bilingues
 
@@ -192,15 +192,15 @@ Ruby et les réceptionnistes humains de Smith.ai disent répondre en espagnol 24
 
 ### Un secrétariat téléphonique peut-il répondre dans d'autres langues que l'espagnol ?
 
-Les cinq services humains de ce comparatif ne nomment que l'anglais et l'espagnol sur les pages consultées. Les réceptionnistes IA vont plus loin : My AI Front Desk annonce plus de 20 langues, Upfirst plus de 35 et LobbyStack plus de 70.
+Les cinq services humains de ce comparatif ne nomment que l'anglais et l'espagnol sur les pages consultées. Les réceptionnistes IA vont plus loin : My AI Front Desk annonce plus de 20 langues, Upfirst plus de 35 et Digital Construct plus de 70.
 
 ### Un réceptionniste IA peut-il changer de langue en cours d'appel ?
 
-Oui. Upfirst indique que son réceptionniste change de langue automatiquement, et Smith.ai que son IA détecte l'anglais ou l'espagnol et poursuit dans cette langue. LobbyStack change de langue quand l'appelant le demande ou parle clairement une autre langue. Testez-le en commençant un appel en anglais puis en passant à l'espagnol.
+Oui. Upfirst indique que son réceptionniste change de langue automatiquement, et Smith.ai que son IA détecte l'anglais ou l'espagnol et poursuit dans cette langue. Digital Construct change de langue quand l'appelant le demande ou parle clairement une autre langue. Testez-le en commençant un appel en anglais puis en passant à l'espagnol.
 
 ## Comment nous avons vérifié ces services
 
-Nous avons relevé chaque prix et chaque affirmation le 26 novembre 2026, sur le site du fournisseur. Nous comparons des modes de facturation différents seulement avec le volume d'appels ci-dessus, et nous écartons les fournisseurs dont nous n'avons pas trouvé le tarif de dépassement. Une langue ou des heures dans le tableau signifient que le site du fournisseur l'affirme ; nous n'avons pas testé l'espagnol de chaque service. Les chiffres de LobbyStack viennent de sa [page tarifaire](/fr/pricing/). Notre prochaine vérification des prix aura lieu en février 2027.
+Nous avons relevé chaque prix et chaque affirmation le 26 novembre 2026, sur le site du fournisseur. Nous comparons des modes de facturation différents seulement avec le volume d'appels ci-dessus, et nous écartons les fournisseurs dont nous n'avons pas trouvé le tarif de dépassement. Une langue ou des heures dans le tableau signifient que le site du fournisseur l'affirme ; nous n'avons pas testé l'espagnol de chaque service. Les chiffres de Digital Construct viennent de sa [page tarifaire](/fr/pricing/). Notre prochaine vérification des prix aura lieu en février 2027.
 
 Sources :
 
@@ -218,7 +218,7 @@ Sources :
 
 - **Une personne sur chaque appel en espagnol, jour et nuit :** Ruby, ou Smith.ai si vos appels sont de longs appels d'accueil.
 - **Une personne sur les appels en espagnol le jour, avec un petit budget :** PATLive ou Specialty Answering Service.
-- **L'espagnol à toute heure pour la facture la plus basse :** Upfirst ou LobbyStack.
-- **Des appelants qui parlent vietnamien, portugais, polonais ou une autre langue que l'espagnol, avec des rendez-vous dans Google Calendar, Cal.com ou Calendly pour 30 $ à 100 $ par mois :** LobbyStack.
+- **L'espagnol à toute heure pour la facture la plus basse :** Upfirst ou Digital Construct.
+- **Des appelants qui parlent vietnamien, portugais, polonais ou une autre langue que l'espagnol, avec des rendez-vous dans Google Calendar, Cal.com ou Calendly pour 30 $ à 100 $ par mois :** Digital Construct.
 
-Vous voulez entendre LobbyStack passer à l'espagnol avant de payer ? [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Comparez ensuite les forfaits sur la [page tarifaire de LobbyStack](/fr/pricing/), ou voyez l'ensemble du marché dans [les meilleurs services de réponse téléphonique pour petites entreprises](/fr/blog/best-answering-service-for-small-business/).
+Vous voulez entendre Digital Construct passer à l'espagnol avant de payer ? [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Comparez ensuite les forfaits sur la [page tarifaire de Digital Construct](/fr/pricing/), ou voyez l'ensemble du marché dans [les meilleurs services de réponse téléphonique pour petites entreprises](/fr/blog/best-answering-service-for-small-business/).

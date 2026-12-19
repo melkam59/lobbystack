@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { appointmentChangeVerificationModes, errorCode, isTransferCountry, normalizeBookingMode, type AppointmentChangePolicy, type AppointmentChangeVerificationMode, type BookingMode } from "@lobbystack/shared";
+import { appointmentChangeVerificationModes, errorCode, isTransferCountry, normalizeBookingMode, type AppointmentChangePolicy, type AppointmentChangeVerificationMode, type BookingMode } from "@callcenter/shared";
 import type { Country } from "react-phone-number-input/input";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";

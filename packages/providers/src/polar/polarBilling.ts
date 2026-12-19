@@ -1,4 +1,4 @@
-import { assertCertificationBillingSandbox, assertCertificationRecipient, type PolarSubscriptionPage, type PolarSubscriptionSnapshot } from "@lobbystack/shared";
+import { assertCertificationBillingSandbox, assertCertificationRecipient, type PolarSubscriptionPage, type PolarSubscriptionSnapshot } from "@callcenter/shared";
 
 export type PolarBillingConfig = {
   accessToken: string;
@@ -152,7 +152,7 @@ export class PolarBillingProvider {
 }
 
 // The reconciliation report and the billing sync read subscriptions in this shape.
-export type { PolarSubscriptionPage, PolarSubscriptionSnapshot } from "@lobbystack/shared";
+export type { PolarSubscriptionPage, PolarSubscriptionSnapshot } from "@callcenter/shared";
 
 function stringOrNull(value: unknown): string | null {
   return typeof value === "string" && value.length > 0 ? value : null;

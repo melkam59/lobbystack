@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { brandForHostReference, forgetCachedBrands, hostBrandFromEnvironment } from "@lobbystack/domain";
-import { HOST_EMAIL_BRAND, emailBrandReferenceFor, parseDeploymentMode, readBrandingEnvironment, type Brand, type EmailBrandReference } from "@lobbystack/shared";
+import { brandForHostReference, forgetCachedBrands, hostBrandFromEnvironment } from "@callcenter/domain";
+import { HOST_EMAIL_BRAND, emailBrandReferenceFor, parseDeploymentMode, readBrandingEnvironment, type Brand, type EmailBrandReference } from "@callcenter/shared";
 
 import { listenForBrandChangesOnce, redisBrandChanges } from "./brand-changes";
 import type { BrandingSnapshot } from "./branding-snapshot";
@@ -22,7 +22,7 @@ let lastFailureReportAt = 0;
 async function brandFor(resolved: ResolvedBrand): Promise<Brand | null> {
   listenForBrandChangesOnce();
   try {
-    return await brandForHostReference({ db: getDatabase("lobbystack_app").db }, resolved);
+    return await brandForHostReference({ db: getDatabase("callcenter_app").db }, resolved);
   } catch (error) {
     const now = Date.now();
     if (now - lastFailureReportAt >= FAILURE_REPORT_INTERVAL_MS) {
@@ -37,7 +37,7 @@ async function brandFor(resolved: ResolvedBrand): Promise<Brand | null> {
 /** A partner's brand by its id, for a page built for that partner rather than for a request, or null when the partner doesn't exist. */
 export async function loadPartnerBrand(partnerId: string): Promise<Brand | null> {
   listenForBrandChangesOnce();
-  return await brandForHostReference({ db: getDatabase("lobbystack_app").db }, { kind: "partner", partnerId });
+  return await brandForHostReference({ db: getDatabase("callcenter_app").db }, { kind: "partner", partnerId });
 }
 
 /**

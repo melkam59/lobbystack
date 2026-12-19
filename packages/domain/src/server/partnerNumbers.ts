@@ -1,6 +1,6 @@
 import { and, eq, ne, sql } from "drizzle-orm";
 
-import { businesses, partnerNumberCharges, partnerTierBilling, prospectDemos, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, partnerNumberCharges, partnerTierBilling, prospectDemos, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 import { loadEntitlement } from "./entitlement";

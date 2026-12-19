@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { StripeConnectAdapter } from "@lobbystack/providers/stripe/stripeConnect";
+import { StripeConnectAdapter } from "@callcenter/providers/stripe/stripeConnect";
 
 import { createWorkerDomainContext } from "./domainContext";
 

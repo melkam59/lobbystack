@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import { BROWSER_TIMEZONE_HEADER, currentBrowserTimezone } from "@/lib/browser-timezone";
 import { requestJson } from "@/lib/request-json";
-import { intlLocale } from "@lobbystack/shared";
+import { intlLocale } from "@callcenter/shared";
 import { NumberRegistrationFormSkeleton } from "./loading-skeletons";
 import { useStartExtraNumbersCheckout } from "./extra-numbers-checkout";
 import { Button, buttonVariants } from "./ui/button";

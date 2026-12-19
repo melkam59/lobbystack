@@ -2,7 +2,7 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { embedMany, wrapEmbeddingModel, type EmbeddingModel } from "ai";
 import { createHash } from "node:crypto";
 
-import { trimTrailingSlashes, type AiUsage } from "@lobbystack/shared";
+import { trimTrailingSlashes, type AiUsage } from "@callcenter/shared";
 
 export const DEFAULT_EMBEDDING_AI_BASE_URL = "https://api.openai.com/v1";
 const OPENAI_LARGE_EMBEDDING_MODEL = "text-embedding-3-large";
@@ -106,7 +106,7 @@ export class OpenAiCompatibleEmbeddingProvider {
         isEnabled: true,
         recordInputs: false,
         recordOutputs: false,
-        functionId: "lobbystack.embeddingAi.embed",
+        functionId: "callcenter.embeddingAi.embed",
       },
     });
     const { tokens } = result.usage;

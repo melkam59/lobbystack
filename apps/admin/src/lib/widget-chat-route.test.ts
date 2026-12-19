@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { demoSnapshot, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, type BusinessContextSnapshot } from "@callcenter/shared";
 
 const mocks = vi.hoisted(() => ({
   readJson: vi.fn(),
@@ -27,7 +27,7 @@ const mocks = vi.hoisted(() => ({
   createConversationAgent: vi.fn(),
 }));
 
-vi.mock("@lobbystack/domain", () => ({
+vi.mock("@callcenter/domain", () => ({
   announceLateWidgetReply: mocks.announceLateWidgetReply,
   appendMessage: mocks.appendMessage,
   getOrCreateWidgetConversation: mocks.getOrCreateWidgetConversation,
@@ -47,13 +47,13 @@ vi.mock("@lobbystack/domain", () => ({
   queueOperatorAlert: mocks.queueOperatorAlert,
 }));
 
-vi.mock("@lobbystack/agent-core/model", async (original) => ({
-  ...await original<typeof import("@lobbystack/agent-core/model")>(),
+vi.mock("@callcenter/agent-core/model", async (original) => ({
+  ...await original<typeof import("@callcenter/agent-core/model")>(),
   createAgentModel: mocks.createAgentModel,
   describeAgentUsage: (raw: { inputTokens?: number; outputTokens?: number } | undefined, latencyMs: number) => ({ provider: "test", model: "test", latencyMs, ...raw }),
 }));
 
-vi.mock("@lobbystack/agent-core/agent", () => ({
+vi.mock("@callcenter/agent-core/agent", () => ({
   createConversationAgent: mocks.createConversationAgent,
 }));
 
@@ -489,7 +489,7 @@ describe("POST /api/widget/chat", () => {
 
   // The real agent and the model output it hides: only the model is a fake.
   it("shows and saves a reply the output cap cut only up to its last complete sentence", async () => {
-    const { createConversationAgent } = await vi.importActual<typeof import("@lobbystack/agent-core/agent")>("@lobbystack/agent-core/agent");
+    const { createConversationAgent } = await vi.importActual<typeof import("@callcenter/agent-core/agent")>("@callcenter/agent-core/agent");
     const { convertArrayToReadableStream, MockLanguageModelV4 } = await import("ai/test");
     mocks.createConversationAgent.mockImplementation(createConversationAgent);
     mocks.createAgentModel.mockReturnValue(new MockLanguageModelV4({

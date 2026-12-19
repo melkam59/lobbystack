@@ -11,6 +11,6 @@ category: "Proizvod"
 
 Neodgovorena pitanja sa stranice **Znanje** sada su i u API-ju. `GET /v1/knowledge/questions` ih navodi, prvo ona koja se najčešće postavljaju. Odgovor na pitanje čuva se kao deljeno često pitanje koje od tada koriste svi agenti, a ostala možete odbaciti.
 
-Još tri krajnje tačke zaokružuju celinu. `POST /v1/messages/{message_id}/done` označava poruku kao završenu, uz novu dozvolu `messages:write`. `GET /v1/calls/{call_id}/recording` vraća link do snimka koji radi 5 minuta. `GET /v1/knowledge/sources/{source_id}` sada sadrži tekst koji je LobbyStack pročitao, a svaka stranica navodi svoj sajt u polju `parent_id`.
+Još tri krajnje tačke zaokružuju celinu. `POST /v1/messages/{message_id}/done` označava poruku kao završenu, uz novu dozvolu `messages:write`. `GET /v1/calls/{call_id}/recording` vraća link do snimka koji radi 5 minuta. `GET /v1/knowledge/sources/{source_id}` sada sadrži tekst koji je Digital Construct pročitao, a svaka stranica navodi svoj sajt u polju `parent_id`.
 
-MCP server sada pravi svoje alate iz API-ja, pa asistent može da menja pravila, usluge i podešavanja agenta, upravlja sajtovima i znanjem i koristi sve navedeno. Veze mogu da dobiju dozvole `knowledge:read` i `messages:write`. Svaka nova krajnja tačka ima i svoju `lobbystack` komandu, na primer `lobbystack knowledge search`.
+MCP server sada pravi svoje alate iz API-ja, pa asistent može da menja pravila, usluge i podešavanja agenta, upravlja sajtovima i znanjem i koristi sve navedeno. Veze mogu da dobiju dozvole `knowledge:read` i `messages:write`. Svaka nova krajnja tačka ima i svoju `callcenter` komandu, na primer `callcenter knowledge search`.

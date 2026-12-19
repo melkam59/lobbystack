@@ -11,7 +11,7 @@ node_modules
 .env
 .env.*
 !.env.example
-.lobbystack/
+.callcenter/
 .tmp/
 **/.tmp-*/
 .replacement-backups/
@@ -66,3 +66,4 @@ apps/admin/public/marketing-sitemaps
 # Python caches
 __pycache__/
 *.pyc
+/brand/out/

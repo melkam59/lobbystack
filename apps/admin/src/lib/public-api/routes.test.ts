@@ -1,7 +1,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { apiOperations, PLATFORM_USER_INVITATIONS_PER_DAY } from "@lobbystack/shared";
+import { apiOperations, PLATFORM_USER_INVITATIONS_PER_DAY } from "@callcenter/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const storageProvider = vi.hoisted(() => ({ name: "storage" }));
@@ -120,7 +120,7 @@ const invites = vi.hoisted(() => ({ limit: vi.fn(async (): Promise<{ allowed: tr
 vi.mock("../fixed-window-limit", () => ({ enforceFixedWindow: invites.limit, fixedWindowLimit: (...args: unknown[]) => args }));
 const mail = vi.hoisted(() => ({ allowed: vi.fn(async (_input: unknown) => undefined), RateLimit: class EmailVerificationRateLimitError extends Error {} }));
 vi.mock("../email-verification-policy", () => ({ assertEmailVerificationSendAllowed: mail.allowed, EmailVerificationRateLimitError: mail.RateLimit }));
-vi.mock("@lobbystack/domain", async () => ({
+vi.mock("@callcenter/domain", async () => ({
   ...(await import("../../../../../packages/domain/src/server/publicApi/errors")),
   ...(await import("../../../../../packages/domain/src/server/publicApi/idempotency")),
   ...(await import("../../../../../packages/domain/src/server/publicApi/platformKeys")),
@@ -129,7 +129,7 @@ vi.mock("@lobbystack/domain", async () => ({
   ...domain,
 }));
 
-import { generatePlatformKey, newPlatformKeySecret } from "@lobbystack/domain";
+import { generatePlatformKey, newPlatformKeySecret } from "@callcenter/domain";
 
 import { verifyCalendarConnectLinkToken } from "../google-calendar-oauth";
 import { v1 } from "./routes";
@@ -544,7 +544,7 @@ describe("services", () => {
 describe("billing", () => {
   const billing = { plan: "free_cloud", managed: false, subscription_state: null, billing_interval: null, current_period_end: null, spending_cap_cents: null, overage_spend_cents: 0, spending_cap_reached: false };
   const checkoutId = "3f0f6f2e-7c1a-4b8e-9a5d-2c3b4a5d6e7f";
-  const platformKey = () => generatePlatformKey({ name: "Operator", group: "lobbystack", ownerEmail: "ops@example.com", access: "all" });
+  const platformKey = () => generatePlatformKey({ name: "Operator", group: "callcenter", ownerEmail: "ops@example.com", access: "all" });
 
   it("reads the plan and sets the spending cap", async () => {
     domain.getBillingForApi.mockResolvedValue(billing);
@@ -586,7 +586,7 @@ describe("billing", () => {
     const operator = platformKey();
     vi.stubEnv("PLATFORM_API_KEYS", JSON.stringify([groupKey.entry, operator.entry]));
     try {
-      const asKey = (key: string, init: RequestInit = {}) => new Request("https://app.example.com/api/v1/billing/managed-plan", { ...init, headers: { authorization: `Bearer ${key}`, "LobbyStack-Business": "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f" } });
+      const asKey = (key: string, init: RequestInit = {}) => new Request("https://app.example.com/api/v1/billing/managed-plan", { ...init, headers: { authorization: `Bearer ${key}`, "CallCenter-Business": "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f" } });
       expect((await v1.setManagedPlan(asKey(groupKey.key, { method: "POST", body: JSON.stringify({ plan: "enterprise" }) }))).status).toBe(403);
       domain.setManagedPlanForApi.mockResolvedValue({ ...billing, plan: "enterprise", managed: true });
       const set = await v1.setManagedPlan(asKey(operator.key, { method: "POST", body: JSON.stringify({ plan: "enterprise" }) }));
@@ -750,7 +750,7 @@ describe("onboarding", () => {
     const groupKey = generatePlatformKey({ name: "Acme", group: "acme", ownerEmail: "ops@acme.example", access: "group" });
     vi.stubEnv("PLATFORM_API_KEYS", JSON.stringify([groupKey.entry]));
     try {
-      const response = await v1.completeOnboarding(new Request("https://app.example.com/api/v1/onboarding/complete", { method: "POST", headers: { authorization: `Bearer ${groupKey.key}`, "LobbyStack-Business": "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f" }, body: JSON.stringify({ referral_code: "acme" }) }));
+      const response = await v1.completeOnboarding(new Request("https://app.example.com/api/v1/onboarding/complete", { method: "POST", headers: { authorization: `Bearer ${groupKey.key}`, "CallCenter-Business": "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f" }, body: JSON.stringify({ referral_code: "acme" }) }));
       expect(response.status).toBe(400);
       expect(await response.json()).toMatchObject({ error: { code: "invalid_request", details: [{ path: "referral_code" }] } });
     } finally {
@@ -880,7 +880,7 @@ describe("calendars", () => {
   const businessId = "5d0bd9a4-7e1c-4a51-9a50-8e1b2c3d4e5f";
   const connectionId = "8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f";
   const connection = { id: connectionId, provider: "google", account_id: "1234", calendar_id: null, staff_id: null, status: "connected", sync_error: null, last_synced_at: null, created_at: "2026-10-11T12:00:00.000Z", updated_at: "2026-10-11T12:00:00.000Z" };
-  const google = { GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.lobbystack.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key" };
+  const google = { GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.callcenter.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key" };
   const setGoogle = (configured: boolean) => { for (const [name, value] of Object.entries(google)) vi.stubEnv(name, configured ? value : ""); };
   const params = (id = connectionId) => ({ params: Promise.resolve({ connection_id: id }) });
   const connect = () => v1.createCalendarConnectLink(call("/calendars/google/connect", { method: "POST" }));
@@ -897,7 +897,7 @@ describe("calendars", () => {
     vi.stubEnv("BETTER_AUTH_SECRET", "");
     expect(await (await connect()).json()).toMatchObject({ error: { code: "forbidden" } });
     expect(domain.createCalendarConnectLinkForApi).not.toHaveBeenCalled();
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example/dashboard");
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example/dashboard");
     vi.stubEnv("BETTER_AUTH_SECRET", "link-test-secret");
     domain.createCalendarConnectLinkForApi.mockImplementation(async (_context: unknown, _caller: unknown, options: { link: (input: { businessId: string }) => { url: string; expiresAt: Date } }) => {
       const { url, expiresAt } = options.link({ businessId });
@@ -906,7 +906,7 @@ describe("calendars", () => {
     const response = await connect();
     expect(response.status).toBe(201);
     const url = new URL(((await response.json()) as { data: { url: string } }).data.url);
-    expect(`${url.origin}${url.pathname}`).toBe("https://app.lobbystack.example/api/calendar/google/connect");
+    expect(`${url.origin}${url.pathname}`).toBe("https://app.callcenter.example/api/calendar/google/connect");
     expect(url.searchParams.get("businessId")).toBe(businessId);
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!)).toMatchObject({ businessId });
   });
@@ -917,11 +917,11 @@ describe("calendars", () => {
     expect(await (await connectCalcom()).json()).toMatchObject({ error: { code: "forbidden", message: "Cal.com isn't available on this deployment." } });
     vi.stubEnv("CALCOM_CLIENT_ID", "client");
     vi.stubEnv("CALCOM_CLIENT_SECRET", "secret");
-    vi.stubEnv("CALCOM_REDIRECT_URI", "https://app.lobbystack.example/api/calendar/calcom/callback");
+    vi.stubEnv("CALCOM_REDIRECT_URI", "https://app.callcenter.example/api/calendar/calcom/callback");
     // Without the stand-in domain, Cal.com stays off.
     expect((await connectCalcom()).status).toBe(403);
-    vi.stubEnv("CALCOM_PLACEHOLDER_EMAIL_DOMAIN", "bookings.lobbystack.example");
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
+    vi.stubEnv("CALCOM_PLACEHOLDER_EMAIL_DOMAIN", "bookings.callcenter.example");
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example");
     vi.stubEnv("BETTER_AUTH_SECRET", "link-test-secret");
     domain.createCalendarConnectLinkForApi.mockImplementation(async (_context: unknown, _caller: unknown, options: { link: (input: { businessId: string }) => { url: string; expiresAt: Date } }) => {
       const { url, expiresAt } = options.link({ businessId });
@@ -931,7 +931,7 @@ describe("calendars", () => {
     expect(response.status).toBe(201);
     expect(domain.createCalendarConnectLinkForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), expect.objectContaining({ provider: "calcom" }));
     const url = new URL(((await response.json()) as { data: { url: string } }).data.url);
-    expect(`${url.origin}${url.pathname}`).toBe("https://app.lobbystack.example/api/calendar/calcom/connect");
+    expect(`${url.origin}${url.pathname}`).toBe("https://app.callcenter.example/api/calendar/calcom/connect");
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!, "calcom")).toMatchObject({ businessId });
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!)).toBeNull();
   });
@@ -942,12 +942,12 @@ describe("calendars", () => {
     expect(await (await connectCalendly()).json()).toMatchObject({ error: { code: "forbidden", message: "Calendly isn't available on this deployment." } });
     vi.stubEnv("CALENDLY_CLIENT_ID", "client");
     vi.stubEnv("CALENDLY_CLIENT_SECRET", "secret");
-    vi.stubEnv("CALENDLY_REDIRECT_URI", "https://app.lobbystack.example/api/calendar/calendly/callback");
+    vi.stubEnv("CALENDLY_REDIRECT_URI", "https://app.callcenter.example/api/calendar/calendly/callback");
     vi.stubEnv("CALENDLY_WEBHOOK_SIGNING_KEY", "signing-key");
     // Without the stand-in domain, Calendly stays off.
     expect((await connectCalendly()).status).toBe(403);
-    vi.stubEnv("CALENDLY_PLACEHOLDER_EMAIL_DOMAIN", "bookings.lobbystack.example");
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
+    vi.stubEnv("CALENDLY_PLACEHOLDER_EMAIL_DOMAIN", "bookings.callcenter.example");
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example");
     vi.stubEnv("BETTER_AUTH_SECRET", "link-test-secret");
     domain.createCalendarConnectLinkForApi.mockImplementation(async (_context: unknown, _caller: unknown, options: { link: (input: { businessId: string }) => { url: string; expiresAt: Date } }) => {
       const { url, expiresAt } = options.link({ businessId });
@@ -957,7 +957,7 @@ describe("calendars", () => {
     expect(response.status).toBe(201);
     expect(domain.createCalendarConnectLinkForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), expect.objectContaining({ provider: "calendly", requireAdmin: true }));
     const url = new URL(((await response.json()) as { data: { url: string } }).data.url);
-    expect(`${url.origin}${url.pathname}`).toBe("https://app.lobbystack.example/api/calendar/calendly/connect");
+    expect(`${url.origin}${url.pathname}`).toBe("https://app.callcenter.example/api/calendar/calendly/connect");
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!, "calendly")).toMatchObject({ businessId });
     expect(verifyCalendarConnectLinkToken(url.searchParams.get("token")!)).toBeNull();
   });
@@ -1016,12 +1016,12 @@ describe("widget keys", () => {
   it("lists keys and creates one with the script tag served from the dashboard", async () => {
     domain.listWidgetKeysForApi.mockResolvedValue([widgetKey]);
     expect(await (await v1.listWidgetKeys(call("/widget-keys"))).json()).toEqual({ data: [widgetKey], next_cursor: null, has_more: false });
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example/dashboard");
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example/dashboard");
     try {
       domain.createWidgetKeyForApi.mockResolvedValue({ ...widgetKey, key: "wk_live_x", embed_snippet: "<script></script>" });
       const response = await create({ label: "Site", allowed_origins: ["https://example.com/contact"], config: { color: "#0f766e", lead_form: { enabled: true, require_email: true } } });
       expect(response.status).toBe(201);
-      expect(domain.createWidgetKeyForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), { label: "Site", allowed_origins: ["https://example.com/contact"], config: { color: "#0f766e", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.lobbystack.example" });
+      expect(domain.createWidgetKeyForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), { label: "Site", allowed_origins: ["https://example.com/contact"], config: { color: "#0f766e", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.callcenter.example" });
       for (const bad of [{ allowed_origins: ["javascript:alert(1)"] }, { allowed_origins: ["example.com"] }, { allowed_origins: [], config: { color: "teal" } }, { allowed_origins: [], config: { localeOverride: "fr" } }, {}]) {
         expect((await create(bad)).status, JSON.stringify(bad)).toBe(400);
       }
@@ -1302,14 +1302,14 @@ describe("platform keys on v1 routes", () => {
 
   it("passes the header's business to GET /me", async () => {
     domain.getPlatformMeForApi.mockResolvedValue({});
-    const response = await v1.getMe(platformCall("/me", { headers: { "LobbyStack-Business": businessId } }));
+    const response = await v1.getMe(platformCall("/me", { headers: { "CallCenter-Business": businessId } }));
     expect(response.status).toBe(200);
     expect(domain.requirePlatformBusinessAccess).toHaveBeenCalledWith(expect.anything(), { businessId, groupId: "alloplace", access: "all" });
     expect(domain.getPlatformMeForApi).toHaveBeenCalledWith(expect.anything(), expect.anything(), { businessId, platformKeyId: entry.id, groupId: "alloplace", actingUserId: ownerId, actor: "platform_key" });
   });
 
   it("acts on the header's business on every other route", async () => {
-    const response = await v1.listStaff(platformCall("/staff", { headers: { "LobbyStack-Business": businessId } }));
+    const response = await v1.listStaff(platformCall("/staff", { headers: { "CallCenter-Business": businessId } }));
     expect(response.status).toBe(200);
     expect(domain.listStaffForApi).toHaveBeenCalledWith(expect.anything(), { businessId, platformKeyId: entry.id, groupId: "alloplace", actingUserId: ownerId, actor: "platform_key" });
     const missing = await v1.listStaff(platformCall("/staff"));
@@ -1320,7 +1320,7 @@ describe("platform keys on v1 routes", () => {
   it("manages webhooks as the platform key, not as an api_keys row", async () => {
     const endpoint = { id: "06d9c0dc-f18a-4cc6-a987-ac4963c87113", url: "https://hooks.example.com/a", description: null, events: ["call.completed"], status: "enabled", disabled_reason: null, created_at: "2026-09-27T12:00:00.000Z", updated_at: "2026-09-27T12:00:00.000Z" };
     domain.createWebhookEndpoint.mockResolvedValue({ endpoint, secret: "whsec_x" });
-    const response = await v1.createWebhook(platformCall("/webhooks", { method: "POST", headers: { "LobbyStack-Business": businessId }, body: JSON.stringify({ url: "https://vendor.example.com/h", events: ["call.completed"] }) }));
+    const response = await v1.createWebhook(platformCall("/webhooks", { method: "POST", headers: { "CallCenter-Business": businessId }, body: JSON.stringify({ url: "https://vendor.example.com/h", events: ["call.completed"] }) }));
     expect(response.status).toBe(201);
     expect(domain.createWebhookEndpoint).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ businessId, manager: { kind: "platform_key", platformKeyId: entry.id, groupId: "alloplace", actingUserId: ownerId } }));
   });
@@ -1335,13 +1335,13 @@ describe("platform keys on v1 routes", () => {
   describe("POST /users", () => {
     const invitation = { email: "owner@acmeplumbing.ca", locale: "fr" };
     const post = (body: unknown, headers: Record<string, string> = { "Idempotency-Key": "owner-acme" }) => v1.createUser(platformCall("/users", { method: "POST", headers, body: JSON.stringify(body) }));
-    beforeEach(() => vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example/dashboard"));
+    beforeEach(() => vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example/dashboard"));
 
     it("builds the email's link from APP_BASE_URL, never from the request's host, and sends nothing without it", async () => {
       domain.inviteUserForApi.mockResolvedValue(invitation);
       const spoofed = new Request("https://attacker.example/api/v1/users", { method: "POST", headers: { authorization: `Bearer ${key}`, "Idempotency-Key": "owner-acme", host: "attacker.example" }, body: JSON.stringify({ email: "owner@acmeplumbing.ca" }) });
       expect((await v1.createUser(spoofed)).status).toBe(202);
-      expect(domain.inviteUserForApi).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ appBaseUrl: "https://app.lobbystack.example" }));
+      expect(domain.inviteUserForApi).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ appBaseUrl: "https://app.callcenter.example" }));
       domain.inviteUserForApi.mockClear();
       invites.limit.mockClear();
       vi.stubEnv("APP_BASE_URL", "");
@@ -1357,7 +1357,7 @@ describe("platform keys on v1 routes", () => {
       expect(await response.json()).toEqual({ data: invitation });
       expect(invites.limit).toHaveBeenCalledWith([["platform-user-invitations", "key-day", entry.id, PLATFORM_USER_INVITATIONS_PER_DAY, 86_400, "rate_limit_key_day"]]);
       expect(mail.allowed).toHaveBeenCalledWith({ email: "owner@acmeplumbing.ca", scope: "account-setup" });
-      expect(domain.inviteUserForApi).toHaveBeenCalledWith({ auth: "auth", app: "lobbystack_app" }, { key: expect.objectContaining({ kind: "platform_key", platformKeyId: entry.id }), idempotencyKey: "owner-acme", body: { email: "owner@acmeplumbing.ca", locale: "fr" }, appBaseUrl: expect.any(String) });
+      expect(domain.inviteUserForApi).toHaveBeenCalledWith({ auth: "auth", app: "callcenter_app" }, { key: expect.objectContaining({ kind: "platform_key", platformKeyId: entry.id }), idempotencyKey: "owner-acme", body: { email: "owner@acmeplumbing.ca", locale: "fr" }, appBaseUrl: expect.any(String) });
     });
 
     it("stops a key past its daily limit before any email", async () => {
@@ -1453,7 +1453,7 @@ describe("platform keys on v1 routes", () => {
     vi.stubEnv("PLATFORM_API_KEYS", JSON.stringify([{ ...rest, partner: "alloplace", access: "partner" }, entry]));
     const legacyCall = (path: string, init: RequestInit = {}) => new Request(`https://app.example.com/api/v1${path}`, { ...init, headers: { authorization: `Bearer ${legacy.key}`, ...(init.headers ?? {}) } });
     domain.getPlatformMeForApi.mockResolvedValue({});
-    expect((await v1.getMe(legacyCall("/me", { headers: { "LobbyStack-Business": businessId } }))).status).toBe(200);
+    expect((await v1.getMe(legacyCall("/me", { headers: { "CallCenter-Business": businessId } }))).status).toBe(200);
     expect(domain.requirePlatformBusinessAccess).toHaveBeenCalledWith(expect.anything(), { businessId, groupId: "alloplace", access: "group" });
     expect(domain.getPlatformMeForApi).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ platformKeyId: legacy.entry.id, group: "alloplace", access: "group" }), { businessId, platformKeyId: legacy.entry.id, groupId: "alloplace", actingUserId: ownerId, actor: "platform_key" });
     domain.listBusinessesForApi.mockResolvedValue({ data: [], next_cursor: null, has_more: false });
@@ -1468,7 +1468,7 @@ describe("a partner's platform keys on v1 routes", () => {
   const platformKeyId = "6d5c4b3a-2918-4f7e-8d6c-5b4a39281706";
   const { key, prefix } = newPlatformKeySecret();
   const caller = { businessId, platformKeyId, groupId: partnerId, partnerId, actor: "platform_key" };
-  const partnerCall = (path: string, init: RequestInit = {}) => new Request(`https://app.example.com/api/v1${path}`, { ...init, headers: { authorization: `Bearer ${key}`, "LobbyStack-Business": businessId, ...(init.headers ?? {}) } });
+  const partnerCall = (path: string, init: RequestInit = {}) => new Request(`https://app.example.com/api/v1${path}`, { ...init, headers: { authorization: `Bearer ${key}`, "CallCenter-Business": businessId, ...(init.headers ?? {}) } });
 
   beforeEach(() => {
     // PLATFORM_API_KEYS doesn't have it, so the database answers for it.
@@ -1626,7 +1626,7 @@ describe("a partner's platform keys on v1 routes", () => {
   });
 
   it("invites an owner to make an account under the partner's brand, with links to the partner's dashboard", async () => {
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example");
     domain.brandForHostReference.mockResolvedValue({ kind: "partner", origin: "https://acme.portal.example" });
     domain.inviteUserForApi.mockResolvedValue({ email: "owner@harbor.example", locale: "en" });
     const response = await v1.createUser(partnerCall("/users", { method: "POST", headers: { "Idempotency-Key": "owner-harbor" }, body: JSON.stringify({ email: "owner@harbor.example" }) }));
@@ -1651,7 +1651,7 @@ describe("a partner's platform keys on v1 routes", () => {
     domain.brandForHostReference.mockResolvedValue({ kind: "partner", origin: "https://acme.portal.example" });
     for (const used of keys) {
       workerDatabase.execute.mockResolvedValue({ rows: [{ platform_key_id: used.platformKeyId, partner_id: partnerId, prefix: used.prefix, name: "Acme key", scopes: everyScope, created_at: "2026-10-26T12:00:00.000Z" }] });
-      const as = (path: string, init: RequestInit) => new Request(`https://app.example.com/api/v1${path}`, { ...init, headers: { authorization: `Bearer ${used.token}`, "LobbyStack-Business": businessId, ...(init.headers ?? {}) } });
+      const as = (path: string, init: RequestInit) => new Request(`https://app.example.com/api/v1${path}`, { ...init, headers: { authorization: `Bearer ${used.token}`, "CallCenter-Business": businessId, ...(init.headers ?? {}) } });
       expect((await v1.createBusiness(as("/businesses", { method: "POST", headers: { "Idempotency-Key": `onboard-${used.platformKeyId}` }, body: JSON.stringify({ name: "Harbor Dental", timezone: "UTC", owner_email: "owner@harbor.example" }) }))).status).toBe(201);
       expect((await v1.createTeamInvitation(as("/team/invitations", { method: "POST", headers: { "Idempotency-Key": `invite-${used.platformKeyId}` }, body: JSON.stringify({ email: "front@harbor.example", role: "scheduler" }) }))).status).toBe(201);
       expect((await v1.createUser(as("/users", { method: "POST", headers: { "Idempotency-Key": `user-${used.platformKeyId}` }, body: JSON.stringify({ email: "owner@harbor.example" }) }))).status).toBe(202);
@@ -1671,8 +1671,8 @@ describe("a partner's platform keys on v1 routes", () => {
   });
 
   it("puts a partner business's widget script tag and calendar link on the partner's domain", async () => {
-    vi.stubEnv("APP_BASE_URL", "https://app.lobbystack.example");
-    for (const [name, value] of Object.entries({ GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.lobbystack.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key", BETTER_AUTH_SECRET: "link-test-secret" })) vi.stubEnv(name, value);
+    vi.stubEnv("APP_BASE_URL", "https://app.callcenter.example");
+    for (const [name, value] of Object.entries({ GOOGLE_CLIENT_ID: "client", GOOGLE_CLIENT_SECRET: "secret", GOOGLE_REDIRECT_URI: "https://app.callcenter.example/api/calendar/google/callback", ENCRYPTION_KEY: "calendar-test-key", BETTER_AUTH_SECRET: "link-test-secret" })) vi.stubEnv(name, value);
     domain.brandForBusiness.mockResolvedValue({ kind: "partner", origin: "https://acme.portal.example" });
     domain.createWidgetKeyForApi.mockResolvedValue({ id: "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e", key: "wk_live_x", embed_snippet: "<script></script>" });
     expect((await v1.createWidgetKey(partnerCall("/widget-keys", { method: "POST", body: JSON.stringify({ allowed_origins: ["https://harbor.example"] }) }))).status).toBe(201);

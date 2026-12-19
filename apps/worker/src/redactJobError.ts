@@ -1,4 +1,4 @@
-import { redactOtelExceptionText } from "@lobbystack/telemetry/node";
+import { redactOtelExceptionText } from "@callcenter/telemetry/node";
 
 // BullMQ persists a failed job's message and stack in Redis. Redact in place so
 // the error keeps its class and name, which BullMQ uses to recognize

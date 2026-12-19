@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 
-import { isBlockedAddress } from "@lobbystack/providers/crawling/urlSafety";
+import { isBlockedAddress } from "@callcenter/providers/crawling/urlSafety";
 
 import { invalidRequest } from "./errors";
 
@@ -35,4 +35,4 @@ export function assertWebhookUrlAllowed(value: string, policy: WebhookUrlPolicy 
 }
 
 // The guarded lookup lives with the crawler, which fetches sitemaps from customer sites the same way.
-export { BlockedAddressError, createGuardedLookup } from "@lobbystack/providers/crawling/urlSafety";
+export { BlockedAddressError, createGuardedLookup } from "@callcenter/providers/crawling/urlSafety";

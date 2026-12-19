@@ -7,8 +7,8 @@
 set -euo pipefail
 
 : "${DOKPLOY_API_KEY:?Set DOKPLOY_API_KEY to a Dokploy API key}"
-DOKPLOY_URL="${DOKPLOY_URL:-https://deploy.lobbystack.com}"
-PROJECT=LobbyStack
+DOKPLOY_URL="${DOKPLOY_URL:-https://deploy.callcenter.srv1912542.hstgr.cloud}"
+PROJECT=Digital Construct Call Center
 ENVIRONMENT=staging
 
 post() {

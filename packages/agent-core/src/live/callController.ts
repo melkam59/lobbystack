@@ -1,5 +1,5 @@
-import type { LiveCallEnd } from "@lobbystack/domain";
-import { CONTACT_PASSCODE_MAX_LENGTH, CONTACT_PASSCODE_MIN_LENGTH } from "@lobbystack/shared";
+import type { LiveCallEnd } from "@callcenter/domain";
+import { CONTACT_PASSCODE_MAX_LENGTH, CONTACT_PASSCODE_MIN_LENGTH } from "@callcenter/shared";
 import { NoObjectGeneratedError, type LanguageModelUsage } from "ai";
 import type OpenAI from "openai";
 import type { DelegationCreatedEvent } from "openai/resources/live/live";

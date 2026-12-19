@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { deleteKnowledgeSnippet, updateKnowledgeSnippet } from "@lobbystack/domain";
+import { deleteKnowledgeSnippet, updateKnowledgeSnippet } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

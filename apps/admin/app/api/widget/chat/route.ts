@@ -3,10 +3,10 @@ import { randomUUID } from "node:crypto";
 import { createUIMessageStream, createUIMessageStreamResponse, type LanguageModelUsage } from "ai";
 import { NextResponse } from "next/server";
 
-import { createConversationAgent } from "@lobbystack/agent-core/agent";
-import { createAgentModel, describeAgentUsage } from "@lobbystack/agent-core/model";
-import { admitWidgetChatMessage, announceLateWidgetReply, appendMessage, canStartWidgetChat, findCurrentWidgetConversationId, getBusinessSnapshotForAgent, getCachedBusinessSnapshot, getOrCreateWidgetConversation, loadWidgetChatHistory, loadWidgetChatLimits, queueOperatorAlert, recordAgentReplyFinished, recordAiGenerationEvent, recordWidgetChatRefusal, returnQuietTeamChat, WIDGET_CHAT_AI_OPERATION } from "@lobbystack/domain";
-import { normalizeRuntimeLocale, runtimeLocaleName, widgetChatRequestSchema, type AiUsage, type BusinessContextSnapshot, type RuntimeLocale } from "@lobbystack/shared";
+import { createConversationAgent } from "@callcenter/agent-core/agent";
+import { createAgentModel, describeAgentUsage } from "@callcenter/agent-core/model";
+import { admitWidgetChatMessage, announceLateWidgetReply, appendMessage, canStartWidgetChat, findCurrentWidgetConversationId, getBusinessSnapshotForAgent, getCachedBusinessSnapshot, getOrCreateWidgetConversation, loadWidgetChatHistory, loadWidgetChatLimits, queueOperatorAlert, recordAgentReplyFinished, recordAiGenerationEvent, recordWidgetChatRefusal, returnQuietTeamChat, WIDGET_CHAT_AI_OPERATION } from "@callcenter/domain";
+import { normalizeRuntimeLocale, runtimeLocaleName, widgetChatRequestSchema, type AiUsage, type BusinessContextSnapshot, type RuntimeLocale } from "@callcenter/shared";
 
 import { readJson } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";

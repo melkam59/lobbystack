@@ -46,12 +46,12 @@ describe("dokploy release", () => {
   });
 
   it("purges the marketing hosts the admin serves", () => {
-    expect(marketingHosts({ MARKETING_HOSTS: " lobbystack.com, WWW.lobbystack.com ," })).toEqual(["lobbystack.com", "www.lobbystack.com"]);
+    expect(marketingHosts({ MARKETING_HOSTS: " callcenter.srv1912542.hstgr.cloud, WWW.callcenter.srv1912542.hstgr.cloud ," })).toEqual(["callcenter.srv1912542.hstgr.cloud", "www.callcenter.srv1912542.hstgr.cloud"]);
     expect(marketingHosts({})).toEqual([]);
   });
 
   it("names images in the registry, with an admin per environment", () => {
-    const registry = "ghcr.io/lobbystack/lobbystack";
+    const registry = "localhost/callcenter";
     expect(imageName(registry, "admin", "911ca1f9", "production")).toBe(`${registry}/admin:911ca1f9`);
     expect(imageName(registry, "admin", "911ca1f9", "staging")).toBe(`${registry}/admin:911ca1f9-staging`);
     expect(imageName(registry, "worker", "911ca1f9", "staging")).toBe(`${registry}/worker:911ca1f9`);
@@ -101,7 +101,7 @@ describe("dokploy release", () => {
   });
 
   describe("image prune", () => {
-    const registry = "ghcr.io/lobbystack/lobbystack";
+    const registry = "localhost/callcenter";
     const now = Date.parse("2026-12-06T12:00:00Z");
     // The shape Dokploy's dockerImage.getImages returns, one `docker images --format json` line each.
     const image = (service: string, tag: string, daysAgo: number, extra: Partial<ServerImage> = {}): ServerImage => {
@@ -187,7 +187,7 @@ describe("dokploy release", () => {
     // Items as an unexpected Dokploy answer could list them: old and ours, but not readable as an image.
     const malformed = (): unknown[] => [
       null,
-      "ghcr.io/lobbystack/lobbystack/admin:bad",
+      "localhost/callcenter/admin:bad",
       42,
       { ...image("admin", "numeric-containers", 30), Containers: 0 },
       { ...image("admin", "null-containers", 30), Containers: null },

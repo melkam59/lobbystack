@@ -33,8 +33,8 @@ CREATE POLICY partner_tier_billing_worker ON public.partner_tier_billing
   USING (app.current_actor_type() = 'worker')
   WITH CHECK (app.current_actor_type() = 'worker');
 
-GRANT SELECT, INSERT, UPDATE ON public.partner_tier_billing TO lobbystack_worker;
-GRANT SELECT ON public.partner_tier_billing TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE ON public.partner_tier_billing TO callcenter_worker;
+GRANT SELECT ON public.partner_tier_billing TO callcenter_readonly;
 
 -- Whether this deployment bills tiers, as the worker last recorded it. Only
 -- the functions below call this, as their owner.
@@ -96,10 +96,10 @@ CREATE POLICY partner_number_charges_worker_update ON public.partner_number_char
   USING (app.current_actor_type() = 'worker')
   WITH CHECK (app.current_actor_type() = 'worker');
 
-GRANT SELECT, INSERT ON public.partner_number_charges TO lobbystack_worker;
+GRANT SELECT, INSERT ON public.partner_number_charges TO callcenter_worker;
 -- Settling a month moves only its counts, never the number, its partner or what it costs.
-GRANT UPDATE (months_settled, months_charged, updated_at) ON public.partner_number_charges TO lobbystack_worker;
-GRANT SELECT ON public.partner_number_charges TO lobbystack_readonly;
+GRANT UPDATE (months_settled, months_charged, updated_at) ON public.partner_number_charges TO callcenter_worker;
+GRANT SELECT ON public.partner_number_charges TO callcenter_readonly;
 
 -- Whether the partner holds a paid tier now: the tier Polar sold it, on a live
 -- subscription, past_due included, as partnerTierInForce in packages/shared
@@ -183,7 +183,7 @@ AS $$
     OR (current_setting('app.actor_type', true) = 'operator' AND app.partner_role(target_partner_id) IS NOT NULL)
 $$;
 REVOKE ALL ON FUNCTION app.partner_number_standing(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_number_standing(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_number_standing(uuid) TO callcenter_app, callcenter_worker;
 
 -- The claims a partner's businesses made that bought a number since
 -- `window_start`, plus the ones buying one now, so a burst of claims from many
@@ -331,4 +331,4 @@ AS $$
   LIMIT GREATEST(max_rows, 0)
 $$;
 REVOKE ALL ON FUNCTION app.due_partner_number_charges(timestamptz, integer, uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.due_partner_number_charges(timestamptz, integer, uuid[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.due_partner_number_charges(timestamptz, integer, uuid[]) TO callcenter_worker;

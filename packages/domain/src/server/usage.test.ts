@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { packageEntitlement, planEntitlement, type BillingPlanSlug } from "@lobbystack/shared";
+import { packageEntitlement, planEntitlement, type BillingPlanSlug } from "@callcenter/shared";
 
 import { reserveWebVoiceUsageInTransaction } from "./billing";
 import { effectiveBillingPlan } from "./entitlement";

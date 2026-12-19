@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { setPartnerBusinessOverage } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import { setPartnerBusinessOverage } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 import { withStripeConnect } from "@/lib/stripe-connect";

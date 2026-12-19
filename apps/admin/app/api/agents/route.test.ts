@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const domain = vi.hoisted(() => ({ listAgents: vi.fn(), createAgent: vi.fn(), archiveAgent: vi.fn(), setDefaultAgent: vi.fn(), moveChannel: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), ...domain }));
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), ...domain }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { PATCH as patchAgent, DELETE as archive } from "./[agentId]/route";

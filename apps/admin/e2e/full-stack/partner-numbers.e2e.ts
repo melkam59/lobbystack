@@ -2,7 +2,7 @@ import { expect, test, type APIRequestContext } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 
-import { businessInvitations, businesses, partnerBillingAccounts, phoneNumbers } from "@lobbystack/db";
+import { businessInvitations, businesses, partnerBillingAccounts, phoneNumbers } from "@callcenter/db";
 
 import partnerCopy from "../../public/locales/en/partner.json" with { type: "json" };
 import settings from "../../public/locales/en/settings.json" with { type: "json" };
@@ -17,7 +17,7 @@ import { startThirdParties, type ThirdParties } from "../fixtures/third-parties"
 // stored Polar event for the worker to reconcile.
 
 const prefix = "partner-numbers";
-const BUSINESS_HEADER = "LobbyStack-Business";
+const BUSINESS_HEADER = "CallCenter-Business";
 let thirdParties: ThirdParties;
 let database: Migrator;
 

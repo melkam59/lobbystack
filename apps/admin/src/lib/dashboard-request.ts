@@ -2,7 +2,7 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { capabilityNames, getActiveOnboardingState, listUserBusinesses, listUserPartners, readBusinessCapabilities, resolveOnboardingRoute, type Capability } from "@lobbystack/domain";
+import { capabilityNames, getActiveOnboardingState, listUserBusinesses, listUserPartners, readBusinessCapabilities, resolveOnboardingRoute, type Capability } from "@callcenter/domain";
 import { getSession } from "@/lib/auth";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { localizePublicPath } from "@/lib/locale-path";

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { createAgentRule, deleteAgentRule, listAgentRules, reorderAgentRules, updateAgentRule } from "@lobbystack/domain";
-import { RULE_CONTENT_MAX_LENGTH, RULE_TITLE_MAX_LENGTH, ruleChannels, RULES_REORDER_MAX } from "@lobbystack/shared";
+import { createAgentRule, deleteAgentRule, listAgentRules, reorderAgentRules, updateAgentRule } from "@callcenter/domain";
+import { RULE_CONTENT_MAX_LENGTH, RULE_TITLE_MAX_LENGTH, ruleChannels, RULES_REORDER_MAX } from "@callcenter/shared";
 import { operatorRoute } from "@/lib/operator-request";
 
 // Rules belong to one agent. Without an agentId, the default agent's.

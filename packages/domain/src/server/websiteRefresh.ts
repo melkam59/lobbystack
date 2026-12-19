@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { businesses, knowledgeDocuments, websiteRefreshBudgets, withBusinessTransaction } from "@lobbystack/db";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { businesses, knowledgeDocuments, websiteRefreshBudgets, withBusinessTransaction } from "@callcenter/db";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { loadEntitlement } from "./entitlement";

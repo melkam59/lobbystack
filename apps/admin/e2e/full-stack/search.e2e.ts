@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 
-import { businesses, businessMemberships, users } from "@lobbystack/db";
+import { businesses, businessMemberships, users } from "@callcenter/db";
 
 import navCopy from "../../public/locales/en/nav.json" with { type: "json" };
 

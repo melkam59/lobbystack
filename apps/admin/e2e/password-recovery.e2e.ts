@@ -3,7 +3,7 @@ import { isolateAuthRateLimit } from "./fixtures/email-verification";
 import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { desc, eq } from "drizzle-orm";
-import { accounts, createDatabaseClient, outboxMessages, users, verifications } from "@lobbystack/db";
+import { accounts, createDatabaseClient, outboxMessages, users, verifications } from "@callcenter/db";
 import { hashReplacementPassword } from "../src/lib/password";
 
 // Run only with the local worker paused: this reads the disposable reset email outbox.
@@ -12,7 +12,7 @@ test("password recovery completes through the original form and revokes the old 
   test.skip(process.env.PASSWORD_RECOVERY_E2E === undefined, "Enable with a disposable database and paused worker.");
   const databaseUrl = process.env.REPLACEMENT_E2E_DATABASE_URL;
   if (!databaseUrl) throw new Error("The disposable E2E database is required.");
-  const database = createDatabaseClient("lobbystack_migrator", { DATABASE_URL: databaseUrl });
+  const database = createDatabaseClient("callcenter_migrator", { DATABASE_URL: databaseUrl });
   const id = randomUUID();
   const email = `recovery-e2e-${id}@example.invalid`;
   const oldPassword = "Recovery-Old-Password-123!";

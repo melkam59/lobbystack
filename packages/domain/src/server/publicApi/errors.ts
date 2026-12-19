@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "@lobbystack/shared";
+import type { ApiErrorCode } from "@callcenter/shared";
 
 /** An error with a stable public code. The v1 REST layer turns it into `{ error: { code, message } }`. */
 export class PublicApiError extends Error {

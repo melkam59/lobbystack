@@ -1,4 +1,4 @@
-import { partnerTierCatalog, partnerTierSlugs } from "@lobbystack/shared"
+import { partnerTierCatalog, partnerTierSlugs } from "@callcenter/shared"
 
 import { localizePath, type Locale } from "@/marketing/i18n"
 import { absoluteUrl, type JsonLd } from "@/marketing/lib/seo"

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { hashPartnerToken, signUpPartner } from "@lobbystack/domain";
+import { hashPartnerToken, signUpPartner } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";
 import { signedInRoute } from "@/lib/operator-request";

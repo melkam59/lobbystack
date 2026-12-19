@@ -4,7 +4,7 @@ seoTitle: "Automated answering service for small business: 2026 guide"
 description: "An automated answering service can be a phone tree, voicemail-to-text or an AI receptionist. Compare October 2026 prices, then set one up in seven steps."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/automated-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "automated-answering-service"
 
 An **automated answering service** picks up business calls when your team can't. The three types are a phone tree (IVR) that routes callers by keypad, voicemail that turns messages into text, and an AI receptionist that talks with callers, books appointments and transfers urgent calls. AI receptionist entry plans run $14 to $150 a month (October 2026).
 
-Prices checked October 9, 2026 on each vendor's own pricing page, in US dollars before tax. LobbyStack wrote this guide and sells an AI receptionist, so we say where other options fit better.
+Prices checked October 9, 2026 on each vendor's own pricing page, in US dollars before tax. Digital Construct wrote this guide and sells an AI receptionist, so we say where other options fit better.
 
 ## What is an automated answering service?
 
@@ -50,7 +50,7 @@ Automated answering services come in three types. A phone tree (IVR or auto atte
 
 A phone tree plays a menu ("press 1 for service, press 2 for billing") and connects callers to the line they pick. Some menus accept a spoken word instead of a key press. Phone systems often call this feature an auto attendant. It's cheap and predictable when callers know who they want. It can't answer an open question, take booking details or spot an urgent call.
 
-LobbyStack doesn't sell a keypad menu. Callers speak, and the receptionist answers them or transfers the call under your rules.
+Digital Construct doesn't sell a keypad menu. Callers speak, and the receptionist answers them or transfers the call under your rules.
 
 ### Voicemail-to-text
 
@@ -58,7 +58,7 @@ Voicemail-to-text records a message and turns it into a transcript. The caller e
 
 ### AI receptionist
 
-An AI receptionist talks with callers in everyday speech. It answers questions from your business information, books into your calendar, transfers urgent calls and takes messages. You set its behavior in plain language instead of building a menu. LobbyStack's version is on the [AI phone answering](/solutions/ai-phone-answering/) page.
+An AI receptionist talks with callers in everyday speech. It answers questions from your business information, books into your calendar, transfers urgent calls and takes messages. You set its behavior in plain language instead of building a menu. Digital Construct's version is on the [AI phone answering](/solutions/ai-phone-answering/) page.
 
 ### Live answering service, the human option
 
@@ -70,7 +70,7 @@ Yes. An AI receptionist picks up your business line, follows the rules you write
 
 ### What an AI receptionist does on a call
 
-With LobbyStack as the example:
+With Digital Construct as the example:
 
 - You write the greeting, tone and call rules in plain language, and it follows the rules in your priority order.
 - It answers from your knowledge base: website pages, PDF, Word (.docx), text and Markdown files, and FAQs you write.
@@ -82,7 +82,7 @@ With LobbyStack as the example:
 
 ### Where an AI receptionist stops
 
-Learn a product's limits before you forward a line. LobbyStack's are:
+Learn a product's limits before you forward a line. Digital Construct's are:
 
 - It connects to Google Calendar, Cal.com and Calendly, and no other calendar.
 - The AI doesn't reply to texts. Your team replies by hand from the dashboard.
@@ -95,7 +95,7 @@ Other vendors go further on integrations. [Upfirst](https://upfirst.ai/pricing) 
 
 ### Which languages it speaks
 
-LobbyStack speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. If your business is in France, our guide to an [AI phone system for small businesses in France](/blog/ai-phone-system-small-business/) compares French providers and their euro prices.
+Digital Construct speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. If your business is in France, our guide to an [AI phone system for small businesses in France](/blog/ai-phone-system-small-business/) compares French providers and their euro prices.
 
 Other vendors publish their own counts: [AI-Receptionist.com](https://ai-receptionist.com/pricing) 55+, Upfirst 35+ and [Zoom AI Receptionist](https://zoom.us/pricing/virtual-agent) 23. [Dialzara](https://dialzara.com/pricing), [Rosie](https://heyrosie.com/pricing) and [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) list English and Spanish. [CloudTalk](https://www.cloudtalk.io/ai-receptionist/) and [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing) also state 70+. Before you buy, place a test call in each language your customers speak.
 
@@ -117,7 +117,7 @@ SAS's $44 Economy plan adds $1.54 for each minute a live agent spends on a call,
 
 ### AI receptionist costs
 
-Entry plans run $14 to $150 a month, and Smith.ai and LobbyStack also have free plans (LobbyStack's includes a phone number for 14 days). Billing units differ: AI-Receptionist.com, Dialzara, RingCentral AIR and LobbyStack charge per minute, Upfirst and Smith.ai per call, and Goodcall per unique caller. We don't convert between units without knowing your call lengths. See [what AI receptionists cost, vendor by vendor](/blog/ai-receptionist-savings/) for each entry plan and overage.
+Entry plans run $14 to $150 a month, and Smith.ai and Digital Construct also have free plans (Digital Construct's includes a phone number for 14 days). Billing units differ: AI-Receptionist.com, Dialzara, RingCentral AIR and Digital Construct charge per minute, Upfirst and Smith.ai per call, and Goodcall per unique caller. We don't convert between units without knowing your call lengths. See [what AI receptionists cost, vendor by vendor](/blog/ai-receptionist-savings/) for each entry plan and overage.
 
 ### What 40 calls a month cost by type
 
@@ -127,18 +127,18 @@ We assume 40 calls of 3 minutes each (120 minutes a month), billed on the cheape
 | --- | --- | --- |
 | Phone tree (PATLive auto attendant) | From $49 | Pay-as-you-go plan; 120 minutes of calls that never reach a receptionist fit in the 1,000 automated minutes included. Any receptionist minute adds $2.99 |
 | Phone tree or voicemail (SAS add-on) | $62 | $44 Economy plan + 120 minutes × $0.15, if no call reaches a live agent or gets connected through to you |
-| AI receptionist | $25.25 to $99 | Low: [AI-Receptionist.com](https://ai-receptionist.com/pricing) $14 + 45 Booster minutes × $0.25. LobbyStack (ours): $30, inside Starter's 150 minutes. High: $99 plans from [Moneypenny AI](https://moneypenny.com/us/plans-pricing-ai/), [Nextiva XBert](https://www.nextiva.com/products/xbert), [CloudTalk](https://www.cloudtalk.io/ai-receptionist/) and [My AI Front Desk](https://www.myaifrontdesk.com/pricing) |
+| AI receptionist | $25.25 to $99 | Low: [AI-Receptionist.com](https://ai-receptionist.com/pricing) $14 + 45 Booster minutes × $0.25. Digital Construct (ours): $30, inside Starter's 150 minutes. High: $99 plans from [Moneypenny AI](https://moneypenny.com/us/plans-pricing-ai/), [Nextiva XBert](https://www.nextiva.com/products/xbert), [CloudTalk](https://www.cloudtalk.io/ai-receptionist/) and [My AI Front Desk](https://www.myaifrontdesk.com/pricing) |
 | Live answering service | $127 to $599 | Low: [AnswerNet](https://answeringservicesus.com/pricing/) Silver (prices on AnsweringServicesUS.com) $105 + 20 minutes × $1.10, plus $10 per holiday. High: [Abby Connect](https://www.abby.com/pricing/) $599 for 200 minutes. Abby Connect publishes no overage rate, so its 200-minute plan is the cheapest fully priced way to cover 120 minutes |
 
 A phone tree or voicemail doesn't talk with the caller. The caller waits for your callback, or the menu routes them to a person you also pay for. The $25.25 AI figure assumes you buy Booster minutes. AI-Receptionist.com's FAQ says the receptionist stops taking new calls when included minutes run out unless you hold Booster minutes. For live plans at other volumes, see [live answering service prices by call volume](/blog/how-much-does-an-answering-service-cost/).
 
 ### Fees and billing rules to check
 
-Live services that state a setup fee charge $0 to $95, and per-minute services bill time in steps from one second to 60 seconds. The [live answering service pricing guide](/blog/how-much-does-an-answering-service-cost/) compares both. None of the AI vendors in our check publishes a setup fee, and LobbyStack has none on any plan. LobbyStack counts seconds without rounding a call up to a minute, and it doesn't count calls under 10 seconds or calls the receptionist ends as spam. LobbyStack sets no overage cap by default, so set one in Settings > Plan. Once you reach the cap, new calls get a busy signal.
+Live services that state a setup fee charge $0 to $95, and per-minute services bill time in steps from one second to 60 seconds. The [live answering service pricing guide](/blog/how-much-does-an-answering-service-cost/) compares both. None of the AI vendors in our check publishes a setup fee, and Digital Construct has none on any plan. Digital Construct counts seconds without rounding a call up to a minute, and it doesn't count calls under 10 seconds or calls the receptionist ends as spam. Digital Construct sets no overage cap by default, so set one in Settings > Plan. Once you reach the cap, new calls get a busy signal.
 
 ## How do I set up an automated answering service?
 
-Set one up in seven steps: list your calls, pick the type that fits them, write the greeting, load your business facts, write call rules, choose which calls it answers through carrier forwarding, and test it before real callers reach it. The steps work for any type, with LobbyStack as the example.
+Set one up in seven steps: list your calls, pick the type that fits them, write the greeting, load your business facts, write call rules, choose which calls it answers through carrier forwarding, and test it before real callers reach it. The steps work for any type, with Digital Construct as the example.
 
 ### 1. List your calls and the ones a person must take
 
@@ -159,15 +159,15 @@ Give the business name and say what the caller can do, in under 25 words:
 
 > "Thanks for calling [business name]. I can book a visit, answer questions about our services, or take a message. How can I help?"
 
-If the service records calls, as LobbyStack does, add a recording notice where local law requires one. For a phone tree, offer only the options most callers need. For busy-line, after-hours and AI receptionist greetings, see our [phone answering script templates](/blog/phone-answering-script/).
+If the service records calls, as Digital Construct does, add a recording notice where local law requires one. For a phone tree, offer only the options most callers need. For busy-line, after-hours and AI receptionist greetings, see our [phone answering script templates](/blog/phone-answering-script/).
 
 ### 4. Give it your business facts
 
-Collect your hours, services, prices or price ranges, service area and the questions customers ask most. An AI receptionist's answers about your business are only as complete as what you give it. LobbyStack imports your website pages and accepts PDF, Word (.docx), text and Markdown files plus FAQs you type, up to 5 MB of text on Starter and 20 MB on Pro.
+Collect your hours, services, prices or price ranges, service area and the questions customers ask most. An AI receptionist's answers about your business are only as complete as what you give it. Digital Construct imports your website pages and accepts PDF, Word (.docx), text and Markdown files plus FAQs you type, up to 5 MB of text on Starter and 20 MB on Pro.
 
 ### 5. Write call rules in plain language
 
-Write what should happen on each call type from step 1, most important first: urgent calls, then transfers, booking and messages. One rule might read: "If a caller says they have no heat, treat it as urgent and transfer the call." LobbyStack follows your rules in the order you give them. For more examples, see [call rules in plain language](/blog/ai-receptionist-workflows/).
+Write what should happen on each call type from step 1, most important first: urgent calls, then transfers, booking and messages. One rule might read: "If a caller says they have no heat, treat it as urgent and transfer the call." Digital Construct follows your rules in the order you give them. For more examples, see [call rules in plain language](/blog/ai-receptionist-workflows/).
 
 ### 6. Choose which calls it answers
 
@@ -179,11 +179,11 @@ You set the coverage with your carrier's call forwarding:
 | Forward at closing time | After-hours coverage |
 | Forward every call | Full-time answering |
 
-LobbyStack answers whatever calls reach its number. Forward your number to keep it, or contact the team to port it. LobbyStack numbers are available in the US, Canada, Puerto Rico, the UK, Australia and New Zealand. If nights and weekends are your gap, see [after-hours answering](/solutions/after-hours-answering-service/).
+Digital Construct answers whatever calls reach its number. Forward your number to keep it, or contact the team to port it. Digital Construct numbers are available in the US, Canada, Puerto Rico, the UK, Australia and New Zealand. If nights and weekends are your gap, see [after-hours answering](/solutions/after-hours-answering-service/).
 
 ### 7. Test it before you forward real calls
 
-Call it yourself before customers do. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Script an emergency, a booking and a caller who speaks Spanish or another language your customers use. After you forward your line, read the first week's recordings, transcripts and summaries, and fix any rule that misfires.
+Call it yourself before customers do. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Script an emergency, a booking and a caller who speaks Spanish or another language your customers use. After you forward your line, read the first week's recordings, transcripts and summaries, and fix any rule that misfires.
 
 ## Which automated answering service fits your business?
 
@@ -207,7 +207,7 @@ AI receptionists fit service businesses that run on bookings and need after-hour
 - [Goodcall](https://www.goodcall.com/pricing) bills per unique caller, so repeat callers cost nothing extra.
 - [RingCentral AIR](https://www.ringcentral.com/pricing/ai-receptionist.html) works with any phone system and connects to Salesforce, HubSpot and Zoho.
 
-LobbyStack (ours) fits owners who want booking, transfers and confirmation texts on a $30 plan with 150 minutes. It also suits businesses whose callers speak languages other than English and Spanish, and it offers a free browser test and MIT-licensed code you can self-host. Pick another vendor if you book in Outlook or Acuity, or need a practice-management sync, AI replies to texts or a keypad menu.
+Digital Construct (ours) fits owners who want booking, transfers and confirmation texts on a $30 plan with 150 minutes. It also suits businesses whose callers speak languages other than English and Spanish, and it offers a free browser test and MIT-licensed code you can self-host. Pick another vendor if you book in Outlook or Acuity, or need a practice-management sync, AI replies to texts or a keypad menu.
 
 ### Choose a live service if calls need judgment
 
@@ -217,16 +217,16 @@ Live answering fits legal intake, sensitive calls and callers who want a person.
 
 ### Is there a free automated answering service?
 
-LobbyStack Free gives you 30 voice minutes a month and a phone number that answers real calls free for 14 days, with no card. Smith.ai's AI Free plan answers 25 real calls a month, then charges $3 per call. Other vendors offer trials; [what AI receptionists cost, vendor by vendor](/blog/ai-receptionist-savings/) lists them.
+Digital Construct Free gives you 30 voice minutes a month and a phone number that answers real calls free for 14 days, with no card. Smith.ai's AI Free plan answers 25 real calls a month, then charges $3 per call. Other vendors offer trials; [what AI receptionists cost, vendor by vendor](/blog/ai-receptionist-savings/) lists them.
 
 ### Can I keep my business number?
 
-Yes. Forward it to the service at your carrier, or port it to the provider. With LobbyStack, you forward your number to your LobbyStack number, or contact the team to port it. You pick which calls the service answers with the forwarding rule (step 6).
+Yes. Forward it to the service at your carrier, or port it to the provider. With Digital Construct, you forward your number to your Digital Construct number, or contact the team to port it. You pick which calls the service answers with the forwarding rule (step 6).
 
 ### What happens to spam calls?
 
-LobbyStack's receptionist can hang up on spam and abusive calls, and you can block a caller so LobbyStack rejects their calls without answering. Calls under 10 seconds and calls it ends as spam don't count toward your minutes. Upfirst doesn't bill spam, calls under 15 seconds or silent callers, and Goodcall doesn't count spam or wrong numbers. [Ambs Call Center](https://www.ambscallcenter.com/answering-service-pricing), a live service, bills solicitor calls to plan minutes.
+Digital Construct's receptionist can hang up on spam and abusive calls, and you can block a caller so Digital Construct rejects their calls without answering. Calls under 10 seconds and calls it ends as spam don't count toward your minutes. Upfirst doesn't bill spam, calls under 15 seconds or silent callers, and Goodcall doesn't count spam or wrong numbers. [Ambs Call Center](https://www.ambscallcenter.com/answering-service-pricing), a live service, bills solicitor calls to plan minutes.
 
 ## Try an AI receptionist before you forward a call
 
-Hear how an AI receptionist handles your calls before a customer does. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. If the calls sound right, Starter costs $30 a month for 150 minutes and a business number. There's no setup fee, and you can cancel anytime without a cancellation fee. [Start free](https://app.lobbystack.com/en/signup) or compare plans on the [pricing page](/pricing/).
+Hear how an AI receptionist handles your calls before a customer does. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. If the calls sound right, Starter costs $30 a month for 150 minutes and a business number. There's no setup fee, and you can cancel anytime without a cancellation fee. [Start free](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or compare plans on the [pricing page](/pricing/).

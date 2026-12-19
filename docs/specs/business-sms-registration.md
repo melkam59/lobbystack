@@ -6,23 +6,23 @@ Status: draft. It needs the decisions below and one approved pilot business befo
 
 A cloud business texts from the shared toll-free number, except for two kinds of text that use its own number: inbox replies and `STOP`, `START` and `HELP` replies. US carriers block unregistered local numbers with error 30034.
 
-Lobbystack's own campaign can't cover this traffic:
+Digital Construct's own campaign can't cover this traffic:
 
-- Its only campaign record is `FAILED` with error 30909. The campaign claims opt-in forms on lobbystack.com that don't exist.
+- Its only campaign record is `FAILED` with error 30909. The campaign claims opt-in forms on callcenter.srv1912542.hstgr.cloud that don't exist.
 - Rewriting the message flow wouldn't be enough. Twilio's error 30926 rejects a campaign that registers your company as the brand when messages go out for client businesses.
 
 AI text replies can't ship for US customers until this is solved.
 
 ## Solution
 
-LobbyStack registers each business that wants to text US numbers from a +1 local number. The owner answers one question first: is this a registered company?
+Digital Construct Call Center registers each business that wants to text US numbers from a +1 local number. The owner answers one question first: is this a registered company?
 
-- **Not registered:** an unincorporated owner gives a name, address, email and mobile number, then confirms a one-time passcode. LobbyStack creates a sole proprietor brand, and the owner gives no Business Number or EIN.
-- **Registered company:** the owner also gives the legal details and a Business Number or EIN. LobbyStack creates a low-volume standard brand. A registered company that can't give one stays unregistered, and its texts to US numbers stay off until it does. Canadian incorporations usually receive a Business Number automatically, so an owner who says the company has no tax number may still hold one. The form should say where to find it, and it should always ask for a "Business Number or EIN", because owners may not recognise "tax ID".
+- **Not registered:** an unincorporated owner gives a name, address, email and mobile number, then confirms a one-time passcode. Digital Construct Call Center creates a sole proprietor brand, and the owner gives no Business Number or EIN.
+- **Registered company:** the owner also gives the legal details and a Business Number or EIN. Digital Construct Call Center creates a low-volume standard brand. A registered company that can't give one stays unregistered, and its texts to US numbers stay off until it does. Canadian incorporations usually receive a Business Number automatically, so an owner who says the company has no tax number may still hold one. The form should say where to find it, and it should always ask for a "Business Number or EIN", because owners may not recognise "tax ID".
 
 Sole proprietor is the path for unincorporated owners only. It isn't the small-business default, and having no Business Number or EIN doesn't qualify a company for it: Twilio's rules exclude any registered company, even one with no number.
 
-Either way, LobbyStack works under the existing ISV primary profile, creates one campaign, and adds the number to the campaign's Messaging Service.
+Either way, Digital Construct Call Center works under the existing ISV primary profile, creates one campaign, and adds the number to the campaign's Messaging Service.
 
 The business sees the registration status in the dashboard. Until Twilio approves the campaign, texts to US numbers from that business's +1 number stay blocked, with a reason that names the registration. Canadian numbers texting Canadian recipients need no registration, so a Canadian business can use AI text replies without any of this. See [AI text replies](ai-sms-replies.md).
 
@@ -41,7 +41,7 @@ The primary profile is already approved with the identity `isv_reseller_or_partn
 ### Left for later
 
 - Moving a sole proprietor brand to a low-volume standard brand when the owner incorporates or outgrows its limits.
-- Registration through the public API, partner templates and `lobbystack onboard`. A partner's businesses need this before they can text.
+- Registration through the public API, partner templates and `callcenter onboard`. A partner's businesses need this before they can text.
 - Telnyx numbers. Self-hosters keep registering their own numbers.
 - AI text replies themselves. [AI text replies](ai-sms-replies.md) covers them. This spec makes the sender legal for US recipients, and campaigns must describe those replies from the first submission.
 
@@ -49,7 +49,7 @@ The primary profile is already approved with the identity `isv_reseller_or_partn
 
 Twilio's rule for error 30909 asks for every opt-in path, plus a public URL with the full verbal script. It also says the Terms and Conditions page must be hosted on your business website.
 
-Many small businesses won't have those pages. LobbyStack can host a public SMS page for each business, but nothing yet shows that reviewers accept it. Each failed review costs a non-refundable $15, so the pilot comes before the build.
+Many small businesses won't have those pages. Digital Construct Call Center can host a public SMS page for each business, but nothing yet shows that reviewers accept it. Each failed review costs a non-refundable $15, so the pilot comes before the build.
 
 ### Step 0: pilot
 
@@ -57,8 +57,8 @@ Register one real small business by hand:
 
 1. Pick an unregistered US or Canadian owner with a +1 number who can receive a passcode on a real mobile. The business doesn't need a website.
 2. Publish its SMS page with the verbal script, the inbound-text path, and links to its privacy and terms pages.
-3. Publish those privacy and terms pages. Nothing yet proves that reviewers accept pages LobbyStack hosts for the business, so the pilot tests that.
-4. Submit the sole proprietor brand and campaign, with LobbyStack as the campaign's reseller and a description that covers AI replies.
+3. Publish those privacy and terms pages. Nothing yet proves that reviewers accept pages Digital Construct Call Center hosts for the business, so the pilot tests that.
+4. Submit the sole proprietor brand and campaign, with Digital Construct Call Center as the campaign's reseller and a description that covers AI replies.
 5. Record the result here, including any rejection codes.
 
 The build starts after an approval. If reviewers reject hosted pages, the business has to publish the pages on its own site, and onboarding changes to match.
@@ -76,13 +76,13 @@ Every campaign says from its first submission that an AI assistant answers custo
 
 ### Reseller tag
 
-Twilio requires an ISV to name itself as the reseller on campaigns it submits for customers. Each campaign names LobbyStack that way. Twilio's sole proprietor rules state this outright, and its API guide doesn't name the field, so the pilot confirms the field and whether low-volume standard campaigns need it too.
+Twilio requires an ISV to name itself as the reseller on campaigns it submits for customers. Each campaign names Digital Construct Call Center that way. Twilio's sole proprietor rules state this outright, and its API guide doesn't name the field, so the pilot confirms the field and whether low-volume standard campaigns need it too.
 
 ### Data
 
 | Data | Where it lives |
 |---|---|
-| Legal name, Business Number or EIN, address, representative | Sent to Twilio. See open decision 2 for what LobbyStack keeps. |
+| Legal name, Business Number or EIN, address, representative | Sent to Twilio. See open decision 2 for what Digital Construct Call Center keeps. |
 | Profile, brand, campaign and Messaging Service SIDs | A new business-scoped table with RLS |
 | Status and last error codes | The same table |
 
@@ -151,7 +151,7 @@ The shared toll-free number can't carry this traffic. Twilio's error 30478 decli
 
 ### Message content
 
-Reviewers need each campaign to name one sender. The opt-in confirmation and the `HELP` and `START` replies on a business's own number lead with "LobbyStack" today (`packages/domain/src/server/sms.ts:58`). On a registered number they lead with the business's name.
+Reviewers need each campaign to name one sender. The opt-in confirmation and the `HELP` and `START` replies on a business's own number lead with "Digital Construct Call Center" today (`packages/domain/src/server/sms.ts:58`). On a registered number they lead with the business's name.
 
 ### Dashboard
 
@@ -195,11 +195,11 @@ Twilio's published figures, to confirm in the Console before launch:
 
 ## Open decisions
 
-1. **Who pays the fees?** Recommendation: LobbyStack pays the first submission for paying plans and passes on nothing. At $19.50 once and up to $2 a month, the fee is small against a subscription, and a form with a fee would slow signups.
-2. **Does LobbyStack keep the Business Number or EIN?** Recommendation: keep it only until Twilio accepts the profile, then clear it and store the last four digits. A rejected profile can ask the business to enter it again.
+1. **Who pays the fees?** Recommendation: Digital Construct Call Center pays the first submission for paying plans and passes on nothing. At $19.50 once and up to $2 a month, the fee is small against a subscription, and a form with a fee would slow signups.
+2. **Does Digital Construct Call Center keep the Business Number or EIN?** Recommendation: keep it only until Twilio accepts the profile, then clear it and store the last four digits. A rejected profile can ask the business to enter it again.
 3. **Which business runs the pilot?** It needs a +1 number, an unregistered owner, and a real mobile.
 4. **What happens to the failed campaign?** Recommendation: leave it. It has no campaign ID, and `usAppToPersonRegistered` on that Messaging Service doesn't mean a number can send.
-5. **One account, or one subaccount per business?** This spec assumes one account with a Messaging Service per business, Twilio's architecture #4, which Twilio allows. Twilio prefers #1, a subaccount per customer: a business that sends noncompliant traffic could otherwise get the primary account suspended, and per-business analytics are harder. Moving later has a price. Numbers, webhooks and registrations move to each subaccount, the carrier code gains per-business credentials, and Twilio's opt-out lists reset because they belong to the account, so LobbyStack has to export them first. Recommendation: decide before Step 0, because the pilot's brand and campaign would otherwise be the first thing to move.
+5. **One account, or one subaccount per business?** This spec assumes one account with a Messaging Service per business, Twilio's architecture #4, which Twilio allows. Twilio prefers #1, a subaccount per customer: a business that sends noncompliant traffic could otherwise get the primary account suspended, and per-business analytics are harder. Moving later has a price. Numbers, webhooks and registrations move to each subaccount, the carrier code gains per-business credentials, and Twilio's opt-out lists reset because they belong to the account, so Digital Construct Call Center has to export them first. Recommendation: decide before Step 0, because the pilot's brand and campaign would otherwise be the first thing to move.
 
 ## Sources
 

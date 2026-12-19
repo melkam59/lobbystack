@@ -8,7 +8,7 @@ vi.mock("@/lib/databases", async () => {
   return { getDatabase: () => ({ db: fakeBrandDatabase({ saved: async () => [], partners: () => [{ partnerId, name: "Bright Desk", subdomain: "bright.portal.example.test", logoVersion: "def" }] }) }) };
 });
 vi.mock("@/lib/error-reporting", () => ({ reportServerError: vi.fn() }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({ ...(await importOriginal<typeof import("@lobbystack/domain")>()), brandLogo: fixture.logo }));
+vi.mock("@callcenter/domain", async (importOriginal) => ({ ...(await importOriginal<typeof import("@callcenter/domain")>()), brandLogo: fixture.logo }));
 
 import { forgetCachedBranding } from "@/lib/branding";
 import { throughProxy } from "@/lib/proxy-pipeline.fake";
@@ -44,7 +44,7 @@ describe("the logo on each hostname", () => {
     expect(fixture.logo).not.toHaveBeenCalled();
 
     // A client's copy of the proxy's header can't get the partner's logo served as the host's.
-    await throughProxy(GET, "https://desk.example.test/api/branding/logo?v=def", { headers: { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" } });
+    await throughProxy(GET, "https://desk.example.test/api/branding/logo?v=def", { headers: { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" } });
     expect(fixture.logo).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ kind: "host" }), "logo");
   });
 });

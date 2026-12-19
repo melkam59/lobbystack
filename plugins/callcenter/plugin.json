@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "callcenter",
+  "version": "1.0.0",
+  "description": "Install, run and troubleshoot a self-hosted Digital Construct Call Center with Docker and an OpenAI API key, then add a phone number",
+  "author": {
+    "name": "Digital Construct Call Center",
+    "url": "https://callcenter.srv1912542.hstgr.cloud"
+  },
+  "homepage": "https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/quickstart",
+  "repository": "https://github.com/melkam59/callcenter",
+  "license": "MIT",
+  "keywords": ["callcenter", "self-hosting", "docker", "ai-receptionist", "voice-agent"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup/SKILL.md",
+      "interface": {
+        "displayName": "Digital Construct Call Center",
+        "shortDescription": "Run a self-hosted Digital Construct Call Center AI receptionist",
+        "longDescription": "Installs Digital Construct Call Center with Docker and an OpenAI API key, checks that it's healthy, fixes common problems, and walks you through adding a phone number.",
+        "developerName": "Digital Construct Call Center",
+        "category": "Coding",
+        "websiteURL": "https://callcenter.srv1912542.hstgr.cloud",
+        "defaultPrompt": [
+          "Set up Digital Construct Call Center on this machine.",
+          "My Digital Construct Call Center test call won't start. Find out why."
+        ]
+      }
+    }
+  }
+}

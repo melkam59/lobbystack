@@ -3,19 +3,19 @@ import { randomUUID } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { agents, apiKeys, auditLogs, businesses, calls, createDatabaseClient, inboxItems, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, storageObjects, unansweredQuestions, websiteIngestionJobs } from "@lobbystack/db";
-import { apiCallRecordingSchema, apiKnowledgeEntrySchema, apiKnowledgeSourceDetailSchema } from "@lobbystack/shared";
+import { agents, apiKeys, auditLogs, businesses, calls, createDatabaseClient, inboxItems, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, storageObjects, unansweredQuestions, websiteIngestionJobs } from "@callcenter/db";
+import { apiCallRecordingSchema, apiKnowledgeEntrySchema, apiKnowledgeSourceDetailSchema } from "@callcenter/shared";
 
 import { PublicApiError } from "./errors";
 import { generateApiKey } from "./apiKeys";
 import { answerKnowledgeQuestionForApi, completeMessageForApi, dismissKnowledgeQuestionForApi, getCallRecordingForApi, getKnowledgeSourceForApi, listKnowledgeQuestionsForApi, listKnowledgeSourcesForApi, searchKnowledgeForApi, type ApiKeyCaller } from "./operations";
 
 // Knowledge search, unanswered questions, messages and recording links through
-// the v1 operations, as the lobbystack_worker role the admin serves /api/v1
+// the v1 operations, as the callcenter_worker role the admin serves /api/v1
 // with, so RLS keeps each key inside its business.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -29,8 +29,8 @@ function roleUrl(role: string): string {
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 
 type Fixture = { businessId: string; caller: ApiKeyCaller };
 let a: Fixture;

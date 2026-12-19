@@ -2,12 +2,12 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { and, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { agents, businessHours, calls, numberRegistrations, conversations, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, messages, storageObjects, transcripts, websiteIngestionJobs } from "@lobbystack/db";
-import { affiliateCommissions, affiliatePayoutItems, affiliateProfiles, billingAccounts, billingTransactions, billingUsageEvents, billingUsageMonths, appointments, auditLogs, businessMemberships, contacts, productEvents, providerEvents, services, staff, users, businesses, notifications, outboxMessages, withBusinessTransaction, claimOutboxBatch, createDatabaseClient, enqueueOutbox, markOutboxFailed, listReembedBusinesses, listSchedulerBusinesses, listSummaryBackfillBusinesses, markOutboxPublished, prunePublishedOutbox, sessions, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, businessHours, calls, numberRegistrations, conversations, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, messages, storageObjects, transcripts, websiteIngestionJobs } from "@callcenter/db";
+import { affiliateCommissions, affiliatePayoutItems, affiliateProfiles, billingAccounts, billingTransactions, billingUsageEvents, billingUsageMonths, appointments, auditLogs, businessMemberships, contacts, productEvents, providerEvents, services, staff, users, businesses, notifications, outboxMessages, withBusinessTransaction, claimOutboxBatch, createDatabaseClient, enqueueOutbox, markOutboxFailed, listReembedBusinesses, listSchedulerBusinesses, listSummaryBackfillBusinesses, markOutboxPublished, prunePublishedOutbox, sessions, type Database, type DatabaseTransaction } from "@callcenter/db";
 import { generateAffiliatePayoutRun } from "./affiliates";
 import { getBillingUsageStatus, getWebVoiceBillingAllowance, getWidgetChatAllowance, reconcileBillingProviderEvent } from "./billing";
 import { periodKeyFor } from "./usage";
-import { DASHBOARD_TEST_CALL_WIDGET_ID } from "@lobbystack/shared";
+import { DASHBOARD_TEST_CALL_WIDGET_ID } from "@callcenter/shared";
 import { currentWebsiteIngestion } from "./activation";
 import { createBusiness } from "./tenancy";
 import { bookAppointment, cancelAppointment } from "./booking";
@@ -24,14 +24,14 @@ import { replaceBusinessHoursInTransaction } from "./catalog";
 import { claimNotificationDelivery, rescheduleAppointmentReminderInTransaction, transitionProcessingNotification } from "./notifications";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -53,7 +53,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
     await client!.db.insert(users).values(ids.map(id => ({ id, email: `${id}@example.invalid`, normalizedEmail: `${id}@example.invalid` })));
     try {
       const results = await Promise.allSettled(ids.map(userId => client!.db.transaction(async tx => {
-        await tx.execute(sql`set local role lobbystack_app`);
+        await tx.execute(sql`set local role callcenter_app`);
         return createBusiness({ db: tx as unknown as Database }, { userId, name, timezone: "UTC", businessType: "test" });
       })));
       expect(results.every(result => result.status === "fulfilled")).toBe(true);
@@ -69,7 +69,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
   it("rolls back business creation when the membership insert fails", async () => {
     const name = `Rollback ${randomUUID()}`;
     await expect(client!.db.transaction(async tx => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       return createBusiness({ db: tx as unknown as Database }, { userId: randomUUID(), name, timezone: "UTC", businessType: "test" });
     })).rejects.toThrow();
     expect(await client!.db.select({ id: businesses.id }).from(businesses).where(eq(businesses.name, name))).toHaveLength(0);
@@ -78,7 +78,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
     await rollbackTest(async tx => {
       const userIds = [randomUUID(), randomUUID()];
       await tx.insert(users).values(userIds.map(id => ({ id, email: `${id}@example.invalid`, normalizedEmail: `${id}@example.invalid` })));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const name = `Café ${randomUUID()}`;
       const first = await createBusiness({ db: tx as unknown as Database }, { userId: userIds[0]!, name, timezone: "UTC", businessType: "test" });
       const second = await createBusiness({ db: tx as unknown as Database }, { userId: userIds[1]!, name: name.replace("Café", "Cafe"), timezone: "UTC", businessType: "test" });
@@ -109,7 +109,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       await blocker.query("begin");
       await blocker.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [employeeId]);
       pending = Promise.allSettled(["12:00", "12:15"].map((time, index) => client!.db.transaction(async (tx) => {
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         return bookAppointment({ db: tx as unknown as Database }, { businessId, serviceId, preferredStaffId: employeeId, startsAt: `2030-01-01T${time}:00Z`, timezone: "UTC", contactPhone: `+1555555010${index}`, sourceChannel: "voice" });
       })));
       // Both requests must actually reach PostgreSQL before releasing the barrier.
@@ -147,7 +147,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       await blocker.query("begin");
       const firstContact = (await blocker.query<{ id: string; pid: number }>("insert into contacts (business_id, phone) values ($1, $2) returning id, pg_backend_pid() as pid", [businessId, phone])).rows[0]!;
       pending = client!.db.transaction(async (tx) => {
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         return await receiveInboundSms({ db: tx as unknown as Database }, { businessId, providerMessageId: `SM${randomUUID()}`, from: phone, to: "+15555550100", body: "Can I book Friday at 3?", payload: {} });
       });
       await vi.waitFor(async () => {
@@ -183,7 +183,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
           { businessId, callId, sequence: 1, speaker: "caller", text: "expired", expiresAt: new Date(0) },
           { businessId, callId, sequence: 2, speaker: "caller", text: "retained", expiresAt: new Date(now.getTime() + 86400000) },
         ]);
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         const context = { db: tx as unknown as Database };
         expect(await runPrivacyRetentionSweep(context, { businessId, now })).toMatchObject({ scrubbedMessages: 0, deletedTranscripts: 0 });
         vi.stubEnv("CONTENT_RETENTION_ENABLED", "true");
@@ -224,7 +224,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       ]);
       // An expired free transcript prepared before switching to the worker role.
       await tx.insert(transcripts).values({ businessId: freeBusinessId, callId: freeCallId, sequence: 2, speaker: "caller", text: "expired free", expiresAt: new Date(0) });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       const daysBetween = (later: Date, earlier: Date) => Math.round((later.getTime() - earlier.getTime()) / 86_400_000);
 
@@ -270,7 +270,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
         ]);
         await tx.insert(knowledgeChunks).values({ businessId, documentId: existing[businessId]!, sequence: 0, content: "x".repeat(1_040_000), contentHash: "existing" });
       }
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       const text = "Parking is behind the building. ".repeat(500);
       const embeddings = chunkText(text).map(() => Array.from({ length: 1536 }, () => 0.01));
@@ -320,7 +320,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
         { businessId, title: "Parking", content: "Free parking behind the building.", priority: 0 },
         { businessId, title: "Services", content: "Checkups and vaccinations.", priority: 5 },
       ]);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
 
       const input = await loadBusinessProfileInput({ db }, { businessId });
@@ -361,7 +361,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       await tx.insert(knowledgeDocuments).values(pages.map((page) => ({ id: page.id, businessId, sourceType: "website", title: `Service ${page.index}`, sourceUrl: `https://budget.example/services/${page.index}`, status: "indexed", createdAt: new Date(Date.UTC(2026, 0, 1, 0, page.index)) })));
       const paragraph = "We offer this service across the city with careful, well-trained staff. ".repeat(60);
       await tx.insert(knowledgeChunks).values(pages.flatMap((page) => [0, 1].map((sequence) => ({ businessId, documentId: page.id, sequence, content: paragraph, contentHash: `${page.index}:${sequence}` }))));
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const input = await loadBusinessProfileInput({ db: tx as unknown as Database }, { businessId });
       const used = input!.sources.reduce((total, source) => total + countKnowledgeTokens(`${source.title}\n${source.text}\n`), 0);
       expect(used).toBeLessThanOrEqual(PROFILE_SOURCE_TOKENS);
@@ -385,7 +385,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
         { businessId, documentId: contact, sequence: 3, content: "Radno vreme: Pon-Pet 09-12h i 13-20h, Sub 09-15h.", contentHash: "b" },
         { businessId, documentId: pricing, sequence: 0, content: "Šišanje 1200, farbanje 4500.", contentHash: "c" },
       ]);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
 
       const input = await loadBusinessHoursInput({ db }, { businessId });
@@ -419,7 +419,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Recording retention", timezone: "UTC", businessType: "test", deploymentMode: "cloud" });
       await tx.insert(conversations).values({ id: conversationId, businessId, channel: "voice" });
       await tx.insert(calls).values({ id: callId, businessId, conversationId, providerCallId: randomUUID(), transport: "voice", status: "completed", startedAt: new Date() });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       const storage = {
         createUpload: async () => ({ url: "https://example.invalid" }),
@@ -448,7 +448,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       const [employee] = await tx.insert(staff).values({ businessId, name: "Test", timezone: "UTC" }).returning();
       const [service] = await tx.insert(services).values({ businessId, name: "Test", slug: "test", durationMinutes: 30 }).returning();
       const [appointment] = await tx.insert(appointments).values({ businessId, contactId: contact!.id, staffId: employee!.id, serviceId: service!.id, startsAt: new Date("2030-01-01T12:00:00Z"), endsAt: new Date("2030-01-01T12:30:00Z"), timezone: "UTC", sourceChannel: "operator" }).returning();
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const db = tx as unknown as Database;
       const input = { businessId, userId, appointmentId: appointment!.id };
       await cancelAppointment({ db }, input);
@@ -468,7 +468,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       const businessId = randomUUID();
       const appointmentId = randomUUID();
       await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Reliability test", timezone: "UTC", businessType: "test" });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       await withBusinessTransaction(db, { businessId, actorType: "worker" }, async (workerTx) => {
         const [old] = await workerTx.insert(notifications).values({ businessId, kind: "appointment_reminder", channel: "sms", relatedId: appointmentId, scheduledFor: new Date(0), status: "processing" }).returning();
@@ -495,7 +495,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       const businessId = randomUUID();
       const appointmentId = randomUUID();
       await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Delivered reminder test", timezone: "UTC", businessType: "test", telemetryEnabled: false });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       await withBusinessTransaction(db, { businessId, actorType: "worker" }, async (workerTx) => {
         const [delivered] = await workerTx.insert(notifications).values({ businessId, kind: "appointment_reminder", channel: "sms", relatedId: appointmentId, scheduledFor: new Date(0), status: "sent" }).returning();
@@ -515,7 +515,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
 
   it("fences stale completion and failure after same-dispatcher reclaim", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_dispatcher`);
+      await tx.execute(sql`set local role callcenter_dispatcher`);
       await tx.execute(sql`select set_config('app.actor_type', 'dispatcher', true)`);
       const db = tx as unknown as Database;
       const id = await enqueueOutbox(tx, { topic: "realtime.publish", aggregateType: "test", dedupeKey: randomUUID(), payload: {}, availableAt: new Date("2000-01-01") });
@@ -540,7 +540,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
 
   it("prunes old published outbox rows but keeps pending, dead-lettered, recent and onboarding rows", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_dispatcher`);
+      await tx.execute(sql`set local role callcenter_dispatcher`);
       await tx.execute(sql`select set_config('app.actor_type', 'dispatcher', true)`);
       const old = new Date("2000-01-01");
       const row = (topic: string, fields: Partial<typeof outboxMessages.$inferInsert>) => ({ topic, aggregateType: "test", dedupeKey: randomUUID(), payload: {}, ...fields });
@@ -601,7 +601,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       ]);
 
       // The function trusts only the dispatcher's login identity.
-      await tx.execute(sql`set local session authorization lobbystack_dispatcher`);
+      await tx.execute(sql`set local session authorization callcenter_dispatcher`);
       const listed = await listSchedulerBusinesses(tx as unknown as Database);
       expect(new Map(listed.filter((row) => expected.has(row.id)).map((row) => [row.id, row.active]))).toEqual(expected);
       // The dispatcher no longer reads memberships itself. Each denied query
@@ -609,7 +609,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       // Drizzle wraps the driver error; the PostgreSQL message is on the cause.
       await expect(tx.transaction((inner) => inner.execute(sql`select business_id from public.business_memberships limit 1`))).rejects.toMatchObject({ cause: { message: expect.stringMatching(/permission denied/) } });
       await tx.execute(sql`reset session authorization`);
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       await expect(withBusinessTransaction(tx as unknown as Database, { actorType: "worker" }, (inner) => inner.execute(sql`select * from app.list_scheduler_businesses()`))).rejects.toMatchObject({ cause: { message: expect.stringMatching(/permission denied/) } });
       await tx.execute(sql`reset session authorization`);
     });
@@ -630,12 +630,12 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
         [await business(["approved", "rejected"]), false],
       ]);
 
-      await tx.execute(sql`set local session authorization lobbystack_dispatcher`);
+      await tx.execute(sql`set local session authorization callcenter_dispatcher`);
       const listed = await listSchedulerBusinesses(tx as unknown as Database);
       expect(new Map(listed.filter((row) => expected.has(row.id)).map((row) => [row.id, row.openRegistration]))).toEqual(expected);
       await tx.execute(sql`reset session authorization`);
       // Only the dispatcher lists them.
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       await expect(withBusinessTransaction(tx as unknown as Database, { actorType: "worker" }, (inner) => inner.execute(sql`select * from app.list_open_number_registration_businesses()`))).rejects.toMatchObject({ cause: { message: expect.stringMatching(/permission denied/) } });
       await tx.execute(sql`reset session authorization`);
     });
@@ -672,7 +672,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       const previousFormat = await business("generated", { snippet: true }, "f".repeat(64));
       const all = new Set<string>([empty, withSnippet, withDocument, unindexed, generated, written, otherModel, neverEmbedded, failed, summaryOnly, previousFormat]);
 
-      await tx.execute(sql`set local session authorization lobbystack_dispatcher`);
+      await tx.execute(sql`set local session authorization callcenter_dispatcher`);
       const db = tx as unknown as Database;
       expect((await listSummaryBackfillBusinesses(db)).filter((id) => all.has(id)).sort()).toEqual([withSnippet, withDocument, written, summaryOnly, previousFormat].sort());
       // An entry not embedded yet needs the job too (migration 0244).
@@ -691,7 +691,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       const [profile] = await tx.insert(affiliateProfiles).values({ userId, referralCode: randomUUID(), payoutEmail: email }).returning();
       const [payment] = await tx.insert(billingTransactions).values({ businessId, kind: "order", sourceId: randomUUID(), status: "paid", amountCents: 100_000, currency: "usd", occurredAt: new Date("1999-01-01") }).returning();
       const [commission] = await tx.insert(affiliateCommissions).values({ affiliateProfileId: profile!.id, referredBusinessId: businessId, sourceKey: randomUUID(), billingTransactionId: payment!.id, amountCents: 100_000, commissionCents: 20_000, currency: "usd", occurredAt: new Date("1999-01-01"), clearsAt: new Date("1999-02-01") }).returning();
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const context = { db: tx as unknown as Database };
       const input = { periodKey: `test-${randomUUID().slice(0, 8)}`, createdAt: "2000-01-01T00:00:00Z" };
       const first = await generateAffiliatePayoutRun(context, input);
@@ -713,12 +713,12 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
 
   it("serializes concurrent payout generation across periods", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       await generateAffiliatePayoutRun({ db: tx as unknown as Database }, { periodKey: `test-${randomUUID().slice(0, 8)}`, createdAt: "2000-01-01T00:00:00Z" });
       let failure: unknown;
       try {
         await rollbackTest(async (otherTx) => {
-          await otherTx.execute(sql`set local role lobbystack_worker`);
+          await otherTx.execute(sql`set local role callcenter_worker`);
           await otherTx.execute(sql`set local lock_timeout = '100ms'`);
           await generateAffiliatePayoutRun({ db: otherTx as unknown as Database }, { periodKey: `test-${randomUUID().slice(0, 8)}`, createdAt: "2000-01-01T00:00:00Z" });
         });
@@ -751,7 +751,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       // second start. Without that lock this acquisition succeeds immediately.
       let blocked: unknown;
       await rollbackTest(async (tx) => {
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         await reconcileBillingProviderEvent({ db: tx as unknown as Database }, { businessId, providerEventId: events[0]!.id });
         try {
           await client!.db.transaction(async (other) => {
@@ -820,7 +820,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
     let blocked: unknown;
     await rollbackTest(async (tx) => {
       await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Usage lock test", timezone: "UTC", businessType: "test" });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const status = await getBillingUsageStatus({ db: tx as unknown as Database }, { businessId });
       try {
         await client!.db.transaction(async (other) => {
@@ -848,7 +848,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
         { businessId, periodKey, sourceKey: `voice:${randomUUID()}`, usageKind: "voice_seconds", quantity: 1_800, planAtRecordTime: "free_cloud", syncStatus: "skipped" },
         ...Array.from({ length: 50 }, () => ({ businessId, periodKey, sourceKey: `chat:${randomUUID()}`, usageKind: "chat_ai_tokens", quantity: 1, planAtRecordTime: "free_cloud", syncStatus: "skipped" })),
       ]);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       expect(await getWidgetChatAllowance({ db }, { businessId })).toEqual({ allowed: false, errorCode: "chat_ai_limit_reached", plan: "free_cloud" });
       expect(await getWebVoiceBillingAllowance({ db }, { businessId })).toEqual({ allowed: false, errorCode: "voice_limit_reached", maxDurationMs: 0, plan: "free_cloud" });
@@ -866,7 +866,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       await call.query("select pg_advisory_xact_lock(hashtextextended($1, 0))", [`billing-usage:${businessId}:${periodKeyFor()}`]);
       await rollbackTest(async (tx) => {
         await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Allowance lock test", timezone: "UTC", businessType: "test" });
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         // Waiting for the lock fails with lock_not_available instead of hanging the test.
         await tx.execute(sql`set local lock_timeout = '250ms'`);
         const db = tx as unknown as Database;
@@ -1010,7 +1010,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
         { id: expired, businessId, objectKey: `${businessId}/knowledge/${expired}/old.pdf`, purpose: "knowledge", fileName: "old.pdf", contentType: "application/pdf", contentLength: 4, checksum: "c3VtCg==", status: "pending", expiresAt: new Date(Date.now() - 60_000) },
         { id: ready, businessId, objectKey: `${businessId}/knowledge/${ready}/done.pdf`, purpose: "knowledge", fileName: "done.pdf", contentType: "application/pdf", contentLength: 4, checksum: "c3VtCg==", status: "ready" },
       ]);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const context = { db: tx as unknown as Database };
 
       expect(await pendingUploadTarget(context, { userId: owner, businessId, objectId: knowledge })).toEqual({ key: `${businessId}/knowledge/${knowledge}/doc.pdf`, contentType: "application/pdf", length: 4, checksum: "c3VtCg==" });
@@ -1070,7 +1070,7 @@ describe.skipIf(!testUrl)("reliability against dedicated PostgreSQL roles", () =
       await tx.insert(businesses).values({ id: businessId, slug: businessId, name: "Voice bind fence test", timezone: "UTC", businessType: "test", telemetryEnabled: false });
       await tx.insert(conversations).values({ id: conversationId, businessId, channel: "web_voice" });
       await tx.insert(calls).values({ id: callId, businessId, conversationId, providerCallId: `webcall_${callId}`, transport: "web_voice", provider: "openai_realtime", status: "started", startedAt: new Date(Date.now() - 60 * 60_000), webCallMaxDurationMs: 300_000 });
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const db = tx as unknown as Database;
       // A late bind replaces the placeholder with the real provider call ID. It must run
       // under the worker RLS context, otherwise FORCE RLS filters the write to zero rows.

@@ -2,7 +2,7 @@ import { createHash, createHmac } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { CALENDLY_PLAN_ERROR } from "@lobbystack/shared";
+import { CALENDLY_PLAN_ERROR } from "@callcenter/shared";
 
 import { CALENDLY_SCOPES, CalendlyApiError, CalendlyCalendarProvider, CalendlyOAuthRefreshError, CalendlyPlanError, CalendlyRateLimitError, calendlyCalendarConfigFromEnv, calendlyCalendarConfigProblem, calendlyCodeChallenge, calendlyPlaceholderEmail, verifyCalendlyWebhookSignature } from "./calendar";
 
@@ -44,7 +44,7 @@ function routes(...handlers: Route[]) {
 const body = (init: RequestInit) => JSON.parse(String(init.body)) as Record<string, any>;
 const posted = (calls: Array<{ url: URL; init: RequestInit }>) => calls.filter((call) => call.init.method === "POST").map((call) => call.url.pathname);
 const created = (id: string) => resource({ event: `${api}/scheduled_events/${id}` }, 201);
-const cancelled = () => resource({ canceled_by: "LobbyStack" }, 201);
+const cancelled = () => resource({ canceled_by: "Digital Construct Call Center" }, 201);
 const noEvents = on("GET", "/scheduled_events", () => page([]));
 const haircut = on("GET", "/event_types/ET1", () => resource(eventType()));
 
@@ -130,7 +130,7 @@ describe("account and event types", () => {
     const paid = routes(eventTypes, on("GET", "/organizations/O1", () => resource({ plan: "standard", stage: "paid" })));
     await expect(new CalendlyCalendarProvider(config).listCalendars({ accessToken: "access" })).resolves.toEqual([
       { id: "ET1", summary: "Haircut", primary: false, accessRole: "owner" },
-      { id: "ET2", summary: "Consult", primary: false, accessRole: "reader", unwritableReason: "This event type requires an answer to Which clinic?, which LobbyStack can't give." },
+      { id: "ET2", summary: "Consult", primary: false, accessRole: "reader", unwritableReason: "This event type requires an answer to Which clinic?, which Digital Construct Call Center can't give." },
     ]);
     expect(paid.some((call) => call.url.pathname === "/organizations/O1")).toBe(true);
     routes(eventTypes, on("GET", "/organizations/O1", () => resource({ plan: "basic", stage: "free" })));
@@ -187,8 +187,8 @@ describe("booking", () => {
       event_type: eventTypeUri, start_time: "2026-11-02T15:00:00Z",
       invitee: { name: "Ada Lovelace", email, timezone: "America/Toronto" },
       location: { kind: "outbound_call", location: "+15145550100" },
-      questions_and_answers: [{ question: "Anything else?", answer: "Booked by LobbyStack. Ada Lovelace, +15145550100", position: 1 }, { question: "Mobile", answer: "+15145550100", position: 2 }],
-      tracking: { utm_source: "lobbystack", utm_content: appointmentId },
+      questions_and_answers: [{ question: "Anything else?", answer: "Booked by Digital Construct Call Center. Ada Lovelace, +15145550100", position: 1 }, { question: "Mobile", answer: "+15145550100", position: 2 }],
+      tracking: { utm_source: "callcenter", utm_content: appointmentId },
     });
   });
 
@@ -206,7 +206,7 @@ describe("booking", () => {
     expect(posted(calls)).toEqual(["/invitees"]);
   });
 
-  // Anyone can give an address, so a booking at the same time under it only counts once LobbyStack's tag proves it's this appointment's.
+  // Anyone can give an address, so a booking at the same time under it only counts once Digital Construct Call Center's tag proves it's this appointment's.
   it("with a real email, doesn't take over someone else's booking at the same time", async () => {
     const theirs = event("THEIRS", write.startsAt, write.endsAt);
     const calls = routes(haircut, on("GET", "/scheduled_events", () => page([theirs])),
@@ -220,7 +220,7 @@ describe("booking", () => {
   it("with a real email, reuses the booking a retry already made for this appointment", async () => {
     const ours = event("OURS", write.startsAt, write.endsAt);
     const calls = routes(haircut, on("GET", "/scheduled_events", () => page([ours])),
-      on("GET", "/scheduled_events/OURS/invitees", () => page([{ email: "ada@example.com", tracking: { utm_source: "lobbystack", utm_content: appointmentId } }])));
+      on("GET", "/scheduled_events/OURS/invitees", () => page([{ email: "ada@example.com", tracking: { utm_source: "callcenter", utm_content: appointmentId } }])));
     await expect(new CalendlyCalendarProvider(config).upsertEvent(withEmail)).resolves.toEqual({ externalEventId: "OURS" });
     expect(posted(calls)).toEqual([]);
   });
@@ -228,7 +228,7 @@ describe("booking", () => {
   it("with a real email, never cancels a booking tagged for another appointment", async () => {
     const other = event("OTHER", write.startsAt, write.endsAt);
     const calls = routes(haircut, on("GET", "/scheduled_events", () => page([other])),
-      on("GET", "/scheduled_events/OTHER/invitees", () => page([{ email: "ada@example.com", tracking: { utm_source: "lobbystack", utm_content: "another-appointment" } }])),
+      on("GET", "/scheduled_events/OTHER/invitees", () => page([{ email: "ada@example.com", tracking: { utm_source: "callcenter", utm_content: "another-appointment" } }])),
       on("POST", "/invitees", () => created("E2")));
     await expect(new CalendlyCalendarProvider(config).upsertEvent(withEmail)).resolves.toEqual({ externalEventId: "E2" });
     expect(posted(calls).some((path) => path.includes("cancellation"))).toBe(false);
@@ -283,7 +283,7 @@ describe("booking", () => {
     const calls = routes(haircut, noEvents, on("GET", "/scheduled_events/E1", () => resource(stored)), on("POST", "/invitees", () => created("E2")), on("POST", "/scheduled_events/E1/cancellation", cancelled));
     await expect(new CalendlyCalendarProvider(config).upsertEvent({ ...write, eventId: "E1" })).resolves.toEqual({ externalEventId: "E2" });
     expect(posted(calls)).toEqual(["/invitees", "/scheduled_events/E1/cancellation"]);
-    expect(body(calls.find((call) => call.url.pathname.endsWith("/cancellation"))!.init)).toEqual({ reason: "Canceled in LobbyStack" });
+    expect(body(calls.find((call) => call.url.pathname.endsWith("/cancellation"))!.init)).toEqual({ reason: "Canceled in Digital Construct Call Center" });
   });
 
   it("keeps the old booking when the new time is refused", async () => {
@@ -379,12 +379,12 @@ describe("cancelling", () => {
 describe("changes made in Calendly", () => {
   const window = { accessToken: "access", calendarId: "ET1", startsAt: "2026-11-01T00:00:00.000Z", endsAt: "2026-12-01T00:00:00.000Z" };
 
-  it("reports cancellations and moves, follows a chain of moves, and skips LobbyStack's own cancellations", async () => {
+  it("reports cancellations and moves, follows a chain of moves, and skips Digital Construct Call Center's own cancellations", async () => {
     const calls = routes(
       on("GET", "/scheduled_events", () => page([
         event("GONE", "2026-11-05T10:00:00Z", "2026-11-05T10:30:00Z", { status: "canceled" }),
         event("MOVED", "2026-11-06T10:00:00Z", "2026-11-06T10:30:00Z", { status: "canceled" }),
-        event("OURS", "2026-11-07T10:00:00Z", "2026-11-07T10:30:00Z", { status: "canceled", cancellation: { reason: "Canceled in LobbyStack" } }),
+        event("OURS", "2026-11-07T10:00:00Z", "2026-11-07T10:30:00Z", { status: "canceled", cancellation: { reason: "Canceled in Digital Construct Call Center" } }),
         event("OTHER", "2026-11-08T10:00:00Z", "2026-11-08T10:30:00Z", { status: "canceled", event_type: `${api}/event_types/OTHER` }),
       ])),
       on("GET", "/scheduled_events/GONE/invitees", () => page([{ new_invitee: null }])),
@@ -406,11 +406,11 @@ describe("changes made in Calendly", () => {
     await expect(new CalendlyCalendarProvider(config).getBookingChanges(window)).resolves.toEqual({ cancelled: ["MOVED"], moved: [] });
   });
 
-  it("leaves a move alone when LobbyStack canceled its new booking", async () => {
+  it("leaves a move alone when Digital Construct Call Center canceled its new booking", async () => {
     routes(
       on("GET", "/scheduled_events", () => page([event("MOVED", "2026-11-06T10:00:00Z", "2026-11-06T10:30:00Z", { status: "canceled" })])),
       on("GET", "/scheduled_events/MOVED/invitees", () => page([{ new_invitee: `${api}/scheduled_events/STEP/invitees/I2` }])),
-      on("GET", "/scheduled_events/STEP", () => resource(event("STEP", "2026-11-09T10:00:00Z", "2026-11-09T10:30:00Z", { status: "canceled", cancellation: { reason: "Canceled in LobbyStack" } }))));
+      on("GET", "/scheduled_events/STEP", () => resource(event("STEP", "2026-11-09T10:00:00Z", "2026-11-09T10:30:00Z", { status: "canceled", cancellation: { reason: "Canceled in Digital Construct Call Center" } }))));
     await expect(new CalendlyCalendarProvider(config).getBookingChanges(window)).resolves.toEqual({ cancelled: [], moved: [] });
   });
 

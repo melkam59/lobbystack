@@ -3,7 +3,7 @@ import type {
   AvailabilitySlot,
   ClosureWindow,
   HoursWindow,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 import { DateTime } from "luxon";
 
 type ExistingAppointment = {

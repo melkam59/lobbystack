@@ -1,0 +1,28 @@
+# Wraps one folder of brand/out (admin, worker or migrator) in a plain Node image.
+FROM node:26.14.0-bookworm-slim@sha256:c54438ba7af5c051f986abcbd084d07111a0c442343f3c27941806a4dddcb57c AS base
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+ARG SERVICE_VERSION=development
+ENV NODE_ENV=production SERVICE_VERSION=$SERVICE_VERSION
+LABEL org.opencontainers.image.revision=$SERVICE_VERSION
+WORKDIR /app
+RUN groupadd --system --gid 1001 callcenter && useradd --system --uid 1001 --gid callcenter callcenter && \
+    mkdir -p /var/lib/callcenter/storage && chown -R callcenter:callcenter /var/lib/callcenter && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
+FROM base AS migrator
+COPY --chown=callcenter:callcenter migrator/ ./
+USER callcenter
+CMD ["node_modules/.bin/tsx", "dist/cli.js", "migrate"]
+
+FROM base AS worker
+COPY --chown=callcenter:callcenter worker/ ./
+USER callcenter
+EXPOSE 3002
+CMD ["node", "dist/runtime/index.js"]
+
+FROM base AS admin
+ENV PORT=3000 HOSTNAME=0.0.0.0
+COPY --chown=callcenter:callcenter admin/ ./
+USER callcenter
+EXPOSE 3000
+CMD ["node", "--require", "/app/one-origin.cjs", "apps/admin/server.js"]

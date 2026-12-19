@@ -3,12 +3,12 @@ import type { SQL } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ transaction: vi.fn(), requireAdmin: vi.fn(), requireMember: vi.fn(), createSnippet: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.transaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.transaction }));
 vi.mock("../authz", () => ({ requireBusinessAdmin: mocks.requireAdmin, requireBusinessMembership: mocks.requireMember }));
 vi.mock("./knowledge", () => ({ createKnowledgeSnippetInTransaction: mocks.createSnippet }));
 
-import { unansweredQuestions } from "@lobbystack/db";
-import { apiKnowledgeEntryCreateSchema } from "@lobbystack/shared";
+import { unansweredQuestions } from "@callcenter/db";
+import { apiKnowledgeEntryCreateSchema } from "@callcenter/shared";
 import { answerUnansweredQuestion, dismissUnansweredQuestion, normalizeUnansweredQuestion, recordUnansweredQuestion } from "./unansweredQuestions";
 
 type Values = Record<string, unknown>;

@@ -115,7 +115,7 @@ describe("knowledge ranking", () => {
 
 describe("price questions", () => {
   it.each([
-    "how much does a call cost", "How much does LobbyStack cost per month?", "What are your prices?", "Is there a setup fee?", "Do you charge for extra minutes?",
+    "how much does a call cost", "How much does Digital Construct Call Center cost per month?", "What are your prices?", "Is there a setup fee?", "Do you charge for extra minutes?",
     "combien coûte un appel", "Quels sont vos TARIFS ?", "C'est combien par mois ?", "Y a-t-il des frais d'installation ?",
     "¿cuánto cuesta una llamada?", "¿Cuál es el precio del plan Pro?",
     "koliko košta poziv", "Koja je cena?", "Kolika je cijena?",

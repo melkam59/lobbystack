@@ -23,12 +23,12 @@ vi.mock("ioredis", () => ({
     disconnect() {}
   },
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return { ...actual, listenForBrandChanges: vi.fn(actual.listenForBrandChanges) };
 });
 
-const { listenForBrandChanges } = await import("@lobbystack/domain");
+const { listenForBrandChanges } = await import("@callcenter/domain");
 const { listenForBrandChangesOnce, redisBrandChanges } = await import("./brand-changes");
 
 afterEach(() => {
@@ -60,7 +60,7 @@ describe("brand changes over Redis", () => {
     // Subscribing waits for Redis rather than failing while it's down.
     expect(subscriber!.options).toMatchObject({ lazyConnect: true, maxRetriesPerRequest: null });
     expect(listenForBrandChanges).toHaveBeenCalledOnce();
-    await vi.waitFor(() => expect(subscriber!.subscribe).toHaveBeenCalledWith("lobbystack:brand-changes"));
+    await vi.waitFor(() => expect(subscriber!.subscribe).toHaveBeenCalledWith("callcenter:brand-changes"));
     expect(subscriber!.emitter.listenerCount("message")).toBe(1);
   });
 
@@ -71,7 +71,7 @@ describe("brand changes over Redis", () => {
     // The earlier test's listener still runs in this module, so start from a fresh copy.
     vi.resetModules();
     const fresh = await import("./brand-changes");
-    const { listenForBrandChanges: listen } = await import("@lobbystack/domain");
+    const { listenForBrandChanges: listen } = await import("@callcenter/domain");
     vi.mocked(listen).mockRejectedValueOnce(failure);
     fresh.listenForBrandChangesOnce();
     await vi.waitFor(() => expect(mocks.report).toHaveBeenCalledWith(failure, { operation: "listen_for_brand_changes" }));

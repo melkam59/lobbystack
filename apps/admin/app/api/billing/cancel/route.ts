@@ -1,10 +1,10 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { billingAccounts } from "@lobbystack/db";
-import { recordProductEventBestEffort } from "@lobbystack/domain";
-import { PolarBillingProvider, type PolarCancellationReason } from "@lobbystack/providers";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { billingAccounts } from "@callcenter/db";
+import { recordProductEventBestEffort } from "@callcenter/domain";
+import { PolarBillingProvider, type PolarCancellationReason } from "@callcenter/providers";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 import { jsonError } from "@/lib/api-helpers";
 import { isCancellationReason, type CancellationReason } from "@/lib/billing-cancellation";
 import { operatorRoute } from "@/lib/operator-request";

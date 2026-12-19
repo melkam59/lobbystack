@@ -1,7 +1,7 @@
 import { and, eq, isNull, notInArray, sql } from "drizzle-orm";
 
-import { phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { phoneNumbers, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { postBusinessNotificationInTransaction } from "./businessNotifications";

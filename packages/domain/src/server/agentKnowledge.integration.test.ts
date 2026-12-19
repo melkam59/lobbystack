@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { agentKnowledgeExclusions, agents, billingAccounts, businessContextSnapshots, createDatabaseClient, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, users, websiteIngestionJobs, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import type { SnapshotAgent } from "@lobbystack/shared";
+import { agentKnowledgeExclusions, agents, billingAccounts, businessContextSnapshots, createDatabaseClient, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, users, websiteIngestionJobs, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import type { SnapshotAgent } from "@callcenter/shared";
 import { snapshotForAgent } from "../snapshot";
 
 import { applyKnowledgeAction, listKnowledgeSources, listWebsitePages } from "./agentKnowledge";
@@ -17,14 +17,14 @@ import { createBusiness } from "./tenancy";
 // test runs in a transaction that rolls back.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Agent knowledge integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -35,7 +35,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   })).rejects.toBe(rollback);
 }
 
-async function as(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker" | null) {
+async function as(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker" | null) {
   await tx.execute(sql`reset role`);
   if (role) await tx.execute(sql.raw(`set local role ${role}`));
 }
@@ -43,7 +43,7 @@ async function as(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_
 async function seed(tx: DatabaseTransaction) {
   const userId = randomUUID();
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Owner" });
-  await as(tx, "lobbystack_app");
+  await as(tx, "callcenter_app");
   const context = { db: tx as unknown as Database };
   const { businessId } = await createBusiness(context, { userId, name: "Harbor Dental", timezone: "UTC", businessType: "dental" });
   await as(tx, null);
@@ -71,7 +71,7 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       await document({ title: "Parking", text: "Free parking behind the clinic." });
       await document({ title: "Night parking", text: "After hours, parking is on Elm Street.", agentId: evening });
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "parking", evening)).toEqual(["Night parking", "Parking"]);
       expect(await found(context, businessId, "parking", front)).toEqual(["Parking"]);
       // No agent reads as the default agent.
@@ -84,17 +84,17 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       const { context, userId, businessId, front, evening, document } = await seed(tx);
       const prices = await document({ title: "Prices", text: "A cleaning costs 120 dollars." });
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "file", id: prices }] });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "cleaning", evening)).toEqual([]);
       expect(await found(context, businessId, "cleaning", front)).toEqual(["Prices"]);
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       const listed = await listKnowledgeSources(context, { userId, businessId, agentId: evening });
       expect(listed.shared.find((source) => source.id === prices)).toMatchObject({ kind: "file", agentActive: false, active: true });
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_enable", agentId: evening, items: [{ type: "file", id: prices }] });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "cleaning", evening)).toEqual(["Prices"]);
     });
   });
@@ -107,7 +107,7 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       const team = await document({ title: "Team", text: "Our harbor dentists.", sourceType: "website", sourceUrl: "https://harbor.example/team", websiteDocumentId: home });
       await document({ title: "Hours", text: "The harbor clinic opens at nine.", sourceType: "website", sourceUrl: "https://www.harbor.example/hours", websiteDocumentId: home });
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       // The business page lists the website as one row.
       const business = await listKnowledgeSources(context, { userId, businessId });
       expect(business.shared).toHaveLength(1);
@@ -115,25 +115,25 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       expect((await listWebsitePages(context, { userId, businessId, documentId: team })).pages.map((page) => [page.title, page.removable])).toEqual([["Home", false], ["Team", true], ["Hours", true]]);
 
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "page", id: team }] });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "harbor", evening)).toEqual(["Home", "Hours"]);
       expect(await found(context, businessId, "harbor", front)).toEqual(["Home", "Hours", "Team"]);
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "website", id: home }] });
       await as(tx, null);
       await document({ title: "Insurance", text: "The harbor clinic takes most insurance.", sourceType: "website", sourceUrl: "https://harbor.example/insurance", websiteDocumentId: home });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "harbor", evening)).toEqual([]);
       expect(await found(context, businessId, "harbor", front)).toEqual(["Home", "Hours", "Insurance", "Team"]);
 
       // Turning the website back on keeps the page it turned off.
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_enable", agentId: evening, items: [{ type: "website", id: home }] });
       const pages = await listWebsitePages(context, { userId, businessId, documentId: home, agentId: evening });
       expect(pages.source.agentActive).toBe(true);
       expect(pages.pages.find((page) => page.id === team)?.agentActive).toBe(false);
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "harbor", evening)).toEqual(["Home", "Hours", "Insurance"]);
     });
   });
@@ -145,19 +145,19 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       await tx.insert(websiteIngestionJobs).values({ businessId, rootDocumentId: home, websiteUrl: "https://harbor.example/", provider: "firecrawl", status: "completed" });
       const team = await document({ title: "Team", text: "Our harbor dentists.", sourceType: "website", sourceUrl: "https://harbor.example/team", websiteDocumentId: home });
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "disable", items: [{ type: "page", id: team }] });
       expect((await listKnowledgeSources(context, { userId, businessId })).shared[0]).toMatchObject({ pagesOff: 1, active: true });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "harbor", evening)).toEqual(["Home"]);
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "disable", items: [{ type: "website", id: home }] });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "harbor", front)).toEqual([]);
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "enable", items: [{ type: "website", id: home }] });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       expect(await found(context, businessId, "harbor", front)).toEqual(["Home"]);
     });
   });
@@ -167,7 +167,7 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       const { context, userId, businessId, evening, document } = await seed(tx);
       const prices = await document({ title: "Prices", text: "A cleaning costs 120 dollars." });
       const night = await document({ title: "Night", text: "Night hours.", agentId: evening });
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       const faq = await createKnowledgeSnippet(context, { userId, businessId, title: "Parking", content: "Behind the clinic." });
 
       await expect(applyKnowledgeAction(context, { userId, businessId, action: "delete", items: [{ type: "file", id: night }] })).rejects.toMatchObject({ status: 404 });
@@ -199,7 +199,7 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       const night = await document({ title: "Night", text: "Night door code.", agentId: evening });
       const frontOwn = await document({ title: "Desk", text: "Front desk notes.", agentId: front });
       await tx.insert(websiteIngestionJobs).values({ businessId, rootDocumentId: night, websiteUrl: "https://night.example/", provider: "firecrawl", status: "completed" });
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       const nightFaq = await createKnowledgeSnippet(context, { userId, businessId, title: "Night door", content: "Ring the bell.", agentId: evening });
       const sharedFaq = await createKnowledgeSnippet(context, { userId, businessId, title: "Parking", content: "Behind the clinic." });
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "file", id: shared }] });
@@ -221,21 +221,21 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
   it("gives each agent its own FAQs in the snapshot, and none to an agent whose knowledge matches the default agent's", async () => {
     await rollbackTest(async (tx) => {
       const { context, userId, businessId, front, evening } = await seed(tx);
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       const shared = await createKnowledgeSnippet(context, { userId, businessId, title: "Parking", content: "Behind the clinic." });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await refreshBusinessSnapshot(context, { businessId });
       let snapshot = (await loadLatestBusinessSnapshot(context, { businessId }))!;
       expect(snapshot.knowledgeSnippets?.map((snippet) => snippet.title)).toEqual(["Parking"]);
       expect(snapshot.agents?.every((agent) => agent.knowledgeSnippets === undefined)).toBe(true);
 
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await createKnowledgeSnippet(context, { userId, businessId, title: "Night door", content: "Ring the side bell.", agentId: evening });
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "snippet", id: shared }] });
       // One transaction shares one now(), so the earlier snapshot would tie with the next.
       await as(tx, null);
       await tx.delete(businessContextSnapshots).where(eq(businessContextSnapshots.businessId, businessId));
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await refreshBusinessSnapshot(context, { businessId });
       snapshot = (await loadLatestBusinessSnapshot(context, { businessId }))!;
       expect(snapshot.knowledgeSnippets?.map((snippet) => snippet.title)).toEqual(["Parking"]);
@@ -247,13 +247,13 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
   it("reads an agent the snapshot doesn't list with its own FAQs, never the default agent's", async () => {
     await rollbackTest(async (tx) => {
       const { context, userId, businessId, front, evening } = await seed(tx);
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       const shared = await createKnowledgeSnippet(context, { userId, businessId, title: "Parking", content: "Behind the clinic." });
       await createKnowledgeSnippet(context, { userId, businessId, title: "Hours", content: "Open nine to five." });
       await createKnowledgeSnippet(context, { userId, businessId, title: "Desk", content: "Ask for Mira.", agentId: front });
       await createKnowledgeSnippet(context, { userId, businessId, title: "Night door", content: "Ring the side bell.", agentId: evening });
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "snippet", id: shared }] });
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await refreshBusinessSnapshot(context, { businessId });
       const snapshot = (await loadLatestBusinessSnapshot(context, { businessId }))!;
       const titles = (agentId: string, agent: SnapshotAgent | null) => snapshotForAgent({ ...snapshot, agents: [...(snapshot.agents ?? []).filter((listed) => listed.id !== agentId), agent!] }, agentId)?.knowledgeSnippets?.map((snippet) => snippet.title).sort();
@@ -264,12 +264,12 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
       expect(titles(front, await loadSnapshotAgent(context, { businessId, agentId: front, business: snapshot }))).toEqual(["Desk", "Hours", "Parking"]);
 
       // A call that started on an agent archived since reads it from its row: shared knowledge only, since its own went with it.
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await archiveAgent(context, { userId, businessId, agentId: evening });
       // One transaction shares one now(), so the snapshot that still lists the agent would tie with the next.
       await as(tx, null);
       await tx.delete(businessContextSnapshots).where(eq(businessContextSnapshots.businessId, businessId));
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       const call = await getBusinessSnapshotForAgent(context, { businessId, agentId: evening, underWay: true });
       expect(call?.agentId).toBe(evening);
       expect(call?.knowledgeSnippets?.map((snippet) => snippet.title).sort()).toEqual(["Hours", "Parking"]);
@@ -281,13 +281,13 @@ describe.skipIf(!testUrl)("knowledge scoped to agents", () => {
     await rollbackTest(async (tx) => {
       const { context, userId, businessId, evening, document } = await seed(tx);
       const prices = await document({ title: "Prices", text: "A cleaning costs 120 dollars." });
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       await applyKnowledgeAction(context, { userId, businessId, action: "agent_disable", agentId: evening, items: [{ type: "file", id: prices }] });
       const outsider = randomUUID();
       const other = await (async () => {
         await as(tx, null);
         await tx.insert(users).values({ id: outsider, email: `${outsider}@example.invalid`, normalizedEmail: `${outsider}@example.invalid`, name: "Outsider" });
-        await as(tx, "lobbystack_app");
+        await as(tx, "callcenter_app");
         return (await createBusiness(context, { userId: outsider, name: "Other Clinic", timezone: "UTC", businessType: "dental" })).businessId;
       })();
 

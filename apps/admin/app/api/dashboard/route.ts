@@ -8,8 +8,8 @@ import {
   calls,
   contacts,
   conversations,
-} from "@lobbystack/db";
-import { countOpenVoiceFollowUps, hasPhoneCall, listOpenVoiceFollowUps, listPhoneLines, readAnalyticsResults, listRecentCalls, listUpcomingAppointments, readFirstRealConversationAt } from "@lobbystack/domain";
+} from "@callcenter/db";
+import { countOpenVoiceFollowUps, hasPhoneCall, listOpenVoiceFollowUps, listPhoneLines, readAnalyticsResults, listRecentCalls, listUpcomingAppointments, readFirstRealConversationAt } from "@callcenter/domain";
 import { lastDaysBounds } from "@/lib/analytics-range";
 import { operatorRoute } from "@/lib/operator-request";
 

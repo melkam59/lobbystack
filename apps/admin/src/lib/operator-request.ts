@@ -1,8 +1,8 @@
-import type { AuthzRole } from "@lobbystack/contracts";
-import { withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { publicRefusalCode, readActiveBusinessId, recordProductEventBestEffort, refusalReason, requireBusinessAccess, type BusinessAccess, type DomainContext } from "@lobbystack/domain";
-import { getPostHogDistinctIdForUser } from "@lobbystack/telemetry";
-import { isUuid } from "@lobbystack/shared";
+import type { AuthzRole } from "@callcenter/contracts";
+import { withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { publicRefusalCode, readActiveBusinessId, recordProductEventBestEffort, refusalReason, requireBusinessAccess, type BusinessAccess, type DomainContext } from "@callcenter/domain";
+import { getPostHogDistinctIdForUser } from "@callcenter/telemetry";
+import { isUuid } from "@callcenter/shared";
 
 import { asApiResponse, jsonError, requireApiSession } from "./api-helpers";
 import type { Session } from "./auth";

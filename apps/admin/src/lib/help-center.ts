@@ -1,9 +1,10 @@
-import { LOBBYSTACK_DOCS_URL, brandLinks } from "@lobbystack/shared";
+import { CALLCENTER_DOCS_URL, brandLinks } from "@callcenter/shared";
 
-// LobbyStack's Help Center has French and Spanish pages; Serbian readers, and
+// Digital Construct Call Center's Help Center has French and Spanish pages; Serbian readers, and
 // every reader of a deployment's own docs, get the path as it is.
-export function helpCenterUrl(path: `/${string}`, language: string): string {
+export function helpCenterUrl(path: `/${string}`, language: string): string | null {
   const { docsUrl } = brandLinks();
-  const localized = docsUrl === LOBBYSTACK_DOCS_URL && (language === "fr" || language === "es");
+  if (!docsUrl) return null;
+  const localized = docsUrl === CALLCENTER_DOCS_URL && (language === "fr" || language === "es");
   return `${docsUrl}${localized ? `/${language}` : ""}${path}`;
 }

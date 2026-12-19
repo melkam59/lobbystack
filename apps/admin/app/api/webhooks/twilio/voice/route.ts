@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { endRefusedCallForward } from "@lobbystack/domain";
-import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@lobbystack/providers/twilio/webhookSecurity";
+import { endRefusedCallForward } from "@callcenter/domain";
+import { resolveTwilioWebhookUrl, validateTwilioSignature } from "@callcenter/providers/twilio/webhookSecurity";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";
 import { noteForwardedCall } from "@/lib/forwarded-calls";

@@ -4,9 +4,9 @@ import { absoluteUrl } from "@/marketing/lib/seo"
 
 const meta = localizedRouteMeta("es", "/docs/api/")
 
-const markdown = `# Documentación de la API pública de LobbyStack
+const markdown = `# Documentación de la API pública de Digital Construct
 
-LobbyStack ofrece recursos públicos de descubrimiento para agentes e integradores. Estos endpoints no requieren autenticación.
+Digital Construct ofrece recursos públicos de descubrimiento para agentes e integradores. Estos endpoints no requieren autenticación.
 
 ## Endpoints de descubrimiento
 

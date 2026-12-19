@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ transaction: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...await original<typeof import("@lobbystack/db")>(), withBusinessTransaction: mocks.transaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...await original<typeof import("@callcenter/db")>(), withBusinessTransaction: mocks.transaction }));
 
 import { registerCalendarWebhookOnce } from "./calendar";
 

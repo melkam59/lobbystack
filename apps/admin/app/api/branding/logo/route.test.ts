@@ -5,7 +5,7 @@ const fixture = vi.hoisted(() => ({
   brand: { kind: "host", partnerId: null, name: "Acme Desk", logoUrl: "/api/branding/logo?v=abc" },
   requestBrand: vi.fn(),
 }));
-vi.mock("@lobbystack/domain", () => ({ brandLogo: fixture.logo }));
+vi.mock("@callcenter/domain", () => ({ brandLogo: fixture.logo }));
 vi.mock("@/lib/branding", () => ({ loadRequestBrand: fixture.requestBrand }));
 vi.mock("@/lib/api-helpers", () => ({
   getAppDatabase: () => ({ db: {} }),

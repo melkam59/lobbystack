@@ -1,4 +1,4 @@
-import { CalcomCalendarProvider, CalendlyCalendarProvider, calcomCalendarConfigFromEnv, calcomCalendarConfigProblem, calendlyCalendarConfigFromEnv, calendlyCalendarConfigProblem, type CalendarProvider } from "@lobbystack/providers";
+import { CalcomCalendarProvider, CalendlyCalendarProvider, calcomCalendarConfigFromEnv, calcomCalendarConfigProblem, calendlyCalendarConfigFromEnv, calendlyCalendarConfigProblem, type CalendarProvider } from "@callcenter/providers";
 
 import { googleCalendarProvider } from "./google-calendar-provider";
 

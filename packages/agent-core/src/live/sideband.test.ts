@@ -1,7 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { demoSnapshot } from "@lobbystack/shared";
+import { demoSnapshot } from "@callcenter/shared";
 import { MockLanguageModelV4 } from "ai/test";
 import OpenAI from "openai";
 import { afterEach, describe, expect, it, vi } from "vitest";

@@ -16,7 +16,7 @@ export function hasBillingCustomerPortal(account: BillingAccessAccount | null): 
 
 export function billingAccess(role: string, account: BillingAccessAccount | null, providerConfigured: boolean) {
   const hasBillingManagementAccess = hasMinimumRole(role, "business_admin");
-  // LobbyStack bills a managed plan directly, so Polar has nothing to sell or manage for it.
+  // Digital Construct Call Center bills a managed plan directly, so Polar has nothing to sell or manage for it.
   const managed = isManagedBillingAccount(account);
   return {
     hasBillingManagementAccess,

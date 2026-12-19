@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { businesses, businessMemberships, contactAddresses, contacts, createDatabaseClient, users, withBusinessTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, contactAddresses, contacts, createDatabaseClient, users, withBusinessTransaction } from "@callcenter/db";
 import translations from "../public/locales/fr/contacts.json" with { type: "json" };
 
 import { migrator, removeFixtures, signUp } from "./fixtures/full-stack";
 
 test("an operator adds, sees and removes a contact's address", async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(120_000);
-  const fixtures = migrator(); const worker = createDatabaseClient("lobbystack_worker"); const auth = createDatabaseClient("lobbystack_auth"); const businessId = randomUUID();
+  const fixtures = migrator(); const worker = createDatabaseClient("callcenter_worker"); const auth = createDatabaseClient("callcenter_auth"); const businessId = randomUUID();
   const context = await browser.newContext({ locale: "fr" });
   const page = await context.newPage();
   let email: string | undefined;

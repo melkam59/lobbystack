@@ -30,10 +30,10 @@ describe('authentication', () => {
   });
 
   it('uses a self-hosted base URL and ignores a trailing /api/v1', async () => {
-    const scope = nock('https://lobbystack.acme.test/api/v1', { reqheaders: { authorization: `Bearer ${TEST_API_KEY}` } })
+    const scope = nock('https://callcenter.acme.test/api/v1', { reqheaders: { authorization: `Bearer ${TEST_API_KEY}` } })
       .get('/me')
       .reply(200, { data: me });
-    await appTester(App.authentication.test, bundleWith({ authData: { baseUrl: 'https://lobbystack.acme.test/api/v1/' } }));
+    await appTester(App.authentication.test, bundleWith({ authData: { baseUrl: 'https://callcenter.acme.test/api/v1/' } }));
     scope.done();
   });
 
@@ -54,18 +54,18 @@ describe('authentication', () => {
 });
 
 describe('base URL', () => {
-  it('defaults to LobbyStack Cloud', () => {
-    expect(resolveBaseUrl({})).toBe('https://app.lobbystack.com');
-    expect(resolveBaseUrl({ baseUrl: '  ' })).toBe('https://app.lobbystack.com');
+  it('defaults to Digital Construct Call Center Cloud', () => {
+    expect(resolveBaseUrl({})).toBe('https://app.callcenter.srv1912542.hstgr.cloud');
+    expect(resolveBaseUrl({ baseUrl: '  ' })).toBe('https://app.callcenter.srv1912542.hstgr.cloud');
   });
 
   it('adds https to a bare host and keeps a path prefix', () => {
-    expect(resolveBaseUrl({ baseUrl: 'lobbystack.example.org' })).toBe('https://lobbystack.example.org');
+    expect(resolveBaseUrl({ baseUrl: 'callcenter.example.org' })).toBe('https://callcenter.example.org');
     expect(resolveBaseUrl({ baseUrl: 'https://example.org/lobby/' })).toBe('https://example.org/lobby');
   });
 
   it('rejects plain HTTP except for a local development server', () => {
-    expect(() => resolveBaseUrl({ baseUrl: 'http://lobbystack.example.org' })).toThrow(/https/);
+    expect(() => resolveBaseUrl({ baseUrl: 'http://callcenter.example.org' })).toThrow(/https/);
     expect(resolveBaseUrl({ baseUrl: 'http://localhost:3000' })).toBe('http://localhost:3000');
     expect(resolveBaseUrl({ baseUrl: 'http://127.0.0.1:3000' })).toBe('http://127.0.0.1:3000');
   });

@@ -4,12 +4,12 @@ import { Webhook } from "standardwebhooks";
 
 import { and, eq, inArray } from "drizzle-orm";
 
-import { businesses, createDatabaseClient, messages, outboxMessages, phoneNumbers, providerEvents, defaultAgentIdOf } from "@lobbystack/db";
+import { businesses, createDatabaseClient, messages, outboxMessages, phoneNumbers, providerEvents, defaultAgentIdOf } from "@callcenter/db";
 
 const postgresPort = process.env.POSTGRES_PORT ?? "15433";
 const postgresPassword = process.env.POSTGRES_PASSWORD ?? "replace-with-a-long-local-password";
-const migrator = createDatabaseClient("lobbystack_migrator", {
-  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+const migrator = createDatabaseClient("callcenter_migrator", {
+  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/callcenter`,
 });
 const adminBaseUrl = process.env.ADMIN_BASE_URL ?? "http://127.0.0.1:13000";
 const polarSecret = process.env.POLAR_WEBHOOK_SECRET ?? "replace-with-polar-webhook-secret";

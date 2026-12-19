@@ -55,7 +55,7 @@ const pages: Record<string, TimelinePage> = {
     hero: { solution: "coverage" },
     timeline: {
       title: "One night of calls to Harbor Plumbing & Heating",
-      intro: "Harbor Plumbing & Heating is a made-up company. These six calls came in between closing and opening, and each card says what LobbyStack did.",
+      intro: "Harbor Plumbing & Heating is a made-up company. These six calls came in between closing and opening, and each card says what Digital Construct did.",
       calls: nightCalls,
     },
     sections: [
@@ -66,7 +66,7 @@ const pages: Record<string, TimelinePage> = {
     ],
     routing: {
       title: "What happens to each kind of after-hours call",
-      intro: "You decide what LobbyStack does with each kind of call. This is a typical setup for a business that closes at 6 p.m.",
+      intro: "You decide what Digital Construct does with each kind of call. This is a typical setup for a business that closes at 6 p.m.",
       items: afterHoursRouting.routing,
     },
   },
@@ -74,7 +74,7 @@ const pages: Record<string, TimelinePage> = {
     hero: { solution: "dentalBooked" },
     timeline: {
       title: "A day of calls to Maple Street Dental",
-      intro: "Maple Street Dental is a made-up practice. These six calls came in on one weekday, and each card says what LobbyStack did.",
+      intro: "Maple Street Dental is a made-up practice. These six calls came in on one weekday, and each card says what Digital Construct did.",
       calls: dentalCalls,
     },
     sections: [
@@ -87,7 +87,7 @@ const pages: Record<string, TimelinePage> = {
     ],
     routing: {
       title: "What happens to each kind of dental call",
-      intro: "You decide what LobbyStack does with each kind of call. This is a typical setup for a practice with an on-call dentist.",
+      intro: "You decide what Digital Construct does with each kind of call. This is a typical setup for a practice with an on-call dentist.",
       items: dentalDetails.routing,
     },
   },
@@ -190,7 +190,7 @@ export function TimelineLayout({ page, locale }: SeoLandingPageProps) {
         <>
           <IconGrid
             id="coverage"
-            title="Choose when LobbyStack answers"
+            title="Choose when Digital Construct answers"
             intro="You keep your business number. Pick one of these settings with your phone carrier, and change it whenever you like, including for holidays."
             columns={3}
             cards={coverageModes.map((mode, index) => ({
@@ -203,7 +203,7 @@ export function TimelineLayout({ page, locale }: SeoLandingPageProps) {
           <LinkGrid
             id="industries"
             title="After-hours answering by industry"
-            intro="See how LobbyStack handles night and weekend calls in your line of work."
+            intro="See how Digital Construct handles night and weekend calls in your line of work."
             links={afterHoursIndustries}
             locale={locale}
           />

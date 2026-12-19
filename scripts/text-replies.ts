@@ -40,8 +40,8 @@ async function main(): Promise<void> {
     process.exitCode = command.exitCode;
     return;
   }
-  const { auditLogs, businesses, createDatabaseClient } = await import("@lobbystack/db");
-  const client = createDatabaseClient("lobbystack_migrator");
+  const { auditLogs, businesses, createDatabaseClient } = await import("@callcenter/db");
+  const client = createDatabaseClient("callcenter_migrator");
   try {
     const changed = await client.db.transaction(async (tx) => {
       const rows = await tx.update(businesses).set({ textRepliesEnabled: command.enabled, updatedAt: new Date() }).where(eq(businesses.id, command.businessId)).returning({ id: businesses.id, name: businesses.name });

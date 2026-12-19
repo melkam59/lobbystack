@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
-import { listUserPartners } from "@lobbystack/domain";
+import { listUserPartners } from "@callcenter/domain";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { getSession } from "@/lib/auth";
 import { buildPartnerConsoleLoginPath } from "@/lib/auth-return-to";

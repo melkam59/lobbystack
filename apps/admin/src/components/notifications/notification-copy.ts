@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { intlLocale, type BusinessNotificationItem, type ProductUpdateCopy } from "@lobbystack/shared";
+import { intlLocale, type BusinessNotificationItem, type ProductUpdateCopy } from "@callcenter/shared";
 
 const text = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value : null);
 const count = (value: unknown): number => (typeof value === "number" && Number.isFinite(value) ? value : 0);

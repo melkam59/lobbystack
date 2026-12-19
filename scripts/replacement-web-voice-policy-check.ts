@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { billingUsageEvents, businesses, calls, createDatabaseClient, outboxMessages, withBusinessTransaction } from "@lobbystack/db";
-import { completeCall, getWebVoiceBillingAllowance, startCall } from "@lobbystack/domain";
+import { billingUsageEvents, businesses, calls, createDatabaseClient, outboxMessages, withBusinessTransaction } from "@callcenter/db";
+import { completeCall, getWebVoiceBillingAllowance, startCall } from "@callcenter/domain";
 import { closeWebVoicePolicyStore, enforceWebVoiceRateLimits } from "../apps/admin/src/lib/web-voice-policy";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -11,7 +11,7 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 async function main(): Promise<void> {
-  const database = createDatabaseClient("lobbystack_worker");
+  const database = createDatabaseClient("callcenter_worker");
   const cloudBusinessId = randomUUID();
   const selfHostedBusinessId = randomUUID();
   const suffix = randomUUID().slice(0, 8);

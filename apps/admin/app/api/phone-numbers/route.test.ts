@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const domain = vi.hoisted(() => ({ partnerNumberAvailabilityInTransaction: vi.fn(), verifiedPhone: vi.fn(), schedulePhoneNumberRelease: vi.fn(), extraNumberAvailabilityInTransaction: vi.fn(), extraNumberPricesInTransaction: vi.fn(), dashboardNumberCountriesInTransaction: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", async (original) => ({ ...await original<typeof import("@lobbystack/domain")>(), ...domain }));
+vi.mock("@callcenter/domain", async (original) => ({ ...await original<typeof import("@callcenter/domain")>(), ...domain }));
 
-import { businesses, onboardingNumberClaimEvents, phoneNumbers } from "@lobbystack/db";
+import { businesses, onboardingNumberClaimEvents, phoneNumbers } from "@callcenter/db";
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { GET } from "./route";
 

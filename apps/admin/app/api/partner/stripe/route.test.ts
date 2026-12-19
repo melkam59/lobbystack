@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), read: vi.fn(), start: vi.fn(), stripe: { name: "stripe connect" } as unknown }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerStripeConnection: fixture.read, startPartnerStripeOnboarding: fixture.start }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerStripeConnection: fixture.read, startPartnerStripeOnboarding: fixture.start }));
 vi.mock("@/lib/stripe-connect", async () => ({
   ...await vi.importActual<typeof import("@/lib/stripe-connect")>("@/lib/stripe-connect"),
   getStripeConnect: () => fixture.stripe,
@@ -16,7 +16,7 @@ import { GET } from "./route";
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
 const actor = { kind: "member", partnerId, userId: "user", role: "owner" };
 const connection = { configured: true, status: "onboarding", accountId: "acct_1", country: "CA", currency: null, detailsSubmitted: false, chargesEnabled: false, payoutsEnabled: false, disconnectedAt: null };
-const partnerHost = { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" };
+const partnerHost = { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" };
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -58,7 +58,7 @@ it("sends Stripe back to the partner's own host when the console was opened ther
 
 it("refuses a country that isn't text, another partner's console on a partner's host, and passes the domain's refusals on", async () => {
   expect((await POST(new Request("http://localhost:3000/api/partner/stripe/onboarding", { method: "POST", body: JSON.stringify({ partnerId, country: 124 }) }))).status).toBe(400);
-  const elsewhere = { ...partnerHost, "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f" };
+  const elsewhere = { ...partnerHost, "x-callcenter-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f" };
   expect((await POST(new Request("http://localhost:3000/api/partner/stripe/onboarding", { method: "POST", headers: elsewhere, body: JSON.stringify({ partnerId, country: "CA" }) }))).status).toBe(404);
   expect(fixture.start).not.toHaveBeenCalled();
 

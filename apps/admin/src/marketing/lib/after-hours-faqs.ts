@@ -4,17 +4,17 @@ export const afterHoursFaqs: FaqItem[] = [
   {
     question: "What is an after-hours answering service?",
     answer:
-      "It answers your business phone when you're closed: nights, weekends and holidays. A live service has a person take a message. LobbyStack is an AI after-hours answering service, so it also answers questions from your details, books appointments into Google Calendar, Cal.com or Calendly and transfers emergencies to your on-call number during the call.",
+      "It answers your business phone when you're closed: nights, weekends and holidays. A live service has a person take a message. Digital Construct is an AI after-hours answering service, so it also answers questions from your details, books appointments into Google Calendar, Cal.com or Calendly and transfers emergencies to your on-call number during the call.",
   },
   {
     question: "Can it book appointments after hours?",
     answer:
-      "Yes. LobbyStack offers open times from your Google Calendar, Cal.com or Calendly inside your opening hours, books the one the caller picks and, if they agree, texts a confirmation. You see the booking on your calendar in the morning.",
+      "Yes. Digital Construct offers open times from your Google Calendar, Cal.com or Calendly inside your opening hours, books the one the caller picks and, if they agree, texts a confirmation. You see the booking on your calendar in the morning.",
   },
   {
     question: "How does it decide what's an emergency?",
     answer:
-      "You write the rules, such as \"No heat when it's below 40°F\" or \"Water that won't stop.\" LobbyStack asks the questions each rule needs and transfers the calls that match. Everything else gets booked, answered or written up for the morning.",
+      "You write the rules, such as \"No heat when it's below 40°F\" or \"Water that won't stop.\" Digital Construct asks the questions each rule needs and transfers the calls that match. Everything else gets booked, answered or written up for the morning.",
   },
   {
     question: "Will it wake up my on-call staff for small things?",
@@ -39,11 +39,11 @@ export const afterHoursFaqs: FaqItem[] = [
   {
     question: "How much does an after-hours answering service cost?",
     answer:
-      "LobbyStack's Free plan includes 30 voice minutes a month. Starter costs $30 a month for 150 minutes, then $0.20 a minute, and Pro costs $100 a month for 500 minutes, then $0.18 a minute. Nights and holidays cost the same as any other minute, and spam calls and calls under 10 seconds don't count.",
+      "Digital Construct's Free plan includes 30 voice minutes a month. Starter costs $30 a month for 150 minutes, then $0.20 a minute, and Pro costs $100 a month for 500 minutes, then $0.18 a minute. Nights and holidays cost the same as any other minute, and spam calls and calls under 10 seconds don't count.",
   },
   {
     question: "How is it different from voicemail?",
     answer:
-      "Voicemail records a message and leaves the caller waiting. LobbyStack talks with the caller, books what can be booked and transfers what can't wait. The caller ends the call with an answer, a booking or a message for your team.",
+      "Voicemail records a message and leaves the caller waiting. Digital Construct talks with the caller, books what can be booked and transfers what can't wait. The caller ends the call with an answer, a booking or a message for your team.",
   },
 ]

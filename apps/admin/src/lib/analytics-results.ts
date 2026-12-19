@@ -1,4 +1,4 @@
-import { currencyFractionDigits, intlLocale } from "@lobbystack/shared";
+import { currencyFractionDigits, intlLocale } from "@callcenter/shared";
 
 /** An amount in the currency's smallest unit as "$1,250" or "1 250,50 €", with decimals only when it has cents. */
 export function formatBookedValue(amountMinor: number, currency: string, locale: string): string {

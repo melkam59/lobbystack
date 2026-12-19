@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
-import type { RealtimeEvent } from "@lobbystack/contracts";
-import { findWidgetConversationId } from "@lobbystack/domain";
-import { isUuid } from "@lobbystack/shared";
+import type { RealtimeEvent } from "@callcenter/contracts";
+import { findWidgetConversationId } from "@callcenter/domain";
+import { isUuid } from "@callcenter/shared";
 
 import { asApiResponse, jsonError } from "@/lib/api-helpers";
 import { createWorkerDomainContext } from "@/lib/domain-context";

@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNotNull, isNull, ne, or, gt, sql } from "drizzle-orm";
 
-import { billingAccounts, businessMemberships, businesses, enqueueOutbox, feedbackSubmissions, numberRegistrations, onboardingNumberClaimEvents, outboxMessages, phoneNumbers, productEvents, providerEvents, storageObjects, withBusinessTransaction } from "@lobbystack/db";
+import { billingAccounts, businessMemberships, businesses, enqueueOutbox, feedbackSubmissions, numberRegistrations, onboardingNumberClaimEvents, outboxMessages, phoneNumbers, productEvents, providerEvents, storageObjects, withBusinessTransaction } from "@callcenter/db";
 
 import type { DomainContext } from "./context";
 import { lockBusinessBillingAccount } from "./packageBilling";

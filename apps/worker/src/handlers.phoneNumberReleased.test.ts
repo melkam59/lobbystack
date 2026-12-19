@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { postNumberReleasedInTransaction, postProductUpdates } from "@lobbystack/domain";
-import type { ProductUpdateEntry } from "@lobbystack/shared";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { postNumberReleasedInTransaction, postProductUpdates } from "@callcenter/domain";
+import type { ProductUpdateEntry } from "@callcenter/shared";
 
 const mocks = vi.hoisted(() => ({ reason: "trial" as string | null }));
 
@@ -13,12 +13,12 @@ const tx = {
   update: () => ({ set: () => ({ where: () => ({ returning: async () => [{ id: "number-1", providerPhoneId: null, carrier: "twilio", e164: "+15145550100", reclaimReason: mocks.reason }] }) }) }),
 };
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (inner: unknown) => unknown) => await callback(tx),
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   postNumberReleasedInTransaction: vi.fn(async () => undefined),
   postProductUpdates: vi.fn(async () => ["multiple-agents"]),
 }));
@@ -47,17 +47,17 @@ describe("phoneNumber.reclaim release", () => {
 describe("notification.productUpdates", () => {
   it("posts the changelog entries the worker was given to the business's bell", async () => {
     const businessId = randomUUID();
-    const entries: ProductUpdateEntry[] = [{ slug: "multiple-agents", pubDate: "2026-11-11T00:00:00.000Z", dashboardHref: "/agents", copy: { en: { title: "T", description: "D", href: "https://lobbystack.com/changelog/" } } }];
+    const entries: ProductUpdateEntry[] = [{ slug: "multiple-agents", pubDate: "2026-11-11T00:00:00.000Z", dashboardHref: "/agents", copy: { en: { title: "T", description: "D", href: "https://callcenter.srv1912542.hstgr.cloud/changelog/" } } }];
     const domain = { db: {} as never };
     await expect(handleJob(job("notification.productUpdates", businessId), { domain, productUpdates: entries })).resolves.toEqual({ status: "completed", entityId: `${businessId}:1` });
     expect(postProductUpdates).toHaveBeenCalledWith(domain, { businessId, entries });
   });
 
-  it("falls back to the entries bundled from the changelog", async () => {
+  it("bundles no product updates of its own", async () => {
     vi.mocked(postProductUpdates).mockResolvedValueOnce([]);
     const businessId = randomUUID();
     await expect(handleJob(job("notification.productUpdates", businessId), { domain: { db: {} as never } })).resolves.toMatchObject({ status: "skipped" });
     const [, input] = vi.mocked(postProductUpdates).mock.calls[0]!;
-    expect(input.entries.map((entry) => entry.slug)).toEqual(expect.arrayContaining(["multiple-agents", "calendar-booking-time-off", "channel-rules"]));
+    expect(input.entries).toEqual([]);
   });
 });

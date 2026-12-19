@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomBytes } from "node:crypto";
 import { and, eq, isNull } from "drizzle-orm";
 
-import { agents, widgetKeys, defaultAgentIdOf } from "@lobbystack/db";
+import { agents, widgetKeys, defaultAgentIdOf } from "@callcenter/db";
 
 import agentCopy from "../public/locales/en/agent.json" with { type: "json" };
 import navCopy from "../public/locales/en/nav.json" with { type: "json" };

@@ -1,8 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { billingAccounts, businesses, phoneNumbers } from "@lobbystack/db";
-import { countOperatorTestCallsHeard, countryCodeForBusinessTimezone, currentWebsiteIngestion, latestOperatorTestCall, loadEntitlement } from "@lobbystack/domain";
+import { billingAccounts, businesses, phoneNumbers } from "@callcenter/db";
+import { countOperatorTestCallsHeard, countryCodeForBusinessTimezone, currentWebsiteIngestion, latestOperatorTestCall, loadEntitlement } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

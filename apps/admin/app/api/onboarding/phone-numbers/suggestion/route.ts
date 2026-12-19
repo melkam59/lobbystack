@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { searchBusinessNumberInventory } from "@lobbystack/domain";
-import { guardedNumberSearch } from "@lobbystack/providers/telephony/registry";
+import { searchBusinessNumberInventory } from "@callcenter/domain";
+import { guardedNumberSearch } from "@callcenter/providers/telephony/registry";
 import { operatorRoute } from "@/lib/operator-request";
 import { getNumberClaimTokenSecret, requireNumberSearch } from "@/lib/telephony";
 import { assertPhoneNumberSearchAllowed } from "@/lib/phone-number-search-limit";

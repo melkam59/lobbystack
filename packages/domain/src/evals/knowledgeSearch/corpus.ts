@@ -5,14 +5,14 @@ import { fileURLToPath } from "node:url";
 import marketingPages from "./marketingPages.v1.json" with { type: "json" };
 
 /**
- * The knowledge search benchmark's corpus: LobbyStack's own website and Help
+ * The knowledge search benchmark's corpus: Digital Construct Call Center's own website and Help
  * Center as a business importing them would hold them. The Help Center and
  * the blog are read from their files in the repo, and the marketing pages
  * from marketingPages.v1.json, their Markdown twins.
  *
  * A website read returns a page as the crawler wrote it, so with `crawled`
  * the corpus also holds what crawls left in pages: a Help Center page's
- * framework data, theme CSS and head tags, as the LobbyStack business's index
+ * framework data, theme CSS and head tags, as the Digital Construct Call Center business's index
  * stored them before page text was cleaned, and the text of illustrations a
  * page hides from screen readers with aria-hidden.
  */
@@ -25,17 +25,17 @@ export type BenchmarkEntry = { id: string; title: string; content: string; prior
 export type HiddenBlock = { url: string; after: string; text: string };
 
 const ROOT = fileURLToPath(new URL("../../../../../", import.meta.url));
-const DOCS_SITE = "https://docs.lobbystack.com";
-const SITE = "https://lobbystack.com";
+const DOCS_SITE = "https://docs.callcenter.srv1912542.hstgr.cloud";
+const SITE = "https://callcenter.srv1912542.hstgr.cloud";
 
 /** Lines that only page code holds, which a passage the agent reads should never contain. */
 export const PAGE_CODE_MARKERS = /_jsx|data-mint-head|compiledSource|docsConfig|"@context"|sidebarTitle|!important|\\u003c|feature_enabled/;
 
 /**
- * The illustrations' text on the LobbyStack site as a crawl reads it, since
+ * The illustrations' text on the Digital Construct Call Center site as a crawl reads it, since
  * reads keep aria-hidden content: sample prices and screens drawn for show.
  * The white-label page's sample partner packages are the ones a caller heard
- * as LobbyStack's prices.
+ * as Digital Construct Call Center's prices.
  */
 export const HIDDEN_BLOCKS: HiddenBlock[] = [
   { url: `${SITE}/white-label`, after: "# ", text: "Essentials$149/mo\n\nPlus$249/mo\n\nPro$449/mo\n\nPackages\n\nOne time\n\nSetup fee $199" },
@@ -55,9 +55,9 @@ export function isDecorativeText(text: string): boolean {
 export const BENCHMARK_ENTRIES: BenchmarkEntry[] = [
   { id: "entry-partner-roles", title: "Partner team roles", content: "A white-label partner's console has three roles. Owners can do everything, including billing, payments and naming other owners. Admins create and release businesses and manage packages, templates and branding. Members open businesses and make demos, and they don't see prices.", priority: 0 },
   { id: "entry-trial", title: "Is there a free trial?", content: "Yes. The Free plan includes 30 voice minutes a month and a phone number free for 14 days, with no credit card.", priority: 0 },
-  { id: "entry-open-source", title: "Is LobbyStack open source?", content: "Yes. LobbyStack is open source under the MIT License. You can use LobbyStack Cloud or run it on your own servers.", priority: 0 },
+  { id: "entry-open-source", title: "Is Digital Construct Call Center open source?", content: "Yes. Digital Construct Call Center is open source under the MIT License. You can use Digital Construct Call Center Cloud or run it on your own servers.", priority: 0 },
   { id: "entry-affiliates", title: "Do you pay referral commissions?", content: "The affiliate program pays 20% commission for the first 12 months on each paying customer you refer, and referred customers get 5% off.", priority: 0 },
-  { id: "entry-existing-number", title: "Can I keep my business number?", content: "Yes. Forward your existing business line to your LobbyStack number, and callers keep dialing the number they know.", priority: 0 },
+  { id: "entry-existing-number", title: "Can I keep my business number?", content: "Yes. Forward your existing business line to your Digital Construct Call Center number, and callers keep dialing the number they know.", priority: 0 },
   { id: "entry-support", title: "How do I get help?", content: "Free plans get community support. Starter includes email support, and Pro includes priority email support.", priority: 0 },
 ];
 
@@ -167,7 +167,7 @@ function markdownEscaped(text: string): string {
 }
 
 /**
- * A Help Center page as the LobbyStack business's index stored it before page
+ * A Help Center page as the Digital Construct Call Center business's index stored it before page
  * text was cleaned: linked headings and the page's text, then the docs site's
  * theme CSS, head tags, navigation data and compiled page source, each on a
  * line of its own. The shapes copy that index's chunks.
@@ -180,14 +180,14 @@ function crawledHelpCenterPage(page: BenchmarkPage, navigation: unknown): Benchm
   const head = [
     `<meta data-mint-head property="og:title" content="${page.title}">`,
     `<meta data-mint-head property="og:description" content="${description.slice(0, 160)}">`,
-    `<meta data-mint-head name="twitter:image:width" content="1200"><meta data-mint-head name="apple-mobile-web-app-title" content="LobbyStack">`,
+    `<meta data-mint-head name="twitter:image:width" content="1200"><meta data-mint-head name="apple-mobile-web-app-title" content="Digital Construct Call Center">`,
     `<link data-mint-head rel="canonical" href="${page.url}"><link data-mint-head rel="alternate" hreflang="x-default" href="${page.url}">`,
   ].join("");
-  const css = `#navbar a[href*="github.com/lobbystack/lobbystack"] span,#navbar *:has(>a[href*="github.com/lobbystack/lobbystack"]) p{display:none!important}#navbar .nav-tabs-item,#navbar .nav-tabs-item *,nav-tabs-item{font-weight:400!important}[data-testid="primary-header-button"]:empty::before{content:"Try for free"}`;
+  const css = `#navbar a[href*="github.com/melkam59/callcenter"] span,#navbar *:has(>a[href*="github.com/melkam59/callcenter"]) p{display:none!important}#navbar .nav-tabs-item,#navbar .nav-tabs-item *,nav-tabs-item{font-weight:400!important}[data-testid="primary-header-button"]:empty::before{content:"Try for free"}`;
   const compiled = `"use strict";const{Fragment:_Fragment,jsx:_jsx,jsxs:_jsxs}=arguments[0];function _createMdxContent(props){const _components={a:"a",p:"p",li:"li",...props.components};return _jsxs(_Fragment,{children:[${paragraphs.map((paragraph) => `_jsx(_components.p,{children:${JSON.stringify(paragraph)}})`).join(",\\n")}]})}\\nfunction MDXContent(props = {}) {\\n const {wrapper: MDXLayout} = {\\n ...props.components\\n };\\n return MDXLayout ? _jsx(MDXLayout, {\\n ...props,\\n children: _jsx(_createMdxContent, {\\n ...props\\n })\\n }) : _createMdxContent(props);\\n}\\nreturn {\\n default: MDXContent\\n};`;
-  const config = { docsConfig: { theme: "almond", $schema: "https://mintlify.com/docs.json", name: "LobbyStack", description: "Help Center and developer documentation for LobbyStack.", navigation }, head: JSON.stringify(head).slice(1, -1).replace(/</g, "\\u003c") };
+  const config = { docsConfig: { theme: "almond", $schema: "https://mintlify.com/docs.json", name: "Digital Construct Call Center", description: "Help Center and developer documentation for Digital Construct Call Center.", navigation }, head: JSON.stringify(head).slice(1, -1).replace(/</g, "\\u003c") };
   const data = { page: { pagePath: page.url.slice(DOCS_SITE.length + 1), pageMetadata: { title: page.title, description, href: page.url.slice(DOCS_SITE.length) }, mdx: { mdxSource: { compiledSource: compiled, frontmatter: {}, scope: {} } } } };
-  const schema = { "@context": "https://schema.org", "@graph": [{ "@type": "Organization", "@id": `${DOCS_SITE}/#organization`, name: "LobbyStack", url: DOCS_SITE }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "LobbyStack", item: DOCS_SITE }, { "@type": "ListItem", position: 2, name: page.title, item: page.url }] }] };
+  const schema = { "@context": "https://schema.org", "@graph": [{ "@type": "Organization", "@id": `${DOCS_SITE}/#organization`, name: "Digital Construct Call Center", url: DOCS_SITE }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Digital Construct Call Center", item: DOCS_SITE }, { "@type": "ListItem", position: 2, name: page.title, item: page.url }] }] };
   const flags = { flags: ["turbopuffer-dual-write", "approve-review-flow", "editor-metadata"].map((name) => ({ name, enabled: true, variant: { name: "disabled", enabled: false, feature_enabled: true }, impressionData: false })) };
   return {
     ...page,

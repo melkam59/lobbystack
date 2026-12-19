@@ -3,8 +3,8 @@ import { randomUUID } from "node:crypto";
 import { asc, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { agentRules, agents, createDatabaseClient, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { createBusiness, getBusinessSnapshotForAgent, NEW_BUSINESS_AGENT_INSTRUCTIONS, refreshBusinessSnapshot } from "@lobbystack/domain";
+import { agentRules, agents, createDatabaseClient, users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { createBusiness, getBusinessSnapshotForAgent, NEW_BUSINESS_AGENT_INSTRUCTIONS, refreshBusinessSnapshot } from "@callcenter/domain";
 
 import { buildAgentInstructions, buildLiveInstructions } from "./instructions";
 
@@ -12,14 +12,14 @@ import { buildAgentInstructions, buildLiveInstructions } from "./instructions";
 // against PostgreSQL to the prompts its calls and texts read. Each test rolls back.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("New business rule integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -30,7 +30,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   })).rejects.toBe(rollback);
 }
 
-async function as(tx: DatabaseTransaction, role: "lobbystack_app" | "lobbystack_worker" | null) {
+async function as(tx: DatabaseTransaction, role: "callcenter_app" | "callcenter_worker" | null) {
   await tx.execute(sql`reset role`);
   if (role) await tx.execute(sql.raw(`set local role ${role}`));
 }
@@ -41,7 +41,7 @@ describe.skipIf(!testUrl)("a new business's default instructions", () => {
       const userId = randomUUID();
       await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid`, name: "Sam Owner" });
       const context = { db: tx as unknown as Database };
-      await as(tx, "lobbystack_app");
+      await as(tx, "callcenter_app");
       const { businessId } = await createBusiness(context, { userId, name: "Clinique Harbor", timezone: "America/Toronto", businessType: "clinic", defaultLocale: "fr" });
       await as(tx, null);
 
@@ -54,7 +54,7 @@ describe.skipIf(!testUrl)("a new business's default instructions", () => {
         { title: "Par texto", content: NEW_BUSINESS_AGENT_INSTRUCTIONS.smsInstructions, channel: "sms", active: true },
       ]);
 
-      await as(tx, "lobbystack_worker");
+      await as(tx, "callcenter_worker");
       await refreshBusinessSnapshot(context, { businessId });
       const snapshot = (await getBusinessSnapshotForAgent(context, { businessId, agentId: agent!.id }))!;
       await as(tx, null);

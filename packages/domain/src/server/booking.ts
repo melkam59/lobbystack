@@ -1,8 +1,8 @@
 import { and, asc, eq, gt, inArray, isNull, lt, ne, notExists, or, sql } from "drizzle-orm";
 
-import { appointments, auditLogs, businesses, businessHours, calendarBusyBlocks, calendarConnections, closures, contacts, enqueueOutbox, inboxItems, notifications, services, staff, staffServiceAssignments, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { AvailabilitySlot, ClosureWindow, HoursWindow } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { appointments, auditLogs, businesses, businessHours, calendarBusyBlocks, calendarConnections, closures, contacts, enqueueOutbox, inboxItems, notifications, services, staff, staffServiceAssignments, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { AvailabilitySlot, ClosureWindow, HoursWindow } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 import { DateTime } from "luxon";
 
 import { BookingUnavailableError, candidateStartTimes, freeStaffSlots, scheduleUnavailableReason, type NoOpeningsReason, type UnavailableReason } from "../availability";
@@ -206,7 +206,7 @@ async function loadBusyTimes(tx: DatabaseTransaction, schedule: Schedule, input:
   const existing = await tx.select({ staffId: appointments.staffId, startsAt: appointments.startsAt, endsAt: appointments.endsAt }).from(appointments).where(and(eq(appointments.businessId, schedule.businessId), ne(appointments.status, "canceled"), input.ignoreAppointmentId ? ne(appointments.id, input.ignoreAppointmentId) : undefined, inArray(appointments.staffId, input.staffIds), lt(appointments.startsAt, input.to), gt(appointments.endsAt, input.from)));
   const configured = schedule.connections.filter((connection) => connection.selectedCalendarId && input.staffIds.some((id) => calendarCovers(schedule, connection, id)));
   const connectionIds = configured.filter((connection) => connection.status === "connected").map((connection) => connection.id);
-  // Events LobbyStack wrote for its own appointments come back as busy blocks. Skip them:
+  // Events Digital Construct Call Center wrote for its own appointments come back as busy blocks. Skip them:
   // the appointment rows above already hold that time for the right staff member. An event
   // someone moved or stretched in the calendar no longer matches its row, so it still blocks.
   const uidOnly = new Set(configured.filter((connection) => isBookingCalendarProvider(connection.provider)).map((connection) => connection.id));
@@ -271,7 +271,7 @@ type AvailabilityCheck = { slots: AvailabilitySlot[]; reason?: UnavailableReason
 /**
  * A service linked to a Cal.com or Calendly event type: its open start times
  * from the last reconcile, and the staff an appointment of it goes under. The
- * event type's hosts decide who takes it, so LobbyStack books it under the
+ * event type's hosts decide who takes it, so Digital Construct Call Center books it under the
  * staff that stand for the business. Null for a service that isn't linked.
  */
 type LinkedService = { serviceId: string; serviceName: string; durationMinutes: number; timezone: string; slots: string[]; fresh: boolean; staffId: string | null };
@@ -287,7 +287,7 @@ function linkedFromSchedule(schedule: Schedule): LinkedService | null {
   };
 }
 
-/** The linked service's slots LobbyStack hasn't booked since the provider listed them, after now. */
+/** The linked service's slots Digital Construct Call Center hasn't booked since the provider listed them, after now. */
 async function openLinkedSlots(tx: DatabaseTransaction, input: { businessId: string; linked: LinkedService; ignoreAppointmentId?: string | undefined }): Promise<string[]> {
   const now = Date.now();
   const future = input.linked.slots.filter((slot) => Date.parse(slot) > now);
@@ -443,7 +443,7 @@ export async function bookAppointment(
       const check = linked ? await linkedAvailability(tx, { businessId: input.businessId, linked, startsAt: input.startsAt }) : { slots: [], reason: "taken" as const };
       if (!check.slots.length) throw new BookingUnavailableError(check.reason ?? "taken", "The calendar doesn't offer this time.");
       selectedStaff = { id: check.slots[0]!.staffId };
-      // No LobbyStack employee takes it, so none is named to the caller.
+      // No Digital Construct Call Center employee takes it, so none is named to the caller.
       selectedReference = { ...reference, employees: new Map() };
     }
     const candidates = selectedStaff ? [] : staffForTime(initialReference, initialReference.startsAt, input.preferredStaffId ? [input.preferredStaffId] : undefined, Date.now());
@@ -710,7 +710,7 @@ export async function followCalendarBookingChanges(
       if (!move) {
         if (await cancelAppointmentInTransaction(tx, { businessId: input.businessId, appointmentId: row.id, change: { source: "calendar", provider: input.provider } }) !== "cancelled") continue;
         cancelled.push(row.id);
-        await alert("cancelled-in-calendar", `Appointment cancelled in ${input.provider}`, `Someone cancelled ${customer}'s ${when(row.startsAt)} booking in ${input.provider}, so LobbyStack cancelled the appointment. Customers who agreed to texts get a cancellation text.`);
+        await alert("cancelled-in-calendar", `Appointment cancelled in ${input.provider}`, `Someone cancelled ${customer}'s ${when(row.startsAt)} booking in ${input.provider}, so Digital Construct Call Center cancelled the appointment. Customers who agreed to texts get a cancellation text.`);
         continue;
       }
       const startsAt = new Date(move.startsAt);
@@ -734,11 +734,11 @@ export async function followCalendarBookingChanges(
       } catch (error) {
         const failure = error as { code?: unknown; cause?: { code?: unknown } };
         if (failure.code !== EXCLUSION_VIOLATION && failure.cause?.code !== EXCLUSION_VIOLATION) throw error;
-        await alert(`move-conflict:${move.toEventId}`, `Booking moved in ${input.provider} clashes with an appointment`, `Someone moved ${customer}'s ${when(row.startsAt)} booking to ${when(startsAt)} in ${input.provider}, but the same staff member already has an appointment then. LobbyStack kept the appointment at ${when(row.startsAt)}. Move one of them, then let ${customer} know.`);
+        await alert(`move-conflict:${move.toEventId}`, `Booking moved in ${input.provider} clashes with an appointment`, `Someone moved ${customer}'s ${when(row.startsAt)} booking to ${when(startsAt)} in ${input.provider}, but the same staff member already has an appointment then. Digital Construct Call Center kept the appointment at ${when(row.startsAt)}. Move one of them, then let ${customer} know.`);
         continue;
       }
       moved.push(row.id);
-      await alert(`moved-in-calendar:${move.toEventId}`, `Appointment moved in ${input.provider}`, `Someone moved ${customer}'s ${when(row.startsAt)} booking to ${when(startsAt)} in ${input.provider}, so LobbyStack moved the appointment and its reminder. Let ${customer} know about the new time.`);
+      await alert(`moved-in-calendar:${move.toEventId}`, `Appointment moved in ${input.provider}`, `Someone moved ${customer}'s ${when(row.startsAt)} booking to ${when(startsAt)} in ${input.provider}, so Digital Construct Call Center moved the appointment and its reminder. Let ${customer} know about the new time.`);
     }
     return { cancelled, moved };
   });

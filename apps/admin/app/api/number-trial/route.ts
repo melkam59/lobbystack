@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getNumberTrialState, publicRefusalCode, type NumberTrialState } from "@lobbystack/domain";
+import { getNumberTrialState, publicRefusalCode, type NumberTrialState } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";
 import { attachTrialDevice, requestTrialDeviceHash } from "@/lib/trial-device";

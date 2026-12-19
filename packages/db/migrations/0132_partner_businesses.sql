@@ -29,7 +29,7 @@ SECURITY INVOKER
 SET search_path = public, pg_catalog
 AS $$
 BEGIN
-  IF current_user IN ('lobbystack_app', 'lobbystack_worker') AND app.current_actor_type() <> 'system' THEN
+  IF current_user IN ('callcenter_app', 'callcenter_worker') AND app.current_actor_type() <> 'system' THEN
     RAISE EXCEPTION 'partner_access_level_locked' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
@@ -69,12 +69,12 @@ CREATE POLICY user_active_businesses_self ON public.user_active_businesses
   USING (app.current_actor_type() IN ('operator', 'system') AND user_id = app.current_user_id())
   WITH CHECK (app.current_actor_type() IN ('operator', 'system') AND user_id = app.current_user_id() AND app.business_partner(business_id) = partner_id);
 
-GRANT SELECT, INSERT, DELETE ON public.user_active_businesses TO lobbystack_app;
+GRANT SELECT, INSERT, DELETE ON public.user_active_businesses TO callcenter_app;
 -- An update only moves the person to another business of the same partner.
-GRANT UPDATE (business_id, updated_at) ON public.user_active_businesses TO lobbystack_app;
-GRANT SELECT ON public.user_active_businesses TO lobbystack_readonly;
+GRANT UPDATE (business_id, updated_at) ON public.user_active_businesses TO callcenter_app;
+GRANT SELECT ON public.user_active_businesses TO callcenter_readonly;
 
--- A partner's business is billed outside LobbyStack until packages arrive,
+-- A partner's business is billed outside Digital Construct Call Center until packages arrive,
 -- and no tier limits it yet, so it holds a live entitlement, as
 -- loadEntitlement says in packages/domain. Until tiers count numbers, 0135
 -- keeps the cloud from buying it any. A direct business keeps the rule 0127
@@ -141,7 +141,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_user_businesses(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO callcenter_app;
 
 -- The console's Businesses page. A partner member has no membership in the
 -- partner's businesses, so RLS shows them none of their rows; this answers
@@ -189,13 +189,13 @@ AS $$
   WHERE business.partner_id = p_partner_id
     AND business.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     AND app.partner_role(p_partner_id) IS NOT NULL
   ORDER BY business.name, business.id
 $$;
 REVOKE ALL ON FUNCTION app.list_partner_businesses(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_partner_businesses(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_partner_businesses(uuid) TO callcenter_app;
 
 -- A partner's businesses never get MCP. Their owners can't grant an MCP
 -- client access, since the consent screen lists only direct businesses, and
@@ -230,4 +230,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_oauth_access_token(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_oauth_access_token(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_oauth_access_token(text) TO callcenter_worker;

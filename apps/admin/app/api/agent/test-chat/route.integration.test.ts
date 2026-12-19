@@ -8,7 +8,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 // It must leave no trace a real chat leaves.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -20,8 +20,8 @@ const setup = vi.hoisted(() => {
       return withRole.toString();
     };
     process.env.DATABASE_URL = testUrl;
-    process.env.LOBBYSTACK_APP_DATABASE_URL = roleUrl("lobbystack_app");
-    process.env.LOBBYSTACK_WORKER_DATABASE_URL = roleUrl("lobbystack_worker");
+    process.env.CALLCENTER_APP_DATABASE_URL = roleUrl("callcenter_app");
+    process.env.CALLCENTER_WORKER_DATABASE_URL = roleUrl("callcenter_worker");
     process.env.APP_BASE_URL = "http://localhost:3000";
     delete process.env.REDIS_URL;
   }
@@ -30,20 +30,20 @@ const setup = vi.hoisted(() => {
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/api-helpers", async (original) => ({ ...await original<typeof import("@/lib/api-helpers")>(), requireApiSession: async () => ({ user: { id: setup.userId, email: "owner@example.test", emailVerified: true }, session: { id: "session", userId: setup.userId, expiresAt: new Date(0) } }) }));
-vi.mock("@lobbystack/agent-core/model", async (original) => ({ ...await original<typeof import("@lobbystack/agent-core/model")>(), createAgentModel: () => setup.model }));
+vi.mock("@callcenter/agent-core/model", async (original) => ({ ...await original<typeof import("@callcenter/agent-core/model")>(), createAgentModel: () => setup.model }));
 // The worker's database, without the Redis snapshot cache.
 vi.mock("@/lib/domain-context", async (original) => {
   const { getWorkerDatabase } = await import("@/lib/api-helpers");
   return { ...await original<typeof import("@/lib/domain-context")>(), createWorkerDomainContext: () => ({ db: getWorkerDatabase().db }) };
 });
 
-import { agents, businessMemberships, businesses, createDatabaseClient, phoneNumbers, productEvents, users } from "@lobbystack/db";
+import { agents, businessMemberships, businesses, createDatabaseClient, phoneNumbers, productEvents, users } from "@callcenter/db";
 import { convertArrayToReadableStream, MockLanguageModelV4 } from "ai/test";
 
 import { GET } from "../test-window/route";
 import { POST } from "./route";
 
-const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const admin = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const userId = randomUUID();
 const businessId = randomUUID();
 const otherBusinessId = randomUUID();

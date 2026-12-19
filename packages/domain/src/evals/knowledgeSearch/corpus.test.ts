@@ -13,7 +13,7 @@ describe("knowledge search benchmark corpus", () => {
   it("holds the website, the blog and the Help Center", () => {
     expect(clean.pages.length).toBeGreaterThan(100);
     expect(new Set(clean.pages.map((page) => page.url)).size).toBe(clean.pages.length);
-    expect(clean.pages.filter((page) => page.url.startsWith("https://docs.lobbystack.com/")).length).toBeGreaterThan(50);
+    expect(clean.pages.filter((page) => page.url.startsWith("https://docs.callcenter.srv1912542.hstgr.cloud/")).length).toBeGreaterThan(50);
     expect(clean.pages.some((page) => page.markdown.startsWith("---"))).toBe(false);
   });
 
@@ -30,7 +30,7 @@ describe("knowledge search benchmark corpus", () => {
 
   it("puts page code in crawled Help Center pages and illustration text in pages that keep it", () => {
     const crawled = knowledgeSearchCorpus({ crawled: true, dropsHiddenContent: false });
-    const docs = crawled.pages.filter((page) => page.url.startsWith("https://docs.lobbystack.com/"));
+    const docs = crawled.pages.filter((page) => page.url.startsWith("https://docs.callcenter.srv1912542.hstgr.cloud/"));
     expect(docs.every((page) => PAGE_CODE_MARKERS.test(page.markdown))).toBe(true);
     for (const block of HIDDEN_BLOCKS) expect(isDecorativeText(crawled.pages.find((page) => page.url === block.url)!.markdown)).toBe(true);
     expect(clean.pages.some((page) => PAGE_CODE_MARKERS.test(page.markdown) || isDecorativeText(page.markdown))).toBe(false);

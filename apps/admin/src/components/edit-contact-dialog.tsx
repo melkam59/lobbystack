@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { ADDRESS_COUNTRY_CODES, apiContactUpdateSchema } from "@lobbystack/shared";
+import { ADDRESS_COUNTRY_CODES, apiContactUpdateSchema } from "@callcenter/shared";
 
 import { FieldControlSkeleton, HiddenTextSkeleton } from "@/components/loading-skeletons";
 import { Button } from "@/components/ui/button";

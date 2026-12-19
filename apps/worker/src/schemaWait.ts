@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-import type { SchemaReadiness, SchemaStatus } from "@lobbystack/db";
+import type { SchemaReadiness, SchemaStatus } from "@callcenter/db";
 
 import { applySchemaStatus, type WorkerHealthState } from "./health";
 

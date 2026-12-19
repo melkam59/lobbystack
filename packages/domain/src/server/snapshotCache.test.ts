@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { demoSnapshot, runtimeLocales, type BusinessContextSnapshot, type SnapshotAgent } from "@lobbystack/shared";
+import { demoSnapshot, runtimeLocales, type BusinessContextSnapshot, type SnapshotAgent } from "@callcenter/shared";
 
 import type { DomainContext } from "./context";
 import { deserializeSnapshot, getBusinessSnapshotForAgent, getCachedBusinessSnapshot, redisSnapshotCache, snapshotCacheKey, SNAPSHOT_CACHE_TTL_SECONDS, type SnapshotCacheClient } from "./snapshotCache";
@@ -21,7 +21,7 @@ const agentRowMock = vi.mocked(loadSnapshotAgent);
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("REDIS_PREFIX", "lobbystack");
+  vi.stubEnv("REDIS_PREFIX", "callcenter");
   loadMock.mockResolvedValue({ ...demoSnapshot, displayName: "Loaded" });
   refreshMock.mockResolvedValue("version");
 });
@@ -139,7 +139,7 @@ function makeContext(snapshotCache: DomainContext["snapshotCache"] | null): Doma
 
 describe("snapshot cache contract", () => {
   it("keys by business under a stable shared prefix", () => {
-    expect(snapshotCacheKey(businessId)).toBe(`lobbystack:widget:snapshot:${businessId}`);
+    expect(snapshotCacheKey(businessId)).toBe(`callcenter:widget:snapshot:${businessId}`);
   });
 
   it("deserializes a snapshot through zod", () => {

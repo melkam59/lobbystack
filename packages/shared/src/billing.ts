@@ -59,7 +59,7 @@ export type Entitlement = {
    * deployment mode. That's the answer the paid-plan check gave, and the
    * checks for dedicated numbers and paid features read it. Callers that treat
    * a self-hosted server differently also check `source`. A partner's business
-   * billed outside LobbyStack is always live, and one on a package while its
+   * billed outside Digital Construct Call Center is always live, and one on a package while its
    * Stripe subscription is.
    */
   live: boolean;
@@ -86,7 +86,7 @@ export type EntitlementAccount = { plan: string | null; subscriptionState: strin
  * Whether a billing account holds a live entitlement: a plan the catalog marks
  * paid, on a live subscription. Ignores the deployment mode, as the paid-plan
  * check it replaces did. app.has_live_entitlement applies the same rule in the
- * number-claim SQL. A partner's business billed outside LobbyStack is live
+ * number-claim SQL. A partner's business billed outside Digital Construct Call Center is live
  * whatever its account holds; loadEntitlement and app.has_live_entitlement
  * both say so, since they know the business.
  */
@@ -239,7 +239,7 @@ export function packageEntitlement(partnerId: string, terms: PackageEntitlementT
 }
 
 /**
- * The entitlement of a partner's business billed outside LobbyStack: the
+ * The entitlement of a partner's business billed outside Digital Construct Call Center: the
  * partner bills it however it likes, so the host sets it no allowance, no
  * overage and no number limit, and it's live. Its usage still draws on the
  * partner's pool, which nothing limits until tiers do. It isn't live while
@@ -300,7 +300,7 @@ export const billingMeterEventNames = {
   extraNumbers: "billing.extra_numbers",
 } as const;
 
-/** The countries LobbyStack sells numbers in, as packages/domain's numberTrials lists them. */
+/** The countries Digital Construct Call Center sells numbers in, as packages/domain's numberTrials lists them. */
 export const extraNumberCountries = ["US", "CA", "PR", "GB", "AU", "NZ"] as const;
 export type ExtraNumberCountry = (typeof extraNumberCountries)[number];
 
@@ -536,7 +536,7 @@ export function isBillingInterval(value: unknown): value is BillingInterval {
 }
 
 /**
- * LobbyStack's cloud tiers, from docs/white-label.md. Annual billing takes 20%
+ * Digital Construct Call Center's cloud tiers, from docs/white-label.md. Annual billing takes 20%
  * off, rounded down to whole dollars a month, so it saves a little more. Prices and rates are US cents; a chat rate can hold
  * half a cent, as Polar's metered prices can. Free includes no number of its
  * own, only one 14-day trial number per partner, ever.

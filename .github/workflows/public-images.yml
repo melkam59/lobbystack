@@ -2,7 +2,7 @@ name: Public images
 
 # Builds the generic admin, worker and migrator images that
 # docker-compose.quickstart.yml pulls, for linux/amd64 and linux/arm64, and
-# pushes them to ghcr.io/<owner>/lobbystack-<service>:
+# pushes them to ghcr.io/<owner>/callcenter-<service>:
 #
 #   main commit       latest, main, sha-<short sha>
 #   published release <version> and <major>.<minor>, such as 1.2.0 and 1.2
@@ -11,7 +11,7 @@ name: Public images
 # deployment's settings: no PostHog or Turnstile keys, no storage origin, no
 # deployment mode. Every setting is read when the container starts. The
 # production images in dokploy-release.yml are separate packages
-# (ghcr.io/lobbystack/lobbystack/<service>) and don't change.
+# (localhost/callcenter/<service>) and don't change.
 on:
   workflow_call:
   release:
@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.repository == 'lobbystack/lobbystack' || github.event_name == 'workflow_dispatch'
+    if: github.repository == 'callcenter/callcenter' || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: true
       matrix:
@@ -49,7 +49,7 @@ jobs:
           SERVICE: ${{ matrix.service }}
           PLATFORM: ${{ matrix.platform }}
         run: |
-          echo "image=ghcr.io/${OWNER,,}/lobbystack-$SERVICE" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${OWNER,,}/callcenter-$SERVICE" >> "$GITHUB_OUTPUT"
           echo "arch=${PLATFORM#linux/}" >> "$GITHUB_OUTPUT"
       - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v4
@@ -64,7 +64,7 @@ jobs:
           file: Dockerfile.${{ matrix.service }}
           platforms: ${{ matrix.platform }}
           load: true
-          tags: lobbystack-${{ matrix.service }}:verify
+          tags: callcenter-${{ matrix.service }}:verify
           build-args: SERVICE_VERSION=${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
@@ -72,7 +72,7 @@ jobs:
           cache-from: type=gha,scope=public-${{ matrix.service }}-${{ steps.name.outputs.arch }}
           cache-to: type=gha,mode=max,scope=public-${{ matrix.service }}-${{ steps.name.outputs.arch }}
       - name: Check the image holds no deployment settings
-        run: bash scripts/verify-public-image.sh "${{ matrix.service }}" "lobbystack-${{ matrix.service }}:verify"
+        run: bash scripts/verify-public-image.sh "${{ matrix.service }}" "callcenter-${{ matrix.service }}:verify"
       - name: Push by digest
         id: push
         uses: docker/build-push-action@v7
@@ -118,7 +118,7 @@ jobs:
         env:
           OWNER: ${{ github.repository_owner }}
           SERVICE: ${{ matrix.service }}
-        run: echo "image=ghcr.io/${OWNER,,}/lobbystack-$SERVICE" >> "$GITHUB_OUTPUT"
+        run: echo "image=ghcr.io/${OWNER,,}/callcenter-$SERVICE" >> "$GITHUB_OUTPUT"
       - id: meta
         uses: docker/metadata-action@v6
         with:

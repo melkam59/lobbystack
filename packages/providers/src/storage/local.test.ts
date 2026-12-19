@@ -11,7 +11,7 @@ import { S3StorageProvider } from "./s3";
 const directories: string[] = [];
 
 async function provider(): Promise<LocalStorageProvider> {
-  const rootPath = await mkdtemp(join(tmpdir(), "lobbystack-storage-"));
+  const rootPath = await mkdtemp(join(tmpdir(), "callcenter-storage-"));
   directories.push(rootPath);
   return new LocalStorageProvider({ rootPath, publicBaseUrl: "https://app.example.com", signingSecret: "test-storage-secret" });
 }
@@ -81,13 +81,13 @@ describe("LocalStorageProvider", () => {
 
 describe("createStorageProvider", () => {
   it("uses local storage by default", () => {
-    expect(createStorageProvider({ APP_BASE_URL: "http://localhost:3000", LOCAL_STORAGE_PATH: "/tmp/lobbystack", INTERNAL_SERVICE_SECRET: "secret" })).toBeInstanceOf(LocalStorageProvider);
+    expect(createStorageProvider({ APP_BASE_URL: "http://localhost:3000", LOCAL_STORAGE_PATH: "/tmp/callcenter", INTERNAL_SERVICE_SECRET: "secret" })).toBeInstanceOf(LocalStorageProvider);
   });
 
   it("preserves S3 for legacy environments without STORAGE_PROVIDER", () => {
     expect(createStorageProvider({
       S3_ENDPOINT: "http://127.0.0.1:9000",
-      S3_BUCKET: "lobbystack",
+      S3_BUCKET: "callcenter",
       S3_REGION: "us-east-1",
       S3_ACCESS_KEY_ID: "key",
       S3_SECRET_ACCESS_KEY: "secret",
@@ -98,9 +98,9 @@ describe("createStorageProvider", () => {
     expect(createStorageProvider({
       STORAGE_PROVIDER: "local",
       APP_BASE_URL: "http://localhost:3000",
-      LOCAL_STORAGE_PATH: "/tmp/lobbystack",
+      LOCAL_STORAGE_PATH: "/tmp/callcenter",
       INTERNAL_SERVICE_SECRET: "secret",
-      S3_BUCKET: "lobbystack",
+      S3_BUCKET: "callcenter",
       S3_REGION: "us-east-1",
     })).toBeInstanceOf(LocalStorageProvider);
   });

@@ -1,4 +1,4 @@
-import { intlLocale } from "@lobbystack/shared"
+import { intlLocale } from "@callcenter/shared"
 import {
   AudioLines,
   Bot,
@@ -125,7 +125,7 @@ function CallCaptureScene({ locale, neutral }: SceneProps) {
       </Place>
       <Place x={292} y={150}>
         <Tile accent className="w-[13.5rem]" innerClassName="space-y-3 p-4">
-          <Row icon={<IconDot icon={AudioLines} />} title={t.lobbystackAnswers} detail={t.booksOrMessages} />
+          <Row icon={<IconDot icon={AudioLines} />} title={t.callcenterAnswers} detail={t.booksOrMessages} />
           <Waveform />
         </Tile>
       </Place>

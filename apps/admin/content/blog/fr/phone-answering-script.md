@@ -4,7 +4,7 @@ seoTitle: "Script téléphonique : 30+ modèles d'accueil professionnel"
 description: "Scripts pour un accueil téléphonique professionnel : salutation, message, rendez-vous, prix, hors horaires, urgences, clients mécontents, artisans, cabinets et salons."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/phone-answering-script-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-script"
 
 Un **accueil téléphonique professionnel** tient en quatre éléments : une salutation, le nom de l'entreprise, votre prénom et une offre d'aide. « Bonjour, [nom de l'entreprise], [votre prénom] à l'appareil. Que puis-je faire pour vous ? » Les modèles de script téléphonique ci-dessous partent de là, puis couvrent les messages, les rendez-vous, les prix, les appels hors horaires, les urgences, les transferts, les clients mécontents, le démarchage et les erreurs de numéro.
 
-Remplacez les [crochets] par vos informations, lisez chaque script à voix haute une fois et changez toute phrase qui ne vous ressemble pas. La partie par métier ajoute des formulations pour les artisans, les cabinets de santé, les salons et les cabinets d'avocats. À la fin, vous transformerez ces mêmes scripts en règles en langage clair pour un réceptionniste IA. LobbyStack a rédigé ce guide et vend un réceptionniste IA, mais chaque script fonctionne aussi pour une personne qui décroche votre téléphone.
+Remplacez les [crochets] par vos informations, lisez chaque script à voix haute une fois et changez toute phrase qui ne vous ressemble pas. La partie par métier ajoute des formulations pour les artisans, les cabinets de santé, les salons et les cabinets d'avocats. À la fin, vous transformerez ces mêmes scripts en règles en langage clair pour un réceptionniste IA. Digital Construct a rédigé ce guide et vend un réceptionniste IA, mais chaque script fonctionne aussi pour une personne qui décroche votre téléphone.
 
 ## Que doit contenir un script d'accueil téléphonique ?
 
@@ -59,7 +59,7 @@ Dites le nom de l'entreprise, puis votre prénom, puis proposez votre aide : «�
 
 > « Bonjour, [nom de l'entreprise]. Cet appel peut être enregistré pour bien noter vos informations. Que puis-je faire pour vous ? »
 
-Les règles sur l'enregistrement des appels varient selon le pays, l'État ou la province, et certaines exigent d'informer l'appelant ou d'obtenir l'accord de chaque personne en ligne. Vérifiez la règle qui s'applique à vous et à vos appelants avant d'enregistrer. LobbyStack enregistre chaque appel : ajoutez l'avis à son message d'accueil là où votre loi l'exige.
+Les règles sur l'enregistrement des appels varient selon le pays, l'État ou la province, et certaines exigent d'informer l'appelant ou d'obtenir l'accord de chaque personne en ligne. Vérifiez la règle qui s'applique à vous et à vos appelants avant d'enregistrer. Digital Construct enregistre chaque appel : ajoutez l'avis à son message d'accueil là où votre loi l'exige.
 
 ### Salutation pour un réceptionniste IA
 
@@ -253,9 +253,9 @@ Pour les règles de prise de contact, les horaires couverts et les coûts, voyez
 
 Découpez chaque script en trois. La phrase d'ouverture devient le message d'accueil. Les faits comme les horaires, les prix et la zone d'intervention vont dans la base de connaissances. Les consignes, c'est-à-dire quoi demander, quand transférer et ce qu'il ne faut jamais dire, deviennent de courtes règles en langage clair. L'IA formule ensuite ses réponses autour de ces règles au lieu de lire des phrases.
 
-Dans LobbyStack, chaque partie d'un script a sa place :
+Dans Digital Construct, chaque partie d'un script a sa place :
 
-| Partie du script | Où la mettre dans LobbyStack | Exemple |
+| Partie du script | Où la mettre dans Digital Construct | Exemple |
 | --- | --- | --- |
 | Phrase d'ouverture | Message d'accueil | « Bonjour, [nom de l'entreprise]. Que puis-je faire pour vous ? » |
 | Horaires, prix, zone d'intervention, conditions | Base de connaissances : tapez le texte, importez un fichier PDF, Word, texte ou Markdown, ou importez votre site | « Le déplacement de diagnostic coûte [prix] et il est déduit de la réparation. » |
@@ -263,11 +263,11 @@ Dans LobbyStack, chaque partie d'un script a sa place :
 | Quoi demander, quand transférer, quoi ne pas dire | Règles, par ordre de priorité | « Si un appelant signale de l'eau qui coule du plafond, traite l'appel comme urgent et transfère-le. » |
 | Qui reçoit les transferts | Numéro de transfert, un seul par entreprise | Votre portable d'astreinte |
 
-LobbyStack lit la base de connaissances comme une source d'information et n'en tire pas de consignes. Une phrase « si ceci arrive, fais cela » dans un document de FAQ ne change pas ce que fait le réceptionniste : mettez ces phrases dans les Règles.
+Digital Construct lit la base de connaissances comme une source d'information et n'en tire pas de consignes. Une phrase « si ceci arrive, fais cela » dans un document de FAQ ne change pas ce que fait le réceptionniste : mettez ces phrases dans les Règles.
 
 ### Les scripts ci-dessus, réécrits en règles
 
-Placez la règle la plus importante en premier, car LobbyStack applique vos règles dans l'ordre que vous fixez.
+Placez la règle la plus importante en premier, car Digital Construct applique vos règles dans l'ordre que vous fixez.
 
 ```text
 Urgences : Si un appelant signale une chaudière en panne, un tuyau éclaté,
@@ -302,19 +302,19 @@ qu'il a joint [nom de l'entreprise] et termine l'appel poliment.
 
 ### Ce qui change quand une IA répond
 
-Avec LobbyStack comme exemple (plus de détails sur la page [réponse téléphonique IA](/fr/solutions/ai-phone-answering/)) :
+Avec Digital Construct comme exemple (plus de détails sur la page [réponse téléphonique IA](/fr/solutions/ai-phone-answering/)) :
 
-- **Message d'accueil et langue.** Chaque appel s'ouvre sur votre message d'accueil. LobbyStack parle plus de 70 langues avec OpenAI GPT-Live, dont l'espagnol et le serbe, et le réceptionniste répond dans la langue de l'appelant.
+- **Message d'accueil et langue.** Chaque appel s'ouvre sur votre message d'accueil. Digital Construct parle plus de 70 langues avec OpenAI GPT-Live, dont l'espagnol et le serbe, et le réceptionniste répond dans la langue de l'appelant.
 - **Rendez-vous.** Il réserve dans Google Agenda, Cal.com ou Calendly, les seuls agendas qu'il connecte. Avec l'accord de l'appelant, il envoie par SMS une confirmation et un rappel 24 heures avant le rendez-vous, vers les numéros des États-Unis, du Canada et de Porto Rico.
 - **Transferts.** Les transferts sont directs et vont vers votre numéro de transfert, ou vers un employé que l'appelant demande par son nom : le réceptionniste ne présente pas l'appel à la personne qui décroche. Répondez aux appels transférés avec le nom de l'entreprise et demandez l'objet de l'appel. Si un transfert ne passe pas, le réceptionniste le dit à l'appelant et propose de prendre un message, et votre équipe peut recevoir une alerte « Live call transfer failed ».
-- **Messages.** Vous recevez une alerte par e-mail quand il prend un message, avec des alertes par SMS en option. LobbyStack conserve un résumé, une transcription et l'enregistrement de chaque appel dans le tableau de bord.
-- **Indésirables.** LobbyStack ne facture ni les appels indésirables ni les appels de moins de 10 secondes.
+- **Messages.** Vous recevez une alerte par e-mail quand il prend un message, avec des alertes par SMS en option. Digital Construct conserve un résumé, une transcription et l'enregistrement de chaque appel dans le tableau de bord.
+- **Indésirables.** Digital Construct ne facture ni les appels indésirables ni les appels de moins de 10 secondes.
 - **SMS.** L'IA ne répond pas aux SMS : gardez une personne sur toute ligne SMS que vous affichez.
-- **Numéros.** LobbyStack fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande, et vous pouvez y renvoyer votre numéro professionnel actuel.
+- **Numéros.** Digital Construct fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande, et vous pouvez y renvoyer votre numéro professionnel actuel.
 
 ### Testez les règles avant que vos clients les entendent
 
-Appelez votre réceptionniste et jouez chaque appelant : une urgence, un rendez-vous, une question de prix, un client mécontent et une erreur de numéro. L'offre gratuite de LobbyStack donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte, de quoi jouer chaque scénario plus d'une fois. Pendant l'essai, les transferts vont uniquement vers le numéro mobile que vous avez vérifié : vérifiez les transferts vers votre équipe sur une offre payante avant de compter dessus.
+Appelez votre réceptionniste et jouez chaque appelant : une urgence, un rendez-vous, une question de prix, un client mécontent et une erreur de numéro. L'offre gratuite de Digital Construct donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte, de quoi jouer chaque scénario plus d'une fois. Pendant l'essai, les transferts vont uniquement vers le numéro mobile que vous avez vérifié : vérifiez les transferts vers votre équipe sur une offre payante avant de compter dessus.
 
 Corrigez la règle derrière toute réponse qui ne vous plaît pas. Ensuite, [renvoyez votre numéro professionnel](/fr/blog/how-to-forward-business-calls/) pour tous les appels, pour le débordement seulement ou pour les appels hors horaires. Pour d'autres exemples de règles, voyez [des règles d'appel en langage clair](/fr/blog/ai-receptionist-workflows/).
 
@@ -342,4 +342,4 @@ Renvoyez votre numéro professionnel vers une permanence téléphonique ou un r�
 
 ## Essayez vos scripts sur un réceptionniste IA
 
-Écrivez vos règles en une soirée et testez-les le soir même. L'offre gratuite de LobbyStack donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Quand les appels vous conviennent, l'offre Starter coûte 30 $ par mois pour 150 minutes et un numéro professionnel (États-Unis, Canada, Porto Rico, Royaume-Uni, Australie ou Nouvelle-Zélande), puis 0,20 $ la minute, sans frais de mise en service. [Commencez gratuitement](https://app.lobbystack.com/fr/signup) et jouez votre premier script dans le navigateur.
+Écrivez vos règles en une soirée et testez-les le soir même. L'offre gratuite de Digital Construct donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Quand les appels vous conviennent, l'offre Starter coûte 30 $ par mois pour 150 minutes et un numéro professionnel (États-Unis, Canada, Porto Rico, Royaume-Uni, Australie ou Nouvelle-Zélande), puis 0,20 $ la minute, sans frais de mise en service. [Commencez gratuitement](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et jouez votre premier script dans le navigateur.

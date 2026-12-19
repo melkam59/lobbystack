@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray, isNull, ne, notInArray, or, sql } from "drizzle-orm";
 
-import { knowledgeChunks, knowledgeSnippets, listReembedBusinesses, withBusinessTransaction, type Database } from "@lobbystack/db";
-import { hashContent, knowledgeEntryEmbeddingText, recordAiGenerationEvent, type DomainContext, type DurableAiUsage } from "@lobbystack/domain";
-import { enqueueJob } from "@lobbystack/jobs";
-import { EMBEDDING_DIMENSIONS, type OpenAiCompatibleEmbeddingProvider } from "@lobbystack/providers/ai/embeddingProvider";
-import { getMeter } from "@lobbystack/telemetry/node";
+import { knowledgeChunks, knowledgeSnippets, listReembedBusinesses, withBusinessTransaction, type Database } from "@callcenter/db";
+import { hashContent, knowledgeEntryEmbeddingText, recordAiGenerationEvent, type DomainContext, type DurableAiUsage } from "@callcenter/domain";
+import { enqueueJob } from "@callcenter/jobs";
+import { EMBEDDING_DIMENSIONS, type OpenAiCompatibleEmbeddingProvider } from "@callcenter/providers/ai/embeddingProvider";
+import { getMeter } from "@callcenter/telemetry/node";
 
-const embeddingDuration = getMeter("lobbystack-rag").createHistogram("rag.embedding.duration_ms", { unit: "ms" });
+const embeddingDuration = getMeter("callcenter-rag").createHistogram("rag.embedding.duration_ms", { unit: "ms" });
 const LOOKUP_BATCH_SIZE = 1_000;
 
 export type KnowledgeEmbeddingProvider = Pick<OpenAiCompatibleEmbeddingProvider, "embed"> & {

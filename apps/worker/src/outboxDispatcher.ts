@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { claimOutboxBatch, markOutboxFailed, markOutboxPublished, prunePublishedOutbox, type Database } from "@lobbystack/db";
-import { createQueue, enqueueJob, isKnownJobType, queueForJobType, type JobType } from "@lobbystack/jobs";
-import { outboxMessageSchema } from "@lobbystack/contracts";
-import { getMeter, redactOtelExceptionText } from "@lobbystack/telemetry/node";
+import { claimOutboxBatch, markOutboxFailed, markOutboxPublished, prunePublishedOutbox, type Database } from "@callcenter/db";
+import { createQueue, enqueueJob, isKnownJobType, queueForJobType, type JobType } from "@callcenter/jobs";
+import { outboxMessageSchema } from "@callcenter/contracts";
+import { getMeter, redactOtelExceptionText } from "@callcenter/telemetry/node";
 
 // Resolves early, without throwing, when the signal aborts.
 const waitForNextPoll = (signal: AbortSignal, delayMs: number) => sleep(delayMs, undefined, { signal }).catch(() => undefined);
@@ -17,12 +17,12 @@ const PRUNE_INTERVAL_MS = 60 * 60_000;
 
 export class OutboxDispatcher {
   private readonly dispatcherId = randomUUID();
-  private readonly dispatchFailures = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.dispatch_failures");
-  private readonly deadLettered = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.dead_lettered");
-  private readonly pollFailures = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.poll_failures");
-  private readonly publishDuration = getMeter("lobbystack-worker").createHistogram("lobbystack.outbox.publish_duration_ms", { unit: "ms" });
-  private readonly published = getMeter("lobbystack-worker").createCounter("lobbystack.outbox.published");
-  private readonly publishAge = getMeter("lobbystack-worker").createHistogram("lobbystack.outbox.publish_age_ms", { unit: "ms" });
+  private readonly dispatchFailures = getMeter("callcenter-worker").createCounter("callcenter.outbox.dispatch_failures");
+  private readonly deadLettered = getMeter("callcenter-worker").createCounter("callcenter.outbox.dead_lettered");
+  private readonly pollFailures = getMeter("callcenter-worker").createCounter("callcenter.outbox.poll_failures");
+  private readonly publishDuration = getMeter("callcenter-worker").createHistogram("callcenter.outbox.publish_duration_ms", { unit: "ms" });
+  private readonly published = getMeter("callcenter-worker").createCounter("callcenter.outbox.published");
+  private readonly publishAge = getMeter("callcenter-worker").createHistogram("callcenter.outbox.publish_age_ms", { unit: "ms" });
   private nextPruneAt = 0;
 
   constructor(private readonly db: Database, private readonly queues: Map<string, ReturnType<typeof createQueue>>) {}
@@ -30,7 +30,7 @@ export class OutboxDispatcher {
   async dispatchOnce(): Promise<number> {
     // The dispatched failures below intentionally emit only OpenTelemetry
     // counters, never the durable `ops.outbox.flush_failed` product event.
-    // This dispatcher connects as `lobbystack_dispatcher`, which has no INSERT
+    // This dispatcher connects as `callcenter_dispatcher`, which has no INSERT
     // grant on `product_events`, and a poll failure has no tenant to associate
     // with. Writing the event here would require an unsafe grant or a
     // null-business RLS bypass. See scripts/telemetry-registry-coverage.ts.
@@ -59,7 +59,7 @@ export class OutboxDispatcher {
         this.publishAge.record(Math.max(0, Date.now() - row.createdAt.getTime()), { topic });
       } catch (error) {
         outcome = "error";
-        const attributes = { "lobbystack.outbox.topic": row.topic };
+        const attributes = { "callcenter.outbox.topic": row.topic };
         const deadLettered = await markOutboxFailed(this.db, row, error, new Date(Date.now() + Math.min(300_000, 2 ** row.attempts * 1000)));
         this.dispatchFailures.add(1, attributes);
         if (deadLettered) {

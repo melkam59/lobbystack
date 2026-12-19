@@ -6,12 +6,12 @@ import { useQuery } from "@tanstack/react-query";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useTranslation } from "react-i18next";
-import { normalizeInterfaceLocale, type InterfaceLocale, type RuntimeLocale } from "@lobbystack/shared";
+import { normalizeInterfaceLocale, type InterfaceLocale, type RuntimeLocale } from "@callcenter/shared";
 
 import { Turnstile } from "@/components/turnstile";
 import { cn } from "@/lib/utils";
 import { renderSafeMarkdown } from "@/lib/widget-markdown";
-import { useWebVoiceCall, type WebVoiceTranscriptTurn, type WebVoiceWidgetStatus } from "@lobbystack/web-voice";
+import { useWebVoiceCall, type WebVoiceTranscriptTurn, type WebVoiceWidgetStatus } from "@callcenter/web-voice";
 import { createHistoryReloadBudget, type HistoryReloadBudget } from "./history-reload-budget";
 import { readableOn, WidgetBubble, WidgetComposerField, WidgetHeader, WidgetTyping } from "./widget-parts";
 
@@ -83,7 +83,7 @@ const DEFAULT_COLOR = "#18181b";
 const LOADING_COLOR = "#d4d4d8";
 
 function storageVisitorKey(widgetKey: string): string {
-  return `lobbystack.widget.visitorId.${widgetKey}`;
+  return `callcenter.widget.visitorId.${widgetKey}`;
 }
 
 function localVisitorId(widgetKey: string): string {
@@ -693,7 +693,7 @@ function VoiceButton({ businessSlug, visitorId, sessionToken, parentOrigin, onSt
   // widget session token and the embedding page's origin as proof of access.
   const { status, errorKey, remoteAudioRef, transcript, startCall, endCall } = useWebVoiceCall({
     businessSlug,
-    widgetId: "lobbystack-widget",
+    widgetId: "callcenter-widget",
     getStartPayload: async () => ({ visitorId }),
     getHeaders: () => ({ ...(sessionToken ? { authorization: `Bearer ${sessionToken}` } : {}), ...(parentOrigin ? { "x-widget-parent-origin": parentOrigin } : {}) }),
   });

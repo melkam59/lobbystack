@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { isAllowedUploadContentType } from "@lobbystack/contracts";
-import { apiKeyScopes, apiOperations, apiScopesInUse, buildOpenApiDocument, businessApiKeyScopes, knowledgeUploadContentTypes, oauthGrantableScopes, offeredApiKeyScopes, offeredPartnerPlatformKeyScopes, partnerOwnerScopes, partnerScopes, platformOnlyScopes, webhookEventTypes, type ApiOperation } from "@lobbystack/shared";
+import { isAllowedUploadContentType } from "@callcenter/contracts";
+import { apiKeyScopes, apiOperations, apiScopesInUse, buildOpenApiDocument, businessApiKeyScopes, knowledgeUploadContentTypes, oauthGrantableScopes, offeredApiKeyScopes, offeredPartnerPlatformKeyScopes, partnerOwnerScopes, partnerScopes, platformOnlyScopes, webhookEventTypes, type ApiOperation } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { offeredResources, permissionResources } from "../api-key-permissions";
@@ -36,7 +36,7 @@ describe("v1 contract", () => {
   });
 
   it("generates an OpenAPI 3.1 document with paths, scopes and webhooks", () => {
-    const document = buildOpenApiDocument({ serverUrl: "https://app.lobbystack.com/api/v1" }) as { openapi: string; paths: Record<string, Record<string, { "x-required-scope": string }>>; webhooks: Record<string, unknown>; components: { schemas: Record<string, unknown> } };
+    const document = buildOpenApiDocument({ serverUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/v1" }) as { openapi: string; paths: Record<string, Record<string, { "x-required-scope": string }>>; webhooks: Record<string, unknown>; components: { schemas: Record<string, unknown> } };
     expect(document.openapi).toBe("3.1.0");
     expect(document.paths["/appointments"]?.post?.["x-required-scope"]).toBe("appointments:write");
     expect(Object.keys(document.webhooks).sort()).toEqual([...webhookEventTypes, "webhook.test"].sort());
@@ -44,10 +44,10 @@ describe("v1 contract", () => {
     expect(JSON.stringify(document)).not.toContain("\"pattern\":\"^([0-9a-fA-F]{8}");
   });
 
-  it("documents the LobbyStack-Business header on every operation that acts on a business", () => {
-    const document = buildOpenApiDocument({ serverUrl: "https://app.lobbystack.com/api/v1" }) as { paths: Record<string, Record<string, { parameters?: Array<{ name: string; in: string; required?: boolean; description: string }> }>> };
+  it("documents the CallCenter-Business header on every operation that acts on a business", () => {
+    const document = buildOpenApiDocument({ serverUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/v1" }) as { paths: Record<string, Record<string, { parameters?: Array<{ name: string; in: string; required?: boolean; description: string }> }>> };
     for (const operation of Object.values(apiOperations) as ApiOperation[]) {
-      const header = document.paths[operation.path]?.[operation.method.toLowerCase()]?.parameters?.find((parameter) => parameter.name === "LobbyStack-Business");
+      const header = document.paths[operation.path]?.[operation.method.toLowerCase()]?.parameters?.find((parameter) => parameter.name === "CallCenter-Business");
       if (operation.business === "none") {
         expect(header, `${operation.method} ${operation.path}`).toBeUndefined();
         continue;
@@ -86,7 +86,7 @@ describe("v1 contract", () => {
   });
 
   it("publishes the business type and onboarding stage on the Business object", () => {
-    const document = buildOpenApiDocument({ serverUrl: "https://app.lobbystack.com/api/v1" }) as { components: { schemas: Record<string, { required?: string[]; properties: Record<string, unknown> }> } };
+    const document = buildOpenApiDocument({ serverUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/v1" }) as { components: { schemas: Record<string, { required?: string[]; properties: Record<string, unknown> }> } };
     expect(document.components.schemas.Business?.required).toEqual(expect.arrayContaining(["business_type", "onboarding_stage"]));
     expect(document.components.schemas.BusinessUpdate?.properties).toHaveProperty("business_type");
   });
@@ -97,7 +97,7 @@ describe("v1 contract", () => {
     // /receptionist and /rules keep their names and act on the default agent.
     expect(apiOperations.getReceptionist).toMatchObject({ method: "GET", path: "/receptionist" });
     expect(apiOperations.listRules).toMatchObject({ method: "GET", path: "/rules" });
-    const document = buildOpenApiDocument({ serverUrl: "https://app.lobbystack.com/api/v1" }) as { components: { schemas: Record<string, { required?: string[]; properties: Record<string, { type?: unknown }> }> } };
+    const document = buildOpenApiDocument({ serverUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/v1" }) as { components: { schemas: Record<string, { required?: string[]; properties: Record<string, { type?: unknown }> }> } };
     const { Agent, Call, CallDetail, Message, Receptionist } = document.components.schemas;
     expect(Agent?.required).toEqual(expect.arrayContaining(["id", "name", "is_default", "paused", "greeting", "voice", "created_at", "updated_at"]));
     expect(Agent?.properties).not.toHaveProperty("summary");
@@ -107,7 +107,7 @@ describe("v1 contract", () => {
 
   it("requires an Idempotency-Key on POST /businesses and documents it", () => {
     expect(apiOperations.createBusiness).toMatchObject({ idempotent: "required", business: "none", scope: "businesses:create" });
-    const document = buildOpenApiDocument({ serverUrl: "https://app.lobbystack.com/api/v1" }) as { paths: Record<string, Record<string, { parameters?: Array<{ name: string; required?: boolean }> }>> };
+    const document = buildOpenApiDocument({ serverUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/v1" }) as { paths: Record<string, Record<string, { parameters?: Array<{ name: string; required?: boolean }> }>> };
     expect(document.paths["/businesses"]?.post?.parameters).toContainEqual(expect.objectContaining({ name: "Idempotency-Key", required: true }));
   });
 
@@ -130,7 +130,7 @@ describe("v1 contract", () => {
 
   it("keeps the committed Mintlify OpenAPI file in sync with the schemas", () => {
     const committed = JSON.parse(readFileSync(`${repositoryRoot}mintlify/api-reference/openapi.json`, "utf8")) as unknown;
-    const generated = buildOpenApiDocument({ serverUrl: "https://app.lobbystack.com/api/v1" });
+    const generated = buildOpenApiDocument({ serverUrl: "https://app.callcenter.srv1912542.hstgr.cloud/api/v1" });
     expect(committed, "Run pnpm api:openapi to regenerate mintlify/api-reference/openapi.json.").toEqual(JSON.parse(JSON.stringify(generated)));
   });
 });

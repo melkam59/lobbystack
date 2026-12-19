@@ -1,8 +1,8 @@
 import { and, eq, inArray } from "drizzle-orm";
 
-import { numberTrials, phoneNumbers, withBusinessTransaction } from "@lobbystack/db";
-import type { CarrierId } from "@lobbystack/providers/telephony/types";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { numberTrials, phoneNumbers, withBusinessTransaction } from "@callcenter/db";
+import type { CarrierId } from "@callcenter/providers/telephony/types";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { resolveBusinessNotificationsInTransaction } from "./businessNotifications";
 import type { DomainContext } from "./context";

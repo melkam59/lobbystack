@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { describe, expect, it } from "vitest"
 
-// Blog posts restate LobbyStack's plan and transfer facts in prose. These
+// Blog posts restate Digital Construct's plan and transfer facts in prose. These
 // guards catch the two claims that drifted from the product:
 // - Free's 30 voice minutes are a monthly allowance (billingPlanCatalog in
 //   packages/shared/src/billing.ts); only the trial number lasts 14 days.
@@ -163,7 +163,7 @@ describe("blog product facts", () => {
     expect(offenders).toEqual([])
   })
 
-  it("doesn't say LobbyStack transfers every call to one number", () => {
+  it("doesn't say Digital Construct transfers every call to one number", () => {
     const offenders = files.flatMap((path) =>
       oneNumberTransferClaims(readFileSync(path, "utf8")).map((line) => `${path.slice(contentRoot.length + 1)}: ${line.slice(0, 160)}`)
     )
@@ -192,7 +192,7 @@ describe("blog product facts", () => {
     expect(oneNumberTransferClaims("Preusmerenja idu na jedan broj.")).toHaveLength(1)
     expect(oneNumberTransferClaims("Transfers go to your transfer number, or to an employee the caller asks for by name.")).toEqual([])
     expect(oneNumberTransferClaims("Connect a phone number, then decide how calls transfer.")).toEqual([])
-    expect(oneNumberTransferClaims("Most services send urgent calls to one escalation number. LobbyStack transfers them to your number.")).toEqual([])
+    expect(oneNumberTransferClaims("Most services send urgent calls to one escalation number. Digital Construct transfers them to your number.")).toEqual([])
   })
 
   it("scans a long line quickly", () => {

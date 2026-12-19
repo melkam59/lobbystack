@@ -4,7 +4,7 @@ seoTitle: "Appels de la fiche d'établissement Google : guide 2026"
 description: "Les appels de votre fiche d'établissement Google arrivent sur le numéro affiché. Réglez numéro et horaires, lisez la statistique Appels et couvrez les appels manqués."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/google-business-profile-calls-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "google-business-profile-calls"
 
 Les appels de votre **fiche d'établissement Google** (Google Business Profile) arrivent sur le numéro de la fiche : le bouton d'appel, sur la recherche Google et Maps, le compose. Google compte les clics sur ce bouton, mais n'affiche plus l'historique des appels depuis le 31 juillet 2024. Gardez numéro et horaires justes, et prévoyez qui répond à votre place.
 
-Nous avons vérifié chaque fonction, chemin de menu et limite de Google cités ici dans l'aide officielle de Google le 10 octobre 2026, avec un lien pour chacun. Si un libellé diffère sur votre écran, la page liée donne la formulation actuelle de Google. LobbyStack a écrit ce guide et vend un réceptionniste IA : nous indiquons aussi ses limites.
+Nous avons vérifié chaque fonction, chemin de menu et limite de Google cités ici dans l'aide officielle de Google le 10 octobre 2026, avec un lien pour chacun. Si un libellé diffère sur votre écran, la page liée donne la formulation actuelle de Google. Digital Construct a écrit ce guide et vend un réceptionniste IA : nous indiquons aussi ses limites.
 
 ## D'où vient le bouton d'appel de votre fiche d'établissement Google ?
 
@@ -81,7 +81,7 @@ Suivez-les à deux endroits. La statistique Appels de Google indique combien de 
 
 Les pages d'aide de la fiche d'établissement Google ne parlent pas des numéros de suivi d'appels. Les consignes ci-dessus s'appliquent quand même à tout numéro que vous indiquez : sous votre contrôle direct, et sans renvoi vers un autre numéro que celui de votre établissement. Lisez [les consignes](https://support.google.com/business/answer/3038177?hl=fr) avant de changer de numéro. Renvoyer votre propre numéro vers une solution de relais laisse le numéro de la fiche inchangé.
 
-Si vous renvoyez vos appels vers LobbyStack, chaque appel auquel il répond reçoit un résumé, une transcription et un enregistrement dans le tableau de bord, ce qui vous donne le relevé de l'étape 2. Des webhooks signés pour 6 événements et une API REST relient LobbyStack à vos autres outils.
+Si vous renvoyez vos appels vers Digital Construct, chaque appel auquel il répond reçoit un résumé, une transcription et un enregistrement dans le tableau de bord, ce qui vous donne le relevé de l'étape 2. Des webhooks signés pour 6 événements et une API REST relient Digital Construct à vos autres outils.
 
 ## Quel effet ont les horaires et le filtre « ouvert » sur les appels ?
 
@@ -125,20 +125,20 @@ Vous réglez la règle chez votre opérateur : renvoi sur occupation ou non-rép
 
 ### 3. Configurez le réceptionniste
 
-Avec LobbyStack comme exemple :
+Avec Digital Construct comme exemple :
 
-- Vous obtenez un numéro LobbyStack (disponible aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande) et vous y renvoyez votre numéro professionnel. Il peut répondre à tous les appels ou seulement aux appels en débordement ou hors horaires.
+- Vous obtenez un numéro Digital Construct (disponible aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande) et vous y renvoyez votre numéro professionnel. Il peut répondre à tous les appels ou seulement aux appels en débordement ou hors horaires.
 - Il prend les rendez-vous dans Google Calendar, Cal.com ou Calendly. Avec l'accord de l'appelant, il envoie par SMS une confirmation et un rappel 24 heures avant le rendez-vous aux numéros des États-Unis, du Canada et de Porto Rico.
 - Il transfère les appels urgents vers votre numéro de transfert, et l'appelant qui demande un employé par son nom vers le téléphone de cet employé. Les transferts se font à l'aveugle : il ne présente pas l'appel à la personne qui décroche. Si un transfert échoue, il prévient l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte d'échec de transfert.
 - Chaque appel reçoit un résumé, une transcription et un enregistrement. Vous recevez une alerte par e-mail quand il prend un message, et les alertes SMS sont en option.
-- LobbyStack parle plus de 70 langues, dont l'espagnol.
-- LobbyStack ne facture ni les appels indésirables ni les appels de moins de 10 secondes.
+- Digital Construct parle plus de 70 langues, dont l'espagnol.
+- Digital Construct ne facture ni les appels indésirables ni les appels de moins de 10 secondes.
 
 Connaissez les limites avant de renvoyer une ligne : il ne réserve que dans Google Calendar, Cal.com ou Calendly, l'IA ne répond pas aux SMS, et il n'y a pas de synchronisation avec un CRM ou un logiciel de gestion d'interventions. Pour une couverture complète du soir et du week-end, voyez [la permanence hors horaires](/fr/solutions/after-hours-answering-service/).
 
 ### 4. Testez depuis votre propre fiche
 
-Après la fermeture, cherchez votre entreprise sur Google depuis un téléphone, appuyez sur le bouton d'appel et vérifiez que l'appel arrive au relais. Prenez un rendez-vous test et demandez quelque chose d'urgent. Lisez ensuite le compte rendu de l'appel. Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte : vous pouvez y renvoyer votre ligne et faire ce test avant de payer.
+Après la fermeture, cherchez votre entreprise sur Google depuis un téléphone, appuyez sur le bouton d'appel et vérifiez que l'appel arrive au relais. Prenez un rendez-vous test et demandez quelque chose d'urgent. Lisez ensuite le compte rendu de l'appel. Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte : vous pouvez y renvoyer votre ligne et faire ce test avant de payer.
 
 ## Les appels de Google au sujet de votre fiche sont-ils authentiques ?
 
@@ -170,8 +170,8 @@ Oui. Google n'affiche les données de performances que pour les fiches d'établi
 
 ### Un réceptionniste IA peut-il répondre aux appels de ma fiche d'établissement Google ?
 
-Oui. Gardez votre numéro sur la fiche et renvoyez-le vers le réceptionniste IA pour les appels manqués, hors horaires ou pour tous. LobbyStack répond aux appels renvoyés, prend les rendez-vous dans Google Calendar, Cal.com ou Calendly, transfère les urgences vers un numéro et garde résumé, transcription et enregistrement de chaque appel. Forfaits payants dès 30 $ par mois, ou 24 $ en annuel.
+Oui. Gardez votre numéro sur la fiche et renvoyez-le vers le réceptionniste IA pour les appels manqués, hors horaires ou pour tous. Digital Construct répond aux appels renvoyés, prend les rendez-vous dans Google Calendar, Cal.com ou Calendly, transfère les urgences vers un numéro et garde résumé, transcription et enregistrement de chaque appel. Forfaits payants dès 30 $ par mois, ou 24 $ en annuel.
 
 ## Répondez aux appels que votre fiche vous envoie déjà
 
-Votre fiche place votre numéro sous les yeux des personnes qui vous cherchent. La personne qui décroche décide si ces appels deviennent des rendez-vous. Commencez par le forfait Gratuit de LobbyStack : 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte, de quoi entendre comment le réceptionniste traite un appelant venu de Google. Pour garder le numéro, Starter coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. LobbyStack ne facture pas de frais de mise en service. [Commencez gratuitement](https://app.lobbystack.com/fr/signup) ou comparez les forfaits sur la [page des tarifs](/fr/pricing/).
+Votre fiche place votre numéro sous les yeux des personnes qui vous cherchent. La personne qui décroche décide si ces appels deviennent des rendez-vous. Commencez par le forfait Gratuit de Digital Construct : 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte, de quoi entendre comment le réceptionniste traite un appelant venu de Google. Pour garder le numéro, Starter coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Digital Construct ne facture pas de frais de mise en service. [Commencez gratuitement](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou comparez les forfaits sur la [page des tarifs](/fr/pricing/).

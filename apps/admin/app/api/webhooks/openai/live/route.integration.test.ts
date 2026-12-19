@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 // SIP webhook delivery, retries and Twilio's fallback against PostgreSQL.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -18,12 +18,12 @@ const setup = vi.hoisted(() => {
       return withRole.toString();
     };
     process.env.DATABASE_URL = testUrl;
-    process.env.LOBBYSTACK_APP_DATABASE_URL = roleUrl("lobbystack_app");
-    process.env.LOBBYSTACK_WORKER_DATABASE_URL = roleUrl("lobbystack_worker");
+    process.env.CALLCENTER_APP_DATABASE_URL = roleUrl("callcenter_app");
+    process.env.CALLCENTER_WORKER_DATABASE_URL = roleUrl("callcenter_worker");
     process.env.APP_BASE_URL = "https://desk.example.test";
     process.env.LIVE_PROTOTYPE_ENABLED = "true";
     process.env.TWILIO_AUTH_TOKEN = "twilio-test-token";
-    // Billed outside LobbyStack, whatever the developer's environment says.
+    // Billed outside Digital Construct Call Center, whatever the developer's environment says.
     delete process.env.STRIPE_CONNECT_SECRET_KEY;
     delete process.env.STRIPE_CONNECT_WEBHOOK_SECRET;
   }
@@ -31,7 +31,7 @@ const setup = vi.hoisted(() => {
 });
 
 vi.mock("server-only", () => ({}));
-vi.mock("@lobbystack/agent-core/live/session", () => ({ buildPhoneSessionConfig: () => ({ model: "gpt-live-1.1", type: "live" }) }));
+vi.mock("@callcenter/agent-core/live/session", () => ({ buildPhoneSessionConfig: () => ({ model: "gpt-live-1.1", type: "live" }) }));
 vi.mock("@/lib/live-prototype", () => ({
   attachWorkerToLiveSession: setup.attach,
   getLiveClient: () => ({ webhooks: { unwrap: setup.unwrap }, live: { sessions: { reject: setup.reject, accept: setup.accept } } }),
@@ -42,14 +42,14 @@ vi.mock("@/lib/domain-context", async () => {
   return { createWorkerDomainContext: () => ({ db: getWorkerDatabase().db }) };
 });
 
-import { agents, businessContextSnapshots, businesses, businessNotifications, calls, createDatabaseClient, partnerLifecycles, partners, phoneNumbers, productEvents, refusedCallForwards, unitEconomicsEvents, defaultAgentIdOf } from "@lobbystack/db";
-import { finishLiveCall, startLivePhoneCall } from "@lobbystack/domain";
+import { agents, businessContextSnapshots, businesses, businessNotifications, calls, createDatabaseClient, partnerLifecycles, partners, phoneNumbers, productEvents, refusedCallForwards, unitEconomicsEvents, defaultAgentIdOf } from "@callcenter/db";
+import { finishLiveCall, startLivePhoneCall } from "@callcenter/domain";
 import { getWorkerDatabase } from "@/lib/api-helpers";
 
 import { POST as forwardCall } from "../../twilio/voice/route";
 import { POST as incomingCall } from "./route";
 
-const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const admin = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const partnerId = randomUUID();
 const businessId = randomUUID();
 const line = `+1416${String(Math.floor(Math.random() * 10_000_000)).padStart(7, "0")}`;
@@ -100,7 +100,7 @@ afterAll(async () => {
   await admin.db.delete(partners).where(eq(partners.id, partnerId));
   await admin.pool.end();
   const { getDatabase } = await import("@/lib/databases");
-  await Promise.all(["lobbystack_app", "lobbystack_worker"].map(async (role) => await getDatabase(role as "lobbystack_app" | "lobbystack_worker").pool.end()));
+  await Promise.all(["callcenter_app", "callcenter_worker"].map(async (role) => await getDatabase(role as "callcenter_app" | "callcenter_worker").pool.end()));
 });
 
 describe.skipIf(!admin)("a call to a paused partner's business", () => {

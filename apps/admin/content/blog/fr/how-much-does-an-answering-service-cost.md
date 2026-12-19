@@ -4,7 +4,7 @@ seoTitle: "Tarif permanence téléphonique 2026 : prix de 16 services"
 description: "Prix d'un service de réponse téléphonique : 1 $ à 5 $ la minute, 2 $ à 10 $ l'appel ou 105 $ à 405 $ par mois pour 100 minutes. IA dès 25 $. Relevé du 7 décembre."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/how-much-does-an-answering-service-cost-hero.webp"
@@ -13,9 +13,9 @@ locale: "fr"
 canonicalSlug: "how-much-does-an-answering-service-cost"
 ---
 
-Un **service de réponse téléphonique** (une permanence téléphonique, en France) coûte environ 1 $ à 5 $ la minute sur un forfait à la minute, de 2 $ à 10 $ l'appel sur un forfait à l'appel, ou de 105 $ à 405 $ par mois pour un forfait fixe de 100 minutes, d'après les pages tarifaires de 16 services humains relevées le 7 décembre 2026. Un réceptionniste IA coûte de 25 $ à 99 $ par mois pour 40 appels de trois minutes, contre 105 $ à 497 $ chez les services humains (médiane : 213 $), et celui de LobbyStack prend ces appels pour 30 $.
+Un **service de réponse téléphonique** (une permanence téléphonique, en France) coûte environ 1 $ à 5 $ la minute sur un forfait à la minute, de 2 $ à 10 $ l'appel sur un forfait à l'appel, ou de 105 $ à 405 $ par mois pour un forfait fixe de 100 minutes, d'après les pages tarifaires de 16 services humains relevées le 7 décembre 2026. Un réceptionniste IA coûte de 25 $ à 99 $ par mois pour 40 appels de trois minutes, contre 105 $ à 497 $ chez les services humains (médiane : 213 $), et celui de Digital Construct prend ces appels pour 30 $.
 
-**Prix relevés le 7 décembre 2026** sur la page tarifaire, les conditions et la FAQ de chaque fournisseur, hors taxes. Depuis notre relevé de novembre, Ruby a augmenté ses tarifs, Moneypenny a remplacé son forfait de 200 minutes par un forfait de 250 minutes, et les conditions actuelles de Moneypenny facturent par paliers de 30 secondes. Posh affiche déjà des tarifs plus élevés, en vigueur au 1er janvier 2027. Ce sont les prix que ces fournisseurs affichent pour l'Amérique du Nord, en dollars américains. LobbyStack propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Si votre entreprise est en France, demandez des prix en euros à des permanences locales et servez-vous de ce guide pour comparer les modes de facturation. Notre guide du [standard téléphonique externalisé](/fr/blog/outsourced-phone-answering-france/) relève déjà les prix en euros de plusieurs prestataires français. LobbyStack a rédigé ce guide et vend un réceptionniste IA : il apparaît dans une seule ligne IA, en dernier.
+**Prix relevés le 7 décembre 2026** sur la page tarifaire, les conditions et la FAQ de chaque fournisseur, hors taxes. Depuis notre relevé de novembre, Ruby a augmenté ses tarifs, Moneypenny a remplacé son forfait de 200 minutes par un forfait de 250 minutes, et les conditions actuelles de Moneypenny facturent par paliers de 30 secondes. Posh affiche déjà des tarifs plus élevés, en vigueur au 1er janvier 2027. Ce sont les prix que ces fournisseurs affichent pour l'Amérique du Nord, en dollars américains. Digital Construct propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Si votre entreprise est en France, demandez des prix en euros à des permanences locales et servez-vous de ce guide pour comparer les modes de facturation. Notre guide du [standard téléphonique externalisé](/fr/blog/outsourced-phone-answering-france/) relève déjà les prix en euros de plusieurs prestataires français. Digital Construct a rédigé ce guide et vend un réceptionniste IA : il apparaît dans une seule ligne IA, en dernier.
 
 ## Combien coûte un service de réponse téléphonique par mois ?
 
@@ -27,7 +27,7 @@ Pour chaque facture de cette page, nous retenons le forfait le moins cher, ou le
 
 Le tableau suppose 3 minutes par appel. Nous avons choisi cette durée nous-mêmes, sans source externe. Utilisez votre propre moyenne si vous la connaissez.
 
-| Appels par mois | Minutes | Humain, facturé à la minute | Humain, facturé à l'appel | Facture humaine médiane | LobbyStack (le nôtre, IA) |
+| Appels par mois | Minutes | Humain, facturé à la minute | Humain, facturé à l'appel | Facture humaine médiane | Digital Construct (le nôtre, IA) |
 | --- | --- | --- | --- | --- | --- |
 | 40 | 120 | 127 $ à 497 $ | 104,60 $ à 415 $ | 213 $ | 30 $ (Starter) |
 | 100 | 300 | 325 $ à 1 190 $ | 224 $ à 915 $ | 416,50 $ | 60 $ (Starter) |
@@ -103,9 +103,9 @@ Treize des 16 services vendent des minutes. Chacun a un atout :
 
 | Forfait | Prix / inclus | Dépassement | Tarif effectif, forfait utilisé en entier | Palier de facturation | Frais de mise en service |
 | --- | --- | --- | --- | --- | --- |
-| [LobbyStack Starter](/fr/pricing/) (le nôtre) | 30 $ / 150 min | 0,20 $/min | 0,20 $ la minute | Compté à la seconde | Aucuns frais |
+| [Digital Construct Starter](/fr/pricing/) (le nôtre) | 30 $ / 150 min | 0,20 $/min | 0,20 $ la minute | Compté à la seconde | Aucuns frais |
 
-Ce guide chiffre les services humains, et LobbyStack y figure comme seule ligne IA. Les autres réceptionnistes IA relevés le 7 décembre coûtent de 25,25 $ (AI-Receptionist.com) à 99 $ (forfait IA de Moneypenny) pour 40 appels de trois minutes ; notre classement de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/) renvoie à chacun. Pour comparer avec une embauche, voyez [le coût des réceptionnistes IA, fournisseur par fournisseur](/fr/blog/ai-receptionist-savings/).
+Ce guide chiffre les services humains, et Digital Construct y figure comme seule ligne IA. Les autres réceptionnistes IA relevés le 7 décembre coûtent de 25,25 $ (AI-Receptionist.com) à 99 $ (forfait IA de Moneypenny) pour 40 appels de trois minutes ; notre classement de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/) renvoie à chacun. Pour comparer avec une embauche, voyez [le coût des réceptionnistes IA, fournisseur par fournisseur](/fr/blog/ai-receptionist-savings/).
 
 ### Notre méthode de relevé
 
@@ -113,7 +113,7 @@ Ce guide chiffre les services humains, et LobbyStack y figure comme seule ligne 
 - Les factures calculées supposent 3 minutes par appel, une hypothèse de notre part. Le tarif effectif correspond au prix du forfait divisé par les minutes ou les appels inclus.
 - Les factures couvrent le forfait et les dépassements. Les frais de mise en service, de jours fériés et de télécommunication, les taxes et l'arrondi s'ajoutent, et le [tableau des frais](#quels-frais-sajoutent-au-forfait-dun-service-de-réponse-) les détaille.
 - Nous mettons les prix à jour chaque trimestre, avec la date en haut de page.
-- LobbyStack a rédigé ce guide et vend un réceptionniste IA. Pour choisir un fournisseur sur d'autres critères que le prix, lisez notre classement de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/). Nous avons laissé de côté les services de réponse médicaux et ceux qui visent la conformité HIPAA.
+- Digital Construct a rédigé ce guide et vend un réceptionniste IA. Pour choisir un fournisseur sur d'autres critères que le prix, lisez notre classement de la [meilleure permanence téléphonique pour PME](/fr/blog/best-answering-service-for-small-business/). Nous avons laissé de côté les services de réponse médicaux et ceux qui visent la conformité HIPAA.
 
 ## Tarifs d'une permanence téléphonique : à la minute ou à l'appel ?
 
@@ -150,7 +150,7 @@ Deux fournisseurs au même tarif peuvent envoyer des factures différentes, parc
 | Paliers de 30 secondes | Abby Connect, Ambs, Moneypenny | 2,5 minutes | 100 minutes |
 | Tranches de 6 secondes, une minute minimum | PATLive | 2,2 minutes | 88 minutes |
 | À la seconde | SAS, AnswerFirst, Davinci | Environ 2,17 minutes | Environ 87 minutes |
-| Secondes, sans arrondi | LobbyStack (le nôtre) | Environ 2,17 minutes | Environ 87 minutes |
+| Secondes, sans arrondi | Digital Construct (le nôtre) | Environ 2,17 minutes | Environ 87 minutes |
 | À l'appel | Smith.ai, A Message Center, ReceptionHQ | 1 appel | 40 appels |
 | Non précisé | AnswerNet, Continental | Non précisé | Non précisé |
 
@@ -160,11 +160,11 @@ Certains fournisseurs facturent plus que le temps de conversation. Ruby compte l
 
 Les règles sur le spam varient aussi. Deux fournisseurs laissent le spam hors de la facture : Smith.ai quand le numéro de l'appelant s'affiche, et The Perfect Answer pour les appels indésirables. Ambs indique que les appels de démarchage et les appels raccrochés consomment des minutes du forfait. Les autres fournisseurs n'en disent rien.
 
-LobbyStack compte l'utilisation à la seconde et n'arrondit pas un appel à la minute : un appel de 90 secondes consomme 1,5 minute. Les appels de moins de 10 secondes et ceux que le réceptionniste termine comme spam ne comptent pas ; un appel de 10 secondes ou plus compte en entier.
+Digital Construct compte l'utilisation à la seconde et n'arrondit pas un appel à la minute : un appel de 90 secondes consomme 1,5 minute. Les appels de moins de 10 secondes et ceux que le réceptionniste termine comme spam ne comptent pas ; un appel de 10 secondes ou plus compte en entier.
 
 ## Combien coûte un service de réponse pour une petite entreprise ?
 
-Nos trois factures types, pour un plombier seul, un salon de coiffure et une entreprise de chauffage et climatisation, vont de 127 $ à 915 $ par mois chez les services humains ci-dessous, selon la durée des appels et le mode de facturation. Les mêmes appels coûtent de 30 $ à 48 $ sur le forfait IA de LobbyStack. Chaque facture retient le forfait le moins cher qui couvre les minutes, dépassements compris.
+Nos trois factures types, pour un plombier seul, un salon de coiffure et une entreprise de chauffage et climatisation, vont de 127 $ à 915 $ par mois chez les services humains ci-dessous, selon la durée des appels et le mode de facturation. Les mêmes appels coûtent de 30 $ à 48 $ sur le forfait IA de Digital Construct. Chaque facture retient le forfait le moins cher qui couvre les minutes, dépassements compris.
 
 ### Un plombier seul : 40 appels par mois
 
@@ -179,7 +179,7 @@ Un plombier seul ne peut pas répondre la tête sous un évier, alors le service
 | PATLive | 100 minutes : 189 $ + 20 à 2,09 $ | 230,80 $ |
 | Smith.ai Virtual Front Desk | Starter : 300 $ + 10 appels à 11,50 $ | 415 $ |
 | Ruby | 100 minutes : 405 $ + 20 à 4,60 $ | 497 $ |
-| LobbyStack Starter (le nôtre, IA) | 150 minutes incluses | 30 $ |
+| Digital Construct Starter (le nôtre, IA) | 150 minutes incluses | 30 $ |
 
 ### Un salon de coiffure : 100 appels courts pour des rendez-vous
 
@@ -194,7 +194,7 @@ Une coiffeuse qui a une cliente dans le fauteuil laisse sonner le téléphone. H
 | PATLive | 200 minutes | 349 $ |
 | Ruby | 200 minutes | 740 $ |
 | Smith.ai Virtual Front Desk | Basic : 810 $ + 10 appels à 10,50 $ | 915 $ |
-| LobbyStack Starter (le nôtre, IA) | 30 $ + 50 minutes à 0,20 $ | 40 $ |
+| Digital Construct Starter (le nôtre, IA) | 30 $ + 50 minutes à 0,20 $ | 40 $ |
 
 Avec des appels aussi courts, la facturation à 10 $ l'appel devient l'option la plus chère. Si les réceptionnistes de Smith.ai prennent tous les rendez-vous, l'option de réservation à 1,50 $ ajoute 150 $.
 
@@ -210,7 +210,7 @@ Une panne de chauffage une nuit d'hiver ne peut pas attendre le matin. Hypothès
 | The Perfect Answer | Enterprise : 296 $ + 15 minutes à 1,28 $ | 315,20 $, plus 0,024 $ par appel en frais de télécommunication et des frais sur 7 jours fériés (montant non précisé) |
 | PATLive | 200 minutes : 349 $ + 40 à 1,99 $ | 428,60 $ |
 | Smith.ai Virtual Front Desk | Starter : 300 $ + 30 appels à 11,50 $ | 645 $ |
-| LobbyStack Starter (le nôtre, IA) | 30 $ + 90 minutes à 0,20 $ | 48 $ |
+| Digital Construct Starter (le nôtre, IA) | 30 $ + 90 minutes à 0,20 $ | 48 $ |
 
 À 4 minutes par appel, A Message Center bat tous les forfaits à la minute. Smith.ai reste plus cher, car ses appels à 10 $ ne battent le tarif de PATLive qu'au-delà d'environ 5,3 minutes. La FAQ tarifaire d'A Message Center mentionne de possibles frais pour les jours fériés, les appels sortants et la mise en relation, sans montant.
 
@@ -231,7 +231,7 @@ Les frais de mise en service vont de 0 $ à 95 $ chez les fournisseurs qui donne
 | Options à l'appel | 1,00 $ à 1,50 $ l'appel | Smith.ai : réservation 1,50 $, routage complexe 1,50 $, ligne espagnole dédiée 1,00 $ | Non listé ailleurs |
 | Agents hispanophones | 0 $ chez la plupart | Smith.ai +1,00 $ l'appel ; traduction en direct d'Answering Service Care 1 $ la minute ; AnswerConnect dès 30 $ par mois (grille 2025) | Inclus chez Ruby, PATLive, Abby Connect, Ambs, The Perfect Answer, MAP, Moneypenny |
 | Facturation tous les 28 jours | 13 factures par an | Continental Message Solution | Les autres fournisseurs facturent au mois |
-| LobbyStack (le nôtre) | 0,02 $ par segment SMS ou tentative de transfert supplémentaire | Utilisation au-delà des quotas du forfait | Pas de frais de mise en service, quel que soit le forfait, ni de frais de résiliation ou d'option de langue dans sa grille |
+| Digital Construct (le nôtre) | 0,02 $ par segment SMS ou tentative de transfert supplémentaire | Utilisation au-delà des quotas du forfait | Pas de frais de mise en service, quel que soit le forfait, ni de frais de résiliation ou d'option de langue dans sa grille |
 
 ### Mise en service, contrats et préavis
 
@@ -245,13 +245,13 @@ Les conditions de The Perfect Answer et de MAP ajoutent 0,024 $ à chaque appel,
 
 Smith.ai facture ses options à l'appel : 1,50 $ pour la réservation, 1,50 $ pour un routage complexe et 1,00 $ pour une ligne espagnole dédiée. Sept des services à la minute incluent des agents hispanophones dans le prix du forfait.
 
-Avec LobbyStack, chaque appel commence dans la langue par défaut de l'entreprise, et le réceptionniste change de langue quand l'appelant en parle une autre, parmi plus de 70 langues avec GPT-Live d'OpenAI. La grille de LobbyStack ne comporte aucune option de langue.
+Avec Digital Construct, chaque appel commence dans la langue par défaut de l'entreprise, et le réceptionniste change de langue quand l'appelant en parle une autre, parmi plus de 70 langues avec GPT-Live d'OpenAI. La grille de Digital Construct ne comporte aucune option de langue.
 
 ### Cycles de facturation de 28 jours
 
 Continental Message Solution facture tous les 28 jours, et vous recevez donc 13 factures par an. Son forfait à 150 $ coûte 1 950 $ par an, soit 162,50 $ par mois en moyenne.
 
-LobbyStack facture au mois ou à l'année, sans frais de mise en service, quel que soit le forfait, et sans frais de résiliation. Vous résiliez depuis les réglages de facturation. Les propriétaires et les administrateurs peuvent fixer un plafond mensuel de dépenses de dépassement, qui n'est pas activé par défaut. Une fois le plafond atteint, LobbyStack renvoie les nouveaux appels vers votre numéro de transfert par défaut jusqu'au mois suivant, ou jusqu'à ce que vous releviez ou supprimiez le plafond.
+Digital Construct facture au mois ou à l'année, sans frais de mise en service, quel que soit le forfait, et sans frais de résiliation. Vous résiliez depuis les réglages de facturation. Les propriétaires et les administrateurs peuvent fixer un plafond mensuel de dépenses de dépassement, qui n'est pas activé par défaut. Une fois le plafond atteint, Digital Construct renvoie les nouveaux appels vers votre numéro de transfert par défaut jusqu'au mois suivant, ou jusqu'à ce que vous releviez ou supprimiez le plafond.
 
 ## Comment estimer votre propre facture de service de réponse ?
 
@@ -275,22 +275,22 @@ Avec une facturation à la minute entière, ajoutez environ une demi-minute par 
 
 ## Un service de réponse IA coûte-t-il moins cher qu'un service humain ?
 
-À la minute, oui. LobbyStack Starter revient à 0,20 $ la minute, le même prix que son tarif de dépassement, contre environ 1 $ à 5 $ la minute sur les forfaits humains ci-dessus. Vous renoncez à une personne au bout du fil. L'IA répond à partir de votre base de connaissances, prend des rendez-vous, note des messages et transfère les appelants à votre équipe.
+À la minute, oui. Digital Construct Starter revient à 0,20 $ la minute, le même prix que son tarif de dépassement, contre environ 1 $ à 5 $ la minute sur les forfaits humains ci-dessus. Vous renoncez à une personne au bout du fil. L'IA répond à partir de votre base de connaissances, prend des rendez-vous, note des messages et transfère les appelants à votre équipe.
 
 ### Les mêmes appels sur un forfait IA
 
-LobbyStack coûte 30 $ à 40 appels, 60 $ à 100 appels et 118 $ à 200 appels (Pro, 100 $ pour 500 minutes plus 0,18 $ la minute). Les trois factures types reviennent à 30 $, 40 $ et 48 $. Avec la facturation annuelle, Starter coûte 24 $ par mois.
+Digital Construct coûte 30 $ à 40 appels, 60 $ à 100 appels et 118 $ à 200 appels (Pro, 100 $ pour 500 minutes plus 0,18 $ la minute). Les trois factures types reviennent à 30 $, 40 $ et 48 $. Avec la facturation annuelle, Starter coûte 24 $ par mois.
 
 Starter inclut 150 minutes, un numéro professionnel aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie ou en Nouvelle-Zélande, la réservation dans Google Calendar, Cal.com ou Calendly, et des SMS de confirmation et de rappel 24 heures avant le rendez-vous vers les numéros des États-Unis, du Canada et de Porto Rico. Il inclut aussi 20 tentatives de transfert par mois, puis 0,02 $ chacune.
 
-Le réceptionniste répond à 5 appels à la fois sur le forfait Gratuit et à 10 sur Starter, sans limite sur Pro. Chaque appel commence dans votre langue par défaut, et le réceptionniste change de langue quand l'appelant en parle une autre (plus de 70 langues). Vous gardez votre numéro et le renvoyez vers LobbyStack : la règle de renvoi de votre opérateur détermine si LobbyStack prend le débordement, les appels hors horaires ou tous les appels.
+Le réceptionniste répond à 5 appels à la fois sur le forfait Gratuit et à 10 sur Starter, sans limite sur Pro. Chaque appel commence dans votre langue par défaut, et le réceptionniste change de langue quand l'appelant en parle une autre (plus de 70 langues). Vous gardez votre numéro et le renvoyez vers Digital Construct : la règle de renvoi de votre opérateur détermine si Digital Construct prend le débordement, les appels hors horaires ou tous les appels.
 
 ### Ce que vous perdez sans agent humain
 
 - Les transferts se font à l'aveugle. Ils vont vers le numéro par défaut que vous choisissez, ou vers le numéro d'un employé quand l'appelant le demande. Sans numéro, le réceptionniste prend un message.
 - L'IA ne répond pas aux SMS.
 - Google Calendar, Cal.com et Calendly sont les seuls agendas. Pour un CRM ou un logiciel de cabinet, vous passez par les webhooks et l'API REST.
-- LobbyStack ne revendique aucune conformité HIPAA, et un appel téléphonique s'arrête à 30 minutes.
+- Digital Construct ne revendique aucune conformité HIPAA, et un appel téléphonique s'arrête à 30 minutes.
 - Le forfait Gratuit inclut un numéro de téléphone pendant 14 jours. Ensuite, vous testez dans le navigateur.
 
 Un service humain vaut mieux si vous voulez une personne à chaque appel ou si vos clients refusent de parler à une IA. Les agents humains conviennent aussi aux appelants mécontents et aux sujets délicats, et certains fournisseurs proposent des transferts accompagnés (Moneypenny) et la répartition des urgences (PATLive). Pour les prix des autres fournisseurs IA et le coût d'une embauche, voyez [ce que coûte un réceptionniste IA et ce qu'il fait économiser](/fr/blog/ai-receptionist-savings/).
@@ -303,7 +303,7 @@ Un service de réponse est rentable quand les contrats que vous gagnez grâce au
 
 **Appels manqués × part qui réserverait × bénéfice par contrat ≥ facture mensuelle**
 
-Dans cet exemple, chaque donnée est une hypothèse de notre part. Prendre les appels que vous manquez aujourd'hui vous rapporte 2 contrats de plus par mois, à 300 $ de bénéfice chacun, soit 600 $. Ce montant couvre toutes les factures humaines de la ligne à 40 appels, et les 497 $ de Ruby, la facture la plus élevée, laissent 103 $. LobbyStack Starter coûte 30 $ pour les mêmes appels. Essayez vos propres chiffres dans le [calculateur de revenus des appels manqués](/fr/missed-call-revenue-calculator/).
+Dans cet exemple, chaque donnée est une hypothèse de notre part. Prendre les appels que vous manquez aujourd'hui vous rapporte 2 contrats de plus par mois, à 300 $ de bénéfice chacun, soit 600 $. Ce montant couvre toutes les factures humaines de la ligne à 40 appels, et les 497 $ de Ruby, la facture la plus élevée, laissent 103 $. Digital Construct Starter coûte 30 $ pour les mêmes appels. Essayez vos propres chiffres dans le [calculateur de revenus des appels manqués](/fr/missed-call-revenue-calculator/).
 
 ### Les cas où un service humain vaut son prix
 
@@ -331,13 +331,13 @@ Pour 40 appels de trois minutes par mois, la facture médiane des 15 services hu
 
 ### Quel est le service de réponse le moins cher ?
 
-Le prix d'entrée humain publié le plus bas est celui de ReceptionHQ : 25 $ par mois plus 1,99 $ l'appel, pour la prise de messages seulement. Parmi les services à la minute, AnswerNet est le moins cher à 29 $ par mois plus 1,15 $ la minute, vendu sur AnsweringServicesUS.com, et AnswerFirst suit à 30 $ plus 1,60 $ à 1,95 $ la minute. À 40 appels de trois minutes, les factures humaines les moins chères s'élèvent à 104,60 $ chez ReceptionHQ et à 127 $ chez AnswerNet et A Message Center. Le réceptionniste IA de LobbyStack prend ces appels pour 30 $.
+Le prix d'entrée humain publié le plus bas est celui de ReceptionHQ : 25 $ par mois plus 1,99 $ l'appel, pour la prise de messages seulement. Parmi les services à la minute, AnswerNet est le moins cher à 29 $ par mois plus 1,15 $ la minute, vendu sur AnsweringServicesUS.com, et AnswerFirst suit à 30 $ plus 1,60 $ à 1,95 $ la minute. À 40 appels de trois minutes, les factures humaines les moins chères s'élèvent à 104,60 $ chez ReceptionHQ et à 127 $ chez AnswerNet et A Message Center. Le réceptionniste IA de Digital Construct prend ces appels pour 30 $.
 
 Pour comparer les forfaits à l'usage côte à côte, voyez [la façon la moins chère de faire répondre une vraie personne](/fr/blog/best-answering-service-for-small-business/).
 
 ### Combien coûte un service de réponse par appel ?
 
-Les forfaits humains de Smith.ai reviennent de 7 $ à 10 $ l'appel, avec des appels supplémentaires de 8,50 $ à 11,50 $. A Message Center facture 2 $ l'appel sur son forfait à l'usage à 47 $ et de 1,96 $ à 2,90 $ sur ses forfaits, et ReceptionHQ facture 1,99 $ l'appel pour la prise de messages. À 3 minutes par appel, les forfaits à la minute de notre tableau reviennent à environ 3 $ à 15 $ l'appel. Un réceptionniste IA coûte moins cher par appel. Sur LobbyStack Starter (le nôtre), à 0,20 $ la minute, un appel de 3 minutes coûte 0,60 $ et un appel de 10 minutes, 2 $.
+Les forfaits humains de Smith.ai reviennent de 7 $ à 10 $ l'appel, avec des appels supplémentaires de 8,50 $ à 11,50 $. A Message Center facture 2 $ l'appel sur son forfait à l'usage à 47 $ et de 1,96 $ à 2,90 $ sur ses forfaits, et ReceptionHQ facture 1,99 $ l'appel pour la prise de messages. À 3 minutes par appel, les forfaits à la minute de notre tableau reviennent à environ 3 $ à 15 $ l'appel. Un réceptionniste IA coûte moins cher par appel. Sur Digital Construct Starter (le nôtre), à 0,20 $ la minute, un appel de 3 minutes coûte 0,60 $ et un appel de 10 minutes, 2 $.
 
 ### Combien coûte un service de réponse hors horaires ?
 
@@ -345,7 +345,7 @@ La plupart des fournisseurs de notre tableau gardent le même tarif la nuit et l
 
 ### Les services de réponse facturent-ils les appels indésirables ?
 
-Cela dépend du fournisseur. Smith.ai laisse le spam hors de la facture quand le numéro de l'appelant s'affiche, et The Perfect Answer ne facture pas les appels indésirables. Ambs Call Center indique que les appels de démarchage et les appels raccrochés consomment des minutes du forfait. LobbyStack ne compte ni les appels de moins de 10 secondes ni ceux qu'il termine comme spam.
+Cela dépend du fournisseur. Smith.ai laisse le spam hors de la facture quand le numéro de l'appelant s'affiche, et The Perfect Answer ne facture pas les appels indésirables. Ambs Call Center indique que les appels de démarchage et les appels raccrochés consomment des minutes du forfait. Digital Construct ne compte ni les appels de moins de 10 secondes ni ceux qu'il termine comme spam.
 
 ### Les services de réponse exigent-ils un contrat ?
 
@@ -355,4 +355,4 @@ La plupart des services humains de notre tableau facturent de mois en mois, avec
 
 Multipliez vos appels mensuels par la durée moyenne d'un appel, puis trouvez la ligne de minutes la plus proche dans le tableau des volumes. Cette ligne vous donne le coût de chaque mode de facturation avant d'appeler un fournisseur.
 
-Si la ligne IA vous convient, les [tarifs de LobbyStack](/fr/pricing/) commencent à 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. Aucun forfait ne comporte de frais de mise en service. Le forfait Gratuit vous donne 30 minutes vocales par mois pour tester vos appels les plus difficiles, et un numéro de téléphone gratuit pendant 14 jours. Il ne demande pas de carte. [Créez un compte gratuit](https://app.lobbystack.com/fr/signup).
+Si la ligne IA vous convient, les [tarifs de Digital Construct](/fr/pricing/) commencent à 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. Aucun forfait ne comporte de frais de mise en service. Le forfait Gratuit vous donne 30 minutes vocales par mois pour tester vos appels les plus difficiles, et un numéro de téléphone gratuit pendant 14 jours. Il ne demande pas de carte. [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup).

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { moveChannel } from "@lobbystack/domain";
+import { moveChannel } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const runtime = "nodejs";

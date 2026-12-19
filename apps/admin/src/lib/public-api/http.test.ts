@@ -9,8 +9,8 @@ const reporting = vi.hoisted(() => ({ reportServerError: vi.fn() }));
 
 vi.mock("../domain-context", () => ({ createWorkerDomainContext: () => ({ db: {} }) }));
 vi.mock("../error-reporting", () => reporting);
-// Only the public API modules are loaded; the rest of @lobbystack/domain is not needed here.
-vi.mock("@lobbystack/domain", async () => ({
+// Only the public API modules are loaded; the rest of @callcenter/domain is not needed here.
+vi.mock("@callcenter/domain", async () => ({
   ...(await import("../../../../../packages/domain/src/server/publicApi/errors")),
   ...(await import("../../../../../packages/domain/src/server/publicApi/apiKeys")),
   ...(await import("../../../../../packages/domain/src/server/publicApi/idempotency")),
@@ -19,7 +19,7 @@ vi.mock("@lobbystack/domain", async () => ({
   ...domain,
 }));
 
-import { generatePlatformKey, PlatformKeyConfigError, PublicApiError, type PartnerPlatformKey, type ResolvedApiKey, type ResolvedPlatformKey } from "@lobbystack/domain";
+import { generatePlatformKey, PlatformKeyConfigError, PublicApiError, type PartnerPlatformKey, type ResolvedApiKey, type ResolvedPlatformKey } from "@callcenter/domain";
 
 import { handleApiRequest } from "./http";
 
@@ -143,19 +143,19 @@ describe("v1 request pipeline", () => {
   });
 
   it("lets a per-business key name its own business and refuses any other", async () => {
-    const own = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "lobbystack-business": businessA.toUpperCase() } }), "listContacts", async () => ({ body: { ok: true } }), { resolveKey: async () => key, rateLimit: allow });
+    const own = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "callcenter-business": businessA.toUpperCase() } }), "listContacts", async () => ({ body: { ok: true } }), { resolveKey: async () => key, rateLimit: allow });
     expect(own.status).toBe(200);
     const handler = vi.fn();
-    const other = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "LobbyStack-Business": businessB } }), "listContacts", handler, { resolveKey: async () => key, rateLimit: allow });
+    const other = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "CallCenter-Business": businessB } }), "listContacts", handler, { resolveKey: async () => key, rateLimit: allow });
     expect(other.status).toBe(403);
     expect(await other.json()).toMatchObject({ error: { code: "forbidden", message: expect.stringContaining("another business") } });
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it("refuses a LobbyStack-Business header that is not a business id", async () => {
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "LobbyStack-Business": "acme" } }), "listContacts", vi.fn(), { resolveKey: async () => key, rateLimit: allow });
+  it("refuses a CallCenter-Business header that is not a business id", async () => {
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: "Bearer lsk_x", "CallCenter-Business": "acme" } }), "listContacts", vi.fn(), { resolveKey: async () => key, rateLimit: allow });
     expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: { code: "invalid_request", message: expect.any(String), details: [{ path: "LobbyStack-Business", message: "Must be a UUID." }] } });
+    expect(await response.json()).toEqual({ error: { code: "invalid_request", message: expect.any(String), details: [{ path: "CallCenter-Business", message: "Must be a UUID." }] } });
   });
 });
 
@@ -179,7 +179,7 @@ describe("platform keys in the v1 request pipeline", () => {
   it("acts on the header's business as the key's owner, with its group", async () => {
     const dependencies = platform();
     const handler = vi.fn(async (_input: unknown) => ({ body: { data: [] } }));
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", handler, dependencies);
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", handler, dependencies);
     expect(response.status).toBe(200);
     expect(handler).toHaveBeenCalledWith(expect.objectContaining({
       caller: { businessId: businessB, platformKeyId: platformKey.platformKeyId, groupId: "alloplace", actingUserId: ownerId, actor: "platform_key" },
@@ -195,7 +195,7 @@ describe("platform keys in the v1 request pipeline", () => {
   it("logs the key id, group and business, never the key", async () => {
     const log = vi.spyOn(console, "info").mockImplementation(() => undefined);
     try {
-      await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", async () => ({ body: {} }), platform());
+      await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", async () => ({ body: {} }), platform());
       const line = log.mock.calls.map(([value]) => String(value)).find((value) => value.includes("public_api.request"));
       expect(JSON.parse(line!)).toMatchObject({ event: "public_api.request", operation: "listContacts", status: 200, platform_key_id: platformKey.platformKeyId, group_id: "alloplace", business_id: businessB });
       expect(line).not.toContain(token);
@@ -204,7 +204,7 @@ describe("platform keys in the v1 request pipeline", () => {
     }
   });
 
-  it("requires the LobbyStack-Business header", async () => {
+  it("requires the CallCenter-Business header", async () => {
     const dependencies = platform();
     const handler = vi.fn();
     const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}` } }), "listContacts", handler, dependencies);
@@ -223,16 +223,16 @@ describe("platform keys in the v1 request pipeline", () => {
 
   it("answers 404 for a business the key cannot act on", async () => {
     const handler = vi.fn();
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", handler, platform({ requireBusiness: async () => { throw new PublicApiError(404, "not_found", "Business not found."); } }));
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", handler, platform({ requireBusiness: async () => { throw new PublicApiError(404, "not_found", "Business not found."); } }));
     expect(response.status).toBe(404);
     expect(await response.json()).toEqual({ error: { code: "not_found", message: "Business not found." } });
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it("refuses a key whose owner has no LobbyStack account", async () => {
+  it("refuses a key whose owner has no Digital Construct Call Center account", async () => {
     const dependencies = platform({ owner: null });
     const handler = vi.fn();
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", handler, dependencies);
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", handler, dependencies);
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ error: { code: "key_owner_inactive" } });
     expect(handler).not.toHaveBeenCalled();
@@ -240,21 +240,21 @@ describe("platform keys in the v1 request pipeline", () => {
   });
 
   it("enforces the scope each operation declares", async () => {
-    const response = await handleApiRequest(request("/calls", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listCalls", vi.fn(), platform());
+    const response = await handleApiRequest(request("/calls", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listCalls", vi.fn(), platform());
     expect(response.status).toBe(403);
     expect(await response.json()).toMatchObject({ error: { code: "insufficient_scope", message: expect.stringContaining("calls:read") } });
   });
 
   it("answers 401 for a key that is not configured", async () => {
     const dependencies = { ...platform(), resolvePlatformKey: vi.fn(() => null) };
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", vi.fn(), dependencies);
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", vi.fn(), dependencies);
     expect(response.status).toBe(401);
     expect(dependencies.resolveKey).not.toHaveBeenCalled();
   });
 
   it("answers 500 and reports it when PLATFORM_API_KEYS is malformed", async () => {
     const dependencies = { ...platform(), resolvePlatformKey: vi.fn(() => { throw new PlatformKeyConfigError("PLATFORM_API_KEYS is not valid JSON."); }) };
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", vi.fn(), dependencies);
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", vi.fn(), dependencies);
     expect(response.status).toBe(500);
     expect(await response.json()).toMatchObject({ error: { code: "internal_error" } });
     await vi.waitFor(() => expect(reporting.reportServerError).toHaveBeenCalledWith(expect.any(PlatformKeyConfigError), expect.objectContaining({ operation: "public_api.listContacts" })));
@@ -264,7 +264,7 @@ describe("platform keys in the v1 request pipeline", () => {
     domain.runIdempotent.mockImplementation(async (_context, _scope, _hash, run) => ({ replayed: false, response: await run({ db: {} }) }));
     try {
       for (const businessId of [businessA, businessB]) {
-        const response = await handleApiRequest(request("/contacts", { method: "POST", body: JSON.stringify({ phone: "+14165550134" }), headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessId, "idempotency-key": "retry-1" } }), "createContact", async () => ({ body: { data: { id: "c1" } } }), platform());
+        const response = await handleApiRequest(request("/contacts", { method: "POST", body: JSON.stringify({ phone: "+14165550134" }), headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessId, "idempotency-key": "retry-1" } }), "createContact", async () => ({ body: { data: { id: "c1" } } }), platform());
         expect(response.status).toBe(201);
       }
       // The same Idempotency-Key on two businesses gets two records, so neither blocks the other.
@@ -286,10 +286,10 @@ describe("platform keys in the v1 request pipeline", () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
-  it("gives a business-less operation the key, its owner and the Idempotency-Key, and ignores LobbyStack-Business", async () => {
+  it("gives a business-less operation the key, its owner and the Idempotency-Key, and ignores CallCenter-Business", async () => {
     const dependencies = platform({ scopes: ["businesses:create"] });
     const handler = vi.fn(async (_input: unknown) => ({ status: 201, body: { data: { id: "b1" } }, headers: { "Idempotent-Replayed": "true" } }));
-    const response = await handleApiRequest(request("/businesses", { method: "POST", body: "{}", headers: { authorization: `Bearer ${token}`, "idempotency-key": "onboard-acme", "LobbyStack-Business": "not-a-uuid" } }), "createBusiness", handler, dependencies);
+    const response = await handleApiRequest(request("/businesses", { method: "POST", body: "{}", headers: { authorization: `Bearer ${token}`, "idempotency-key": "onboard-acme", "CallCenter-Business": "not-a-uuid" } }), "createBusiness", handler, dependencies);
     expect(response.status).toBe(201);
     expect(response.headers.get("idempotent-replayed")).toBe("true");
     expect(handler).toHaveBeenCalledWith(expect.objectContaining({ actingUserId: ownerId, idempotencyKey: "onboard-acme", credential: expect.objectContaining({ kind: "platform_key", group: "alloplace" }) }));
@@ -312,7 +312,7 @@ describe("platform keys in the v1 request pipeline", () => {
     try {
       const { resolvePlatformKey: _resolve, ...dependencies } = platform();
       const handler = vi.fn(async (_input: unknown) => ({ body: { data: [] } }));
-      const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${legacyToken}`, "LobbyStack-Business": businessB } }), "listContacts", handler, dependencies);
+      const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${legacyToken}`, "CallCenter-Business": businessB } }), "listContacts", handler, dependencies);
       expect(response.status).toBe(200);
       expect(dependencies.requirePlatformBusiness).toHaveBeenCalledWith({ businessId: businessB, groupId: "alloplace", access: "group" });
       expect(handler).toHaveBeenCalledWith(expect.objectContaining({ caller: { businessId: businessB, platformKeyId: entry.id, groupId: "alloplace", actingUserId: ownerId, actor: "platform_key" } }));
@@ -326,7 +326,7 @@ describe("platform keys in the v1 request pipeline", () => {
     vi.stubEnv("PLATFORM_API_KEYS", JSON.stringify([{ ...entry, partner: "alloplace" }]));
     try {
       const { resolvePlatformKey: _resolve, ...dependencies } = platform();
-      const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${bothToken}`, "LobbyStack-Business": businessB } }), "listContacts", vi.fn(), dependencies);
+      const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${bothToken}`, "CallCenter-Business": businessB } }), "listContacts", vi.fn(), dependencies);
       expect(response.status).toBe(500);
       await vi.waitFor(() => expect(reporting.reportServerError).toHaveBeenCalledWith(expect.objectContaining({ name: "PlatformKeyConfigError", message: expect.stringContaining("entry 0 sets both group and partner") }), expect.anything()));
     } finally {
@@ -337,7 +337,7 @@ describe("platform keys in the v1 request pipeline", () => {
   it("asks the database for a key that isn't in PLATFORM_API_KEYS, and answers 401 when it has none", async () => {
     const execute = vi.fn(async () => ({ rows: [] }));
     const { resolvePlatformKey: _resolve, ...dependencies } = platform();
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", vi.fn(), { ...dependencies, context: () => ({ db: { execute } } as never) });
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", vi.fn(), { ...dependencies, context: () => ({ db: { execute } } as never) });
     expect(response.status).toBe(401);
     expect(execute).toHaveBeenCalledTimes(1);
     expect(dependencies.resolvePlatformOwner).not.toHaveBeenCalled();
@@ -377,7 +377,7 @@ describe("a partner's platform keys in the v1 request pipeline", () => {
     const handler = vi.fn(async (_input: unknown) => ({ body: { data: [] } }));
     const log = vi.spyOn(console, "info").mockImplementation(() => undefined);
     try {
-      const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", handler, dependencies);
+      const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", handler, dependencies);
       expect(response.status).toBe(200);
       expect(handler).toHaveBeenCalledWith(expect.objectContaining({ caller: { businessId: businessB, platformKeyId: partnerPlatformKey.platformKeyId, groupId: partnerId, partnerId, actor: "platform_key" } }));
       expect(dependencies.requirePlatformBusiness).toHaveBeenCalledWith({ businessId: businessB, groupId: partnerId, access: "group", partnerId });
@@ -395,7 +395,7 @@ describe("a partner's platform keys in the v1 request pipeline", () => {
   it("answers 404 for a business outside the partner", async () => {
     const dependencies = { ...partner(), requirePlatformBusiness: vi.fn(async () => { throw new PublicApiError(404, "not_found", "Business not found."); }) };
     const handler = vi.fn();
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessA } }), "listContacts", handler, dependencies);
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessA } }), "listContacts", handler, dependencies);
     expect(response.status).toBe(404);
     expect(handler).not.toHaveBeenCalled();
   });
@@ -412,7 +412,7 @@ describe("a partner's platform keys in the v1 request pipeline", () => {
   it("answers 401 once the key is revoked", async () => {
     const dependencies = { ...partner(), resolvePlatformKey: vi.fn(async () => null) };
     const handler = vi.fn();
-    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "LobbyStack-Business": businessB } }), "listContacts", handler, dependencies);
+    const response = await handleApiRequest(request("/contacts", { headers: { authorization: `Bearer ${token}`, "CallCenter-Business": businessB } }), "listContacts", handler, dependencies);
     expect(response.status).toBe(401);
     expect(await response.json()).toMatchObject({ error: { code: "unauthorized", message: "The API key is invalid or has been revoked." } });
     expect(handler).not.toHaveBeenCalled();

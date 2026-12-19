@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, asc, eq, like, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { agents, appointments, businessHours, businessMemberships, businessNotifications, businesses, operatorNotificationDeliveries, calls, contacts, createDatabaseClient, inboxItems, notifications, outboxMessages, phoneNumbers, services, smsConsentEvents, staff, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { agents, appointments, businessHours, businessMemberships, businessNotifications, businesses, operatorNotificationDeliveries, calls, contacts, createDatabaseClient, inboxItems, notifications, outboxMessages, phoneNumbers, services, smsConsentEvents, staff, users, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 
 import { createAppointmentChangeVerification } from "./appointmentChanges";
 import { bookAppointment, cancelAppointment, cancelAppointmentForCaller, rescheduleAppointment, rescheduleAppointmentForCaller } from "./booking";
@@ -14,14 +14,14 @@ import { recordTextConsentForCaller } from "./agentActions";
 import { CANCELLATION_REQUEST } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Cancellation text integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -57,11 +57,11 @@ async function seed(tx: DatabaseTransaction, options: { asLogin?: boolean } = {}
   await tx.insert(phoneNumbers).values({ businessId, agentId: defaultAgentIdOf(businessId), e164: sender, providerPhoneId: `PN-${randomUUID()}` });
   const db = tx as unknown as Database;
   // asLogin switches the login itself, as production does, which the team's alert recipients need.
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => { await tx.execute(sql.raw(options.asLogin ? `set local session authorization ${role}` : `set local role ${role}`)); };
+  const as = async (role: "callcenter_worker" | "callcenter_app") => { await tx.execute(sql.raw(options.asLogin ? `set local session authorization ${role}` : `set local role ${role}`)); };
   const asOwner = async () => { await tx.execute(options.asLogin ? sql`reset session authorization` : sql`reset role`); };
   let slots = 0;
   const book = async (phone: string, smsConsent?: SmsConsentAnswer, callId?: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     const startsAt = DateTime.utc().plus({ days: 2 + slots++ }).set({ hour: 12, minute: 0, second: 0, millisecond: 0 }).toISO()!;
     return (await bookAppointment({ db }, { businessId, serviceId: service!.id, startsAt, timezone: "UTC", contactPhone: phone, sourceChannel: "voice", ...(smsConsent ? { smsConsent } : {}), ...(callId ? { callId } : {}) })).appointmentId;
   };
@@ -92,15 +92,15 @@ async function seed(tx: DatabaseTransaction, options: { asLogin?: boolean } = {}
   const deliver = async (appointmentId: string, kind = CANCELLATION_CONFIRMATION) => {
     await asOwner();
     const [row] = await tx.update(notifications).set({ scheduledFor: new Date(Date.now() - 1000) }).where(and(eq(notifications.relatedId, appointmentId), eq(notifications.kind, kind))).returning({ id: notifications.id });
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await resolveNotificationDelivery({ db }, { businessId, notificationId: row!.id });
   };
   const operatorCancel = async (appointmentId: string) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return await cancelAppointment({ db }, { userId, businessId, appointmentId });
   };
   const operatorReschedule = async (appointmentId: string, startsAt: DateTime) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return await rescheduleAppointment({ db }, { userId, businessId, appointmentId, startsAt: startsAt.toISO()! });
   };
   /** A caller's cancellation request, as the agent saves it when verification fails. */
@@ -113,13 +113,13 @@ async function seed(tx: DatabaseTransaction, options: { asLogin?: boolean } = {}
     return (await tx.select({ status: inboxItems.status }).from(inboxItems).where(eq(inboxItems.id, inboxItemId)))[0]?.status;
   };
   const callerCancel = async (appointmentId: string, phone: string, callId?: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     const verification = await createAppointmentChangeVerification({ db }, { businessId, callerPhone: phone, action: "cancel", appointmentId, serviceName: "Cut" });
     if (!verification) return { verification, cancelled: null };
     return { verification, cancelled: await cancelAppointmentForCaller({ db }, { businessId, appointmentId, callerPhone: phone, verificationId: verification.verificationId, ...(callId ? { callId } : {}) }) };
   };
   const apiCancel = async (appointmentId: string, actor: "api_key" | "mcp") => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     const caller = actor === "api_key" ? { businessId, apiKeyId: randomUUID() } : { businessId, grantId: randomUUID(), userId, actor: "mcp" as const };
     return (await cancelAppointmentForApi({ db }, caller, appointmentId)).status;
   };
@@ -137,7 +137,7 @@ async function seed(tx: DatabaseTransaction, options: { asLogin?: boolean } = {}
     return (await tx.insert(calls).values({ businessId, contactId, providerCallId: randomUUID(), transport: "pstn", startedAt }).returning({ id: calls.id }))[0]!.id;
   };
   const answerTexts = async (callId: string, phone: string, answer: "agreed" | "declined") => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return await recordTextConsentForCaller({ db }, { businessId, callId, callerPhone: phone, answer });
   };
   /** The text's dispatch job: whether it waits for a call to end, and for which call. */
@@ -148,11 +148,11 @@ async function seed(tx: DatabaseTransaction, options: { asLogin?: boolean } = {}
     return jobs.map((item) => ({ held: item.availableAt.getTime() > Date.now(), callId: item.payload.callId }));
   };
   const endCall = async (callId: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     await releaseCallTexts({ db }, { businessId, callId });
   };
   const callerMove = async (appointmentId: string, phone: string, startsAt: DateTime) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     const verification = await createAppointmentChangeVerification({ db }, { businessId, callerPhone: phone, action: "reschedule", appointmentId, serviceName: "Cut" });
     return verification ? await rescheduleAppointmentForCaller({ db }, { businessId, appointmentId, callerPhone: phone, startsAt: startsAt.toISO()!, verificationId: verification.verificationId }) : null;
   };

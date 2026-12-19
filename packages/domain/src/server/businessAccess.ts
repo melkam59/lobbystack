@@ -1,8 +1,8 @@
 import { and, desc, eq, gt, gte, inArray, sql } from "drizzle-orm";
 
-import type { AuthzRole } from "@lobbystack/contracts";
-import { auditLogs, businesses, businessMemberships, partnerBusinessOpens, partnerMembers, partners, userActiveBusinesses, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { PartnerAccessLevel, PartnerRole } from "@lobbystack/shared";
+import type { AuthzRole } from "@callcenter/contracts";
+import { auditLogs, businesses, businessMemberships, partnerBusinessOpens, partnerMembers, partners, userActiveBusinesses, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { PartnerAccessLevel, PartnerRole } from "@callcenter/shared";
 
 import { AuthorizationError, hasMinimumRole, PARTNER_ACCESS_ROLE } from "../authz";
 import type { DomainContext } from "./context";

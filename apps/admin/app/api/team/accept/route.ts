@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
-import { acceptInvitation, previewInvitation } from "@lobbystack/domain";
+import { acceptInvitation, previewInvitation } from "@callcenter/domain";
 import { asApiResponse, jsonError } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 import { signedInRoute } from "@/lib/operator-request";

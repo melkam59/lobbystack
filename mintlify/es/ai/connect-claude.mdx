@@ -1,11 +1,11 @@
 ---
 title: "Conecte Claude"
-description: "Agregue LobbyStack a Claude como conector, o a Claude Code, Claude Desktop y la API de Claude con una clave de API."
+description: "Agregue Digital Construct Call Center a Claude como conector, o a Claude Code, Claude Desktop y la API de Claude con una clave de API."
 sidebarTitle: "Claude"
 contentType: "How-to"
 ---
 
-La URL del servidor es `https://app.lobbystack.com/api/mcp`. Si usa una implementación autoalojada, reemplace `app.lobbystack.com` por su propio dominio. Claude se conecta a ella desde internet, así que un LobbyStack autoalojado necesita una dirección HTTPS pública.
+La URL del servidor es `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`. Si usa una implementación autoalojada, reemplace `app.callcenter.srv1912542.hstgr.cloud` por su propio dominio. Claude se conecta a ella desde internet, así que un Digital Construct Call Center autoalojado necesita una dirección HTTPS pública.
 
 Consulte [Servidor MCP](/es/ai/mcp) para ver qué herramientas habilita cada permiso.
 
@@ -15,65 +15,65 @@ Los conectores personalizados están disponibles en los planes Free, Pro, Max, T
 
 <Steps>
   <Step title="Agregue el conector">
-    En Claude, vaya a **Customize** > **Connectors**, haga clic en **+ Add** y luego en **Add custom connector**. Llámelo `LobbyStack`, pegue la URL del servidor y haga clic en **Continue**.
+    En Claude, vaya a **Customize** > **Connectors**, haga clic en **+ Add** y luego en **Add custom connector**. Llámelo `Digital Construct Call Center`, pegue la URL del servidor y haga clic en **Continue**.
 
     En los planes Team y Enterprise, un propietario agrega el conector en **Organization settings** > **Connectors** > **Add** > **Custom** > **Web**. Luego, los miembros abren **Customize** > **Connectors** y hacen clic en **Connect**.
   </Step>
   <Step title="Revise los ajustes de inicio de sesión">
-    Claude detecta que LobbyStack usa OAuth. En **OAuth client**, mantenga **Use Claude's published identity (Recommended)**. Haga clic en **Continue** y luego en **Add**.
+    Claude detecta que Digital Construct Call Center usa OAuth. En **OAuth client**, mantenga **Use Claude's published identity (Recommended)**. Haga clic en **Continue** y luego en **Add**.
   </Step>
   <Step title="Conéctese e inicie sesión">
-    Haga clic en **Connect**. Claude abre LobbyStack. Inicie sesión si aún no lo ha hecho.
+    Haga clic en **Connect**. Claude abre Digital Construct Call Center. Inicie sesión si aún no lo ha hecho.
   </Step>
   <Step title="Elija el espacio de trabajo y los permisos">
     Elija el espacio de trabajo, desmarque lo que Claude no deba hacer y haga clic en **Permitir acceso**. Volverá a Claude con la conexión hecha.
   </Step>
 </Steps>
 
-Para desconectarlo, vaya a **Configuración** > **Claves de API** en LobbyStack y haga clic en **Desconectar** junto a Claude, en **Conexiones MCP**.
+Para desconectarlo, vaya a **Configuración** > **Claves de API** en Digital Construct Call Center y haga clic en **Desconectar** junto a Claude, en **Conexiones MCP**.
 
 ## Claude Code
 
 Agregue el servidor y luego inicie sesión desde Claude Code:
 
 ```bash
-claude mcp add --transport http lobbystack https://app.lobbystack.com/api/mcp
+claude mcp add --transport http callcenter https://app.callcenter.srv1912542.hstgr.cloud/api/mcp
 ```
 
-Inicie Claude Code, ejecute `/mcp`, seleccione `lobbystack` y elija autenticarse. Su navegador abre la página de inicio de sesión y consentimiento de LobbyStack.
+Inicie Claude Code, ejecute `/mcp`, seleccione `callcenter` y elija autenticarse. Su navegador abre la página de inicio de sesión y consentimiento de Digital Construct Call Center.
 
 Para usar una clave de API en su lugar, pásela como encabezado:
 
 ```bash
-claude mcp add --transport http lobbystack https://app.lobbystack.com/api/mcp \
-  --header "Authorization: Bearer $LOBBYSTACK_API_KEY"
+claude mcp add --transport http callcenter https://app.callcenter.srv1912542.hstgr.cloud/api/mcp \
+  --header "Authorization: Bearer $CALLCENTER_API_KEY"
 ```
 
 ## Claude Desktop con una clave de API
 
-Si prefiere usar una clave de API en lugar del conector, ejecute [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) desde el archivo de configuración de Claude Desktop. Reenvía las solicitudes a LobbyStack con su clave. Necesita tener Node.js en su computadora.
+Si prefiere usar una clave de API en lugar del conector, ejecute [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) desde el archivo de configuración de Claude Desktop. Reenvía las solicitudes a Digital Construct Call Center con su clave. Necesita tener Node.js en su computadora.
 
 <Steps>
   <Step title="Abra el archivo de configuración">
     En Claude Desktop, vaya a **Settings** > **Developer** y haga clic en **Edit Config**.
   </Step>
-  <Step title="Agregue LobbyStack">
+  <Step title="Agregue Digital Construct Call Center">
     Agregue esta entrada en `mcpServers` y pegue su clave en lugar de `lsk_...`:
 
     ```json claude_desktop_config.json
     {
       "mcpServers": {
-        "lobbystack": {
+        "callcenter": {
           "command": "npx",
           "args": [
             "-y",
             "mcp-remote",
-            "https://app.lobbystack.com/api/mcp",
+            "https://app.callcenter.srv1912542.hstgr.cloud/api/mcp",
             "--header",
-            "Authorization:${LOBBYSTACK_AUTH}"
+            "Authorization:${CALLCENTER_AUTH}"
           ],
           "env": {
-            "LOBBYSTACK_AUTH": "Bearer lsk_..."
+            "CALLCENTER_AUTH": "Bearer lsk_..."
           }
         }
       }
@@ -83,7 +83,7 @@ Si prefiere usar una clave de API en lugar del conector, ejecute [`mcp-remote`](
     El valor del encabezado va en `env` porque algunos sistemas separan los argumentos por los espacios.
   </Step>
   <Step title="Reinicie Claude Desktop">
-    Cierre la aplicación y vuelva a abrirla. Las herramientas de LobbyStack aparecen en el menú de herramientas de un chat nuevo.
+    Cierre la aplicación y vuelva a abrirla. Las herramientas de Digital Construct Call Center aparecen en el menú de herramientas de un chat nuevo.
   </Step>
 </Steps>
 
@@ -102,11 +102,11 @@ curl https://api.anthropic.com/v1/messages \
     "max_tokens": 4096,
     "mcp_servers": [{
       "type": "url",
-      "url": "https://app.lobbystack.com/api/mcp",
-      "name": "lobbystack",
-      "authorization_token": "'"$LOBBYSTACK_API_KEY"'"
+      "url": "https://app.callcenter.srv1912542.hstgr.cloud/api/mcp",
+      "name": "callcenter",
+      "authorization_token": "'"$CALLCENTER_API_KEY"'"
     }],
-    "tools": [{ "type": "mcp_toolset", "mcp_server_name": "lobbystack" }],
+    "tools": [{ "type": "mcp_toolset", "mcp_server_name": "callcenter" }],
     "messages": [{ "role": "user", "content": "Which messages are still open?" }]
   }'
 ```

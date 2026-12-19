@@ -153,11 +153,11 @@ Primary assets:
 
 ### Dashboards
 
-- `LobbyStack - Product KPIs`
-- `LobbyStack - Operator Workflow`
-- `LobbyStack - Messaging`
-- `LobbyStack - Voice & Booking Outcomes`
-- `LobbyStack - Analytics Health`
+- `Digital Construct Call Center - Product KPIs`
+- `Digital Construct Call Center - Operator Workflow`
+- `Digital Construct Call Center - Messaging`
+- `Digital Construct Call Center - Voice & Booking Outcomes`
+- `Digital Construct Call Center - Analytics Health`
 
 ### Saved insights
 
@@ -198,4 +198,4 @@ Target business cohorts to maintain in PostHog:
 
 - experiments and feature flags are intentionally out of scope for this phase
 - PostHog now covers both KPI reporting and the current phase of operational telemetry
-- the KPI dashboards should become the default reporting surface; `LobbyStack Telemetry v1` remains useful as a raw telemetry backup
+- the KPI dashboards should become the default reporting surface; `Digital Construct Call Center Telemetry v1` remains useful as a raw telemetry backup

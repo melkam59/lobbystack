@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-import { agents, apiKeys, auditLogs, businessMemberships, businesses, contacts, createDatabaseClient, idempotencyKeys, outboxMessages, platformKeyBusinesses, staff, users } from "@lobbystack/db";
+import { agents, apiKeys, auditLogs, businessMemberships, businesses, contacts, createDatabaseClient, idempotencyKeys, outboxMessages, platformKeyBusinesses, staff, users } from "@callcenter/db";
 
 import { generateApiKey, resolveApiKey } from "./apiKeys";
 import { PublicApiError } from "./errors";
@@ -12,7 +12,7 @@ import { createBusinessForApi, createContactForApi, createKnowledgeEntryForApi, 
 import { generatePlatformKey, linkPlatformKeyBusiness, requirePlatformBusinessAccess, resolveConfiguredPlatformKey, resolvePlatformKeyOwner } from "./platformKeys";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -20,16 +20,16 @@ if (testUrl) {
   }
 }
 
-// The admin serves /api/v1 with the lobbystack_worker role; run the same role here.
+// The admin serves /api/v1 with the callcenter_worker role; run the same role here.
 function roleUrl(role: string): string {
   const url = new URL(testUrl!);
   url.searchParams.set("options", `-c role=${role}`);
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
-const app = testUrl ? createDatabaseClient("lobbystack_app", { DATABASE_URL: roleUrl("lobbystack_app") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
+const app = testUrl ? createDatabaseClient("callcenter_app", { DATABASE_URL: roleUrl("callcenter_app") }) : undefined;
 
 const businessA = randomUUID();
 const businessB = randomUUID();
@@ -148,9 +148,9 @@ describe.skipIf(!testUrl)("platform keys against PostgreSQL with RLS", () => {
 
   it("lets a key with access all reach any active business", async () => {
     const context = { db: worker!.db };
-    await requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "lobbystack", access: "all" });
+    await requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "callcenter", access: "all" });
     await admin!.db.update(businesses).set({ status: "suspended" }).where(eq(businesses.id, businessB));
-    await expectApiError(requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "lobbystack", access: "all" }), 404, "not_found");
+    await expectApiError(requirePlatformBusinessAccess(context, { businessId: businessB, groupId: "callcenter", access: "all" }), 404, "not_found");
     await admin!.db.update(businesses).set({ status: "active" }).where(eq(businesses.id, businessB));
   });
 

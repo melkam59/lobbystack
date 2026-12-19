@@ -14,7 +14,7 @@ const icons = {
 } satisfies Record<CallOutcome["kind"], unknown>
 
 /**
- * What LobbyStack did on one call, drawn as a tile on the site's plane. It
+ * What Digital Construct did on one call, drawn as a tile on the site's plane. It
  * fills its container, which gives it the beige panel.
  */
 export function CallOutcomeArt({ outcome, tilt = "right", className }: { outcome: CallOutcome; tilt?: Tilt; className?: string }) {

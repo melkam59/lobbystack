@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { Webhook } from "standardwebhooks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { isBlockedAddress } from "@lobbystack/providers/crawling/urlSafety";
+import { isBlockedAddress } from "@callcenter/providers/crawling/urlSafety";
 
 import { assertWebhookUrlAllowed, createGuardedLookup } from "./webhookNetwork";
 import { createWebhookSender, decryptWebhookSecret, encryptWebhookSecret, generateWebhookSecret, signWebhookPayload, webhookHeaders } from "./webhookTransport";

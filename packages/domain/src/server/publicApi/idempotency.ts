@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 
 import { and, eq, lt } from "drizzle-orm";
 
-import { idempotencyKeys, withBusinessTransaction, type Database } from "@lobbystack/db";
-import { PUBLIC_API_IDEMPOTENCY_TTL_HOURS } from "@lobbystack/shared";
+import { idempotencyKeys, withBusinessTransaction, type Database } from "@callcenter/db";
+import { PUBLIC_API_IDEMPOTENCY_TTL_HOURS } from "@callcenter/shared";
 
 import type { DomainContext } from "../context";
 import { invalidRequest, PublicApiError } from "./errors";

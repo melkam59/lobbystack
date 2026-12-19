@@ -1,6 +1,6 @@
 # Release a commit to Dokploy
 
-GitHub Actions ships each merge to `main` to the `production` environment of the `LobbyStack` project on Dokploy (`https://deploy.lobbystack.com`). Staging and manual releases run from the **Release to Dokploy** workflow, or from your machine with `pnpm release:dokploy` for staging, a branch or a manual release. They replace the old `railway up` releases. Railway stays stopped as the rollback target until 2026-11-04, so a release sent there reaches no users.
+GitHub Actions ships each merge to `main` to the `production` environment of the `Digital Construct Call Center` project on Dokploy (`https://deploy.callcenter.srv1912542.hstgr.cloud`). Staging and manual releases run from the **Release to Dokploy** workflow, or from your machine with `pnpm release:dokploy` for staging, a branch or a manual release. They replace the old `railway up` releases. Railway stays stopped as the rollback target until 2026-11-04, so a release sent there reaches no users.
 
 [The Dokploy setup](dokploy.md) covers the host, the services and their settings.
 
@@ -17,7 +17,7 @@ GitHub Actions ships each merge to `main` to the `production` environment of the
 7. Deploys the worker and waits until Docker Swarm reports the new worker running, which it does once the health check passes. The old worker keeps its calls and exits when the last one ends, after 31 minutes at most in production.
 8. Deploys the admin and waits until the new admin runs and the old one has stopped.
 9. Requests the environment's `/api/health/ready` and expects a 200.
-10. Purges Cloudflare's cache for the hosts in the admin's `MARKETING_HOSTS`, so visitors get the new marketing pages. Without `CLOUDFLARE_CACHE_PURGE_TOKEN`, or when Cloudflare refuses, it warns and the release still succeeds. [Serve lobbystack.com from the admin app](marketing-site.md#cache-pages-at-cloudflares-edge) explains the cache.
+10. Purges Cloudflare's cache for the hosts in the admin's `MARKETING_HOSTS`, so visitors get the new marketing pages. Without `CLOUDFLARE_CACHE_PURGE_TOKEN`, or when Cloudflare refuses, it warns and the release still succeeds. [Serve callcenter.srv1912542.hstgr.cloud from the admin app](marketing-site.md#cache-pages-at-cloudflares-edge) explains the cache.
 11. Removes old release images from the server, as [Old images](#old-images) describes. Pass `--no-prune` to skip this step.
 
 The script talks to Dokploy through its API alone, so it needs no SSH access to the host. Each Dokploy deployment gets the title `Release <tag>` and the commit subject, so the deployment list shows what shipped.
@@ -30,10 +30,10 @@ The images live on ghcr.io, tagged with the commit's first 8 characters:
 
 | Image | Used by |
 | --- | --- |
-| `ghcr.io/lobbystack/lobbystack/migrator:<tag>` | Production and staging |
-| `ghcr.io/lobbystack/lobbystack/worker:<tag>` | Production and staging |
-| `ghcr.io/lobbystack/lobbystack/admin:<tag>` | Production |
-| `ghcr.io/lobbystack/lobbystack/admin:<tag>-staging` | Staging |
+| `localhost/callcenter/migrator:<tag>` | Production and staging |
+| `localhost/callcenter/worker:<tag>` | Production and staging |
+| `localhost/callcenter/admin:<tag>` | Production |
+| `localhost/callcenter/admin:<tag>-staging` | Staging |
 
 Each environment gets its own admin because Next.js writes some settings into the bundle at build time. The three packages are public, so Dokploy pulls without credentials. The images hold no secrets: the admin bundle carries only values a browser sees anyway, and the PostHog source map key stays in the build stage.
 
@@ -50,16 +50,16 @@ Two workflows run the release:
 
 One release at a time runs per environment. When a newer commit reaches `main` before an older run's release starts, the older release skips itself and the newer run ships both.
 
-The release reads these settings in the `lobbystack/lobbystack` repository:
+The release reads these settings in the `callcenter/callcenter` repository:
 
 - `DOKPLOY_API_KEY`: a secret in the `production` and `staging` environments, under **Settings → Environments**. Create the key in Dokploy under **Settings → Profile**.
-- `CLOUDFLARE_CACHE_PURGE_TOKEN`: an optional secret in the same environments. It's a Cloudflare API token with the **Zone → Cache Purge** permission for the `lobbystack.com` zone, created under **My Profile → API Tokens** in Cloudflare.
+- `CLOUDFLARE_CACHE_PURGE_TOKEN`: an optional secret in the same environments. It's a Cloudflare API token with the **Zone → Cache Purge** permission for the `callcenter.srv1912542.hstgr.cloud` zone, created under **My Profile → API Tokens** in Cloudflare.
 - `DOKPLOY_AUTO_RELEASE`: a repository variable, under **Settings → Secrets and variables → Actions → Variables**. Set it to `true` to release each merge to production. Remove it, or set anything else, to pause automatic releases.
 
 To store the key without it landing in your shell history, copy it from Dokploy and run:
 
 ```bash
-pbpaste | gh secret set DOKPLOY_API_KEY --env production -R lobbystack/lobbystack
+pbpaste | gh secret set DOKPLOY_API_KEY --env production -R callcenter/callcenter
 ```
 
 The workflows push images with the run's own `GITHUB_TOKEN`, so they need no registry secret.
@@ -104,7 +104,7 @@ pnpm release:dokploy --env staging HEAD
 scripts/staging-stop.sh
 ```
 
-Without a commit, `--env staging` releases the tip of GitHub `main`. To release from CI instead, run **Release to Dokploy** with the `staging` environment. The release checks `https://staging.lobbystack.com/api/health/ready` at the end.
+Without a commit, `--env staging` releases the tip of GitHub `main`. To release from CI instead, run **Release to Dokploy** with the `staging` environment. The release checks `https://staging.callcenter.srv1912542.hstgr.cloud/api/health/ready` at the end.
 
 ## Change a build-time admin variable
 
@@ -128,10 +128,10 @@ pnpm release:dokploy --tag 911ca1f9-r2
 
 The release never rolls back on its own, and migrations only move forward. The release prints each service's image before it changes anything, so you have the previous tags. To put the previous code back:
 
-1. In Dokploy, open the admin's **General** tab and set the Docker image to the previous tag, such as `ghcr.io/lobbystack/lobbystack/admin:0e7bf9a2`. Save, then deploy.
+1. In Dokploy, open the admin's **General** tab and set the Docker image to the previous tag, such as `localhost/callcenter/admin:0e7bf9a2`. Save, then deploy.
 2. Do the same for the worker.
 
-The registry keeps every tag, so a rollback needs no build. Roll back only to code that works with the current database schema. Older releases came from GitLab's registry, up to `registry.gitlab.com/lobbystack-group/lobbystack/admin:dba0cc22`, and before that from the host's own registry, such as `127.0.0.1:5000/lobbystack-admin:911ca1f9-r2`. Both stay available for a rollback until they're removed.
+The registry keeps every tag, so a rollback needs no build. Roll back only to code that works with the current database schema. Older releases came from GitLab's registry, up to `registry.gitlab.com/callcenter-group/callcenter/admin:dba0cc22`, and before that from the host's own registry, such as `127.0.0.1:5000/callcenter-admin:911ca1f9-r2`. Both stay available for a rollback until they're removed.
 
 ## When a release fails
 
@@ -152,7 +152,7 @@ To retry after a failure, retry the CI job or run the same command again. The re
 
 ghcr.io keeps every version until you delete it on the package's page.
 
-On the server, each release pulls three images of about 2.8 GB together, and Docker keeps them after later releases replace their containers. Once the health check passes, the release lists the server's images through Dokploy and removes a migrator, worker or admin image from `ghcr.io/lobbystack/lobbystack` when all of these hold:
+On the server, each release pulls three images of about 2.8 GB together, and Docker keeps them after later releases replace their containers. Once the health check passes, the release lists the server's images through Dokploy and removes a migrator, worker or admin image from `localhost/callcenter` when all of these hold:
 
 - No container uses it.
 - It isn't an image the release just deployed.

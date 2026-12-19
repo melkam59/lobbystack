@@ -4,8 +4,8 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { agentRules, agents, apiKeys, appointments, auditLogs, billingAccounts, billingCheckoutRequests, businesses, businessNotifications, businessHours, businessMemberships, calendarBusyBlocks, calendarConnections, calls, contacts, conversations, createDatabaseClient, idempotencyKeys, inboxItems, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, numberTrials, onboardingNumberClaimEvents, onboardingPhoneVerifications, operatorNotificationDeliveries, operatorNotificationPreferences, outboxMessages, phoneNumbers, platformKeyBusinesses, services, staff, staffServiceAssignments, storageObjects, users, webhookDeliveries, webhookDeliveryAttempts, webhookEndpoints, webhookEvents, websiteIngestionJobs, widgetKeys, defaultAgentIdOf } from "@lobbystack/db";
-import { apiAppointmentSchema, apiBillingSchema, apiBusinessSchema, apiCalendarConnectionSchema, apiCallSchema, apiCheckoutSchema, apiKnowledgeEntrySchema, apiKnowledgeSourceSchema, apiNotificationPreferencesSchema, apiOnboardingSchema, apiPhoneNumberClaimSchema, apiPhoneNumberOfferSchema, apiPhoneNumberSchema, apiReceptionistSchema, apiRuleSchema, apiServiceSchema, apiStaffSchema, apiTeamSchema, apiWidgetKeyCreatedSchema, defaultGreeting, OPERATOR_SMS_DISCLOSURE_VERSION, WEBHOOK_MAX_ATTEMPTS } from "@lobbystack/shared";
+import { agentRules, agents, apiKeys, appointments, auditLogs, billingAccounts, billingCheckoutRequests, businesses, businessNotifications, businessHours, businessMemberships, calendarBusyBlocks, calendarConnections, calls, contacts, conversations, createDatabaseClient, idempotencyKeys, inboxItems, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, numberTrials, onboardingNumberClaimEvents, onboardingPhoneVerifications, operatorNotificationDeliveries, operatorNotificationPreferences, outboxMessages, phoneNumbers, platformKeyBusinesses, services, staff, staffServiceAssignments, storageObjects, users, webhookDeliveries, webhookDeliveryAttempts, webhookEndpoints, webhookEvents, websiteIngestionJobs, widgetKeys, defaultAgentIdOf } from "@callcenter/db";
+import { apiAppointmentSchema, apiBillingSchema, apiBusinessSchema, apiCalendarConnectionSchema, apiCallSchema, apiCheckoutSchema, apiKnowledgeEntrySchema, apiKnowledgeSourceSchema, apiNotificationPreferencesSchema, apiOnboardingSchema, apiPhoneNumberClaimSchema, apiPhoneNumberOfferSchema, apiPhoneNumberSchema, apiReceptionistSchema, apiRuleSchema, apiServiceSchema, apiStaffSchema, apiTeamSchema, apiWidgetKeyCreatedSchema, defaultGreeting, OPERATOR_SMS_DISCLOSURE_VERSION, WEBHOOK_MAX_ATTEMPTS } from "@callcenter/shared";
 
 import { finalizeConversationSession } from "../conversations";
 import { ONBOARDING_CRAWL_PAGE_LIMIT } from "../knowledge";
@@ -22,7 +22,7 @@ import { createWebhookEndpoint, deleteWebhookEndpoint, disableRemovedPlatformKey
 import { encryptWebhookSecret } from "./webhookTransport";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -30,18 +30,18 @@ if (testUrl) {
   }
 }
 
-// The admin serves /api/v1 with the lobbystack_worker role; run the same role here.
+// The admin serves /api/v1 with the callcenter_worker role; run the same role here.
 function roleUrl(role: string): string {
   const url = new URL(testUrl!);
   url.searchParams.set("options", `-c role=${role}`);
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-// A real lobbystack_worker login (optional) also exercises the owner-alert resolver, which checks session_user.
-const workerLoginUrl = process.env.LOBBYSTACK_PUBLIC_API_TEST_WORKER_DATABASE_URL;
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: workerLoginUrl ?? roleUrl("lobbystack_worker") }) : undefined;
-const app = testUrl ? createDatabaseClient("lobbystack_app", { DATABASE_URL: roleUrl("lobbystack_app") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+// A real callcenter_worker login (optional) also exercises the owner-alert resolver, which checks session_user.
+const workerLoginUrl = process.env.CALLCENTER_PUBLIC_API_TEST_WORKER_DATABASE_URL;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: workerLoginUrl ?? roleUrl("callcenter_worker") }) : undefined;
+const app = testUrl ? createDatabaseClient("callcenter_app", { DATABASE_URL: roleUrl("callcenter_app") }) : undefined;
 
 type Fixture = { businessId: string; serviceId: string; staffId: string; caller: ApiKeyCaller; key: string };
 let a: Fixture;
@@ -231,7 +231,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
 
   it("emits appointment and contact webhooks through the outbox in the booking transaction", async () => {
     const context = { db: worker!.db };
-    const created = await createWebhookEndpoint({ db: app!.db }, { businessId: a.businessId, manager: { kind: "operator", userId: ownerId }, url: "https://hooks.example.com/lobbystack", events: ["appointment.booked", "appointment.cancelled", "appointment.rescheduled", "contact.created"] });
+    const created = await createWebhookEndpoint({ db: app!.db }, { businessId: a.businessId, manager: { kind: "operator", userId: ownerId }, url: "https://hooks.example.com/callcenter", events: ["appointment.booked", "appointment.cancelled", "appointment.rescheduled", "contact.created"] });
     const appointment = await createAppointmentForApi(context, a.caller, { service_id: a.serviceId, starts_at: tomorrowAt(12), contact_phone: "+14165554444" });
     const events = await admin!.db.select().from(webhookEvents).where(eq(webhookEvents.businessId, a.businessId));
     const booked = events.find((event) => event.type === "appointment.booked" && (event.payload.data as { id: string }).id === appointment.id);
@@ -311,7 +311,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     await updateWebhookEndpoint(context, { businessId: b.businessId, manager: { kind: "api_key", apiKeyId: randomUUID() }, endpointId: endpoint!.id, status: "enabled" });
     expect((await bell())[0]?.resolvedAt).toBeInstanceOf(Date);
     // The owner alert goes through app.resolve_operator_notification_recipients, which only
-    // answers a session that logged in as lobbystack_worker.
+    // answers a session that logged in as callcenter_worker.
     if (workerLoginUrl) {
       const alerts = await admin!.db.select().from(operatorNotificationDeliveries).where(and(eq(operatorNotificationDeliveries.businessId, b.businessId), eq(operatorNotificationDeliveries.eventKind, "webhookDisabled")));
       expect(alerts.length).toBeGreaterThan(0);
@@ -844,7 +844,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     const [key] = await admin!.db.insert(apiKeys).values({ businessId, name: "billing", prefix: generated.prefix, keyHash: generated.keyHash, scopes: ["billing:manage"], createdByUserId: ownerId }).returning({ id: apiKeys.id });
     const caller: ApiKeyCaller = { businessId, apiKeyId: key!.id };
     // An operator's platform key acts as its owner.
-    const operator: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: ownerId, actor: "platform_key" };
+    const operator: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: ownerId, actor: "platform_key" };
     const audited = async (eventType: string) => (await admin!.db.select({ id: auditLogs.id }).from(auditLogs).where(and(eq(auditLogs.businessId, businessId), eq(auditLogs.eventType, eventType)))).length;
     const account = async () => (await admin!.db.select({ source: billingAccounts.source, plan: billingAccounts.plan, subscriptionState: billingAccounts.subscriptionState, cap: billingAccounts.overageSpendingCapCents }).from(billingAccounts).where(eq(billingAccounts.businessId, businessId)))[0];
     const payer = async (checkoutId: string) => (await admin!.db.select({ userId: billingCheckoutRequests.requestedByUserId }).from(billingCheckoutRequests).where(eq(billingCheckoutRequests.id, checkoutId)))[0]?.userId;
@@ -877,7 +877,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
       // Setting it again changes nothing.
       await setManagedPlanForApi(context, operator);
       expect(await audited("api.billing.managed_plan_set")).toBe(1);
-      // LobbyStack bills a managed plan, so it can't be bought through Polar.
+      // Digital Construct Call Center bills a managed plan, so it can't be bought through Polar.
       await expectApiError(createCheckoutForApi(context, caller, { plan: "pro", interval: "monthly" }, { available: true }), 409, "conflict");
 
       // Ending it puts the business on the free plan. The account keeps its managed source for the finance export.
@@ -1247,7 +1247,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
       expect(await completeOnboardingForApi(context, keyCaller, {})).toMatchObject({ stage: "complete", complete: true });
       expect(await followUps(groupBusinessId)).toBe(0);
       // A business an operator's platform key finished.
-      const platform: PlatformKeyCaller = { businessId: operatorBusinessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: ownerId, actor: "platform_key" };
+      const platform: PlatformKeyCaller = { businessId: operatorBusinessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: ownerId, actor: "platform_key" };
       expect(await completeOnboardingForApi(context, platform, {})).toMatchObject({ stage: "complete", complete: true });
       expect(await followUps(operatorBusinessId)).toBe(0);
     } finally {
@@ -1269,7 +1269,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     // Two statements, so the owner joined first.
     await admin!.db.insert(businessMemberships).values({ businessId, userId: ownerId, role: "business_owner" });
     await admin!.db.insert(businessMemberships).values({ businessId, userId: viewerId, role: "viewer" });
-    const platform: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: ownerId, actor: "platform_key" };
+    const platform: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: ownerId, actor: "platform_key" };
     const audited = async (eventType: string) => (await admin!.db.select({ id: auditLogs.id }).from(auditLogs).where(and(eq(auditLogs.businessId, businessId), eq(auditLogs.eventType, eventType)))).length;
     try {
       const team = await getTeamForApi(context, platform);
@@ -1327,7 +1327,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
       await expectApiError(groupAccess(), 404, "not_found");
       expect(await listed()).not.toContain(businessId);
       // A key with access to every business still reaches it.
-      await requirePlatformBusinessAccess(context, { businessId, groupId: "lobbystack", access: "all" });
+      await requirePlatformBusinessAccess(context, { businessId, groupId: "callcenter", access: "all" });
       expect((await admin!.db.select({ revokedAt: apiKeys.revokedAt }).from(apiKeys).where(eq(apiKeys.id, operatorKey!.id)))[0]?.revokedAt).toBeInstanceOf(Date);
       const handedOver = await getTeamForApi(context, platform);
       expect(handedOver.members.map((member) => [member.user_id, member.role]).sort()).toEqual([[customerId, "business_owner"], [viewerId, "scheduler"]].sort());
@@ -1349,10 +1349,10 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     const audited = async (eventType: string) => (await admin!.db.select({ id: auditLogs.id }).from(auditLogs).where(and(eq(auditLogs.businessId, businessId), eq(auditLogs.eventType, eventType)))).length;
     const resolve = async (key: string) => (await worker!.db.execute<{ business_id: string }>(sql`select business_id from app.resolve_business_by_widget_key(${createHash("sha256").update(key).digest("hex")})`)).rows[0]?.business_id;
     try {
-      const created = await createWidgetKeyForApi(context, caller, { label: "Main site", allowed_origins: ["https://example.com/contact", "https://example.com"], config: { color: "#112233", position: "bottom-left", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.lobbystack.example" });
+      const created = await createWidgetKeyForApi(context, caller, { label: "Main site", allowed_origins: ["https://example.com/contact", "https://example.com"], config: { color: "#112233", position: "bottom-left", lead_form: { enabled: true, require_email: true } } }, { appOrigin: "https://app.callcenter.example" });
       expect(apiWidgetKeyCreatedSchema.safeParse(created).success).toBe(true);
       expect(created).toMatchObject({ label: "Main site", status: "active", allowed_origins: ["https://example.com"], config: { color: "#112233", position: "bottom-left", lead_form: { enabled: true, require_email: true } } });
-      expect(created.embed_snippet).toBe(`<script src="https://app.lobbystack.example/embed.js?key=${encodeURIComponent(created.key)}" data-widget-key="${created.key}" defer></script>`);
+      expect(created.embed_snippet).toBe(`<script src="https://app.callcenter.example/embed.js?key=${encodeURIComponent(created.key)}" data-widget-key="${created.key}" defer></script>`);
       // The widget finds the business by the key's hash, and the dashboard can show the script tag again.
       expect(await resolve(created.key)).toBe(businessId);
       expect((await admin!.db.select({ keyValue: widgetKeys.keyValue }).from(widgetKeys).where(eq(widgetKeys.id, created.id)))[0]?.keyValue).toBe(created.key);
@@ -1546,7 +1546,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     await admin!.db.insert(businesses).values({ id: businessId, slug: `api-number-limits-${businessId}`, name: "Number limits", timezone: "America/Toronto", businessType: "test" });
     await admin!.db.insert(billingAccounts).values({ businessId, billingKey: `business:${businessId}`, source: "managed", plan: "enterprise", subscriptionState: "active" });
     const keyCaller: ApiKeyCaller = { businessId, apiKeyId: randomUUID() };
-    const platform: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: userId, actor: "platform_key" };
+    const platform: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: userId, actor: "platform_key" };
     const phoneNumber = testNumber();
     const inventory = { listAvailablePhoneNumbers: async () => [{ phoneE164: phoneNumber, countryCode: "CA", capabilities: { sms: true, voice: true } }] };
     const claimAs = async (caller: ApiCaller) => {
@@ -1615,7 +1615,7 @@ describe.skipIf(!testUrl)("public API against PostgreSQL with RLS", () => {
     await admin!.db.insert(businesses).values({ id: businessId, slug: `api-handover-hooks-${businessId}`, name: "Handover webhooks", timezone: "UTC", businessType: "test" });
     await admin!.db.insert(businessMemberships).values({ businessId, userId: ownerId, role: "business_owner" });
     await admin!.db.insert(businessMemberships).values({ businessId, userId: adminId, role: "business_admin" });
-    const platform: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "lobbystack", actingUserId: ownerId, actor: "platform_key" };
+    const platform: PlatformKeyCaller = { businessId, platformKeyId: randomUUID(), groupId: "callcenter", actingUserId: ownerId, actor: "platform_key" };
     const key = async (createdByUserId: string) => {
       const generated = generateApiKey();
       return (await admin!.db.insert(apiKeys).values({ businessId, name: "hooks", prefix: generated.prefix, keyHash: generated.keyHash, scopes: ["webhooks:manage", "calls:read"], createdByUserId }).returning({ id: apiKeys.id }))[0]!.id;

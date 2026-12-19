@@ -6,7 +6,7 @@ import type { Locale } from "@/marketing/i18n"
 export type ProductScenesCopy = {
   incomingCall: string
   teamUnavailable: string
-  lobbystackAnswers: string
+  callcenterAnswers: string
   booksOrMessages: string
   scheduleVisit: string
   appointmentBooked: string
@@ -38,7 +38,7 @@ export type ProductScenesCopy = {
 const en: ProductScenesCopy = {
   incomingCall: "Incoming call",
   teamUnavailable: "Team unavailable",
-  lobbystackAnswers: "LobbyStack answers",
+  callcenterAnswers: "Digital Construct answers",
   booksOrMessages: "Books or takes a message",
   scheduleVisit: "Schedule a visit",
   appointmentBooked: "Appointment booked",
@@ -74,7 +74,7 @@ const en: ProductScenesCopy = {
 const fr: ProductScenesCopy = {
   incomingCall: "Appel entrant",
   teamUnavailable: "Équipe indisponible",
-  lobbystackAnswers: "LobbyStack répond",
+  callcenterAnswers: "Digital Construct répond",
   booksOrMessages: "Réserve ou prend un message",
   scheduleVisit: "Planifier une visite",
   appointmentBooked: "Rendez-vous réservé",
@@ -110,7 +110,7 @@ const fr: ProductScenesCopy = {
 const es: ProductScenesCopy = {
   incomingCall: "Llamada entrante",
   teamUnavailable: "Equipo no disponible",
-  lobbystackAnswers: "LobbyStack contesta",
+  callcenterAnswers: "Digital Construct contesta",
   booksOrMessages: "Reserva o toma un mensaje",
   scheduleVisit: "Programar una visita",
   appointmentBooked: "Cita reservada",
@@ -146,7 +146,7 @@ const es: ProductScenesCopy = {
 const sr: ProductScenesCopy = {
   incomingCall: "Dolazni poziv",
   teamUnavailable: "Tim nije dostupan",
-  lobbystackAnswers: "LobbyStack odgovara",
+  callcenterAnswers: "Digital Construct odgovara",
   booksOrMessages: "Zakazuje ili prima poruku",
   scheduleVisit: "Zakaži posetu",
   appointmentBooked: "Termin zakazan",

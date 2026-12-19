@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { services } from "@lobbystack/db";
+import type { services } from "@callcenter/db";
 
 import { serviceDiffers } from "./calendarEventTypes";
 

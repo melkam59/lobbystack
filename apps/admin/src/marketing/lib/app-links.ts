@@ -1,6 +1,6 @@
 import type { Locale } from "@/marketing/i18n/config"
 
-const APP_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "https://app.lobbystack.com"
+const APP_ORIGIN = process.env.NEXT_PUBLIC_APP_URL || "https://app.callcenter.srv1912542.hstgr.cloud"
 
 type AppAuthLinkOptions = {
   source?: "calculator"

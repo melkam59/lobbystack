@@ -76,7 +76,7 @@ const labels = {
     resources: "Resources",
     pricing: "Pricing",
     login: "Log in",
-    github: "LobbyStack on GitHub",
+    github: "Digital Construct on GitHub",
     tryFree: "Try for free",
     dashboard: "Dashboard",
     blog: "Blog",
@@ -95,7 +95,7 @@ const labels = {
     resources: "Ressources",
     pricing: "Tarifs",
     login: "Connexion",
-    github: "LobbyStack sur GitHub",
+    github: "Digital Construct sur GitHub",
     tryFree: "Essayer gratuitement",
     dashboard: "Tableau de bord",
     blog: "Blog",
@@ -114,7 +114,7 @@ const labels = {
     resources: "Recursos",
     pricing: "Precios",
     login: "Iniciar sesión",
-    github: "LobbyStack en GitHub",
+    github: "Digital Construct en GitHub",
     tryFree: "Pruébelo gratis",
     dashboard: "Panel",
     blog: "Blog",
@@ -133,7 +133,7 @@ const labels = {
     resources: "Resursi",
     pricing: "Cene",
     login: "Prijava",
-    github: "LobbyStack na GitHub-u",
+    github: "Digital Construct na GitHub-u",
     tryFree: "Isprobajte besplatno",
     dashboard: "Kontrolna tabla",
     blog: "Blog",
@@ -244,7 +244,7 @@ const resourceLinks = (locale: Locale) =>
     { label: labels[locale].changelog, href: "/changelog/", icon: History },
     {
       label: labels[locale].helpCenter,
-      href: "https://docs.lobbystack.com/introduction",
+      href: "https://docs.callcenter.srv1912542.hstgr.cloud/introduction",
       external: true,
       icon: BookOpen,
     },
@@ -434,8 +434,8 @@ export function Navbar({ locale = "en" }: NavbarProps) {
           className="flex shrink-0 items-center justify-self-start focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <img
-            src="/lobbystack-logo.svg"
-            alt="LobbyStack"
+            src="/callcenter-logo.svg"
+            alt="Digital Construct"
             width={155}
             height={43}
             decoding="async"
@@ -582,7 +582,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
             placement="navbar"
             lead={
               <a
-                href="https://github.com/lobbystack/lobbystack"
+                href="https://github.com/melkam59/callcenter"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={copy.github}
@@ -590,7 +590,7 @@ export function Navbar({ locale = "en" }: NavbarProps) {
                 className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 data-ph-capture-attribute-section="navbar"
                 data-ph-capture-attribute-action="view_github"
-                data-ph-capture-attribute-destination="https://github.com/lobbystack/lobbystack"
+                data-ph-capture-attribute-destination="https://github.com/melkam59/callcenter"
               >
                 <GithubIcon className="size-[18px]" />
               </a>
@@ -734,13 +734,13 @@ export function Navbar({ locale = "en" }: NavbarProps) {
             </nav>
             <div className="flex flex-col gap-2 px-6 pt-2 pb-4">
               <a
-                href="https://github.com/lobbystack/lobbystack"
+                href="https://github.com/melkam59/callcenter"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 data-ph-capture-attribute-section="mobile_navbar"
                 data-ph-capture-attribute-action="view_github"
-                data-ph-capture-attribute-destination="https://github.com/lobbystack/lobbystack"
+                data-ph-capture-attribute-destination="https://github.com/melkam59/callcenter"
               >
                 <GithubIcon className="size-4" />
                 GitHub

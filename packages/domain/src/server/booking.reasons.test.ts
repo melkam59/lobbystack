@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { appointments, businesses, businessHours, calendarBusyBlocks, calendarConnections, closures, services, staff, staffServiceAssignments } from "@lobbystack/db";
+import { appointments, businesses, businessHours, calendarBusyBlocks, calendarConnections, closures, services, staff, staffServiceAssignments } from "@callcenter/db";
 
 const mocks = vi.hoisted(() => ({ withBusinessTransaction: vi.fn() }));
-vi.mock("@lobbystack/db", async (original) => ({ ...(await original<typeof import("@lobbystack/db")>()), withBusinessTransaction: mocks.withBusinessTransaction, enqueueOutbox: vi.fn() }));
+vi.mock("@callcenter/db", async (original) => ({ ...(await original<typeof import("@callcenter/db")>()), withBusinessTransaction: mocks.withBusinessTransaction, enqueueOutbox: vi.fn() }));
 
 import { BookingUnavailableError } from "../availability";
 import { bookAppointment, checkAvailability, findAvailability, findOpeningsInTransaction } from "./booking";

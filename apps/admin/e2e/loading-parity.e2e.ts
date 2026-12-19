@@ -12,7 +12,7 @@ for (const route of loadingRoutes) for (const locale of ["en", "fr"] as const) f
     const context = await browser.newContext({ storageState: storageState!, viewport, locale, colorScheme: theme, timezoneId: "America/Toronto" });
     let heldRequests = 0;
     try {
-      await context.addInitScript(({ locale, theme }) => { localStorage.setItem("lobbystack.locale", locale); localStorage.setItem("theme", theme); }, { locale, theme });
+      await context.addInitScript(({ locale, theme }) => { localStorage.setItem("callcenter.locale", locale); localStorage.setItem("theme", theme); }, { locale, theme });
       if (side === "reference") {
         await context.routeWebSocket("**/sync", socket => {
           const server = socket.connectToServer();
@@ -40,7 +40,7 @@ for (const route of loadingRoutes) for (const locale of ["en", "fr"] as const) f
       await page.waitForTimeout(1500);
       await expect.poll(() => heldRequests, { message: "The page-specific service request must remain pending." }).toBeGreaterThan(0);
       await expect.poll(() => new URL(page.url()).pathname).toMatch(new RegExp(`^${route.path.replace("[agentId]", "[0-9a-f-]{36}")}$`));
-      await expect.poll(() => page.evaluate(() => localStorage.getItem("lobbystack.locale"))).toBe(locale);
+      await expect.poll(() => page.evaluate(() => localStorage.getItem("callcenter.locale"))).toBe(locale);
       await expect.poll(() => page.locator("html").evaluate(element => element.classList.contains("dark"))).toBe(theme === "dark");
       await page.evaluate(() => document.fonts.ready);
       const name = `${(route.path === "/" ? "home" : route.path.slice(1).replaceAll("/", "-"))}-loading-${locale}-${theme}-${viewport.name}`;

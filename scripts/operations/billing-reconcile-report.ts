@@ -1,15 +1,15 @@
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
-import { billingAccounts, businesses, createDatabaseClient, type Database } from "@lobbystack/db";
-import { PolarSubscriptionReader } from "@lobbystack/providers";
-import { buildReconcileReport, readAllSubscriptions, type AppBusiness, type ReconcileReport } from "@lobbystack/shared";
+import { billingAccounts, businesses, createDatabaseClient, type Database } from "@callcenter/db";
+import { PolarSubscriptionReader } from "@callcenter/providers";
+import { buildReconcileReport, readAllSubscriptions, type AppBusiness, type ReconcileReport } from "@callcenter/shared";
 import { eq } from "drizzle-orm";
 
 /**
  * Lists every place where a business's billing account and its Polar
  * subscription disagree. It only reads: the database through the read-only
- * lobbystack_finance_export role inside a read-only transaction, and Polar
+ * callcenter_finance_export role inside a read-only transaction, and Polar
  * through PolarSubscriptionReader, which has no write methods. It changes no
  * plan. The `sync` column shows what the worker's daily billing sync changes
  * once it runs in apply mode.
@@ -25,7 +25,7 @@ prints one row for each business or subscription where they disagree. It
 writes nothing to the database or to Polar.
 
 Required env:
-  LOBBYSTACK_FINANCE_EXPORT_DATABASE_URL, or DATABASE_URL with LOBBYSTACK_FINANCE_EXPORT_PASSWORD
+  CALLCENTER_FINANCE_EXPORT_DATABASE_URL, or DATABASE_URL with CALLCENTER_FINANCE_EXPORT_PASSWORD
   POLAR_ACCESS_TOKEN (a token with subscriptions:read is enough)
   POLAR_ORGANIZATION_ID
 Optional env:
@@ -107,15 +107,15 @@ export async function main(argv = process.argv.slice(2)): Promise<void> {
     return;
   }
   // Without one of these, the client would fall back to DATABASE_URL's own user.
-  if (!process.env.LOBBYSTACK_FINANCE_EXPORT_DATABASE_URL && !process.env.LOBBYSTACK_FINANCE_EXPORT_PASSWORD) {
-    throw new Error("Set LOBBYSTACK_FINANCE_EXPORT_DATABASE_URL or LOBBYSTACK_FINANCE_EXPORT_PASSWORD, so the report reads through the read-only role.");
+  if (!process.env.CALLCENTER_FINANCE_EXPORT_DATABASE_URL && !process.env.CALLCENTER_FINANCE_EXPORT_PASSWORD) {
+    throw new Error("Set CALLCENTER_FINANCE_EXPORT_DATABASE_URL or CALLCENTER_FINANCE_EXPORT_PASSWORD, so the report reads through the read-only role.");
   }
   const reader = new PolarSubscriptionReader({
     accessToken: requireEnv("POLAR_ACCESS_TOKEN"),
     organizationId: requireEnv("POLAR_ORGANIZATION_ID"),
     ...(process.env.POLAR_API_BASE_URL ? { baseUrl: process.env.POLAR_API_BASE_URL } : {}),
   });
-  const database = createDatabaseClient("lobbystack_finance_export");
+  const database = createDatabaseClient("callcenter_finance_export");
   try {
     const [subscriptions, appBusinesses] = await Promise.all([readAllSubscriptions(reader), readAppBusinesses(database.db)]);
     const report = buildReconcileReport({ subscriptions, businesses: appBusinesses, env: process.env });

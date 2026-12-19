@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { createOpenAI, type OpenAILanguageModelResponsesOptions } from "@ai-sdk/openai";
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
-import { trimTrailingSlashes, type AiUsage } from "@lobbystack/shared";
+import { trimTrailingSlashes, type AiUsage } from "@callcenter/shared";
 import { defaultSettingsMiddleware, generateText, Output, wrapLanguageModel, type LanguageModel, type LanguageModelUsage } from "ai";
 import type { z } from "zod";
 
@@ -206,7 +206,7 @@ const OPENAI_RESPONSES_PROVIDER = "openai.responses";
  * OpenAI's limit. Never derived from the caller or visitor.
  */
 export function businessSafetyIdentifier(businessId: string): string {
-  return createHash("sha256").update(`lobbystack-business:${businessId}`).digest("hex");
+  return createHash("sha256").update(`callcenter-business:${businessId}`).digest("hex");
 }
 
 /**

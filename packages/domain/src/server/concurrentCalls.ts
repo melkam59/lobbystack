@@ -2,10 +2,10 @@ import { createHash } from "node:crypto";
 
 import { and, count, eq, gt, isNull, lt, ne, sql } from "drizzle-orm";
 
-import { calls, productEvents, refusedCallForwards, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { FORWARDED_CALL_LIMIT_SECONDS } from "@lobbystack/providers/telephony/transferPhone";
-import { billingErrorCodes, MAX_PHONE_CALL_MS, MAX_WEB_CALL_MAX_DURATION_MS, type BillingPlanSlug } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { calls, productEvents, refusedCallForwards, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { FORWARDED_CALL_LIMIT_SECONDS } from "@callcenter/providers/telephony/transferPhone";
+import { billingErrorCodes, MAX_PHONE_CALL_MS, MAX_WEB_CALL_MAX_DURATION_MS, type BillingPlanSlug } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { postBusinessNotificationInTransaction } from "./businessNotifications";
 import type { DomainContext } from "./context";

@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 const fixture = vi.hoisted(() => ({ reserve: vi.fn(), secret: vi.fn(() => "x".repeat(32)) }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ reserveExtraNumberClaim: fixture.reserve }));
+vi.mock("@callcenter/domain", () => ({ reserveExtraNumberClaim: fixture.reserve }));
 vi.mock("@/lib/telephony", async (importOriginal) => ({ ...await importOriginal<typeof import("@/lib/telephony")>(), getNumberClaimTokenSecret: fixture.secret }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";

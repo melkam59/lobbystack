@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { previewProspectDemo } from "@lobbystack/domain";
+import { previewProspectDemo } from "@callcenter/domain";
 import { asApiResponse, readJson } from "@/lib/api-helpers";
 import { browserCallAllowedForRequest } from "@/lib/browser-call-country";
 import { createDomainContext } from "@/lib/domain-context";

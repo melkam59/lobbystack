@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getPartnerSettings, savePartnerSettings } from "@lobbystack/domain";
+import { getPartnerSettings, savePartnerSettings } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { runtimeDeploymentMode } from "@/lib/deployment-mode";
 import { partnerRoute } from "@/lib/partner-request";

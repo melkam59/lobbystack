@@ -13,7 +13,7 @@ Platform keys come from two places:
 - The `PLATFORM_API_KEYS` environment variable holds the host's keys, as it does today.
 - A database table holds the keys a partner makes in its console.
 
-Both kinds use the `lsp_` format, the Platform endpoints (`POST /businesses`, `GET /businesses`, `POST /users`), and the same table of linked businesses. `lobbystack onboard` works with either.
+Both kinds use the `lsp_` format, the Platform endpoints (`POST /businesses`, `GET /businesses`, `POST /users`), and the same table of linked businesses. `callcenter onboard` works with either.
 
 Nothing about platform keys says "partner". Each key belongs to a group, and a key reaches the businesses that its group's keys created. An entry in `PLATFORM_API_KEYS` names its group in a `group` field. It still accepts the old `partner` field, so existing self-hosted keys keep working. The `platform_partner_businesses` table becomes `platform_key_businesses`. A partner's keys use the partner as their group.
 

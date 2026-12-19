@@ -1,5 +1,5 @@
 {
-  "name": "@lobbystack/providers",
+  "name": "@callcenter/providers",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -25,8 +25,8 @@
     "@ai-sdk/openai-compatible": "^3.0.100",
     "@aws-sdk/client-s3": "^3.1178.0",
     "@aws-sdk/s3-request-presigner": "^3.1178.0",
-    "@lobbystack/shared": "workspace:*",
-    "@lobbystack/telemetry": "workspace:*",
+    "@callcenter/shared": "workspace:*",
+    "@callcenter/telemetry": "workspace:*",
     "ai": "^7.1.1",
     "libphonenumber-js": "^1.13.18",
     "luxon": "^3.7.2",

@@ -14,7 +14,7 @@ const EN_FAQS: AffiliateProgramFaq[] = [
   {
     question: "What do referred businesses save?",
     answer:
-      "They get 5% off hosted LobbyStack plans when they sign up through your link.",
+      "They get 5% off hosted Digital Construct plans when they sign up through your link.",
   },
   {
     question: "When do I get paid?",
@@ -34,7 +34,7 @@ const EN_FAQS: AffiliateProgramFaq[] = [
   {
     question: "Do self-hosted signups count?",
     answer:
-      "No. You earn commission on hosted LobbyStack plan payments only. If someone self-hosts without a paid LobbyStack subscription, that referral does not pay commission.",
+      "No. You earn commission on hosted Digital Construct plan payments only. If someone self-hosts without a paid Digital Construct subscription, that referral does not pay commission.",
   },
 ]
 
@@ -47,7 +47,7 @@ const FR_FAQS: AffiliateProgramFaq[] = [
   {
     question: "Quelle réduction obtiennent les entreprises parrainées ?",
     answer:
-      "Elles obtiennent 5 % de rabais sur les forfaits hébergés LobbyStack lorsqu'elles s'inscrivent via votre lien.",
+      "Elles obtiennent 5 % de rabais sur les forfaits hébergés Digital Construct lorsqu'elles s'inscrivent via votre lien.",
   },
   {
     question: "Quand est-ce que je suis payé ?",
@@ -67,7 +67,7 @@ const FR_FAQS: AffiliateProgramFaq[] = [
   {
     question: "Les inscriptions auto-hébergées comptent-elles ?",
     answer:
-      "Non. Vous touchez une commission uniquement sur les paiements de forfaits hébergés LobbyStack. Si quelqu'un s'auto-héberge sans abonnement LobbyStack payant, ce parrainage ne paie pas de commission.",
+      "Non. Vous touchez une commission uniquement sur les paiements de forfaits hébergés Digital Construct. Si quelqu'un s'auto-héberge sans abonnement Digital Construct payant, ce parrainage ne paie pas de commission.",
   },
 ]
 
@@ -80,7 +80,7 @@ const ES_FAQS: AffiliateProgramFaq[] = [
   {
     question: "¿Cuánto ahorran los negocios referidos?",
     answer:
-      "Obtienen un 5% de descuento en los planes alojados de LobbyStack cuando se registran con su enlace.",
+      "Obtienen un 5% de descuento en los planes alojados de Digital Construct cuando se registran con su enlace.",
   },
   {
     question: "¿Cuándo recibo el pago?",
@@ -100,7 +100,7 @@ const ES_FAQS: AffiliateProgramFaq[] = [
   {
     question: "¿Cuentan los registros autoalojados?",
     answer:
-      "No. Solo gana comisión por los pagos de planes alojados de LobbyStack. Si alguien usa el autoalojamiento sin una suscripción de pago a LobbyStack, ese referido no genera comisión.",
+      "No. Solo gana comisión por los pagos de planes alojados de Digital Construct. Si alguien usa el autoalojamiento sin una suscripción de pago a Digital Construct, ese referido no genera comisión.",
   },
 ]
 
@@ -113,7 +113,7 @@ const SR_FAQS: AffiliateProgramFaq[] = [
   {
     question: "Koliko štede preporučene firme?",
     answer:
-      "Dobijaju 5% popusta na hostovane LobbyStack pakete kada se registruju preko Vašeg linka.",
+      "Dobijaju 5% popusta na hostovane Digital Construct pakete kada se registruju preko Vašeg linka.",
   },
   {
     question: "Kada dobijam isplatu?",
@@ -133,7 +133,7 @@ const SR_FAQS: AffiliateProgramFaq[] = [
   {
     question: "Da li se računaju registracije za samostalno hostovanje?",
     answer:
-      "Ne. Proviziju zarađujete samo na uplatama za hostovane LobbyStack pakete. Ako neko samostalno hostuje bez plaćene LobbyStack pretplate, ta preporuka ne donosi proviziju.",
+      "Ne. Proviziju zarađujete samo na uplatama za hostovane Digital Construct pakete. Ako neko samostalno hostuje bez plaćene Digital Construct pretplate, ta preporuka ne donosi proviziju.",
   },
 ]
 

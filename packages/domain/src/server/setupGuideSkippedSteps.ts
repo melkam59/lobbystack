@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 
-import { businesses, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, type DatabaseTransaction } from "@callcenter/db";
 
 /** Changes which setup guide steps are skipped, holding the business row. Null when the business is gone. */
 export async function updateSetupGuideSkippedStepsInTransaction(tx: DatabaseTransaction, businessId: string, change: (current: string[]) => string[]): Promise<{ before: string[]; after: string[] } | null> {

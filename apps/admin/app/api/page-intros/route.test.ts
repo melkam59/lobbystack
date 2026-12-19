@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 const markPageIntroSeen = vi.hoisted(() => vi.fn(async () => undefined));
-vi.mock("@lobbystack/domain", () => ({ markPageIntroSeen }));
+vi.mock("@callcenter/domain", () => ({ markPageIntroSeen }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

@@ -25,21 +25,21 @@ export const publicPages: PublicPage[] = [
     path: "/features/",
     title: "AI Receptionist Features for Calls, Booking, and Alerts",
     description:
-      "Explore LobbyStack AI receptionist features for phone answering, appointment booking, call transfers, lead qualification, owner alerts, and call summaries.",
+      "Explore Digital Construct AI receptionist features for phone answering, appointment booking, call transfers, lead qualification, owner alerts, and call summaries.",
     markdown: "/features.md",
   },
   {
     path: "/pricing/",
     title: "AI Receptionist Pricing for Small Businesses",
     description:
-      "Compare LobbyStack AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
+      "Compare Digital Construct AI receptionist pricing for Free, Starter, Pro, and Enterprise plans, including voice minutes, annual billing, SMS notifications, and overage rates.",
     markdown: "/pricing.md",
   },
   {
     path: "/pricing/self-hosted/",
     title: "Self-Hosted AI Receptionist Pricing and Support",
     description:
-      "Self-host LobbyStack's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
+      "Self-host Digital Construct's AI receptionist free with every feature, or add Premium or Enterprise support for email or Slack help, faster replies and upgrades.",
     markdown: "/pricing/self-hosted.md",
   },
   {
@@ -53,12 +53,12 @@ export const publicPages: PublicPage[] = [
     path: "/features/mcp/",
     title: "AI Receptionist MCP Server for Claude and ChatGPT",
     description:
-      "Connect Claude, ChatGPT or any MCP client to your LobbyStack AI receptionist. Read calls and messages, book appointments and change your hours from the chat.",
+      "Connect Claude, ChatGPT or any MCP client to your Digital Construct AI receptionist. Read calls and messages, book appointments and change your hours from the chat.",
     markdown: "/features/mcp.md",
   },
   ...featurePageSlugs.map((slug) => ({
     path: featurePagePath(slug),
-    title: getFeaturePage("en", slug).seo.title.replace(/ \| LobbyStack$/, ""),
+    title: getFeaturePage("en", slug).seo.title.replace(/ \| Digital Construct$/, ""),
     description: getFeaturePage("en", slug).seo.description,
     markdown: `/features/${slug}.md`,
   })),
@@ -66,21 +66,21 @@ export const publicPages: PublicPage[] = [
     path: "/blog/",
     title: "AI Receptionist Blog and Product Updates",
     description:
-      "Read LobbyStack product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
+      "Read Digital Construct product updates and practical guides about AI receptionists, phone answering, appointment booking, and small-business call automation.",
     markdown: "/blog.md",
   },
   {
     path: "/changelog/",
-    title: "LobbyStack Changelog",
+    title: "Digital Construct Changelog",
     description:
-      "Follow LobbyStack product updates, new AI receptionist features, integrations, and improvements for small businesses.",
+      "Follow Digital Construct product updates, new AI receptionist features, integrations, and improvements for small businesses.",
     markdown: "/changelog.md",
   },
   {
     path: "/docs/api/",
-    title: "LobbyStack Public API Documentation",
+    title: "Digital Construct Public API Documentation",
     description:
-      "Machine-readable discovery resources for agents and integrators visiting LobbyStack.",
+      "Machine-readable discovery resources for agents and integrators visiting Digital Construct.",
     markdown: "/docs/api.md",
   },
   {

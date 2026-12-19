@@ -8,7 +8,7 @@ import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import type { PoolClient } from "pg";
-import { initializeTelemetry, shutdownTelemetry } from "@lobbystack/telemetry/node";
+import { initializeTelemetry, shutdownTelemetry } from "@callcenter/telemetry/node";
 
 import { backfillAgentLinks } from "./agentLinkBackfill";
 import { createDatabaseClient, databaseHealthCheck } from "./client";
@@ -22,14 +22,14 @@ import {
 import { businesses, schema } from "./schema";
 
 const repositoryRoot = fileURLToPath(new URL("../../..", import.meta.url));
-if (process.env.LOBBYSTACK_SKIP_ENV_FILES !== "true") {
+if (process.env.CALLCENTER_SKIP_ENV_FILES !== "true") {
   loadEnv({ path: [resolve(repositoryRoot, ".env.local"), resolve(repositoryRoot, ".env")], quiet: true });
 }
 
 async function main(): Promise<void> {
-  await initializeTelemetry({ serviceName: "lobbystack-migrator" });
+  await initializeTelemetry({ serviceName: "callcenter-migrator" });
   const command = process.argv[2] ?? "check";
-  const migrator = createDatabaseClient("lobbystack_migrator");
+  const migrator = createDatabaseClient("callcenter_migrator");
   let migrationLockClient: PoolClient | undefined;
 
   try {
@@ -41,7 +41,7 @@ async function main(): Promise<void> {
         migrationLockClient = await migrator.pool.connect();
         // Data repairs report what they changed with RAISE NOTICE.
         migrationLockClient.on("notice", (notice) => { if (notice.message) console.log(notice.message); });
-        await migrationLockClient.query("select pg_advisory_lock(hashtext('lobbystack:migrations'))");
+        await migrationLockClient.query("select pg_advisory_lock(hashtext('callcenter:migrations'))");
         const lockedMigrator = { ...migrator, db: drizzle(migrationLockClient, { schema }) };
         const applied = await prepareMigrationJournal(lockedMigrator);
         if (applied.size === 0 && (await appSchemaExists(lockedMigrator))) {
@@ -67,16 +67,16 @@ async function main(): Promise<void> {
       }
       case "bootstrap": {
         const rolePasswords: Array<[string, string | undefined]> = [
-          ["lobbystack_migrator", process.env.LOBBYSTACK_MIGRATOR_PASSWORD],
-          ["lobbystack_auth", process.env.LOBBYSTACK_AUTH_PASSWORD],
-          ["lobbystack_app", process.env.LOBBYSTACK_APP_PASSWORD],
-          ["lobbystack_worker", process.env.LOBBYSTACK_WORKER_PASSWORD],
-          ["lobbystack_dispatcher", process.env.LOBBYSTACK_DISPATCHER_PASSWORD],
-          ["lobbystack_readonly", process.env.LOBBYSTACK_READONLY_PASSWORD],
-          ["lobbystack_finance_export", process.env.LOBBYSTACK_FINANCE_EXPORT_PASSWORD],
+          ["callcenter_migrator", process.env.CALLCENTER_MIGRATOR_PASSWORD],
+          ["callcenter_auth", process.env.CALLCENTER_AUTH_PASSWORD],
+          ["callcenter_app", process.env.CALLCENTER_APP_PASSWORD],
+          ["callcenter_worker", process.env.CALLCENTER_WORKER_PASSWORD],
+          ["callcenter_dispatcher", process.env.CALLCENTER_DISPATCHER_PASSWORD],
+          ["callcenter_readonly", process.env.CALLCENTER_READONLY_PASSWORD],
+          ["callcenter_finance_export", process.env.CALLCENTER_FINANCE_EXPORT_PASSWORD],
         ];
         const existingRoles = new Set(
-          (await migrator.db.execute<{ rolname: string }>(sql`select rolname from pg_roles where rolname like 'lobbystack_%'`)).rows.map((row) => row.rolname),
+          (await migrator.db.execute<{ rolname: string }>(sql`select rolname from pg_roles where rolname like 'callcenter_%'`)).rows.map((row) => row.rolname),
         );
         let updated = 0;
         for (const [role, password] of rolePasswords) {
@@ -121,7 +121,7 @@ async function main(): Promise<void> {
           select c.relname, c.relrowsecurity, c.relforcerowsecurity
           from pg_class c
           join pg_namespace n on n.oid = c.relnamespace
-          where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('__drizzle_migrations', '__lobbystack_migrations')
+          where n.nspname = 'public' and c.relkind = 'r' and c.relname not in ('__drizzle_migrations', '__callcenter_migrations')
           order by c.relname
         `);
         const failures = rows.rows.filter((row) => !row.relrowsecurity || !row.relforcerowsecurity);
@@ -135,7 +135,7 @@ async function main(): Promise<void> {
           left join pg_policies p on p.schemaname = n.nspname and p.tablename = c.relname
           where n.nspname = 'public'
             and c.relkind = 'r'
-            and c.relname not in ('__drizzle_migrations', '__lobbystack_migrations')
+            and c.relname not in ('__drizzle_migrations', '__callcenter_migrations')
             and c.relrowsecurity
           group by c.relname
           having count(p.policyname) = 0
@@ -147,144 +147,144 @@ async function main(): Promise<void> {
         const grantFailures = await migrator.db.execute<{ role_name: string; table_name: string; privilege_type: string }>(sql`
           select expected.role_name, expected.table_name, expected.privilege_type
           from (values
-            ('lobbystack_auth', 'users', 'SELECT'),
-            ('lobbystack_auth', 'accounts', 'SELECT'),
-            ('lobbystack_auth', 'sessions', 'SELECT'),
-            ('lobbystack_auth', 'verifications', 'SELECT'),
-            ('lobbystack_app', 'outbox_messages', 'INSERT'),
-            ('lobbystack_worker', 'outbox_messages', 'INSERT'),
-            ('lobbystack_dispatcher', 'outbox_messages', 'SELECT'),
-            ('lobbystack_dispatcher', 'outbox_messages', 'INSERT'),
-            ('lobbystack_dispatcher', 'outbox_messages', 'UPDATE'),
-            ('lobbystack_dispatcher', 'outbox_messages', 'DELETE'),
-            ('lobbystack_readonly', 'outbox_messages', 'SELECT'),
-            ('lobbystack_app', 'prospect_demos', 'SELECT'),
-            ('lobbystack_worker', 'prospect_demos', 'SELECT'),
-            ('lobbystack_readonly', 'prospect_demos', 'SELECT')
-            ,('lobbystack_app', 'deployment_branding', 'SELECT')
-            ,('lobbystack_worker', 'deployment_branding', 'SELECT')
-            ,('lobbystack_readonly', 'deployment_branding', 'SELECT')
-            ,('lobbystack_worker', 'platform_key_businesses', 'SELECT')
-            ,('lobbystack_worker', 'platform_key_businesses', 'INSERT')
-            ,('lobbystack_worker', 'platform_key_businesses', 'DELETE')
-            ,('lobbystack_app', 'platform_key_businesses', 'SELECT')
-            ,('lobbystack_app', 'partners', 'SELECT')
-            ,('lobbystack_app', 'partners', 'INSERT')
-            ,('lobbystack_app', 'partner_members', 'SELECT')
-            ,('lobbystack_app', 'partner_members', 'INSERT')
-            ,('lobbystack_app', 'partner_invitations', 'SELECT')
-            ,('lobbystack_app', 'partner_invitations', 'INSERT')
-            ,('lobbystack_app', 'partner_domains', 'SELECT')
-            ,('lobbystack_app', 'partner_domains', 'INSERT')
-            ,('lobbystack_app', 'partner_domains', 'DELETE')
-            ,('lobbystack_worker', 'partner_domains', 'SELECT')
-            ,('lobbystack_app', 'partner_signup_invitations', 'SELECT')
-            ,('lobbystack_app', 'partner_signup_invitations', 'INSERT')
-            ,('lobbystack_readonly', 'partners', 'SELECT')
-            ,('lobbystack_readonly', 'partner_members', 'SELECT')
-            ,('lobbystack_app', 'partner_platform_keys', 'SELECT')
-            ,('lobbystack_app', 'partner_platform_keys', 'INSERT')
-            ,('lobbystack_readonly', 'partner_platform_keys', 'SELECT')
-            ,('lobbystack_app', 'user_active_businesses', 'SELECT')
-            ,('lobbystack_app', 'user_active_businesses', 'INSERT')
-            ,('lobbystack_app', 'user_active_businesses', 'DELETE')
-            ,('lobbystack_readonly', 'user_active_businesses', 'SELECT')
-            ,('lobbystack_app', 'user_page_intros', 'SELECT')
-            ,('lobbystack_app', 'user_page_intros', 'INSERT')
-            ,('lobbystack_readonly', 'user_page_intros', 'SELECT')
-            ,('lobbystack_app', 'business_notifications', 'SELECT')
-            ,('lobbystack_app', 'business_notifications', 'INSERT')
-            ,('lobbystack_app', 'business_notifications', 'UPDATE')
-            ,('lobbystack_worker', 'business_notifications', 'SELECT')
-            ,('lobbystack_worker', 'business_notifications', 'INSERT')
-            ,('lobbystack_worker', 'business_notifications', 'UPDATE')
-            ,('lobbystack_readonly', 'business_notifications', 'SELECT')
-            ,('lobbystack_app', 'business_notification_reads', 'SELECT')
-            ,('lobbystack_app', 'business_notification_reads', 'INSERT')
-            ,('lobbystack_app', 'business_notification_reads', 'UPDATE')
-            ,('lobbystack_readonly', 'business_notification_reads', 'SELECT')
-            ,('lobbystack_app', 'partner_business_opens', 'SELECT')
-            ,('lobbystack_app', 'partner_business_opens', 'INSERT')
-            ,('lobbystack_readonly', 'partner_business_opens', 'SELECT')
-            ,('lobbystack_app', 'partner_stripe_accounts', 'SELECT')
-            ,('lobbystack_app', 'partner_stripe_accounts', 'INSERT')
-            ,('lobbystack_app', 'partner_packages', 'SELECT')
-            ,('lobbystack_app', 'partner_packages', 'INSERT')
-            ,('lobbystack_readonly', 'partner_stripe_accounts', 'SELECT')
-            ,('lobbystack_readonly', 'partner_packages', 'SELECT')
-            ,('lobbystack_worker', 'partner_packages', 'SELECT')
-            ,('lobbystack_app', 'partner_billing_accounts', 'SELECT')
-            ,('lobbystack_worker', 'partner_billing_accounts', 'SELECT')
-            ,('lobbystack_worker', 'partner_billing_accounts', 'INSERT')
-            ,('lobbystack_worker', 'partner_billing_accounts', 'UPDATE')
-            ,('lobbystack_readonly', 'partner_billing_accounts', 'SELECT')
-            ,('lobbystack_app', 'partner_checkout_requests', 'SELECT')
-            ,('lobbystack_app', 'partner_checkout_requests', 'INSERT')
-            ,('lobbystack_worker', 'partner_checkout_requests', 'SELECT')
-            ,('lobbystack_readonly', 'partner_checkout_requests', 'SELECT')
-            ,('lobbystack_worker', 'partner_number_charges', 'SELECT')
-            ,('lobbystack_worker', 'partner_number_charges', 'INSERT')
-            ,('lobbystack_readonly', 'partner_number_charges', 'SELECT')
-            ,('lobbystack_app', 'web_call_phone_checks', 'SELECT')
-            ,('lobbystack_app', 'web_call_phone_checks', 'INSERT')
-            ,('lobbystack_app', 'web_call_phone_checks', 'UPDATE')
-            ,('lobbystack_worker', 'web_call_phone_checks', 'SELECT')
-            ,('lobbystack_worker', 'web_call_phone_checks', 'INSERT')
-            ,('lobbystack_worker', 'web_call_phone_checks', 'UPDATE')
-            ,('lobbystack_readonly', 'web_call_phone_checks', 'SELECT')
-            ,('lobbystack_app', 'refused_call_forwards', 'SELECT')
-            ,('lobbystack_app', 'refused_call_forwards', 'INSERT')
-            ,('lobbystack_app', 'refused_call_forwards', 'UPDATE')
-            ,('lobbystack_app', 'refused_call_forwards', 'DELETE')
-            ,('lobbystack_worker', 'refused_call_forwards', 'SELECT')
-            ,('lobbystack_worker', 'refused_call_forwards', 'INSERT')
-            ,('lobbystack_worker', 'refused_call_forwards', 'UPDATE')
-            ,('lobbystack_worker', 'refused_call_forwards', 'DELETE')
-            ,('lobbystack_readonly', 'refused_call_forwards', 'SELECT')
-            ,('lobbystack_worker', 'website_refresh_budgets', 'SELECT')
-            ,('lobbystack_worker', 'website_refresh_budgets', 'INSERT')
-            ,('lobbystack_worker', 'website_refresh_budgets', 'UPDATE')
-            ,('lobbystack_readonly', 'website_refresh_budgets', 'SELECT')
-            ,('lobbystack_app', 'business_number_charges', 'SELECT')
-            ,('lobbystack_worker', 'business_number_charges', 'SELECT')
-            ,('lobbystack_readonly', 'business_number_charges', 'SELECT')
-            ,('lobbystack_app', 'partner_lifecycles', 'SELECT')
-            ,('lobbystack_worker', 'partner_lifecycles', 'SELECT')
-            ,('lobbystack_worker', 'partner_lifecycles', 'INSERT')
-            ,('lobbystack_readonly', 'partner_lifecycles', 'SELECT')
-            ,('lobbystack_app', 'partner_lifecycle_events', 'SELECT')
-            ,('lobbystack_worker', 'partner_lifecycle_events', 'SELECT')
-            ,('lobbystack_worker', 'partner_lifecycle_events', 'INSERT')
-            ,('lobbystack_readonly', 'partner_lifecycle_events', 'SELECT')
-            ,('lobbystack_worker', 'partner_stripe_accounts', 'SELECT')
-            ,('lobbystack_worker', 'partner_tier_billing', 'SELECT')
-            ,('lobbystack_worker', 'partner_tier_billing', 'INSERT')
-            ,('lobbystack_worker', 'partner_tier_billing', 'UPDATE')
-            ,('lobbystack_readonly', 'partner_tier_billing', 'SELECT')
-            ,('lobbystack_readonly', 'partner_usage_months', 'SELECT')
-            ,('lobbystack_worker', 'provider_events', 'SELECT')
-            ,('lobbystack_worker', 'provider_events', 'UPDATE')
-            ,('lobbystack_app', 'business_templates', 'SELECT')
-            ,('lobbystack_app', 'business_templates', 'INSERT')
-            ,('lobbystack_app', 'business_templates', 'DELETE')
-            ,('lobbystack_app', 'business_template_files', 'SELECT')
-            ,('lobbystack_app', 'business_template_files', 'INSERT')
-            ,('lobbystack_app', 'business_template_files', 'DELETE')
-            ,('lobbystack_readonly', 'business_templates', 'SELECT')
-            ,('lobbystack_readonly', 'business_template_files', 'SELECT')
-            ,('lobbystack_finance_export', 'businesses', 'SELECT')
-            ,('lobbystack_finance_export', 'billing_accounts', 'SELECT')
-            ,('lobbystack_finance_export', 'calls', 'SELECT')
-            ,('lobbystack_finance_export', 'appointments', 'SELECT')
-            ,('lobbystack_finance_export', 'unit_economics_events', 'SELECT')
-            ,('lobbystack_finance_export', 'billing_transactions', 'SELECT')
-            ,('lobbystack_app', 'agents', 'SELECT')
-            ,('lobbystack_app', 'agents', 'INSERT')
-            ,('lobbystack_app', 'agents', 'UPDATE')
-            ,('lobbystack_worker', 'agents', 'SELECT')
-            ,('lobbystack_worker', 'agents', 'INSERT')
-            ,('lobbystack_worker', 'agents', 'UPDATE')
-            ,('lobbystack_readonly', 'agents', 'SELECT')
+            ('callcenter_auth', 'users', 'SELECT'),
+            ('callcenter_auth', 'accounts', 'SELECT'),
+            ('callcenter_auth', 'sessions', 'SELECT'),
+            ('callcenter_auth', 'verifications', 'SELECT'),
+            ('callcenter_app', 'outbox_messages', 'INSERT'),
+            ('callcenter_worker', 'outbox_messages', 'INSERT'),
+            ('callcenter_dispatcher', 'outbox_messages', 'SELECT'),
+            ('callcenter_dispatcher', 'outbox_messages', 'INSERT'),
+            ('callcenter_dispatcher', 'outbox_messages', 'UPDATE'),
+            ('callcenter_dispatcher', 'outbox_messages', 'DELETE'),
+            ('callcenter_readonly', 'outbox_messages', 'SELECT'),
+            ('callcenter_app', 'prospect_demos', 'SELECT'),
+            ('callcenter_worker', 'prospect_demos', 'SELECT'),
+            ('callcenter_readonly', 'prospect_demos', 'SELECT')
+            ,('callcenter_app', 'deployment_branding', 'SELECT')
+            ,('callcenter_worker', 'deployment_branding', 'SELECT')
+            ,('callcenter_readonly', 'deployment_branding', 'SELECT')
+            ,('callcenter_worker', 'platform_key_businesses', 'SELECT')
+            ,('callcenter_worker', 'platform_key_businesses', 'INSERT')
+            ,('callcenter_worker', 'platform_key_businesses', 'DELETE')
+            ,('callcenter_app', 'platform_key_businesses', 'SELECT')
+            ,('callcenter_app', 'partners', 'SELECT')
+            ,('callcenter_app', 'partners', 'INSERT')
+            ,('callcenter_app', 'partner_members', 'SELECT')
+            ,('callcenter_app', 'partner_members', 'INSERT')
+            ,('callcenter_app', 'partner_invitations', 'SELECT')
+            ,('callcenter_app', 'partner_invitations', 'INSERT')
+            ,('callcenter_app', 'partner_domains', 'SELECT')
+            ,('callcenter_app', 'partner_domains', 'INSERT')
+            ,('callcenter_app', 'partner_domains', 'DELETE')
+            ,('callcenter_worker', 'partner_domains', 'SELECT')
+            ,('callcenter_app', 'partner_signup_invitations', 'SELECT')
+            ,('callcenter_app', 'partner_signup_invitations', 'INSERT')
+            ,('callcenter_readonly', 'partners', 'SELECT')
+            ,('callcenter_readonly', 'partner_members', 'SELECT')
+            ,('callcenter_app', 'partner_platform_keys', 'SELECT')
+            ,('callcenter_app', 'partner_platform_keys', 'INSERT')
+            ,('callcenter_readonly', 'partner_platform_keys', 'SELECT')
+            ,('callcenter_app', 'user_active_businesses', 'SELECT')
+            ,('callcenter_app', 'user_active_businesses', 'INSERT')
+            ,('callcenter_app', 'user_active_businesses', 'DELETE')
+            ,('callcenter_readonly', 'user_active_businesses', 'SELECT')
+            ,('callcenter_app', 'user_page_intros', 'SELECT')
+            ,('callcenter_app', 'user_page_intros', 'INSERT')
+            ,('callcenter_readonly', 'user_page_intros', 'SELECT')
+            ,('callcenter_app', 'business_notifications', 'SELECT')
+            ,('callcenter_app', 'business_notifications', 'INSERT')
+            ,('callcenter_app', 'business_notifications', 'UPDATE')
+            ,('callcenter_worker', 'business_notifications', 'SELECT')
+            ,('callcenter_worker', 'business_notifications', 'INSERT')
+            ,('callcenter_worker', 'business_notifications', 'UPDATE')
+            ,('callcenter_readonly', 'business_notifications', 'SELECT')
+            ,('callcenter_app', 'business_notification_reads', 'SELECT')
+            ,('callcenter_app', 'business_notification_reads', 'INSERT')
+            ,('callcenter_app', 'business_notification_reads', 'UPDATE')
+            ,('callcenter_readonly', 'business_notification_reads', 'SELECT')
+            ,('callcenter_app', 'partner_business_opens', 'SELECT')
+            ,('callcenter_app', 'partner_business_opens', 'INSERT')
+            ,('callcenter_readonly', 'partner_business_opens', 'SELECT')
+            ,('callcenter_app', 'partner_stripe_accounts', 'SELECT')
+            ,('callcenter_app', 'partner_stripe_accounts', 'INSERT')
+            ,('callcenter_app', 'partner_packages', 'SELECT')
+            ,('callcenter_app', 'partner_packages', 'INSERT')
+            ,('callcenter_readonly', 'partner_stripe_accounts', 'SELECT')
+            ,('callcenter_readonly', 'partner_packages', 'SELECT')
+            ,('callcenter_worker', 'partner_packages', 'SELECT')
+            ,('callcenter_app', 'partner_billing_accounts', 'SELECT')
+            ,('callcenter_worker', 'partner_billing_accounts', 'SELECT')
+            ,('callcenter_worker', 'partner_billing_accounts', 'INSERT')
+            ,('callcenter_worker', 'partner_billing_accounts', 'UPDATE')
+            ,('callcenter_readonly', 'partner_billing_accounts', 'SELECT')
+            ,('callcenter_app', 'partner_checkout_requests', 'SELECT')
+            ,('callcenter_app', 'partner_checkout_requests', 'INSERT')
+            ,('callcenter_worker', 'partner_checkout_requests', 'SELECT')
+            ,('callcenter_readonly', 'partner_checkout_requests', 'SELECT')
+            ,('callcenter_worker', 'partner_number_charges', 'SELECT')
+            ,('callcenter_worker', 'partner_number_charges', 'INSERT')
+            ,('callcenter_readonly', 'partner_number_charges', 'SELECT')
+            ,('callcenter_app', 'web_call_phone_checks', 'SELECT')
+            ,('callcenter_app', 'web_call_phone_checks', 'INSERT')
+            ,('callcenter_app', 'web_call_phone_checks', 'UPDATE')
+            ,('callcenter_worker', 'web_call_phone_checks', 'SELECT')
+            ,('callcenter_worker', 'web_call_phone_checks', 'INSERT')
+            ,('callcenter_worker', 'web_call_phone_checks', 'UPDATE')
+            ,('callcenter_readonly', 'web_call_phone_checks', 'SELECT')
+            ,('callcenter_app', 'refused_call_forwards', 'SELECT')
+            ,('callcenter_app', 'refused_call_forwards', 'INSERT')
+            ,('callcenter_app', 'refused_call_forwards', 'UPDATE')
+            ,('callcenter_app', 'refused_call_forwards', 'DELETE')
+            ,('callcenter_worker', 'refused_call_forwards', 'SELECT')
+            ,('callcenter_worker', 'refused_call_forwards', 'INSERT')
+            ,('callcenter_worker', 'refused_call_forwards', 'UPDATE')
+            ,('callcenter_worker', 'refused_call_forwards', 'DELETE')
+            ,('callcenter_readonly', 'refused_call_forwards', 'SELECT')
+            ,('callcenter_worker', 'website_refresh_budgets', 'SELECT')
+            ,('callcenter_worker', 'website_refresh_budgets', 'INSERT')
+            ,('callcenter_worker', 'website_refresh_budgets', 'UPDATE')
+            ,('callcenter_readonly', 'website_refresh_budgets', 'SELECT')
+            ,('callcenter_app', 'business_number_charges', 'SELECT')
+            ,('callcenter_worker', 'business_number_charges', 'SELECT')
+            ,('callcenter_readonly', 'business_number_charges', 'SELECT')
+            ,('callcenter_app', 'partner_lifecycles', 'SELECT')
+            ,('callcenter_worker', 'partner_lifecycles', 'SELECT')
+            ,('callcenter_worker', 'partner_lifecycles', 'INSERT')
+            ,('callcenter_readonly', 'partner_lifecycles', 'SELECT')
+            ,('callcenter_app', 'partner_lifecycle_events', 'SELECT')
+            ,('callcenter_worker', 'partner_lifecycle_events', 'SELECT')
+            ,('callcenter_worker', 'partner_lifecycle_events', 'INSERT')
+            ,('callcenter_readonly', 'partner_lifecycle_events', 'SELECT')
+            ,('callcenter_worker', 'partner_stripe_accounts', 'SELECT')
+            ,('callcenter_worker', 'partner_tier_billing', 'SELECT')
+            ,('callcenter_worker', 'partner_tier_billing', 'INSERT')
+            ,('callcenter_worker', 'partner_tier_billing', 'UPDATE')
+            ,('callcenter_readonly', 'partner_tier_billing', 'SELECT')
+            ,('callcenter_readonly', 'partner_usage_months', 'SELECT')
+            ,('callcenter_worker', 'provider_events', 'SELECT')
+            ,('callcenter_worker', 'provider_events', 'UPDATE')
+            ,('callcenter_app', 'business_templates', 'SELECT')
+            ,('callcenter_app', 'business_templates', 'INSERT')
+            ,('callcenter_app', 'business_templates', 'DELETE')
+            ,('callcenter_app', 'business_template_files', 'SELECT')
+            ,('callcenter_app', 'business_template_files', 'INSERT')
+            ,('callcenter_app', 'business_template_files', 'DELETE')
+            ,('callcenter_readonly', 'business_templates', 'SELECT')
+            ,('callcenter_readonly', 'business_template_files', 'SELECT')
+            ,('callcenter_finance_export', 'businesses', 'SELECT')
+            ,('callcenter_finance_export', 'billing_accounts', 'SELECT')
+            ,('callcenter_finance_export', 'calls', 'SELECT')
+            ,('callcenter_finance_export', 'appointments', 'SELECT')
+            ,('callcenter_finance_export', 'unit_economics_events', 'SELECT')
+            ,('callcenter_finance_export', 'billing_transactions', 'SELECT')
+            ,('callcenter_app', 'agents', 'SELECT')
+            ,('callcenter_app', 'agents', 'INSERT')
+            ,('callcenter_app', 'agents', 'UPDATE')
+            ,('callcenter_worker', 'agents', 'SELECT')
+            ,('callcenter_worker', 'agents', 'INSERT')
+            ,('callcenter_worker', 'agents', 'UPDATE')
+            ,('callcenter_readonly', 'agents', 'SELECT')
           ) as expected(role_name, table_name, privilege_type)
           where not has_table_privilege(expected.role_name, 'public.' || expected.table_name, expected.privilege_type)
         `);
@@ -332,15 +332,15 @@ async function main(): Promise<void> {
         // The read-only role sees a channel's agent, but never an Instagram token.
         const agentFunctionGrantFailures = await migrator.db.execute<{ role_name: string; object_name: string }>(sql`
           select role.name as role_name, fn.name as object_name
-          from (values ('lobbystack_app'), ('lobbystack_worker'), ('lobbystack_dispatcher'), ('lobbystack_auth'), ('lobbystack_readonly')) as role(name)
+          from (values ('callcenter_app'), ('callcenter_worker'), ('callcenter_dispatcher'), ('callcenter_auth'), ('callcenter_readonly')) as role(name)
           cross join (values ('app.default_agent_id(uuid)'), ('app.assign_default_agent()'), ('app.assign_agent_before_business_delete()'), ('app.guard_agent_archive()'), ('app.guard_channel_agent()'), ('app.sync_agent_summary()'), ('app.lock_business_before_agent_summary()'), ('app.sync_business_summary()')) as fn(name)
           where has_function_privilege(role.name, fn.name, 'EXECUTE')
           union all
-          select 'lobbystack_readonly', 'public.instagram_accounts.agent_id'
-          where not has_column_privilege('lobbystack_readonly', 'public.instagram_accounts', 'agent_id', 'SELECT')
+          select 'callcenter_readonly', 'public.instagram_accounts.agent_id'
+          where not has_column_privilege('callcenter_readonly', 'public.instagram_accounts', 'agent_id', 'SELECT')
           union all
-          select 'lobbystack_readonly', 'public.instagram_accounts.encrypted_access_token'
-          where has_column_privilege('lobbystack_readonly', 'public.instagram_accounts', 'encrypted_access_token', 'SELECT')
+          select 'callcenter_readonly', 'public.instagram_accounts.encrypted_access_token'
+          where has_column_privilege('callcenter_readonly', 'public.instagram_accounts', 'encrypted_access_token', 'SELECT')
         `);
         if (agentFunctionGrantFailures.rows.length > 0) {
           throw new Error(`Agent function grant verification failed for: ${agentFunctionGrantFailures.rows.map((row) => `${row.role_name}:${row.object_name}`).join(", ")}`);
@@ -348,7 +348,7 @@ async function main(): Promise<void> {
         const affiliateUserGrantFailures = await migrator.db.execute<{ column_name: string }>(sql`
           select expected.column_name
           from (values ('id'), ('email'), ('name')) as expected(column_name)
-          where not has_column_privilege('lobbystack_worker', 'public.users', expected.column_name, 'SELECT')
+          where not has_column_privilege('callcenter_worker', 'public.users', expected.column_name, 'SELECT')
         `);
         if (affiliateUserGrantFailures.rows.length > 0) {
           throw new Error(`Affiliate worker user grant verification failed for: ${affiliateUserGrantFailures.rows.map((row) => row.column_name).join(", ")}`);
@@ -482,7 +482,7 @@ async function main(): Promise<void> {
             ('partner_lifecycles', 'since', false),
             ('partner_lifecycles', 'tier_ended_at', false)
           ) as expected(table_name, column_name, granted)
-          where has_column_privilege('lobbystack_app', 'public.' || expected.table_name, expected.column_name, 'UPDATE') <> expected.granted
+          where has_column_privilege('callcenter_app', 'public.' || expected.table_name, expected.column_name, 'UPDATE') <> expected.granted
         `);
         if (partnerUpdateGrantFailures.rows.length > 0) {
           throw new Error(`Partner update grant verification failed for: ${partnerUpdateGrantFailures.rows.map((row) => `${row.table_name}.${row.column_name}:${row.granted ? "missing" : "unexpected"}`).join(", ")}`);
@@ -503,7 +503,7 @@ async function main(): Promise<void> {
             ('billing_interval', false),
             ('return_origin', false)
           ) as expected(column_name, granted)
-          where has_column_privilege('lobbystack_worker', 'public.partner_checkout_requests', expected.column_name, 'UPDATE') <> expected.granted
+          where has_column_privilege('callcenter_worker', 'public.partner_checkout_requests', expected.column_name, 'UPDATE') <> expected.granted
         `);
         if (partnerCheckoutWorkerGrantFailures.rows.length > 0) {
           throw new Error(`Partner checkout worker grant verification failed for: ${partnerCheckoutWorkerGrantFailures.rows.map((row) => `${row.column_name}:${row.granted ? "missing" : "unexpected"}`).join(", ")}`);
@@ -527,7 +527,7 @@ async function main(): Promise<void> {
             ('provider', false),
             ('verification_token', false)
           ) as expected(column_name, granted)
-          where has_column_privilege('lobbystack_worker', 'public.partner_domains', expected.column_name, 'UPDATE') <> expected.granted
+          where has_column_privilege('callcenter_worker', 'public.partner_domains', expected.column_name, 'UPDATE') <> expected.granted
         `);
         if (partnerDomainWorkerGrantFailures.rows.length > 0) {
           throw new Error(`Partner domain worker grant verification failed for: ${partnerDomainWorkerGrantFailures.rows.map((row) => `${row.column_name}:${row.granted ? "missing" : "unexpected"}`).join(", ")}`);
@@ -538,16 +538,16 @@ async function main(): Promise<void> {
         const partnerNumberChargeGrantFailures = await migrator.db.execute<{ role_name: string; column_name: string; granted: boolean }>(sql`
           select expected.role_name, expected.column_name, expected.granted
           from (values
-            ('lobbystack_worker', 'months_settled', true),
-            ('lobbystack_worker', 'months_charged', true),
-            ('lobbystack_worker', 'updated_at', true),
-            ('lobbystack_worker', 'partner_id', false),
-            ('lobbystack_worker', 'business_id', false),
-            ('lobbystack_worker', 'phone_number_id', false),
-            ('lobbystack_worker', 'monthly_cost_cents', false),
-            ('lobbystack_worker', 'started_at', false),
-            ('lobbystack_app', 'months_settled', false),
-            ('lobbystack_app', 'monthly_cost_cents', false)
+            ('callcenter_worker', 'months_settled', true),
+            ('callcenter_worker', 'months_charged', true),
+            ('callcenter_worker', 'updated_at', true),
+            ('callcenter_worker', 'partner_id', false),
+            ('callcenter_worker', 'business_id', false),
+            ('callcenter_worker', 'phone_number_id', false),
+            ('callcenter_worker', 'monthly_cost_cents', false),
+            ('callcenter_worker', 'started_at', false),
+            ('callcenter_app', 'months_settled', false),
+            ('callcenter_app', 'monthly_cost_cents', false)
           ) as expected(role_name, column_name, granted)
           where has_column_privilege(expected.role_name, 'public.partner_number_charges', expected.column_name, 'UPDATE') <> expected.granted
         `);
@@ -560,25 +560,25 @@ async function main(): Promise<void> {
         const businessNumberChargeGrantFailures = await migrator.db.execute<{ role_name: string; column_name: string; granted: boolean }>(sql`
           select expected.role_name, expected.column_name, expected.granted
           from (values
-            ('lobbystack_worker', 'months_settled', true),
-            ('lobbystack_worker', 'months_charged', true),
-            ('lobbystack_worker', 'updated_at', true),
-            ('lobbystack_worker', 'business_id', false),
-            ('lobbystack_worker', 'phone_number_id', false),
-            ('lobbystack_worker', 'monthly_price_cents', false),
-            ('lobbystack_worker', 'started_at', false),
-            ('lobbystack_app', 'months_settled', false),
-            ('lobbystack_app', 'monthly_price_cents', false)
+            ('callcenter_worker', 'months_settled', true),
+            ('callcenter_worker', 'months_charged', true),
+            ('callcenter_worker', 'updated_at', true),
+            ('callcenter_worker', 'business_id', false),
+            ('callcenter_worker', 'phone_number_id', false),
+            ('callcenter_worker', 'monthly_price_cents', false),
+            ('callcenter_worker', 'started_at', false),
+            ('callcenter_app', 'months_settled', false),
+            ('callcenter_app', 'monthly_price_cents', false)
           ) as expected(role_name, column_name, granted)
           where has_column_privilege(expected.role_name, 'public.business_number_charges', expected.column_name, 'UPDATE') <> expected.granted
         `);
         const businessNumberChargeTableFailures = await migrator.db.execute<{ role_name: string; privilege_type: string }>(sql`
           select expected.role_name, expected.privilege_type
           from (values
-            ('lobbystack_app', 'INSERT'),
-            ('lobbystack_app', 'DELETE'),
-            ('lobbystack_worker', 'INSERT'),
-            ('lobbystack_worker', 'DELETE')
+            ('callcenter_app', 'INSERT'),
+            ('callcenter_app', 'DELETE'),
+            ('callcenter_worker', 'INSERT'),
+            ('callcenter_worker', 'DELETE')
           ) as expected(role_name, privilege_type)
           where has_table_privilege(expected.role_name, 'public.business_number_charges', expected.privilege_type)
         `);
@@ -597,7 +597,7 @@ async function main(): Promise<void> {
             ('partner_id', false),
             ('created_at', false)
           ) as expected(column_name, granted)
-          where has_column_privilege('lobbystack_worker', 'public.partner_lifecycles', expected.column_name, 'UPDATE') <> expected.granted
+          where has_column_privilege('callcenter_worker', 'public.partner_lifecycles', expected.column_name, 'UPDATE') <> expected.granted
         `);
         if (partnerLifecycleWorkerGrantFailures.rows.length > 0) {
           throw new Error(`Partner lifecycle worker grant verification failed for: ${partnerLifecycleWorkerGrantFailures.rows.map((row) => `${row.column_name}:${row.granted ? "missing" : "unexpected"}`).join(", ")}`);
@@ -606,11 +606,11 @@ async function main(): Promise<void> {
         const partnerLifecycleEventGrantFailures = await migrator.db.execute<{ role_name: string; privilege_type: string }>(sql`
           select expected.role_name, expected.privilege_type
           from (values
-            ('lobbystack_app', 'INSERT'),
-            ('lobbystack_app', 'UPDATE'),
-            ('lobbystack_app', 'DELETE'),
-            ('lobbystack_worker', 'UPDATE'),
-            ('lobbystack_worker', 'DELETE')
+            ('callcenter_app', 'INSERT'),
+            ('callcenter_app', 'UPDATE'),
+            ('callcenter_app', 'DELETE'),
+            ('callcenter_worker', 'UPDATE'),
+            ('callcenter_worker', 'DELETE')
           ) as expected(role_name, privilege_type)
           where has_table_privilege(expected.role_name, 'public.partner_lifecycle_events', expected.privilege_type)
         `);
@@ -624,38 +624,38 @@ async function main(): Promise<void> {
         const partnerPoolGrantFailures = await migrator.db.execute<{ role_name: string; object_name: string; granted: boolean }>(sql`
           select expected.role_name, expected.object_name, expected.granted
           from (values
-            ('lobbystack_worker', 'app.lock_partner_pool(uuid, text)', true),
-            ('lobbystack_worker', 'app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision)', true),
-            ('lobbystack_worker', 'app.partner_pool_month(uuid, text)', true),
-            ('lobbystack_app', 'app.partner_pool_month(uuid, text)', true),
-            ('lobbystack_app', 'app.set_partner_pool_overage(uuid, boolean, integer)', true),
-            ('lobbystack_app', 'app.lock_partner_pool(uuid, text)', false),
-            ('lobbystack_app', 'app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision)', false),
-            ('lobbystack_worker', 'app.set_partner_pool_overage(uuid, boolean, integer)', false),
+            ('callcenter_worker', 'app.lock_partner_pool(uuid, text)', true),
+            ('callcenter_worker', 'app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision)', true),
+            ('callcenter_worker', 'app.partner_pool_month(uuid, text)', true),
+            ('callcenter_app', 'app.partner_pool_month(uuid, text)', true),
+            ('callcenter_app', 'app.set_partner_pool_overage(uuid, boolean, integer)', true),
+            ('callcenter_app', 'app.lock_partner_pool(uuid, text)', false),
+            ('callcenter_app', 'app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision)', false),
+            ('callcenter_worker', 'app.set_partner_pool_overage(uuid, boolean, integer)', false),
             -- The host sets a partner's pool from its own tooling, as the system actor on the app role; the worker never does.
-            ('lobbystack_app', 'app.set_partner_host_pool(uuid, integer, integer)', true),
-            ('lobbystack_worker', 'app.set_partner_host_pool(uuid, integer, integer)', false),
-            ('lobbystack_app', 'app.can_use_partner_pool(uuid, text)', false),
-            ('lobbystack_worker', 'app.can_use_partner_pool(uuid, text)', false),
-            ('lobbystack_worker', 'app.claim_partner_pool_alerts(uuid, text, text[])', true),
-            ('lobbystack_worker', 'app.partner_pool_alert_recipients(uuid, text)', true),
-            ('lobbystack_worker', 'app.count_partner_open_calls(uuid, text, timestamptz, uuid)', true),
-            ('lobbystack_app', 'app.claim_partner_pool_alerts(uuid, text, text[])', false),
-            ('lobbystack_app', 'app.partner_pool_alert_recipients(uuid, text)', false),
-            ('lobbystack_app', 'app.count_partner_open_calls(uuid, text, timestamptz, uuid)', false),
+            ('callcenter_app', 'app.set_partner_host_pool(uuid, integer, integer)', true),
+            ('callcenter_worker', 'app.set_partner_host_pool(uuid, integer, integer)', false),
+            ('callcenter_app', 'app.can_use_partner_pool(uuid, text)', false),
+            ('callcenter_worker', 'app.can_use_partner_pool(uuid, text)', false),
+            ('callcenter_worker', 'app.claim_partner_pool_alerts(uuid, text, text[])', true),
+            ('callcenter_worker', 'app.partner_pool_alert_recipients(uuid, text)', true),
+            ('callcenter_worker', 'app.count_partner_open_calls(uuid, text, timestamptz, uuid)', true),
+            ('callcenter_app', 'app.claim_partner_pool_alerts(uuid, text, text[])', false),
+            ('callcenter_app', 'app.partner_pool_alert_recipients(uuid, text)', false),
+            ('callcenter_app', 'app.count_partner_open_calls(uuid, text, timestamptz, uuid)', false),
             -- A business's allowance alerts: only the worker, metering usage inside the business, reads who gets them.
-            ('lobbystack_worker', 'app.business_allowance_alert_recipients(uuid)', true),
-            ('lobbystack_app', 'app.business_allowance_alert_recipients(uuid)', false),
+            ('callcenter_worker', 'app.business_allowance_alert_recipients(uuid)', true),
+            ('callcenter_app', 'app.business_allowance_alert_recipients(uuid)', false),
             -- A partner's trial number: only the worker finds the business that holds it, to convert it when the partner pays.
-            ('lobbystack_worker', 'app.partner_number_trial_business(uuid)', true),
-            ('lobbystack_app', 'app.partner_number_trial_business(uuid)', false),
-            ('lobbystack_app', 'app.partner_number_trial_used(uuid)', false),
-            ('lobbystack_worker', 'app.partner_number_trial_used(uuid)', false)
+            ('callcenter_worker', 'app.partner_number_trial_business(uuid)', true),
+            ('callcenter_app', 'app.partner_number_trial_business(uuid)', false),
+            ('callcenter_app', 'app.partner_number_trial_used(uuid)', false),
+            ('callcenter_worker', 'app.partner_number_trial_used(uuid)', false)
           ) as expected(role_name, object_name, granted)
           where has_function_privilege(expected.role_name, expected.object_name, 'EXECUTE') <> expected.granted
           union all
           select expected.role_name, 'public.partner_usage_months:' || expected.privilege_type, false
-          from (values ('lobbystack_app', 'SELECT'), ('lobbystack_app', 'INSERT'), ('lobbystack_app', 'UPDATE'), ('lobbystack_worker', 'SELECT'), ('lobbystack_worker', 'INSERT'), ('lobbystack_worker', 'UPDATE')) as expected(role_name, privilege_type)
+          from (values ('callcenter_app', 'SELECT'), ('callcenter_app', 'INSERT'), ('callcenter_app', 'UPDATE'), ('callcenter_worker', 'SELECT'), ('callcenter_worker', 'INSERT'), ('callcenter_worker', 'UPDATE')) as expected(role_name, privilege_type)
           where has_table_privilege(expected.role_name, 'public.partner_usage_months', expected.privilege_type)
         `);
         if (partnerPoolGrantFailures.rows.length > 0) {
@@ -664,18 +664,18 @@ async function main(): Promise<void> {
         const demoResolverGrantFailures = await migrator.db.execute<{ role_name: string; function_name: string }>(sql`
           select role_name, function_name
           from (values
-            ('lobbystack_app', 'app.resolve_business_by_demo_token(text)'),
-            ('lobbystack_worker', 'app.resolve_business_by_demo_token(text)'),
-            ('lobbystack_app', 'app.resolve_prospect_demo_by_token(text)'),
-            ('lobbystack_worker', 'app.resolve_prospect_demo_by_token(text)'),
-            ('lobbystack_app', 'app.resolve_operator_prospect_demo(uuid)'),
-            ('lobbystack_app', 'app.list_operator_prospect_demos()'),
-            ('lobbystack_worker', 'app.expire_prospect_demos()'),
-            ('lobbystack_app', 'app.detach_prospect_demo_operator(uuid)'),
-            ('lobbystack_worker', 'app.resolve_onboarding_followup_recipient(uuid)'),
-            ('lobbystack_worker', 'app.resolve_onboarding_welcome_recipient(uuid)'),
-            ('lobbystack_worker', 'app.resolve_operator_alert_recipients(uuid)'),
-            ('lobbystack_worker', 'app.list_businesses_by_contact_phone(text)')
+            ('callcenter_app', 'app.resolve_business_by_demo_token(text)'),
+            ('callcenter_worker', 'app.resolve_business_by_demo_token(text)'),
+            ('callcenter_app', 'app.resolve_prospect_demo_by_token(text)'),
+            ('callcenter_worker', 'app.resolve_prospect_demo_by_token(text)'),
+            ('callcenter_app', 'app.resolve_operator_prospect_demo(uuid)'),
+            ('callcenter_app', 'app.list_operator_prospect_demos()'),
+            ('callcenter_worker', 'app.expire_prospect_demos()'),
+            ('callcenter_app', 'app.detach_prospect_demo_operator(uuid)'),
+            ('callcenter_worker', 'app.resolve_onboarding_followup_recipient(uuid)'),
+            ('callcenter_worker', 'app.resolve_onboarding_welcome_recipient(uuid)'),
+            ('callcenter_worker', 'app.resolve_operator_alert_recipients(uuid)'),
+            ('callcenter_worker', 'app.list_businesses_by_contact_phone(text)')
           ) as expected(role_name, function_name)
           where not has_function_privilege(expected.role_name, expected.function_name, 'EXECUTE')
         `);
@@ -685,69 +685,69 @@ async function main(): Promise<void> {
         const widgetResolverGrantFailures = await migrator.db.execute<{ role_name: string; function_name: string }>(sql`
           select role_name, function_name
           from (values
-            ('lobbystack_app', 'app.resolve_business_by_widget_key(text)'),
-            ('lobbystack_worker', 'app.resolve_business_by_widget_key(text)'),
-            ('lobbystack_app', 'app.resolve_api_key(text)'),
-            ('lobbystack_worker', 'app.resolve_api_key(text)'),
-            ('lobbystack_worker', 'app.resolve_platform_key_owner(text)'),
-            ('lobbystack_worker', 'app.list_platform_key_businesses(text, timestamptz, uuid, integer)'),
-            ('lobbystack_worker', 'app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean)'),
-            ('lobbystack_worker', 'app.resolve_api_verified_phone(uuid, uuid)'),
-            ('lobbystack_worker', 'app.resolve_oauth_access_token(text)'),
-            ('lobbystack_worker', 'app.touch_oauth_grant(text)'),
-            ('lobbystack_app', 'app.list_oauth_grantors(uuid)'),
-            ('lobbystack_app', 'app.list_business_members(uuid)'),
-            ('lobbystack_app', 'app.count_owned_direct_businesses(uuid)'),
-            ('lobbystack_app', 'app.list_user_businesses(uuid)'),
-            ('lobbystack_app', 'app.list_partner_businesses(uuid)'),
-            ('lobbystack_app', 'app.list_partner_business_usage(uuid, text)'),
-            ('lobbystack_app', 'app.is_partner_member_email(uuid, text)'),
-            ('lobbystack_app', 'app.business_number_claim_in_progress(uuid)'),
-            ('lobbystack_worker', 'app.business_number_claim_in_progress(uuid)'),
-            ('lobbystack_worker', 'app.business_exists(uuid)'),
-            ('lobbystack_app', 'app.list_partner_business_billing(uuid)'),
-            ('lobbystack_app', 'app.partner_role(uuid)'),
-            ('lobbystack_worker', 'app.partner_role(uuid)'),
-            ('lobbystack_readonly', 'app.partner_role(uuid)'),
-            ('lobbystack_app', 'app.list_partner_members(uuid)'),
-            ('lobbystack_app', 'app.partner_brand(uuid)'),
-            ('lobbystack_worker', 'app.partner_brand(uuid)'),
-            ('lobbystack_app', 'app.partner_brand_image(uuid, text)'),
-            ('lobbystack_app', 'app.partner_for_host(text)'),
-            ('lobbystack_app', 'app.business_partner(uuid)'),
-            ('lobbystack_app', 'app.partner_access_role(uuid)'),
-            ('lobbystack_worker', 'app.partner_access_role(uuid)'),
-            ('lobbystack_dispatcher', 'app.partner_access_role(uuid)'),
-            ('lobbystack_app', 'app.has_partner_access(uuid)'),
-            ('lobbystack_worker', 'app.has_partner_access(uuid)'),
-            ('lobbystack_app', 'app.has_team_membership(uuid)'),
-            ('lobbystack_worker', 'app.business_partner(uuid)'),
-            ('lobbystack_app', 'app.partner_number_standing(uuid)'),
-            ('lobbystack_worker', 'app.partner_number_standing(uuid)'),
-            ('lobbystack_worker', 'app.due_partner_number_charges(timestamptz, integer, uuid[])'),
-            ('lobbystack_worker', 'app.due_business_number_charges(timestamptz, integer, uuid[])'),
-            ('lobbystack_app', 'app.reserve_extra_number_claim(uuid, uuid, uuid, text, jsonb, text, text, integer)'),
-            ('lobbystack_app', 'app.reserve_replacement_number_claim(uuid, uuid, text, jsonb, text, text, uuid)'),
-            ('lobbystack_app', 'app.partner_business_answers(uuid)'),
-            ('lobbystack_worker', 'app.partner_business_answers(uuid)'),
-            ('lobbystack_worker', 'app.audit_partner_lifecycle_step(uuid, varchar, varchar, timestamptz, varchar)'),
-            ('lobbystack_worker', 'app.partner_businesses_due_for_deletion(integer, uuid[])'),
-            ('lobbystack_app', 'app.can_save_initial_branding()'),
-            ('lobbystack_app', 'app.save_initial_branding(text, bytea, text)'),
-            ('lobbystack_app', 'app.finish_business_handover(uuid, uuid)'),
-            ('lobbystack_worker', 'app.disable_removed_platform_key_webhooks(uuid[])'),
-            ('lobbystack_worker', 'app.resolve_partner_platform_key(text)'),
-            ('lobbystack_worker', 'app.touch_partner_platform_key(uuid)'),
-            ('lobbystack_worker', 'app.lock_active_partner_platform_key(uuid)'),
-            ('lobbystack_app', 'app.lock_active_partner_platform_key(uuid)'),
-            ('lobbystack_app', 'app.disable_revoked_partner_platform_key_webhooks(uuid)'),
-            ('lobbystack_app', 'app.revoke_partner_platform_key_invitations(uuid)'),
-            ('lobbystack_worker', 'app.list_open_live_call_businesses(timestamptz, timestamptz)'),
-            ('lobbystack_dispatcher', 'app.list_scheduler_businesses()'),
-            ('lobbystack_dispatcher', 'app.list_summary_backfill_businesses()'),
-            ('lobbystack_dispatcher', 'app.list_reembed_businesses(text)'),
-            ('lobbystack_app', 'app.missing_schema_migrations(text[])'),
-            ('lobbystack_worker', 'app.missing_schema_migrations(text[])')
+            ('callcenter_app', 'app.resolve_business_by_widget_key(text)'),
+            ('callcenter_worker', 'app.resolve_business_by_widget_key(text)'),
+            ('callcenter_app', 'app.resolve_api_key(text)'),
+            ('callcenter_worker', 'app.resolve_api_key(text)'),
+            ('callcenter_worker', 'app.resolve_platform_key_owner(text)'),
+            ('callcenter_worker', 'app.list_platform_key_businesses(text, timestamptz, uuid, integer)'),
+            ('callcenter_worker', 'app.reserve_api_number_claim(uuid, uuid, text, uuid, text, jsonb, text, text, text, boolean)'),
+            ('callcenter_worker', 'app.resolve_api_verified_phone(uuid, uuid)'),
+            ('callcenter_worker', 'app.resolve_oauth_access_token(text)'),
+            ('callcenter_worker', 'app.touch_oauth_grant(text)'),
+            ('callcenter_app', 'app.list_oauth_grantors(uuid)'),
+            ('callcenter_app', 'app.list_business_members(uuid)'),
+            ('callcenter_app', 'app.count_owned_direct_businesses(uuid)'),
+            ('callcenter_app', 'app.list_user_businesses(uuid)'),
+            ('callcenter_app', 'app.list_partner_businesses(uuid)'),
+            ('callcenter_app', 'app.list_partner_business_usage(uuid, text)'),
+            ('callcenter_app', 'app.is_partner_member_email(uuid, text)'),
+            ('callcenter_app', 'app.business_number_claim_in_progress(uuid)'),
+            ('callcenter_worker', 'app.business_number_claim_in_progress(uuid)'),
+            ('callcenter_worker', 'app.business_exists(uuid)'),
+            ('callcenter_app', 'app.list_partner_business_billing(uuid)'),
+            ('callcenter_app', 'app.partner_role(uuid)'),
+            ('callcenter_worker', 'app.partner_role(uuid)'),
+            ('callcenter_readonly', 'app.partner_role(uuid)'),
+            ('callcenter_app', 'app.list_partner_members(uuid)'),
+            ('callcenter_app', 'app.partner_brand(uuid)'),
+            ('callcenter_worker', 'app.partner_brand(uuid)'),
+            ('callcenter_app', 'app.partner_brand_image(uuid, text)'),
+            ('callcenter_app', 'app.partner_for_host(text)'),
+            ('callcenter_app', 'app.business_partner(uuid)'),
+            ('callcenter_app', 'app.partner_access_role(uuid)'),
+            ('callcenter_worker', 'app.partner_access_role(uuid)'),
+            ('callcenter_dispatcher', 'app.partner_access_role(uuid)'),
+            ('callcenter_app', 'app.has_partner_access(uuid)'),
+            ('callcenter_worker', 'app.has_partner_access(uuid)'),
+            ('callcenter_app', 'app.has_team_membership(uuid)'),
+            ('callcenter_worker', 'app.business_partner(uuid)'),
+            ('callcenter_app', 'app.partner_number_standing(uuid)'),
+            ('callcenter_worker', 'app.partner_number_standing(uuid)'),
+            ('callcenter_worker', 'app.due_partner_number_charges(timestamptz, integer, uuid[])'),
+            ('callcenter_worker', 'app.due_business_number_charges(timestamptz, integer, uuid[])'),
+            ('callcenter_app', 'app.reserve_extra_number_claim(uuid, uuid, uuid, text, jsonb, text, text, integer)'),
+            ('callcenter_app', 'app.reserve_replacement_number_claim(uuid, uuid, text, jsonb, text, text, uuid)'),
+            ('callcenter_app', 'app.partner_business_answers(uuid)'),
+            ('callcenter_worker', 'app.partner_business_answers(uuid)'),
+            ('callcenter_worker', 'app.audit_partner_lifecycle_step(uuid, varchar, varchar, timestamptz, varchar)'),
+            ('callcenter_worker', 'app.partner_businesses_due_for_deletion(integer, uuid[])'),
+            ('callcenter_app', 'app.can_save_initial_branding()'),
+            ('callcenter_app', 'app.save_initial_branding(text, bytea, text)'),
+            ('callcenter_app', 'app.finish_business_handover(uuid, uuid)'),
+            ('callcenter_worker', 'app.disable_removed_platform_key_webhooks(uuid[])'),
+            ('callcenter_worker', 'app.resolve_partner_platform_key(text)'),
+            ('callcenter_worker', 'app.touch_partner_platform_key(uuid)'),
+            ('callcenter_worker', 'app.lock_active_partner_platform_key(uuid)'),
+            ('callcenter_app', 'app.lock_active_partner_platform_key(uuid)'),
+            ('callcenter_app', 'app.disable_revoked_partner_platform_key_webhooks(uuid)'),
+            ('callcenter_app', 'app.revoke_partner_platform_key_invitations(uuid)'),
+            ('callcenter_worker', 'app.list_open_live_call_businesses(timestamptz, timestamptz)'),
+            ('callcenter_dispatcher', 'app.list_scheduler_businesses()'),
+            ('callcenter_dispatcher', 'app.list_summary_backfill_businesses()'),
+            ('callcenter_dispatcher', 'app.list_reembed_businesses(text)'),
+            ('callcenter_app', 'app.missing_schema_migrations(text[])'),
+            ('callcenter_worker', 'app.missing_schema_migrations(text[])')
           ) as expected(role_name, function_name)
           where not has_function_privilege(expected.role_name, expected.function_name, 'EXECUTE')
         `);
@@ -765,7 +765,7 @@ async function main(): Promise<void> {
     }
   } finally {
     if (migrationLockClient) {
-      await migrationLockClient.query("select pg_advisory_unlock(hashtext('lobbystack:migrations'))").catch(() => undefined);
+      await migrationLockClient.query("select pg_advisory_unlock(hashtext('callcenter:migrations'))").catch(() => undefined);
       migrationLockClient.removeAllListeners("notice");
       migrationLockClient.release();
     }
@@ -776,7 +776,7 @@ async function main(): Promise<void> {
 
 async function ensureMigrationJournal(client: ReturnType<typeof createDatabaseClient>): Promise<void> {
   await client.db.execute(sql`
-    create table if not exists public.__lobbystack_migrations (
+    create table if not exists public.__callcenter_migrations (
       name text primary key,
       checksum text not null,
       applied_at timestamptz not null default now()
@@ -786,7 +786,7 @@ async function ensureMigrationJournal(client: ReturnType<typeof createDatabaseCl
 
 async function readAppliedMigrations(client: ReturnType<typeof createDatabaseClient>): Promise<Map<string, string>> {
   const result = await client.db.execute<{ name: string; checksum: string }>(sql`
-    select name, checksum from public.__lobbystack_migrations
+    select name, checksum from public.__callcenter_migrations
   `);
   return new Map(result.rows.map((row) => [row.name, row.checksum]));
 }
@@ -811,7 +811,7 @@ async function baselineExistingMigrations(
     const contents = await readFile(resolve("migrations", fileName), "utf8");
     const checksum = createHash("sha256").update(contents).digest("hex");
     await client.db.execute(sql`
-      insert into public.__lobbystack_migrations (name, checksum)
+      insert into public.__callcenter_migrations (name, checksum)
       values (${fileName}, ${checksum})
       on conflict (name) do nothing
     `);
@@ -852,7 +852,7 @@ async function applyRawMigration(
       throw new Error(`Concurrent index migration ${fileName} did not create a valid ${indexName} index.`);
     }
     await client.db.execute(sql`
-      insert into public.__lobbystack_migrations (name, checksum)
+      insert into public.__callcenter_migrations (name, checksum)
       values (${fileName}, ${checksum})
       on conflict (name) do update set checksum = excluded.checksum, applied_at = now()
     `);
@@ -867,7 +867,7 @@ async function applyRawMigration(
   await client.db.transaction(async (tx) => {
     await tx.execute(sql.raw(contents));
     await tx.execute(sql`
-      insert into public.__lobbystack_migrations (name, checksum)
+      insert into public.__callcenter_migrations (name, checksum)
       values (${fileName}, ${checksum})
       on conflict (name) do update set checksum = excluded.checksum, applied_at = now()
     `);
@@ -935,7 +935,7 @@ async function verifyRlsBehavior(client: ReturnType<typeof createDatabaseClient>
     `);
 
     try {
-      await tx.execute(sql.raw("set local role lobbystack_app"));
+      await tx.execute(sql.raw("set local role callcenter_app"));
       await tx.execute(sql`select set_config('app.business_id', ${ids.business_a}, true)`);
       await tx.execute(sql`select set_config('app.user_id', ${ids.user_id}, true)`);
       await tx.execute(sql`select set_config('app.actor_type', 'operator', true)`);
@@ -979,7 +979,7 @@ async function verifyRlsBehavior(client: ReturnType<typeof createDatabaseClient>
         insert into public.partner_business_opens (business_id, user_id, partner_id, expires_at)
         values (${ids.business_c}::uuid, ${ids.user_id}::uuid, ${ids.business_a}::uuid, now() + interval '1 hour')
       `);
-      await tx.execute(sql.raw("set local role lobbystack_app"));
+      await tx.execute(sql.raw("set local role callcenter_app"));
       const openedBusiness = (await tx.execute<{ count: string }>(sql`select count(*)::text as count from public.businesses`)).rows[0]?.count;
       if (unopenedBusiness !== "0" || openedBusiness !== "1") {
         throw new Error(`RLS partner open check failed (before open=${unopenedBusiness ?? "missing"}, after=${openedBusiness ?? "missing"}).`);
@@ -988,7 +988,7 @@ async function verifyRlsBehavior(client: ReturnType<typeof createDatabaseClient>
       await tx.execute(sql.raw("reset role"));
       await tx.execute(sql`update public.businesses set partner_id = null where id = ${ids.business_c}::uuid`);
       const keptOpens = (await tx.execute<{ count: string }>(sql`select count(*)::text as count from public.partner_business_opens where business_id = ${ids.business_c}::uuid`)).rows[0]?.count;
-      await tx.execute(sql.raw("set local role lobbystack_app"));
+      await tx.execute(sql.raw("set local role callcenter_app"));
       const releasedBusiness = (await tx.execute<{ count: string }>(sql`select count(*)::text as count from public.businesses`)).rows[0]?.count;
       if (keptOpens !== "0" || releasedBusiness !== "0") {
         throw new Error(`RLS partner release check failed (opens kept=${keptOpens ?? "missing"}, visible after release=${releasedBusiness ?? "missing"}).`);
@@ -1003,7 +1003,7 @@ async function verifyRlsBehavior(client: ReturnType<typeof createDatabaseClient>
         throw new Error(`RLS role spoofing check failed (worker=${spoofedWorkerServices ?? "missing"}, dispatcher=${spoofedDispatcherServices ?? "missing"}).`);
       }
 
-      await tx.execute(sql.raw("set local role lobbystack_worker"));
+      await tx.execute(sql.raw("set local role callcenter_worker"));
       await tx.execute(sql`select set_config('app.actor_type', 'worker', true)`);
       const workerBusiness = (await tx.execute<{ count: string }>(sql`select count(*)::text as count from public.businesses`)).rows[0]?.count;
       if (workerBusiness !== "1") {

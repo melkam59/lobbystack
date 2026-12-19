@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), read: vi.fn(), add: vi.fn(), remove: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerDomains: fixture.read, addPartnerCustomDomain: fixture.add, removePartnerCustomDomain: fixture.remove }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerDomains: fixture.read, addPartnerCustomDomain: fixture.add, removePartnerCustomDomain: fixture.remove }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE, GET, POST } from "./route";
@@ -61,7 +61,7 @@ it("removes the partner's own domain", async () => {
 });
 
 it("acts only on the host's partner on a partner's host", async () => {
-  const headers = { "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-lobbystack-brand-origin": "https://other.portal.example.test" };
+  const headers = { "x-callcenter-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-callcenter-brand-origin": "https://other.portal.example.test" };
   const response = await POST(new Request(url, { method: "POST", headers, body: JSON.stringify({ hostname: "app.bright.example" }) }));
   expect(response.status).toBe(404);
   expect(fixture.add).not.toHaveBeenCalled();

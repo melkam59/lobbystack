@@ -1,11 +1,11 @@
 import { and, asc, count, eq, ilike, inArray, isNull, sql } from "drizzle-orm";
 
-import { enqueueOutbox, inOrder, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { agentRules, agents, businesses, businessHours, calendarConnections, closures, defaultAgentIdOf, defaultAgentOf, phoneNumbers, services, staff, staffServiceAssignments } from "@lobbystack/db";
-import { calendarProviderLabel } from "@lobbystack/providers/calendar";
+import { enqueueOutbox, inOrder, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { agentRules, agents, businesses, businessHours, calendarConnections, closures, defaultAgentIdOf, defaultAgentOf, phoneNumbers, services, staff, staffServiceAssignments } from "@callcenter/db";
+import { calendarProviderLabel } from "@callcenter/providers/calendar";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
-import { isDiscountPercent, servicePriceTypes, type ServicePriceType } from "@lobbystack/shared";
+import { isDiscountPercent, servicePriceTypes, type ServicePriceType } from "@callcenter/shared";
 import { normalizeClosures, normalizeHoursWindows, sameHoursWindows } from "../hours";
 import { writeBusinessHoursInTransaction } from "./businessHours";
 import type { DomainContext } from "./context";

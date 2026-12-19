@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { readAllowanceUsageInTransaction } from "@lobbystack/domain";
+import { readAllowanceUsageInTransaction } from "@callcenter/domain";
 import { operatorRoute } from "@/lib/operator-request";
 
 export const dynamic = "force-dynamic";

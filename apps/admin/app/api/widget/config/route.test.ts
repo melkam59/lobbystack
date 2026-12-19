@@ -20,8 +20,8 @@ vi.mock("@/lib/widget-policy", () => ({ enforceWidgetRateLimits: async () => ({ 
 vi.mock("@/lib/widget-keys", () => ({ requestIpHash: () => "ip-hash", touchWidgetKeyLastUsed: mocks.touchWidgetKeyLastUsed }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({}) }));
 vi.mock("@/lib/api-helpers", () => ({ asApiResponse: (error: unknown) => { throw error; } }));
-vi.mock("@lobbystack/domain", async (original) => ({
-  ...(await original<typeof import("@lobbystack/domain")>()),
+vi.mock("@callcenter/domain", async (original) => ({
+  ...(await original<typeof import("@callcenter/domain")>()),
   businessHasPhoneNumber: (snapshot: typeof mocks.snapshot) => Boolean(snapshot.contactChannels.phoneNumber || snapshot.agents?.some((agent) => agent.phoneNumber)),
   snapshotForAgent: (snapshot: typeof mocks.snapshot, agentId?: string) => {
     if (!agentId || !snapshot.agents) return snapshot;
@@ -81,7 +81,7 @@ describe("GET /api/widget/config", () => {
     afterEach(() => vi.unstubAllEnvs());
     const configFrom = async (country: string) => await (await GET(new Request("http://localhost/api/widget/config", { headers: { authorization: "Bearer token", "cf-ipcountry": country } }))).json() as { voiceEnabled: boolean };
 
-    it("hides the call in LobbyStack's own chat, and keeps the chat", async () => {
+    it("hides the call in Digital Construct Call Center's own chat, and keeps the chat", async () => {
       mocks.session = { hostSiteWidget: true };
       const refused = await configFrom("BD");
       expect(refused).toMatchObject({ voiceEnabled: false, config: { title: "Acme Dental" } });

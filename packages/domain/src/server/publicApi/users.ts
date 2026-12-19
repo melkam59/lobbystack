@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 
 import { eq } from "drizzle-orm";
 
-import { enqueueOutbox, users, withBusinessTransaction, type Database } from "@lobbystack/db";
-import { HOST_EMAIL_BRAND, normalizeAuthEmail, normalizeInterfaceLocale, type ApiUserCreate, type ApiUserInvitation, type EmailBrandReference } from "@lobbystack/shared";
+import { enqueueOutbox, users, withBusinessTransaction, type Database } from "@callcenter/db";
+import { HOST_EMAIL_BRAND, normalizeAuthEmail, normalizeInterfaceLocale, type ApiUserCreate, type ApiUserInvitation, type EmailBrandReference } from "@callcenter/shared";
 
 import { isInvitableEmailAddress } from "../tenancy";
 import { invalidRequest } from "./errors";

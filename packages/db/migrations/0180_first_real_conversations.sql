@@ -26,7 +26,7 @@ FROM (
     AND c.status IN ('completed', 'transferred')
     AND c.prospect_demo_id IS NULL
     AND coalesce(c.disposition, '') NOT IN ('spam_ended', 'setup_failed', 'blocked_contact')
-    AND (c.transport <> 'web_voice' OR c.widget_id = 'lobbystack-widget')
+    AND (c.transport <> 'web_voice' OR c.widget_id = 'callcenter-widget')
     AND coalesce(c.provider_duration_seconds, 0) > 0
   UNION ALL
   SELECT m.business_id, conversation.channel, m.conversation_id, m.created_at AS occurred_at, contact.phone
@@ -55,8 +55,8 @@ DROP POLICY IF EXISTS first_real_conversations_tenant_isolation ON public.first_
 CREATE POLICY first_real_conversations_tenant_isolation ON public.first_real_conversations
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)));
-GRANT SELECT, INSERT ON public.first_real_conversations TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.first_real_conversations TO lobbystack_readonly;
+GRANT SELECT, INSERT ON public.first_real_conversations TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.first_real_conversations TO callcenter_readonly;
 
 -- A worker transaction can't read users' phones or the memberships of a
 -- business, so the one thing the event needs comes from here: who owns the
@@ -87,4 +87,4 @@ AS $$
   WHERE target_business_id = NULLIF(current_setting('app.business_id', true), '')::uuid
 $$;
 REVOKE ALL ON FUNCTION app.first_real_conversation_facts(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.first_real_conversation_facts(uuid, text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.first_real_conversation_facts(uuid, text) TO callcenter_app, callcenter_worker;

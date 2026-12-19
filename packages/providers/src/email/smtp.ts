@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { parsePhoneNumberFromString } from "libphonenumber-js";
 import nodemailer, { type Transporter } from "nodemailer";
-import { DEFAULT_APP_NAME, assertCertificationRecipient, intlLocale, type CallSummaryEmailDetails, type EmailBrand } from "@lobbystack/shared";
+import { assertCertificationRecipient, intlLocale, type CallSummaryEmailDetails, type EmailBrand } from "@callcenter/shared";
 
 export type SmtpConfig = {
   host: string;
@@ -136,7 +136,7 @@ export class SmtpEmailProvider {
   /**
    * Sends one email under `brand`: the template writes the brand's name, logo
    * and links, and the subject when the caller gives none. The caller picks
-   * the sender and Reply-To (emailSender in @lobbystack/shared); with no
+   * the sender and Reply-To (emailSender in @callcenter/shared); with no
    * sender, the email goes out from EMAIL_FROM. A marketing email needs its
    * recipient's unsubscribe links, and goes out with them in its headers and
    * footer; any other email ignores them.
@@ -145,7 +145,7 @@ export class SmtpEmailProvider {
     assertCertificationRecipient("email", input.to);
     const unsubscribe = isMarketingEmailTemplate(input.template) ? input.unsubscribe : undefined;
     if (isMarketingEmailTemplate(input.template) && !unsubscribe) throw new Error(`The ${input.template} email needs its recipient's unsubscribe links.`);
-    const brand = shownBrand(input.brand);
+    const brand = input.brand;
     const subject = input.subject ?? templateSubject(input.template, input.variables, brand);
     const email = renderTemplate(input.template, subject, input.variables, brand, unsubscribe);
     const result = await this.transporter.sendMail({
@@ -156,7 +156,7 @@ export class SmtpEmailProvider {
       text: email.text,
       ...(email.html ? { html: email.html } : {}),
       ...(unsubscribe ? { headers: unsubscribeHeaders(unsubscribe) } : {}),
-      ...(input.idempotencyKey ? { messageId: `<${createHash("sha256").update(input.idempotencyKey).digest("hex")}@mail.lobbystack.internal>` } : {}),
+      ...(input.idempotencyKey ? { messageId: `<${createHash("sha256").update(input.idempotencyKey).digest("hex")}@mail.callcenter.internal>` } : {}),
     });
     return { messageId: result.messageId };
   }
@@ -165,16 +165,6 @@ export class SmtpEmailProvider {
   isRecipientRejection(error: unknown): boolean {
     return isSmtpRecipientRejection(error);
   }
-}
-
-/**
- * What an email shows of its brand. The host's emails still say LobbyStack and
- * carry its mark whatever the deployment's branding, as docs/branding.md lists
- * under "Still branded"; a partner's show the partner's name and logo. Links
- * go to the brand's origin either way.
- */
-function shownBrand(brand: EmailBrand): EmailBrand {
-  return brand.kind === "host" ? { kind: "host", name: DEFAULT_APP_NAME, logoUrl: null, origin: brand.origin } : brand;
 }
 
 /**
@@ -326,7 +316,7 @@ function templateHtml(template: TemplateName, subject: string, variables: Record
     case "call_summary":
       return renderCallSummaryHtml(brand, subject, variables);
     case "feedback_submission":
-      return renderMessageHtml(brand, subject, variables.body ?? "LobbyStack dashboard feedback");
+      return renderMessageHtml(brand, subject, variables.body ?? "Digital Construct Call Center dashboard feedback");
     case "number_trial": {
       const copy = numberTrialCopy(trialKind(variables.kind), variables.locale, variables);
       return renderLetterHtml(brand, subject, variables, copy.lines, copy.button, variables.url, brand.name);
@@ -634,7 +624,7 @@ function renderAccountSetupHtml(variables: Record<string, string>, brand: EmailB
 
 // The account, invitation and alert emails a partner's client may get name the
 // brand. Feedback, the welcome email, the plan reminder, and the trial and
-// release emails with the host's prices are the host's own, and keep LobbyStack.
+// release emails with the host's prices are the host's own, and keep Digital Construct Call Center.
 function templateBody(template: TemplateName, variables: Record<string, string>, brand: EmailBrand): string {
   const name = brand.name;
   const url = dashboardLink(variables.url, brand) ?? "";
@@ -664,7 +654,7 @@ function templateBody(template: TemplateName, variables: Record<string, string>,
     case "call_summary":
       return callSummaryBody(variables, brand);
     case "feedback_submission":
-      return variables.body ?? "LobbyStack dashboard feedback";
+      return variables.body ?? "Digital Construct Call Center dashboard feedback";
     case "welcome":
       return welcomeBody(variables, brand);
     case "plan_reminder":
@@ -1272,7 +1262,7 @@ type WelcomeCopy = {
 
 const WELCOME_COPY: Record<"en" | "fr" | "es" | "sr", WelcomeCopy> = {
   en: {
-    heading: (name) => (name ? `Welcome to LobbyStack, ${name}` : "Welcome to LobbyStack"),
+    heading: (name) => (name ? `Welcome to Digital Construct Call Center, ${name}` : "Welcome to Digital Construct Call Center"),
     intro: (business) => `We're glad you're here. Your agent for ${business} is set up and ready to pick up the calls you can't.`,
     lead: "Three steps and it's answering your customers:",
     hear: {
@@ -1289,10 +1279,10 @@ const WELCOME_COPY: Record<"en" | "fr" | "es" | "sr", WelcomeCopy> = {
     forward: { title: (number) => `Forward your calls to ${number}`, text: "Your phone rings first. When you miss a call, your agent picks up.", action: "Forward my missed calls" },
     claim: { title: "Get a phone number", text: "Give your agent its own number, then forward the calls you miss to it.", action: "Answer my missed calls" },
     close: "Questions or stuck on a step? Reply to this email and we'll help.",
-    signature: "The LobbyStack team",
+    signature: "The Digital Construct Call Center team",
   },
   fr: {
-    heading: (name) => (name ? `Bienvenue chez LobbyStack, ${name}` : "Bienvenue chez LobbyStack"),
+    heading: (name) => (name ? `Bienvenue chez Digital Construct Call Center, ${name}` : "Bienvenue chez Digital Construct Call Center"),
     intro: (business) => `Nous sommes ravis de vous accueillir. Votre agent pour ${business} est prêt à répondre aux appels que vous ne pouvez pas prendre.`,
     lead: "Trois étapes et il répond à vos clients :",
     hear: {
@@ -1309,10 +1299,10 @@ const WELCOME_COPY: Record<"en" | "fr" | "es" | "sr", WelcomeCopy> = {
     forward: { title: (number) => `Transférez vos appels vers le ${number}`, text: "Votre téléphone sonne d'abord. Si vous ne répondez pas, votre agent prend l'appel.", action: "Transférer mes appels manqués" },
     claim: { title: "Obtenez un numéro de téléphone", text: "Donnez un numéro à votre agent, puis transférez-y les appels que vous manquez.", action: "Répondre à mes appels manqués" },
     close: "Une question ou bloqué à une étape ? Répondez à ce courriel et nous vous aiderons.",
-    signature: "L'équipe LobbyStack",
+    signature: "L'équipe Digital Construct Call Center",
   },
   es: {
-    heading: (name) => (name ? `Le damos la bienvenida a LobbyStack, ${name}` : "Le damos la bienvenida a LobbyStack"),
+    heading: (name) => (name ? `Le damos la bienvenida a Digital Construct Call Center, ${name}` : "Le damos la bienvenida a Digital Construct Call Center"),
     intro: (business) => `Nos alegra tenerle aquí. Su agente para ${business} está listo para atender las llamadas que usted no puede contestar.`,
     lead: "Tres pasos y estará atendiendo a sus clientes:",
     hear: {
@@ -1329,10 +1319,10 @@ const WELCOME_COPY: Record<"en" | "fr" | "es" | "sr", WelcomeCopy> = {
     forward: { title: (number) => `Desvíe sus llamadas al ${number}`, text: "Su teléfono suena primero. Si no contesta, su agente atiende la llamada.", action: "Desviar mis llamadas perdidas" },
     claim: { title: "Consiga un número de teléfono", text: "Dé a su agente su propio número y desvíe a él las llamadas que no contesta.", action: "Atender mis llamadas perdidas" },
     close: "¿Tiene preguntas o se atascó en un paso? Responda a este correo y le ayudaremos.",
-    signature: "El equipo de LobbyStack",
+    signature: "El equipo de Digital Construct Call Center",
   },
   sr: {
-    heading: (name) => (name ? `Dobro došli u LobbyStack, ${name}` : "Dobro došli u LobbyStack"),
+    heading: (name) => (name ? `Dobro došli u Digital Construct Call Center, ${name}` : "Dobro došli u Digital Construct Call Center"),
     intro: (business) => `Drago nam je što ste tu. Vaš agent za ${business} je spreman da preuzme pozive koje ne stignete da javite.`,
     lead: "Tri koraka i odgovara Vašim klijentima:",
     hear: {
@@ -1349,7 +1339,7 @@ const WELCOME_COPY: Record<"en" | "fr" | "es" | "sr", WelcomeCopy> = {
     forward: { title: (number) => `Preusmerite pozive na ${number}`, text: "Vaš telefon zvoni prvi. Kada ne javite, javlja se agent.", action: "Preusmeri propuštene pozive" },
     claim: { title: "Nabavite broj telefona", text: "Dodelite agentu sopstveni broj, pa na njega preusmerite pozive koje propustite.", action: "Odgovaraj na propuštene pozive" },
     close: "Imate pitanje ili ste zapeli na nekom koraku? Odgovorite na ovaj imejl i pomoći ćemo Vam.",
-    signature: "Tim LobbyStacka",
+    signature: "Tim Digital Construct Call Center",
   },
 };
 
@@ -1454,12 +1444,9 @@ function renderNoticeHtml(brand: EmailBrand, subject: string, copy: NoticeCopy, 
   });
 }
 
-// LobbyStack's mark, which only LobbyStack's own name gets (the dashboard's rule too).
-const LOBBYSTACK_MARK = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-30 -30 278 291" role="img" aria-label="LobbyStack"><g transform="translate(0.000000,231.000000) scale(0.100000,-0.100000)" fill="#0B0B0D" stroke="none"><path d="M968 2280 c-42 -16 -195 -79 -340 -141 -144 -62 -317 -133 -383 -159 -90 -36 -130 -58 -162 -88 -85 -82 -78 2 -81 -976 -3 -968 -6 -916 63 -916 19 0 54 9 77 20 24 10 147 62 273 114 338 138 342 140 365 178 20 32 20 48 20 763 0 702 1 731 19 761 12 19 34 37 54 43 33 11 54 4 398 -133 267 -107 370 -152 387 -171 26 -31 23 42 25 -725 l2 -673 c0 -50 8 -86 19 -86 11 -12 31 -21 47 -21 24 0 296 106 358 140 11 5 30 27 43 47 l23 38 l0 654 0 836 -27 46 c-48 81 -77 98 -404 233 -170 71 -371 155 -447 187 -165 71 -208 75 -329 29z"/></g></svg>`;
-
 /**
  * What heads an email: the brand's logo unless mail clients can't show it,
- * LobbyStack's mark while the name is LobbyStack, or else the name on its own. A logo saved as a path on the
+ * or else the name on its own. A logo saved as a path on the
  * dashboard gets the brand's origin, since a mail client has no page to resolve it against.
  */
 function emailHeader(brand: EmailBrand, align: EmailAlign): string {
@@ -1468,7 +1455,6 @@ function emailHeader(brand: EmailBrand, align: EmailAlign): string {
     const src = logoUrl.startsWith("/") ? `${brand.origin}${logoUrl}` : logoUrl;
     return `<img src="${escapeHtml(src)}" alt="${escapeHtml(brand.name)}" height="48" style="height:48px;width:auto;max-width:240px;border:0;" />`;
   }
-  if (brand.name === DEFAULT_APP_NAME) return LOBBYSTACK_MARK;
   return `<p style="margin:0;font-size:20px;font-weight:600;line-height:1.25;color:#0B0B0D;text-align:${align};">${escapeHtml(brand.name)}</p>`;
 }
 

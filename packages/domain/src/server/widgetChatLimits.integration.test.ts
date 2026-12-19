@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, billingUsageEvents, businesses, businessMemberships, businessNotifications, createDatabaseClient, operatorNotificationPreferences, outboxMessages, productEvents, unitEconomicsEvents, users, withBusinessTransaction } from "@lobbystack/db";
+import { billingAccounts, billingUsageEvents, businesses, businessMemberships, businessNotifications, createDatabaseClient, operatorNotificationPreferences, outboxMessages, productEvents, unitEconomicsEvents, users, withBusinessTransaction } from "@callcenter/db";
 
 import { appendMessage, getOrCreateWidgetConversation } from "./conversations";
 import { reserveTextReplyUsageInTransaction } from "./billing";
@@ -12,22 +12,22 @@ import { admitWidgetChatMessage, canStartWidgetChat, loadWidgetChatLimits, readW
 // Website chat's abuse limits against PostgreSQL, through the worker role the chat route uses.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 // The worker logs in as its own role, as in production: the functions that list a business's owners and admins check session_user.
 const workerUrl = () => {
   const url = new URL(testUrl!);
-  url.username = "lobbystack_worker";
-  url.password = process.env.LOBBYSTACK_WORKER_PASSWORD ?? "worker";
+  url.username = "callcenter_worker";
+  url.password = process.env.CALLCENTER_WORKER_PASSWORD ?? "worker";
   return url.toString();
 };
-const worker = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: workerUrl() }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: workerUrl() }) : undefined;
 const context = { db: worker?.db as NonNullable<typeof worker>["db"] };
 const created: string[] = [];
 const createdUsers: string[] = [];

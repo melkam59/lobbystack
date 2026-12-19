@@ -1,4 +1,4 @@
-import type { Capability } from "@lobbystack/domain";
+import type { Capability } from "@callcenter/domain";
 
 import { pageCapability } from "@/lib/dashboard-pages";
 import type { SearchEntry, Synonyms } from "./catalog";

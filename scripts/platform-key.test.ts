@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
 // The script needs no database, and the workspace packages may not be built yet.
-vi.mock("@lobbystack/db", async () => ({ ...(await import("../packages/db/src/schema/index")), withBusinessTransaction: vi.fn() }));
-vi.mock("@lobbystack/shared", async () => await import("../packages/shared/src/index"));
+vi.mock("@callcenter/db", async () => ({ ...(await import("../packages/db/src/schema/index")), withBusinessTransaction: vi.fn() }));
+vi.mock("@callcenter/shared", async () => await import("../packages/shared/src/index"));
 
 import { generatePlatformKey, parsePlatformKeys, resolveConfiguredPlatformKey } from "../packages/domain/src/server/publicApi/platformKeys";
 import { createPlatformKey } from "./platform-key";

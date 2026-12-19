@@ -1,4 +1,4 @@
-import { billingErrorCodes, errorCode } from "@lobbystack/shared";
+import { billingErrorCodes, errorCode } from "@callcenter/shared";
 
 /** The settings-namespace message for a checkout the server refused, or null for any other failure. */
 export function checkoutRefusalKey(error: unknown): string | null {

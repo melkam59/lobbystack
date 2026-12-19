@@ -41,9 +41,9 @@ put_storage_marker() {
       --entrypoint /bin/sh \
       -v "$BACKUP_DIR:/fixture:ro" \
       admin -eu -c '
-        mkdir -p /var/lib/lobbystack/storage/recovery
-        cp /fixture/marker.txt /var/lib/lobbystack/storage/recovery/restore-drill.txt
-        chown -R 1001:1001 /var/lib/lobbystack/storage/recovery
+        mkdir -p /var/lib/callcenter/storage/recovery
+        cp /fixture/marker.txt /var/lib/callcenter/storage/recovery/restore-drill.txt
+        chown -R 1001:1001 /var/lib/callcenter/storage/recovery
       '
     return
   fi
@@ -59,8 +59,8 @@ put_storage_marker() {
 delete_storage_marker() {
   if [[ "$STORAGE_PROVIDER" == "local" ]]; then
     "${COMPOSE[@]}" run --rm --no-deps --user 0:0 --entrypoint /bin/sh admin -eu -c '
-      rm -f /var/lib/lobbystack/storage/recovery/restore-drill.txt
-      rmdir /var/lib/lobbystack/storage/recovery >/dev/null 2>&1 || true
+      rm -f /var/lib/callcenter/storage/recovery/restore-drill.txt
+      rmdir /var/lib/callcenter/storage/recovery >/dev/null 2>&1 || true
     '
     return
   fi
@@ -73,7 +73,7 @@ delete_storage_marker() {
 read_storage_marker() {
   if [[ "$STORAGE_PROVIDER" == "local" ]]; then
     "${COMPOSE[@]}" run --rm --no-deps --entrypoint /bin/sh admin -eu -c '
-      cat /var/lib/lobbystack/storage/recovery/restore-drill.txt
+      cat /var/lib/callcenter/storage/recovery/restore-drill.txt
     '
     return
   fi
@@ -84,24 +84,24 @@ read_storage_marker() {
 }
 
 cleanup() {
-  "${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname lobbystack \
+  "${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname callcenter \
     --command "DROP TABLE IF EXISTS public.replacement_restore_drill;" >/dev/null 2>&1 || true
   delete_storage_marker >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
-"${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname lobbystack --set ON_ERROR_STOP=1 \
+"${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname callcenter --set ON_ERROR_STOP=1 \
   --command "CREATE TABLE public.replacement_restore_drill (marker text PRIMARY KEY); INSERT INTO public.replacement_restore_drill VALUES ('$MARKER');" >/dev/null
 put_storage_marker
 
 "$ROOT_DIR/scripts/replacement-backup.sh" "$BACKUP_DIR/backup"
-"${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname lobbystack \
+"${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname callcenter \
   --command "DROP TABLE public.replacement_restore_drill;" >/dev/null
 delete_storage_marker
 
 CONFIRM_REPLACEMENT_RESTORE=1 "$ROOT_DIR/scripts/replacement-restore.sh" "$BACKUP_DIR/backup"
 
-DATABASE_MARKER=$("${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname lobbystack --tuples-only --no-align \
+DATABASE_MARKER=$("${COMPOSE[@]}" exec -T postgres psql --username postgres --dbname callcenter --tuples-only --no-align \
   --command "SELECT marker FROM public.replacement_restore_drill;")
 STORAGE_MARKER=$(read_storage_marker)
 

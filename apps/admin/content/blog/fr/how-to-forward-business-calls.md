@@ -4,7 +4,7 @@ seoTitle: "Renvoi d'appel : codes et réglages par opérateur (2026)"
 description: "Renvoi d'appel sur une ligne pro : codes de renvoi total, sur occupation et sur non-réponse chez Bell, Rogers, TELUS, AT&T, Verizon et T-Mobile, plus les réglages VoIP."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/how-to-forward-business-calls-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "how-to-forward-business-calls"
 
 **Pour activer le renvoi d'appel sur une ligne professionnelle**, composez le code de votre opérateur ou activez le renvoi dans les réglages de votre système téléphonique. Sur beaucoup de lignes nord-américaines, `*72` suivi d'un numéro renvoie tous les appels et `*73` l'arrête. Pour ne renvoyer que les appels manqués, utilisez les codes sur occupation et sur non-réponse.
 
-Nous avons relevé chaque code, chemin de menu et tarif ci-dessous sur la page d'aide de l'opérateur lui-même, le 10 octobre 2026, avec un lien vers chacune. Les opérateurs changent leurs codes et leurs forfaits : ouvrez la page de votre ligne avant de composer. Ce guide couvre les opérateurs du Canada et des États-Unis. LobbyStack l'a rédigé et vend un réceptionniste IA vers lequel vous pouvez renvoyer vos appels.
+Nous avons relevé chaque code, chemin de menu et tarif ci-dessous sur la page d'aide de l'opérateur lui-même, le 10 octobre 2026, avec un lien vers chacune. Les opérateurs changent leurs codes et leurs forfaits : ouvrez la page de votre ligne avant de composer. Ce guide couvre les opérateurs du Canada et des États-Unis. Digital Construct l'a rédigé et vend un réceptionniste IA vers lequel vous pouvez renvoyer vos appels.
 
 ## Quels sont les types de renvoi d'appel ?
 
@@ -125,7 +125,7 @@ Dans [le portail d'administration Grasshopper](https://support.grasshopper.com/h
 
 Activez les renvois sur occupation et sur non-réponse vers le numéro du service, et laissez le renvoi immédiat désactivé. Votre téléphone sonne d'abord, et le service reçoit les appels que votre équipe ne peut pas prendre. Ajoutez le renvoi si injoignable pour couvrir aussi un portable éteint ou hors réseau.
 
-1. **Obtenez le numéro du service.** Avec LobbyStack, c'est votre numéro LobbyStack, disponible aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Prenez-le dans le pays de votre ligne : TELUS ne renvoie qu'en Amérique du Nord, et AT&T, Verizon, T-Mobile et Spectrum Mobile ne renvoient pas vers l'international.
+1. **Obtenez le numéro du service.** Avec Digital Construct, c'est votre numéro Digital Construct, disponible aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Prenez-le dans le pays de votre ligne : TELUS ne renvoie qu'en Amérique du Nord, et AT&T, Verizon, T-Mobile et Spectrum Mobile ne renvoient pas vers l'international.
 2. **Activez les renvois sur occupation et sur non-réponse.** Utilisez les codes ci-dessus, ou le réglage Busy Line & Missed Calls ou Missed calls de votre portail. Évitez `*72` pour le débordement : il renvoie chaque appel avant que votre téléphone sonne.
 3. **Réglez le délai de sonnerie.** T-Mobile propose de 5 à 30 secondes, et TELUS 10, 20 ou 30. Grasshopper part de 25 secondes et Ooma Office de 12. Le `*71` de Verizon renvoie après 3 à 6 sonneries, et le `*92` de Bell Business Phone après 4. Un délai court envoie des appels que votre équipe aurait pu prendre ; un délai long fait attendre l'appelant.
 4. **Vérifiez votre messagerie vocale.** AT&T indique que le renvoi remplace la messagerie, et Spectrum Mobile que les appels sans réponse ne l'atteignent plus. Rogers précise que le renvoi conditionnel ne fonctionne pas tant que la messagerie est activée : si vos codes ne prennent pas, demandez à Rogers de la désactiver sur cette ligne.
@@ -135,11 +135,11 @@ Activez les renvois sur occupation et sur non-réponse vers le numéro du servic
 
 Pour couvrir les heures de fermeture, activez le renvoi de tous les appels en fermant et désactivez-le en ouvrant : chez Rogers, enregistrez une fois le numéro avec `*21*`[numéro]`#`, puis suspendez le renvoi avec `#21#` à l'ouverture et réactivez-le avec `*21#` à la fermeture. Certains systèmes permettent plutôt un horaire, comme les règles After hours de RingCentral et les horaires de renvoi de Grasshopper. Pour une réponse à plein temps, laissez le renvoi de tous les appels actif. Notre page [permanence téléphonique hors horaires](/fr/solutions/after-hours-answering-service/) détaille les règles d'urgence pour les nuits et les week-ends.
 
-### La place de LobbyStack
+### La place de Digital Construct
 
-LobbyStack répond aux appels que votre opérateur renvoie vers son numéro. Il n'a pas d'horaire de débordement intégré : votre règle de renvoi décide des appels qu'il reçoit. Un appelant que vous manquez peut quand même obtenir des réponses tirées des informations de votre entreprise et prendre rendez-vous dans votre agenda Google Agenda, Cal.com ou Calendly. Le réceptionniste prend aussi des messages, prévient votre équipe par e-mail et transfère les appels urgents vers un numéro. Chaque appel laisse un résumé, une transcription et un enregistrement dans le tableau de bord. LobbyStack parle plus de 70 langues avec OpenAI GPT-Live.
+Digital Construct répond aux appels que votre opérateur renvoie vers son numéro. Il n'a pas d'horaire de débordement intégré : votre règle de renvoi décide des appels qu'il reçoit. Un appelant que vous manquez peut quand même obtenir des réponses tirées des informations de votre entreprise et prendre rendez-vous dans votre agenda Google Agenda, Cal.com ou Calendly. Le réceptionniste prend aussi des messages, prévient votre équipe par e-mail et transfère les appels urgents vers un numéro. Chaque appel laisse un résumé, une transcription et un enregistrement dans le tableau de bord. Digital Construct parle plus de 70 langues avec OpenAI GPT-Live.
 
-Choisissez comme numéro de transfert un téléphone qui ne renvoie pas ses appels manqués vers LobbyStack. Sinon, un transfert sans réponse peut retomber sur le réceptionniste. Pour décider de ce qu'il doit dire à chaque appel, partez de ces [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/). Si vous hésitez encore entre une personne et un logiciel, lisez [ce qu'est une permanence téléphonique](/fr/blog/what-is-a-phone-answering-service/) et [les cas où la messagerie vocale suffit](/fr/blog/ai-receptionist-vs-voicemail/).
+Choisissez comme numéro de transfert un téléphone qui ne renvoie pas ses appels manqués vers Digital Construct. Sinon, un transfert sans réponse peut retomber sur le réceptionniste. Pour décider de ce qu'il doit dire à chaque appel, partez de ces [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/). Si vous hésitez encore entre une personne et un logiciel, lisez [ce qu'est une permanence téléphonique](/fr/blog/what-is-a-phone-answering-service/) et [les cas où la messagerie vocale suffit](/fr/blog/ai-receptionist-vs-voicemail/).
 
 ## Le renvoi d'appel coûte-t-il plus cher ?
 
@@ -153,7 +153,7 @@ Parfois. Certains opérateurs facturent les appels renvoyés comme des minutes d
 | [AT&T sans-fil](https://www.att.com/support/article/wireless/KM1011513/) | AT&T facture les appels renvoyés selon leur durée, et des frais d'interurbain ou d'itinérance peuvent s'ajouter. Certains forfaits ne déduisent pas ces minutes des minutes incluses |
 | Bell Business Phone, Rogers, AT&T Phone for Business, T-Mobile, Comcast Business, Spectrum Mobile | Les pages consultées n'indiquent aucuns frais de renvoi. Renseignez-vous auprès de votre opérateur |
 
-Bell et TELUS affichent des prix en dollars canadiens. Au tarif à l'utilisation de Bell, 40 appels manqués de 3 minutes (120 minutes) ajouteraient 30 $ CA à la facture du portable. Sur le forfait Starter de LobbyStack, ces 120 minutes tiennent dans les 150 minutes incluses pour 30 $ US par mois. LobbyStack compte l'usage à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
+Bell et TELUS affichent des prix en dollars canadiens. Au tarif à l'utilisation de Bell, 40 appels manqués de 3 minutes (120 minutes) ajouteraient 30 $ CA à la facture du portable. Sur le forfait Starter de Digital Construct, ces 120 minutes tiennent dans les 150 minutes incluses pour 30 $ US par mois. Digital Construct compte l'usage à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
 
 ## Questions sur le renvoi d'appel professionnel
 
@@ -175,8 +175,8 @@ Cela dépend de l'opérateur. Chez Verizon, le renvoi se gère depuis le mobile,
 
 ### Peut-on renvoyer ses appels professionnels vers un réceptionniste IA ?
 
-Oui. Vous renvoyez vers le numéro du réceptionniste IA comme vers n'importe quel numéro. Ooma Office exige une ligne externe partagée (Pro Plus) pour joindre un numéro externe. Google Voice fait exception : Google ne prend pas en charge le renvoi vers un système automatisé. Avec LobbyStack, renvoyez vers votre numéro LobbyStack. Gratuit inclut un numéro de téléphone pendant 14 jours, et Starter ou Pro vous permet de le garder.
+Oui. Vous renvoyez vers le numéro du réceptionniste IA comme vers n'importe quel numéro. Ooma Office exige une ligne externe partagée (Pro Plus) pour joindre un numéro externe. Google Voice fait exception : Google ne prend pas en charge le renvoi vers un système automatisé. Avec Digital Construct, renvoyez vers votre numéro Digital Construct. Gratuit inclut un numéro de téléphone pendant 14 jours, et Starter ou Pro vous permet de le garder.
 
 ## Écoutez le réceptionniste avant de renvoyer une ligne
 
-Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Composez votre code de renvoi sur non-réponse pour ne lui envoyer que les appels manqués, et voyez comment il les traite. Pour garder le numéro, Starter coûte 30 $ par mois (24 $ par mois en facturation annuelle) pour 150 minutes, sans frais de mise en service, et vous pouvez résilier sans frais. [Commencez gratuitement](https://app.lobbystack.com/fr/signup) ou [comparez les forfaits](/fr/pricing/).
+Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Composez votre code de renvoi sur non-réponse pour ne lui envoyer que les appels manqués, et voyez comment il les traite. Pour garder le numéro, Starter coûte 30 $ par mois (24 $ par mois en facturation annuelle) pour 150 minutes, sans frais de mise en service, et vous pouvez résilier sans frais. [Commencez gratuitement](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou [comparez les forfaits](/fr/pricing/).

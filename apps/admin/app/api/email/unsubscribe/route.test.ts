@@ -6,8 +6,8 @@ const mocks = vi.hoisted(() => ({
   rate: vi.fn(),
 }));
 
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     ...actual,
     // The users row, kept in memory: the token is read for real.
@@ -23,7 +23,7 @@ vi.mock("@lobbystack/domain", async (importOriginal) => {
 vi.mock("@/lib/auth", () => ({ getAuthDatabase: () => ({ db: "auth-db" }) }));
 vi.mock("@/lib/email-unsubscribe-limit", () => ({ enforceEmailUnsubscribeRateLimits: mocks.rate }));
 
-import { marketingUnsubscribeToken, setMarketingEmailsSubscribedWithToken } from "@lobbystack/domain";
+import { marketingUnsubscribeToken, setMarketingEmailsSubscribedWithToken } from "@callcenter/domain";
 
 import { GET, POST } from "./route";
 

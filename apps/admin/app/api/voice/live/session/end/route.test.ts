@@ -12,7 +12,7 @@ import { liveSessionEndToken } from "@/lib/live-web-call";
 import { POST } from "./route";
 
 function end(body: Record<string, string>) {
-  return POST(new Request("https://admin.lobbystack.test/api/voice/live/session/end", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
+  return POST(new Request("https://admin.callcenter.test/api/voice/live/session/end", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 }
 
 beforeEach(() => {

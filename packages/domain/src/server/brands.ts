@@ -14,12 +14,12 @@ import {
   type BrandLogoContentType,
   type EmailBrandReference,
   type PartnerBrandRecord,
-} from "@lobbystack/shared";
+} from "@callcenter/shared";
 
 import { getSavedBranding, getSavedBrandLogo } from "./branding";
 import type { DomainContext } from "./context";
 
-export type { Brand } from "@lobbystack/shared";
+export type { Brand } from "@callcenter/shared";
 
 // Brands decide which brand a request, a business or an email shows: the
 // host brand on the host's own domain and for direct businesses, a partner's
@@ -232,7 +232,7 @@ export type BrandChangeSubscriber = {
 };
 
 /** The Redis channel brand changes go out on, under the deployment's Redis prefix. */
-export function brandChangesChannel(prefix = process.env.REDIS_PREFIX ?? "lobbystack"): string {
+export function brandChangesChannel(prefix = process.env.REDIS_PREFIX ?? "callcenter"): string {
   return `${prefix}:brand-changes`;
 }
 

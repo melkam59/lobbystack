@@ -1,4 +1,4 @@
-import { setupPromptCopy, setupPrompts, type SetupPromptId } from "@lobbystack/shared"
+import { setupPromptCopy, setupPrompts, type SetupPromptId } from "@callcenter/shared"
 
 import { getCopy, type Locale } from "@/marketing/i18n"
 

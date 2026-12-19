@@ -2,9 +2,9 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { eq } from "drizzle-orm";
 
-import { widgetKeys, withBusinessTransaction } from "@lobbystack/db";
-import { activeAgentExistsInTransaction, bearerToken, businessShowsOnBrand } from "@lobbystack/domain";
-import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID, type RuntimeLocale } from "@lobbystack/shared";
+import { widgetKeys, withBusinessTransaction } from "@callcenter/db";
+import { activeAgentExistsInTransaction, bearerToken, businessShowsOnBrand } from "@callcenter/domain";
+import { DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID, type RuntimeLocale } from "@callcenter/shared";
 
 import { getWorkerDatabase } from "./api-helpers";
 import { isHostSiteWidgetKeyHash } from "./browser-call-country";
@@ -69,14 +69,14 @@ export type LiveWebCallAccess = {
    * than call a customer, so the plan's limit on calls at once doesn't apply.
    */
   publicDemo?: boolean;
-  /** LobbyStack's own chat on lobbystack.com, whose calls follow the landing demo's country rule. */
+  /** Digital Construct Call Center's own chat on callcenter.srv1912542.hstgr.cloud, whose calls follow the landing demo's country rule. */
   hostSiteWidget?: boolean;
 };
 
 export type LiveWebCallDenied = { status: number; code: string };
 
 
-export const LIVE_WEB_CALL_WIDGET_IDS = [DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID, "lobbystack-landing"] as const;
+export const LIVE_WEB_CALL_WIDGET_IDS = [DASHBOARD_TEST_CALL_WIDGET_ID, PROSPECT_DEMO_WIDGET_ID, WIDGET_VOICE_ID, "callcenter-landing"] as const;
 
 function allowedPublicOrigins(): string[] {
   return (process.env.WEB_CALL_ALLOWED_ORIGINS ?? "").split(",").map((origin) => origin.trim()).filter(Boolean).map(normalizeOrigin);

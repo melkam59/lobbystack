@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { claimProspectDemo } from "@lobbystack/domain";
+import { claimProspectDemo } from "@callcenter/domain";
 import { asApiResponse, readJson, requireApiSession } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 import { requestBrandScope } from "@/lib/request-brand";

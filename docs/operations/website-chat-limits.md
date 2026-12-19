@@ -54,7 +54,7 @@ The widget's visitor ID is a random ID the visitor's browser picks, so a script 
 
 A session lasts an hour. The loader renews it with the current session token, which needs no new challenge while the session is live and belongs to the same visitor, key and website.
 
-The check uses the sign-up widget's settings: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in the admin's build and `TURNSTILE_SECRET_KEY` at runtime. The challenge renders on the admin's hostname, which the `lobbystack-signup` widget already lists, so Cloudflare needs no change. Without `TURNSTILE_SECRET_KEY`, `verifyTurnstile` refuses every token outside a `localhost` `APP_BASE_URL`, so Free businesses get no new sessions until you set it.
+The check uses the sign-up widget's settings: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in the admin's build and `TURNSTILE_SECRET_KEY` at runtime. The challenge renders on the admin's hostname, which the `callcenter-signup` widget already lists, so Cloudflare needs no change. Without `TURNSTILE_SECRET_KEY`, `verifyTurnstile` refuses every token outside a `localhost` `APP_BASE_URL`, so Free businesses get no new sessions until you set it.
 
 ## Client IP setting
 

@@ -10,7 +10,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 // grant management with the app role.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -22,9 +22,9 @@ const setup = vi.hoisted(() => {
       return withRole.toString();
     };
     process.env.DATABASE_URL = testUrl;
-    process.env.LOBBYSTACK_AUTH_DATABASE_URL = roleUrl("lobbystack_auth");
-    process.env.LOBBYSTACK_APP_DATABASE_URL = roleUrl("lobbystack_app");
-    process.env.LOBBYSTACK_WORKER_DATABASE_URL = roleUrl("lobbystack_worker");
+    process.env.CALLCENTER_AUTH_DATABASE_URL = roleUrl("callcenter_auth");
+    process.env.CALLCENTER_APP_DATABASE_URL = roleUrl("callcenter_app");
+    process.env.CALLCENTER_WORKER_DATABASE_URL = roleUrl("callcenter_worker");
     process.env.APP_BASE_URL = "http://localhost:3000";
     delete process.env.REDIS_URL;
   }
@@ -34,15 +34,15 @@ const setup = vi.hoisted(() => {
 vi.mock("./error-reporting", () => ({ reportServerError: vi.fn(async () => undefined) }));
 vi.mock("./domain-context", async () => {
   const { getDatabase } = await import("./databases");
-  return { createDomainContext: () => ({ db: getDatabase("lobbystack_app").db }), createWorkerDomainContext: () => ({ db: getDatabase("lobbystack_worker").db }) };
+  return { createDomainContext: () => ({ db: getDatabase("callcenter_app").db }), createWorkerDomainContext: () => ({ db: getDatabase("callcenter_worker").db }) };
 });
 
-import { agents, auditLogs, businessMemberships, businesses, createDatabaseClient, oauthAccessTokens, oauthConsents, oauthRefreshTokens, users, accounts } from "@lobbystack/db";
-import { listOAuthGrants, revokeOAuthGrant } from "@lobbystack/domain";
+import { agents, auditLogs, businessMemberships, businesses, createDatabaseClient, oauthAccessTokens, oauthConsents, oauthRefreshTokens, users, accounts } from "@callcenter/db";
+import { listOAuthGrants, revokeOAuthGrant } from "@callcenter/domain";
 
 import { getAuth } from "./auth";
 import { getDatabase } from "./databases";
-import { createLobbyStackMcpHttpHandler } from "./mcp/handler";
+import { createCallCenterMcpHttpHandler } from "./mcp/handler";
 import { handWrittenMcpTools, mcpTools } from "./mcp/tools";
 import { authorizationServerMetadataResponse } from "./mcp/oauth-metadata";
 import { decideConsent } from "./oauth-consent";
@@ -51,7 +51,7 @@ import { hashReplacementPassword } from "./password";
 const base = "http://localhost:3000";
 const resource = `${base}/api/mcp`;
 const redirectUri = "http://127.0.0.1:6276/oauth/callback";
-const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const admin = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const b64url = (buffer: Buffer) => buffer.toString("base64url");
 /** Drizzle wraps the PostgreSQL error; the cause carries its message. */
 const permissionDenied = (error: unknown) => /permission denied/.test(String((error as { cause?: { message?: string } }).cause?.message ?? (error as Error).message));
@@ -82,7 +82,7 @@ async function signedInOwner(): Promise<Session> {
   const email = `oauth-it-${userId.slice(0, 8)}@example.com`;
   const password = `Pw-${randomBytes(12).toString("base64url")}9!`;
   const hash = await hashReplacementPassword(password);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Owner", passwordHash: hash, passwordAlgorithm: "callcenter-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   cleanup.users.push(userId);
   const response = await auth("/sign-in/email", { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify({ email, password }) });
@@ -124,7 +124,7 @@ async function grant(businessId: string, scopes: string[]): Promise<{ access: st
   return { access: String(issued.body.access_token), refresh: String(issued.body.refresh_token) };
 }
 
-const mcpHandler = setup.testUrl ? createLobbyStackMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
+const mcpHandler = setup.testUrl ? createCallCenterMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), log: () => undefined }) : undefined;
 
 async function mcp(accessToken: string): Promise<Client> {
   const client = new Client({ name: "oauth-integration", version: "1.0.0" });
@@ -156,7 +156,7 @@ describe.skipIf(!setup.testUrl)("OAuth for MCP against PostgreSQL with RLS", () 
       }
       if (cleanup.users.length) await admin.db.delete(users).where(inArray(users.id, cleanup.users));
     }
-    await Promise.all([admin?.pool.end(), getDatabase("lobbystack_auth").pool.end(), getDatabase("lobbystack_app").pool.end(), getDatabase("lobbystack_worker").pool.end()]);
+    await Promise.all([admin?.pool.end(), getDatabase("callcenter_auth").pool.end(), getDatabase("callcenter_app").pool.end(), getDatabase("callcenter_worker").pool.end()]);
   });
 
   it("publishes authorization server metadata with PKCE, DCR and CIMD", async () => {
@@ -293,7 +293,7 @@ describe.skipIf(!setup.testUrl)("OAuth for MCP against PostgreSQL with RLS", () 
   it("revokes a grant from the dashboard, and stops tokens when the owner loses the role", async () => {
     const tokens = await grant(businessB, ["calls:read"]);
     expect(await mcpStatus(tokens.access)).toBe(200);
-    const context = { db: getDatabase("lobbystack_app").db };
+    const context = { db: getDatabase("callcenter_app").db };
     const listed = await listOAuthGrants(context, { userId: owner.userId, businessId: businessB });
     expect(listed.map((row) => row.clientName)).toContain("Integration Client");
     // The app role sees only this business's grants.
@@ -320,12 +320,12 @@ describe.skipIf(!setup.testUrl)("OAuth for MCP against PostgreSQL with RLS", () 
     const [colleagueRow] = await admin!.db.select({ email: users.email }).from(users).where(eq(users.id, colleague.userId));
 
     // The owner lists A's grants with the application role and sees the colleague's name and email.
-    const context = { db: getDatabase("lobbystack_app").db };
+    const context = { db: getDatabase("callcenter_app").db };
     const listed = await listOAuthGrants(context, { userId: owner.userId, businessId: businessA });
     expect(listed.find((row) => row.grantedBy?.userId === colleague.userId)?.grantedBy).toEqual({ userId: colleague.userId, name: "Owner", email: colleagueRow!.email });
 
     // The function answers nothing outside an operator context for that business.
-    const app = getDatabase("lobbystack_app").db;
+    const app = getDatabase("callcenter_app").db;
     const bare = await app.execute<{ user_id: string }>(sql`select user_id from app.list_oauth_grantors(${businessA}::uuid)`);
     expect(bare.rows).toEqual([]);
     const outsider = await signedInOwner();
@@ -344,9 +344,9 @@ describe.skipIf(!setup.testUrl)("OAuth for MCP against PostgreSQL with RLS", () 
   });
 
   it("keeps the OAuth tables away from roles that have no policy", async () => {
-    const worker = getDatabase("lobbystack_worker").db;
+    const worker = getDatabase("callcenter_worker").db;
     await expect(worker.execute(sql`select count(*) from public.oauth_access_tokens`)).rejects.toSatisfy(permissionDenied);
-    const app = getDatabase("lobbystack_app").db;
+    const app = getDatabase("callcenter_app").db;
     // Without an operator context the app role sees no grants at all.
     const rows = await app.execute<{ count: string }>(sql`select count(*)::text as count from public.oauth_consents`);
     expect(rows.rows[0]!.count).toBe("0");

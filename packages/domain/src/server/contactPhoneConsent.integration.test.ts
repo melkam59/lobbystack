@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { apiKeys, businesses, businessMemberships, contacts, createDatabaseClient, smsConsentEvents, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { apiKeys, businesses, businessMemberships, contacts, createDatabaseClient, smsConsentEvents, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { updateContactDetails } from "./contacts";
 import { generateApiKey } from "./publicApi/apiKeys";
@@ -10,14 +10,14 @@ import { updateContactForApi, type ApiKeyCaller } from "./publicApi/operations";
 import { receiveSharedSenderSms } from "./sms";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Contact phone consent integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -55,27 +55,27 @@ async function seed(tx: DatabaseTransaction) {
   const db = tx as unknown as Database;
   // The shared sender's lookup checks session_user, so the worker is a session authorization, not just a role.
   const owner = async () => { await tx.execute(sql`reset session authorization`); await tx.execute(sql`reset role`); };
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => {
+  const as = async (role: "callcenter_worker" | "callcenter_app") => {
     await owner();
-    await tx.execute(sql.raw(role === "lobbystack_worker" ? `set local session authorization ${role}` : `set local role ${role}`));
+    await tx.execute(sql.raw(role === "callcenter_worker" ? `set local session authorization ${role}` : `set local role ${role}`));
   };
   return {
     contactId,
     // The contact texts STOP to the shared sender, as the worker does for the webhook.
     stop: async () => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       await receiveSharedSenderSms({ db }, { from: oldPhone, body: "STOP" });
     },
     start: async (from: string) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await receiveSharedSenderSms({ db }, { from, body: "START" });
     },
     editInDashboard: async (phone: string) => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await updateContactDetails({ db }, { userId: adminId, businessId, contactId, phone });
     },
     editThroughApi: async (input: { phone?: string; name?: string }) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await updateContactForApi({ db }, caller, contactId, input);
     },
     consent: async () => {

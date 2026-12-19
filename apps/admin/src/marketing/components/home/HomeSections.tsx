@@ -204,12 +204,12 @@ export function OpenSourceSection({ locale }: LocalizedProps) {
           action={
             <>
               <ButtonLink
-                href="https://github.com/lobbystack/lobbystack"
+                href="https://github.com/melkam59/callcenter"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-ph-capture-attribute-section="open_source"
                 data-ph-capture-attribute-action="view_github"
-                data-ph-capture-attribute-destination="https://github.com/lobbystack/lobbystack"
+                data-ph-capture-attribute-destination="https://github.com/melkam59/callcenter"
               >
                 {copy.cta}
               </ButtonLink>

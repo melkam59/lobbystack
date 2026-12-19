@@ -1,5 +1,5 @@
 {
-  "name": "@lobbystack/jobs",
+  "name": "@callcenter/jobs",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@lobbystack/contracts": "workspace:*",
+    "@callcenter/contracts": "workspace:*",
     "bullmq": "^6.3.11",
     "ioredis": "^6.0.0"
   },

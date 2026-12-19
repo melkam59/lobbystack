@@ -55,7 +55,7 @@ function wantsMarkdown(request: NextRequest): boolean {
     .some((part) => part.trim().toLowerCase().startsWith("text/markdown"));
 }
 
-// Dev hosts such as lobbystack.localhost run on plain HTTP; every real host is HTTPS.
+// Dev hosts such as callcenter.localhost run on plain HTTP; every real host is HTTPS.
 function isDevHost(hostname: string): boolean {
   return hostname === "localhost" || hostname.endsWith(".localhost");
 }

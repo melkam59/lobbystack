@@ -1,6 +1,6 @@
 import { and, eq, lt, sql } from "drizzle-orm";
 
-import { partnerApiIdempotencyKeys, partners, withBusinessTransaction } from "@lobbystack/db";
+import { partnerApiIdempotencyKeys, partners, withBusinessTransaction } from "@callcenter/db";
 import type {
   ApiPartner,
   ApiPartnerBilling,
@@ -30,8 +30,8 @@ import type {
   ApiPartnerTemplate,
   ApiPartnerTierCheckout,
   ApiPartnerTierCheckoutCreate,
-} from "@lobbystack/shared";
-import { keyHasScope, PUBLIC_API_IDEMPOTENCY_TTL_HOURS, type ApiErrorCode, type ApiKeyScope } from "@lobbystack/shared";
+} from "@callcenter/shared";
+import { keyHasScope, PUBLIC_API_IDEMPOTENCY_TTL_HOURS, type ApiErrorCode, type ApiKeyScope } from "@callcenter/shared";
 
 import { brandForHostReference } from "../brands";
 import { deleteBusinessTemplate, listBusinessTemplates, saveBusinessTemplate, type BusinessSetupDependencies, type PartnerTemplate } from "../businessTemplates";

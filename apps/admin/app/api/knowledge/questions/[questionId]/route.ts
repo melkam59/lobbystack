@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { answerUnansweredQuestion, dismissUnansweredQuestion } from "@lobbystack/domain";
+import { answerUnansweredQuestion, dismissUnansweredQuestion } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

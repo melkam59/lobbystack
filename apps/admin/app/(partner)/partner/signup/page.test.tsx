@@ -7,13 +7,13 @@ const fixture = vi.hoisted(() => ({
   preview: null as Preview,
 }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
-vi.mock("@lobbystack/domain", () => ({ hashPartnerToken: (token: string) => `hash:${token}`, previewPartnerSignupInvitation: vi.fn(async () => fixture.preview) }));
+vi.mock("@callcenter/domain", () => ({ hashPartnerToken: (token: string) => `hash:${token}`, previewPartnerSignupInvitation: vi.fn(async () => fixture.preview) }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => fixture.session }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: {} }) }));
 vi.mock("@/components/partner-signup-surface", () => ({ PartnerSignupSurface: () => null }));
 vi.mock("@/components/guest-auth-card", () => ({ GuestAuthCard: () => null }));
 
-import { previewPartnerSignupInvitation } from "@lobbystack/domain";
+import { previewPartnerSignupInvitation } from "@callcenter/domain";
 import { GuestAuthCard } from "@/components/guest-auth-card";
 import { PartnerSignupSurface } from "@/components/partner-signup-surface";
 import PartnerSignupPage from "./page";

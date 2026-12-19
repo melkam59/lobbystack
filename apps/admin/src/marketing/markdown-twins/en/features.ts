@@ -8,5 +8,5 @@ export const GET = () =>
     canonical: absoluteUrl("/features/"),
     title: "AI receptionist features for calls, booking, and alerts",
     description:
-      "Explore LobbyStack features for phone answering, appointment booking, call transfers, owner alerts, and call summaries.",
+      "Explore Digital Construct features for phone answering, appointment booking, call transfers, owner alerts, and call summaries.",
   })

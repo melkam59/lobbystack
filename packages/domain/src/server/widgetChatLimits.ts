@@ -1,8 +1,8 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { messages, unitEconomicsEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { widgetChatLimitsFor, type BillingPlanSlug, type WidgetChatLimits } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { messages, unitEconomicsEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { widgetChatLimitsFor, type BillingPlanSlug, type WidgetChatLimits } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import type { DomainContext } from "./context";
 import { readWidgetChatAllowanceInTransaction, reserveWidgetChatUsageInTransaction } from "./billing";

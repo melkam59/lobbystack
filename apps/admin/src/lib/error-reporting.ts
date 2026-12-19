@@ -1,4 +1,4 @@
-import { captureExceptionToPostHog, recordException, redactOtelExceptionText } from "@lobbystack/telemetry/node";
+import { captureExceptionToPostHog, recordException, redactOtelExceptionText } from "@callcenter/telemetry/node";
 
 import { deploymentEnvironment } from "@/lib/deployment-environment";
 import { releaseVersion } from "@/lib/release-version";
@@ -58,8 +58,8 @@ async function report(error: unknown, context: ServerErrorContext | PolarWebhook
   // into the stack header, so keep only the frames below it.
   if (original.stack) safe.stack = [`${safe.name}: ${safe.message}`, ...original.stack.split("\n").slice(original.message.split("\n").length).filter((line) => /^\s+at /.test(line)).slice(0, 29).map(redactOtelExceptionText)].join("\n");
   const cause = databaseCause(original);
-  const properties = { ...context, service: "lobbystack-admin", environment: deploymentEnvironment(), release: releaseVersion(), alertable: true, ...(cause ? { cause } : {}) };
+  const properties = { ...context, service: "callcenter-admin", environment: deploymentEnvironment(), release: releaseVersion(), alertable: true, ...(cause ? { cause } : {}) };
   console.error("[admin] exception", { ...properties, name: safe.name, message: safe.message, stack: safe.stack });
   recordException(safe);
-  await captureExceptionToPostHog(safe, "system:lobbystack-admin", properties);
+  await captureExceptionToPostHog(safe, "system:callcenter-admin", properties);
 }

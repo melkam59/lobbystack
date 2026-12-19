@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 
-import { apiComponentSchemas, apiOperations, type ApiOperation, type ApiOperationId } from "@lobbystack/shared";
+import { apiComponentSchemas, apiOperations, type ApiOperation, type ApiOperationId } from "@callcenter/shared";
 
 import type { Client } from "./client";
 import { globalOptions, type Command, type CommandContext, type Options } from "./command";
@@ -171,7 +171,7 @@ export function operationCommand(path: string, spec: OperationSpec): Command {
   if (spec.wait) options.wait = { type: "boolean", description: "Wait until the work finishes, checking every few seconds. A failure exits with 1." };
 
   const positional = [...names.map((name) => `<${name}>`), ...args.map((arg) => (arg.rest ? `<${arg.name}...>` : `<${arg.name}>`))].join(" ");
-  const usage = `lobbystack ${path}${positional ? ` ${positional}` : ""}${Object.keys(options).length ? " [options]" : ""}`;
+  const usage = `callcenter ${path}${positional ? ` ${positional}` : ""}${Object.keys(options).length ? " [options]" : ""}`;
   const argumentHelp = [
     ...names.map((name) => ({ name, description: (operation.params ?? []).find((param) => param.name === name)?.description ?? "" })),
     ...args.map((arg) => ({ name: arg.rest ? `${arg.name}...` : arg.name, description: `${describeFlag(byName.get(arg.name)!)}`.replace(/^Required\. /, "") })),

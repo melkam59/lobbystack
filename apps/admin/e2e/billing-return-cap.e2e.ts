@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { eq } from "drizzle-orm";
-import { billingAccounts, billingCheckoutRequests, businesses, businessMemberships, createDatabaseClient, users, withBusinessTransaction } from "@lobbystack/db";
+import { billingAccounts, billingCheckoutRequests, businesses, businessMemberships, createDatabaseClient, users, withBusinessTransaction } from "@callcenter/db";
 import settings from "../public/locales/fr/settings.json" with { type: "json" };
 
 import { migrator, removeFixtures, signUp } from "./fixtures/full-stack";
@@ -9,8 +9,8 @@ import { migrator, removeFixtures, signUp } from "./fixtures/full-stack";
 test("checkout return waits for billing confirmation and localized spending caps persist with permissions", async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(120_000);
   const fixtures = migrator();
-  const database = createDatabaseClient("lobbystack_worker");
-  const auth = createDatabaseClient("lobbystack_auth");
+  const database = createDatabaseClient("callcenter_worker");
+  const auth = createDatabaseClient("callcenter_auth");
   const businessId = randomUUID(); const requestId = randomUUID();
   const context = await browser.newContext({ locale: "fr" });
   const page = await context.newPage();

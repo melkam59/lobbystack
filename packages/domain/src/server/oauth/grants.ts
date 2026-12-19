@@ -1,7 +1,7 @@
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 
-import { auditLogs, oauthAccessTokens, oauthClients, oauthConsents, oauthRefreshTokens, partnerAuditLogs, withBusinessTransaction, type Database } from "@lobbystack/db";
-import { CURRENT_MCP_TOOLS_VERSION, isApiKeyScope, type ApiKeyScope, type PartnerRole } from "@lobbystack/shared";
+import { auditLogs, oauthAccessTokens, oauthClients, oauthConsents, oauthRefreshTokens, partnerAuditLogs, withBusinessTransaction, type Database } from "@callcenter/db";
+import { CURRENT_MCP_TOOLS_VERSION, isApiKeyScope, type ApiKeyScope, type PartnerRole } from "@callcenter/shared";
 
 import { hasMinimumRole, requireBusinessAdmin } from "../../authz";
 import { HOST_BRAND_SCOPE } from "../businessAccess";

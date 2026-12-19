@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { billingErrorCodes } from "@lobbystack/shared";
+import { billingErrorCodes } from "@callcenter/shared";
 
 import { useUpgradePlanDialogOpener } from "@/components/upgrade-plan-dialog-context";
 import { Button } from "@/components/ui/button";

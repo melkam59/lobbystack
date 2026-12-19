@@ -2,11 +2,11 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { endFailedWebsiteRefresh, indexCrawledWebsitePage, postWebsiteRefreshedInTransaction, recordWebsiteRefreshed, replaceWebsitePagesInTransaction, reserveWebsiteRefreshPages, saveWebsitePageSignals, stopWebsiteRefreshesToday, type StoredWebsitePage , websiteExcludedPageUrls } from "@lobbystack/domain";
-import { pageTextFingerprint } from "@lobbystack/providers/crawling/pageChanges";
-import { WebsiteNotFoundError } from "@lobbystack/providers/crawling/urlSafety";
-import { WEBSITE_NOT_FOUND_ERROR } from "@lobbystack/shared";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { endFailedWebsiteRefresh, indexCrawledWebsitePage, postWebsiteRefreshedInTransaction, recordWebsiteRefreshed, replaceWebsitePagesInTransaction, reserveWebsiteRefreshPages, saveWebsitePageSignals, stopWebsiteRefreshesToday, type StoredWebsitePage , websiteExcludedPageUrls } from "@callcenter/domain";
+import { pageTextFingerprint } from "@callcenter/providers/crawling/pageChanges";
+import { WebsiteNotFoundError } from "@callcenter/providers/crawling/urlSafety";
+import { WEBSITE_NOT_FOUND_ERROR } from "@callcenter/shared";
 
 /** Every query chains; the refresh's source reads as in progress and every update matches a row. */
 function query(): unknown {
@@ -22,13 +22,13 @@ function query(): unknown {
 
 const stored = vi.hoisted(() => ({ pages: new Map<string, unknown>(), updates: [] as Array<Record<string, unknown>>, revision: 0 }));
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   enqueueOutbox: vi.fn(),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => await callback({ select: () => query(), update: () => query() }),
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   enqueueKnowledgeDerivedRefresh: vi.fn(),
   indexCrawledWebsitePage: vi.fn(async () => ({ chunkCount: 1 })),
   postWebsiteRefreshedInTransaction: vi.fn(async () => undefined),

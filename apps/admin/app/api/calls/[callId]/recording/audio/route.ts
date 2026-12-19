@@ -1,7 +1,7 @@
 import { Readable } from "node:stream";
 import { NextResponse } from "next/server";
 
-import { InvalidByteRangeError } from "@lobbystack/providers/storage/range";
+import { InvalidByteRangeError } from "@callcenter/providers/storage/range";
 import { operatorRoute } from "@/lib/operator-request";
 import { getStorageProvider } from "@/lib/storage";
 import { callRecordingObject } from "../recording-object";

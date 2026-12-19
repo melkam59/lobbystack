@@ -1,9 +1,9 @@
 import { markdownResponse } from "@/marketing/lib/markdown-response"
 import { absoluteUrl } from "@/marketing/lib/seo"
 
-const markdown = `# Documentation API publique LobbyStack
+const markdown = `# Documentation API publique Digital Construct
 
-LobbyStack expose des ressources publiques de découverte pour les agents et intégrateurs.
+Digital Construct expose des ressources publiques de découverte pour les agents et intégrateurs.
 
 ## Ressources
 
@@ -21,7 +21,7 @@ export const GET = () =>
   markdownResponse({
     markdown,
     canonical: absoluteUrl("/fr/docs/api/"),
-    title: "Documentation API publique LobbyStack",
+    title: "Documentation API publique Digital Construct",
     description:
-      "Ressources de découverte lisibles par machine pour les agents et intégrateurs qui visitent LobbyStack.",
+      "Ressources de découverte lisibles par machine pour les agents et intégrateurs qui visitent Digital Construct.",
   })

@@ -4,7 +4,7 @@ seoTitle: "Coût d'un réceptionniste IA en 2026 : 17 offres comparées"
 description: "Coût d'un réceptionniste IA en 2026 : prix d'entrée, usage inclus et dépassements de 17 fournisseurs au 9 octobre, le nôtre compris, et factures à 40 et 100 appels."
 pubDate: 2026-06-03T12:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: true
 coverImage: "/illustrations/ai-receptionist-savings-hero.webp"
@@ -13,13 +13,13 @@ locale: "fr"
 canonicalSlug: "ai-receptionist-savings"
 ---
 
-Le coût d'un réceptionniste IA va de 14 $ à 150 $ par mois sur la plupart des forfaits d'entrée, d'après les pages de prix de 17 fournisseurs, le nôtre compris, consultées le 9 octobre 2026. Ces forfaits incluent de 25 à 250 appels, minutes ou appelants, et la plupart facturent chaque unité supplémentaire. Le forfait gratuit de Smith.ai répond à 25 vrais appels par mois, et le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours.
+Le coût d'un réceptionniste IA va de 14 $ à 150 $ par mois sur la plupart des forfaits d'entrée, d'après les pages de prix de 17 fournisseurs, le nôtre compris, consultées le 9 octobre 2026. Ces forfaits incluent de 25 à 250 appels, minutes ou appelants, et la plupart facturent chaque unité supplémentaire. Le forfait gratuit de Smith.ai répond à 25 vrais appels par mois, et le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours.
 
 **Prix relevés le 9 octobre 2026**, en dollars américains hors taxes, sur la page de prix de chaque fournisseur. Nous avons écrit ce guide et nous vendons un réceptionniste IA : notre ligne porte donc la mention « (le nôtre) ».
 
 ## Quel est le coût d'un réceptionniste IA par mois ?
 
-La plupart des forfaits d'entrée coûtent de 14 $ à 150 $ par mois, des 14 $ d'AI-Receptionist.com pour 75 minutes aux 150 $ de Smith.ai Pro pour 75 appels. Smith.ai et LobbyStack proposent des forfaits gratuits. Si le réceptionniste s'ajoute à un autre produit, vous payez aussi le forfait téléphonique ou le poste qu'il exige.
+La plupart des forfaits d'entrée coûtent de 14 $ à 150 $ par mois, des 14 $ d'AI-Receptionist.com pour 75 minutes aux 150 $ de Smith.ai Pro pour 75 appels. Smith.ai et Digital Construct proposent des forfaits gratuits. Si le réceptionniste s'ajoute à un autre produit, vous payez aussi le forfait téléphonique ou le poste qu'il exige.
 
 ### Prix d'entrée de 17 fournisseurs, relevés le 9 octobre 2026
 
@@ -33,7 +33,7 @@ La plupart des forfaits d'entrée coûtent de 14 $ à 150 $ par mois, des 14 $ d
 | [Dialzara](https://dialzara.com/pricing) | Business Lite 29 $ | 60 min | 0,48 $/min | Minute | Aucuns selon son site | 7 jours |
 | [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing) | Basic 29 $ (24 $ en annuel) | 75 crédits | 0,45 $ le crédit | Crédit (1 min de téléphone) | Non mentionnés | 14 jours, 30 crédits, sans carte |
 | [Zoom AI Receptionist](https://zoom.us/pricing/virtual-agent) | 29,99 $ | 100 min | Non publié | Minute | Non mentionnés | « Try for free », durée non précisée |
-| [LobbyStack](/fr/pricing/) (le nôtre) | Starter 30 $ (24 $ en annuel) | 150 min | 0,20 $/min | Seconde, prix à la minute | Aucuns | Forfait Gratuit : 30 minutes vocales par mois, numéro de téléphone gratuit pendant 14 jours |
+| [Digital Construct](/fr/pricing/) (le nôtre) | Starter 30 $ (24 $ en annuel) | 150 min | 0,20 $/min | Seconde, prix à la minute | Aucuns | Forfait Gratuit : 30 minutes vocales par mois, numéro de téléphone gratuit pendant 14 jours |
 | [RingCentral AIR](https://www.ringcentral.com/pricing/ai-receptionist.html) | 49 $ en autonome | 100 min | 0,50 $/min | Minute, par tranches de 30 secondes | Non mentionnés | 14 jours |
 | [Rosie](https://heyrosie.com/pricing) | Professional 49 $ (41 $ en annuel) | 250 min | Passage à Scale (149 $) | Minute | Non mentionnés | 7 jours |
 | [Allo](https://www.withallo.com/pricing) | 32 $ le réceptionniste + 32 $ le poste, facturés à l'année | Non précisé | Non précisé | Prix fixe par agent | Aucuns selon son site | Aucun mentionné |
@@ -64,7 +64,7 @@ Les réceptionnistes IA facturent à la minute, à l'appel, par appelant unique 
 
 ### À la minute
 
-LobbyStack, RingCentral AIR, Dialzara, Zoom, Rosie, CloudTalk et AI-Receptionist.com vendent des blocs de minutes. ElevenLabs Reception vend des crédits, à raison d'un crédit par minute de téléphone. My AI Front Desk vend 200 minutes, puis puise les minutes supplémentaires dans une réserve de crédits, à 25 crédits la minute.
+Digital Construct, RingCentral AIR, Dialzara, Zoom, Rosie, CloudTalk et AI-Receptionist.com vendent des blocs de minutes. ElevenLabs Reception vend des crédits, à raison d'un crédit par minute de téléphone. My AI Front Desk vend 200 minutes, puis puise les minutes supplémentaires dans une réserve de crédits, à 25 crédits la minute.
 
 ### À l'appel
 
@@ -79,7 +79,7 @@ Goodcall compte chaque numéro de téléphone une fois par mois, peu importe com
 - Upfirst ne facture ni le spam, ni les appels de moins de 15 secondes, ni les appelants qui ne disent rien. Quo Sona ignore les appels de moins de 15 secondes, et Nextiva XBert ceux de moins de 30 secondes.
 - Smith.ai filtre les spammeurs connus et vous laisse retirer jusqu'à 10 % des appels d'un cycle comme spam. Goodcall ne compte ni le spam ni les faux numéros.
 - RingCentral AIR arrondit chaque appel aux 30 secondes supérieures.
-- LobbyStack compte les secondes sans arrondir : un appel de 90 secondes utilise 1,5 minute. Les appels de moins de 10 secondes et ceux que le réceptionniste termine comme spam ne comptent pas.
+- Digital Construct compte les secondes sans arrondir : un appel de 90 secondes utilise 1,5 minute. Les appels de moins de 10 secondes et ceux que le réceptionniste termine comme spam ne comptent pas.
 
 Les autres fournisseurs n'énoncent aucune règle sur les pages que nous avons lues. Posez la question avant de supposer que le spam ne vous coûtera rien.
 
@@ -94,7 +94,7 @@ Nous avons supposé que chaque appel dure 3 minutes, que chaque appelant est une
 | Fournisseur | 40 appels (120 min) | 100 appels (300 min) | Notre calcul |
 | --- | --- | --- | --- |
 | AI-Receptionist.com | 25,25 $ | 70,25 $ | Essential 14 $ + 45 ou 225 minutes Booster à 0,25 $ |
-| LobbyStack (le nôtre) | 30 $ | 60 $ | Starter 30 $ ; à 100 appels, + 150 min à 0,20 $ |
+| Digital Construct (le nôtre) | 30 $ | 60 $ | Starter 30 $ ; à 100 appels, + 150 min à 0,20 $ |
 | Upfirst | 39,95 $ | 69,95 $ | Starter + 10 appels à 1,50 $ ; Premium + 10 à 1 $ |
 | Aira | 39,95 $ | 69,95 $ | Mêmes paliers qu'Upfirst |
 | Quo Sona | 44 $ | 68 $ | Palier Sona à 25 $ ou 49 $ + Quo Starter à 19 $ |
@@ -114,7 +114,7 @@ Allo n'a pas de ligne, car il ne publie pas l'usage inclus avec un réceptionnis
 
 ### Quand les forfaits à l'appel coûtent moins cher
 
-Avec des appels de 6 minutes, 100 appels utilisent 600 minutes. LobbyStack coûte alors 118 $ (Pro 100 $ + 100 minutes à 0,18 $), alors qu'Upfirst et Aira Premium restent à 69,95 $ et Quo Sona à 68 $. Une minute supplémentaire coûte 0,20 $ sur LobbyStack Starter, et un appel supplémentaire 1,00 $ sur Upfirst Premium. LobbyStack ne facture donc moins par appel supplémentaire que si vos appels durent moins de 5 minutes. Un appel supplémentaire de 6 minutes coûte 1,20 $ sur Starter et 1,00 $ sur Upfirst Premium.
+Avec des appels de 6 minutes, 100 appels utilisent 600 minutes. Digital Construct coûte alors 118 $ (Pro 100 $ + 100 minutes à 0,18 $), alors qu'Upfirst et Aira Premium restent à 69,95 $ et Quo Sona à 68 $. Une minute supplémentaire coûte 0,20 $ sur Digital Construct Starter, et un appel supplémentaire 1,00 $ sur Upfirst Premium. Digital Construct ne facture donc moins par appel supplémentaire que si vos appels durent moins de 5 minutes. Un appel supplémentaire de 6 minutes coûte 1,20 $ sur Starter et 1,00 $ sur Upfirst Premium.
 
 Goodcall ne facture un appelant régulier qu'une fois par mois : une entreprise qui a des habitués paie moins que ne l'indique le tableau.
 
@@ -124,16 +124,16 @@ Goodcall ne facture un appelant régulier qu'une fois par mois : une entreprise 
 - **AI-Receptionist.com** Essential répond à 2 appels à la fois, et les SMS commencent à son forfait à 39 $. Sa FAQ indique que le réceptionniste cesse de prendre de nouveaux appels quand vous avez épuisé vos minutes, sauf si vous détenez des minutes Booster.
 - **ElevenLabs Reception** Basic répond à 1 appel à la fois.
 - **Zoom** et **CloudTalk** ne publient pas de prix pour les minutes supplémentaires, et vous ne pouvez donc pas chiffrer un mois chargé à l'avance.
-- **LobbyStack** Starter répond à 10 appels à la fois, et Pro n'a pas de limite. Les appels simultanés puisent dans la même réserve de minutes.
+- **Digital Construct** Starter répond à 10 appels à la fois, et Pro n'a pas de limite. Les appels simultanés puisent dans la même réserve de minutes.
 
 ## Peut-on avoir un réceptionniste IA gratuit ?
 
-Oui, avec des limites. Le forfait Free de Smith.ai répond à 25 vrais appels par mois et facture 3 $ chaque appel supplémentaire. Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. La plupart des autres fournisseurs offrent un essai de 7 ou 14 jours. Pour savoir ce que chaque offre gratuite inclut et où elle s'arrête, consultez notre guide des [offres et essais de répondeur IA gratuit](/fr/blog/free-ai-receptionist/).
+Oui, avec des limites. Le forfait Free de Smith.ai répond à 25 vrais appels par mois et facture 3 $ chaque appel supplémentaire. Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. La plupart des autres fournisseurs offrent un essai de 7 ou 14 jours. Pour savoir ce que chaque offre gratuite inclut et où elle s'arrête, consultez notre guide des [offres et essais de répondeur IA gratuit](/fr/blog/free-ai-receptionist/).
 
 ### Forfaits gratuits
 
 - **Smith.ai Free** prend 25 vrais appels par mois, puis facture 3 $ l'appel.
-- **LobbyStack Gratuit** vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pendant ces 14 jours, le numéro répond à de vrais appels, et les transferts vont uniquement vers le numéro mobile que vous avez vérifié. Pour garder le numéro, choisissez Starter ou Pro.
+- **Digital Construct Gratuit** vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Pendant ces 14 jours, le numéro répond à de vrais appels, et les transferts vont uniquement vers le numéro mobile que vous avez vérifié. Pour garder le numéro, choisissez Starter ou Pro.
 - **CloudTalk** donne 50 minutes gratuites aux nouveaux utilisateurs pendant leur premier mois.
 - **ServiceAgent** propose un forfait Launch à 0 $, avec des crédits à l'usage, dans son logiciel de gestion des interventions.
 - **Quo Sona** Tier 1 inclut environ 10 appels par mois, en plus d'un forfait Quo payant.
@@ -164,17 +164,17 @@ Les forfaits d'entrée payants des réceptionnistes IA intégrés aux logiciels 
 
 Pour une entreprise déjà sur Jobber, 40 conversations par mois avec Jobber Receptionist coûtent 36,90 $ (29 $ + 10 à 0,79 $), plus le forfait Jobber. Jobber Plus inclut un usage illimité à partir de 399 $ par mois, facturé à l'année. Sameday AI réserve dans ServiceTitan pendant l'appel. Notre [comparatif des permanences pour le chauffage et la climatisation](/fr/blog/best-hvac-answering-services/) couvre la répartition des techniciens et les services qui se synchronisent avec ServiceTitan, Housecall Pro ou Jobber.
 
-LobbyStack réserve dans Google Calendar, Cal.com ou Calendly et ne se connecte à d'autres logiciels que par les webhooks et l'API REST. Si vous devez inscrire vos travaux dans Jobber, Housecall Pro ou ServiceTitan, commencez par les outils ci-dessus.
+Digital Construct réserve dans Google Calendar, Cal.com ou Calendly et ne se connecte à d'autres logiciels que par les webhooks et l'API REST. Si vous devez inscrire vos travaux dans Jobber, Housecall Pro ou ServiceTitan, commencez par les outils ci-dessus.
 
 ### Cabinets dentaires : Dentina, Viva et Peerlogic
 
 Dentina nomme 11 logiciels de cabinet dans lesquels il réserve et ne facture pas de frais de mise en service ; Premium coûte 399 $ par établissement et par mois, facturé à l'année. Les 4 000 crédits Gold de Viva couvrent environ 400 minutes d'appel IA si vous ne les dépensez qu'en appels. Le forfait Premium de Peerlogic à 699 $ réunit le réceptionniste IA et un système téléphonique dentaire.
 
-LobbyStack ne revendique pas la conformité HIPAA et ne réserve que dans Google Calendar, Cal.com ou Calendly. Un cabinet qui veut réserver directement dans Dentrix devrait commencer par Dentina ou Peerlogic. Notre page sur le [réceptionniste IA pour cabinet dentaire](/fr/solutions/ai-receptionist-for-dental-offices/) montre où LobbyStack trouve sa place, et notre comparatif du [secrétariat dentaire téléphonique](/fr/blog/dental-answering-service/) chiffre les options humaines et IA.
+Digital Construct ne revendique pas la conformité HIPAA et ne réserve que dans Google Calendar, Cal.com ou Calendly. Un cabinet qui veut réserver directement dans Dentrix devrait commencer par Dentina ou Peerlogic. Notre page sur le [réceptionniste IA pour cabinet dentaire](/fr/solutions/ai-receptionist-for-dental-offices/) montre où Digital Construct trouve sa place, et notre comparatif du [secrétariat dentaire téléphonique](/fr/blog/dental-answering-service/) chiffre les options humaines et IA.
 
 ## Un réceptionniste IA facture-t-il des frais de mise en service ou cachés ?
 
-Aucun des 17 fournisseurs de ce guide ne publie de frais de mise en service. CloudTalk, Allo, AI-Receptionist.com, Dialzara et Smith.ai déclarent n'en facturer aucun, et LobbyStack n'en facture sur aucun forfait. Prévoyez plutôt les frais d'enregistrement, les agents supplémentaires, les options et les tarifs de dépassement que certains fournisseurs ne publient pas.
+Aucun des 17 fournisseurs de ce guide ne publie de frais de mise en service. CloudTalk, Allo, AI-Receptionist.com, Dialzara et Smith.ai déclarent n'en facturer aucun, et Digital Construct n'en facture sur aucun forfait. Prévoyez plutôt les frais d'enregistrement, les agents supplémentaires, les options et les tarifs de dépassement que certains fournisseurs ne publient pas.
 
 - **Quo :** des frais uniques de 19,50 $ pour la vérification par l'opérateur, exigée pour les SMS, plus le poste Quo.
 - **Allo :** des frais uniques de 24 $ pour l'enregistrement A2P des SMS.
@@ -183,7 +183,7 @@ Aucun des 17 fournisseurs de ce guide ne publie de frais de mise en service. Clo
 - **RingCentral AIR :** une note de bas de page qui prévient que des frais supplémentaires peuvent s'appliquer (« Additional charges may apply »).
 - **CloudTalk et Zoom :** aucun prix publié pour les minutes supplémentaires.
 
-LobbyStack facture 0,02 $ pour chaque SMS d'alerte ou tentative de transfert supplémentaire, sans frais d'annulation. Sur Starter et Pro, les propriétaires et les administrateurs peuvent fixer un plafond mensuel de dépassement dans Réglages > Forfait. LobbyStack ne fixe aucun plafond par défaut : le dépassement s'accumule jusqu'à ce que vous en définissiez un. Une fois le plafond atteint, les nouveaux appels reçoivent une tonalité occupée jusqu'au mois suivant, ou jusqu'à ce que vous releviez le plafond.
+Digital Construct facture 0,02 $ pour chaque SMS d'alerte ou tentative de transfert supplémentaire, sans frais d'annulation. Sur Starter et Pro, les propriétaires et les administrateurs peuvent fixer un plafond mensuel de dépassement dans Réglages > Forfait. Digital Construct ne fixe aucun plafond par défaut : le dépassement s'accumule jusqu'à ce que vous en définissiez un. Une fois le plafond atteint, les nouveaux appels reçoivent une tonalité occupée jusqu'au mois suivant, ou jusqu'à ce que vous releviez le plafond.
 
 Les permanences téléphoniques facturent des frais de mise en service de 0 $ à 95 $, Davinci Virtual en tête. Notre guide sur [ce que coûte une permanence téléphonique](/fr/blog/how-much-does-an-answering-service-cost/) les détaille.
 
@@ -213,7 +213,7 @@ Retirez le spam, les faux numéros, les fournisseurs et les clients actuels dont
 
 ### Appliquez la formule des appels manqués
 
-Le [calculateur de revenus perdus](/fr/missed-call-revenue-calculator/) de LobbyStack utilise cette formule :
+Le [calculateur de revenus perdus](/fr/missed-call-revenue-calculator/) de Digital Construct utilise cette formule :
 
 ```text
 revenus mensuels en jeu =
@@ -239,13 +239,13 @@ effet net mensuel =
 revenus récupérés + frais de réponse téléphonique évités - coût du forfait de réceptionniste IA
 ```
 
-Disons que vous récupérez 450 $ de revenus par mois, que vous cessez de payer 150 $ par mois à un service extérieur qui répondait à vos appels, et que vous payez 30 $ pour LobbyStack Starter. L'effet net atteint environ 570 $ par mois.
+Disons que vous récupérez 450 $ de revenus par mois, que vous cessez de payer 150 $ par mois à un service extérieur qui répondait à vos appels, et que vous payez 30 $ pour Digital Construct Starter. L'effet net atteint environ 570 $ par mois.
 
 Avant de décider, testez trois taux de récupération : 10 %, 25 % et 50 %. Sur l'exemple à 1 238 $, ils donnent 124 $, 310 $ et 619 $ par mois. Si le forfait ne devient rentable qu'à 80 % de récupération, votre estimation est trop optimiste. S'il l'est dès 10 %, vous risquez peu.
 
 ## Quand un réceptionniste IA est-il rentable ?
 
-Un réceptionniste IA est rentable quand le travail qu'il récupère vaut plus que le forfait. Si un contrat réservé vaut 300 $, une seule réservation récupérée paie LobbyStack Starter (30 $) ou Pro (100 $) pour le mois. Peu d'appels, de petits montants ou des appels qui demandent un professionnel agréé réduisent les économies.
+Un réceptionniste IA est rentable quand le travail qu'il récupère vaut plus que le forfait. Si un contrat réservé vaut 300 $, une seule réservation récupérée paie Digital Construct Starter (30 $) ou Pro (100 $) pour le mois. Peu d'appels, de petits montants ou des appels qui demandent un professionnel agréé réduisent les économies.
 
 ### Les signes que ce sera rentable
 
@@ -263,7 +263,7 @@ Un réceptionniste IA est rentable quand le travail qu'il récupère vaut plus q
 - La plupart de vos appels manqués viennent de spammeurs, de fournisseurs ou de clients actuels.
 - Vos chiffres ne tiennent qu'à 80 % de récupération.
 
-## Ce que coûte LobbyStack, et ses limites
+## Ce que coûte Digital Construct, et ses limites
 
 Nous avons écrit ce guide : nos propres forfaits reçoivent donc le même traitement que les 16 autres fournisseurs.
 
@@ -274,17 +274,17 @@ Nous avons écrit ce guide : nos propres forfaits reçoivent donc le même trait
 | Pro | 100 $/mois, ou 960 $/an (80 $/mois) | 500 minutes vocales, 200 SMS d'alerte, 100 tentatives de transfert, un numéro d'entreprise, assistance prioritaire par e-mail | 0,18 $/min ; 0,02 $ par SMS ou tentative de transfert supplémentaire |
 | Enterprise | Sur mesure | Plusieurs numéros, accompagnement dédié à la mise en œuvre | Sur mesure |
 
-LobbyStack compte les minutes à la seconde, les minutes inutilisées ne passent pas au mois suivant, et le réceptionniste répond à 10 appels à la fois sur Starter, sans limite sur Pro. Aucun forfait n'a de frais de mise en service, et vous pouvez annuler depuis les réglages de facturation, sans frais d'annulation.
+Digital Construct compte les minutes à la seconde, les minutes inutilisées ne passent pas au mois suivant, et le réceptionniste répond à 10 appels à la fois sur Starter, sans limite sur Pro. Aucun forfait n'a de frais de mise en service, et vous pouvez annuler depuis les réglages de facturation, sans frais d'annulation.
 
-LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. La grille tarifaire de LobbyStack ne contient aucune option payante pour les langues.
+Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. La grille tarifaire de Digital Construct ne contient aucune option payante pour les langues.
 
-Les limites de LobbyStack :
+Les limites de Digital Construct :
 
 - Le numéro du forfait Gratuit répond pendant 14 jours, et ses transferts vont uniquement vers le numéro mobile que vous avez vérifié. Pour garder un numéro, choisissez Starter ou Pro.
 - Il ne réserve que dans Google Calendar, Cal.com ou Calendly. Les CRM et les logiciels de gestion des interventions ou de cabinet dentaire ne s'y connectent que par les webhooks et l'API REST.
 - L'IA ne répond pas aux SMS. Votre équipe y répond depuis le tableau de bord.
 - Les transferts vont vers votre numéro de transfert, ou vers un employé que l'appelant demande par son nom, et un appel téléphonique se termine au bout de 30 minutes.
-- Les SMS de confirmation et de rappel de rendez-vous atteignent les numéros des États-Unis, du Canada et de Porto Rico, et les numéros britanniques ou australiens quand votre numéro LobbyStack est dans ce pays.
+- Les SMS de confirmation et de rappel de rendez-vous atteignent les numéros des États-Unis, du Canada et de Porto Rico, et les numéros britanniques ou australiens quand votre numéro Digital Construct est dans ce pays.
 
 Choisissez un autre fournisseur dans ces cas :
 
@@ -297,7 +297,7 @@ Choisissez un autre fournisseur dans ces cas :
 
 D'autres répondent à des besoins plus étroits. Rosie vous donne 250 minutes à 49 $ si vous n'avez besoin ni de réservation dans l'agenda ni de transferts. ElevenLabs Reception réunit téléphone, chat et page de réservation dans un seul agent. My AI Front Desk regroupe un agent conversationnel et l'envoi vers HubSpot ou Salesforce dans un même forfait. Moneypenny AI peut faire passer les appels à ses réceptionnistes humaines, et CloudTalk fait tourner l'IA dans un système téléphonique que vos agents partagent.
 
-Pour entendre le réceptionniste avant de payer, [créez un compte LobbyStack gratuit](https://app.lobbystack.com/fr/signup) et appelez-le depuis votre navigateur, sans carte. Pour obtenir un numéro d'entreprise, comparez Starter et Pro sur la [page des tarifs de LobbyStack](/fr/pricing/).
+Pour entendre le réceptionniste avant de payer, [créez un compte Digital Construct gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et appelez-le depuis votre navigateur, sans carte. Pour obtenir un numéro d'entreprise, comparez Starter et Pro sur la [page des tarifs de Digital Construct](/fr/pricing/).
 
 ## FAQ
 
@@ -307,19 +307,19 @@ Pour la plupart des petites entreprises, oui. À 40 appels de trois minutes par 
 
 ### Les appels indésirables comptent-ils dans mes minutes ?
 
-Cela dépend du fournisseur. Upfirst ne facture ni le spam ni les appels de moins de 15 secondes, Goodcall ne compte ni le spam ni les faux numéros, et Smith.ai vous laisse retirer jusqu'à 10 % des appels comme spam. Sur LobbyStack, les appels de moins de 10 secondes et ceux que le réceptionniste termine comme spam ne comptent pas, et les autres appels comptent.
+Cela dépend du fournisseur. Upfirst ne facture ni le spam ni les appels de moins de 15 secondes, Goodcall ne compte ni le spam ni les faux numéros, et Smith.ai vous laisse retirer jusqu'à 10 % des appels comme spam. Sur Digital Construct, les appels de moins de 10 secondes et ceux que le réceptionniste termine comme spam ne comptent pas, et les autres appels comptent.
 
 ### Les minutes inutilisées sont-elles reportées ?
 
-Pas sur LobbyStack. Les minutes incluses repartent à zéro chaque mois, en facturation mensuelle comme annuelle. Les crédits de Quo Sona se renouvellent chaque mois sans report, et RingCentral AIR ne reporte pas non plus ses minutes. Smith.ai mentionne un forfait de 6 mois avec report des appels, sans en publier le prix : posez la question à son équipe commerciale.
+Pas sur Digital Construct. Les minutes incluses repartent à zéro chaque mois, en facturation mensuelle comme annuelle. Les crédits de Quo Sona se renouvellent chaque mois sans report, et RingCentral AIR ne reporte pas non plus ses minutes. Smith.ai mentionne un forfait de 6 mois avec report des appels, sans en publier le prix : posez la question à son équipe commerciale.
 
 ### Un réceptionniste IA peut-il répondre aux appels en espagnol ?
 
-Beaucoup le peuvent. Smith.ai, Rosie et Dialzara annoncent l'anglais et l'espagnol. Upfirst annonce plus de 35 langues, My AI Front Desk plus de 20, Zoom 23, et CloudTalk et ElevenLabs Reception plus de 70. LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe.
+Beaucoup le peuvent. Smith.ai, Rosie et Dialzara annoncent l'anglais et l'espagnol. Upfirst annonce plus de 35 langues, My AI Front Desk plus de 20, Zoom 23, et CloudTalk et ElevenLabs Reception plus de 70. Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe.
 
 ### Combien d'appels manqués faut-il récupérer pour qu'il soit rentable ?
 
-Tout dépend de la valeur d'un client. Si un contrat réservé rapporte 300 $, une seule réservation récupérée paie LobbyStack Starter (30 $) ou Pro (100 $). Si chaque vente vaut 40 $, il vous faut une vente récupérée par mois pour Starter et trois pour Pro, sans compter le temps que vous gagnez sur les rappels.
+Tout dépend de la valeur d'un client. Si un contrat réservé rapporte 300 $, une seule réservation récupérée paie Digital Construct Starter (30 $) ou Pro (100 $). Si chaque vente vaut 40 $, il vous faut une vente récupérée par mois pour Starter et trois pour Pro, sans compter le temps que vous gagnez sur les rappels.
 
 ### Les appelants verront-ils un problème à parler à une IA ?
 
@@ -327,4 +327,4 @@ Certains, oui, si l'appel paraît évasif ou s'ils ne peuvent pas joindre une pe
 
 ## En bref
 
-La plupart des réceptionnistes IA coûtent de 14 $ à 150 $ par mois à l'entrée. À 40 appels de trois minutes, les forfaits de ce guide chiffrés en entier vont de 25,25 $ à 99 $, et à 100 appels, de 60 $ à 212,50 $. Vos appels manqués et la valeur de chacun déterminent si le forfait est rentable : passez-les dans le [calculateur de revenus perdus](/fr/missed-call-revenue-calculator/). Comparez ensuite les forfaits sur la [page des tarifs de LobbyStack](/fr/pricing/), ou commencez avec le forfait Gratuit et écoutez le réceptionniste dans votre navigateur.
+La plupart des réceptionnistes IA coûtent de 14 $ à 150 $ par mois à l'entrée. À 40 appels de trois minutes, les forfaits de ce guide chiffrés en entier vont de 25,25 $ à 99 $, et à 100 appels, de 60 $ à 212,50 $. Vos appels manqués et la valeur de chacun déterminent si le forfait est rentable : passez-les dans le [calculateur de revenus perdus](/fr/missed-call-revenue-calculator/). Comparez ensuite les forfaits sur la [page des tarifs de Digital Construct](/fr/pricing/), ou commencez avec le forfait Gratuit et écoutez le réceptionniste dans votre navigateur.

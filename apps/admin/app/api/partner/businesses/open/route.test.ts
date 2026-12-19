@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), open: vi.fn(), brand: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/branding", () => ({ loadPartnerBrand: fixture.brand }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, openPartnerBusiness: fixture.open }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, openPartnerBusiness: fixture.open }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";
@@ -37,7 +37,7 @@ it("opens the business for anyone on the partner's team and sends them to its da
 
 it("keeps the person on the partner's host when the console is open there", async () => {
   fakeBusiness(businessId);
-  const response = await call({ partnerId, businessId }, { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://app.acme-agency.test" });
+  const response = await call({ partnerId, businessId }, { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://app.acme-agency.test" });
   expect(await response.json()).toMatchObject({ url: "https://app.acme-agency.test/" });
   expect(fixture.brand).not.toHaveBeenCalled();
 });
@@ -58,7 +58,7 @@ it("needs a business, and passes the domain's refusal of another partner's busin
 
 it("acts only on the partner whose host the request came in on", async () => {
   fakeBusiness(businessId);
-  const response = await call({ partnerId, businessId }, { "x-lobbystack-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  const response = await call({ partnerId, businessId }, { "x-callcenter-brand": "partner:0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f", "x-callcenter-brand-origin": "https://bright.portal.example.test" });
   expect(response.status).toBe(404);
   expect(fixture.resolve).not.toHaveBeenCalled();
   expect(fixture.open).not.toHaveBeenCalled();

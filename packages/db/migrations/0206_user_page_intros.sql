@@ -2,7 +2,7 @@
 -- of its pages. Each row is one card the person has closed, so it stays closed
 -- on every device they sign in on. The row named 'dashboard' records their
 -- first dashboard visit, which never shows a card. The ids match
--- PAGE_INTRO_KEYS in @lobbystack/shared.
+-- PAGE_INTRO_KEYS in @callcenter/shared.
 CREATE TABLE IF NOT EXISTS public.user_page_intros (
   user_id uuid NOT NULL REFERENCES public.users(id) ON DELETE CASCADE,
   intro text NOT NULL CHECK (intro ~ '^[a-z][a-z_]{0,39}$'),
@@ -20,5 +20,5 @@ CREATE POLICY user_page_intros_self ON public.user_page_intros
   WITH CHECK (app.current_actor_type() = 'operator' AND user_id = app.current_user_id());
 
 -- A card closes once and stays closed, so nothing updates or deletes a row.
-GRANT SELECT, INSERT ON public.user_page_intros TO lobbystack_app;
-GRANT SELECT ON public.user_page_intros TO lobbystack_readonly;
+GRANT SELECT, INSERT ON public.user_page_intros TO callcenter_app;
+GRANT SELECT ON public.user_page_intros TO callcenter_readonly;

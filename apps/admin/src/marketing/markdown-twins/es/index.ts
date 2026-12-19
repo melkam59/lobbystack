@@ -10,11 +10,11 @@ description: ${meta.description}
 url: ${absoluteUrl("/es/")}
 ---
 
-# LobbyStack
+# Digital Construct
 
-LobbyStack es una recepcionista con IA de código abierto para pequeñas empresas que dependen de las llamadas, las citas y una respuesta rápida.
+Digital Construct es una recepcionista con IA de código abierto para pequeñas empresas que dependen de las llamadas, las citas y una respuesta rápida.
 
-## Qué hace LobbyStack
+## Qué hace Digital Construct
 
 - Contesta las llamadas entrantes las 24 horas.
 - Usa el conocimiento de su negocio para responder preguntas frecuentes.
@@ -30,7 +30,7 @@ LobbyStack es una recepcionista con IA de código abierto para pequeñas empresa
 - Recepcionista con IA de marca blanca: ${absoluteUrl("/es/white-label/")}
 - Calculadora: ${absoluteUrl("/es/missed-call-revenue-calculator/")}
 - Blog: ${absoluteUrl("/es/blog/")}
-- GitHub: https://github.com/lobbystack/lobbystack
+- GitHub: https://github.com/melkam59/callcenter
 `
 
 export const GET = () =>

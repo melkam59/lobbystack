@@ -2,9 +2,9 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), billing: vi.fn(), create: vi.fn(), read: vi.fn(), customer: vi.fn(), portal: vi.fn(), overage: vi.fn(), providers: [] as unknown[] }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerBilling: fixture.billing, createPartnerTierCheckout: fixture.create, getPartnerTierCheckout: fixture.read, partnerBillingPortalCustomer: fixture.customer, setPartnerPoolOverage: fixture.overage }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, getPartnerBilling: fixture.billing, createPartnerTierCheckout: fixture.create, getPartnerTierCheckout: fixture.read, partnerBillingPortalCustomer: fixture.customer, setPartnerPoolOverage: fixture.overage }));
 // Polar's customer portal, as the route calls it: it records the provider's settings and each session it opens.
-vi.mock("@lobbystack/providers", () => ({
+vi.mock("@callcenter/providers", () => ({
   PolarBillingProvider: class {
     constructor(config: unknown) { fixture.providers.push(config); }
     createCustomerPortalSession = fixture.portal;
@@ -20,7 +20,7 @@ import { POST as openPortal } from "./portal/route";
 const partnerId = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
 const requestId = "0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f";
 const actor = { kind: "member", partnerId, userId: "user", role: "owner" };
-const partnerHost = { "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://acme.portal.example.test" };
+const partnerHost = { "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://acme.portal.example.test" };
 const call = (handler: (request: Request) => Promise<Response>, path: string, init: { method?: string; body?: unknown; headers?: Record<string, string>; query?: string } = {}) =>
   handler(new Request(`http://localhost:3000${path}?partnerId=${partnerId}${init.query ?? ""}`, { method: init.method ?? "GET", headers: init.headers ?? {}, ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }) }));
 

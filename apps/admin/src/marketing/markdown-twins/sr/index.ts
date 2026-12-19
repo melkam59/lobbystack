@@ -10,11 +10,11 @@ description: ${meta.description}
 url: ${absoluteUrl("/sr/")}
 ---
 
-# LobbyStack
+# Digital Construct
 
-LobbyStack je AI recepcioner otvorenog koda za male firme koje zavise od poziva, termina i brzog odgovora.
+Digital Construct je AI recepcioner otvorenog koda za male firme koje zavise od poziva, termina i brzog odgovora.
 
-## Šta LobbyStack radi
+## Šta Digital Construct radi
 
 - Odgovara na dolazne pozive 24 sata dnevno.
 - Koristi znanje o Vašoj firmi da odgovori na česta pitanja.
@@ -30,7 +30,7 @@ LobbyStack je AI recepcioner otvorenog koda za male firme koje zavise od poziva,
 - White-label AI recepcioner: ${absoluteUrl("/sr/white-label/")}
 - Kalkulator: ${absoluteUrl("/sr/missed-call-revenue-calculator/")}
 - Blog: ${absoluteUrl("/sr/blog/")}
-- GitHub: https://github.com/lobbystack/lobbystack
+- GitHub: https://github.com/melkam59/callcenter
 `
 
 export const GET = () =>

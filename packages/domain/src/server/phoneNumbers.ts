@@ -2,21 +2,21 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 import { and, eq, inArray, isNull, lt, lte, ne, or, sql } from "drizzle-orm";
 
-import { agentOfRow, agents, businesses, defaultAgentIdOf, enqueueOutbox, numberTrials, onboardingNumberClaimEvents, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { isCarrierId, type CarrierId } from "@lobbystack/providers/telephony/types";
+import { agentOfRow, agents, businesses, defaultAgentIdOf, enqueueOutbox, numberTrials, onboardingNumberClaimEvents, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { isCarrierId, type CarrierId } from "@callcenter/providers/telephony/types";
 
 import { requireBusinessAdmin } from "../authz";
 import type { DomainContext } from "./context";
 import { loadEntitlement } from "./entitlement";
 import { activateNumberTrialInTransaction, enqueueNumberRouting, failNumberTrialInTransaction, isNumberCountry, keepBusinessNumbersInTransaction, trialClaimMarkKeysInTransaction, trialCountries, trialDeviceUsedInTransaction, trialEmailInTransaction, numberCountryLocked, trialNumberPaidForInTransaction, trialVerifiedPhone, verifiedPhone, type NumberCountry } from "./numberTrials";
-import { isPastNumberStage, LEGACY_PHONE_STAGES, soldNumberKind } from "@lobbystack/shared";
+import { isPastNumberStage, LEGACY_PHONE_STAGES, soldNumberKind } from "@callcenter/shared";
 import { normalizeOnboardingStage, NUMBER_CLAIM_STAGES, numberRequired } from "./onboarding";
 import { loadPartnerNumberStanding, newPartnerNumberRefusal, numberCountsForPartnerInTransaction, partnerKeyNumberRefusal, partnerReplacementRefusal, partnerTrialOffered, recordPartnerNumberCostInTransaction, unclaimedPartnerDemoInTransaction } from "./partnerNumbers";
 import { resolveBusinessNumberMarket, type BusinessNumberMarket } from "./phoneNumberMarket";
 import { browserNumberCountry, hostTrialCountryRefusal, isDisposableTrialIdentity, isRestrictedNumberRequest, trialCountryMatches, trialNumberCountryForIp } from "./trialEligibility";
 import { postBusinessNotificationInTransaction, resolveBusinessNotificationsInTransaction } from "./businessNotifications";
 import { recordProductEventBestEffort, recordProductEventInTransaction } from "./productEvents";
-import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@lobbystack/telemetry";
+import { getPostHogDistinctIdForBusinessSystem, getPostHogDistinctIdForUser } from "@callcenter/telemetry";
 import { sightDashboardNumberCountry, type NumberCountrySighting } from "./numberCountrySighting";
 import { releaseRegistrationClaimInTransaction, startRegisteredNumberChargeInTransaction } from "./registeredNumberCharges";
 import { neutralRefusal, publicRefusalCode } from "./publicRefusals";
@@ -60,7 +60,7 @@ export function readNumberOffer(token: string, secret: string): NumberOffer {
   const [encoded, signature, extra] = token.split("."); if (!encoded || !signature || extra) throw invalid();
   const expected = Buffer.from(sign(encoded, secret)); const actual = Buffer.from(signature); if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) throw invalid();
   const payload = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as Offer;
-  // Hosted businesses text from LobbyStack's shared number, so a number only has to take calls.
+  // Hosted businesses text from Digital Construct Call Center's shared number, so a number only has to take calls.
   if (payload.v !== 1 || !["onboarding", "replacement", "extra"].includes(payload.purpose) || !/^\+[1-9]\d{7,14}$/.test(payload.e164) || !payload.capabilities.voice) throw invalid();
   if (payload.exp < Date.now()) throw numberClaimError(409, "number_offer_expired", "This number offer expired. Search again and pick a number.");
   return payload;
@@ -360,7 +360,7 @@ export async function offerBusinessNumbers(input: { userId: string; businessId: 
   const { market, trial, smsRequired, countryLocked } = input.eligibility;
   const countryCode = market.countryCode;
   if (!isNumberCountry(countryCode)) throw numberClaimError(400, "unsupported_country", "Phone numbers aren't available in this country yet.");
-  // LobbyStack's UK and Australian registrations cover mobile numbers; local
+  // Digital Construct Call Center's UK and Australian registrations cover mobile numbers; local
   // numbers there need a local address we don't have.
   const kind: NumberSelection["kind"] = soldNumberKind(countryCode, input.selection?.kind);
   const selection: NumberSelection = { countryCode, kind, ...(input.selection?.areaCode ? { areaCode: input.selection.areaCode.replace(/\D/g, "") } : {}), ...(input.selection?.city ? { city: input.selection.city.trim() } : {}), ...(input.selection?.regionCode ? { regionCode: input.selection.regionCode.trim() } : {}), ...(input.selection?.postalCode ? { postalCode: input.selection.postalCode.trim() } : {}) };

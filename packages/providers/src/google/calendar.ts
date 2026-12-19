@@ -1,4 +1,4 @@
-import { assertCertificationCalendar } from "@lobbystack/shared";
+import { assertCertificationCalendar } from "@callcenter/shared";
 import { DateTime } from "luxon";
 
 import type { CalendarEventWrite, CalendarProvider } from "../calendar";
@@ -100,7 +100,7 @@ export class GoogleCalendarProvider implements CalendarProvider {
         const start = eventTime(event.start);
         const end = eventTime(event.end);
         if (!start?.isValid || !end?.isValid || end <= start) throw new Error("Google Calendar returned an invalid busy interval.");
-        // The id lets booking tell LobbyStack's own appointment events apart from outside ones.
+        // The id lets booking tell Digital Construct Call Center's own appointment events apart from outside ones.
         blocks.push({ startsAt: start.toUTC().toISO()!, endsAt: end.toUTC().toISO()!, ...(event.id ? { externalEventId: event.id } : {}) });
       }
       if (!payload.nextPageToken) return blocks;

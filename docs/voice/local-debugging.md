@@ -1,6 +1,6 @@
-# Run and debug LobbyStack on your desktop
+# Run and debug Digital Construct Call Center on your desktop
 
-This page runs LobbyStack on your desktop with Docker, debugs it in VS Code, and lets real phone calls and texts reach it through a public tunnel while your deployment keeps answering its own numbers. The commands work in PowerShell on Windows and in a terminal elsewhere. For scripted calls against the real model, see [Test a voice change before you ship it](./testing.md).
+This page runs Digital Construct Call Center on your desktop with Docker, debugs it in VS Code, and lets real phone calls and texts reach it through a public tunnel while your deployment keeps answering its own numbers. The commands work in PowerShell on Windows and in a terminal elsewhere. For scripted calls against the real model, see [Test a voice change before you ship it](./testing.md).
 
 For debugging, run Postgres and Redis in Docker and the admin and worker from source with `pnpm dev`: code reloads when you save, and breakpoints work. To run every service in Docker the way a deployment does, see [Run the whole stack in Docker](#run-the-whole-stack-in-docker).
 
@@ -48,13 +48,13 @@ Keep your own keys and overrides in `.env.local` at the repo root. `pnpm dev` an
 ```sh
 docker compose up -d postgres redis
 pnpm db:migrate
-pnpm --filter @lobbystack/telemetry build
+pnpm --filter @callcenter/telemetry build
 pnpm dev
 ```
 
 - Compose takes the database passwords and ports from `.env`: Postgres listens on `127.0.0.1:15433` and Redis on `127.0.0.1:16380`.
 - Run `pnpm db:migrate` again after you pull new migrations.
-- The admin loads `@lobbystack/telemetry` from its build output, so on a fresh clone it fails with `Can't resolve '@lobbystack/telemetry/node'` until you build it. Build it again after you pull changes to `packages/telemetry`.
+- The admin loads `@callcenter/telemetry` from its build output, so on a fresh clone it fails with `Can't resolve '@callcenter/telemetry/node'` until you build it. Build it again after you pull changes to `packages/telemetry`.
 - `pnpm dev` starts the admin on port 13000 and the worker on 13002. Each restarts or reloads when you save a file it uses.
 
 Both `http://localhost:13000/api/health/ready` and `http://localhost:13002/health/ready` should answer with `"ok":true`.
@@ -63,7 +63,7 @@ Open the dashboard at `http://localhost:13000` exactly. Sign-in only trusts `APP
 
 Sign up there. The sign-up form then waits for an emailed code, which only arrives once the worker can send email, for example through Mailpit (below). With `REQUIRE_EMAIL_VERIFICATION=false`, as in `.env.example`, you can sign in with the same email and password instead.
 
-On a fresh database, the first account starts onboarding by naming the deployment and choosing its logo. Skip that step to keep LobbyStack, or see [Brand a deployment](../branding.md). Onboarding then creates your business, and the worker publishes its first snapshot.
+On a fresh database, the first account starts onboarding by naming the deployment and choosing its logo. Skip that step to keep Digital Construct Call Center, or see [Brand a deployment](../branding.md). Onboarding then creates your business, and the worker publishes its first snapshot.
 
 With `DEPLOYMENT_MODE=self_hosted_standard`, as in `.env.example`, your business is self-hosted. It has unlimited call minutes, and onboarding skips the mobile number check after the test call. On the number step, choose **I'll add a number later**. The local worker can't buy numbers without `TWILIO_SIP_TRUNK_SID`, which this setup leaves empty, so [Attach the number to a local business](#attach-the-number-to-a-local-business) adds a test number instead.
 
@@ -111,7 +111,7 @@ Add `.vscode/launch.json`, which Git ignores in this repo:
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "LobbyStack dev",
+      "name": "Digital Construct Call Center dev",
       "type": "node-terminal",
       "request": "launch",
       "command": "pnpm dev",
@@ -228,7 +228,7 @@ TWILIO_STATUS_CALLBACK_URL=https://your-dev-domain.ngrok-free.app/api/webhooks/t
 The local dashboard only adds numbers by buying new ones, so add the test number's row directly:
 
 ```sh
-docker compose exec postgres psql -U postgres -d lobbystack
+docker compose exec postgres psql -U postgres -d callcenter
 ```
 
 ```sql
@@ -266,12 +266,12 @@ A phone call keeps running while you're paused:
 
 | What you see | Likely cause |
 | --- | --- |
-| The admin or worker can't connect as a `lobbystack_` role: `is not permitted to log in`, `does not exist`, or `password authentication failed` | Postgres started with a CRLF `roles.sh`, or the passwords in `.env` changed after its first start. See [Keep Linux line endings on Windows](#keep-linux-line-endings-on-windows) |
+| The admin or worker can't connect as a `callcenter_` role: `is not permitted to log in`, `does not exist`, or `password authentication failed` | Postgres started with a CRLF `roles.sh`, or the passwords in `.env` changed after its first start. See [Keep Linux line endings on Windows](#keep-linux-line-endings-on-windows) |
 | `pnpm env:generate` says it generated 0 secrets | `.env.example` has CRLF line endings |
 | The admin or worker container keeps restarting and logs `must not use a placeholder value in production` | `.env` still has the placeholder secrets from `.env.example` |
 | Docker says `Ports are not available` | Another program, or a port range Windows reserved, holds the port. `netsh interface ipv4 show excludedportrange protocol=tcp` lists the reserved ranges. Change the port in `.env`, along with the URLs that contain it |
 | Sign-in fails with `Invalid origin` | The dashboard isn't open at `APP_BASE_URL` |
-| The admin fails with `Can't resolve '@lobbystack/telemetry/node'` | Build it with `pnpm --filter @lobbystack/telemetry build` |
+| The admin fails with `Can't resolve '@callcenter/telemetry/node'` | Build it with `pnpm --filter @callcenter/telemetry build` |
 | The webhook answers 400 `Invalid signature.` to real calls in the ngrok inspector | `OPENAI_WEBHOOK_SECRET` is your deployment's secret, not the local endpoint's |
 | The check request answers 500 instead of `Invalid signature.` | The admin has no `OPENAI_API_KEY`. Add it and restart `pnpm dev` |
 | The local admin logs `incoming call for a number this deployment doesn't serve` for your test call | The number isn't in the local `phone_numbers` table, or isn't `active` |

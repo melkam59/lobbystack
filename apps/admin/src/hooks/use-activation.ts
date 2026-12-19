@@ -21,7 +21,7 @@ export type Activation = {
   websiteImport: WebsiteImportSummary | null;
 };
 
-const REPORTED_FIRST_CALL_KEY = "lobbystack.activation.firstCallReported";
+const REPORTED_FIRST_CALL_KEY = "callcenter.activation.firstCallReported";
 
 /**
  * PostHog needs one event the first time an operator hears their own agent.

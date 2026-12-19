@@ -36,7 +36,7 @@ function fakeTelnyx(groupStatus = "pending-approval", hang?: string) {
 const submission = {
   countryCode: "ES",
   kind: "local" as const,
-  label: "LobbyStack registration-1",
+  label: "Digital Construct Call Center registration-1",
   businessName: "Panadería Ruiz",
   fields: { "rt-cif": "B12345678", first_name: "Lucía", last_name: "Ruiz" },
   address: { street: "Calle Mayor 1", city: "Madrid", postalCode: "28013", countryCode: "ES" },

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import type { JobQueue } from "@lobbystack/jobs";
+import type { JobQueue } from "@callcenter/jobs";
 
 import { configureSchedulers, type Schedule } from "./scheduler";
 

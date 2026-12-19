@@ -2,8 +2,8 @@ import { createHmac, randomBytes } from "node:crypto";
 
 import { and, desc, eq, isNull, lt, or, sql } from "drizzle-orm";
 
-import { apiKeys, auditLogs, users, withBusinessTransaction } from "@lobbystack/db";
-import { API_KEY_PREFIX, businessApiKeyScopes, isApiKeyScope, isBusinessApiKeyScope, isPlatformOnlyScope, type ApiKeyScope, type BusinessApiKeyScope } from "@lobbystack/shared";
+import { apiKeys, auditLogs, users, withBusinessTransaction } from "@callcenter/db";
+import { API_KEY_PREFIX, businessApiKeyScopes, isApiKeyScope, isBusinessApiKeyScope, isPlatformOnlyScope, type ApiKeyScope, type BusinessApiKeyScope } from "@callcenter/shared";
 
 import { requireBusinessAdmin } from "../../authz";
 import { requireBusinessCapability } from "../businessAccess";
@@ -17,7 +17,7 @@ import { disableWebhookEndpointsInTransaction } from "./webhooks";
 // table alone can't be checked against guessed keys. Keys carry 192 random
 // bits, so a slow password hash adds nothing and would break indexed lookup.
 const KEY_PATTERN = /^lsk_[0-9a-f]{8}_[A-Za-z0-9_-]{32}$/;
-const PEPPER_LABEL = "lobbystack:api-key-hash:v1";
+const PEPPER_LABEL = "callcenter:api-key-hash:v1";
 
 type Environment = Readonly<Record<string, string | undefined>>;
 

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ transaction: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/db", async (original) => ({ ...await original<typeof import("@lobbystack/db")>(), withBusinessTransaction: fixture.transaction }));
+vi.mock("@callcenter/db", async (original) => ({ ...await original<typeof import("@callcenter/db")>(), withBusinessTransaction: fixture.transaction }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { setBrandHeaders } from "@/lib/request-brand";

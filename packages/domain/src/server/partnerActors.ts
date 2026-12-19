@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
 
-import { partnerMembers, type DatabaseTransaction, type RlsContext } from "@lobbystack/db";
-import { keyHasScope, type PartnerRole, type partnerOwnerScopes } from "@lobbystack/shared";
+import { partnerMembers, type DatabaseTransaction, type RlsContext } from "@callcenter/db";
+import { keyHasScope, type PartnerRole, type partnerOwnerScopes } from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import type { PartnerActor } from "./partners";

@@ -7,23 +7,23 @@ vi.mock("next/navigation", () => ({
   redirect: vi.fn((to: string) => { throw Object.assign(new Error("NEXT_REDIRECT"), { to }); }),
   notFound: vi.fn(() => { throw Object.assign(new Error("NEXT_NOT_FOUND"), { notFound: true }); }),
 }));
-vi.mock("@lobbystack/domain", () => ({ listUserPartners: vi.fn(async () => fixture.partners) }));
+vi.mock("@callcenter/domain", () => ({ listUserPartners: vi.fn(async () => fixture.partners) }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => fixture.session }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: {} }) }));
 
-import { listUserPartners } from "@lobbystack/domain";
+import { listUserPartners } from "@callcenter/domain";
 import PartnerConsoleHome from "./page";
 
 const FIRST = "5b1f6c43-34a5-4a8e-9a43-6c1f8d5f1c11";
 const SECOND = "0d6f9c1e-2b7a-4c55-8f0e-3a9b1d2c4e5f";
 /** The headers the proxy sets on a partner's host. */
-const onPartnerHost = (partnerId: string) => new Headers({ "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+const onPartnerHost = (partnerId: string) => new Headers({ "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" });
 
 beforeEach(() => {
   vi.clearAllMocks();
   fixture.session = { user: { id: "user" } };
   fixture.partners = [];
-  fixture.headers = new Headers({ "x-lobbystack-brand": "host" });
+  fixture.headers = new Headers({ "x-callcenter-brand": "host" });
 });
 
 it("opens the console on the person's first partner, on the host's domain", async () => {

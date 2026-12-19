@@ -1,14 +1,14 @@
-import { demoSnapshot, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, type BusinessContextSnapshot } from "@callcenter/shared";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@lobbystack/domain", async () => ({
+vi.mock("@callcenter/domain", async () => ({
   countKnowledgeTokens: (await import("../../domain/src/knowledgeRanking")).countKnowledgeTokens,
   KNOWLEDGE_SEARCH_TOKEN_BUDGET: 3000,
   knowledgeQueryTerms: (await import("../../domain/src/knowledgeRanking")).knowledgeQueryTerms,
   requestTeamForWidgetChat: vi.fn(),
 }));
 
-import { requestTeamForWidgetChat } from "@lobbystack/domain";
+import { requestTeamForWidgetChat } from "@callcenter/domain";
 import { createAgentTools, type AgentToolContext } from "./tools";
 
 type Execute = (input: object, options: object) => Promise<Record<string, unknown>>;

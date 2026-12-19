@@ -4,7 +4,7 @@ seoTitle: "Virtuelna sekretarica: ponude i cene za male firme, 2026"
 description: "Ponuda za uslugu odgovaranja na pozive: mesečna osnovica plus cena po minutu ili pozivu. Za 40 poziva mesečno, uživo košta od $127 do $497, a AI od $25.25 do $99."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/best-answering-service-for-small-business-hero.webp"
@@ -13,9 +13,9 @@ locale: "sr"
 canonicalSlug: "best-answering-service-for-small-business"
 ---
 
-Najbolja **usluga odgovaranja na pozive** za malu firmu je PATLive ako želite osobu na svakom pozivu, Smith.ai ako želite AI iza koga stoje agenti uživo, a AI recepcioner, na primer AI-Receptionist.com, LobbyStack ili Upfirst, ako Vam je cena najvažnija. Za 40 poziva od po tri minuta mesečno, ponuda za virtuelnu sekretaricu uživo sa spiska ispod iznosi od $127 do $497, a za AI pakete od $25.25 do $99. Sve cenovnike i račune za 100 i 200 poziva pogledajte u tekstu [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
+Najbolja **usluga odgovaranja na pozive** za malu firmu je PATLive ako želite osobu na svakom pozivu, Smith.ai ako želite AI iza koga stoje agenti uživo, a AI recepcioner, na primer AI-Receptionist.com, Digital Construct ili Upfirst, ako Vam je cena najvažnija. Za 40 poziva od po tri minuta mesečno, ponuda za virtuelnu sekretaricu uživo sa spiska ispod iznosi od $127 do $497, a za AI pakete od $25.25 do $99. Sve cenovnike i račune za 100 i 200 poziva pogledajte u tekstu [koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
-Cene smo proverili 7. decembra 2026. na stranici sa cenama svakog dobavljača, u američkim dolarima bez poreza. Ako Vam je firma u Francuskoj, francuske dobavljače sa cenama u evrima poredimo u vodiču o [eksternom call centru za firme u Francuskoj](/sr/blog/outsourced-phone-answering-france/). LobbyStack je sastavio ovaj spisak i prodaje AI recepcionera, pa se nalazi u AI delu, označen kao naš.
+Cene smo proverili 7. decembra 2026. na stranici sa cenama svakog dobavljača, u američkim dolarima bez poreza. Ako Vam je firma u Francuskoj, francuske dobavljače sa cenama u evrima poredimo u vodiču o [eksternom call centru za firme u Francuskoj](/sr/blog/outsourced-phone-answering-france/). Digital Construct je sastavio ovaj spisak i prodaje AI recepcionera, pa se nalazi u AI delu, označen kao naš.
 
 ## Koja je najbolja usluga odgovaranja na pozive za male firme?
 
@@ -34,7 +34,7 @@ Naš obrazac poziva: 40 poziva mesečno od po 3 minuta, ukupno 120 minuta. Posle
 | Dugi pozivi, naplata po pozivu | [Smith.ai Virtual Front Desk](https://smith.ai/pricing/receptionists) | Ljudi | $300 za 30 poziva | $415 |
 | AI iza koga stoje agenti uživo | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, uz prebacivanje na ljude | $50 za 25 poziva | $95 na paketu Basic, $150 na paketu Pro |
 | Ljudi i AI u jednom paketu | [Abby Connect](https://www.abby.com/pricing/) | Ljudi i AI | $164 za 50 Abby minuta | $394.30 |
-| AI za pozivaoce na mnogo jezika, sa zakazivanjem (naš) | [LobbyStack Starter](/sr/pricing/) | AI | $30 za 150 min | $30 |
+| AI za pozivaoce na mnogo jezika, sa zakazivanjem (naš) | [Digital Construct Starter](/sr/pricing/) | AI | $30 za 150 min | $30 |
 | AI sa naplatom po pozivu | [Upfirst](https://upfirst.ai/pricing) | AI | $24.95 za 30 poziva | $39.95 |
 | AI za pozivaoce koji se vraćaju | [Goodcall](https://www.goodcall.com/pricing) | AI | $79 za 100 jedinstvenih pozivalaca | $79 |
 
@@ -46,7 +46,7 @@ Usluga uživo stavlja osobu na poziv i naplaćuje po minutu ili po pozivu. AI us
 
 **Usluge odgovaranja uživo** odgovaraju pozivima koji traže procenu: nezadovoljan klijent, dug prijem podataka, pozivalac koji želi osobu. To vreme plaćate, pa paketi uživo sa ovog spiska koštaju od $127 do $497 za 40 poziva.
 
-**AI usluge odgovaranja** koštaju manje za isti obim, od $25.25 do $99 za 40 poziva na AI i hibridnim paketima sa spiska. LobbyStack Starter košta $30 za 150 minuta i odgovara na 10 poziva istovremeno. AI prati pravila koja napišete, pa odlučite kada treba da preusmeri poziv ili primi poruku.
+**AI usluge odgovaranja** koštaju manje za isti obim, od $25.25 do $99 za 40 poziva na AI i hibridnim paketima sa spiska. Digital Construct Starter košta $30 za 150 minuta i odgovara na 10 poziva istovremeno. AI prati pravila koja napišete, pa odlučite kada treba da preusmeri poziv ili primi poruku.
 
 **Hibridne usluge** nude kompanije koje imaju i AI i recepcionere uživo, pa nezadovoljan pozivalac ili neobično pitanje i dalje stižu do osobe. Smith.ai i Moneypenny prodaju AI pakete sa naplatom po pozivu koji prebacuju pozive njihovim ljudima, a Abby Connect troši ljudske i AI minute iz istog paketa.
 
@@ -145,7 +145,7 @@ Na dan 7. decembra 2026. Moneypenny naplaćuje $165 mesečno za 50 minuta odgova
 
 ## Najbolje AI usluge odgovaranja na pozive
 
-AI recepcioner odgovara pomoću softvera, a zatim zakazuje, preusmerava ili prima poruku po Vašim pravilima. Na stranici [AI usluga odgovaranja na pozive za male firme](/sr/solutions/ai-phone-answering/) vidite kako LobbyStack vodi poziv. Pet usluga ispod ređamo po ceni za 40 poziva. Za Dialzaru nismo pisali poseban profil. Košta $29 za 60 minuta plus $0.48 po dodatnom minutu, ili $57.80 za 40 poziva, i odgovara na 10 jezika, uključujući engleski i španski.
+AI recepcioner odgovara pomoću softvera, a zatim zakazuje, preusmerava ili prima poruku po Vašim pravilima. Na stranici [AI usluga odgovaranja na pozive za male firme](/sr/solutions/ai-phone-answering/) vidite kako Digital Construct vodi poziv. Pet usluga ispod ređamo po ceni za 40 poziva. Za Dialzaru nismo pisali poseban profil. Košta $29 za 60 minuta plus $0.48 po dodatnom minutu, ili $57.80 za 40 poziva, i odgovara na 10 jezika, uključujući engleski i španski.
 
 ### AI-Receptionist.com
 
@@ -153,17 +153,17 @@ AI recepcioner odgovara pomoću softvera, a zatim zakazuje, preusmerava ili prim
 - **Za 40 poziva:** $25.25 sa 45 Booster minuta. Booster minute kupujete u paketima i one ne ističu.
 - **Uključeno:** zakazivanje u Google Calendar i preusmeravanje na paketu od $14, koji prima 2 poziva istovremeno. Spisak paketa navodi SMS poruke od paketa Solopreneur od $99.
 - **Jezici i pokrivenost:** 55+ jezika, samo SAD i Kanada, i proba od 7 dana sa 30 minuta za prave pozive, bez kartice.
-- **Gde je bolji:** ima najnižu ulaznu cenu koju smo našli, oko $0.187 po minutu, ispod LobbyStack Starter cene od $0.20.
+- **Gde je bolji:** ima najnižu ulaznu cenu koju smo našli, oko $0.187 po minutu, ispod Digital Construct Starter cene od $0.20.
 - **Izaberite ga ako** želite najjeftiniji početak i ne trebaju Vam SMS poruke.
 
-### LobbyStack (naš)
+### Digital Construct (naš)
 
-- **Cena (proverena 7. decembra 2026.):** Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pogledajte [LobbyStack cene](/sr/pricing/).
-- **Kako naplaćuje:** po sekundi, bez zaokruživanja, pa poziv od 90 sekundi troši 1.5 minuta. LobbyStack ne računa pozive kraće od 10 sekundi ni pozive koje recepcioner završi kao spam.
+- **Cena (proverena 7. decembra 2026.):** Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pogledajte [Digital Construct cene](/sr/pricing/).
+- **Kako naplaćuje:** po sekundi, bez zaokruživanja, pa poziv od 90 sekundi troši 1.5 minuta. Digital Construct ne računa pozive kraće od 10 sekundi ni pozive koje recepcioner završi kao spam.
 - **Uključeno:** zakazivanje u Google Calendar, Cal.com ili Calendly na osnovu Vašeg radnog vremena, usluga i osoblja, SMS potvrde i podsetnici 24 sata unapred na brojeve iz SAD, Kanade i Portorika kada pozivalac pristane, i 20 pokušaja preusmeravanja mesečno.
 - **Jezici:** svaki poziv počinje na podrazumevanom jeziku firme, a recepcioner prelazi na drugi jezik kada pozivalac govori drugim jezikom, među više od 70 jezika na OpenAI GPT-Live modelu.
 - **Brojevi i aktivacija:** brojevi u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu, ili prosledite postojeći broj. Free odgovara na 5 poziva istovremeno, Starter na 10, a Pro nema ograničenje. Nema naknade za aktivaciju ni na jednom paketu, a pretplatu otkazujete kad god želite, bez naknade za otkazivanje. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice.
-- **Gde zaostaje:** nema osobe na liniji, od kalendara podržava samo Google Calendar, Cal.com i Calendly i nema sinhronizaciju sa softverom za ordinacije ili terenski servis. LobbyStack preusmerava pozive bez najave. AI ne odgovara na SMS poruke, a LobbyStack ne tvrdi da ispunjava HIPAA.
+- **Gde zaostaje:** nema osobe na liniji, od kalendara podržava samo Google Calendar, Cal.com i Calendly i nema sinhronizaciju sa softverom za ordinacije ili terenski servis. Digital Construct preusmerava pozive bez najave. AI ne odgovara na SMS poruke, a Digital Construct ne tvrdi da ispunjava HIPAA.
 - **Izaberite ga ako** želite odgovor na svaki poziv i zakazivanje za $30 mesečno, Vaš tim preuzima hitna preusmerenja, a Vaši pozivaoci govore različite jezike.
 
 ### Upfirst
@@ -172,7 +172,7 @@ AI recepcioner odgovara pomoću softvera, a zatim zakazuje, preusmerava ili prim
 - **Uključeno na svakom paketu:** zakazivanje u Google, Outlook, Clio, Acuity, Calendly ili Square, plus najavljena preusmerenja i SMS poruke u oba smera.
 - **Ne naplaćuje:** spam pozive koje njegov AI blokira.
 - **Jezici i proba:** 30+ jezika, proba od 14 dana bez kartice i prenos broja bez doplate.
-- **Gde je bolji:** povezuje se sa više kalendara od LobbyStack-a, a zakazivanje, preusmeravanje i SMS daje na najjeftinijem paketu.
+- **Gde je bolji:** povezuje se sa više kalendara od CallCenter-a, a zakazivanje, preusmeravanje i SMS daje na najjeftinijem paketu.
 - **Izaberite ga ako** zakazujete u Outlook, Clio, Acuity ili Square, ili Vam pozivi traju dugo.
 
 ### Rosie
@@ -180,7 +180,7 @@ AI recepcioner odgovara pomoću softvera, a zatim zakazuje, preusmerava ili prim
 - **Cena (proverena 7. decembra 2026.):** $49 za 250 minuta ili $149 za 1,000. Pogledajte [Rosie cene](https://heyrosie.com/pricing).
 - **Ograničenja:** zakazivanje u kalendar, preusmeravanje i SMS tokom poziva počinju od $149, a paket od $49 umesto toga šalje SMS sa linkom za zakazivanje. Pročitajte [kako funkcionišu Rosie paketi i ograničenja](/sr/blog/rosie-ai-alternative/).
 - **Jezici i proba:** engleski i španski, uz probu od 7 dana.
-- **Gde je bolji:** oko $0.196 po minutu na ulaznom paketu, ispod cene LobbyStack Starter paketa.
+- **Gde je bolji:** oko $0.196 po minutu na ulaznom paketu, ispod cene Digital Construct Starter paketa.
 - **Izaberite ga ako** Vam je primanje poruka važnije od zakazivanja.
 
 ### Goodcall
@@ -212,45 +212,45 @@ Prvo odlučite ko mora da se javi: osoba, AI ili AI uz osobu u pozadini. Zatim p
 
 ### Uskladite jedinicu naplate sa trajanjem poziva
 
-Paketi po minutu idu u korist kratkim pozivima, paketi po pozivu dugim (Smith.ai, Upfirst), a paketi po pozivaocu klijentima koji se vraćaju (Goodcall). I zaokruživanje menja račun. SAS, Davinci Virtual i LobbyStack naplaćuju po sekundi, a PATLive u koracima od 6 sekundi posle prvog minuta. Abby Connect, Ambs Call Center i Moneypenny zaokružuju na 30 sekundi, Ruby na 60 sekundi, a MAP Communications, The Perfect Answer i Answering Service Care na pun minut. Uz zaokruživanje na 60 sekundi, poziv od 40 sekundi plaćate kao pun minut.
+Paketi po minutu idu u korist kratkim pozivima, paketi po pozivu dugim (Smith.ai, Upfirst), a paketi po pozivaocu klijentima koji se vraćaju (Goodcall). I zaokruživanje menja račun. SAS, Davinci Virtual i Digital Construct naplaćuju po sekundi, a PATLive u koracima od 6 sekundi posle prvog minuta. Abby Connect, Ambs Call Center i Moneypenny zaokružuju na 30 sekundi, Ruby na 60 sekundi, a MAP Communications, The Perfect Answer i Answering Service Care na pun minut. Uz zaokruživanje na 60 sekundi, poziv od 40 sekundi plaćate kao pun minut.
 
 ### Proverite radno vreme i jezike
 
-Ruby, PATLive i AnswerFirst ne naplaćuju ništa dodatno za noći, vikende i praznike, a Abby Connect ništa dodatno za vikend. Česta pitanja kod Davinci Virtual-a navode da tim uživo radi radnim danima od 8 ujutru do 8 uveče po istočnom vremenu SAD, dok stranica o recepcionerima uživo kaže 24/7, pa pitajte pre nego što računate na noći. Većina usluga uživo sa spiska odgovara na engleskom i španskom. Od AI usluga, Upfirst navodi 30+ jezika, AI-Receptionist.com 55+, a LobbyStack prelazi na jezik pozivaoca, među više od 70 jezika.
+Ruby, PATLive i AnswerFirst ne naplaćuju ništa dodatno za noći, vikende i praznike, a Abby Connect ništa dodatno za vikend. Česta pitanja kod Davinci Virtual-a navode da tim uživo radi radnim danima od 8 ujutru do 8 uveče po istočnom vremenu SAD, dok stranica o recepcionerima uživo kaže 24/7, pa pitajte pre nego što računate na noći. Većina usluga uživo sa spiska odgovara na engleskom i španskom. Od AI usluga, Upfirst navodi 30+ jezika, AI-Receptionist.com 55+, a Digital Construct prelazi na jezik pozivaoca, među više od 70 jezika.
 
 ### Pitajte koliko koštaju zakazivanje, preusmeravanje i SMS
 
-Smith.ai recepcioneri uživo naplaćuju zakazivanje $1.50 po pozivu, a Davinci Virtual zakazuje samo na Premium paketima od $249. SAS naplaćuje $0.10 po minutu, a Ambs Call Center $0.06 po minutu dok je pozivalac povezan sa Vama. PATLive jednom naplaćuje $50 za uključivanje SMS poruka. LobbyStack šalje SMS potvrde i podsetnike za termine na brojeve iz SAD, Kanade i Portorika, ali njegov AI ne odgovara na SMS poruke.
+Smith.ai recepcioneri uživo naplaćuju zakazivanje $1.50 po pozivu, a Davinci Virtual zakazuje samo na Premium paketima od $249. SAS naplaćuje $0.10 po minutu, a Ambs Call Center $0.06 po minutu dok je pozivalac povezan sa Vama. PATLive jednom naplaćuje $50 za uključivanje SMS poruka. Digital Construct šalje SMS potvrde i podsetnike za termine na brojeve iz SAD, Kanade i Portorika, ali njegov AI ne odgovara na SMS poruke.
 
 ### Proverite naknadu za aktivaciju
 
-Davinci Virtual naplaćuje $95 za aktivaciju odgovaranja uživo, Ambs Call Center $85, Answering Service Care $50, a cenovnik AnswerConnect-a iz 2025. navodi $49.99. Moneypenny i Nexa naplaćuju naknadu za aktivaciju, ali ne objavljuju iznos. Većina ostalih ne navodi nikakvu naknadu, a LobbyStack je nema ni na jednom paketu.
+Davinci Virtual naplaćuje $95 za aktivaciju odgovaranja uživo, Ambs Call Center $85, Answering Service Care $50, a cenovnik AnswerConnect-a iz 2025. navodi $49.99. Moneypenny i Nexa naplaćuju naknadu za aktivaciju, ali ne objavljuju iznos. Većina ostalih ne navodi nikakvu naknadu, a Digital Construct je nema ni na jednom paketu.
 
 ## Česta pitanja
 
 ### Koje usluge odgovaraju na pozive na španskom?
 
-Ruby, PATLive i Abby Connect bez doplate uključuju recepcionere koji govore španski, a Moneypenny, MAP Communications, The Perfect Answer i Ambs Call Center navode španski ili dvojezično odgovaranje na svakom paketu. Smith.ai naplaćuje $1 po pozivu za liniju na španskom, Answering Service Care $1 po minutu za prevođenje uživo, a cenovnik AnswerConnect-a iz 2025. navodi španski kao dodatak. LobbyStack svaki poziv otvara na podrazumevanom jeziku firme, a zatim prelazi na jezik pozivaoca, među više od 70 jezika, uključujući španski i srpski. Radno vreme na španskom i cene poredimo u vodiču za [dvojezične usluge odgovaranja na pozive](/sr/blog/bilingual-answering-service/).
+Ruby, PATLive i Abby Connect bez doplate uključuju recepcionere koji govore španski, a Moneypenny, MAP Communications, The Perfect Answer i Ambs Call Center navode španski ili dvojezično odgovaranje na svakom paketu. Smith.ai naplaćuje $1 po pozivu za liniju na španskom, Answering Service Care $1 po minutu za prevođenje uživo, a cenovnik AnswerConnect-a iz 2025. navodi španski kao dodatak. Digital Construct svaki poziv otvara na podrazumevanom jeziku firme, a zatim prelazi na jezik pozivaoca, među više od 70 jezika, uključujući španski i srpski. Radno vreme na španskom i cene poredimo u vodiču za [dvojezične usluge odgovaranja na pozive](/sr/blog/bilingual-answering-service/).
 
 ### Mogu li da zadržim poslovni broj?
 
-Da. Kod većine usluga podesite kod operatera da prosleđuje pozive na broj koji Vam usluga da, pa pozivaoci i dalje zovu broj koji znaju. Upfirst bez doplate prenosi i same brojeve. Uz LobbyStack svoj postojeći broj prosleđujete na LobbyStack broj ili se javljate timu ako želite da ga prenesete.
+Da. Kod većine usluga podesite kod operatera da prosleđuje pozive na broj koji Vam usluga da, pa pozivaoci i dalje zovu broj koji znaju. Upfirst bez doplate prenosi i same brojeve. Uz Digital Construct svoj postojeći broj prosleđujete na Digital Construct broj ili se javljate timu ako želite da ga prenesete.
 
 ### Da li usluge odgovaranja na pozive traže ugovor?
 
-Većina ne traži. PATLive, SAS, Smith.ai i Abby Connect rade iz meseca u mesec. Davinci Virtual traži pisano obaveštenje 30 dana pre otkazivanja, Moneypenny 30 dana, a Smith.ai AI paketi 30 dana. Kod LobbyStack-a pretplatu otkazujete kad god želite u podešavanjima naplate, bez naknade za otkazivanje.
+Većina ne traži. PATLive, SAS, Smith.ai i Abby Connect rade iz meseca u mesec. Davinci Virtual traži pisano obaveštenje 30 dana pre otkazivanja, Moneypenny 30 dana, a Smith.ai AI paketi 30 dana. Kod CallCenter-a pretplatu otkazujete kad god želite u podešavanjima naplate, bez naknade za otkazivanje.
 
 ### Može li usluga odgovaranja na pozive da zakazuje termine?
 
-Može, ali cena se razlikuje. Smith.ai recepcioneri uživo naplaćuju $1.50 po zakazanom pozivu, Davinci Virtual zakazuje samo na Premium paketima od $249, a Rosie zakazuje u kalendar od $149. Upfirst, AI-Receptionist.com i LobbyStack zakazuju na najjeftinijim plaćenim paketima. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly, jedine kalendare sa kojima se povezuje.
+Može, ali cena se razlikuje. Smith.ai recepcioneri uživo naplaćuju $1.50 po zakazanom pozivu, Davinci Virtual zakazuje samo na Premium paketima od $249, a Rosie zakazuje u kalendar od $149. Upfirst, AI-Receptionist.com i Digital Construct zakazuju na najjeftinijim plaćenim paketima. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly, jedine kalendare sa kojima se povezuje.
 
 ### Da li usluge naplaćuju spam pozive?
 
-Neke ne naplaćuju. Smith.ai recepcioneri ne naplaćuju spam kada Vaše linije prenose Caller ID, a njegov AI blokira poznate spam brojeve i dozvoljava da do 10% poziva u mesecu skinete sa računa kao spam. The Perfect Answer, Upfirst i Goodcall ne stavljaju spam na račun. LobbyStack ne računa pozive kraće od 10 sekundi ni pozive koje recepcioner završi kao spam. Ambs Call Center uračunava pozive prodavaca u Vaše minute.
+Neke ne naplaćuju. Smith.ai recepcioneri ne naplaćuju spam kada Vaše linije prenose Caller ID, a njegov AI blokira poznate spam brojeve i dozvoljava da do 10% poziva u mesecu skinete sa računa kao spam. The Perfect Answer, Upfirst i Goodcall ne stavljaju spam na račun. Digital Construct ne računa pozive kraće od 10 sekundi ni pozive koje recepcioner završi kao spam. Ambs Call Center uračunava pozive prodavaca u Vaše minute.
 
 ### Postoji li besplatna usluga odgovaranja na pozive za male firme?
 
-Nijedna usluga uživo sa ovog spiska nije besplatna, a Smith.ai AI paketi počinju od $50 mesečno. LobbyStack Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice, a Goodcall nudi besplatnog demo agenta. Ostale opcije navodi naš vodič [koliko koštaju AI recepcioneri, uključujući besplatne pakete i probe](/sr/blog/ai-receptionist-savings/).
+Nijedna usluga uživo sa ovog spiska nije besplatna, a Smith.ai AI paketi počinju od $50 mesečno. Digital Construct Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice, a Goodcall nudi besplatnog demo agenta. Ostale opcije navodi naš vodič [koliko koštaju AI recepcioneri, uključujući besplatne pakete i probe](/sr/blog/ai-receptionist-savings/).
 
 ## Zaključak
 
@@ -258,8 +258,8 @@ Birajte prema tome ko mora da se javi na Vaš telefon.
 
 - **Osoba na svakom pozivu:** PATLive zbog objavljenog cenovnika i probe od 14 dana, Specialty Answering Service zbog naplate po sekundi i niskog prekoračenja, ili Ruby zbog premium osoblja 24/7 sa uključenim španskim. AnswerNet ima najjeftinije objavljene pakete po minutu ako Vaši pozivaoci govore engleski.
 - **AI uz ljude u pozadini:** Smith.ai ako želite AI paket sa naplatom po pozivu od $50, ili Abby Connect ako želite jedan tim za oboje.
-- **Samo AI:** LobbyStack ako želite odgovor na svaki poziv i zakazivanje u Google Calendar, Cal.com ili Calendly za $30 mesečno, Vaš tim preuzima hitna preusmerenja, a pozivaoci govore različite jezike. AI-Receptionist.com ima jeftiniji plaćeni paket ($14), Upfirst se povezuje sa više kalendara, a Goodcall odgovara firmama čiji se klijenti često vraćaju.
+- **Samo AI:** Digital Construct ako želite odgovor na svaki poziv i zakazivanje u Google Calendar, Cal.com ili Calendly za $30 mesečno, Vaš tim preuzima hitna preusmerenja, a pozivaoci govore različite jezike. AI-Receptionist.com ima jeftiniji plaćeni paket ($14), Upfirst se povezuje sa više kalendara, a Goodcall odgovara firmama čiji se klijenti često vraćaju.
 
-Ako Vam treba osoba na svakom pozivu ili sinhronizacija sa softverom za ordinacije ili terenski servis, LobbyStack nije pravi izbor. Izaberite uslugu uživo ili rešenje napravljeno za Vašu delatnost.
+Ako Vam treba osoba na svakom pozivu ili sinhronizacija sa softverom za ordinacije ili terenski servis, Digital Construct nije pravi izbor. Izaberite uslugu uživo ili rešenje napravljeno za Vašu delatnost.
 
-**[Isprobajte LobbyStack besplatno](https://app.lobbystack.com/sr/signup).** Unesite podatke o firmi i pozdrav, a zatim testirajte recepcionera sa 30 minuta razgovora mesečno i brojem telefona besplatno 14 dana, bez kartice. Da biste zadržali broj, izaberite Starter za $30 mesečno, bez naknade za aktivaciju, a pretplatu otkazujete kad god želite. Uporedite pakete na stranici [LobbyStack cene](/sr/pricing/).
+**[Isprobajte Digital Construct besplatno](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup).** Unesite podatke o firmi i pozdrav, a zatim testirajte recepcionera sa 30 minuta razgovora mesečno i brojem telefona besplatno 14 dana, bez kartice. Da biste zadržali broj, izaberite Starter za $30 mesečno, bez naknade za aktivaciju, a pretplatu otkazujete kad god želite. Uporedite pakete na stranici [Digital Construct cene](/sr/pricing/).

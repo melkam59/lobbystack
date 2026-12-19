@@ -33,7 +33,7 @@ const createHookTrigger = ({ key, noun, label, description, event, resource, lis
       method: 'DELETE',
       skipThrowForStatus: true,
     });
-    // The endpoint may already be gone if someone deleted it in LobbyStack.
+    // The endpoint may already be gone if someone deleted it in Digital Construct Call Center.
     if (response.status === 404) return { id, deleted: true };
     if (response.status >= 400) response.throwForStatus();
     return response.data.data;
@@ -43,12 +43,12 @@ const createHookTrigger = ({ key, noun, label, description, event, resource, lis
     const secret = bundle.subscribeData && bundle.subscribeData.secret;
     let payload = bundle.cleanedRequest || {};
     // Subscriptions made before signatures were checked have no secret.
-    // LOBBYSTACK_SKIP_WEBHOOK_SIGNATURE=1 (zapier-platform env:set) turns the
+    // CALLCENTER_SKIP_WEBHOOK_SIGNATURE=1 (zapier-platform env:set) turns the
     // check off without a new version if Zapier ever changes rawRequest.
-    if (secret && process.env.LOBBYSTACK_SKIP_WEBHOOK_SIGNATURE !== '1') {
+    if (secret && process.env.CALLCENTER_SKIP_WEBHOOK_SIGNATURE !== '1') {
       const result = verifyDelivery(secret, bundle.rawRequest);
       if (!result.ok) {
-        throw new z.errors.Error(`Ignored a webhook delivery that LobbyStack did not sign (${result.reason}).`, 'invalid_signature', 401);
+        throw new z.errors.Error(`Ignored a webhook delivery that Digital Construct Call Center did not sign (${result.reason}).`, 'invalid_signature', 401);
       }
       // Read the event from the exact bytes that were verified.
       payload = JSON.parse(bundle.rawRequest.content);

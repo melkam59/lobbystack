@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { listTimeOffBetween, MAX_APPOINTMENT_RANGE_DAYS, saveTimeOff } from "@lobbystack/domain";
+import { listTimeOffBetween, MAX_APPOINTMENT_RANGE_DAYS, saveTimeOff } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

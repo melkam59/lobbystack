@@ -7,7 +7,7 @@ canonicalSlug: "call-summaries"
 category: "Improvement"
 ---
 
-LobbyStack now writes call summaries with a stronger focus on what happened, what the caller wanted, and what should happen next. You can review missed opportunities, urgent requests, new leads, and appointments without replaying every recording.
+Digital Construct now writes call summaries with a stronger focus on what happened, what the caller wanted, and what should happen next. You can review missed opportunities, urgent requests, new leads, and appointments without replaying every recording.
 
 Follow-up notes are also more consistent. When a call needs human attention, the dashboard highlights the useful context first: caller details, intent, urgency, and the action your team should consider.
 

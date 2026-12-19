@@ -2,14 +2,14 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 
-import { businesses, productEvents, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, productEvents, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 
-import { buildPostHogAiGenerationProperties, getPostHogBusinessGroupKey, getPostHogDistinctIdForBusinessSystem, redactTelemetryProperties, validateTelemetryEvent, type DeploymentMode, type TelemetryEventName, type TelemetryProperties } from "@lobbystack/telemetry";
-import { getMeter } from "@lobbystack/telemetry/node";
+import { buildPostHogAiGenerationProperties, getPostHogBusinessGroupKey, getPostHogDistinctIdForBusinessSystem, redactTelemetryProperties, validateTelemetryEvent, type DeploymentMode, type TelemetryEventName, type TelemetryProperties } from "@callcenter/telemetry";
+import { getMeter } from "@callcenter/telemetry/node";
 import type { DomainContext } from "./context";
 import { recordUnitEconomicsEvent } from "./unitEconomics";
 
-const validationFailures = getMeter("lobbystack-domain").createCounter("telemetry.validation_failed", { unit: "{failure}" });
+const validationFailures = getMeter("callcenter-domain").createCounter("telemetry.validation_failed", { unit: "{failure}" });
 
 type ProductEventInput = { name: TelemetryEventName; distinctId: string; businessId?: string; actorType?: "system" | "worker"; deploymentMode?: DeploymentMode; properties: TelemetryProperties };
 

@@ -1,9 +1,9 @@
 -- A partner's business pays its partner for a package through the partner's
--- own Stripe account (ADR 0009), or the partner bills it outside LobbyStack.
+-- own Stripe account (ADR 0009), or the partner bills it outside Digital Construct Call Center.
 -- Its billing account names the package it's sold and keeps what Stripe last
 -- said of its subscription, which lives on the partner's account as a direct
 -- charge. A partner's business with no package is billed outside
--- LobbyStack: live, with no allowance of its own. Every partner business
+-- Digital Construct Call Center: live, with no allowance of its own. Every partner business
 -- made before this file has none, so each stays as it was.
 
 ALTER TABLE public.billing_accounts
@@ -70,7 +70,7 @@ EXECUTE FUNCTION app.check_billing_account_package();
 -- A business's own operators pass the billing account's RLS policy, and both
 -- runtime roles may write it, so without this they could give themselves a
 -- package or a live subscription, or delete the account to leave a package
--- business billed outside LobbyStack. Only the system actor, which partner
+-- business billed outside Digital Construct Call Center. Only the system actor, which partner
 -- operations, checkouts and the Connect webhook run as, sets these columns or
 -- deletes an account that has them. Deleting a business still deletes its
 -- account: the cascade runs as the table's owner.
@@ -81,7 +81,7 @@ SECURITY INVOKER
 SET search_path = public, pg_catalog
 AS $$
 BEGIN
-  IF current_user IN ('lobbystack_app', 'lobbystack_worker') AND app.current_actor_type() <> 'system' THEN
+  IF current_user IN ('callcenter_app', 'callcenter_worker') AND app.current_actor_type() <> 'system' THEN
     RAISE EXCEPTION 'package_billing_locked' USING ERRCODE = '42501';
   END IF;
   IF TG_OP = 'DELETE' THEN
@@ -133,13 +133,13 @@ CREATE POLICY partner_packages_business_read ON public.partner_packages FOR SELE
         AND account.package_id = partner_packages.id
     )
   );
-GRANT SELECT ON public.partner_packages TO lobbystack_worker;
+GRANT SELECT ON public.partner_packages TO callcenter_worker;
 
--- A partner's business is live while it's billed outside LobbyStack, which
+-- A partner's business is live while it's billed outside Digital Construct Call Center, which
 -- is when it has no package, or while its package's Stripe subscription is
 -- paying, past_due included, as loadEntitlement says in packages/domain. A
 -- deployment without Stripe Connect bills every partner business outside
--- LobbyStack, which only loadEntitlement can tell, since it reads the
+-- Digital Construct Call Center, which only loadEntitlement can tell, since it reads the
 -- deployment's configuration: there this still asks for the subscription,
 -- and only the number claims ask it, which 0135 refuses partner businesses
 -- on the cloud. A direct business keeps the rule 0127 set.
@@ -185,10 +185,10 @@ AS $$
   WHERE business.partner_id = p_partner_id
     AND business.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     AND app.partner_role(p_partner_id) IN ('owner', 'admin')
   ORDER BY business.id
 $$;
 REVOKE ALL ON FUNCTION app.list_partner_business_billing(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_partner_business_billing(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_partner_business_billing(uuid) TO callcenter_app;

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
-import type { Database } from "@lobbystack/db";
+import type { Database } from "@callcenter/db";
 
 import { forgetCachedBrands, resolveHostBrand } from "./brands";
 

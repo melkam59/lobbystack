@@ -54,7 +54,7 @@ describe("the phone tab bar", () => {
   });
 
   it("puts a dot on a tab where the sidebar shows a count", () => {
-    window.localStorage.setItem("lobbystack:appointments-seen:business", String(Date.parse("2026-10-16T10:00:00Z")));
+    window.localStorage.setItem("callcenter:appointments-seen:business", String(Date.parse("2026-10-16T10:00:00Z")));
     const { nav } = setup({ appointments: [{ id: "new", createdAt: "2026-10-16T11:00:00Z" }] });
     const appointments = within(nav).getByRole("link", { name: /mobileNav\.tabs\.appointments/ });
     expect(appointments.querySelector("[data-attention-dot]")).toBeTruthy();

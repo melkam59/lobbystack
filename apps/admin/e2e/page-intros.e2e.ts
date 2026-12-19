@@ -35,7 +35,7 @@ test("a new owner sees each page's intro card once, saved across reloads", async
     const inboxCard = page.getByRole("dialog", { name: intros.pages.inbox.title });
     await expect(inboxCard).toBeVisible();
     await expect(inboxCard.getByText(intros.pages.inbox.what)).toBeVisible();
-    await expect(inboxCard.getByRole("link", { name: intros.actions.readGuide })).toHaveAttribute("href", "https://docs.lobbystack.com/dashboard/inbox");
+    await expect(inboxCard.getByRole("link", { name: intros.actions.readGuide })).toHaveAttribute("href", "https://docs.callcenter.srv1912542.hstgr.cloud/dashboard/inbox");
     const closed = page.waitForResponse(recorded("inbox"));
     await inboxCard.getByRole("button", { name: intros.actions.getStarted }).click();
     expect((await closed).ok()).toBe(true);

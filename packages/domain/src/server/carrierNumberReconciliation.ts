@@ -1,7 +1,7 @@
 import { and, eq, isNotNull } from "drizzle-orm";
 
-import { businesses, phoneNumbers, withBusinessTransaction, withDispatcherTransaction, type Database } from "@lobbystack/db";
-import type { CarrierId, NumberInventory } from "@lobbystack/providers/telephony/types";
+import { businesses, phoneNumbers, withBusinessTransaction, withDispatcherTransaction, type Database } from "@callcenter/db";
+import type { CarrierId, NumberInventory } from "@callcenter/providers/telephony/types";
 
 import { markNumberMissingAtCarrier, UNPAID_RECLAIM_REASONS } from "./carrierMissingNumber";
 import type { DomainContext } from "./context";

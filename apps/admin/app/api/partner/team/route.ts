@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { changePartnerMemberRole, invitePartnerMember, listPartnerTeam, removePartnerMember, revokePartnerInvitation } from "@lobbystack/domain";
-import { isPartnerRole, isUuid } from "@lobbystack/shared";
+import { changePartnerMemberRole, invitePartnerMember, listPartnerTeam, removePartnerMember, revokePartnerInvitation } from "@callcenter/domain";
+import { isPartnerRole, isUuid } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";
 import { partnerRoute } from "@/lib/partner-request";

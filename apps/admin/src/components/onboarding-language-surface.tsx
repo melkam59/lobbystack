@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { normalizeRuntimeLocale, resolveOnboardingRoute, runtimeLocales, stageAfterWebsite, type RuntimeLocale } from "@lobbystack/shared";
+import { normalizeRuntimeLocale, resolveOnboardingRoute, runtimeLocales, stageAfterWebsite, type RuntimeLocale } from "@callcenter/shared";
 import { useTranslation } from "react-i18next";
 
 import { useTelemetry } from "@/components/product-analytics";

@@ -1,4 +1,4 @@
-import { createQueue, type JobQueue, type JobType } from "@lobbystack/jobs";
+import { createQueue, type JobQueue, type JobType } from "@callcenter/jobs";
 
 /** A job scheduler as last set in Redis; `every` is 0 once removed. */
 export type Schedule = { queue: JobQueue; name: string; type: JobType; every: number; businessId: string | null };

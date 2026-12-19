@@ -10,7 +10,7 @@
  * Components still keep text in elements of their own; this is the backstop.
  */
 
-const installed = Symbol.for("lobbystack.domTranslationGuard");
+const installed = Symbol.for("callcenter.domTranslationGuard");
 
 type GuardedPrototype = typeof Node.prototype & { [installed]?: true };
 

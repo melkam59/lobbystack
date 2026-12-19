@@ -2,17 +2,17 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { businessMemberships, businesses, calendarConnections, calls, contacts, conversations, createDatabaseClient, messages, operatorNotificationDeliveries, outboxMessages, users, withBusinessTransaction } from "@lobbystack/db";
-import { appendMessage, claimOperatorNotificationDelivery, claimSmsDelivery, defaultOperatorNotificationEventPreferences, getNotificationPreferences, loadOperatorNotificationDelivery, markCalendarConnectionSync, markOperatorNotificationSent, markSmsSent, queueDailyOperatorSummaries, queueOperatorAlert, receiveInboundSms, setNotificationPreferences, setTransferState, updateSmsDeliveryStatus } from "@lobbystack/domain";
+import { businessMemberships, businesses, calendarConnections, calls, contacts, conversations, createDatabaseClient, messages, operatorNotificationDeliveries, outboxMessages, users, withBusinessTransaction } from "@callcenter/db";
+import { appendMessage, claimOperatorNotificationDelivery, claimSmsDelivery, defaultOperatorNotificationEventPreferences, getNotificationPreferences, loadOperatorNotificationDelivery, markCalendarConnectionSync, markOperatorNotificationSent, markSmsSent, queueDailyOperatorSummaries, queueOperatorAlert, receiveInboundSms, setNotificationPreferences, setTransferState, updateSmsDeliveryStatus } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
 async function main(): Promise<void> {
-  const auth = createDatabaseClient("lobbystack_auth");
-  const app = createDatabaseClient("lobbystack_app");
-  const worker = createDatabaseClient("lobbystack_worker");
+  const auth = createDatabaseClient("callcenter_auth");
+  const app = createDatabaseClient("callcenter_app");
+  const worker = createDatabaseClient("callcenter_worker");
   const ownerId = randomUUID();
   const foreignOwnerId = randomUUID();
   const businessId = randomUUID();

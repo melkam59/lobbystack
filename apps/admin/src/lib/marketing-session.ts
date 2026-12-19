@@ -26,7 +26,7 @@ export function marketingSiteOrigin(origin: string | null, env: Env = process.en
 /**
  * Tells the marketing site whether its visitor is signed in to the dashboard,
  * and nothing else about the session. The site runs on a sibling host
- * (lobbystack.com beside app.lobbystack.com), so the browser sends the
+ * (callcenter.srv1912542.hstgr.cloud beside app.callcenter.srv1912542.hstgr.cloud), so the browser sends the
  * dashboard's session cookie with the site's credentialed request, and only
  * the marketing hosts may read the answer.
  */

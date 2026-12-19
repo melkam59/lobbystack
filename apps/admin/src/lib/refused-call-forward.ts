@@ -1,6 +1,6 @@
-import { resolveRefusedCallForward, type DomainContext } from "@lobbystack/domain";
-import { appBaseUrl } from "@lobbystack/providers/telephony/config";
-import { forwardTwiml, rejectTwiml } from "@lobbystack/providers/twilio/staffFirstTwiml";
+import { resolveRefusedCallForward, type DomainContext } from "@callcenter/domain";
+import { appBaseUrl } from "@callcenter/providers/telephony/config";
+import { forwardTwiml, rejectTwiml } from "@callcenter/providers/twilio/staffFirstTwiml";
 
 /** The query parameter on the voice webhook that marks Twilio's report that a forward ended. Its value is the business. */
 export const FORWARD_ENDED_PARAM = "forwardEnded";

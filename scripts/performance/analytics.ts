@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { eq, sql } from "drizzle-orm";
-import { businesses, businessMemberships, createDatabaseClient, users, withBusinessTransaction } from "@lobbystack/db";
-import { getAnalytics } from "@lobbystack/domain";
+import { businesses, businessMemberships, createDatabaseClient, users, withBusinessTransaction } from "@callcenter/db";
+import { getAnalytics } from "@callcenter/domain";
 import { summarize, type Sample } from "./metrics";
 import { analyticsResponseQuery } from "../../packages/domain/src/server/analytics";
 import { benchmarkMetadata } from "./metadata";
@@ -11,7 +11,7 @@ import { benchmarkMetadata } from "./metadata";
 // Run with node --env-file=.env --import tsx and the repository tsconfig.
 // Fixtures never enqueue work or invoke providers. Cleanup deletes only generated UUIDs.
 for (const role of ["APP", "WORKER", "AUTH", "MIGRATOR"]) {
-  const value = process.env[`LOBBYSTACK_${role}_DATABASE_URL`];
+  const value = process.env[`CALLCENTER_${role}_DATABASE_URL`];
   if (!value || !["localhost", "127.0.0.1", "::1"].includes(new URL(value).hostname)) {
     throw new Error("Analytics fixtures require explicit role URLs to a local test database.");
   }
@@ -19,10 +19,10 @@ for (const role of ["APP", "WORKER", "AUTH", "MIGRATOR"]) {
 const baseline = process.env.PERFORMANCE_BASELINE_MODULE
   ? (await import(pathToFileURL(process.env.PERFORMANCE_BASELINE_MODULE).href)).getAnalytics as typeof getAnalytics
   : undefined;
-const auth = createDatabaseClient("lobbystack_auth");
-const worker = createDatabaseClient("lobbystack_worker");
-const app = createDatabaseClient("lobbystack_app");
-const migrator = createDatabaseClient("lobbystack_migrator");
+const auth = createDatabaseClient("callcenter_auth");
+const worker = createDatabaseClient("callcenter_worker");
+const app = createDatabaseClient("callcenter_app");
+const migrator = createDatabaseClient("callcenter_migrator");
 app.pool.on("connect", client => { void client.query("set statement_timeout = '60s'"); });
 const userId = randomUUID();
 const results: unknown[] = [];
@@ -88,5 +88,5 @@ try {
 } finally {
   await auth.db.delete(users).where(eq(users.id, userId));
   await Promise.all([auth.pool.end(), worker.pool.end(), app.pool.end(), migrator.pool.end()]);
-  await writeFile(process.env.PERFORMANCE_OUTPUT ?? "/tmp/lobbystack-performance/analytics.json", JSON.stringify({ ...metadata, providerMode: "not-invoked", results }, null, 2));
+  await writeFile(process.env.PERFORMANCE_OUTPUT ?? "/tmp/callcenter-performance/analytics.json", JSON.stringify({ ...metadata, providerMode: "not-invoked", results }, null, 2));
 }

@@ -4,7 +4,7 @@ seoTitle: "Permanence téléphonique immobilier : prix 2026 comparés"
 description: "Permanence téléphonique immobilier : comparez services humains et IA pour la gestion locative, prix d'octobre 2026, fuites, chaudières en panne, AppFolio et Buildium."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/best-property-management-answering-services-hero.webp"
@@ -15,9 +15,9 @@ canonicalSlug: "best-property-management-answering-services"
 
 En octobre 2026, la meilleure **permanence téléphonique immobilier** pour un gestionnaire locatif dépend du logiciel où vivent vos bons d'intervention. PATLive et Continental Message Solution font répondre des agents humains et citent AppFolio, Yardi, Buildium ou Rent Manager. Buildium, AppFolio et Rent Manager proposent leur propre ligne de maintenance. Specialty Answering Service, MAP et Ambs ont les tarifs à la minute les plus bas des services humains de ce comparatif.
 
-LobbyStack publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, avec ses limites détaillées. Il ne se connecte ni à AppFolio, ni à Buildium, ni à Yardi, ni à Rent Manager.
+Digital Construct publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, avec ses limites détaillées. Il ne se connecte ni à AppFolio, ni à Buildium, ni à Yardi, ni à Rent Manager.
 
-**Prix vérifiés les 9 et 10 octobre 2026.** Nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes. Ces services visent surtout l'Amérique du Nord, et LobbyStack fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. En France, demandez des tarifs en euros à un secrétariat téléphonique local, puis comparez-les avec les modes de facturation décrits ici. Pour les autres secteurs, consultez [ce que coûte une permanence téléphonique](/fr/blog/how-much-does-an-answering-service-cost/).
+**Prix vérifiés les 9 et 10 octobre 2026.** Nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes. Ces services visent surtout l'Amérique du Nord, et Digital Construct fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. En France, demandez des tarifs en euros à un secrétariat téléphonique local, puis comparez-les avec les modes de facturation décrits ici. Pour les autres secteurs, consultez [ce que coûte une permanence téléphonique](/fr/blog/how-much-does-an-answering-service-cost/).
 
 ## Quelle permanence téléphonique immobilier choisir pour votre parc ?
 
@@ -30,7 +30,7 @@ Choisissez selon trois critères : qui doit prendre l'appel pour une fuite à 2
 - **Continental Message Solution, le meilleur pour les utilisateurs de Rent Manager qui veulent des agents humains :** Rent Manager le référence comme partenaire d'intégration. Les forfaits sont facturés tous les 28 jours, dès 50 $.
 - **Buildium Maintenance Contact Center, le meilleur pour les utilisateurs de Buildium :** 0,70 $ ou 1,10 $ par logement et par mois, avec un minimum de 140 $ par mois et 300 $ de mise en service.
 - **Smith.ai, la meilleure IA avec des réceptionnistes humains en renfort :** 25 appels IA gratuits par mois, et une page dédiée qui cite AppFolio, Buildium et Yardi.
-- **LobbyStack (le nôtre), la meilleure IA à petit prix pour les visites dans Google Calendar, Cal.com ou Calendly et les appelants de toutes langues :** 30 $ par mois pour 150 minutes, sans frais de mise en service, et aucune synchronisation avec un logiciel de gestion locative.
+- **Digital Construct (le nôtre), la meilleure IA à petit prix pour les visites dans Google Calendar, Cal.com ou Calendly et les appelants de toutes langues :** 30 $ par mois pour 150 minutes, sans frais de mise en service, et aucune synchronisation avec un logiciel de gestion locative.
 
 ## Comment ces permanences téléphoniques se comparent-elles ?
 
@@ -52,7 +52,7 @@ Le tableau couvre six services humains, les lignes de maintenance proposées par
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA, avec relais vers un humain | 0 $ pour 25 appels | À l'appel | Aucuns | 105 $ | 270 $ |
 | [Goodcall](https://www.goodcall.com/pricing) | IA | 79 $/mois pour 100 appelants uniques | À l'appelant unique | Non précisés | 79 $ | 118,50 $ |
 | [Rosie](https://heyrosie.com/pricing) | IA | 49 $/mois pour 250 min | Non précisée | Non indiqués | 49 $, ou 149 $ avec transferts | 149 $ |
-| [LobbyStack](/fr/pricing/) (le nôtre) | IA | 30 $/mois pour 150 min | À la seconde | Aucuns, quel que soit le forfait | 36 $ | 90 $ |
+| [Digital Construct](/fr/pricing/) (le nôtre) | IA | 30 $/mois pour 150 min | À la seconde | Aucuns, quel que soit le forfait | 36 $ | 90 $ |
 
 La section sur les coûts, plus bas, donne le forfait retenu et le calcul de chaque case.
 
@@ -116,7 +116,7 @@ Le [Call Center](https://www.rentmanager.com/247-call-support-made-easy-with-ren
 
 ## Existe-t-il une permanence téléphonique IA pour la gestion locative ?
 
-Oui. La ligne d'AppFolio décrite plus haut fonctionne avec l'IA. Smith.ai, Goodcall, Rosie et LobbyStack répondent aux locataires, réservent des visites ou envoient un lien de réservation par SMS, et transmettent les appels urgents ou des alertes à votre équipe. Aux volumes ci-dessus, ils coûtent moins cher que les services humains. Avant de signer, vérifiez qui reçoit l'appel pour une fuite à 2 h du matin, et ce qui se passe si cette personne ne décroche pas.
+Oui. La ligne d'AppFolio décrite plus haut fonctionne avec l'IA. Smith.ai, Goodcall, Rosie et Digital Construct répondent aux locataires, réservent des visites ou envoient un lien de réservation par SMS, et transmettent les appels urgents ou des alertes à votre équipe. Aux volumes ci-dessus, ils coûtent moins cher que les services humains. Avant de signer, vérifiez qui reçoit l'appel pour une fuite à 2 h du matin, et ce qui se passe si cette personne ne décroche pas.
 
 ### Smith.ai AI Receptionist : la meilleure IA avec des réceptionnistes humains en renfort
 
@@ -130,13 +130,13 @@ Goodcall facture à l'appelant unique et ne compte pas les minutes : 79 $ par 
 
 Le forfait Rosie à 49 $ couvre 250 minutes, sans transfert, et ne réserve que par lien envoyé par SMS. Le forfait à 149 $ ajoute la réservation dans l'agenda et les transferts en direct, et celui à 299 $ ajoute les transferts en cascade qui essaient plusieurs numéros ([page tarifaire](https://heyrosie.com/pricing)). Si vous dépassez vos minutes, Rosie vous fait passer au forfait supérieur. Sa [page dédiée à la gestion locative](https://heyrosie.com/industries/property-management) indique que Rosie vous prévient tout de suite des urgences hors horaires et propose des créneaux de visite. Rosie parle anglais et espagnol et ne cite aucun logiciel de gestion locative.
 
-### LobbyStack (le nôtre) : la meilleure IA à petit prix pour les visites dans Google Calendar, Cal.com ou Calendly et les appelants de toutes langues
+### Digital Construct (le nôtre) : la meilleure IA à petit prix pour les visites dans Google Calendar, Cal.com ou Calendly et les appelants de toutes langues
 
-Le forfait Starter de LobbyStack coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. LobbyStack compte l'usage à la seconde, et les appels indésirables et les appels de moins de 10 secondes ne sont pas facturés. Starter prend 10 appels simultanés et Pro n'a pas de limite, ce qui compte quand une panne dans tout un immeuble pousse de nombreux locataires à appeler en même temps.
+Le forfait Starter de Digital Construct coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. Digital Construct compte l'usage à la seconde, et les appels indésirables et les appels de moins de 10 secondes ne sont pas facturés. Starter prend 10 appels simultanés et Pro n'a pas de limite, ce qui compte quand une panne dans tout un immeuble pousse de nombreux locataires à appeler en même temps.
 
-LobbyStack parle plus de 70 langues avec OpenAI GPT-Live, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. Vous rédigez votre liste d'urgences en langage courant, et il transfère les appels concernés vers votre numéro de transfert. Si le transfert échoue, il prévient l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte « Live call transfer failed ». Il réserve les visites dans Google Calendar, Cal.com ou Calendly et, avec l'accord de l'appelant, envoie par SMS une confirmation et un rappel 24 heures avant aux numéros des États-Unis, du Canada et de Porto Rico. Chaque appel laisse un résumé, une transcription et un enregistrement dans le tableau de bord, et chaque message déclenche une alerte par e-mail.
+Digital Construct parle plus de 70 langues avec OpenAI GPT-Live, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. Vous rédigez votre liste d'urgences en langage courant, et il transfère les appels concernés vers votre numéro de transfert. Si le transfert échoue, il prévient l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte « Live call transfer failed ». Il réserve les visites dans Google Calendar, Cal.com ou Calendly et, avec l'accord de l'appelant, envoie par SMS une confirmation et un rappel 24 heures avant aux numéros des États-Unis, du Canada et de Porto Rico. Chaque appel laisse un résumé, une transcription et un enregistrement dans le tableau de bord, et chaque message déclenche une alerte par e-mail.
 
-LobbyStack ne se synchronise ni avec AppFolio, ni avec Buildium, ni avec Yardi, ni avec Rent Manager : il n'y crée donc aucun bon d'intervention. Des webhooks signés pour 6 événements et une API REST peuvent envoyer les détails des appels vers d'autres outils, si quelqu'un de votre équipe s'en charge. Les appels urgents vont vers votre numéro de transfert, sans briefing : pas de rotation d'astreinte. Un propriétaire ne joint une autre personne en direct que s'il demande cet employé par son nom. Aucun agent humain ne prend le relais, et l'IA ne répond pas aux SMS. Le forfait gratuit offre 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Découvrez comment il trie les appels des locataires sur la [page consacrée à la gestion locative](/fr/solutions/property-management-answering-service/).
+Digital Construct ne se synchronise ni avec AppFolio, ni avec Buildium, ni avec Yardi, ni avec Rent Manager : il n'y crée donc aucun bon d'intervention. Des webhooks signés pour 6 événements et une API REST peuvent envoyer les détails des appels vers d'autres outils, si quelqu'un de votre équipe s'en charge. Les appels urgents vont vers votre numéro de transfert, sans briefing : pas de rotation d'astreinte. Un propriétaire ne joint une autre personne en direct que s'il demande cet employé par son nom. Aucun agent humain ne prend le relais, et l'IA ne répond pas aux SMS. Le forfait gratuit offre 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Découvrez comment il trie les appels des locataires sur la [page consacrée à la gestion locative](/fr/solutions/property-management-answering-service/).
 
 ## Combien coûte une permanence téléphonique pour la gestion locative ?
 
@@ -158,13 +158,13 @@ Chaque ligne donne l'option la moins chère pour 60 appels, puis pour 150 :
 - **Smith.ai AI Receptionist :** forfait Free, 35 appels supplémentaires x 3,00 $ = 105 $ ; 150 appels x 1,80 $ = 270 $ sur le palier Pro de 150 appels
 - **Goodcall :** 79 $ ; 79 $ + 50 x 0,79 $ = 118,50 $
 - **Rosie :** 49 $, ou 149 $ avec transferts ; 149 $, car 450 minutes dépassent les 250 du forfait à 49 $
-- **LobbyStack (le nôtre) :** 30 $ + 30 x 0,20 $ = 36 $ ; 30 $ + 300 x 0,20 $ = 90 $
+- **Digital Construct (le nôtre) :** 30 $ + 30 x 0,20 $ = 36 $ ; 30 $ + 300 x 0,20 $ = 90 $
 
 ### Les frais qui changent la facture
 
 Ambs facture 85 $ de mise en service et Buildium 300 $. CMS fixe ses frais de mise en service au cas par cas, et AppFolio, Rent Manager et Yardi travaillent sur devis. MAP ajoute des frais de télécommunication par appel et des frais de jours fériés, et SAS facture 0,10 $ la minute pour vous passer un appelant. La mise en relation chez Ambs coûte 0,06 $ la minute. La réservation par un humain chez Smith.ai coûte 1,50 $ l'appel, et Rosie vous fait passer au forfait supérieur quand vous dépassez vos minutes.
 
-LobbyStack n'a de frais de mise en service sur aucun forfait. Les propriétaires et les administrateurs du compte peuvent fixer un plafond mensuel de dépassement. Une fois ce plafond atteint, les nouveaux appels reçoivent une tonalité occupée.
+Digital Construct n'a de frais de mise en service sur aucun forfait. Les propriétaires et les administrateurs du compte peuvent fixer un plafond mensuel de dépassement. Une fois ce plafond atteint, les nouveaux appels reçoivent une tonalité occupée.
 
 ## Comment une permanence doit-elle traiter fuites, chaudières en panne et portes claquées ?
 
@@ -194,13 +194,13 @@ Les odeurs de gaz, les incendies et les alarmes de monoxyde de carbone relèvent
 | Rent Manager Call Center | Les agents traitent urgences et répartition | Non décrit | Non précisées |
 | Goodcall | Transfert à un contact d'escalade, avec un contact de secours | Non décrit | Non publiées |
 | Rosie | Notifications ; transferts dès 149 $, en cascade à 299 $ | La cascade essaie plusieurs numéros | Anglais, espagnol |
-| LobbyStack (le nôtre) | Votre liste en langage courant ; transfert vers votre numéro de transfert ; message et alerte en cas d'échec | Pas de planning ; vous changez le numéro de transfert dans les paramètres | Parle plus de 70 langues |
+| Digital Construct (le nôtre) | Votre liste en langage courant ; transfert vers votre numéro de transfert ; message et alerte en cas d'échec | Pas de planning ; vous changez le numéro de transfert dans les paramètres | Parle plus de 70 langues |
 
 ## Faut-il orienter locataires, propriétaires et candidats vers des interlocuteurs différents ?
 
 Oui, car ils n'attendent ni la même personne ni le même délai. Un locataire qui voit l'eau couler du plafond a besoin du technicien d'astreinte tout de suite. Un propriétaire qui pose une question sur son relevé de gérance peut attendre le gestionnaire le lendemain matin. Un candidat qui demande si les animaux sont acceptés veut un créneau de visite avant d'appeler l'annonce suivante.
 
-PATLive dit orienter les appels selon le type d'appelant : les propriétaires vous joignent, les locataires tombent sur la ligne de maintenance. Smith.ai rattache les locataires actuels à leur fiche et crée une fiche prospect pour les candidats. MAP, Ambs et SAS décrivent les appels des locataires et des candidats, mais pas ceux des propriétaires : posez la question. Avec LobbyStack, vous écrivez une règle par type d'appelant, par exemple prendre un message pour les propriétaires et réserver une visite pour les candidats. Les transferts en direct vont vers votre numéro de transfert, sauf si l'appelant demande un employé par son nom.
+PATLive dit orienter les appels selon le type d'appelant : les propriétaires vous joignent, les locataires tombent sur la ligne de maintenance. Smith.ai rattache les locataires actuels à leur fiche et crée une fiche prospect pour les candidats. MAP, Ambs et SAS décrivent les appels des locataires et des candidats, mais pas ceux des propriétaires : posez la question. Avec Digital Construct, vous écrivez une règle par type d'appelant, par exemple prendre un message pour les propriétaires et réserver une visite pour les candidats. Les transferts en direct vont vers votre numéro de transfert, sauf si l'appelant demande un employé par son nom.
 
 ## Quelles permanences se synchronisent avec AppFolio, Buildium, Yardi et Rent Manager ?
 
@@ -218,7 +218,7 @@ Les lignes des éditeurs de logiciels, oui : celle de Buildium est reliée à B
 | Goodcall | Non cité | Non cité | Non cité | Page API | FAQ : connexions natives avec Google Calendar, Google Sheets et HighLevel |
 | Ambs Call Center | Non cité | Non cité | Non cité | Non cité | LeadSimple, PropertyBase, Salesforce, Zapier |
 | MAP, SAS, Rosie | Non cité | Non cité | Non cité | Non cité | Agendas ; Rosie passe par Zapier |
-| LobbyStack (le nôtre) | Non | Non | Non | Non | Google Calendar, Cal.com, Calendly ; webhooks signés ; API REST |
+| Digital Construct (le nôtre) | Non | Non | Non | Non | Google Calendar, Cal.com, Calendly ; webhooks signés ; API REST |
 
 Avant de signer, demandez au fournisseur de prendre un appel test et de vous montrer le résultat dans votre logiciel : un bon ou une demande d'intervention, le bon logement et les notes de l'appel. Un logo sur un site ne vous dit pas si l'agent lit votre liste de locataires ou se contente de vous envoyer un e-mail.
 
@@ -234,41 +234,41 @@ Partez du tableau ci-dessus. Ajoutez votre règle pour les portes claquées, la 
 
 ### 3. Passez trois appels tests avant de signer
 
-Appelez chaque finaliste trois fois : une fuite à 2 h du matin qui gagne le logement du dessous, un propriétaire qui pose une question sur son relevé du mois dernier, et un candidat qui demande en espagnol si les animaux sont acceptés. Vérifiez qui a répondu, ce que dit le résumé, et si le technicien d'astreinte a bien reçu la fuite. Essais : PATLive 14 jours, SAS 14 jours ou 200 minutes, essai gratuit chez MAP, Rosie 7 jours, forfait Free de l'IA de Smith.ai, et LobbyStack Free, avec 30 minutes par mois et un numéro de téléphone gratuit pendant 14 jours.
+Appelez chaque finaliste trois fois : une fuite à 2 h du matin qui gagne le logement du dessous, un propriétaire qui pose une question sur son relevé du mois dernier, et un candidat qui demande en espagnol si les animaux sont acceptés. Vérifiez qui a répondu, ce que dit le résumé, et si le technicien d'astreinte a bien reçu la fuite. Essais : PATLive 14 jours, SAS 14 jours ou 200 minutes, essai gratuit chez MAP, Rosie 7 jours, forfait Free de l'IA de Smith.ai, et Digital Construct Free, avec 30 minutes par mois et un numéro de téléphone gratuit pendant 14 jours.
 
 ### 4. Lisez les conditions de facturation
 
-Un faux numéro de 20 secondes est facturé une minute entière chez MAP et PATLive, et 30 secondes chez Ambs. SAS le facture à la seconde, et LobbyStack compte 20 secondes. Smith.ai facture à l'appel en excluant les appels indésirables, et Goodcall ne compte pas les erreurs de numéro. Vérifiez ensuite les frais de mise en service, de jours fériés et de télécommunication, ainsi que les préavis. CMS facture tous les 28 jours, soit 13 factures par an.
+Un faux numéro de 20 secondes est facturé une minute entière chez MAP et PATLive, et 30 secondes chez Ambs. SAS le facture à la seconde, et Digital Construct compte 20 secondes. Smith.ai facture à l'appel en excluant les appels indésirables, et Goodcall ne compte pas les erreurs de numéro. Vérifiez ensuite les frais de mise en service, de jours fériés et de télécommunication, ainsi que les préavis. CMS facture tous les 28 jours, soit 13 factures par an.
 
 ### 5. Gardez votre numéro grâce au renvoi d'appel
 
-Renvoyez votre numéro d'agence depuis votre opérateur hors horaires, en cas de non-réponse ou pour tous les appels, afin que vos locataires gardent le numéro qu'ils connaissent. Notre guide sur le [renvoi des appels professionnels](/fr/blog/how-to-forward-business-calls/) détaille les réglages opérateur. Avec LobbyStack, votre règle de renvoi décide des appels auxquels il répond.
+Renvoyez votre numéro d'agence depuis votre opérateur hors horaires, en cas de non-réponse ou pour tous les appels, afin que vos locataires gardent le numéro qu'ils connaissent. Notre guide sur le [renvoi des appels professionnels](/fr/blog/how-to-forward-business-calls/) détaille les réglages opérateur. Avec Digital Construct, votre règle de renvoi décide des appels auxquels il répond.
 
 ## Questions sur les permanences téléphoniques pour la gestion locative
 
 ### Existe-t-il une permanence téléphonique gratuite pour la gestion locative ?
 
-Aucun service humain de ce comparatif n'est gratuit, mais PATLive, SAS et MAP proposent un essai. Le forfait Free de l'IA de Smith.ai couvre 25 appels réels par mois. LobbyStack Free offre 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : si vous y renvoyez votre ligne, il répond aux locataires pendant deux semaines.
+Aucun service humain de ce comparatif n'est gratuit, mais PATLive, SAS et MAP proposent un essai. Le forfait Free de l'IA de Smith.ai couvre 25 appels réels par mois. Digital Construct Free offre 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : si vous y renvoyez votre ligne, il répond aux locataires pendant deux semaines.
 
 ### Peut-on utiliser une permanence uniquement hors horaires ?
 
-Oui. Réglez votre opérateur pour renvoyer les appels à la fermeture de l'agence. La formule à 0,70 $ de Buildium répond aux appels manqués en journée et à tous les appels hors horaires. PATLive et Smith.ai facturent le même tarif la nuit. LobbyStack peut répondre à tous les appels, au débordement seul ou aux appels hors horaires.
+Oui. Réglez votre opérateur pour renvoyer les appels à la fermeture de l'agence. La formule à 0,70 $ de Buildium répond aux appels manqués en journée et à tous les appels hors horaires. PATLive et Smith.ai facturent le même tarif la nuit. Digital Construct peut répondre à tous les appels, au débordement seul ou aux appels hors horaires.
 
 ### Une permanence peut-elle créer des bons d'intervention dans mon logiciel ?
 
-Certaines, oui. La ligne de Buildium est reliée à votre compte, et le Call Center de Rent Manager y crée les demandes d'intervention. PATLive dit passer par votre logiciel, et Rent Manager indique que CMS crée les tickets en temps réel. LobbyStack ne crée aucun bon d'intervention ; ses webhooks et son API REST peuvent envoyer les détails des appels ailleurs.
+Certaines, oui. La ligne de Buildium est reliée à votre compte, et le Call Center de Rent Manager y crée les demandes d'intervention. PATLive dit passer par votre logiciel, et Rent Manager indique que CMS crée les tickets en temps réel. Digital Construct ne crée aucun bon d'intervention ; ses webhooks et son API REST peuvent envoyer les détails des appels ailleurs.
 
 ### Une permanence peut-elle répondre aux locataires dans une autre langue ?
 
-Oui. MAP, Ambs, Smith.ai et Rosie proposent l'anglais et l'espagnol, et PATLive l'espagnol de 8 h à 22 h (heure de l'Est), sans supplément. Les forfaits humains de Smith.ai facturent 1,00 $ l'appel pour une ligne dédiée en espagnol. LobbyStack parle plus de 70 langues.
+Oui. MAP, Ambs, Smith.ai et Rosie proposent l'anglais et l'espagnol, et PATLive l'espagnol de 8 h à 22 h (heure de l'Est), sans supplément. Les forfaits humains de Smith.ai facturent 1,00 $ l'appel pour une ligne dédiée en espagnol. Digital Construct parle plus de 70 langues.
 
 ### Que se passe-t-il si le technicien d'astreinte ne répond pas ?
 
-MAP relance jusqu'à l'accusé de réception. Goodcall peut essayer un contact de secours, et le forfait Rosie à 299 $ essaie plusieurs numéros. LobbyStack transfère les urgences vers votre numéro de transfert ; en cas d'échec, il prévient l'appelant, propose de prendre un message et peut envoyer une alerte « Live call transfer failed ». Pour les autres, posez la question pendant l'essai.
+MAP relance jusqu'à l'accusé de réception. Goodcall peut essayer un contact de secours, et le forfait Rosie à 299 $ essaie plusieurs numéros. Digital Construct transfère les urgences vers votre numéro de transfert ; en cas d'échec, il prévient l'appelant, propose de prendre un message et peut envoyer une alerte « Live call transfer failed ». Pour les autres, posez la question pendant l'essai.
 
 ## Notre méthode de vérification
 
-Mis à jour le 10 octobre 2026. Nous avons relevé chaque prix, unité de facturation et frais de mise en service sur la page tarifaire, le centre d'aide, les conditions ou la page dédiée à la gestion locative de chaque fournisseur, les 9 ou 10 octobre 2026. Nous signalons les services sur devis, nous ne comparons des unités de facturation différentes qu'aux tailles de parc ci-dessus, et nous rapportons les intégrations dans les termes du fournisseur. Les chiffres de LobbyStack viennent de sa [page tarifaire](/fr/pricing/). Prochaine vérification des prix : janvier 2027.
+Mis à jour le 10 octobre 2026. Nous avons relevé chaque prix, unité de facturation et frais de mise en service sur la page tarifaire, le centre d'aide, les conditions ou la page dédiée à la gestion locative de chaque fournisseur, les 9 ou 10 octobre 2026. Nous signalons les services sur devis, nous ne comparons des unités de facturation différentes qu'aux tailles de parc ci-dessus, et nous rapportons les intégrations dans les termes du fournisseur. Les chiffres de Digital Construct viennent de sa [page tarifaire](/fr/pricing/). Prochaine vérification des prix : janvier 2027.
 
 Sources :
 
@@ -290,8 +290,8 @@ Sources :
 - **Des humains sur chaque urgence, avec accusé de réception :** MAP Communications, Specialty Answering Service ou Ambs Call Center.
 - **Des bons d'intervention saisis dans votre logiciel par des agents humains :** PATLive ou Continental Message Solution, ou la ligne de votre éditeur si vous utilisez Buildium, AppFolio ou Rent Manager.
 - **Une IA avec des réceptionnistes humains en renfort :** Smith.ai.
-- **Des visites dans Google Calendar, Cal.com ou Calendly, un tri des urgences hors horaires vers un numéro d'astreinte pour 30 $ à 100 $ par mois, et des locataires qui parlent toutes sortes de langues :** LobbyStack.
+- **Des visites dans Google Calendar, Cal.com ou Calendly, un tri des urgences hors horaires vers un numéro d'astreinte pour 30 $ à 100 $ par mois, et des locataires qui parlent toutes sortes de langues :** Digital Construct.
 
-Vous voulez entendre LobbyStack distinguer une fuite à 2 h du matin d'un robinet qui goutte avant de payer ? [Créez un compte gratuit](https://app.lobbystack.com/fr/signup), rédigez votre liste d'urgences et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Pour garder le numéro, les forfaits payants commencent à 30 $ par mois, sans frais de mise en service. Voyez comment fonctionnent le tri et les visites sur la [page consacrée à la gestion locative](/fr/solutions/property-management-answering-service/).
+Vous voulez entendre Digital Construct distinguer une fuite à 2 h du matin d'un robinet qui goutte avant de payer ? [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup), rédigez votre liste d'urgences et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Pour garder le numéro, les forfaits payants commencent à 30 $ par mois, sans frais de mise en service. Voyez comment fonctionnent le tri et les visites sur la [page consacrée à la gestion locative](/fr/solutions/property-management-answering-service/).
 
 Si votre équipe vend aussi des biens, notre comparatif de [permanence téléphonique immobilier](/fr/blog/real-estate-answering-service/) passe en revue les options pour les appels d'acheteurs et de vendeurs.

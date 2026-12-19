@@ -8,7 +8,7 @@ ALTER TABLE public.number_trials ALTER COLUMN verified_phone DROP NOT NULL;
 -- The trial's pre-check reads the account's verified email the way the claim
 -- does, from the dashboard (app) and from the API (worker). Both could already
 -- read users' email; this adds the flag.
-GRANT SELECT (email_verified) ON public.users TO lobbystack_app, lobbystack_worker;
+GRANT SELECT (email_verified) ON public.users TO callcenter_app, callcenter_worker;
 
 -- Reserves a trial number, with or without the claimer's verified mobile.
 -- `selection->>'withoutSms' = 'true'` marks an offer the dashboard signed
@@ -20,7 +20,7 @@ CREATE OR REPLACE FUNCTION app.reserve_trial_number_claim(target_business_id uui
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, app, pg_catalog AS $$
 DECLARE new_claim_id uuid; business_row public.businesses%ROWTYPE; user_phone text; user_phone_verified_at timestamptz; user_email_verified boolean; without_sms boolean; partner_member_claim boolean;
 BEGIN
-  IF session_user <> 'lobbystack_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_app' OR target_user_id <> NULLIF(current_setting('app.user_id', true), '')::uuid OR target_business_id <> NULLIF(current_setting('app.business_id', true), '')::uuid OR NOT app.has_business_membership(target_business_id) THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   partner_member_claim := NOT app.has_team_membership(target_business_id);
   without_sms := COALESCE(selection->>'withoutSms', '') = 'true';
   PERFORM pg_advisory_xact_lock(hashtextextended('phone-claim:' || target_business_id::text, 0));

@@ -1,8 +1,8 @@
 import type { CountryCode } from "libphonenumber-js";
 import { NextResponse } from "next/server";
 
-import { neutralRefusal, startOnboardingPhoneVerification } from "@lobbystack/domain";
-import { normalizeInterfaceLocale } from "@lobbystack/shared";
+import { neutralRefusal, startOnboardingPhoneVerification } from "@callcenter/domain";
+import { normalizeInterfaceLocale } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 import { inferPhoneCountry, normalizePhoneNumber } from "@/lib/phone";

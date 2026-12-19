@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createPartnerDemo, listPartnerDemos } from "@lobbystack/domain";
+import { createPartnerDemo, listPartnerDemos } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";
 import { partnerRoute } from "@/lib/partner-request";

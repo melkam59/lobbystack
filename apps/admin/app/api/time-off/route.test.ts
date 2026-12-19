@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ list: vi.fn(), save: vi.fn(), remove: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ listTimeOffBetween: fixture.list, saveTimeOff: fixture.save, deleteTimeOff: fixture.remove, MAX_APPOINTMENT_RANGE_DAYS: 45 }));
+vi.mock("@callcenter/domain", () => ({ listTimeOffBetween: fixture.list, saveTimeOff: fixture.save, deleteTimeOff: fixture.remove, MAX_APPOINTMENT_RANGE_DAYS: 45 }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE, PUT } from "./[timeOffId]/route";

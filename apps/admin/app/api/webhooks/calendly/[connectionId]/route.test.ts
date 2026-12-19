@@ -3,13 +3,13 @@ import { createHmac } from "node:crypto";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ resolve: vi.fn(), webhook: vi.fn(), queue: vi.fn(), report: vi.fn(), clientRate: vi.fn(), connectionRate: vi.fn() }));
-vi.mock("@lobbystack/domain", () => ({ resolveBusinessByCalendarWebhook: mocks.resolve, getCalendarWebhook: mocks.webhook, queueCalendarWebhookSync: mocks.queue }));
+vi.mock("@callcenter/domain", () => ({ resolveBusinessByCalendarWebhook: mocks.resolve, getCalendarWebhook: mocks.webhook, queueCalendarWebhookSync: mocks.queue }));
 vi.mock("@/lib/api-helpers", () => ({ asApiResponse: (error: unknown) => { mocks.report(error); return new Response("error", { status: 500 }); }, jsonError: (message: string, status = 400) => Response.json({ error: message }, { status }) }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({}) }));
 vi.mock("@/lib/calendar-webhook-limit", () => ({ enforceCalendarWebhookClientLimit: mocks.clientRate, enforceCalendarWebhookConnectionLimit: mocks.connectionRate }));
 vi.mock("@/lib/trusted-client-ip", () => ({ trustedClientIp: () => "203.0.113.7" }));
 
-import { SecretBox } from "@lobbystack/providers";
+import { SecretBox } from "@callcenter/providers";
 import { POST } from "./route";
 
 const connectionId = "8c9d0e1f-2a3b-4c4d-8e5f-6a7b8c9d0e1f";

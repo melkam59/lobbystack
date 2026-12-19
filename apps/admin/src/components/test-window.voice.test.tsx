@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TestWindow } from "./test-window";
 import { UpgradePlanDialogProvider } from "./upgrade-plan-dialog-context";
-import { DISCONNECT_GRACE_MS } from "@lobbystack/web-voice";
+import { DISCONNECT_GRACE_MS } from "@callcenter/web-voice";
 import { createRecordedBrowserTelemetry } from "@/lib/telemetry-testing";
 import { isTestCallActive, subscribeTestCallEnded } from "@/lib/test-window";
 

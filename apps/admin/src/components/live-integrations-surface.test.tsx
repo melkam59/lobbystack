@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CALENDLY_PLAN_ERROR } from "@lobbystack/shared";
+import { CALENDLY_PLAN_ERROR } from "@callcenter/shared";
 import { LiveIntegrationsSurface } from "./live-integrations-surface";
 import type { IntegrationsViewModel } from "@/lib/page-view-models";
 import { createRecordedBrowserTelemetry } from "@/lib/telemetry-testing";

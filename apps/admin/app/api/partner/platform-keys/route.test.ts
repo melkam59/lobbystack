@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), list: vi.fn(), create: vi.fn(), revoke: vi.fn(), update: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerPlatformKeys: fixture.list, createPartnerPlatformKey: fixture.create, revokePartnerPlatformKey: fixture.revoke, updatePartnerPlatformKey: fixture.update }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, listPartnerPlatformKeys: fixture.list, createPartnerPlatformKey: fixture.create, revokePartnerPlatformKey: fixture.revoke, updatePartnerPlatformKey: fixture.update }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE, PATCH } from "./[platformKeyId]/route";

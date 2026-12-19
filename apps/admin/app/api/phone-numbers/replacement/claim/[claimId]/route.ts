@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getOnboardingNumberClaim } from "@lobbystack/domain";
+import { getOnboardingNumberClaim } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

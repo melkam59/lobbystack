@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray, isNotNull } from "drizzle-orm";
 
-import { agentRules, businesses, type DatabaseTransaction } from "@lobbystack/db";
-import { channelRuleTitle, normalizeRuntimeLocale, type RuleChannel } from "@lobbystack/shared";
+import { agentRules, businesses, type DatabaseTransaction } from "@callcenter/db";
+import { channelRuleTitle, normalizeRuntimeLocale, type RuleChannel } from "@callcenter/shared";
 
 import { deleteAgentRuleInTransaction, insertAgentRuleInTransaction, updateAgentRuleInTransaction } from "./rules";
 

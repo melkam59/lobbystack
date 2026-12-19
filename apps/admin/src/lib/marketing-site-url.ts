@@ -1,4 +1,4 @@
-import { LOBBYSTACK_SITE_URL, brandLinks, isInterfaceLocale } from "@lobbystack/shared";
+import { CALLCENTER_SITE_URL, brandLinks, isInterfaceLocale } from "@callcenter/shared";
 
 import { translatedBasePaths } from "@/marketing/i18n/translated-base-paths";
 
@@ -72,10 +72,10 @@ export function localizeMarketingHref(
     return href;
   }
 
-  const { siteUrl } = brandLinks();
-  // Another site keeps the path as it is: only LobbyStack's has these pages
+  const siteUrl = brandLinks().siteUrl ?? (process.env.APP_BASE_URL?.trim() || "http://localhost:3000");
+  // Another site keeps the path as it is: only Digital Construct Call Center's has these pages
   // under /fr/, /es/ and /sr/. A site served under a path keeps that path.
-  if (siteUrl !== LOBBYSTACK_SITE_URL) {
+  if (siteUrl !== CALLCENTER_SITE_URL) {
     return new URL(href.replace(/^\/+/, ""), `${siteUrl}/`).toString();
   }
 
@@ -87,20 +87,17 @@ export function localizeMarketingHref(
   return new URL(`${localizedPath}${suffix}`, siteUrl).toString();
 }
 
-/** The terms of service: the deployment's own page, else /terms on its site. */
-export function termsHref(locale: MarketingLocale): string {
-  return brandLinks().termsUrl ?? localizeMarketingHref(locale, "/terms");
+/** The terms of service: the deployment's own page, else none. Its website may have no /terms page. */
+export function termsHref(_locale: MarketingLocale): string | null {
+  return brandLinks().termsUrl;
 }
 
-/** The privacy policy: the deployment's own page, else /privacy on its site. */
-export function privacyHref(locale: MarketingLocale): string {
-  return brandLinks().privacyUrl ?? localizeMarketingHref(locale, "/privacy");
+/** The privacy policy: the deployment's own page, else none. */
+export function privacyHref(_locale: MarketingLocale): string | null {
+  return brandLinks().privacyUrl;
 }
 
-/**
- * The affiliate program's terms. The deployment's own terms page opens at the
- * top, since only LobbyStack's is known to have an #affiliate-program section.
- */
-export function affiliateTermsHref(locale: MarketingLocale): string {
-  return brandLinks().termsUrl ?? localizeMarketingHref(locale, "/terms/#affiliate-program");
+/** The affiliate program's terms: the deployment's own terms page, else none. */
+export function affiliateTermsHref(_locale: MarketingLocale): string | null {
+  return brandLinks().termsUrl;
 }

@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createDatabaseClient, outboxMessages, partnerBillingAccounts, partnerDomains, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { CustomHostnameRefusedError } from "@lobbystack/providers/customHostnames/customHostnames";
-import { FakeCustomHostnames, FakeTxtRecords } from "@lobbystack/providers/customHostnames/fakeCustomHostnames";
+import { createDatabaseClient, outboxMessages, partnerBillingAccounts, partnerDomains, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { CustomHostnameRefusedError } from "@callcenter/providers/customHostnames/customHostnames";
+import { FakeCustomHostnames, FakeTxtRecords } from "@callcenter/providers/customHostnames/fakeCustomHostnames";
 
 import type { BrandChange } from "./brands";
 import { forgetCachedBrands, resolveHostBrand } from "./brands";
@@ -12,14 +12,14 @@ import { addPartnerCustomDomain, checkPartnerCustomDomains, getPartnerDomains, p
 import { acceptPartnerInvitation, createPartnerBusiness, hashPartnerToken, invitePartnerMember, signUpPartner, type PartnerMemberActor } from "./partners";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner domain integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 // The Polar products a host sells tiers with.
@@ -65,7 +65,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -75,18 +75,18 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
 /** Runs as the worker role, as the worker does, then goes back to the app role. */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   try {
     return await run();
   } finally {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -471,7 +471,7 @@ describe.skipIf(!testUrl)("removing a partner's own domain", () => {
         const created = await create(name);
         await tx.execute(sql`reset session authorization`);
         await tx.delete(partnerDomains).where(eq(partnerDomains.id, lateRow!.id));
-        await tx.execute(sql`set local session authorization lobbystack_worker`);
+        await tx.execute(sql`set local session authorization callcenter_worker`);
         return created;
       };
       expect(await asWorker(tx, () => provisionPartnerCustomDomain(worker, { hostnames: racing, lookupTxt: new FakeTxtRecords().lookup }, { domainId: lateRow!.id }))).toBe("skipped");

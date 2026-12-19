@@ -2,10 +2,10 @@ import "server-only";
 
 import { NextResponse } from "next/server";
 
-import { NUMBER_REGISTRATION_KINDS, type NumberRegistrationSelection } from "@lobbystack/domain";
-import { appBaseUrl } from "@lobbystack/providers/telephony/config";
-import { MAX_REGISTRATION_DOCUMENTS, MAX_REGISTRATION_FILE_BYTES, REGISTRATION_FORM_BYTES, type NumberRegistrar, type RegistrationAddress, type RegistrationRequirements, type RegistrationSubmission } from "@lobbystack/providers/telephony/numberRegistration";
-import type { CarrierId, NumberKind } from "@lobbystack/providers/telephony/types";
+import { NUMBER_REGISTRATION_KINDS, type NumberRegistrationSelection } from "@callcenter/domain";
+import { appBaseUrl } from "@callcenter/providers/telephony/config";
+import { MAX_REGISTRATION_DOCUMENTS, MAX_REGISTRATION_FILE_BYTES, REGISTRATION_FORM_BYTES, type NumberRegistrar, type RegistrationAddress, type RegistrationRequirements, type RegistrationSubmission } from "@callcenter/providers/telephony/numberRegistration";
+import type { CarrierId, NumberKind } from "@callcenter/providers/telephony/types";
 
 import { jsonError } from "./api-helpers";
 import { getTelephony } from "./telephony";

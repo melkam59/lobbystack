@@ -13,7 +13,7 @@
 -- carry several CREATE INDEX CONCURRENTLY statements. These builds are
 -- transactional with a bounded lock/statement window, matching the 0048
 -- precedent. Where a transactional build cannot meet the production lock window,
--- split that index into its own 00NN file with `-- lobbystack:concurrent-index`
+-- split that index into its own 00NN file with `-- callcenter:concurrent-index`
 -- and let the loader build it outside a transaction.
 
 SET LOCAL lock_timeout = '5s';

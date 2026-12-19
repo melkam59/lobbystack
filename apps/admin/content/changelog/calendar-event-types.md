@@ -7,8 +7,8 @@ canonicalSlug: "calendar-event-types"
 category: "Product"
 ---
 
-When you connect Cal.com or Calendly, each of your event types becomes a service in LobbyStack. A service you already have with the same name links to its event type. A rename, a new length or a new price in the calendar shows up in LobbyStack within 15 minutes, and an event type you delete turns its service off.
+When you connect Cal.com or Calendly, each of your event types becomes a service in Digital Construct. A service you already have with the same name links to its event type. A rename, a new length or a new price in the calendar shows up in Digital Construct within 15 minutes, and an event type you delete turns its service off.
 
 For these services, the calendar decides the times. Your AI receptionist offers only the slots the event type offers, so its schedule, buffers, minimum notice and booking limits all apply. The event type's hosts take the meeting, so the receptionist doesn't ask callers which employee they want.
 
-Callers now get the calendar's own confirmation. The receptionist asks for their email, has them spell it and reads it back, then books them as the attendee, so Cal.com or Calendly emails the confirmation, the invite and the meeting link. Website callers can book with only an email. Phone callers who agree to texts still get LobbyStack's text.
+Callers now get the calendar's own confirmation. The receptionist asks for their email, has them spell it and reads it back, then books them as the attendee, so Cal.com or Calendly emails the confirmation, the invite and the meeting link. Website callers can book with only an email. Phone callers who agree to texts still get Digital Construct's text.

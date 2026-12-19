@@ -19,11 +19,11 @@ export type OpenSourceLayoutCopy = {
 type CardCopy = { title: string; body: string }
 
 const en: OpenSourceLayoutCopy = {
-  heroFootnote: "MIT License. LobbyStack charges no license fee to self-host.",
+  heroFootnote: "MIT License. Digital Construct charges no license fee to self-host.",
   why: {
     eyebrow: "Why open source",
     title: "What you can do with an open-source AI receptionist",
-    intro: "The code on GitHub is the code that answers calls on LobbyStack Cloud. Read it, change it or run it yourself.",
+    intro: "The code on GitHub is the code that answers calls on Digital Construct Cloud. Read it, change it or run it yourself.",
   },
   repo: {
     eyebrow: "In the repository",
@@ -49,15 +49,15 @@ const en: OpenSourceLayoutCopy = {
     ],
   },
   selfHost: { eyebrow: "Self-hosted", cta: "See the self-hosted setup" },
-  cloud: { eyebrow: "LobbyStack Cloud" },
+  cloud: { eyebrow: "Digital Construct Cloud" },
 }
 
 const fr: OpenSourceLayoutCopy = {
-  heroFootnote: "Licence MIT. LobbyStack ne facture aucuns frais de licence pour l’auto-hébergement.",
+  heroFootnote: "Licence MIT. Digital Construct ne facture aucuns frais de licence pour l’auto-hébergement.",
   why: {
     eyebrow: "Pourquoi l’open source",
     title: "Ce que vous permet un réceptionniste IA open source",
-    intro: "Le code sur GitHub est celui qui répond aux appels sur LobbyStack Cloud. Lisez-le, modifiez-le ou hébergez-le vous-même.",
+    intro: "Le code sur GitHub est celui qui répond aux appels sur Digital Construct Cloud. Lisez-le, modifiez-le ou hébergez-le vous-même.",
   },
   repo: {
     eyebrow: "Dans le dépôt",
@@ -83,15 +83,15 @@ const fr: OpenSourceLayoutCopy = {
     ],
   },
   selfHost: { eyebrow: "Auto-hébergé", cta: "Voir l’installation auto-hébergée" },
-  cloud: { eyebrow: "LobbyStack Cloud" },
+  cloud: { eyebrow: "Digital Construct Cloud" },
 }
 
 const es: OpenSourceLayoutCopy = {
-  heroFootnote: "Licencia MIT. LobbyStack no cobra licencia por el autoalojamiento.",
+  heroFootnote: "Licencia MIT. Digital Construct no cobra licencia por el autoalojamiento.",
   why: {
     eyebrow: "Por qué código abierto",
     title: "Lo que puede hacer con una recepcionista con IA de código abierto",
-    intro: "El código en GitHub es el mismo que contesta las llamadas en LobbyStack Cloud. Léalo, modifíquelo o alójelo usted mismo.",
+    intro: "El código en GitHub es el mismo que contesta las llamadas en Digital Construct Cloud. Léalo, modifíquelo o alójelo usted mismo.",
   },
   repo: {
     eyebrow: "En el repositorio",
@@ -117,15 +117,15 @@ const es: OpenSourceLayoutCopy = {
     ],
   },
   selfHost: { eyebrow: "Autoalojada", cta: "Ver la instalación autoalojada" },
-  cloud: { eyebrow: "LobbyStack Cloud" },
+  cloud: { eyebrow: "Digital Construct Cloud" },
 }
 
 const sr: OpenSourceLayoutCopy = {
-  heroFootnote: "MIT licenca. LobbyStack ne naplaćuje licencu za samostalno hostovanje.",
+  heroFootnote: "MIT licenca. Digital Construct ne naplaćuje licencu za samostalno hostovanje.",
   why: {
     eyebrow: "Zašto otvoreni kod",
     title: "Šta Vam omogućava AI recepcioner otvorenog koda",
-    intro: "Kod na GitHub-u je isti kod koji odgovara na pozive u LobbyStack Cloud-u. Pročitajte ga, izmenite ili ga sami hostujte.",
+    intro: "Kod na GitHub-u je isti kod koji odgovara na pozive u Digital Construct Cloud-u. Pročitajte ga, izmenite ili ga sami hostujte.",
   },
   repo: {
     eyebrow: "U repozitorijumu",
@@ -151,7 +151,7 @@ const sr: OpenSourceLayoutCopy = {
     ],
   },
   selfHost: { eyebrow: "Samostalno hostovanje", cta: "Pogledajte samostalnu instalaciju" },
-  cloud: { eyebrow: "LobbyStack Cloud" },
+  cloud: { eyebrow: "Digital Construct Cloud" },
 }
 
 const copy: Record<Locale, OpenSourceLayoutCopy> = { en, fr, es, sr }

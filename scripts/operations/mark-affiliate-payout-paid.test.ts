@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("../../packages/domain/src/server/affiliates", () => ({ markAffiliatePayoutItemPaid: mocks.markAffiliatePayoutItemPaid }));
-vi.mock("@lobbystack/db", () => {
+vi.mock("@callcenter/db", () => {
   const query = { from: () => query, where: () => query, limit: async () => mocks.item };
   return {
     affiliatePayoutItems: { id: "id", status: "status", amountCents: "amount_cents", currency: "currency" },

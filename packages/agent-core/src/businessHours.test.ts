@@ -2,7 +2,7 @@ import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
 
 // Only the hours rules, without the database the rest of the domain package loads.
-vi.mock("@lobbystack/domain", async () => await import("../../domain/src/hours"));
+vi.mock("@callcenter/domain", async () => await import("../../domain/src/hours"));
 
 import { createBusinessHoursExtractor, extractBusinessHours, parseExtractedHours, type BusinessHoursOutput } from "./businessHours";
 

@@ -1,13 +1,13 @@
-# LobbyStack
+# Digital Construct Call Center
 
-LobbyStack answers businesses' calls and messages with AI agents. Some businesses buy from LobbyStack directly, and others buy from a partner that resells LobbyStack under its own brand.
+Digital Construct Call Center answers businesses' calls and messages with AI agents. Some businesses buy from Digital Construct Call Center directly, and others buy from a partner that resells Digital Construct Call Center under its own brand.
 
 ## Language
 
 ### Who
 
 **Business**:
-An organization whose calls and messages LobbyStack answers. It belongs to the host directly or to a partner.
+An organization whose calls and messages Digital Construct Call Center answers. It belongs to the host directly or to a partner.
 _Avoid_: Client, tenant, customer
 
 **Workspace**:
@@ -15,7 +15,7 @@ The name operators see for a business in the dashboard's navigation and settings
 _Avoid_: Organization, account
 
 **Partner**:
-A company that resells LobbyStack to businesses under its own brand, domain, and bills. It keeps the businesses it sets up.
+A company that resells Digital Construct Call Center to businesses under its own brand, domain, and bills. It keeps the businesses it sets up.
 _Avoid_: Agency, reseller, white-label partner
 
 **Partner member**:
@@ -23,7 +23,7 @@ A person on a partner's team, as its owner, an admin, or a member.
 _Avoid_: Partner staff, agency user
 
 **Host**:
-The company that runs a LobbyStack deployment: LobbyStack on its cloud, or a self-hoster on its own. The host's brand appears on its main domain and is the verified sender of its texts.
+The company that runs a Digital Construct Call Center deployment: Digital Construct Call Center on its cloud, or a self-hoster on its own. The host's brand appears on its main domain and is the verified sender of its texts.
 _Avoid_: Operator, platform, deployment owner
 
 **Operator**:
@@ -31,7 +31,7 @@ A person on a business's team who uses its dashboard.
 _Avoid_: User, staff, host
 
 **Affiliate**:
-A person who refers businesses to LobbyStack for a commission. An affiliate never manages the businesses it refers.
+A person who refers businesses to Digital Construct Call Center for a commission. An affiliate never manages the businesses it refers.
 _Avoid_: Partner, referrer
 
 ### What answers
@@ -55,7 +55,7 @@ _Avoid_: Real call, live call
 ### What gets sold
 
 **Plan**:
-What the host sells to a business directly, such as LobbyStack's Starter or Pro.
+What the host sells to a business directly, such as Digital Construct Call Center's Starter or Pro.
 _Avoid_: Tier, package
 
 **Tier**:

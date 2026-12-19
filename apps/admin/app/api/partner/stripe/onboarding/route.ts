@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { startPartnerStripeOnboarding } from "@lobbystack/domain";
+import { startPartnerStripeOnboarding } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 import { consoleOrigin, withStripeConnect } from "@/lib/stripe-connect";

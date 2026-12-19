@@ -33,7 +33,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.resolve_business_by_calendar_webhook(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_calendar_webhook(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_calendar_webhook(uuid) TO callcenter_app, callcenter_worker;
 
 -- Forgets the tokens and webhook of every connection disconnected before the
 -- cutoff, across all businesses, whatever became of the job that should have
@@ -47,7 +47,7 @@ AS $$
 DECLARE
   cleared integer;
 BEGIN
-  IF session_user <> 'lobbystack_worker' THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
+  IF session_user <> 'callcenter_worker' THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF;
   UPDATE public.calendar_connections
   SET encrypted_access_token = NULL, encrypted_refresh_token = NULL, external_webhook_id = NULL, encrypted_webhook_secret = NULL, webhook_registration_until = NULL, updated_at = now()
   WHERE status = 'disconnected'
@@ -58,4 +58,4 @@ BEGIN
 END $$;
 
 REVOKE ALL ON FUNCTION app.forget_stale_retired_calendar_tokens(timestamptz) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.forget_stale_retired_calendar_tokens(timestamptz) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.forget_stale_retired_calendar_tokens(timestamptz) TO callcenter_worker;

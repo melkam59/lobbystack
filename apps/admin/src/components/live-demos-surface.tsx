@@ -5,7 +5,7 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
-import type { PartnerAccessLevel } from "@lobbystack/shared";
+import type { PartnerAccessLevel } from "@callcenter/shared";
 import { intlLocale } from "@/lib/locale";
 import { ConfirmActionDialog } from "./confirm-action-dialog";
 import { AccessLevelOptions } from "./partner-access-level-options";

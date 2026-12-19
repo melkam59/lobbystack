@@ -24,5 +24,5 @@ DROP POLICY IF EXISTS contact_passcodes_tenant_isolation ON public.contact_passc
 CREATE POLICY contact_passcodes_tenant_isolation ON public.contact_passcodes
   USING (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)))
   WITH CHECK (business_id = app.current_business_id() AND (app.current_actor_type() IN ('system', 'worker', 'dispatcher') OR app.has_business_membership(business_id)));
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.contact_passcodes TO lobbystack_app, lobbystack_worker;
-GRANT SELECT ON public.contact_passcodes TO lobbystack_readonly;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.contact_passcodes TO callcenter_app, callcenter_worker;
+GRANT SELECT ON public.contact_passcodes TO callcenter_readonly;

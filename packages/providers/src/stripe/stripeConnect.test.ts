@@ -30,7 +30,7 @@ afterEach(() => { vi.unstubAllEnvs(); });
 describe("the Stripe Connect adapter", () => {
   it("creates a partner's account with the full Dashboard in the country it chose, then links to Stripe's onboarding", async () => {
     const { adapter, sent } = stripeAnswering((request) => request.path === "/v1/accounts" ? { ...stripeAccount, id: "acct_new" } : { object: "account_link", url: "https://connect.stripe.com/setup/s/abc" });
-    const link = await adapter.createOnboardingLink({ accountId: null, country: "CA", idempotencyKey: "partner-stripe-account:p1:first:CA", returnUrl: "https://acme.portal.test/partner/p1/stripe?onboarding=return", refreshUrl: "https://acme.portal.test/partner/p1/stripe?onboarding=refresh", metadata: { lobbystack_partner_id: "p1" } });
+    const link = await adapter.createOnboardingLink({ accountId: null, country: "CA", idempotencyKey: "partner-stripe-account:p1:first:CA", returnUrl: "https://acme.portal.test/partner/p1/stripe?onboarding=return", refreshUrl: "https://acme.portal.test/partner/p1/stripe?onboarding=refresh", metadata: { callcenter_partner_id: "p1" } });
 
     expect(link).toEqual({ accountId: "acct_new", url: "https://connect.stripe.com/setup/s/abc" });
     const [create, accountLink] = sent;
@@ -42,7 +42,7 @@ describe("the Stripe Connect adapter", () => {
       "controller[fees][payer]": "account",
       "controller[losses][payments]": "stripe",
       "controller[requirement_collection]": "stripe",
-      "metadata[lobbystack_partner_id]": "p1",
+      "metadata[callcenter_partner_id]": "p1",
     });
     expect(accountLink).toMatchObject({ method: "POST", path: "/v1/account_links" });
     expect(Object.fromEntries(accountLink!.params)).toEqual({ account: "acct_new", type: "account_onboarding", return_url: "https://acme.portal.test/partner/p1/stripe?onboarding=return", refresh_url: "https://acme.portal.test/partner/p1/stripe?onboarding=refresh" });
@@ -155,7 +155,7 @@ describe("the Stripe Connect adapter", () => {
       cancelUrl: "https://acme.portal.test/accept-invite?token=t&checkout=canceled",
       idempotencyKey: "package-checkout:b1:pkg1:first",
       clientReferenceId: "b1",
-      metadata: { lobbystack_business_id: "b1", lobbystack_package_id: "pkg1" },
+      metadata: { callcenter_business_id: "b1", callcenter_package_id: "pkg1" },
     });
 
     expect(checkout).toEqual({ sessionId: "cs_test_1", url: "https://checkout.stripe.com/c/pay/cs_test_1", expiresAt: new Date(1_793_086_400 * 1000) });
@@ -172,10 +172,10 @@ describe("the Stripe Connect adapter", () => {
       "line_items[1][quantity]": "1",
       customer_email: "owner@harbor.example",
       client_reference_id: "b1",
-      "metadata[lobbystack_business_id]": "b1",
-      "metadata[lobbystack_package_id]": "pkg1",
-      "subscription_data[metadata][lobbystack_business_id]": "b1",
-      "subscription_data[metadata][lobbystack_package_id]": "pkg1",
+      "metadata[callcenter_business_id]": "b1",
+      "metadata[callcenter_package_id]": "pkg1",
+      "subscription_data[metadata][callcenter_business_id]": "b1",
+      "subscription_data[metadata][callcenter_package_id]": "pkg1",
       // Renews on the 1st at 00:00 UTC, with a partial first month.
       "subscription_data[billing_cycle_anchor_config][day_of_month]": "1",
       "subscription_data[billing_cycle_anchor_config][hour]": "0",
@@ -185,7 +185,7 @@ describe("the Stripe Connect adapter", () => {
       success_url: "https://acme.portal.test/accept-invite?token=t&checkout=complete",
       cancel_url: "https://acme.portal.test/accept-invite?token=t&checkout=canceled",
       locale: "auto",
-      integration_identifier: expect.stringMatching(/^lobbystack_package_checkout_[a-z]{8}$/),
+      integration_identifier: expect.stringMatching(/^callcenter_package_checkout_[a-z]{8}$/),
     });
     // No application fee: the partner keeps the whole payment.
     expect([...request!.params.keys()].some((key) => key.includes("application_fee"))).toBe(false);
@@ -201,12 +201,12 @@ describe("the Stripe Connect adapter", () => {
   });
 
   it("closes a checkout, opens the customer portal and reads a subscription, each on the partner's account", async () => {
-    const subscription = { id: "sub_1", object: "subscription", status: "past_due", customer: "cus_1", metadata: { lobbystack_business_id: "b1" }, items: { object: "list", data: [{ id: "si_1", current_period_end: 1_795_000_000 }, { id: "si_2", current_period_end: 1_794_000_000 }] } };
+    const subscription = { id: "sub_1", object: "subscription", status: "past_due", customer: "cus_1", metadata: { callcenter_business_id: "b1" }, items: { object: "list", data: [{ id: "si_1", current_period_end: 1_795_000_000 }, { id: "si_2", current_period_end: 1_794_000_000 }] } };
     const { adapter, sent } = stripeAnswering((request) => request.path.startsWith("/v1/subscriptions") ? subscription : request.path.startsWith("/v1/billing_portal") ? { id: "bps_1", url: "https://billing.stripe.com/p/session/x" } : { id: "cs_test_1", status: "expired" });
 
     await adapter.expireCheckout("acct_partner", "cs_test_1");
     expect(await adapter.createPortal("acct_partner", "cus_1", "https://acme.portal.test/settings/subscription")).toEqual({ url: "https://billing.stripe.com/p/session/x" });
-    expect(await adapter.retrieveSubscription("acct_partner", "sub_1")).toEqual({ subscriptionId: "sub_1", customerId: "cus_1", status: "past_due", currentPeriodEnd: new Date(1_795_000_000 * 1000), metadata: { lobbystack_business_id: "b1" } });
+    expect(await adapter.retrieveSubscription("acct_partner", "sub_1")).toEqual({ subscriptionId: "sub_1", customerId: "cus_1", status: "past_due", currentPeriodEnd: new Date(1_795_000_000 * 1000), metadata: { callcenter_business_id: "b1" } });
 
     expect(sent.map((request) => [request.method, request.path, request.headers.get("stripe-account")])).toEqual([
       ["POST", "/v1/checkout/sessions/cs_test_1/expire", "acct_partner"],
@@ -217,9 +217,9 @@ describe("the Stripe Connect adapter", () => {
   });
 
   it("cancels a subscription now on the partner's account, and leaves one that already ended as it is", async () => {
-    const live = { id: "sub_1", object: "subscription", status: "active", customer: "cus_1", metadata: { lobbystack_business_id: "b1" }, items: { object: "list", data: [{ id: "si_1", current_period_end: 1_795_000_000 }] } };
+    const live = { id: "sub_1", object: "subscription", status: "active", customer: "cus_1", metadata: { callcenter_business_id: "b1" }, items: { object: "list", data: [{ id: "si_1", current_period_end: 1_795_000_000 }] } };
     const { adapter, sent } = stripeAnswering((request) => request.method === "DELETE" ? { ...live, status: "canceled" } : live);
-    expect(await adapter.cancelSubscription("acct_partner", "sub_1")).toEqual({ subscriptionId: "sub_1", customerId: "cus_1", status: "canceled", currentPeriodEnd: new Date(1_795_000_000 * 1000), metadata: { lobbystack_business_id: "b1" } });
+    expect(await adapter.cancelSubscription("acct_partner", "sub_1")).toEqual({ subscriptionId: "sub_1", customerId: "cus_1", status: "canceled", currentPeriodEnd: new Date(1_795_000_000 * 1000), metadata: { callcenter_business_id: "b1" } });
     expect(sent.map((request) => [request.method, request.path, request.headers.get("stripe-account")])).toEqual([
       ["GET", "/v1/subscriptions/sub_1", "acct_partner"],
       ["DELETE", "/v1/subscriptions/sub_1", "acct_partner"],
@@ -247,7 +247,7 @@ describe("the Stripe Connect adapter", () => {
     const { adapter, sent } = stripeAnswering((request) => {
       if (request.path === "/v1/subscriptions/sub_1") return { id: "sub_1", object: "subscription", currency: "cad", items: { object: "list", data: [{ id: "si_monthly", price: { id: "price_monthly", recurring: { interval: "month", meter: null } } }], has_more: false } };
       if (request.path === "/v1/billing/meters" && request.method === "GET") return { object: "list", data: [{ id: "mtr_partner", object: "billing.meter", event_name: "partner_own_meter", status: "active" }], has_more: false, url: "/v1/billing/meters" };
-      if (request.path === "/v1/billing/meters") return { id: "mtr_calls", object: "billing.meter", event_name: "lobbystack_call_overage", status: "active" };
+      if (request.path === "/v1/billing/meters") return { id: "mtr_calls", object: "billing.meter", event_name: "callcenter_call_overage", status: "active" };
       if (request.path === "/v1/prices" && request.method === "GET") return { object: "list", data: [], has_more: false, url: "/v1/prices" };
       if (request.path === "/v1/prices") return { id: "price_calls", object: "price" };
       return { id: "si_calls", object: "subscription_item" };
@@ -266,14 +266,14 @@ describe("the Stripe Connect adapter", () => {
     // The meter sums what the overage costs, by the customer each event names.
     expect(Object.fromEntries(sent[2]!.params)).toEqual({
       display_name: "Call overage",
-      event_name: "lobbystack_call_overage",
+      event_name: "callcenter_call_overage",
       "default_aggregation[formula]": "sum",
       "customer_mapping[type]": "by_id",
       "customer_mapping[event_payload_key]": "stripe_customer_id",
       "value_settings[event_payload_key]": "value",
     });
     // The lookup key finds the price whether or not the partner archived it.
-    expect(Object.fromEntries(sent[3]!.params)).toEqual({ "lookup_keys[0]": "lobbystack_voice_overage_cad", limit: "1", "expand[0]": "data.product" });
+    expect(Object.fromEntries(sent[3]!.params)).toEqual({ "lookup_keys[0]": "callcenter_voice_overage_cad", limit: "1", "expand[0]": "data.product" });
     // Its price charges one dollar for each dollar the meter counts, each month.
     expect(Object.fromEntries(sent[4]!.params)).toEqual({
       currency: "cad",
@@ -282,15 +282,15 @@ describe("the Stripe Connect adapter", () => {
       "recurring[usage_type]": "metered",
       "recurring[meter]": "mtr_calls",
       "product_data[name]": "Call overage",
-      "product_data[metadata][lobbystack_overage]": "voice",
-      lookup_key: "lobbystack_voice_overage_cad",
-      "metadata[lobbystack_overage]": "voice",
+      "product_data[metadata][callcenter_overage]": "voice",
+      lookup_key: "callcenter_voice_overage_cad",
+      "metadata[callcenter_overage]": "voice",
     });
     expect(Object.fromEntries(sent[5]!.params)).toEqual({ subscription: "sub_1", price: "price_calls", proration_behavior: "none" });
   });
 
   it("finds the meter, price and item it made before, and counts a meter the partner deactivated again", async () => {
-    const meters = { object: "list", data: [{ id: "mtr_chats", object: "billing.meter", event_name: "lobbystack_chat_overage", status: "inactive" }], has_more: false, url: "/v1/billing/meters" };
+    const meters = { object: "list", data: [{ id: "mtr_chats", object: "billing.meter", event_name: "callcenter_chat_overage", status: "inactive" }], has_more: false, url: "/v1/billing/meters" };
     const billed = stripeAnswering((request) => request.path === "/v1/subscriptions/sub_1"
       ? { id: "sub_1", object: "subscription", currency: "jpy", items: { object: "list", data: [{ id: "si_chats", price: { id: "price_chats", recurring: { interval: "month", meter: "mtr_chats" } } }], has_more: false } }
       : request.path === "/v1/billing/meters" ? meters : { id: "mtr_chats", object: "billing.meter", status: "active" });
@@ -312,7 +312,7 @@ describe("the Stripe Connect adapter", () => {
   it("puts a price and product the partner archived back on sale, rather than make a price its lookup key can't name", async () => {
     const { adapter, sent } = stripeAnswering((request) => {
       if (request.path === "/v1/subscriptions/sub_3") return { id: "sub_3", object: "subscription", currency: "cad", items: { object: "list", data: [], has_more: false } };
-      if (request.path === "/v1/billing/meters") return { object: "list", data: [{ id: "mtr_calls", object: "billing.meter", event_name: "lobbystack_call_overage", status: "active" }], has_more: false, url: "/v1/billing/meters" };
+      if (request.path === "/v1/billing/meters") return { object: "list", data: [{ id: "mtr_calls", object: "billing.meter", event_name: "callcenter_call_overage", status: "active" }], has_more: false, url: "/v1/billing/meters" };
       if (request.path === "/v1/prices" && request.method === "GET") return { object: "list", data: [{ id: "price_calls", object: "price", active: false, product: { id: "prod_calls", object: "product", active: false } }], has_more: false, url: "/v1/prices" };
       if (request.path === "/v1/products/prod_calls") return { id: "prod_calls", object: "product", active: true };
       if (request.path === "/v1/prices/price_calls") return { id: "price_calls", object: "price", active: true };
@@ -345,10 +345,10 @@ describe("the Stripe Connect adapter", () => {
     expect(request).toMatchObject({ method: "POST", path: "/v1/billing/meter_events" });
     expect(request!.headers.get("stripe-account")).toBe("acct_partner");
     expect(request!.headers.get("idempotency-key")).toBe("overage-report:voice:call-1");
-    expect(Object.fromEntries(request!.params)).toEqual({ event_name: "lobbystack_call_overage", identifier: "voice:call-1", "payload[stripe_customer_id]": "cus_1", "payload[value]": "12.375" });
+    expect(Object.fromEntries(request!.params)).toEqual({ event_name: "callcenter_call_overage", identifier: "voice:call-1", "payload[stripe_customer_id]": "cus_1", "payload[value]": "12.375" });
 
     await adapter.reportOverage("acct_partner", { identifier: "chat:conversation-1", customerId: "cus_1", meter: "chat", amountMinor: 20, currency: "JPY" });
-    expect(Object.fromEntries(sent[1]!.params)).toMatchObject({ event_name: "lobbystack_chat_overage", "payload[value]": "20" });
+    expect(Object.fromEntries(sent[1]!.params)).toMatchObject({ event_name: "callcenter_chat_overage", "payload[value]": "20" });
   });
 
   it("takes a report Stripe already counted as sent, and lets any other refusal through for a retry", async () => {
@@ -362,7 +362,7 @@ describe("the Stripe Connect adapter", () => {
   });
 
   it("refuses a live key in a certification run", () => {
-    vi.stubEnv("LOBBYSTACK_CERTIFICATION_MODE", "true");
+    vi.stubEnv("CALLCENTER_CERTIFICATION_MODE", "true");
     expect(() => new StripeConnectAdapter({ secretKey: "sk_live_platform", webhookSecret })).toThrow("CERTIFICATION_REQUIRES_BILLING_SANDBOX");
     expect(() => new StripeConnectAdapter({ secretKey: "rk_test_platform", webhookSecret })).not.toThrow();
   });
@@ -378,7 +378,7 @@ describe("the deployment's Stripe Connect client", () => {
 });
 
 describe("Stripe amounts", () => {
-  it("sends most currencies' amounts as LobbyStack stores them", () => {
+  it("sends most currencies' amounts as Digital Construct Call Center stores them", () => {
     expect(stripeUnitAmount(4900, "USD")).toBe(4900);
     expect(stripeUnitAmount(9800, "JPY")).toBe(9800);
     expect(stripeUnitAmount(12_500, "KWD")).toBe(12_500);
@@ -417,12 +417,12 @@ describe("the fake Stripe", () => {
     const stripe = new FakeStripeConnect();
     const { accountId } = await stripe.createOnboardingLink({ accountId: null, country: "US", idempotencyKey: "key", returnUrl: "https://desk.test/r", refreshUrl: "https://desk.test/f", metadata: {} });
     const prices = await stripe.upsertPackagePrice(accountId, { packageId: "pkg1", name: "Front desk", currency: "USD", monthlyPriceMinor: 4900, setupFeeMinor: null, active: true, prices: null });
-    const input = { priceId: prices.priceId, setupPriceId: null, customerId: null, customerEmail: "owner@harbor.example", successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: "first", clientReferenceId: "b1", metadata: { lobbystack_business_id: "b1" } };
+    const input = { priceId: prices.priceId, setupPriceId: null, customerId: null, customerEmail: "owner@harbor.example", successUrl: "https://a.test/s", cancelUrl: "https://a.test/c", idempotencyKey: "first", clientReferenceId: "b1", metadata: { callcenter_business_id: "b1" } };
     const checkout = await stripe.createCheckout(accountId, input);
     expect((await stripe.createCheckout(accountId, input)).sessionId).toBe(checkout.sessionId);
 
     const subscription = stripe.completeCheckout(checkout.sessionId);
-    expect(await stripe.retrieveSubscription(accountId, subscription.subscriptionId)).toMatchObject({ status: "active", metadata: { lobbystack_business_id: "b1" } });
+    expect(await stripe.retrieveSubscription(accountId, subscription.subscriptionId)).toMatchObject({ status: "active", metadata: { callcenter_business_id: "b1" } });
     const { body, signature } = stripe.delivery("checkout.session.completed", { accountId, object: stripe.checkoutObject(checkout.sessionId) });
     expect(stripe.verifyWebhook(body, signature).subscriptionId).toBe(subscription.subscriptionId);
 

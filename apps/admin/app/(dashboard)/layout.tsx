@@ -1,7 +1,7 @@
 import type { Viewport } from "next";
 import { cookies } from "next/headers";
 
-import { listAgents } from "@lobbystack/domain";
+import { listAgents } from "@callcenter/domain";
 import { RootDocument } from "@/app/root-document";
 import { DashboardShell } from "@/components/dashboard-shell";
 import type { AgentListItem, AgentsSeed } from "@/hooks/use-agents";

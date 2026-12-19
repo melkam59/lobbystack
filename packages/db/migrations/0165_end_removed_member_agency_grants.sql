@@ -42,4 +42,4 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION app.revoke_removed_partner_member_oauth_grants(uuid, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.revoke_removed_partner_member_oauth_grants(uuid, uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.revoke_removed_partner_member_oauth_grants(uuid, uuid) TO callcenter_app;

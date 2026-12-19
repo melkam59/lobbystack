@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
 
-import { agentRules, agents } from "@lobbystack/db";
+import { agentRules, agents } from "@callcenter/db";
 
 import agentCopy from "../public/locales/en/agent.json" with { type: "json" };
 

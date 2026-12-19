@@ -1,34 +1,34 @@
 ---
 title: "Connect ChatGPT and OpenAI agents"
-description: "Add LobbyStack to ChatGPT as a plugin, or use it from Codex and the OpenAI Responses API."
+description: "Add Digital Construct Call Center to ChatGPT as a plugin, or use it from Codex and the OpenAI Responses API."
 sidebarTitle: "ChatGPT"
 contentType: "How-to"
 ---
 
-The server URL is `https://app.lobbystack.com/api/mcp`. Replace `app.lobbystack.com` with your own domain if you self-host. ChatGPT connects to it from the internet, so a self-hosted LobbyStack needs a public HTTPS address.
+The server URL is `https://app.callcenter.srv1912542.hstgr.cloud/api/mcp`. Replace `app.callcenter.srv1912542.hstgr.cloud` with your own domain if you self-host. ChatGPT connects to it from the internet, so a self-hosted Digital Construct Call Center needs a public HTTPS address.
 
 See [MCP server](/ai/mcp) for the tools each permission unlocks.
 
 ## ChatGPT
 
-ChatGPT connects custom MCP servers from its **Plugins** page on the web. On Business, Enterprise and Edu plans, ChatGPT can use every LobbyStack tool, including the ones that change data. On Pro, it can only use tools that read data. In a Business workspace, only admins and owners can add a custom server. Enterprise and Edu admins can give that permission to other members.
+ChatGPT connects custom MCP servers from its **Plugins** page on the web. On Business, Enterprise and Edu plans, ChatGPT can use every Digital Construct Call Center tool, including the ones that change data. On Pro, it can only use tools that read data. In a Business workspace, only admins and owners can add a custom server. Enterprise and Edu admins can give that permission to other members.
 
 <Steps>
   <Step title="Add the server">
-    In ChatGPT, go to **Plugins**, click **+**, then **Add custom MCP server**. Name it `LobbyStack` and paste the server URL under **Connection**. You don't need to turn on developer mode first.
+    In ChatGPT, go to **Plugins**, click **+**, then **Add custom MCP server**. Name it `Digital Construct Call Center` and paste the server URL under **Connection**. You don't need to turn on developer mode first.
   </Step>
   <Step title="Choose OAuth">
-    Choose **OAuth** for authentication and leave any client ID and secret empty, because ChatGPT registers itself with LobbyStack. Read the risk warning, select **I understand and want to continue**, and click **Create as a plugin**.
+    Choose **OAuth** for authentication and leave any client ID and secret empty, because ChatGPT registers itself with Digital Construct Call Center. Read the risk warning, select **I understand and want to continue**, and click **Create as a plugin**.
   </Step>
   <Step title="Sign in and choose access">
-    ChatGPT opens LobbyStack. Sign in, pick the workspace, uncheck anything ChatGPT shouldn't do, and click **Allow access**.
+    ChatGPT opens Digital Construct Call Center. Sign in, pick the workspace, uncheck anything ChatGPT shouldn't do, and click **Allow access**.
   </Step>
   <Step title="Install the plugin">
-    Review the tools ChatGPT found, then install the plugin. In a new chat, type `@` and select LobbyStack.
+    Review the tools ChatGPT found, then install the plugin. In a new chat, type `@` and select Digital Construct Call Center.
   </Step>
 </Steps>
 
-To disconnect, go to **Settings** > **API keys** in LobbyStack and click **Disconnect** next to ChatGPT under **MCP connections**.
+To disconnect, go to **Settings** > **API keys** in Digital Construct Call Center and click **Disconnect** next to ChatGPT under **MCP connections**.
 
 ## OpenAI Responses API
 
@@ -42,9 +42,9 @@ curl https://api.openai.com/v1/responses \
     "model": "gpt-6-luna",
     "tools": [{
       "type": "mcp",
-      "server_label": "lobbystack",
-      "server_url": "https://app.lobbystack.com/api/mcp",
-      "headers": { "Authorization": "Bearer '"$LOBBYSTACK_API_KEY"'" },
+      "server_label": "callcenter",
+      "server_url": "https://app.callcenter.srv1912542.hstgr.cloud/api/mcp",
+      "headers": { "Authorization": "Bearer '"$CALLCENTER_API_KEY"'" },
       "require_approval": "always"
     }],
     "input": "Who called yesterday and asked for a callback?"
@@ -55,23 +55,23 @@ curl https://api.openai.com/v1/responses \
 
 ## Codex
 
-The ChatGPT desktop app, the Codex CLI and the Codex IDE extension share one MCP configuration, so you add LobbyStack once. Add the server, then sign in:
+The ChatGPT desktop app, the Codex CLI and the Codex IDE extension share one MCP configuration, so you add Digital Construct Call Center once. Add the server, then sign in:
 
 ```bash
-codex mcp add lobbystack --url https://app.lobbystack.com/api/mcp
-codex mcp login lobbystack
+codex mcp add callcenter --url https://app.callcenter.srv1912542.hstgr.cloud/api/mcp
+codex mcp login callcenter
 ```
 
-`codex mcp login` opens LobbyStack in your browser. Sign in, pick the workspace, uncheck anything Codex shouldn't do, and click **Allow access**. Codex registers itself with LobbyStack, so you don't need a client ID or secret. Then ask Codex to call `get_business` to check the connection.
+`codex mcp login` opens Digital Construct Call Center in your browser. Sign in, pick the workspace, uncheck anything Codex shouldn't do, and click **Allow access**. Codex registers itself with Digital Construct Call Center, so you don't need a client ID or secret. Then ask Codex to call `get_business` to check the connection.
 
 ### Codex with an API key
 
-To use an API key instead, add LobbyStack to `~/.codex/config.toml`. Codex reads the key from the environment variable you name:
+To use an API key instead, add Digital Construct Call Center to `~/.codex/config.toml`. Codex reads the key from the environment variable you name:
 
 ```toml ~/.codex/config.toml
-[mcp_servers.lobbystack]
-url = "https://app.lobbystack.com/api/mcp"
-bearer_token_env_var = "LOBBYSTACK_API_KEY"
+[mcp_servers.callcenter]
+url = "https://app.callcenter.srv1912542.hstgr.cloud/api/mcp"
+bearer_token_env_var = "CALLCENTER_API_KEY"
 ```
 
-Export `LOBBYSTACK_API_KEY` in your shell before you start Codex.
+Export `CALLCENTER_API_KEY` in your shell before you start Codex.

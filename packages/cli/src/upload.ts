@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import { basename, extname } from "node:path";
 
-import { KNOWLEDGE_UPLOAD_MAX_BYTES } from "@lobbystack/shared";
+import { KNOWLEDGE_UPLOAD_MAX_BYTES } from "@callcenter/shared";
 
 import type { Client } from "./client";
 import { CliError, exitCodes } from "./errors";

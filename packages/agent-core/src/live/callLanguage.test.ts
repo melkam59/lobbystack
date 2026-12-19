@@ -1,4 +1,4 @@
-import { defaultGreeting, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { defaultGreeting, type BusinessContextSnapshot } from "@callcenter/shared";
 import { describe, expect, it } from "vitest";
 
 import { withCallLanguage } from "./callLanguage";

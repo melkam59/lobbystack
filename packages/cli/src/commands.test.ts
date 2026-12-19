@@ -38,20 +38,20 @@ describe("business use", () => {
   it("checks the key can act on the business, then saves it in the profile", async () => {
     const dir = await tempDir();
     try {
-      const path = join(dir.path, "lobbystack", "config.json");
+      const path = join(dir.path, "callcenter", "config.json");
       await writeConfig(path, { current: "default", profiles: { default: { url: "https://app.example.com", key: KEY } } });
       const api = fakeApi({ "GET /api/v1/business": { body: { data: { id: BUSINESS, name: "Acme Dental" } } } });
-      const result = await runCli(["business", "use", BUSINESS], { fetch: api.fetch, configHome: dir.path, env: { LOBBYSTACK_URL: "", LOBBYSTACK_API_KEY: "", LOBBYSTACK_BUSINESS: "" } });
+      const result = await runCli(["business", "use", BUSINESS], { fetch: api.fetch, configHome: dir.path, env: { CALLCENTER_URL: "", CALLCENTER_API_KEY: "", CALLCENTER_BUSINESS: "" } });
       expect(result).toMatchObject({ code: exitCodes.ok, out: `The default profile now acts on Acme Dental (${BUSINESS}).` });
-      expect(api.sent[0]!.headers["LobbyStack-Business"]).toBe(BUSINESS);
+      expect(api.sent[0]!.headers["CallCenter-Business"]).toBe(BUSINESS);
       expect(JSON.parse(await readFile(path, "utf8"))).toEqual({ current: "default", profiles: { default: { url: "https://app.example.com", key: KEY, business: BUSINESS } } });
       // A business the key can't act on isn't saved.
       const refused = fakeApi({ "GET /api/v1/business": { status: 404, body: { error: { code: "not_found", message: "Business not found." } } } });
       const other = "0b7c1d2e-3f40-4a51-8b62-7c83d94ea5b6";
-      expect(await runCli(["business", "use", other], { fetch: refused.fetch, configHome: dir.path, env: { LOBBYSTACK_URL: "", LOBBYSTACK_API_KEY: "", LOBBYSTACK_BUSINESS: "" } })).toMatchObject({ code: exitCodes.invalid, err: "Business not found." });
+      expect(await runCli(["business", "use", other], { fetch: refused.fetch, configHome: dir.path, env: { CALLCENTER_URL: "", CALLCENTER_API_KEY: "", CALLCENTER_BUSINESS: "" } })).toMatchObject({ code: exitCodes.invalid, err: "Business not found." });
       expect(JSON.parse(await readFile(path, "utf8"))).toMatchObject({ profiles: { default: { business: BUSINESS } } });
       // With the environment's pair there's no profile to save into.
-      expect(await runCli(["business", "use", BUSINESS], { fetch: api.fetch, configHome: dir.path })).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Set LOBBYSTACK_BUSINESS instead.") });
+      expect(await runCli(["business", "use", BUSINESS], { fetch: api.fetch, configHome: dir.path })).toMatchObject({ code: exitCodes.invalid, err: expect.stringContaining("Set CALLCENTER_BUSINESS instead.") });
       expect((await runCli(["business", "use", "acme"], { configHome: dir.path })).code).toBe(exitCodes.invalid);
     } finally {
       await dir.remove();
@@ -124,7 +124,7 @@ describe("contact PINs", () => {
     expect(api.sent[0]!.body).toEqual({ contact_ids: [ana], length: 4 });
     expect(result.out).toMatch(/Ana\s+\+14165550134\s+4806/);
     expect(result.out).toContain("These PINs aren't shown again");
-    expect(result.out).toContain("3 contacts with a phone number still have no PIN. To give them one, run lobbystack contacts generate-pins --all.");
+    expect(result.out).toContain("3 contacts with a phone number still have no PIN. To give them one, run callcenter contacts generate-pins --all.");
   });
 
   it("keeps going with --all until every contact with a phone number has a PIN", async () => {

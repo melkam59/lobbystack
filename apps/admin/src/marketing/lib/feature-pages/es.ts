@@ -3,15 +3,15 @@ import type { FeaturePagesCopy } from "./types"
 export const featurePagesEs: FeaturePagesCopy = {
   "call-transfers": {
     seo: {
-      title: "Recepcionista con IA: transferencias a su equipo | LobbyStack",
+      title: "Recepcionista con IA: transferencias a su equipo | Digital Construct",
       description:
-        "LobbyStack contesta cada llamada, resuelve las de rutina y transfiere las urgentes a su teléfono. Escriba sus reglas en lenguaje sencillo y deje de filtrar.",
+        "Digital Construct contesta cada llamada, resuelve las de rutina y transfiere las urgentes a su teléfono. Escriba sus reglas en lenguaje sencillo y deje de filtrar.",
     },
     name: "Transferencia de llamadas",
     hero: {
-      title: "Las llamadas que requieren de usted le llegan. LobbyStack resuelve el resto.",
+      title: "Las llamadas que requieren de usted le llegan. Digital Construct resuelve el resto.",
       intro:
-        "LobbyStack contesta primero, resuelve las llamadas de rutina y transfiere las urgentes a su teléfono.",
+        "Digital Construct contesta primero, resuelve las llamadas de rutina y transfiere las urgentes a su teléfono.",
     },
     facts: [
       "Reglas de transferencia en lenguaje sencillo",
@@ -24,7 +24,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       items: [
         {
           title: "Las urgencias suenan en su teléfono",
-          body: "Escriba la regla una vez: una tubería rota, la calefacción apagada, alguien que pide hablar con el dueño. LobbyStack transfiere esas llamadas al número que usted indique.",
+          body: "Escriba la regla una vez: una tubería rota, la calefacción apagada, alguien que pide hablar con el dueño. Digital Construct transfiere esas llamadas al número que usted indique.",
         },
         {
           title: "Quien llama habla con la persona correcta",
@@ -38,7 +38,7 @@ export const featurePagesEs: FeaturePagesCopy = {
     },
     example: {
       eyebrow: "El equipo contesta primero",
-      title: "Conteste cuando pueda. LobbyStack atiende el resto.",
+      title: "Conteste cuando pueda. Digital Construct atiende el resto.",
       body: "Su teléfono suena el tiempo que usted elija, y presiona 1 para tomar la llamada. Si nadie lo hace, contesta su recepcionista y ninguna llamada termina en el buzón de voz.",
       mock: {
         kind: "rows",
@@ -62,7 +62,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       },
       {
         title: "Lo encuentran aunque se acaben los minutos",
-        body: "Si se agotan los minutos de su plan, LobbyStack desvía las llamadas a su número de transferencia y nadie se topa con una línea muerta.",
+        body: "Si se agotan los minutos de su plan, Digital Construct desvía las llamadas a su número de transferencia y nadie se topa con una línea muerta.",
         points: [
           "Las llamadas se desvían a su equipo",
           "Las llamadas desviadas no gastan minutos",
@@ -83,7 +83,7 @@ export const featurePagesEs: FeaturePagesCopy = {
         },
         {
           title: "Atienda las llamadas que valen la pena",
-          body: "LobbyStack contesta las llamadas de rutina y reserva las citas sin usted.",
+          body: "Digital Construct contesta las llamadas de rutina y reserva las citas sin usted.",
         },
       ],
     },
@@ -121,20 +121,20 @@ export const featurePagesEs: FeaturePagesCopy = {
     ],
     closing: {
       titleLines: ["Atienda las llamadas que dejan dinero.", "Delegue el resto."],
-      body: "Defina su número de transferencia y deje que LobbyStack filtre cada llamada.",
+      body: "Defina su número de transferencia y deje que Digital Construct filtre cada llamada.",
     },
   },
   knowledge: {
     seo: {
-      title: "Recepcionista con IA: base de conocimiento de su web | LobbyStack",
+      title: "Recepcionista con IA: base de conocimiento de su web | Digital Construct",
       description:
-        "Pegue su sitio web y suba sus archivos. LobbyStack responde con sus horarios, precios y políticas, y lista cada pregunta que no pudo responder.",
+        "Pegue su sitio web y suba sus archivos. Digital Construct responde con sus horarios, precios y políticas, y lista cada pregunta que no pudo responder.",
     },
     name: "Base de conocimiento",
     hero: {
       title: "Pegue su sitio web. Su recepcionista ya conoce su negocio.",
       intro:
-        "LobbyStack lee su sitio, sus documentos y sus notas, y responde con sus horarios, precios y políticas.",
+        "Digital Construct lee su sitio, sus documentos y sus notas, y responde con sus horarios, precios y políticas.",
     },
     facts: [
       "Importa su sitio web",
@@ -147,7 +147,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       items: [
         {
           title: "Aprende de su sitio web",
-          body: "Pegue una URL y LobbyStack lee sus páginas públicas: servicios, horarios, precios y preguntas frecuentes. Las vuelve a leer cada semana.",
+          body: "Pegue una URL y Digital Construct lee sus páginas públicas: servicios, horarios, precios y preguntas frecuentes. Las vuelve a leer cada semana.",
         },
         {
           title: "Lee sus documentos",
@@ -197,7 +197,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       items: [
         {
           title: "Importe su sitio web",
-          body: "Pegue su página de inicio y LobbyStack lee las páginas que importan a quien llama.",
+          body: "Pegue su página de inicio y Digital Construct lee las páginas que importan a quien llama.",
         },
         {
           title: "Agregue lo que falta",
@@ -247,7 +247,7 @@ export const featurePagesEs: FeaturePagesCopy = {
   },
   rules: {
     seo: {
-      title: "Recepcionista con IA: reglas y precios a su manera | LobbyStack",
+      title: "Recepcionista con IA: reglas y precios a su manera | Digital Construct",
       description:
         "Entrene a su recepcionista con IA en lenguaje sencillo. Dígale qué preguntar, qué precios dar y cuándo transferir. Sigue sus reglas en cada llamada.",
     },
@@ -255,7 +255,7 @@ export const featurePagesEs: FeaturePagesCopy = {
     hero: {
       title: "Entrene a su recepcionista en lenguaje sencillo",
       intro:
-        "Dígale a LobbyStack qué preguntar, qué precios dar y cuándo pasar la llamada, como se lo explicaría a un empleado nuevo. Sigue sus reglas en cada llamada.",
+        "Dígale a Digital Construct qué preguntar, qué precios dar y cuándo pasar la llamada, como se lo explicaría a un empleado nuevo. Sigue sus reglas en cada llamada.",
     },
     facts: [
       "Reglas escritas con sus palabras",
@@ -327,7 +327,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿Tengo que armar un flujo de llamadas?",
         answer:
-          "No. Usted escribe instrucciones en lenguaje sencillo y su recepcionista las sigue. LobbyStack no tiene editor de diagramas de flujo.",
+          "No. Usted escribe instrucciones en lenguaje sencillo y su recepcionista las sigue. Digital Construct no tiene editor de diagramas de flujo.",
       },
       {
         question: "¿Qué pasa si alguien pregunta algo que mis reglas no cubren?",
@@ -362,7 +362,7 @@ export const featurePagesEs: FeaturePagesCopy = {
   },
   "voices-and-languages": {
     seo: {
-      title: "Recepcionista con IA: voces en más de 70 idiomas | LobbyStack",
+      title: "Recepcionista con IA: voces en más de 70 idiomas | Digital Construct",
       description:
         "Elija entre 22 voces naturales, escriba su saludo y su recepcionista con IA contesta en más de 70 idiomas y cambia de idioma cuando quien llama lo hace.",
     },
@@ -407,7 +407,7 @@ export const featurePagesEs: FeaturePagesCopy = {
     sections: [
       {
         title: "Un número para cada idioma que hablan sus clientes",
-        body: "LobbyStack habla más de 70 idiomas, entre ellos español y francés. Sus reglas y precios son los mismos en todos.",
+        body: "Digital Construct habla más de 70 idiomas, entre ellos español y francés. Sus reglas y precios son los mismos en todos.",
         points: [
           "Cambia cuando quien llama lo hace",
           "Las mismas reglas en cada idioma",
@@ -450,7 +450,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       },
       {
         question: "¿Los otros idiomas cuestan más?",
-        answer: "No. Los precios de LobbyStack no tienen cargo extra por idioma.",
+        answer: "No. Los precios de Digital Construct no tienen cargo extra por idioma.",
       },
       {
         question: "¿Va a sonar robótica?",
@@ -474,9 +474,9 @@ export const featurePagesEs: FeaturePagesCopy = {
   },
   inbox: {
     seo: {
-      title: "Recepcionista con IA: transcripciones y grabaciones | LobbyStack",
+      title: "Recepcionista con IA: transcripciones y grabaciones | Digital Construct",
       description:
-        "Cada llamada que LobbyStack contesta llega a su Bandeja de entrada con el resultado, la transcripción completa y la grabación. Sepa quién llamó en segundos.",
+        "Cada llamada que Digital Construct contesta llega a su Bandeja de entrada con el resultado, la transcripción completa y la grabación. Sepa quién llamó en segundos.",
     },
     name: "Bandeja de entrada",
     hero: {
@@ -529,7 +529,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       },
       {
         title: "Cada persona que llama tiene su historial",
-        body: "LobbyStack crea un contacto por cada persona que llama, con sus llamadas, SMS y citas en orden.",
+        body: "Digital Construct crea un contacto por cada persona que llama, con sus llamadas, SMS y citas en orden.",
         points: [
           "Cronología de actividad",
           "Citas y su estado",
@@ -541,7 +541,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       title: "Del timbre al seguimiento",
       items: [
         {
-          title: "LobbyStack atiende la llamada",
+          title: "Digital Construct atiende la llamada",
           body: "Contesta, reserva o toma un mensaje, según sus reglas.",
         },
         {
@@ -557,9 +557,9 @@ export const featurePagesEs: FeaturePagesCopy = {
     faqTitle: "Preguntas sobre la Bandeja de entrada",
     faqs: [
       {
-        question: "¿LobbyStack graba las llamadas?",
+        question: "¿Digital Construct graba las llamadas?",
         answer:
-          "LobbyStack guarda la transcripción de cada llamada y puede almacenar la grabación. Escúchela en la pestaña Grabación de la llamada.",
+          "Digital Construct guarda la transcripción de cada llamada y puede almacenar la grabación. Escúchela en la pestaña Grabación de la llamada.",
       },
       {
         question: "¿Puedo buscar llamadas antiguas?",
@@ -568,7 +568,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿Tengo que abrir la Bandeja de entrada para saber que alguien llamó?",
         answer:
-          "No. LobbyStack le envía un correo por cada llamada atendida con quién llamó, la hora, la duración y el resumen. Los planes de pago añaden notificaciones por SMS.",
+          "No. Digital Construct le envía un correo por cada llamada atendida con quién llamó, la hora, la duración y el resumen. Los planes de pago añaden notificaciones por SMS.",
       },
       {
         question: "¿La IA responde los SMS?",
@@ -591,15 +591,15 @@ export const featurePagesEs: FeaturePagesCopy = {
   },
   notifications: {
     seo: {
-      title: "Resúmenes de llamadas por correo y alertas por SMS | LobbyStack",
+      title: "Resúmenes de llamadas por correo y alertas por SMS | Digital Construct",
       description:
-        "LobbyStack le envía un resumen por correo tras cada llamada, avisa por SMS a su equipo si hay que devolver una y confirma y recuerda las citas a sus clientes.",
+        "Digital Construct le envía un resumen por correo tras cada llamada, avisa por SMS a su equipo si hay que devolver una y confirma y recuerda las citas a sus clientes.",
     },
     name: "Notificaciones",
     hero: {
       title: "Cada llamada, resumida en su correo",
       intro:
-        "LobbyStack le escribe un correo tras cada llamada y un SMS cuando hay que devolver una. Sus clientes reciben por SMS su confirmación y un recordatorio.",
+        "Digital Construct le escribe un correo tras cada llamada y un SMS cuando hay que devolver una. Sus clientes reciben por SMS su confirmación y un recordatorio.",
     },
     facts: [
       "Resumen por correo de cada llamada",
@@ -644,7 +644,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       },
       {
         title: "En regla desde el primer SMS",
-        body: "LobbyStack pide el consentimiento de cada cliente durante la llamada, respeta STOP y HELP, y envía desde un número gratuito verificado.",
+        body: "Digital Construct pide el consentimiento de cada cliente durante la llamada, respeta STOP y HELP, y envía desde un número gratuito verificado.",
         points: [
           "Consentimiento registrado por número",
           "STOP y HELP atendidos",
@@ -656,7 +656,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       title: "Cómo le llega",
       items: [
         {
-          title: "LobbyStack atiende la llamada",
+          title: "Digital Construct atiende la llamada",
           body: "Contesta, reserva o toma un mensaje, según sus reglas.",
         },
         {
@@ -684,11 +684,11 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿Tengo que registrar un número para enviar SMS?",
         answer:
-          "No. En LobbyStack cloud, los SMS salen de un número gratuito que LobbyStack posee y ha verificado. Una instalación autoalojada envía desde su propio número de Twilio.",
+          "No. En Digital Construct cloud, los SMS salen de un número gratuito que Digital Construct posee y ha verificado. Una instalación autoalojada envía desde su propio número de Twilio.",
       },
       {
-        question: "¿A qué países puede enviar SMS LobbyStack?",
-        answer: "Estados Unidos, Canadá y Puerto Rico en LobbyStack cloud.",
+        question: "¿A qué países puede enviar SMS Digital Construct?",
+        answer: "Estados Unidos, Canadá y Puerto Rico en Digital Construct cloud.",
       },
       {
         question: "¿Mis clientes tienen que aceptar los SMS para reservar?",
@@ -697,7 +697,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿La IA responde los SMS?",
         answer:
-          "No. LobbyStack envía confirmaciones, recordatorios y alertas. Los SMS que envían sus clientes esperan a su equipo en la Bandeja de entrada.",
+          "No. Digital Construct envía confirmaciones, recordatorios y alertas. Los SMS que envían sus clientes esperan a su equipo en la Bandeja de entrada.",
       },
     ],
     closing: {
@@ -707,7 +707,7 @@ export const featurePagesEs: FeaturePagesCopy = {
   },
   analytics: {
     seo: {
-      title: "Recepcionista con IA: valor reservado y tiempo ahorrado | LobbyStack",
+      title: "Recepcionista con IA: valor reservado y tiempo ahorrado | Digital Construct",
       description:
         "Vea lo que su recepcionista con IA le hizo ganar: el valor de los trabajos reservados, las horas ahorradas, cómo terminó cada llamada y la tendencia semanal.",
     },
@@ -715,7 +715,7 @@ export const featurePagesEs: FeaturePagesCopy = {
     hero: {
       title: "Vea lo que su recepcionista le hizo ganar",
       intro:
-        "LobbyStack muestra el valor de los trabajos que reservó, las horas que le ahorró y cuántas llamadas resolvió sin su equipo.",
+        "Digital Construct muestra el valor de los trabajos que reservó, las horas que le ahorró y cuántas llamadas resolvió sin su equipo.",
     },
     facts: [
       "Valor reservado, últimos 30 días",
@@ -728,7 +728,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       items: [
         {
           title: "Valor reservado en dólares",
-          body: "LobbyStack suma el precio de cada cita que reservó, y usted ve cuánto trajo el teléfono.",
+          body: "Digital Construct suma el precio de cada cita que reservó, y usted ve cuánto trajo el teléfono.",
         },
         {
           title: "Horas de vuelta en su semana",
@@ -777,7 +777,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       title: "Dónde mirar",
       items: [
         {
-          title: "LobbyStack atiende sus llamadas",
+          title: "Digital Construct atiende sus llamadas",
           body: "Cada llamada y cada cita se cuenta en el momento.",
         },
         {
@@ -823,13 +823,13 @@ export const featurePagesEs: FeaturePagesCopy = {
   },
   integrations: {
     seo: {
-      title: "Recepcionista con IA: calendarios, Zapier y webhooks | LobbyStack",
+      title: "Recepcionista con IA: calendarios, Zapier y webhooks | Digital Construct",
       description:
-        "Conecte LobbyStack a Google Calendar, Cal.com o Calendly, y envíe cada llamada, cita y mensaje a su CRM con Zapier, webhooks o la API REST.",
+        "Conecte Digital Construct a Google Calendar, Cal.com o Calendly, y envíe cada llamada, cita y mensaje a su CRM con Zapier, webhooks o la API REST.",
     },
     name: "Integraciones",
     hero: {
-      title: "Conecte LobbyStack a las herramientas que ya usa",
+      title: "Conecte Digital Construct a las herramientas que ya usa",
       intro:
         "Conecte Google Calendar, Cal.com o Calendly y su recepcionista reserva en horarios que de verdad están libres. Zapier y los webhooks llevan cada llamada, cita y mensaje a su CRM.",
     },
@@ -844,7 +844,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       items: [
         {
           title: "Citas en su calendario real",
-          body: "LobbyStack lee sus horas ocupadas y ofrece solo los horarios que usted tiene libres. La cita queda en el calendario que eligió.",
+          body: "Digital Construct lee sus horas ocupadas y ofrece solo los horarios que usted tiene libres. La cita queda en el calendario que eligió.",
         },
         {
           title: "Zapier sin código",
@@ -859,7 +859,7 @@ export const featurePagesEs: FeaturePagesCopy = {
     example: {
       eyebrow: "Eventos",
       title: "Cada llamada y cada cita, enviadas adonde las necesita",
-      body: "Suscríbase a los eventos que le interesan y LobbyStack publica cada uno en el momento en que ocurre.",
+      body: "Suscríbase a los eventos que le interesan y Digital Construct publica cada uno en el momento en que ocurre.",
       mock: {
         kind: "rows",
         rows: [
@@ -879,7 +879,7 @@ export const featurePagesEs: FeaturePagesCopy = {
         points: ["Google Calendar", "Cal.com", "Calendly"],
       },
       {
-        title: "Construya sobre LobbyStack",
+        title: "Construya sobre Digital Construct",
         body: "La API REST y el servidor MCP dan a sus desarrolladores y a su asistente de IA las mismas llamadas, contactos y citas.",
         points: [
           "API REST con claves de API",
@@ -908,14 +908,14 @@ export const featurePagesEs: FeaturePagesCopy = {
     faqTitle: "Preguntas sobre las integraciones",
     faqs: [
       {
-        question: "¿En qué calendarios reserva LobbyStack?",
+        question: "¿En qué calendarios reserva Digital Construct?",
         answer:
           "Google Calendar, Cal.com y Calendly. Calendly exige su plan Standard o superior, porque en su plan Free bloquea las reservas hechas desde otras aplicaciones.",
       },
       {
         question: "¿Funciona con mi CRM?",
         answer:
-          "Sí, con Zapier o webhooks. LobbyStack envía cada llamada, cita, mensaje y contacto nuevo, y su CRM se encarga del resto.",
+          "Sí, con Zapier o webhooks. Digital Construct envía cada llamada, cita, mensaje y contacto nuevo, y su CRM se encarga del resto.",
       },
       {
         question: "¿Hay una API?",
@@ -925,7 +925,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿Qué pasa si mi endpoint se cae?",
         answer:
-          "LobbyStack reintenta durante unas 23 horas, luego desactiva el endpoint y avisa a su equipo. Reenvíe los eventos que perdió desde el registro de entregas.",
+          "Digital Construct reintenta durante unas 23 horas, luego desactiva el endpoint y avisa a su equipo. Reenvíe los eventos que perdió desde el registro de entregas.",
       },
       {
         question: "¿Las integraciones están en todos los planes?",
@@ -934,7 +934,7 @@ export const featurePagesEs: FeaturePagesCopy = {
       {
         question: "¿Puede mover o cancelar un evento de mi calendario?",
         answer:
-          "Sí. Si usted permite los cambios de cita, LobbyStack actualiza el evento en su calendario.",
+          "Sí. Si usted permite los cambios de cita, Digital Construct actualiza el evento en su calendario.",
       },
     ],
     closing: {

@@ -30,4 +30,4 @@ AS $$
   WHERE person.normalized_email = p_normalized_email
 $$;
 REVOKE ALL ON FUNCTION app.marketing_email_recipient(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.marketing_email_recipient(text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.marketing_email_recipient(text) TO callcenter_worker;

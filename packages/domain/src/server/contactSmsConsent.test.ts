@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ createVerification: vi.fn(), verifyOtp: vi.fn(
 vi.mock("./appointmentChanges", () => ({ createAppointmentChangeVerification: mocks.createVerification, verifyAppointmentChangeOtp: mocks.verifyOtp, verifyAppointmentChangePasscode: mocks.verifyPasscode }));
 vi.mock("./booking", () => ({ bookAppointment: vi.fn(), findAvailability: vi.fn(), checkAvailability: vi.fn(), cancelAppointmentForCaller: mocks.cancelForCaller, rescheduleAppointmentForCaller: vi.fn() }));
 
-import { contacts, smsConsentEvents, type DatabaseTransaction } from "@lobbystack/db";
+import { contacts, smsConsentEvents, type DatabaseTransaction } from "@callcenter/db";
 
 import { recordSmsConsentAnswerInTransaction, smsConsentOnFile, type SmsConsentAnswer } from "./contactSmsConsent";
 import { cancelForCaller, verifyCallerChangeCode, verifyCallerChangePasscode, verifyCallerForChange } from "./agentActions";

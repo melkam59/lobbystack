@@ -2,9 +2,9 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, billingAccounts, businesses, businessInvitations, businessTemplateFiles, businessTemplates, createDatabaseClient, knowledgeDocuments, outboxMessages, partnerMembers, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
-import { onboardManifestSchema, type BusinessTemplate } from "@lobbystack/shared";
+import { auditLogs, billingAccounts, businesses, businessInvitations, businessTemplateFiles, businessTemplates, createDatabaseClient, knowledgeDocuments, outboxMessages, partnerMembers, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
+import { onboardManifestSchema, type BusinessTemplate } from "@callcenter/shared";
 
 import { forgetCachedBrands } from "./brands";
 import { applyStoredBusinessTemplate, deleteBusinessTemplate, exportBusinessTemplate, listBusinessTemplates, loadBusinessTemplateInTransaction, saveBusinessTemplate, type BusinessSetupDependencies, type TemplateStorage } from "./businessTemplates";
@@ -34,14 +34,14 @@ import { NEW_BUSINESS_AGENT_INSTRUCTIONS } from "./tenancy";
 import type { DomainContext } from "./context";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Business template integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -75,7 +75,7 @@ async function people(tx: DatabaseTransaction, count: number): Promise<Person[]>
   });
   await tx.execute(sql`reset role`);
   await tx.insert(users).values(made.map((person) => ({ id: person.userId, email: person.email, normalizedEmail: person.email, name: `Person ${person.userId.slice(0, 4)}`, emailVerified: true })));
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return made;
 }
 
@@ -85,24 +85,24 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
 /**
  * The worker's context, as the admin's /api/v1 routes and the console's
- * template use it: each transaction runs as lobbystack_worker, whose actor
+ * template use it: each transaction runs as callcenter_worker, whose actor
  * type the database trusts only on that role, then goes back to the app role.
  */
 function workerContext(tx: DatabaseTransaction): DomainContext {
   const db = {
     async transaction<T>(callback: (inner: DatabaseTransaction) => Promise<T>): Promise<T> {
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       try {
         return await tx.transaction(callback);
       } finally {
         await tx.execute(sql`reset session authorization`);
-        await tx.execute(sql`set local role lobbystack_app`);
+        await tx.execute(sql`set local role callcenter_app`);
       }
     },
   };
@@ -289,7 +289,7 @@ describe.skipIf(!client)("business templates", () => {
       expect(recorded.created).toEqual([{ actorUserId: acme.admin.userId, payload: { partnerId: acme.partnerId, accessLevel: "activity", packageId: null, ownerInvitationId: invitationId, templateId: saved.templateId } }]);
       expect(recorded.service[0]).toEqual({ actorUserId: acme.admin.userId, payload: { actor: "partner_member", partnerId: acme.partnerId } });
 
-      // Applying it again changes nothing, as a rerun of lobbystack onboard doesn't.
+      // Applying it again changes nothing, as a rerun of callcenter onboard doesn't.
       const stored = await withBusinessTransaction(acme.context.db, { userId: acme.admin.userId, actorType: "operator" }, async (inner) => await loadBusinessTemplateInTransaction(inner, { partnerId: acme.partnerId, templateId: saved.templateId }));
       const again = await applyStoredBusinessTemplate(setup, { partnerId: acme.partnerId, userId: acme.admin.userId, businessId: pier, template: stored, keep: { name: "Pier Dental", timezone: "America/Vancouver" } });
       expect(again.changes.filter((change) => change.action !== "unchanged")).toEqual([]);

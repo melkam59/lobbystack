@@ -13,7 +13,7 @@ import {
 export const KNOWN_UNPRODUCED: Partial<Record<TelemetryEventName, string>> = {
   "ops.billing.unit_economics_rollup_recorded": "Rollup producer is pending billing reconciliation work.",
   "ops.billing.usage_sync_recovered": "The billing schema has no durable failed state from which to detect recovery.",
-  "ops.outbox.flush_failed": "The dispatcher connects as lobbystack_dispatcher, which has no INSERT grant on product_events, and global poll failures have no tenant to scope an RLS-safe row to. Tracked by OTel counters (lobbystack.outbox.dispatch_failures, lobbystack.outbox.dead_lettered, lobbystack.outbox.poll_failures) until a worker-role consumer exists.",
+  "ops.outbox.flush_failed": "The dispatcher connects as callcenter_dispatcher, which has no INSERT grant on product_events, and global poll failures have no tenant to scope an RLS-safe row to. Tracked by OTel counters (callcenter.outbox.dispatch_failures, callcenter.outbox.dead_lettered, callcenter.outbox.poll_failures) until a worker-role consumer exists.",
   "prospect_demo.signup_clicked": "No privacy-safe server touchpoint exists for this intent yet.",
 };
 

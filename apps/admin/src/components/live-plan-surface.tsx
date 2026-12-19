@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { billingPlanCatalog, type BillingPlanSlug } from "@lobbystack/shared";
+import { billingPlanCatalog, type BillingPlanSlug } from "@callcenter/shared";
 import { ArrowUpRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { requestJson } from "@/lib/request-json";

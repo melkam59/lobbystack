@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { CUSTOM_DOMAIN_MAX_LENGTH, normalizeCustomDomain, type CustomDomainDnsRecord, type CustomDomainStatus, type PartnerRole } from "@lobbystack/shared";
+import { CUSTOM_DOMAIN_MAX_LENGTH, normalizeCustomDomain, type CustomDomainDnsRecord, type CustomDomainStatus, type PartnerRole } from "@callcenter/shared";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
 import { useBranding } from "@/components/branding-provider";
 import { useCopiedField } from "@/components/detail-fields";

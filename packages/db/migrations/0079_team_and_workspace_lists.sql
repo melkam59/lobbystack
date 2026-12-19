@@ -16,7 +16,7 @@ AS $$
   WHERE membership.business_id = p_business_id
     AND membership.status = 'active'
     -- Inside SECURITY DEFINER current_user is the owner, so app.current_actor_type()
-    -- would read 'none'; only lobbystack_app can execute this, so read the setting.
+    -- would read 'none'; only callcenter_app can execute this, so read the setting.
     AND current_setting('app.actor_type', true) = 'operator'
     AND app.current_business_id() = p_business_id
     AND app.has_business_membership(p_business_id)
@@ -24,7 +24,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_business_members(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_business_members(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_business_members(uuid) TO callcenter_app;
 
 -- The workspace list also needs each business's settings. The businesses RLS
 -- policy shows one business per app.business_id, so reading them took two
@@ -71,4 +71,4 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION app.list_user_businesses(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.list_user_businesses(uuid) TO callcenter_app;

@@ -1,4 +1,4 @@
-import { CANCELLATION_REQUEST, RESCHEDULE_REQUEST } from "@lobbystack/shared";
+import { CANCELLATION_REQUEST, RESCHEDULE_REQUEST } from "@callcenter/shared";
 
 import { intlLocale } from "@/lib/locale";
 

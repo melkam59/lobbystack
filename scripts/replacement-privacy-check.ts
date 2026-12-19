@@ -2,21 +2,21 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { businesses, calls, conversations, createDatabaseClient, messages, storageObjects, transcripts } from "@lobbystack/db";
-import { deleteExpiredObjectsForBusiness, runPrivacyRetentionSweep } from "@lobbystack/domain";
-import { S3StorageProvider } from "@lobbystack/providers";
+import { businesses, calls, conversations, createDatabaseClient, messages, storageObjects, transcripts } from "@callcenter/db";
+import { deleteExpiredObjectsForBusiness, runPrivacyRetentionSweep } from "@callcenter/domain";
+import { S3StorageProvider } from "@callcenter/providers";
 
 const postgresPort = process.env.POSTGRES_PORT ?? "15433";
 const postgresPassword = process.env.POSTGRES_PASSWORD ?? "replace-with-a-long-local-password";
-const workerPassword = process.env.LOBBYSTACK_WORKER_PASSWORD ?? "replace-with-worker-password";
-const migrator = createDatabaseClient("lobbystack_migrator", {
-  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+const workerPassword = process.env.CALLCENTER_WORKER_PASSWORD ?? "replace-with-worker-password";
+const migrator = createDatabaseClient("callcenter_migrator", {
+  DATABASE_URL: process.env.REPLACEMENT_MIGRATOR_DATABASE_URL ?? `postgres://postgres:${postgresPassword}@127.0.0.1:${postgresPort}/callcenter`,
 });
-const worker = createDatabaseClient("lobbystack_worker", {
-  DATABASE_URL: process.env.REPLACEMENT_WORKER_DATABASE_URL ?? `postgres://lobbystack_worker:${workerPassword}@127.0.0.1:${postgresPort}/lobbystack`,
+const worker = createDatabaseClient("callcenter_worker", {
+  DATABASE_URL: process.env.REPLACEMENT_WORKER_DATABASE_URL ?? `postgres://callcenter_worker:${workerPassword}@127.0.0.1:${postgresPort}/callcenter`,
 });
 const storage = new S3StorageProvider({
-  bucket: process.env.S3_BUCKET ?? "lobbystack",
+  bucket: process.env.S3_BUCKET ?? "callcenter",
   region: process.env.S3_REGION ?? "us-east-1",
   endpoint: process.env.REPLACEMENT_S3_ENDPOINT ?? "http://127.0.0.1:9000",
   accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "minioadmin",

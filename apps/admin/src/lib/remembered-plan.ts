@@ -1,4 +1,4 @@
-const PLAN_KEY = "lobbystack.pricing.plan";
+const PLAN_KEY = "callcenter.pricing.plan";
 
 /** Keeps the plan picked on the pricing page through signup, including an OAuth round trip. */
 export function rememberPlanFromUrl(search: string): void {

@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { CONTACT_PASSCODE_MAX_LENGTH, isContactPasscode, isGuessableContactPasscode, randomContactPasscode } from "@lobbystack/shared";
+import { CONTACT_PASSCODE_MAX_LENGTH, isContactPasscode, isGuessableContactPasscode, randomContactPasscode } from "@callcenter/shared";
 import { ConfirmActionDialog } from "@/components/confirm-action-dialog";
 import { DetailSection } from "@/components/detail-fields";
 import { Button } from "@/components/ui/button";

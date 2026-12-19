@@ -1,7 +1,7 @@
 import { and, asc, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 
-import { agentRules, agents, defaultAgentIdOf, enqueueOutbox, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { RuleChannel } from "@lobbystack/shared";
+import { agentRules, agents, defaultAgentIdOf, enqueueOutbox, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { RuleChannel } from "@callcenter/shared";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import type { DomainContext } from "./context";

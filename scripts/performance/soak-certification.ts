@@ -468,7 +468,7 @@ export async function runSoakCertification(options: SoakCertificationOptions = {
 
   // config is guaranteed here by the problems check above.
   const runConfig = config!;
-  const outputDir = resolve(options.outputDir ?? join(tmpdir(), "lobbystack-soak-certification", runId));
+  const outputDir = resolve(options.outputDir ?? join(tmpdir(), "callcenter-soak-certification", runId));
   const runner = options.runner ?? defaultRunSoak;
   const healthMeasurer = options.healthMeasurer ?? defaultMeasureHealth;
 

@@ -1,4 +1,4 @@
-import { planComparison, type ComparisonValue } from "@lobbystack/shared/plan-comparison"
+import { planComparison, type ComparisonValue } from "@callcenter/shared/plan-comparison"
 import { ArrowRight, Server } from "lucide-react"
 import { Fragment } from "react"
 

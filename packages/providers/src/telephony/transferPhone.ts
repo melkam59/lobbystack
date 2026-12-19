@@ -1,6 +1,6 @@
 import { parsePhoneNumberFromString, type NumberType } from "libphonenumber-js/max";
 
-import { isTransferCountry, isTransferPhone, isUsCanadaOrPuertoRicoPhone } from "@lobbystack/shared";
+import { isTransferCountry, isTransferPhone, isUsCanadaOrPuertoRicoPhone } from "@callcenter/shared";
 
 /**
  * The longest a call we forward or transfer through TwiML or TeXML runs. The

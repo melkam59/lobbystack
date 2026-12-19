@@ -4,7 +4,7 @@ seoTitle: "Permanence téléphonique pour avocats : prix 2026"
 description: "Permanence téléphonique avocat : comparez services humains et IA pour cabinets, avec des prix vérifiés en décembre 2026, premiers appels, conflits d'intérêts et Clio."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/law-firm-answering-service-hero.webp"
@@ -15,9 +15,9 @@ canonicalSlug: "law-firm-answering-service"
 
 Une **permanence téléphonique avocat** répond aux appels du cabinet, recueille les informations des nouveaux clients et fait remonter les urgences à un avocat. Pour 40 appels de cinq minutes par mois, un service humain aux tarifs publiés coûte de 349 $ à 740 $, et une réceptionniste IA de 39,95 $ à 95 $, selon les prix relevés le 7 décembre 2026. Answering Legal, LEX Reception et Lexidesk donnent leurs prix sur demande, et Veza Reception commence à 200 $ par mois pour 100 minutes.
 
-LobbyStack publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, qui détaille aussi ce qu'il ne fait pas pour un cabinet, comme la synchronisation avec Clio ou la vérification des conflits d'intérêts.
+Digital Construct publie ce comparatif et vend un réceptionniste IA. Vous le trouverez dans la section IA, qui détaille aussi ce qu'il ne fait pas pour un cabinet, comme la synchronisation avec Clio ou la vérification des conflits d'intérêts.
 
-**Prix vérifiés le 7 décembre 2026.** Nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes. Ces services visent surtout les cabinets américains, et LobbyStack fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. En France, demandez des tarifs en euros à un secrétariat téléphonique juridique local, puis comparez-les avec les modes de facturation décrits ici. Ce comparatif ne constitue pas un avis juridique : vérifiez les règles déontologiques de votre barreau.
+**Prix vérifiés le 7 décembre 2026.** Nous avons relevé chaque prix sur le site du fournisseur, en dollars américains hors taxes. Ces services visent surtout les cabinets américains, et Digital Construct fournit des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. En France, demandez des tarifs en euros à un secrétariat téléphonique juridique local, puis comparez-les avec les modes de facturation décrits ici. Ce comparatif ne constitue pas un avis juridique : vérifiez les règles déontologiques de votre barreau.
 
 ## Que doit gérer une permanence téléphonique pour avocats ?
 
@@ -44,7 +44,7 @@ Tout dépend de qui doit prendre le premier appel d'un nouveau client et de l'en
 - **Lexidesk, la meilleure IA conçue uniquement pour les cabinets :** une prise de contact par IA au téléphone et sur le chat du site, avec des liens natifs vers Clio et Lawmatics. Prix sur demande.
 - **Smith.ai AI Receptionist, la meilleure IA avec des réceptionnistes humains en relais :** 50 $ par mois pour 25 appels, une garantie de remboursement de 30 jours et un relais vers des agents humains.
 - **Upfirst, le prix IA à l'appel le plus bas :** 24,95 $ par mois pour 30 appels, avec la prise de rendez-vous dans Clio.
-- **LobbyStack (le nôtre), la meilleure IA à petit prix pour le débordement et les appels hors horaires :** 30 $ par mois pour 150 minutes, les consultations réservées dans Google Calendar, Cal.com ou Calendly et des réponses dans plus de 70 langues, sans synchronisation avec un logiciel de gestion de cabinet.
+- **Digital Construct (le nôtre), la meilleure IA à petit prix pour le débordement et les appels hors horaires :** 30 $ par mois pour 150 minutes, les consultations réservées dans Google Calendar, Cal.com ou Calendly et des réponses dans plus de 70 langues, sans synchronisation avec un logiciel de gestion de cabinet.
 
 ## Comment se comparent ces services de permanence téléphonique juridique ?
 
@@ -65,7 +65,7 @@ Le tableau couvre huit services humains et quatre services IA. Ils facturent à 
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA, avec relais humain | 50 $/mois pour 25 appels | À l'appel | 95 $ | 212,50 $ |
 | [Lexidesk](https://lexidesk.ai/pricing) | IA, juridique | Prix sur demande | Forfait mensuel selon le volume | Sur demande | Sur demande |
 | [Upfirst](https://upfirst.ai/pricing) | IA | 24,95 $/mois pour 30 appels | À l'appel | 39,95 $ | 69,95 $ |
-| [LobbyStack](/fr/pricing/) (le nôtre) | IA | 30 $/mois pour 150 min | À la seconde | 40 $ | 100 $ |
+| [Digital Construct](/fr/pricing/) (le nôtre) | IA | 30 $/mois pour 150 min | À la seconde | 40 $ | 100 $ |
 
 La section sur les coûts, plus bas, détaille le forfait et le calcul derrière chaque case.
 
@@ -107,7 +107,7 @@ Abby Connect vend des réceptionnistes humains et IA sur un même forfait : 164 
 
 ## Existe-t-il une permanence téléphonique IA pour les avocats ?
 
-Oui. Lexidesk conçoit une prise de contact par IA uniquement pour les cabinets d'avocats. Smith.ai, Abby Connect et Upfirst proposent des réceptionnistes IA avec des pages juridiques et des liens vers Clio. LobbyStack répond, recueille les informations du premier appel et réserve les consultations, sans lien avec un logiciel de gestion de cabinet. Aucune des pages IA consultées ne mentionne la vérification des conflits d'intérêts.
+Oui. Lexidesk conçoit une prise de contact par IA uniquement pour les cabinets d'avocats. Smith.ai, Abby Connect et Upfirst proposent des réceptionnistes IA avec des pages juridiques et des liens vers Clio. Digital Construct répond, recueille les informations du premier appel et réserve les consultations, sans lien avec un logiciel de gestion de cabinet. Aucune des pages IA consultées ne mentionne la vérification des conflits d'intérêts.
 
 ### Smith.ai AI Receptionist : la meilleure IA avec des réceptionnistes humains en relais
 
@@ -121,13 +121,13 @@ L'agent IA de Lexidesk répond au téléphone et sur le chat du site 24 h/24, qu
 
 Upfirst facture à l'appel : 24,95 $ par mois pour 30 appels, 59,95 $ pour 90, 159,95 $ pour 300 et 299 $ pour 600 ([page de tarifs](https://upfirst.ai/pricing)). Le spam et les appels de moins de 15 secondes ne comptent pas. Sa [page pour cabinets d'avocats](https://upfirst.ai/industries/law-firms) indique que l'IA gère la prise de contact juridique et réserve les consultations, se connecte à Clio pour les rendez-vous, et rejoint MyCase, Lawmatics et Clio Grow par Zapier. Upfirst prend en charge plus de 35 langues, dont l'espagnol, et offre un essai gratuit de 14 jours ou 100 appels, selon la première limite atteinte, sans carte.
 
-### LobbyStack (le nôtre) : la meilleure IA à petit prix pour le débordement et les appels hors horaires
+### Digital Construct (le nôtre) : la meilleure IA à petit prix pour le débordement et les appels hors horaires
 
-Le forfait Starter de LobbyStack coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. LobbyStack compte l'utilisation à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
+Le forfait Starter de Digital Construct coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Pro coûte 100 $ pour 500 minutes, puis 0,18 $. En facturation annuelle, ils reviennent à 24 $ et 80 $ par mois, et aucun forfait n'a de frais de mise en service. Digital Construct compte l'utilisation à la seconde et ne facture ni le spam ni les appels de moins de 10 secondes.
 
-Il répond à tous les appels, ou seulement aux appels en débordement et hors horaires, sur un numéro aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie ou en Nouvelle-Zélande, ou sur votre numéro actuel grâce au renvoi d'appel. Il pose les questions de prise de contact que vous rédigez, prend des messages et réserve les consultations dans Google Calendar, Cal.com ou Calendly. Si l'appelant accepte, il envoie par SMS une confirmation et un rappel 24 heures avant aux numéros des États-Unis, du Canada et de Porto Rico. Il transfère les appels urgents, comme une arrestation ou une audience demain, vers votre numéro de transfert. LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol. Le tableau de bord conserve un résumé, une transcription et un enregistrement de chaque appel, et vous recevez une alerte par e-mail quand il prend un message.
+Il répond à tous les appels, ou seulement aux appels en débordement et hors horaires, sur un numéro aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie ou en Nouvelle-Zélande, ou sur votre numéro actuel grâce au renvoi d'appel. Il pose les questions de prise de contact que vous rédigez, prend des messages et réserve les consultations dans Google Calendar, Cal.com ou Calendly. Si l'appelant accepte, il envoie par SMS une confirmation et un rappel 24 heures avant aux numéros des États-Unis, du Canada et de Porto Rico. Il transfère les appels urgents, comme une arrestation ou une audience demain, vers votre numéro de transfert. Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol. Le tableau de bord conserve un résumé, une transcription et un enregistrement de chaque appel, et vous recevez une alerte par e-mail quand il prend un message.
 
-Ces limites comptent pour un cabinet. LobbyStack n'a pas d'intégration avec Clio, MyCase ou Lawmatics, et il se connecte aux autres outils par des webhooks signés pour 6 événements et une API REST. Il ne vérifie pas les conflits d'intérêts, ne note pas les prospects et ne donne aucun avis juridique. Les transferts sont directs et vont vers votre numéro de transfert, ou vers un avocat que l'appelant demande par son nom, sans présenter l'appelant. Si un transfert échoue, il le dit à l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte « Transfert d'appel échoué ». Aucun réceptionniste humain ne prend le relais, et l'IA ne répond pas aux SMS. Le forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Après 14 jours, il faut Starter ou Pro pour répondre à la ligne de votre cabinet.
+Ces limites comptent pour un cabinet. Digital Construct n'a pas d'intégration avec Clio, MyCase ou Lawmatics, et il se connecte aux autres outils par des webhooks signés pour 6 événements et une API REST. Il ne vérifie pas les conflits d'intérêts, ne note pas les prospects et ne donne aucun avis juridique. Les transferts sont directs et vont vers votre numéro de transfert, ou vers un avocat que l'appelant demande par son nom, sans présenter l'appelant. Si un transfert échoue, il le dit à l'appelant, propose de prendre un message, et votre équipe peut recevoir une alerte « Transfert d'appel échoué ». Aucun réceptionniste humain ne prend le relais, et l'IA ne répond pas aux SMS. Le forfait Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Après 14 jours, il faut Starter ou Pro pour répondre à la ligne de votre cabinet.
 
 ## Combien coûte une permanence téléphonique avocat ?
 
@@ -146,18 +146,18 @@ Chaque ligne donne l'option la moins chère pour 40 appels (200 minutes), puis p
 - **Abby Connect :** 599 $ pour 200 minutes avec des humains ; 1 380 $ pour 500. Si l'IA prend tous les appels, 200 minutes consomment 100 Abby Minutes, ce qui tient dans le forfait à 329 $.
 - **Ruby :** 740 $ pour 200 minutes ; 1 770 $ pour 500
 - **Upfirst :** 24,95 $ + 10 x 1,50 $ = 39,95 $ ; 59,95 $ + 10 x 1,00 $ = 69,95 $
-- **LobbyStack (le nôtre) :** 30 $ + 50 x 0,20 $ = 40 $ ; 100 $ sur Starter (30 $ + 350 x 0,20 $) ou sur Pro
+- **Digital Construct (le nôtre) :** 30 $ + 50 x 0,20 $ = 40 $ ; 100 $ sur Starter (30 $ + 350 x 0,20 $) ou sur Pro
 - **Smith.ai AI Receptionist :** Basic, 50 $ + 15 x 3,00 $ = 95 $ ; Pro, 150 $ + 25 x 2,50 $ = 212,50 $
 
 ### Les frais qui changent la facture
 
 Les options humaines de Smith.ai se paient à l'appel, donc la vérification des conflits, la prise de contact étendue et la prise de rendez-vous augmentent avec le volume. Alert facture 75 $ ou 100 $ par convention d'honoraires et prévient que des frais de mise en service et des options peuvent s'ajouter. Ruby facture les notes après l'appel comme du temps d'appel. Abby Connect ne publie pas de tarif de dépassement en dollars, alors demandez-le par écrit avant un mois chargé. Answering Legal, LEX Reception et Lexidesk fixent leurs prix sur devis.
 
-LobbyStack n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro, vous pouvez fixer un plafond mensuel de dépassement. Une fois ce plafond atteint, les nouveaux appels obtiennent une tonalité occupée.
+Digital Construct n'a de frais de mise en service sur aucun forfait. Sur Starter et Pro, vous pouvez fixer un plafond mensuel de dépassement. Une fois ce plafond atteint, les nouveaux appels obtiennent une tonalité occupée.
 
 ## Quels services se synchronisent avec Clio, MyCase et Lawmatics ?
 
-La plupart des services humains cités nomment les trois. LEX Reception, PATLive, Abby Connect, Ruby et le service humain de Smith.ai citent Clio, MyCase et Lawmatics, et Answering Legal cite Clio Grow, MyCase et Lawmatics. Côté IA, Lexidesk se relie à Clio et à Lawmatics, l'IA de Smith.ai à Clio, MyCase et Lawmatics, et Upfirst à Clio. LobbyStack ne se connecte à aucun des trois.
+La plupart des services humains cités nomment les trois. LEX Reception, PATLive, Abby Connect, Ruby et le service humain de Smith.ai citent Clio, MyCase et Lawmatics, et Answering Legal cite Clio Grow, MyCase et Lawmatics. Côté IA, Lexidesk se relie à Clio et à Lawmatics, l'IA de Smith.ai à Clio, MyCase et Lawmatics, et Upfirst à Clio. Digital Construct ne se connecte à aucun des trois.
 
 | Service | Clio | MyCase | Lawmatics | Remarques |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@ La plupart des services humains cités nomment les trois. LEX Reception, PATLive
 | Smith.ai AI Receptionist | Clio Grow et Clio Manage | Oui | Oui | Les pages d'intégration de Smith.ai citent l'AI Receptionist (vérifiées le 7 décembre 2026) |
 | Lexidesk | Clio Grow et Clio Manage | Non cité | Native | Aussi HubSpot et HighLevel |
 | Upfirst | Directe, pour les rendez-vous | Zapier ou action personnalisée | Par Zapier | Actions personnalisées pour d'autres outils ; forfait non précisé |
-| LobbyStack (le nôtre) | Non | Non | Non | Webhooks signés pour 6 événements et une API REST |
+| Digital Construct (le nôtre) | Non | Non | Non | Webhooks signés pour 6 événements et une API REST |
 
 Une intégration citée peut désigner un lien natif, une automatisation Zapier ou un réceptionniste qui saisit les données dans votre logiciel, et plusieurs de ces pages ne précisent pas laquelle. Pendant l'essai, demandez à chaque finaliste de créer un prospect test dans votre logiciel et vérifiez ce qui arrive.
 
@@ -189,7 +189,7 @@ En pratique, cela plaide pour un premier appel court :
 3. Faire dire au réceptionniste qu'il ne peut pas donner d'avis juridique et qu'un avocat rappellera.
 4. Si le service enregistre les appels, ajouter une mention d'enregistrement à l'accueil là où la loi l'exige.
 
-Demandez ensuite à chaque finaliste, par écrit, qui peut consulter vos enregistrements d'appels et combien de temps il les conserve. La page juridique de Smith.ai indique qu'il ne partage pas les informations de vos prospects ou clients avec d'autres clients, et Abby Connect et Veza disent former leurs réceptionnistes à la confidentialité. LobbyStack enregistre un résumé, une transcription et un enregistrement de chaque appel dans votre tableau de bord, et ne revendique aucune certification de conformité. Son code est sous licence MIT : vous pouvez l'héberger vous-même et garder les enregistrements stockés sur vos propres serveurs. L'opérateur téléphonique et le modèle vocal d'OpenAI traitent tout de même l'audio pendant l'appel.
+Demandez ensuite à chaque finaliste, par écrit, qui peut consulter vos enregistrements d'appels et combien de temps il les conserve. La page juridique de Smith.ai indique qu'il ne partage pas les informations de vos prospects ou clients avec d'autres clients, et Abby Connect et Veza disent former leurs réceptionnistes à la confidentialité. Digital Construct enregistre un résumé, une transcription et un enregistrement de chaque appel dans votre tableau de bord, et ne revendique aucune certification de conformité. Son code est sous licence MIT : vous pouvez l'héberger vous-même et garder les enregistrements stockés sur vos propres serveurs. L'opérateur téléphonique et le modèle vocal d'OpenAI traitent tout de même l'audio pendant l'appel.
 
 ## Où un réceptionniste IA trouve-t-il sa place dans un cabinet d'avocats ?
 
@@ -197,7 +197,7 @@ Un réceptionniste IA convient aux appels qui suivent un script : le débordemen
 
 Prenons un cabinet de deux avocats en droit de la famille, à titre d'exemple et non de client. Une assistante juridique répond de 9 h à 17 h, et le cabinet renvoie les appels sans réponse et ceux hors horaires vers un réceptionniste IA. L'IA note le nom, le numéro, le type d'affaire et le nom de la partie adverse de chaque appelant, puis réserve les consultations dans le Google Calendar des avocats. Elle transfère vers le portable de l'avocat de permanence l'appelant dont l'audience sur une ordonnance de protection a lieu le lendemain. Le lendemain matin, l'assistante vérifie les conflits pour les noms de la nuit avant tout rappel.
 
-Avec LobbyStack, cette organisation coûte 40 $ pour 40 appels de cinq minutes par mois et 100 $ pour 100 appels. S'il vous faut une prise de contact saisie dans Clio pendant l'appel, une vérification des conflits avant la réservation ou une personne sur chaque appel, choisissez un service humain ou Lexidesk. Pour rédiger vos questions, partez de nos [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/). Pour garder le numéro du cabinet, [renvoyez vos appels professionnels](/fr/blog/how-to-forward-business-calls/) seulement quand vous êtes occupé ou fermé. Pour les nuits et les week-ends, voyez comment fonctionne la [permanence téléphonique IA hors horaires](/fr/solutions/after-hours-answering-service/).
+Avec Digital Construct, cette organisation coûte 40 $ pour 40 appels de cinq minutes par mois et 100 $ pour 100 appels. S'il vous faut une prise de contact saisie dans Clio pendant l'appel, une vérification des conflits avant la réservation ou une personne sur chaque appel, choisissez un service humain ou Lexidesk. Pour rédiger vos questions, partez de nos [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/). Pour garder le numéro du cabinet, [renvoyez vos appels professionnels](/fr/blog/how-to-forward-business-calls/) seulement quand vous êtes occupé ou fermé. Pour les nuits et les week-ends, voyez comment fonctionne la [permanence téléphonique IA hors horaires](/fr/solutions/after-hours-answering-service/).
 
 ## Comment choisir une permanence téléphonique pour avocats ?
 
@@ -207,11 +207,11 @@ Relevez sur votre facture téléphonique le nombre d'appels du mois dernier et l
 
 ### 2. Passez trois appels tests pendant l'essai
 
-Appelez chaque finaliste comme un nouveau prospect en dommage corporel à 21 h, comme un client existant dont l'audience a lieu demain, et comme un appelant hispanophone. Vérifiez qui a répondu, ce que la prise de contact a noté et si l'appel urgent a joint un avocat. Essais : Veza et PATLive durent 14 jours, Answering Legal offre 400 minutes, Upfirst dure 14 jours ou 100 appels sans carte, le forfait IA Basic de Smith.ai offre une garantie de remboursement de 30 jours, et LobbyStack Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours.
+Appelez chaque finaliste comme un nouveau prospect en dommage corporel à 21 h, comme un client existant dont l'audience a lieu demain, et comme un appelant hispanophone. Vérifiez qui a répondu, ce que la prise de contact a noté et si l'appel urgent a joint un avocat. Essais : Veza et PATLive durent 14 jours, Answering Legal offre 400 minutes, Upfirst dure 14 jours ou 100 appels sans carte, le forfait IA Basic de Smith.ai offre une garantie de remboursement de 30 jours, et Digital Construct Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours.
 
 ### 3. Lisez les conditions de facturation
 
-Un faux numéro de 20 secondes est facturé une minute entière chez Ruby et PATLive, et 30 secondes chez Abby Connect. LobbyStack le compte pour 20 secondes. Upfirst ignore les appels de moins de 15 secondes, et les pages de tarifs de Smith.ai ne disent pas comment elles comptent les appels courts. Vérifiez ensuite les frais de mise en service, les frais par convention et les préavis : les forfaits IA de Smith.ai exigent 30 jours de préavis pour résilier.
+Un faux numéro de 20 secondes est facturé une minute entière chez Ruby et PATLive, et 30 secondes chez Abby Connect. Digital Construct le compte pour 20 secondes. Upfirst ignore les appels de moins de 15 secondes, et les pages de tarifs de Smith.ai ne disent pas comment elles comptent les appels courts. Vérifiez ensuite les frais de mise en service, les frais par convention et les préavis : les forfaits IA de Smith.ai exigent 30 jours de préavis pour résilier.
 
 ### 4. Testez l'intégration et obtenez les conditions de confidentialité par écrit
 
@@ -225,23 +225,23 @@ Answering Legal ne publie pas ses prix. Sa page de tarifs vous demande d'appeler
 
 ### Une permanence téléphonique peut-elle vérifier les conflits d'intérêts ?
 
-Les réceptionnistes humains de Smith.ai le font, pour 0,50 $ par appel ; sa page de tarifs indique qu'ils vérifient les nouveaux prospects dans votre CRM. Les autres services de ce comparatif recueillent les noms que votre équipe doit vérifier. LobbyStack ne vérifie pas les conflits, mais il peut demander le nom de la partie adverse et l'inclure dans le compte rendu de l'appel.
+Les réceptionnistes humains de Smith.ai le font, pour 0,50 $ par appel ; sa page de tarifs indique qu'ils vérifient les nouveaux prospects dans votre CRM. Les autres services de ce comparatif recueillent les noms que votre équipe doit vérifier. Digital Construct ne vérifie pas les conflits, mais il peut demander le nom de la partie adverse et l'inclure dans le compte rendu de l'appel.
 
 ### Un réceptionniste IA peut-il donner un avis juridique ?
 
-Il ne devrait pas, et vos instructions doivent le préciser. Faites dire au réceptionniste qu'il ne peut pas donner d'avis juridique et qu'un avocat rappellera, puis qu'il prenne un message ou réserve une consultation. LobbyStack ne donne aucun avis juridique. Il recueille les informations du premier appel, prend des messages, réserve les consultations et transfère les appels urgents vers votre numéro de transfert.
+Il ne devrait pas, et vos instructions doivent le préciser. Faites dire au réceptionniste qu'il ne peut pas donner d'avis juridique et qu'un avocat rappellera, puis qu'il prenne un message ou réserve une consultation. Digital Construct ne donne aucun avis juridique. Il recueille les informations du premier appel, prend des messages, réserve les consultations et transfère les appels urgents vers votre numéro de transfert.
 
 ### Existe-t-il une permanence téléphonique juridique gratuite ?
 
-Aucun service humain de ce comparatif n'est gratuit, et les essais s'en approchent le plus : Veza et PATLive proposent 14 jours, et Answering Legal offre 400 minutes. Les forfaits IA de Smith.ai commencent à 50 $ par mois pour 25 appels. LobbyStack Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : si vous y renvoyez la ligne du cabinet, il y répond pendant deux semaines.
+Aucun service humain de ce comparatif n'est gratuit, et les essais s'en approchent le plus : Veza et PATLive proposent 14 jours, et Answering Legal offre 400 minutes. Les forfaits IA de Smith.ai commencent à 50 $ par mois pour 25 appels. Digital Construct Gratuit vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours : si vous y renvoyez la ligne du cabinet, il y répond pendant deux semaines.
 
 ### Peut-on utiliser une permanence téléphonique juridique seulement hors horaires ?
 
-Oui. Réglez chez votre opérateur un renvoi des appels à la fermeture du cabinet ou quand personne ne répond. Ruby, PATLive, Smith.ai et Abby Connect indiquent que les nuits et les week-ends coûtent le même prix que les appels en journée. LobbyStack répond à tout ce que votre opérateur lui renvoie, donc votre règle de renvoi décide quand il décroche : hors horaires, sans réponse ou pour tous les appels.
+Oui. Réglez chez votre opérateur un renvoi des appels à la fermeture du cabinet ou quand personne ne répond. Ruby, PATLive, Smith.ai et Abby Connect indiquent que les nuits et les week-ends coûtent le même prix que les appels en journée. Digital Construct répond à tout ce que votre opérateur lui renvoie, donc votre règle de renvoi décide quand il décroche : hors horaires, sans réponse ou pour tous les appels.
 
 ## Notre méthode de vérification
 
-Mis à jour le 7 décembre 2026. Ce jour-là, nous avons relevé de nouveau chaque prix et chaque unité de facturation sur la page de tarifs ou le centre d'aide du fournisseur. Les intégrations et les pages juridiques datent de notre vérification des 9 et 10 octobre 2026, sauf les pages d'intégration de Smith.ai, relues le 7 décembre. Nous indiquons « prix sur demande » pour les services sur devis, et nous ne comparons les prix à l'appel et à la minute qu'avec le profil d'appels ci-dessus. Les chiffres de LobbyStack viennent de sa [page de tarifs](/fr/pricing/). Certains comparatifs bien classés affichent des prix anciens : celui de MyCase, mis à jour en janvier 2026, indique 235 $ et 245 $ pour le forfait de 50 minutes de Ruby, qui coûte 255 $ aujourd'hui. Notre prochaine vérification des prix aura lieu en mars 2027.
+Mis à jour le 7 décembre 2026. Ce jour-là, nous avons relevé de nouveau chaque prix et chaque unité de facturation sur la page de tarifs ou le centre d'aide du fournisseur. Les intégrations et les pages juridiques datent de notre vérification des 9 et 10 octobre 2026, sauf les pages d'intégration de Smith.ai, relues le 7 décembre. Nous indiquons « prix sur demande » pour les services sur devis, et nous ne comparons les prix à l'appel et à la minute qu'avec le profil d'appels ci-dessus. Les chiffres de Digital Construct viennent de sa [page de tarifs](/fr/pricing/). Certains comparatifs bien classés affichent des prix anciens : celui de MyCase, mis à jour en janvier 2026, indique 235 $ et 245 $ pour le forfait de 50 minutes de Ruby, qui coûte 255 $ aujourd'hui. Notre prochaine vérification des prix aura lieu en mars 2027.
 
 Sources, pages de tarifs et pages d'intégration de Smith.ai consultées le 7 décembre 2026, autres pages les 9 ou 10 octobre 2026 :
 
@@ -261,6 +261,6 @@ Sources, pages de tarifs et pages d'intégration de Smith.ai consultées le 7 d�
 - **Des personnes sur chaque appel, formées uniquement aux appels juridiques :** Answering Legal, LEX Reception ou Veza Reception.
 - **Le filtrage des conflits dans votre CRM :** les réceptionnistes humains de Smith.ai.
 - **Une prise de contact saisie dans Clio, MyCase ou Lawmatics :** PATLive, Abby Connect, Smith.ai ou Answering Legal, ou, côté IA, Lexidesk et l'AI Receptionist de Smith.ai.
-- **Le débordement et les appels hors horaires, avec des consultations réservées dans Google Calendar, Cal.com ou Calendly, pour 30 $ à 100 $ par mois :** LobbyStack.
+- **Le débordement et les appels hors horaires, avec des consultations réservées dans Google Calendar, Cal.com ou Calendly, pour 30 $ à 100 $ par mois :** Digital Construct.
 
-Vous voulez entendre LobbyStack prendre l'appel d'un nouveau client avant de payer ? [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Pour garder le numéro, Starter coûte 30 $ par mois, sans frais de mise en service.
+Vous voulez entendre Digital Construct prendre l'appel d'un nouveau client avant de payer ? [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) et testez-le avec 30 minutes vocales par mois et un numéro gratuit pendant 14 jours, sans carte. Pour garder le numéro, Starter coûte 30 $ par mois, sans frais de mise en service.

@@ -2,8 +2,8 @@ import { createHash } from "node:crypto";
 
 import { and, desc, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 
-import { agents, billingAccounts, billingCheckoutRequests, businesses, businessNumberCharges, enqueueOutbox, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { extraNumberMonthlyCents, isExtraNumberCountry, planSellsExtraNumbers, soldNumberKind, type ExtraNumberKind } from "@lobbystack/shared";
+import { agents, billingAccounts, billingCheckoutRequests, businesses, businessNumberCharges, enqueueOutbox, phoneNumbers, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { extraNumberMonthlyCents, isExtraNumberCountry, planSellsExtraNumbers, soldNumberKind, type ExtraNumberKind } from "@callcenter/shared";
 
 import { requireBusinessAdmin } from "../authz";
 import type { DomainContext } from "./context";

@@ -4,7 +4,7 @@ seoTitle: "Standard automatique pour PME : types, coûts, mise en place"
 description: "Un standard automatique peut être un menu vocal, une messagerie transcrite ou un réceptionniste IA. Comparez les prix d'octobre 2026 et lancez-le en sept étapes."
 pubDate: 2026-10-09T09:00:00-04:00
 updatedDate: 2026-10-09T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/automated-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "automated-answering-service"
 
 Un **standard automatique** répond aux appels de votre entreprise quand votre équipe ne peut pas décrocher. Il prend trois formes : le menu vocal (SVI), qui oriente l'appelant au clavier, la messagerie vocale transcrite, qui transforme les messages en texte, et le réceptionniste IA, qui converse avec l'appelant, prend des rendez-vous et transfère les appels urgents. Les forfaits d'entrée des réceptionnistes IA coûtent de 14 $ à 150 $ par mois (octobre 2026).
 
-Nous avons relevé les prix le 9 octobre 2026 sur la page tarifaire de chaque fournisseur, en dollars américains hors taxes. LobbyStack a rédigé ce guide et vend un réceptionniste IA. Nous indiquons donc les cas où une autre option vous servira mieux.
+Nous avons relevé les prix le 9 octobre 2026 sur la page tarifaire de chaque fournisseur, en dollars américains hors taxes. Digital Construct a rédigé ce guide et vend un réceptionniste IA. Nous indiquons donc les cas où une autre option vous servira mieux.
 
 ## Qu'est-ce qu'un standard automatique ?
 
@@ -52,7 +52,7 @@ Vous avez le choix entre trois types. Le menu vocal (SVI) fait passer l'appelant
 
 Un menu vocal diffuse des choix (« tapez 1 pour le service, tapez 2 pour la facturation ») et connecte l'appelant à la ligne qu'il choisit. Certains menus acceptent un mot prononcé à la place d'une touche. Les systèmes téléphoniques appellent souvent cette fonction standard automatique. Le menu coûte peu et reste prévisible quand l'appelant sait à qui il veut parler. En revanche, il ne peut ni répondre à une question ouverte, ni prendre les détails d'une réservation, ni repérer un appel urgent.
 
-LobbyStack ne vend pas de menu à touches. L'appelant parle, et le réceptionniste lui répond ou transfère l'appel selon vos règles.
+Digital Construct ne vend pas de menu à touches. L'appelant parle, et le réceptionniste lui répond ou transfère l'appel selon vos règles.
 
 ### Messagerie vocale transcrite
 
@@ -60,7 +60,7 @@ La messagerie vocale transcrite enregistre un message et le transforme en texte.
 
 ### Réceptionniste IA
 
-Un réceptionniste IA, qu'on appelle aussi standard téléphonique IA, converse avec l'appelant en langage courant. Il répond à partir des informations de votre entreprise, réserve dans votre agenda, transfère les appels urgents et prend des messages. Vous réglez son comportement en langage clair au lieu de construire un menu. La page [réponse téléphonique IA](/fr/solutions/ai-phone-answering/) présente la version de LobbyStack.
+Un réceptionniste IA, qu'on appelle aussi standard téléphonique IA, converse avec l'appelant en langage courant. Il répond à partir des informations de votre entreprise, réserve dans votre agenda, transfère les appels urgents et prend des messages. Vous réglez son comportement en langage clair au lieu de construire un menu. La page [réponse téléphonique IA](/fr/solutions/ai-phone-answering/) présente la version de Digital Construct.
 
 ### Permanence téléphonique, l'option humaine
 
@@ -72,7 +72,7 @@ Oui. Un réceptionniste IA décroche votre ligne professionnelle, applique les r
 
 ### Ce que fait un réceptionniste IA pendant un appel
 
-Prenons LobbyStack comme exemple :
+Prenons Digital Construct comme exemple :
 
 - Vous écrivez l'accueil, le ton et les règles d'appel en langage clair, et il applique les règles dans votre ordre de priorité.
 - Il répond à partir de votre base de connaissances : pages de votre site, fichiers PDF, Word (.docx), texte et Markdown, et FAQ que vous rédigez.
@@ -84,7 +84,7 @@ Prenons LobbyStack comme exemple :
 
 ### Les limites d'un réceptionniste IA
 
-Vérifiez les limites d'un produit avant d'y renvoyer votre ligne. Voici celles de LobbyStack :
+Vérifiez les limites d'un produit avant d'y renvoyer votre ligne. Voici celles de Digital Construct :
 
 - Il prend en charge Google Calendar, Cal.com et Calendly, et aucun autre agenda.
 - L'IA ne répond pas aux SMS. Votre équipe y répond à la main depuis le tableau de bord.
@@ -97,7 +97,7 @@ D'autres fournisseurs vont plus loin sur les intégrations. [Upfirst](https://up
 
 ### Les langues qu'il parle
 
-LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. Si votre entreprise est en France, notre guide du [standard téléphonique IA pour TPE et PME](/fr/blog/ai-phone-system-small-business/) compare les offres françaises et leurs prix en euros.
+Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont l'espagnol et le serbe. Le réceptionniste répond dans la langue de l'appelant. Si votre entreprise est en France, notre guide du [standard téléphonique IA pour TPE et PME](/fr/blog/ai-phone-system-small-business/) compare les offres françaises et leurs prix en euros.
 
 Les autres fournisseurs publient leurs propres chiffres : plus de 55 langues pour [AI-Receptionist.com](https://ai-receptionist.com/pricing), plus de 35 pour Upfirst et 23 pour [Zoom AI Receptionist](https://zoom.us/pricing/virtual-agent). [Dialzara](https://dialzara.com/pricing), [Rosie](https://heyrosie.com/pricing) et [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) indiquent l'anglais et l'espagnol. [CloudTalk](https://www.cloudtalk.io/ai-receptionist/) et [ElevenLabs Reception](https://elevenlabs.io/docs/reception-ai/billing/plans-and-pricing) annoncent aussi plus de 70 langues. Avant d'acheter, passez un appel test dans chaque langue que parlent vos clients.
 
@@ -119,7 +119,7 @@ Le forfait Economy de SAS à 44 $ ajoute 1,54 $ pour chaque minute qu'un agent p
 
 ### Coût d'un réceptionniste IA
 
-Les forfaits d'entrée coûtent de 14 $ à 150 $ par mois, et Smith.ai et LobbyStack proposent aussi un forfait gratuit (celui de LobbyStack inclut un numéro de téléphone gratuit pendant 14 jours). Les unités de facturation diffèrent : AI-Receptionist.com, Dialzara, RingCentral AIR et LobbyStack facturent à la minute, Upfirst et Smith.ai à l'appel, et Goodcall par appelant unique. Nous ne convertissons pas une unité en une autre sans connaître la durée de vos appels. L'article [le coût des réceptionnistes IA, fournisseur par fournisseur](/fr/blog/ai-receptionist-savings/) détaille chaque forfait d'entrée et ses dépassements.
+Les forfaits d'entrée coûtent de 14 $ à 150 $ par mois, et Smith.ai et Digital Construct proposent aussi un forfait gratuit (celui de Digital Construct inclut un numéro de téléphone gratuit pendant 14 jours). Les unités de facturation diffèrent : AI-Receptionist.com, Dialzara, RingCentral AIR et Digital Construct facturent à la minute, Upfirst et Smith.ai à l'appel, et Goodcall par appelant unique. Nous ne convertissons pas une unité en une autre sans connaître la durée de vos appels. L'article [le coût des réceptionnistes IA, fournisseur par fournisseur](/fr/blog/ai-receptionist-savings/) détaille chaque forfait d'entrée et ses dépassements.
 
 ### Ce que coûtent 40 appels par mois selon le type
 
@@ -129,18 +129,18 @@ Notre hypothèse : 40 appels de 3 minutes (120 minutes par mois), facturés sur 
 | --- | --- | --- |
 | Menu vocal (standard automatique PATLive) | Dès 49 $ | Forfait à l'usage ; 120 minutes d'appels qui n'atteignent jamais un réceptionniste entrent dans les 1 000 minutes automatisées incluses. Chaque minute de réceptionniste ajoute 2,99 $ |
 | Menu vocal ou messagerie (option SAS) | 62 $ | Forfait Economy à 44 $ + 120 minutes × 0,15 $, si aucun appel n'atteint un agent et qu'aucun ne vous est transféré |
-| Réceptionniste IA | 25,25 $ à 99 $ | Bas : [AI-Receptionist.com](https://ai-receptionist.com/pricing) 14 $ + 45 minutes Booster × 0,25 $. LobbyStack (notre produit) : 30 $, dans les 150 minutes de Starter. Haut : forfaits à 99 $ de [Moneypenny AI](https://moneypenny.com/us/plans-pricing-ai/), [Nextiva XBert](https://www.nextiva.com/products/xbert), [CloudTalk](https://www.cloudtalk.io/ai-receptionist/) et [My AI Front Desk](https://www.myaifrontdesk.com/pricing) |
+| Réceptionniste IA | 25,25 $ à 99 $ | Bas : [AI-Receptionist.com](https://ai-receptionist.com/pricing) 14 $ + 45 minutes Booster × 0,25 $. Digital Construct (notre produit) : 30 $, dans les 150 minutes de Starter. Haut : forfaits à 99 $ de [Moneypenny AI](https://moneypenny.com/us/plans-pricing-ai/), [Nextiva XBert](https://www.nextiva.com/products/xbert), [CloudTalk](https://www.cloudtalk.io/ai-receptionist/) et [My AI Front Desk](https://www.myaifrontdesk.com/pricing) |
 | Permanence téléphonique | 127 $ à 599 $ | Bas : [AnswerNet](https://answeringservicesus.com/pricing/) Silver (prix sur AnsweringServicesUS.com) 105 $ + 20 minutes × 1,10 $, plus 10 $ par jour férié. Haut : [Abby Connect](https://www.abby.com/pricing/) 599 $ pour 200 minutes. Abby Connect ne publie aucun tarif de dépassement, donc son forfait de 200 minutes est l'option entièrement chiffrée la moins chère pour couvrir 120 minutes |
 
 Un menu vocal ou une messagerie ne converse pas avec l'appelant. L'appelant attend votre rappel, ou le menu le dirige vers une personne que vous payez aussi. Le chiffre IA de 25,25 $ suppose que vous achetez des minutes Booster. Selon la FAQ d'AI-Receptionist.com, le réceptionniste cesse de prendre de nouveaux appels quand les minutes incluses sont épuisées, sauf si vous détenez des minutes Booster. Pour les forfaits de permanence à d'autres volumes, consultez [les prix d'un service de réponse téléphonique selon le volume d'appels](/fr/blog/how-much-does-an-answering-service-cost/).
 
 ### Frais et règles de facturation à vérifier
 
-Les permanences qui affichent des frais de mise en service facturent de 0 $ à 95 $, et les services à la minute comptent le temps par paliers d'une seconde à 60 secondes. Le [guide des prix des permanences téléphoniques](/fr/blog/how-much-does-an-answering-service-cost/) compare les deux. Aucun fournisseur IA de notre relevé ne publie de frais de mise en service, et LobbyStack n'en facture sur aucun forfait. LobbyStack compte les secondes sans arrondir un appel à la minute supérieure, et ne compte ni les appels de moins de 10 secondes ni ceux que le réceptionniste coupe pour spam. LobbyStack ne fixe aucun plafond de dépassement par défaut, alors définissez-en un dans Réglages > Forfait. Une fois le plafond atteint, les nouveaux appels reçoivent une tonalité occupée.
+Les permanences qui affichent des frais de mise en service facturent de 0 $ à 95 $, et les services à la minute comptent le temps par paliers d'une seconde à 60 secondes. Le [guide des prix des permanences téléphoniques](/fr/blog/how-much-does-an-answering-service-cost/) compare les deux. Aucun fournisseur IA de notre relevé ne publie de frais de mise en service, et Digital Construct n'en facture sur aucun forfait. Digital Construct compte les secondes sans arrondir un appel à la minute supérieure, et ne compte ni les appels de moins de 10 secondes ni ceux que le réceptionniste coupe pour spam. Digital Construct ne fixe aucun plafond de dépassement par défaut, alors définissez-en un dans Réglages > Forfait. Une fois le plafond atteint, les nouveaux appels reçoivent une tonalité occupée.
 
 ## Comment mettre en place un standard automatique ?
 
-La mise en place tient en sept étapes : listez vos appels, choisissez le type qui leur correspond, écrivez l'accueil, chargez les informations de votre entreprise, rédigez les règles d'appel, choisissez les appels qu'il prend avec le renvoi de votre opérateur, puis testez-le avant que de vrais clients l'appellent. Ces étapes valent pour tous les types. LobbyStack sert d'exemple.
+La mise en place tient en sept étapes : listez vos appels, choisissez le type qui leur correspond, écrivez l'accueil, chargez les informations de votre entreprise, rédigez les règles d'appel, choisissez les appels qu'il prend avec le renvoi de votre opérateur, puis testez-le avant que de vrais clients l'appellent. Ces étapes valent pour tous les types. Digital Construct sert d'exemple.
 
 ### 1. Listez vos appels et ceux qu'une personne doit prendre
 
@@ -161,15 +161,15 @@ Donnez le nom de l'entreprise et dites ce que l'appelant peut faire, en moins de
 
 > « Merci d'appeler [nom de l'entreprise]. Je peux réserver une visite, répondre à vos questions sur nos services ou prendre un message. Je vous écoute. »
 
-Si le service enregistre les appels, comme LobbyStack, ajoutez un avis d'enregistrement là où la loi locale l'exige. Pour un menu vocal, ne proposez que les choix dont la plupart des appelants ont besoin. Pour une ligne chargée, les heures de fermeture ou un réceptionniste IA, reprenez les formules de nos [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/).
+Si le service enregistre les appels, comme Digital Construct, ajoutez un avis d'enregistrement là où la loi locale l'exige. Pour un menu vocal, ne proposez que les choix dont la plupart des appelants ont besoin. Pour une ligne chargée, les heures de fermeture ou un réceptionniste IA, reprenez les formules de nos [scripts d'accueil téléphonique](/fr/blog/phone-answering-script/).
 
 ### 4. Donnez-lui les informations de votre entreprise
 
-Rassemblez vos horaires, vos services, vos prix ou fourchettes de prix, votre zone desservie et les questions que vos clients posent le plus. Un réceptionniste IA répond sur votre entreprise avec ce que vous lui donnez, et rien de plus. LobbyStack importe les pages de votre site et accepte les fichiers PDF, Word (.docx), texte et Markdown ainsi que les FAQ que vous tapez, jusqu'à 5 Mo de texte sur Starter et 20 Mo sur Pro.
+Rassemblez vos horaires, vos services, vos prix ou fourchettes de prix, votre zone desservie et les questions que vos clients posent le plus. Un réceptionniste IA répond sur votre entreprise avec ce que vous lui donnez, et rien de plus. Digital Construct importe les pages de votre site et accepte les fichiers PDF, Word (.docx), texte et Markdown ainsi que les FAQ que vous tapez, jusqu'à 5 Mo de texte sur Starter et 20 Mo sur Pro.
 
 ### 5. Rédigez les règles d'appel en langage clair
 
-Écrivez ce qui doit se passer pour chaque type d'appel de l'étape 1, du plus important au moins important : appels urgents, puis transferts, réservations et messages. Une règle peut dire : « Si un appelant dit qu'il n'a plus de chauffage, traite l'appel comme urgent et transfère-le. » LobbyStack applique vos règles dans l'ordre où vous les donnez. Pour d'autres exemples, voyez [des règles d'appel en langage clair](/fr/blog/ai-receptionist-workflows/).
+Écrivez ce qui doit se passer pour chaque type d'appel de l'étape 1, du plus important au moins important : appels urgents, puis transferts, réservations et messages. Une règle peut dire : « Si un appelant dit qu'il n'a plus de chauffage, traite l'appel comme urgent et transfère-le. » Digital Construct applique vos règles dans l'ordre où vous les donnez. Pour d'autres exemples, voyez [des règles d'appel en langage clair](/fr/blog/ai-receptionist-workflows/).
 
 ### 6. Choisissez les appels qu'il prend
 
@@ -181,11 +181,11 @@ Vous réglez la couverture avec le renvoi d'appel de votre opérateur :
 | Renvoi à la fermeture | Couverture hors horaires |
 | Renvoi de tous les appels | Réponse à temps plein |
 
-LobbyStack répond à tous les appels qui arrivent sur son numéro. Renvoyez votre numéro pour le garder, ou contactez l'équipe pour le transférer chez nous (portabilité). LobbyStack propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Si vous manquez surtout les appels du soir et du week-end, voyez [la réponse hors horaires](/fr/solutions/after-hours-answering-service/).
+Digital Construct répond à tous les appels qui arrivent sur son numéro. Renvoyez votre numéro pour le garder, ou contactez l'équipe pour le transférer chez nous (portabilité). Digital Construct propose des numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande. Si vous manquez surtout les appels du soir et du week-end, voyez [la réponse hors horaires](/fr/solutions/after-hours-answering-service/).
 
 ### 7. Testez-le avant de renvoyer de vrais appels
 
-Appelez-le vous-même avant vos clients. Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Préparez trois scénarios : une urgence, une réservation et un appelant qui parle espagnol ou une autre langue de vos clients. Après le renvoi de votre ligne, lisez les enregistrements, transcriptions et résumés de la première semaine, et corrigez chaque règle qui se déclenche mal.
+Appelez-le vous-même avant vos clients. Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Préparez trois scénarios : une urgence, une réservation et un appelant qui parle espagnol ou une autre langue de vos clients. Après le renvoi de votre ligne, lisez les enregistrements, transcriptions et résumés de la première semaine, et corrigez chaque règle qui se déclenche mal.
 
 ## Quel standard automatique choisir pour votre entreprise ?
 
@@ -209,7 +209,7 @@ Les réceptionnistes IA conviennent aux entreprises de services qui vivent des r
 - [Goodcall](https://www.goodcall.com/pricing) facture par appelant unique : un client qui rappelle ne coûte rien de plus.
 - [RingCentral AIR](https://www.ringcentral.com/pricing/ai-receptionist.html) fonctionne avec n'importe quel système téléphonique et se connecte à Salesforce, HubSpot et Zoho.
 
-LobbyStack (notre produit) convient au propriétaire qui veut la réservation, les transferts et les SMS de confirmation sur un forfait à 30 $ avec 150 minutes. Il convient aussi aux entreprises dont les clients parlent d'autres langues que l'anglais et l'espagnol. Vous pouvez le tester sans frais dans le navigateur, et son code sous licence MIT s'auto-héberge. Choisissez un autre fournisseur si vous réservez dans Outlook ou Acuity, ou s'il vous faut une synchronisation avec un logiciel de gestion de cabinet, des réponses IA aux SMS ou un menu à touches.
+Digital Construct (notre produit) convient au propriétaire qui veut la réservation, les transferts et les SMS de confirmation sur un forfait à 30 $ avec 150 minutes. Il convient aussi aux entreprises dont les clients parlent d'autres langues que l'anglais et l'espagnol. Vous pouvez le tester sans frais dans le navigateur, et son code sous licence MIT s'auto-héberge. Choisissez un autre fournisseur si vous réservez dans Outlook ou Acuity, ou s'il vous faut une synchronisation avec un logiciel de gestion de cabinet, des réponses IA aux SMS ou un menu à touches.
 
 ### Choisissez une permanence si les appels demandent du jugement
 
@@ -219,16 +219,16 @@ La permanence téléphonique convient au premier contact avec les clients d'un c
 
 ### Existe-t-il un standard automatique gratuit ?
 
-Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone qui répond gratuitement à de vrais appels pendant 14 jours, sans carte. Le forfait AI Free de Smith.ai répond à 25 vrais appels par mois, puis facture 3 $ par appel. D'autres fournisseurs proposent des essais, que liste l'article [le coût des réceptionnistes IA, fournisseur par fournisseur](/fr/blog/ai-receptionist-savings/).
+Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone qui répond gratuitement à de vrais appels pendant 14 jours, sans carte. Le forfait AI Free de Smith.ai répond à 25 vrais appels par mois, puis facture 3 $ par appel. D'autres fournisseurs proposent des essais, que liste l'article [le coût des réceptionnistes IA, fournisseur par fournisseur](/fr/blog/ai-receptionist-savings/).
 
 ### Puis-je garder mon numéro professionnel ?
 
-Oui. Renvoyez-le vers le service chez votre opérateur, ou transférez-le chez le fournisseur (portabilité). Avec LobbyStack, vous renvoyez votre numéro vers votre numéro LobbyStack, ou vous contactez l'équipe pour le transférer. Vous choisissez les appels que le service prend avec la règle de renvoi (étape 6).
+Oui. Renvoyez-le vers le service chez votre opérateur, ou transférez-le chez le fournisseur (portabilité). Avec Digital Construct, vous renvoyez votre numéro vers votre numéro Digital Construct, ou vous contactez l'équipe pour le transférer. Vous choisissez les appels que le service prend avec la règle de renvoi (étape 6).
 
 ### Que deviennent les appels indésirables ?
 
-Le réceptionniste LobbyStack peut raccrocher sur les appels indésirables et abusifs, et vous pouvez bloquer un appelant pour que LobbyStack rejette ses appels sans répondre. Les appels de moins de 10 secondes et ceux qu'il coupe pour spam ne comptent pas dans vos minutes. Upfirst ne facture ni le spam, ni les appels de moins de 15 secondes, ni les appelants silencieux, et Goodcall ne compte ni le spam ni les erreurs de numéro. [Ambs Call Center](https://www.ambscallcenter.com/answering-service-pricing), une permanence téléphonique, compte les appels de démarchage dans les minutes du forfait.
+Le réceptionniste Digital Construct peut raccrocher sur les appels indésirables et abusifs, et vous pouvez bloquer un appelant pour que Digital Construct rejette ses appels sans répondre. Les appels de moins de 10 secondes et ceux qu'il coupe pour spam ne comptent pas dans vos minutes. Upfirst ne facture ni le spam, ni les appels de moins de 15 secondes, ni les appelants silencieux, et Goodcall ne compte ni le spam ni les erreurs de numéro. [Ambs Call Center](https://www.ambscallcenter.com/answering-service-pricing), une permanence téléphonique, compte les appels de démarchage dans les minutes du forfait.
 
 ## Testez un réceptionniste IA avant de renvoyer un appel
 
-Écoutez comment un réceptionniste IA traite vos appels avant qu'un client l'entende. Le forfait Gratuit de LobbyStack vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Si les appels vous conviennent, Starter coûte 30 $ par mois pour 150 minutes et un numéro professionnel. LobbyStack ne facture pas de frais de mise en service, et vous pouvez résilier à tout moment sans frais de résiliation. [Commencez gratuitement](https://app.lobbystack.com/fr/signup) ou comparez les forfaits sur la [page des tarifs](/fr/pricing/).
+Écoutez comment un réceptionniste IA traite vos appels avant qu'un client l'entende. Le forfait Gratuit de Digital Construct vous donne 30 minutes vocales par mois et un numéro de téléphone gratuit pendant 14 jours, sans carte. Si les appels vous conviennent, Starter coûte 30 $ par mois pour 150 minutes et un numéro professionnel. Digital Construct ne facture pas de frais de mise en service, et vous pouvez résilier à tout moment sans frais de résiliation. [Commencez gratuitement](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou comparez les forfaits sur la [page des tarifs](/fr/pricing/).

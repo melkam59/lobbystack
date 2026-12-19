@@ -6,8 +6,8 @@ const mocks = vi.hoisted(() => ({
   requireBusinessAdmin: vi.fn(),
 }));
 
-vi.mock("@lobbystack/db", async (original) => ({
-  ...(await original<typeof import("@lobbystack/db")>()),
+vi.mock("@callcenter/db", async (original) => ({
+  ...(await original<typeof import("@callcenter/db")>()),
   withBusinessTransaction: mocks.withBusinessTransaction,
   enqueueOutbox: mocks.enqueueOutbox,
 }));
@@ -39,8 +39,8 @@ function recordingBuilder(rows: Record<string, unknown>[]): unknown {
   return chain;
 }
 
-import { businesses } from "@lobbystack/db";
-import { fullCrawlPageLimit, getKnowledgeStorageLimitBytes, MAX_CRAWL_PAGE_LIMIT } from "@lobbystack/shared";
+import { businesses } from "@callcenter/db";
+import { fullCrawlPageLimit, getKnowledgeStorageLimitBytes, MAX_CRAWL_PAGE_LIMIT } from "@callcenter/shared";
 
 import { cancelKnowledgeDocument, createKnowledgeDocument, createKnowledgeDocumentInTransaction, deleteKnowledgeDocument, deleteKnowledgeSnippet, expandWebsiteCrawl, ONBOARDING_CRAWL_PAGE_LIMIT, retryKnowledgeDocument, setKnowledgeDocumentActive, updateKnowledgeSnippet } from "./knowledge";
 

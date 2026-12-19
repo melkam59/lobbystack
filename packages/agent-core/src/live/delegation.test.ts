@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 
-import { demoSnapshot, type BusinessContextSnapshot } from "@lobbystack/shared";
+import { demoSnapshot, type BusinessContextSnapshot } from "@callcenter/shared";
 import { MockLanguageModelV4 } from "ai/test";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,7 +27,7 @@ vi.mock("openai/resources/live/sideband/ws", () => ({
     close() { /* the fake has no connection */ }
   },
 }));
-vi.mock("@lobbystack/domain", async () => ({
+vi.mock("@callcenter/domain", async () => ({
   countKnowledgeTokens: (await import("../../../domain/src/knowledgeRanking")).countKnowledgeTokens,
   KNOWLEDGE_SEARCH_TOKEN_BUDGET: 3000,
   searchKnowledgeEvidence: domain.searchKnowledgeEvidence,

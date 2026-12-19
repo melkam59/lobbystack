@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 
 import { and, asc, desc, eq, inArray, isNotNull } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { businessSummaryEntryTitle, isWebsiteBlogPage, isWebsiteReferencePage, normalizeRuntimeLocale, websitePageKind, websitePageSegments, websitePathLanguage, withoutTrailingSlashes } from "@lobbystack/shared";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
+import { businesses, enqueueOutbox, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { businessSummaryEntryTitle, isWebsiteBlogPage, isWebsiteReferencePage, normalizeRuntimeLocale, websitePageKind, websitePageSegments, websitePathLanguage, withoutTrailingSlashes } from "@callcenter/shared";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
 
 import { countKnowledgeTokens } from "../knowledgeRanking";
 import { BUSINESS_KNOWLEDGE_SCOPE, documentInScope, snippetInScope } from "./knowledgeScope";
@@ -394,7 +394,7 @@ async function keepOperatorSummaryInTransaction(tx: DatabaseTransaction, busines
 export async function resetGeneratedBusinessProfile(context: DomainContext, input: { businessId: string; businessName: string }): Promise<boolean> {
   return await withBusinessTransaction(context.db, { businessId: input.businessId, actorType: "worker" }, async (tx) => {
     const updated = await tx.update(businesses)
-      .set({ summary: `${input.businessName.trim()} uses LobbyStack to answer calls.`, summarySource: "placeholder", summaryFingerprint: null, summaryGeneratedAt: null, updatedAt: new Date() })
+      .set({ summary: `${input.businessName.trim()} uses Digital Construct Call Center to answer calls.`, summarySource: "placeholder", summaryFingerprint: null, summaryGeneratedAt: null, updatedAt: new Date() })
       .where(and(eq(businesses.id, input.businessId), eq(businesses.summarySource, "generated")))
       .returning({ id: businesses.id });
     if (!updated[0]) return false;

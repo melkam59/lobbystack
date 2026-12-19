@@ -17,8 +17,8 @@ import {
   type NumberInventoryProvider,
   type PartnerSubject,
   type TemplateStorage,
-} from "@lobbystack/domain";
-import { apiOperations, type ApiErrorCode, type ApiKeyScope, type ApiOperationId, type McpToolsVersion } from "@lobbystack/shared";
+} from "@callcenter/domain";
+import { apiOperations, type ApiErrorCode, type ApiKeyScope, type ApiOperationId, type McpToolsVersion } from "@callcenter/shared";
 
 import { createDomainContext, createWorkerDomainContext } from "../domain-context";
 import { reportServerError } from "../error-reporting";
@@ -66,11 +66,11 @@ export type McpPartnerPrincipal = {
 
 export type McpPrincipal = McpBusinessPrincipal | McpPartnerPrincipal;
 
-export const MCP_SERVER_NAME = "lobbystack";
+export const MCP_SERVER_NAME = "callcenter";
 export const MCP_SERVER_VERSION = "1.0.0";
 
 export const MCP_SERVER_INSTRUCTIONS = [
-  "LobbyStack runs an AI receptionist for one business. These tools read its calls, messages, contacts and appointments, book and change appointments, and update what the receptionist knows.",
+  "Digital Construct Call Center runs an AI receptionist for one business. These tools read its calls, messages, contacts and appointments, book and change appointments, and update what the receptionist knows.",
   "Start with get_business: it gives the time zone and booking_mode. Tools return times in UTC; show them to people in the business time zone.",
   "Booking and rescheduling work only when booking_mode is instant. In request mode the team confirms requests themselves; when booking is off there is no booking at all. Do not retry those errors.",
   "Before booking, cancelling, rescheduling or replacing opening hours, confirm the details with the person you are helping.",
@@ -81,7 +81,7 @@ export const MCP_SERVER_INSTRUCTIONS = [
 
 /** The instructions for a partner connection: an agency that runs many client businesses under its own brand. */
 export const MCP_PARTNER_SERVER_INSTRUCTIONS = [
-  "LobbyStack runs AI receptionists for businesses. This connection acts for an agency (a LobbyStack partner) that resells them under its own brand. It does what the agency's console does: demos, client businesses, packages, templates, branding, the team and, for owners, billing.",
+  "Digital Construct Call Center runs AI receptionists for businesses. This connection acts for an agency (a Digital Construct Call Center partner) that resells them under its own brand. It does what the agency's console does: demos, client businesses, packages, templates, branding, the team and, for owners, billing.",
   "Start with get_partner, then list_businesses. Every per-business tool, such as get_business, list_calls or book_appointment, needs business_id: one of the agency's businesses from list_businesses or create_business. Never guess one. Another agency's business answers not_found.",
   "To pitch a prospect, call create_demo with their website, poll get_demo until every ready flag is true, then publish_demo with the token create_demo returned, and share the url. To sign up a client, call create_business with the owner's email, and a template_id from list_templates and a package_id from list_packages when the person names them. A platform key can leave the owner's email out for a business the agency runs itself.",
   "Tools marked destructive delete, release, revoke or remove something, or replace settings. Confirm the exact business, demo, package, template or person with the person you are helping before calling one, and never call one on your own initiative. Confirm prices, phone numbers before you claim them, and anything that emails someone too.",
@@ -134,7 +134,7 @@ function reportingSchema(schema: z.ZodObject): StandardSchemaWithJSON<Record<str
   return {
     "~standard": {
       version: 1,
-      vendor: "lobbystack",
+      vendor: "callcenter",
       jsonSchema: standard.jsonSchema,
       validate: async (value: unknown) => {
         const result = await standard.validate(value);
@@ -163,7 +163,7 @@ export function toolError(error: unknown, toolName: string): ToolError {
 }
 
 function rateLimitError(decision: Exclude<RateLimitDecision, { allowed: true }>): ToolError {
-  if (decision.reason === "unavailable") return { code: "rate_limit_unavailable", message: "LobbyStack is temporarily unavailable. Retry in 5 seconds." };
+  if (decision.reason === "unavailable") return { code: "rate_limit_unavailable", message: "Digital Construct Call Center is temporarily unavailable. Retry in 5 seconds." };
   return { code: "rate_limited", message: `This connection made too many requests. Retry in ${decision.retryAfterSeconds} seconds.` };
 }
 
@@ -190,7 +190,7 @@ const PARTNER_OPEN_REFRESH_MS = PARTNER_OPEN_LIFETIME_MS / 2;
 
 /**
  * The caller a partner connection's per-business tools run as. A platform key
- * reaches a business as REST does with the LobbyStack-Business header. A
+ * reaches a business as REST does with the CallCenter-Business header. A
  * person reaches it as the console does: through an audited open of the
  * business. Every call checks the business is the grant's partner's and
  * active and the person is on that partner's team, and refuses anything else
@@ -215,8 +215,8 @@ function serverInstructions(principal: McpPrincipal): string {
   return principal.kind === "partner" ? MCP_PARTNER_SERVER_INSTRUCTIONS : MCP_SERVER_INSTRUCTIONS;
 }
 
-export function createLobbyStackMcpServer(principal: McpPrincipal, dependencies: McpServerDependencies): McpServer {
-  const server = new McpServer({ name: MCP_SERVER_NAME, title: "LobbyStack", version: MCP_SERVER_VERSION }, { instructions: serverInstructions(principal) });
+export function createCallCenterMcpServer(principal: McpPrincipal, dependencies: McpServerDependencies): McpServer {
+  const server = new McpServer({ name: MCP_SERVER_NAME, title: "Digital Construct Call Center", version: MCP_SERVER_VERSION }, { instructions: serverInstructions(principal) });
   const operations = dependencies.operations ?? mcpOperations;
   const log = dependencies.log ?? ((line) => console.info(JSON.stringify(line)));
   const principalId = principal.kind === "partner" ? principal.principalId : callerPrincipalId(principal.caller);

@@ -4,7 +4,7 @@ This phase measured the query plans behind the retention sweeps, booking availab
 
 ## Method
 
-The harness `scripts/query-plan-check.ts` seeds three reserved tenants (`qp-fixture-a`, `qp-fixture-b`, `qp-fixture-c`) with fixed UUIDs, runs `ANALYZE`, then runs `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` for each production predicate. Timed statements run through the `lobbystack_app` and `lobbystack_worker` logins with the same `app.business_id`/`app.user_id`/`app.actor_type` settings the runtimes set, so the planner sees the RLS policy predicates.
+The harness `scripts/query-plan-check.ts` seeds three reserved tenants (`qp-fixture-a`, `qp-fixture-b`, `qp-fixture-c`) with fixed UUIDs, runs `ANALYZE`, then runs `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` for each production predicate. Timed statements run through the `callcenter_app` and `callcenter_worker` logins with the same `app.business_id`/`app.user_id`/`app.actor_type` settings the runtimes set, so the planner sees the RLS policy predicates.
 
 Each predicate runs seven times and the harness reports the median. The sweep statements are `UPDATE`/`DELETE`, so the harness rolls back each run and vacuums the touched table before the next run. Without that, aborted tuple versions inflate index scans and the buffer counts drift upward. Buffers come from the plan root (cumulative) and from the outermost scan node, which captures the scan subtree.
 
@@ -78,27 +78,27 @@ We reviewed the `outbox_messages` dispatcher claim and the `notifications` sched
 
 ## Migration safety
 
-`0057` deletes no data and creates only indexes. The migration loader applies a file as one query string. That string cannot contain several `CREATE INDEX CONCURRENTLY` statements, because Postgres wraps multiple statements in one implicit transaction and rejects a concurrent build inside a transaction. The loader already builds a single concurrent index outside a transaction through the `-- lobbystack:concurrent-index` directive, which is how `0055` works; one file can carry only one such index.
+`0057` deletes no data and creates only indexes. The migration loader applies a file as one query string. That string cannot contain several `CREATE INDEX CONCURRENTLY` statements, because Postgres wraps multiple statements in one implicit transaction and rejects a concurrent build inside a transaction. The loader already builds a single concurrent index outside a transaction through the `-- callcenter:concurrent-index` directive, which is how `0055` works; one file can carry only one such index.
 
 This migration uses transactional `CREATE INDEX IF NOT EXISTS` for all five indexes, matching the `0048` precedent, and sets `lock_timeout = '5s'` and `statement_timeout = '120s'` for the build window. A build that cannot take its lock fails and rolls back instead of blocking writers past the lock window, and the loader records the migration only after the whole file commits. If a production build of any single index cannot meet the lock window, split that index into its own `00NN` file with the concurrent directive so the loader builds it outside a transaction.
 
-Validation on the test database: the migration applied, a second `pnpm db:migrate` skipped it, and `pnpm db:verify-rls` reported RLS enabled and forced on 63 tables. `pnpm --filter @lobbystack/db typecheck`, the raw-migration manifest test, and `pnpm typecheck:scripts` passed.
+Validation on the test database: the migration applied, a second `pnpm db:migrate` skipped it, and `pnpm db:verify-rls` reported RLS enabled and forced on 63 tables. `pnpm --filter @callcenter/db typecheck`, the raw-migration manifest test, and `pnpm typecheck:scripts` passed.
 
 ## Reproduction
 
 ```sh
-docker run -d --name lobbystack-qp-pg \
+docker run -d --name callcenter-qp-pg \
   --tmpfs /var/lib/postgresql/data:rw,size=4g \
   -p 127.0.0.1:55432:5432 \
-  -e POSTGRES_PASSWORD="$PGPASSWORD" -e POSTGRES_USER=lobbystack -e POSTGRES_DB=lobbystack \
+  -e POSTGRES_PASSWORD="$PGPASSWORD" -e POSTGRES_USER=callcenter -e POSTGRES_DB=callcenter \
   pgvector/pgvector:pg16 postgres -c shared_buffers=1GB -c fsync=off
 
 pnpm db:migrate
-pnpm --filter @lobbystack/db exec tsx src/cli.ts bootstrap
+pnpm --filter @callcenter/db exec tsx src/cli.ts bootstrap
 ALLOW_QUERY_PLAN_CHECK=true \
-  QUERY_PLAN_CHECK_DATABASE_URL=postgres://lobbystack@127.0.0.1:55432/lobbystack \
-  QUERY_PLAN_CHECK_APP_DATABASE_URL=postgres://lobbystack_app:$APP_PASSWORD@127.0.0.1:55432/lobbystack \
-  QUERY_PLAN_CHECK_WORKER_DATABASE_URL=postgres://lobbystack_worker:$WORKER_PASSWORD@127.0.0.1:55432/lobbystack \
+  QUERY_PLAN_CHECK_DATABASE_URL=postgres://callcenter@127.0.0.1:55432/callcenter \
+  QUERY_PLAN_CHECK_APP_DATABASE_URL=postgres://callcenter_app:$APP_PASSWORD@127.0.0.1:55432/callcenter \
+  QUERY_PLAN_CHECK_WORKER_DATABASE_URL=postgres://callcenter_worker:$WORKER_PASSWORD@127.0.0.1:55432/callcenter \
   pnpm exec tsx --tsconfig tsconfig.base.json scripts/query-plan-check.ts \
     --reseed --label=before --out=/tmp/query-plan-before.json
 ```

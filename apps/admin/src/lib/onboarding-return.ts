@@ -1,4 +1,4 @@
-const storageKey = "lobbystack.onboarding.returnTo";
+const storageKey = "callcenter.onboarding.returnTo";
 
 /** Notes the workspace the person was in when they started another, so onboarding can take them back. */
 export function rememberOnboardingReturn(businessId: string | undefined): void {

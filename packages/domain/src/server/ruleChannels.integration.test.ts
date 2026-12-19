@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { agentRules, agents, businessContextSnapshots, businesses, createDatabaseClient, instagramAccounts, outboxMessages, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
-import { SNAPSHOT_SCHEMA_VERSION } from "@lobbystack/shared";
+import { agentRules, agents, businessContextSnapshots, businesses, createDatabaseClient, instagramAccounts, outboxMessages, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
+import { SNAPSHOT_SCHEMA_VERSION } from "@callcenter/shared";
 
 import { isCurrentSnapshot } from "../snapshot";
 import { loadLatestBusinessSnapshot, refreshBusinessSnapshot } from "./knowledge";
@@ -13,14 +13,14 @@ import { getBusinessSnapshotForAgent } from "./snapshotCache";
 
 // Migration 0203 and the old instruction fields, against a dedicated test database. Every test rolls back.
 
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Rule channel integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -119,7 +119,7 @@ describe.skipIf(!testUrl)("migrations that change every business's rows", () => 
         const contents = readFileSync(new URL(`../../../db/migrations/${file}`, import.meta.url), "utf8");
         // A savepoint keeps the refusal from aborting the test's transaction.
         await expect(tx.transaction(async (inner) => {
-          await inner.execute(sql`set local role lobbystack_app`);
+          await inner.execute(sql`set local role callcenter_app`);
           await inner.execute(sql.raw(contents));
         })).rejects.toThrow(/needs a role that bypasses row-level security/);
       }
@@ -136,7 +136,7 @@ describe.skipIf(!testUrl)("instructions the previous admin saves after the migra
       await copyInstructions(tx, [businessId]);
       // The old admin saves as the app role, inside the business's RLS context.
       const oldAdminSaves = async (values: Partial<typeof agents.$inferInsert>) => await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "system" }, async (inner) => {
-        await inner.execute(sql`set local role lobbystack_app`);
+        await inner.execute(sql`set local role callcenter_app`);
         await inner.update(agents).set(values).where(eq(agents.id, agent!.id));
         await inner.execute(sql`reset role`);
       });
@@ -171,7 +171,7 @@ describe.skipIf(!testUrl)("a snapshot the previous worker built", () => {
         { businessId, agentId: agent!.id, title: "Parking", content: "Rear lot", sortOrder: 0 },
         { businessId, agentId: agent!.id, title: "On calls", content: "Spell names back.", sortOrder: 1, channel: "voice" },
       ]);
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       const context = { db: tx as unknown as Database };
       await refreshBusinessSnapshot(context, { businessId });
       // What the old worker writes: no schemaVersion, and rules without their channel.
@@ -180,7 +180,7 @@ describe.skipIf(!testUrl)("a snapshot the previous worker built", () => {
       await tx.execute(sql`reset role`);
       // Built a minute ago, since this test runs in one transaction and now() stays put.
       await tx.update(businessContextSnapshots).set({ snapshot: older as unknown as Record<string, unknown>, generatedAt: sql`now() - interval '1 minute'` }).where(eq(businessContextSnapshots.businessId, businessId));
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
 
       const snapshot = await getBusinessSnapshotForAgent(context, { businessId, agentId: agent!.id });
       expect(snapshot?.schemaVersion).toBe(SNAPSHOT_SCHEMA_VERSION);

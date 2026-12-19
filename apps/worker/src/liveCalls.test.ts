@@ -26,7 +26,7 @@ const mocks = vi.hoisted(() => ({
   checkNumberTrialMinutes: vi.fn(async (..._args: unknown[]) => false),
 }));
 
-vi.mock("@lobbystack/agent-core", async () => ({
+vi.mock("@callcenter/agent-core", async () => ({
   supportsStructuredLiveAnswers: (await import("../../../packages/agent-core/src/model")).supportsStructuredLiveAnswers,
   callerIsDone: mocks.callerIsDone,
   callerIsLeaving: mocks.callerIsLeaving,
@@ -62,8 +62,8 @@ vi.mock("@lobbystack/agent-core", async () => ({
     start() {}
   },
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  orphanedLiveCallSeconds: (await importOriginal<typeof import("@lobbystack/domain")>()).orphanedLiveCallSeconds,
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  orphanedLiveCallSeconds: (await importOriginal<typeof import("@callcenter/domain")>()).orphanedLiveCallSeconds,
   saveLiveCallTurn: mocks.saveLiveCallTurn,
   lastLiveCallSequence: mocks.lastLiveCallSequence,
   extendLiveCallReservation: mocks.extendLiveCallReservation,
@@ -77,7 +77,7 @@ vi.mock("@lobbystack/domain", async (importOriginal) => ({
   recordProductEvent: mocks.recordProductEvent,
   recordAiGenerationEvent: mocks.recordAiGenerationEvent,
 }));
-vi.mock("@lobbystack/jobs", () => ({ renewVoicePresenceGateway: vi.fn(async () => undefined), updateVoicePresence: vi.fn(async () => undefined) }));
+vi.mock("@callcenter/jobs", () => ({ renewVoicePresenceGateway: vi.fn(async () => undefined), updateVoicePresence: vi.fn(async () => undefined) }));
 vi.mock("openai", () => ({ default: class { live = { sessions: { hangup: mocks.hangup } }; } }));
 
 import { createLiveCallHandler, liveDrainTimeoutMs, parseAttachRequest, providerSeconds, RELEASE_ATTACH_LOCK, RENEW_ATTACH_LOCK } from "./liveCalls";

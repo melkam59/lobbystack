@@ -1,13 +1,13 @@
 ---
 title: "Entienda el autoalojamiento"
-description: "Conozca los servicios que ejecuta una implementación autoalojada de LobbyStack, cómo circulan los datos de las llamadas entre ellos y qué partes opera usted, desde Railway hasta sus propios servidores."
+description: "Conozca los servicios que ejecuta una implementación autoalojada de Digital Construct Call Center, cómo circulan los datos de las llamadas entre ellos y qué partes opera usted, desde Railway hasta sus propios servidores."
 sidebarTitle: "Descripción general del autoalojamiento"
 contentType: "Conceptual"
 ---
 
 import SelfHostPrompt from "/snippets/es/setup-prompts/self-host.mdx";
 
-LobbyStack puede ejecutarse en un solo host de Docker o como servicios gestionados independientes. El autoalojamiento le da control sobre los datos de la aplicación, las credenciales, el uso de los proveedores, las copias de seguridad y las actualizaciones.
+Digital Construct Call Center puede ejecutarse en un solo host de Docker o como servicios gestionados independientes. El autoalojamiento le da control sobre los datos de la aplicación, las credenciales, el uso de los proveedores, las copias de seguridad y las actualizaciones.
 
 <Note>
   Las llamadas de prueba en el navegador solo necesitan una clave de API de OpenAI. Las llamadas telefónicas también necesitan Twilio o Telnyx y una dirección HTTPS pública para el panel. Con Twilio, necesitan un trunk Elastic SIP que envíe las llamadas a su proyecto de OpenAI.
@@ -17,13 +17,13 @@ LobbyStack puede ejecutarse en un solo host de Docker o como servicios gestionad
 
 ## Pruébelo en su computadora
 
-El [inicio rápido](/es/self-hosting/quickstart) ejecuta LobbyStack a partir de imágenes ya compiladas, con un solo comando. Necesita Docker y una clave de API de OpenAI. Una vez en marcha, crea una cuenta en `http://localhost:3000` y habla con su agente en una llamada de prueba desde el navegador, sin número de teléfono, operador ni dominio. Empiece por ahí y luego elija una de las implementaciones siguientes para atender llamadas reales.
+El [inicio rápido](/es/self-hosting/quickstart) ejecuta Digital Construct Call Center a partir de imágenes ya compiladas, con un solo comando. Necesita Docker y una clave de API de OpenAI. Una vez en marcha, crea una cuenta en `http://localhost:3000` y habla con su agente en una llamada de prueba desde el navegador, sin número de teléfono, operador ni dominio. Empiece por ahí y luego elija una de las implementaciones siguientes para atender llamadas reales.
 
 ## Implemente en Railway
 
-La [plantilla de LobbyStack para Railway](https://railway.com/deploy/lobbystack) implementa los servicios de administración, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Railway genera todos los secretos y las contraseñas de las bases de datos. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio. Luego crea su cuenta en el dominio de administración y sigue los pasos de abajo.
+La [plantilla de Digital Construct Call Center para Railway](https://railway.com/deploy/callcenter) implementa los servicios de administración, worker y migración con PostgreSQL, Redis y un bucket de almacenamiento. Railway genera todos los secretos y las contraseñas de las bases de datos. Usted introduce una clave de API de OpenAI y sus credenciales de Twilio. Luego crea su cuenta en el dominio de administración y sigue los pasos de abajo.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/lobbystack)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/callcenter)
 
 ### Después de implementar
 
@@ -35,7 +35,7 @@ El restablecimiento de contraseñas, los códigos de verificación, las invitaci
 
 - `SMTP_HOST`, `SMTP_USERNAME` y `SMTP_PASSWORD` de su proveedor de correo
 - `SMTP_PORT`, que vale `587` por defecto, y `SMTP_SECURE`, que vale `false` por defecto. Use `465` y `true` si su proveedor exige TLS desde el inicio de la conexión.
-- `EMAIL_FROM`, una dirección desde la que su proveedor le permita enviar, como `LobbyStack <no-reply@example.com>`
+- `EMAIL_FROM`, una dirección desde la que su proveedor le permita enviar, como `Digital Construct Call Center <no-reply@example.com>`
 - `EMAIL_REPLY_TO`, si las respuestas deben ir a otra dirección
 
 #### Termine de configurar las llamadas telefónicas
@@ -47,7 +47,7 @@ Las llamadas desde el navegador funcionan sin estos pasos. Las llamadas telefón
 3. En Twilio, cree un trunk Elastic SIP con el URI de origen `sip:su_id_de_proyecto_openai@sip.api.openai.com;transport=tls`.
 4. Configure el SID del trunk como `TWILIO_SIP_TRUNK_SID` en el servicio `worker`. Sin él, el worker no puede aprovisionar números de teléfono.
 
-La [guía del runtime de voz](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md#set-up-the-phone-path) (en inglés) explica la configuración de transferencias del trunk y cómo mover números existentes.
+La [guía del runtime de voz](https://github.com/melkam59/callcenter/blob/main/docs/voice/runtime.md#set-up-the-phone-path) (en inglés) explica la configuración de transferencias del trunk y cómo mover números existentes.
 
 #### Importe sitios web (opcional)
 
@@ -65,15 +65,15 @@ Los negocios de sus socios conectan su calendario en el dominio del socio con el
 
 #### Conectar Cal.com (opcional)
 
-En Cal.com, abra **Settings**, luego **Developer**, luego **OAuth clients**, y cree un cliente confidencial. Agregue `https://su_dominio_admin/api/calendar/calcom/callback` como URI de redirección y seleccione todos los alcances que pide LobbyStack: `PROFILE_READ`, `EVENT_TYPE_READ`, `SCHEDULE_READ`, `BOOKING_READ`, `BOOKING_WRITE`, `APPS_READ`, `WEBHOOK_READ` y `WEBHOOK_WRITE`. Cal.com revisa un cliente nuevo antes de que otras cuentas puedan autorizarlo, y lo revisa otra vez cuando agrega un alcance. Defina `CALCOM_CLIENT_ID` y `CALCOM_CLIENT_SECRET` en el servicio `admin`. La plantilla completa `CALCOM_REDIRECT_URI`, y el worker lee las variables de Cal.com desde el admin.
+En Cal.com, abra **Settings**, luego **Developer**, luego **OAuth clients**, y cree un cliente confidencial. Agregue `https://su_dominio_admin/api/calendar/calcom/callback` como URI de redirección y seleccione todos los alcances que pide Digital Construct Call Center: `PROFILE_READ`, `EVENT_TYPE_READ`, `SCHEDULE_READ`, `BOOKING_READ`, `BOOKING_WRITE`, `APPS_READ`, `WEBHOOK_READ` y `WEBHOOK_WRITE`. Cal.com revisa un cliente nuevo antes de que otras cuentas puedan autorizarlo, y lo revisa otra vez cuando agrega un alcance. Defina `CALCOM_CLIENT_ID` y `CALCOM_CLIENT_SECRET` en el servicio `admin`. La plantilla completa `CALCOM_REDIRECT_URI`, y el worker lee las variables de Cal.com desde el admin.
 
-LobbyStack reserva con una dirección de asistente sustituta, `booking+appointment_id@` seguida de `CALCOM_PLACEHOLDER_EMAIL_DOMAIN`. Defina también esa variable en el servicio `admin`: Cal.com queda desactivado hasta que esté definida, porque Cal.com comprueba que el dominio tenga un registro MX. Apunte el dominio a un servidor de correo que descarte los mensajes. Cal.com envía sus webhooks de reservas a `APP_BASE_URL`, por lo que el worker necesita ahí la dirección pública del admin.
+Digital Construct Call Center reserva con una dirección de asistente sustituta, `booking+appointment_id@` seguida de `CALCOM_PLACEHOLDER_EMAIL_DOMAIN`. Defina también esa variable en el servicio `admin`: Cal.com queda desactivado hasta que esté definida, porque Cal.com comprueba que el dominio tenga un registro MX. Apunte el dominio a un servidor de correo que descarte los mensajes. Cal.com envía sus webhooks de reservas a `APP_BASE_URL`, por lo que el worker necesita ahí la dirección pública del admin.
 
 #### Conectar Calendly (opcional)
 
-En Calendly, abra **Developer tools** desde el menú del perfil, seleccione **Create OAuth app** y elija el entorno **Production**. Agregue `https://su_dominio_admin/api/calendar/calendly/callback` como URI de redirección y seleccione todos los alcances que pide LobbyStack: `users:read`, `organizations:read`, `event_types:read`, `availability:read`, `scheduled_events:read`, `scheduled_events:write`, `webhooks:read` y `webhooks:write`. Calendly muestra una sola vez el ID de cliente, el secreto de cliente y la clave de firma de webhooks, así que copie los tres. Defina `CALENDLY_CLIENT_ID`, `CALENDLY_CLIENT_SECRET` y `CALENDLY_WEBHOOK_SIGNING_KEY` en el servicio `admin`. La plantilla completa `CALENDLY_REDIRECT_URI`, y el worker lee las variables de Calendly desde el admin.
+En Calendly, abra **Developer tools** desde el menú del perfil, seleccione **Create OAuth app** y elija el entorno **Production**. Agregue `https://su_dominio_admin/api/calendar/calendly/callback` como URI de redirección y seleccione todos los alcances que pide Digital Construct Call Center: `users:read`, `organizations:read`, `event_types:read`, `availability:read`, `scheduled_events:read`, `scheduled_events:write`, `webhooks:read` y `webhooks:write`. Calendly muestra una sola vez el ID de cliente, el secreto de cliente y la clave de firma de webhooks, así que copie los tres. Defina `CALENDLY_CLIENT_ID`, `CALENDLY_CLIENT_SECRET` y `CALENDLY_WEBHOOK_SIGNING_KEY` en el servicio `admin`. La plantilla completa `CALENDLY_REDIRECT_URI`, y el worker lee las variables de Calendly desde el admin.
 
-LobbyStack reserva con una dirección de invitado sustituta, `booking+appointment_id@` seguida de `CALENDLY_PLACEHOLDER_EMAIL_DOMAIN`. Defina también esa variable en el servicio `admin`: Calendly queda desactivado hasta que esté definida. Calendly envía sus notificaciones de invitado a esa dirección, así que apunte el dominio a un servidor de correo que descarte los mensajes. Calendly envía sus webhooks de reservas a `APP_BASE_URL`, por lo que el worker necesita allí la dirección pública del admin.
+Digital Construct Call Center reserva con una dirección de invitado sustituta, `booking+appointment_id@` seguida de `CALENDLY_PLACEHOLDER_EMAIL_DOMAIN`. Defina también esa variable en el servicio `admin`: Calendly queda desactivado hasta que esté definida. Calendly envía sus notificaciones de invitado a esa dirección, así que apunte el dominio a un servidor de correo que descarte los mensajes. Calendly envía sus webhooks de reservas a `APP_BASE_URL`, por lo que el worker necesita allí la dirección pública del admin.
 
 #### Use un dominio personalizado
 
@@ -88,21 +88,21 @@ El panel solo responde en el nombre de host de `APP_BASE_URL`, los orígenes exa
 
 ### Mantenga su implementación al día
 
-La plantilla ejecuta las imágenes `latest` de `admin`, `worker` y `migrate`, que LobbyStack publica en GitHub Container Registry después de cada cambio en su rama `main`. Railway vuelve a implementar cada servicio con la nueva imagen entre las 02:00 y las 06:00 UTC, cuando la detecta. Sus comprobaciones pueden tardar unas horas, así que una actualización puede esperar hasta la noche siguiente. Para cambiar el horario o desactivar las actualizaciones, abra la sección **Settings** del servicio y seleccione **Configure Auto Updates** en **Source**. Para actualizar de inmediato, vuelva a implementar los tres servicios.
+La plantilla ejecuta las imágenes `latest` de `admin`, `worker` y `migrate`, que Digital Construct Call Center publica en GitHub Container Registry después de cada cambio en su rama `main`. Railway vuelve a implementar cada servicio con la nueva imagen entre las 02:00 y las 06:00 UTC, cuando la detecta. Sus comprobaciones pueden tardar unas horas, así que una actualización puede esperar hasta la noche siguiente. Para cambiar el horario o desactivar las actualizaciones, abra la sección **Settings** del servicio y seleccione **Configure Auto Updates** en **Source**. Para actualizar de inmediato, vuelva a implementar los tres servicios.
 
 Railway actualiza cada servicio por separado, así que `admin` o `worker` pueden arrancar con una imagen nueva antes de que `migrate` actualice la base de datos. La nueva implementación espera a `migrate`, y Railway mantiene la anterior en servicio. Si `migrate` no termina en 5 minutos, Railway marca la nueva implementación como fallida y conserva la anterior. Vuelva a implementar `admin` y `worker` cuando `migrate` termine, o espere a la siguiente imagen.
 
 Una implementación creada antes de diciembre de 2026 ejecuta imágenes de Docker Hub que ya no reciben actualizaciones. Para cambiarla, abra la sección **Settings** de cada servicio de la lista y cambie su imagen de origen:
 
-- `migrate`: `ghcr.io/lobbystack/lobbystack-migrator:latest`
-- `admin`: `ghcr.io/lobbystack/lobbystack-admin:latest`
-- `worker`: `ghcr.io/lobbystack/lobbystack-worker:latest`
+- `migrate`: `localhost/callcenter-migrator:latest`
+- `admin`: `localhost/callcenter-admin:latest`
+- `worker`: `localhost/callcenter-worker:latest`
 
 Active las actualizaciones automáticas de cada uno en la misma sección y luego implemente los cambios pendientes.
 
 ## Base oficial
 
-El archivo [`docker-compose.yml`](https://github.com/lobbystack/lobbystack/blob/main/docker-compose.yml) del repositorio ejecuta:
+El archivo [`docker-compose.yml`](https://github.com/melkam59/callcenter/blob/main/docker-compose.yml) del repositorio ejecuta:
 
 - PostgreSQL con pgvector para los datos persistentes, el estado de autenticación y los embeddings de conocimiento
 - Redis para las colas, los límites de frecuencia y la coordinación en tiempo real
@@ -111,7 +111,7 @@ El archivo [`docker-compose.yml`](https://github.com/lobbystack/lobbystack/blob/
 - el worker en segundo plano y el despachador de la bandeja de salida transaccional, que también ejecuta cada llamada de GPT-Live
 - Caddy para dirigir el nombre de host del panel, por HTTP simple detrás del proxy o balanceador de carga que termina HTTPS, o por HTTPS con los certificados que Caddy emite para su panel y los dominios de sus socios
 
-LobbyStack no agrega contenedores de monitoreo a la pila de Compose. Los entornos de ejecución del servidor pueden enviar trazas, métricas y registros de OpenTelemetry a un backend compatible con OTLP que usted configure.
+Digital Construct Call Center no agrega contenedores de monitoreo a la pila de Compose. Los entornos de ejecución del servidor pueden enviar trazas, métricas y registros de OpenTelemetry a un backend compatible con OTLP que usted configure.
 
 ## Flujo de datos
 
@@ -139,8 +139,8 @@ Continúe con la [guía de implementación con Docker Compose](/es/self-hosting/
 
 ## Obtenga soporte
 
-Puede recibir ayuda gratuita de la comunidad o contratar un plan de soporte con el equipo de LobbyStack:
+Puede recibir ayuda gratuita de la comunidad o contratar un plan de soporte con el equipo de Digital Construct Call Center:
 
-- Haga preguntas en [Discord](https://discord.gg/WKX4wCTTpJ) y reporte errores en las [incidencias de GitHub](https://github.com/lobbystack/lobbystack/issues). La ayuda de la comunidad es gratuita.
-- Contrate Soporte Premium o Soporte Enterprise para recibir soporte por correo electrónico con tiempos de respuesta objetivo y ayuda para instalar y actualizar. La [página de precios del autoalojamiento](https://lobbystack.com/es/pricing/self-hosted/) indica los precios y lo que incluye cada plan.
-- Si su agencia ejecuta el programa de socios en sus propios servidores, la [página de marca blanca](https://lobbystack.com/es/white-label/#self-hosted-tiers) muestra planes de soporte con un precio único por agencia.
+- Haga preguntas en [Discord](https://discord.gg/WKX4wCTTpJ) y reporte errores en las [incidencias de GitHub](https://github.com/melkam59/callcenter/issues). La ayuda de la comunidad es gratuita.
+- Contrate Soporte Premium o Soporte Enterprise para recibir soporte por correo electrónico con tiempos de respuesta objetivo y ayuda para instalar y actualizar. La [página de precios del autoalojamiento](https://callcenter.srv1912542.hstgr.cloud/es/pricing/self-hosted/) indica los precios y lo que incluye cada plan.
+- Si su agencia ejecuta el programa de socios en sus propios servidores, la [página de marca blanca](https://callcenter.srv1912542.hstgr.cloud/es/white-label/#self-hosted-tiers) muestra planes de soporte con un precio único por agencia.

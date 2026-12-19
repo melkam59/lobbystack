@@ -1,5 +1,5 @@
-import type { DomainContext } from "@lobbystack/domain";
-import { createStripeConnectProvider } from "@lobbystack/providers/stripe/stripeConnect";
+import type { DomainContext } from "@callcenter/domain";
+import { createStripeConnectProvider } from "@callcenter/providers/stripe/stripeConnect";
 
 /**
  * The domain context the worker's jobs run with. It reaches Stripe Connect

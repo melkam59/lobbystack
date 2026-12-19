@@ -3,7 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ resolve: vi.fn(), set: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/stripe-connect", () => ({ withStripeConnect: (context: object) => ({ ...context, stripeConnect: "stripe" }) }));
-vi.mock("@lobbystack/domain", () => ({ resolvePartnerActor: fixture.resolve, setPartnerBusinessOverage: fixture.set }));
+vi.mock("@callcenter/domain", () => ({ resolvePartnerActor: fixture.resolve, setPartnerBusinessOverage: fixture.set }));
 
 import { resetFakeOperator } from "@/lib/operator-request.fake";
 import { PUT } from "./route";
@@ -41,8 +41,8 @@ it("answers a missing business with 400 before changing anything", async () => {
   expect(fixture.set).not.toHaveBeenCalled();
 });
 
-it("passes a refusal on, such as a business billed outside LobbyStack", async () => {
-  fixture.set.mockRejectedValue(Object.assign(new Error("This business is billed outside LobbyStack."), { status: 409, code: "billed_outside" }));
+it("passes a refusal on, such as a business billed outside Digital Construct Call Center", async () => {
+  fixture.set.mockRejectedValue(Object.assign(new Error("This business is billed outside Digital Construct Call Center."), { status: 409, code: "billed_outside" }));
   const response = await put({ businessId, enabled: true, voiceMinuteRateMinor: 25, chatRateMinor: 5, capMinor: null });
   expect(response.status).toBe(409);
   expect(await response.json()).toMatchObject({ code: "billed_outside" });

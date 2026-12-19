@@ -1,10 +1,10 @@
-# LobbyStack Mintlify docs instructions
+# Digital Construct Call Center Mintlify docs instructions
 
-Use these instructions when you change the public LobbyStack Help Center.
+Use these instructions when you change the public Digital Construct Call Center Help Center.
 
 ## About this project
 
-- This is the source for [docs.lobbystack.com](https://docs.lobbystack.com/).
+- This is the source for [docs.callcenter.srv1912542.hstgr.cloud](https://docs.callcenter.srv1912542.hstgr.cloud/).
 - Pages are MDX files with YAML frontmatter.
 - Configuration lives in `docs.json`.
 - Run `mint dev` from this directory to preview locally.
@@ -12,7 +12,7 @@ Use these instructions when you change the public LobbyStack Help Center.
 
 ## Terminology
 
-- Use "LobbyStack" for the product name.
+- Use "Digital Construct Call Center" for the product name.
 - Use "Help Center" for customer-facing docs.
 - Use "agent" for the AI that answers calls and messages. Use "AI agent" where a page needs to say what it is.
 - Use "workspace" in navigation, settings labels, and badges, and "business" for the company itself, as in "business hours". See `GLOSSARY.md`.

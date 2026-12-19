@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 
 import { NextResponse } from "next/server";
 
-import { startInvitationCheckout } from "@lobbystack/domain";
+import { startInvitationCheckout } from "@callcenter/domain";
 import { asApiResponse, jsonError, readJson } from "@/lib/api-helpers";
 import { createDomainContext } from "@/lib/domain-context";
 import { enforceFixedWindow, fixedWindowLimit } from "@/lib/fixed-window-limit";

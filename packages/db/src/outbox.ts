@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, eq, inArray, isNull, lt, lte, notInArray, or, sql } from "drizzle-orm";
 
-import type { TraceContextCarrier } from "@lobbystack/contracts";
-import { injectTraceContext, redactOtelExceptionText } from "@lobbystack/telemetry/node";
+import type { TraceContextCarrier } from "@callcenter/contracts";
+import { injectTraceContext, redactOtelExceptionText } from "@callcenter/telemetry/node";
 
 import { withDispatcherTransaction, type DatabaseTransaction, type Database } from "./client";
 import { outboxMessages } from "./schema";

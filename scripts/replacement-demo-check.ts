@@ -2,17 +2,17 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { businessContextSnapshots, businessMemberships, businesses, createDatabaseClient, knowledgeDocuments, prospectDemos, users, websiteIngestionJobs, withBusinessTransaction } from "@lobbystack/db";
-import { claimProspectDemo, createProspectDemo, expireProspectDemos, getProspectDemoStatus, previewProspectDemo, publishProspectDemo, revokeProspectDemo, rotateProspectDemoToken } from "@lobbystack/domain";
+import { businessContextSnapshots, businessMemberships, businesses, createDatabaseClient, knowledgeDocuments, prospectDemos, users, websiteIngestionJobs, withBusinessTransaction } from "@callcenter/db";
+import { claimProspectDemo, createProspectDemo, expireProspectDemos, getProspectDemoStatus, previewProspectDemo, publishProspectDemo, revokeProspectDemo, rotateProspectDemoToken } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
 async function main(): Promise<void> {
-  const auth = createDatabaseClient("lobbystack_auth");
-  const app = createDatabaseClient("lobbystack_app");
-  const worker = createDatabaseClient("lobbystack_worker");
+  const auth = createDatabaseClient("callcenter_auth");
+  const app = createDatabaseClient("callcenter_app");
+  const worker = createDatabaseClient("callcenter_worker");
   const businessId = randomUUID();
   const demoId = randomUUID();
   const operatorUserId = randomUUID();

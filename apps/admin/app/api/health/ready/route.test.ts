@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ redis: vi.fn(), missing: vi.fn(), database: vi.fn() }));
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   databaseHealthCheck: mocks.database,
 }));
 vi.mock("@/lib/api-helpers", () => ({
@@ -58,7 +58,7 @@ describe("admin readiness", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({
       ok: false,
-      service: "lobbystack-admin",
+      service: "callcenter-admin",
       checks: { database: "ok", schema: "behind", storage: "ok", redis: "ok" },
       missingMigrations: 2,
     });

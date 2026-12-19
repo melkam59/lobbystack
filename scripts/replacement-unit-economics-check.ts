@@ -2,16 +2,16 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { businesses, createDatabaseClient, unitEconomicsEvents, unitEconomicsRollups, withBusinessTransaction } from "@lobbystack/db";
-import { recordUnitEconomicsEvent, refreshUnitEconomicsMonth } from "@lobbystack/domain";
+import { businesses, createDatabaseClient, unitEconomicsEvents, unitEconomicsRollups, withBusinessTransaction } from "@callcenter/db";
+import { recordUnitEconomicsEvent, refreshUnitEconomicsMonth } from "@callcenter/domain";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
 async function main(): Promise<void> {
-  const migrator = createDatabaseClient("lobbystack_migrator");
-  const worker = createDatabaseClient("lobbystack_worker");
+  const migrator = createDatabaseClient("callcenter_migrator");
+  const worker = createDatabaseClient("callcenter_worker");
   const businessId = randomUUID();
   const foreignBusinessId = randomUUID();
   const month = "2026-08";

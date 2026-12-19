@@ -1,13 +1,13 @@
 ---
 title: "Broj u Francuskoj, Nemačkoj, Meksiku, Španiji i Italiji"
-description: "Pošaljite dokumente firme iz koraka za broj, a LobbyStack preuzima Vaš broj čim ih operater odobri, po ceni operatera."
+description: "Pošaljite dokumente firme iz koraka za broj, a Digital Construct preuzima Vaš broj čim ih operater odobri, po ceni operatera."
 pubDate: 2026-12-04
 locale: "sr"
 canonicalSlug: "international-numbers"
 category: "Proizvod"
 ---
 
-U Francuskoj, Nemačkoj, Meksiku, Španiji i Italiji operater proverava firmu pre nego što joj da broj. Korak za broj sada traži ono što operater zahteva u Vašoj zemlji, na primer matični broj, adresu firme i izvod iz registra privrednih subjekata. LobbyStack ih šalje operateru i ne čuva kopiju.
+U Francuskoj, Nemačkoj, Meksiku, Španiji i Italiji operater proverava firmu pre nego što joj da broj. Korak za broj sada traži ono što operater zahteva u Vašoj zemlji, na primer matični broj, adresu firme i izvod iz registra privrednih subjekata. Digital Construct ih šalje operateru i ne čuva kopiju.
 
 Podešavanje možete da završite dok operater proverava dokumente. Čim ih odobri, Vaš broj stiže sam, a zvonce Vas obaveštava.
 

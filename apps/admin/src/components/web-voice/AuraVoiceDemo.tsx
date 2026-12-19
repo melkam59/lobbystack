@@ -12,8 +12,8 @@ import {
   type AuraTone,
   type WebVoiceCallEvent,
   type WebVoiceWidgetStatus,
-} from "@lobbystack/web-voice";
-import type { TelemetryEventName } from "@lobbystack/telemetry";
+} from "@callcenter/web-voice";
+import type { TelemetryEventName } from "@callcenter/telemetry";
 
 // The dashboard has no telemetry event for a created session.
 const testCallEvents: Record<WebVoiceCallEvent, TelemetryEventName | undefined> = {

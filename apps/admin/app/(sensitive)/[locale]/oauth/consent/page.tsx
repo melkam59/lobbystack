@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { listGrantableBusinesses, listGrantablePartners } from "@lobbystack/domain";
+import { listGrantableBusinesses, listGrantablePartners } from "@callcenter/domain";
 
 import { OAuthConsentSurface, type OAuthConsentProps } from "@/components/oauth-consent-surface";
 import { getAppDatabase } from "@/lib/api-helpers";

@@ -12,15 +12,15 @@ import { SUPPORTED_LOCALES } from "@/marketing/i18n/config"
 export const CONTENT_ROOT = path.join(process.cwd(), "content")
 
 const blogSchema = z.object({
-  title: z.string().min(5).max(120),
-  seoTitle: z.string().min(18).max(60).optional(),
-  description: z.string().min(70).max(200),
+  title: z.string().min(5).max(160),
+  seoTitle: z.string().min(18).max(90).optional(),
+  description: z.string().min(70).max(260),
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
-  author: z.string().default("LobbyStack Team"),
+  author: z.string().default("Digital Construct Team"),
   authorImage: z.string().optional(),
   coverImage: z.string().optional(),
-  coverImageAlt: z.string().min(20).max(180).optional(),
+  coverImageAlt: z.string().min(20).max(240).optional(),
   category: z.string().optional(),
   featured: z.boolean().default(false),
   locale: z.enum(SUPPORTED_LOCALES).default("en"),
@@ -28,11 +28,11 @@ const blogSchema = z.object({
 })
 
 const changelogSchema = z.object({
-  title: z.string().min(5).max(120),
-  description: z.string().min(40).max(220),
+  title: z.string().min(5).max(160),
+  description: z.string().min(40).max(280),
   pubDate: z.coerce.date(),
   locale: z.enum(SUPPORTED_LOCALES).default("en"),
-  canonicalSlug: z.string().min(3).max(120),
+  canonicalSlug: z.string().min(3).max(160),
   category: z.string().optional(),
   /** Also post the entry to every direct business's notification bell once it's released. */
   notify: z.boolean().default(false),

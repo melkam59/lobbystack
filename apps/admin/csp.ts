@@ -1,5 +1,5 @@
 /** The first-party PostHog proxy the browser SDK uses when `NEXT_PUBLIC_POSTHOG_HOST` is unset. */
-export const DEFAULT_POSTHOG_HOST = "https://ts.lobbystack.com";
+export const DEFAULT_POSTHOG_HOST = "https://ts.callcenter.srv1912542.hstgr.cloud";
 
 /**
  * Origins the browser needs for PostHog ingestion, session replay assets, and

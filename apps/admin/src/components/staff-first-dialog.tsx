@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { DEFAULT_STAFF_FIRST_RING_SECONDS, errorCode, isTransferCountry, normalizeStaffFirstMode, STAFF_FIRST_MESSAGE_MAX_LENGTH, staffFirstModes, staffFirstRingSeconds, type RuntimeLocale, type StaffFirstMode } from "@lobbystack/shared";
+import { DEFAULT_STAFF_FIRST_RING_SECONDS, errorCode, isTransferCountry, normalizeStaffFirstMode, STAFF_FIRST_MESSAGE_MAX_LENGTH, staffFirstModes, staffFirstRingSeconds, type RuntimeLocale, type StaffFirstMode } from "@callcenter/shared";
 import type { Country } from "react-phone-number-input/input";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";

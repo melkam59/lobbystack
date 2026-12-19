@@ -53,7 +53,7 @@ ALTER TABLE public.partner_usage_months FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS partner_usage_months_read ON public.partner_usage_months;
 CREATE POLICY partner_usage_months_read ON public.partner_usage_months FOR SELECT
   USING (app.current_actor_type() IN ('system', 'worker') OR (app.current_actor_type() = 'operator' AND app.partner_role(partner_id) IS NOT NULL));
-GRANT SELECT ON public.partner_usage_months TO lobbystack_readonly;
+GRANT SELECT ON public.partner_usage_months TO callcenter_readonly;
 
 -- Each usage event records the terms in force when it happened: the
 -- business's allowance and overage, and the pool's when the usage draws on
@@ -136,7 +136,7 @@ AS $$
     OR (current_setting('app.actor_type', true) = 'operator' AND app.partner_role(target_partner_id) IS NOT NULL)
 $$;
 REVOKE ALL ON FUNCTION app.partner_pool_month(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_pool_month(uuid, text) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_pool_month(uuid, text) TO callcenter_app, callcenter_worker;
 
 -- Takes the pool's lock for the month and answers as app.partner_pool_month
 -- does. Usage metering calls it after it takes the business's own lock, so
@@ -172,7 +172,7 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.lock_partner_pool(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.lock_partner_pool(uuid, text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.lock_partner_pool(uuid, text) TO callcenter_worker;
 
 -- Moves the month's counts by what one event changed. It takes the pool's
 -- lock too, which the caller already holds when it checked what the pool had
@@ -215,7 +215,7 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.record_partner_pool_usage(uuid, text, double precision, double precision, double precision, double precision, double precision, double precision) TO callcenter_worker;
 
 -- An owner turns the partner's pool overage on or off, and sets or clears its
 -- monthly cap. Only the worker writes the rest of the billing account, from
@@ -246,7 +246,7 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.set_partner_pool_overage(uuid, boolean, integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.set_partner_pool_overage(uuid, boolean, integer) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.set_partner_pool_overage(uuid, boolean, integer) TO callcenter_app;
 
 -- Marks the month's alerts in alert_keys as sent, and answers the ones it
 -- marked now: an alert already sent this month, or a month with no counts
@@ -282,7 +282,7 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.claim_partner_pool_alerts(uuid, text, text[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.claim_partner_pool_alerts(uuid, text, text[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.claim_partner_pool_alerts(uuid, text, text[]) TO callcenter_worker;
 
 -- Who gets the pool's alerts: the partner's active owners and admins, with
 -- the address, name and language each email goes out in, and the partner's
@@ -306,7 +306,7 @@ AS $$
   ORDER BY member.created_at, person.id
 $$;
 REVOKE ALL ON FUNCTION app.partner_pool_alert_recipients(uuid, text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_pool_alert_recipients(uuid, text) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_pool_alert_recipients(uuid, text) TO callcenter_worker;
 
 -- The calls the partner's businesses have open now: GPT-Live calls, phone
 -- and browser, that started after started_after and haven't ended, leaving
@@ -340,4 +340,4 @@ BEGIN
 END
 $$;
 REVOKE ALL ON FUNCTION app.count_partner_open_calls(uuid, text, timestamptz, uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.count_partner_open_calls(uuid, text, timestamptz, uuid) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.count_partner_open_calls(uuid, text, timestamptz, uuid) TO callcenter_worker;

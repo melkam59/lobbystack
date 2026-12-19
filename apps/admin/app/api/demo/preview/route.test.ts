@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ preview: vi.fn() }));
-vi.mock("@lobbystack/domain", async (original) => ({ ...(await original<typeof import("@lobbystack/domain")>()), previewProspectDemo: fixture.preview }));
+vi.mock("@callcenter/domain", async (original) => ({ ...(await original<typeof import("@callcenter/domain")>()), previewProspectDemo: fixture.preview }));
 vi.mock("@/lib/domain-context", () => ({ createDomainContext: () => ({ db: "app" }) }));
 
 import { POST } from "./route";
@@ -15,12 +15,12 @@ beforeEach(() => {
 });
 
 it("reads a demo on the brand the proxy resolved, and on the host's brand when it resolved none", async () => {
-  await preview({ "x-lobbystack-brand": `partner:${partnerId}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test" });
+  await preview({ "x-callcenter-brand": `partner:${partnerId}`, "x-callcenter-brand-origin": "https://bright.portal.example.test" });
   expect(fixture.preview).toHaveBeenLastCalledWith({ db: "app" }, "token", { kind: "partner", partnerId });
-  await preview({ "x-lobbystack-brand": "host" });
+  await preview({ "x-callcenter-brand": "host" });
   expect(fixture.preview).toHaveBeenLastCalledWith({ db: "app" }, "token", { kind: "host" });
   // A client can't name a partner's brand itself: the proxy strips any it sends, and a half-formed one reads as the host's.
-  await preview({ "x-lobbystack-brand": `partner:${partnerId}` });
+  await preview({ "x-callcenter-brand": `partner:${partnerId}` });
   expect(fixture.preview).toHaveBeenLastCalledWith({ db: "app" }, "token", { kind: "host" });
 });
 

@@ -1,11 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
 import { and, asc, eq, isNull, ne, or, sql } from "drizzle-orm";
-import { appointments, calendarConnections, contacts, services, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import { CALENDAR_SYNC_HORIZON_MS, LINKED_SLOTS_HORIZON_MS, saveLinkedServiceSlots, syncCalendarEventTypes, followCalendarBookingChanges, followCalendarVideoLinks, forgetRetiredCalendarWebhook, getRetiredCalendarConnection, isBookingCalendarProvider, markCalendarConnectionSync, pickCalendarWriter, queueUnsyncedAppointmentSyncs, recordProductEvent, registerCalendarWebhookOnce, resolveCalendarAccessToken, updateAppointmentSyncState, updateAppointmentSyncStateInTransaction, upsertBusyBlocks, type DomainContext } from "@lobbystack/domain";
-import { getPostHogDistinctIdForBusinessSystem } from "@lobbystack/telemetry";
-import { redactOtelExceptionText } from "@lobbystack/telemetry/node";
-import { calendarProviderLabel, type CalendarBookingChanges, type CalendarProvider } from "@lobbystack/providers/calendar";
-import { CALENDAR_RECONNECT_ERROR } from "@lobbystack/shared";
+import { appointments, calendarConnections, contacts, services, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import { CALENDAR_SYNC_HORIZON_MS, LINKED_SLOTS_HORIZON_MS, saveLinkedServiceSlots, syncCalendarEventTypes, followCalendarBookingChanges, followCalendarVideoLinks, forgetRetiredCalendarWebhook, getRetiredCalendarConnection, isBookingCalendarProvider, markCalendarConnectionSync, pickCalendarWriter, queueUnsyncedAppointmentSyncs, recordProductEvent, registerCalendarWebhookOnce, resolveCalendarAccessToken, updateAppointmentSyncState, updateAppointmentSyncStateInTransaction, upsertBusyBlocks, type DomainContext } from "@callcenter/domain";
+import { getPostHogDistinctIdForBusinessSystem } from "@callcenter/telemetry";
+import { redactOtelExceptionText } from "@callcenter/telemetry/node";
+import { calendarProviderLabel, type CalendarBookingChanges, type CalendarProvider } from "@callcenter/providers/calendar";
+import { CALENDAR_RECONNECT_ERROR } from "@callcenter/shared";
 import type { JobResult } from "./handlers";
 
 export type CalendarOperations = Pick<CalendarProvider, "getBusyBlocks" | "upsertEvent" | "deleteEvent" | "refreshAccessToken" | "listEventTypes" | "listSlots"> & {
@@ -25,7 +25,7 @@ const QUIET_RATE_LIMIT_WAIT_MS = 5 * 60_000;
 async function secretBox() {
   const key = process.env.ENCRYPTION_KEY;
   if (!key) throw new Error("Calendar synchronization is not configured.");
-  const { SecretBox } = await import("@lobbystack/providers/crypto/secretBox");
+  const { SecretBox } = await import("@callcenter/providers/crypto/secretBox");
   return new SecretBox(key);
 }
 

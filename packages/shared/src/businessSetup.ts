@@ -25,7 +25,7 @@ import {
   type ApiServiceUpdate,
 } from "./publicApi/schemas";
 
-// A business's setup in the file lobbystack onboard reads, and the one
+// A business's setup in the file callcenter onboard reads, and the one
 // compare-then-change implementation that makes a business match it. The CLI
 // applies a manifest over the v1 API, and the admin applies a partner's
 // template in-process; each passes its own BusinessSetupPort. Every step reads
@@ -58,7 +58,7 @@ export const nameKey = (value: string) => value.trim().toLowerCase();
 
 const receptionistSchema = apiReceptionistUpdateSchema.refine((receptionist) => receptionist.regenerate_summary === undefined, {
   path: ["regenerate_summary"],
-  message: "It isn't a setting, so every run would write a new profile. Run lobbystack receptionist set --regenerate-summary once instead.",
+  message: "It isn't a setting, so every run would write a new profile. Run callcenter receptionist set --regenerate-summary once instead.",
 }).refine((receptionist) => receptionist.summary === undefined, {
   path: ["summary"],
   message: "AI writes the business profile from the knowledge, so it can't be set. Put this text in knowledge.texts instead.",
@@ -108,7 +108,7 @@ function uniqueEntries(setup: UniqueSections, context: z.RefinementCtx): void {
 }
 
 /**
- * The file lobbystack onboard reads: a business and everything set up for it.
+ * The file callcenter onboard reads: a business and everything set up for it.
  * Its sections take the API's own request schemas, so the manifest takes what
  * the endpoints take, and a mistake shows before anything changes.
  */
@@ -143,7 +143,7 @@ const { transfer_number: _transferNumber, regenerate_summary: _regenerateSummary
  * format. It leaves out everything that belongs to one business: its id and
  * slug, its plan, its phone numbers (its own and its transfer number), its
  * owner, its onboarding, the access level its partner gives its team, and
- * which staff take each service. So it's a manifest lobbystack onboard reads
+ * which staff take each service. So it's a manifest callcenter onboard reads
  * as it is.
  */
 const templateFields = {
@@ -429,7 +429,7 @@ export type ApplyResult = { changes: SetupChange[] };
 /**
  * Makes the business the port reaches match a template: its details,
  * agent, services, rules, websites, documents, FAQs and texts, in that
- * order, the same order lobbystack onboard applies a manifest in. A website
+ * order, the same order callcenter onboard applies a manifest in. A website
  * to read in full is left for the dashboard, since its sample has to finish
  * first.
  */

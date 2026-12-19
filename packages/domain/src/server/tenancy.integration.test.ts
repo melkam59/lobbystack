@@ -1,21 +1,21 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { agents, businesses, businessHours, businessInvitations, businessMemberships, businessNotifications, createDatabaseClient, outboxMessages, partners, services, staff, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { defaultGreeting } from "@lobbystack/shared";
+import { agents, businesses, businessHours, businessInvitations, businessMemberships, businessNotifications, createDatabaseClient, outboxMessages, partners, services, staff, users, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { defaultGreeting } from "@callcenter/shared";
 import { findAvailability } from "./booking";
 import { HOST_BRAND_SCOPE } from "./businessAccess";
 import { acceptInvitation, createBusiness, createOwnerlessBusiness, insertOwnerlessBusinessInTransaction, inviteMember, listUserBusinesses, previewInvitation, removeMember, revokeInvitation, updateBusiness, updateBusinessInTransaction } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -64,7 +64,7 @@ describe.skipIf(!client)("createBusiness", () => {
       const userId = randomUUID();
       const email = `${userId}@example.invalid`;
       await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Northside Plumbing", timezone: "America/Toronto", businessType: "service_company" });
       await tx.execute(sql`reset role`);
 
@@ -87,7 +87,7 @@ describe.skipIf(!client)("createBusiness", () => {
           const userId = randomUUID();
           const email = `${userId}@example.invalid`;
           await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-          await tx.execute(sql`set local role lobbystack_app`);
+          await tx.execute(sql`set local role callcenter_app`);
           const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Northside Plumbing", timezone: "America/Toronto", businessType: "service_company" });
           await tx.execute(sql`reset role`);
           const [business] = await tx.select({ deploymentMode: businesses.deploymentMode }).from(businesses).where(eq(businesses.id, businessId));
@@ -104,7 +104,7 @@ describe.skipIf(!client)("createBusiness", () => {
       const userId = randomUUID();
       const email = `${userId}@example.invalid`;
       await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const db = tx as unknown as Database;
       const first = await createBusiness({ db }, { userId, name: "Alpha Dental", timezone: "America/Toronto", businessType: "clinic" });
       const second = await createBusiness({ db }, { userId, name: "Beta Plumbing", timezone: "Europe/Belgrade", businessType: "service_company" });
@@ -121,7 +121,7 @@ describe.skipIf(!client)("createBusiness", () => {
       const userId = randomUUID();
       const email = `${userId}@example.invalid`;
       await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const context = { db: tx as unknown as Database };
       for (let index = 0; index < 10; index++) {
         await createBusiness(context, { userId, name: `Shop ${index}`, timezone: "UTC", businessType: "test" });
@@ -143,7 +143,7 @@ describe.skipIf(!client)("createBusiness", () => {
         await tx.insert(businesses).values({ id: businessId, slug: `partner-${businessId}`, name: `Partner shop ${index}`, timezone: "UTC", businessType: "test", partnerId });
         await tx.insert(businessMemberships).values({ businessId, userId, role: "business_owner", status: "active" });
       }
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const context = { db: tx as unknown as Database };
       for (let index = 0; index < 10; index++) {
         await createBusiness(context, { userId, name: `Shop ${index}`, timezone: "UTC", businessType: "test" });
@@ -160,7 +160,7 @@ describe.skipIf(!client)("createBusiness", () => {
       const userId = randomUUID();
       const email = `${userId}@example.invalid`;
       await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Corner Shop", timezone: "UTC", businessType: "test" });
       const joined = await withBusinessTransaction(tx as unknown as Database, { userId, businessId, actorType: "operator" }, async (inner) => await inner.update(businesses).set({ partnerId: randomUUID() }).where(eq(businesses.id, businessId))).then(() => null, (error: { cause?: unknown }) => error.cause ?? error);
       expect(joined).toMatchObject({ code: "42501", message: "direct_business_cannot_join_partner" });
@@ -185,7 +185,7 @@ describe.skipIf(!client)("a new agent's voice", () => {
       await rollbackTest(async (tx) => {
         // As the API and partner templates create one.
         const businessId = randomUUID();
-        await tx.execute(sql`set local role lobbystack_worker`);
+        await tx.execute(sql`set local role callcenter_worker`);
         await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, async (inner) => await insertOwnerlessBusinessInTransaction(inner, { businessId, name: "Harbor Dental", timezone: "UTC", businessType: "dental", defaultLocale }));
         await tx.execute(sql`reset role`);
         expect([defaultLocale, await voiceOf(tx, businessId)]).toEqual([defaultLocale, voice]);
@@ -198,7 +198,7 @@ describe.skipIf(!client)("a new agent's voice", () => {
       const userId = randomUUID();
       const email = `${userId}@example.invalid`;
       await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Clinique Érable", timezone: "America/Toronto", businessType: "clinic", defaultLocale: "fr", defaultLocaleGuessed: true });
       await tx.execute(sql`reset role`);
       expect(await voiceOf(tx, businessId)).toBe("brise");
@@ -208,7 +208,7 @@ describe.skipIf(!client)("a new agent's voice", () => {
   it("keeps an agent's voice when the business changes language", async () => {
     await rollbackTest(async (tx) => {
       const businessId = randomUUID();
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, async (inner) => await insertOwnerlessBusinessInTransaction(inner, { businessId, name: "Harbor Dental", timezone: "UTC", businessType: "dental", defaultLocale: "en" }));
       await tx.execute(sql`reset role`);
       await updateBusinessInTransaction(tx, { businessId, defaultLocale: "fr" });
@@ -226,7 +226,7 @@ describe.skipIf(!client)("renaming a business", () => {
       const userId = randomUUID();
       const email = `${userId}@example.invalid`;
       await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const delux = await createBusiness({ db: tx as unknown as Database }, { userId, name: "Delux", timezone: "America/Toronto", businessType: "barbershop" });
       const goodfellas = await createBusiness({ db: tx as unknown as Database }, { userId, name: "GoodFellas Barbershop", timezone: "America/Toronto", businessType: "barbershop" });
       // Row security shows each business only its own row, so the rename can't look the slug up. It has to survive the
@@ -260,7 +260,7 @@ describe.skipIf(!client)("businesses with no owner", () => {
   it("creates a business with no owner that still has its staff member, agent profile and first snapshot", async () => {
     vi.stubEnv("DEPLOYMENT_MODE", "cloud");
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const { businessId } = await createOwnerlessBusiness({ db: tx as unknown as Database }, { name: "Harbor Dental", timezone: "America/Halifax", businessType: "dental" });
       await tx.execute(sql`reset role`);
       expect(await created(tx, businessId)).toEqual({
@@ -278,7 +278,7 @@ describe.skipIf(!client)("businesses with no owner", () => {
   it("creates one in a worker transaction, as the API runs, and refuses an operator's", async () => {
     await rollbackTest(async (tx) => {
       const businessId = randomUUID();
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, async (inner) => await insertOwnerlessBusinessInTransaction(inner, { businessId, name: "Pier Clinic", timezone: "UTC", businessType: "clinic" }));
       await tx.execute(sql`reset role`);
       expect(await created(tx, businessId)).toMatchObject({ memberships: [], staff: [{ name: "Pier Clinic", active: true }], outbox: [{ topic: "snapshot.refresh" }] });
@@ -287,7 +287,7 @@ describe.skipIf(!client)("businesses with no owner", () => {
       const userId = randomUUID();
       await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid` });
       const otherId = randomUUID();
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const refused = await withBusinessTransaction(tx as unknown as Database, { userId, businessId: otherId, actorType: "operator" }, async (inner) => await insertOwnerlessBusinessInTransaction(inner, { businessId: otherId, name: "Nobody's", timezone: "UTC", businessType: "test" })).then(() => null, (error: { cause?: unknown }) => error.cause ?? error);
       expect(refused).toMatchObject({ code: "42501", message: expect.stringMatching(/row-level security policy for table "businesses"/) });
       await tx.execute(sql`reset role`);
@@ -301,7 +301,7 @@ describe.skipIf(!client)("businesses with no owner", () => {
     const baseSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const insert = async (tx: DatabaseTransaction, name: string) => {
       const businessId = randomUUID();
-      await tx.execute(sql`set local role lobbystack_worker`);
+      await tx.execute(sql`set local role callcenter_worker`);
       await withBusinessTransaction(tx as unknown as Database, { businessId, actorType: "worker" }, async (inner) => await insertOwnerlessBusinessInTransaction(inner, { businessId, name, timezone: "UTC", businessType: "clinic" }));
       await tx.execute(sql`reset role`);
       const [row] = await tx.select({ slug: businesses.slug }).from(businesses).where(eq(businesses.id, businessId));
@@ -349,7 +349,7 @@ describe.skipIf(!client)("team membership", () => {
       await tx.insert(users).values({ id, email, normalizedEmail: email, name, emailVerified: true });
       people.push({ id, email });
     }
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     const context = { db: tx as unknown as Database };
     const owner = people[0]!;
     const { businessId } = await createBusiness(context, { userId: owner.id, name: "Team Dental", timezone: "UTC", businessType: "dental" });
@@ -409,7 +409,7 @@ describe.skipIf(!client)("team membership", () => {
       const token = await invite(owner!.id, invitee!.email, "viewer");
       await tx.execute(sql`reset role`);
       await tx.update(businessInvitations).set({ expiresAt: new Date(Date.now() - 60_000) }).where(eq(businessInvitations.tokenHash, hash(token)));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
 
       await expect(previewInvitation(context, { tokenHash: hash(token) })).resolves.toMatchObject({ expired: true, status: "pending" });
       await expect(accept(invitee!, token)).rejects.toMatchObject({ status: 409 });
@@ -435,7 +435,7 @@ describe.skipIf(!client)("team membership", () => {
       await accept(owner!, await invite(admin!.id, owner!.email, "viewer"));
       await tx.execute(sql`reset role`);
       await tx.update(businessInvitations).set({ invitedByUserId: null, invitedByPlatformKeyId: randomUUID() }).where(eq(businessInvitations.tokenHash, hash(keyToken)));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       await accept(viewer!, keyToken);
       await tx.execute(sql`reset role`);
       const rows = await tx.select({ kind: businessNotifications.kind, recipientUserId: businessNotifications.recipientUserId, params: businessNotifications.params }).from(businessNotifications).where(eq(businessNotifications.businessId, businessId));

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isUuid } from "@lobbystack/shared";
+import { isUuid } from "@callcenter/shared";
 
 import { RootDocument, brandingMetadata } from "@/app/root-document";
 import { brandingSnapshot, loadPartnerBrand } from "@/lib/branding";

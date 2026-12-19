@@ -1,12 +1,12 @@
 # Find businesses whose plan disagrees with Polar
 
-Run `pnpm billing:reconcile-report` to compare every Polar subscription with every business's billing account. You get one row for each business or subscription where they disagree. The worker's daily billing sync builds the same report and can apply it; see [The daily billing sync](#the-daily-billing-sync). The command changes nothing: it reads the database as `lobbystack_finance_export` in a read-only transaction, and reads Polar through `PolarSubscriptionReader`, which has no write methods.
+Run `pnpm billing:reconcile-report` to compare every Polar subscription with every business's billing account. You get one row for each business or subscription where they disagree. The worker's daily billing sync builds the same report and can apply it; see [The daily billing sync](#the-daily-billing-sync). The command changes nothing: it reads the database as `callcenter_finance_export` in a read-only transaction, and reads Polar through `PolarSubscriptionReader`, which has no write methods.
 
 ## Run the report
 
 Set these variables in the shell, then run the command:
 
-- `LOBBYSTACK_FINANCE_EXPORT_DATABASE_URL`, or `DATABASE_URL` with `LOBBYSTACK_FINANCE_EXPORT_PASSWORD`. The command refuses to start without one of the two finance export variables, so it can't fall back to another role
+- `CALLCENTER_FINANCE_EXPORT_DATABASE_URL`, or `DATABASE_URL` with `CALLCENTER_FINANCE_EXPORT_PASSWORD`. The command refuses to start without one of the two finance export variables, so it can't fall back to another role
 - `POLAR_ACCESS_TOKEN`, a token with the `subscriptions:read` scope, and `POLAR_ORGANIZATION_ID`
 - `POLAR_{STARTER,PRO}_{MONTHLY,ANNUAL}_PRODUCT_ID`, so the report can compare plans. `POLAR_EXTRA_NUMBERS_PRODUCT_ID` and the `POLAR_PARTNER_*_PRODUCT_ID` variables let it skip those subscriptions
 - `POLAR_API_BASE_URL`, only to read the sandbox
@@ -58,4 +58,4 @@ The sync changes a business's plan as follows:
 It leaves two kinds of account alone, and lists them as `skipped`:
 
 - A managed plan, which the operator set
-- A plan kept by hand: an account whose `plan_kept_by_hand` is true. Polar's webhooks leave it alone too. Only the system actor can set the flag. Migration 0234 set it for LobbyStack's own business on its cloud, the one the production marketing site's demo call reaches. On any other deployment, it set nothing
+- A plan kept by hand: an account whose `plan_kept_by_hand` is true. Polar's webhooks leave it alone too. Only the system actor can set the flag. Migration 0234 set it for Digital Construct Call Center's own business on its cloud, the one the production marketing site's demo call reaches. On any other deployment, it set nothing

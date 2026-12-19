@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { requireFeedbackAccess, submitFeedback } from "@lobbystack/domain";
+import { requireFeedbackAccess, submitFeedback } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { assertFeedbackSubmissionAllowed } from "@/lib/feedback-rate-limit";
 import { signedInRoute } from "@/lib/operator-request";

@@ -1,8 +1,8 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ valid: vi.fn(), execute: vi.fn(), update: vi.fn(), callStatus: vi.fn() }));
-vi.mock("@lobbystack/db", () => ({}));
-vi.mock("@lobbystack/domain", () => ({ updateNotificationDeliveryStatus: mocks.update, updateOperatorNotificationDeliveryStatus: mocks.update, updateSmsDeliveryStatus: mocks.update, recordStaffCallStatus: mocks.callStatus }));
-vi.mock("@lobbystack/providers/twilio/webhookSecurity", () => ({ resolveTwilioWebhookUrl: (url: string) => url, validateTwilioSignature: mocks.valid }));
+vi.mock("@callcenter/db", () => ({}));
+vi.mock("@callcenter/domain", () => ({ updateNotificationDeliveryStatus: mocks.update, updateOperatorNotificationDeliveryStatus: mocks.update, updateSmsDeliveryStatus: mocks.update, recordStaffCallStatus: mocks.callStatus }));
+vi.mock("@callcenter/providers/twilio/webhookSecurity", () => ({ resolveTwilioWebhookUrl: (url: string) => url, validateTwilioSignature: mocks.valid }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: { execute: mocks.execute } }) }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({}) }));
 import { POST } from "./route";

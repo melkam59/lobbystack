@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { businessHasPhoneNumber, getCachedBusinessSnapshot, snapshotForAgent } from "@lobbystack/domain";
+import { businessHasPhoneNumber, getCachedBusinessSnapshot, snapshotForAgent } from "@callcenter/domain";
 
 import { asApiResponse } from "@/lib/api-helpers";
 import { browserCallAllowedForRequest } from "@/lib/browser-call-country";
@@ -36,7 +36,7 @@ export async function GET(request: Request) {
       greeting: session.config.greeting ?? agentSnapshot?.greeting ?? undefined,
       snapshotPresent: snapshot !== null,
       businessSlug: session.businessSlug,
-      // LobbyStack's own chat offers its call only where the landing demo would.
+      // Digital Construct Call Center's own chat offers its call only where the landing demo would.
       voiceEnabled: snapshot !== null && businessHasPhoneNumber(snapshot) && browserCallAllowedForRequest(request, session.hostSiteWidget ? "host_site_widget" : null).allowed,
     });
   } catch (error) {

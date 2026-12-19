@@ -88,9 +88,9 @@ describe("raw migration manifest", () => {
   });
 
   it("recognizes only validated concurrent-index migration directives", () => {
-    expect(concurrentIndexName("-- lobbystack:concurrent-index product_events_business_sent_idx\nCREATE INDEX CONCURRENTLY ..."))
+    expect(concurrentIndexName("-- callcenter:concurrent-index product_events_business_sent_idx\nCREATE INDEX CONCURRENTLY ..."))
       .toBe("product_events_business_sent_idx");
-    expect(concurrentIndexName("-- lobbystack:concurrent-index product-events;drop table users"))
+    expect(concurrentIndexName("-- callcenter:concurrent-index product-events;drop table users"))
       .toBeUndefined();
   });
 });

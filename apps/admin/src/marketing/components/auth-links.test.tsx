@@ -37,7 +37,7 @@ function dashboardLinks(html: string) {
       href: attribute(tag, "href"),
       destination: attribute(tag, "data-ph-capture-attribute-destination"),
     }))
-    .filter((link) => link.href?.startsWith("https://app.lobbystack.com/"))
+    .filter((link) => link.href?.startsWith("https://app.callcenter.srv1912542.hstgr.cloud/"))
 }
 
 describe.each(["es", "sr"] as const)("%s auth links", (locale) => {
@@ -47,13 +47,13 @@ describe.each(["es", "sr"] as const)("%s auth links", (locale) => {
       const links = dashboardLinks(renderToStaticMarkup(pages[page](locale)))
       const hrefs = links.map((link) => link.href)
 
-      expect(hrefs).toContain(`https://app.lobbystack.com/${locale}/signup`)
-      expect(hrefs).toContain(`https://app.lobbystack.com/${locale}/login`)
+      expect(hrefs).toContain(`https://app.callcenter.srv1912542.hstgr.cloud/${locale}/signup`)
+      expect(hrefs).toContain(`https://app.callcenter.srv1912542.hstgr.cloud/${locale}/login`)
       for (const { href, destination } of links) {
         // Plain prefixes rather than a regex: the landing link check reads the escaped
         // regex as a broken link to a host named "app".
         expect(
-          [`https://app.lobbystack.com/${locale}/signup`, `https://app.lobbystack.com/${locale}/login`].some((prefix) => href?.startsWith(prefix)),
+          [`https://app.callcenter.srv1912542.hstgr.cloud/${locale}/signup`, `https://app.callcenter.srv1912542.hstgr.cloud/${locale}/login`].some((prefix) => href?.startsWith(prefix)),
           href
         ).toBe(true)
         if (destination) expect(destination).toBe(href)
@@ -69,9 +69,9 @@ describe.each(["en", "fr", "es", "sr"] as const)("%s pricing plan links", (local
       .filter((href) => href?.includes("/signup"))
 
     expect(hrefs).toEqual([
-      `https://app.lobbystack.com/${locale}/signup`,
-      `https://app.lobbystack.com/${locale}/signup?plan=starter`,
-      `https://app.lobbystack.com/${locale}/signup?plan=pro`,
+      `https://app.callcenter.srv1912542.hstgr.cloud/${locale}/signup`,
+      `https://app.callcenter.srv1912542.hstgr.cloud/${locale}/signup?plan=starter`,
+      `https://app.callcenter.srv1912542.hstgr.cloud/${locale}/signup?plan=pro`,
     ])
   })
 })

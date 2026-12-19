@@ -1,4 +1,4 @@
-import { validateTelemetryEvent } from "@lobbystack/telemetry";
+import { validateTelemetryEvent } from "@callcenter/telemetry";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ recordProductEvent: vi.fn() }));

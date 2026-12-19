@@ -29,7 +29,7 @@ vi.mock("react-i18next", () => ({
         "feedback.trigger": "Feedback",
         "feedback.title": "Send feedback",
         "feedback.label": "Feedback message",
-        "feedback.placeholder": "Have an idea to improve LobbyStack? Tell the team.",
+        "feedback.placeholder": "Have an idea to improve Digital Construct Call Center? Tell the team.",
         "feedback.helpText": "Need help?",
         "feedback.helpCenter": "Help Center",
         "feedback.contactLink": "Contact us",
@@ -77,9 +77,9 @@ describe("DashboardFeedbackDialog", () => {
 
     expect(screen.getByLabelText("Feedback message")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Send feedback" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("mailto:support@lobbystack.com");
+    expect(screen.getByRole("link", { name: "Contact us" }).getAttribute("href")).toBe("mailto:support@callcenter.srv1912542.hstgr.cloud");
     const docsLink = screen.getByRole("link", { name: "see docs." });
-    expect(docsLink.getAttribute("href")).toBe("https://docs.lobbystack.com");
+    expect(docsLink.getAttribute("href")).toBe("https://docs.callcenter.srv1912542.hstgr.cloud");
     expect(docsLink.getAttribute("target")).toBe("_blank");
   });
 

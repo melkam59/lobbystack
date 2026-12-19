@@ -4,16 +4,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ unwrap: vi.fn(), reject: vi.fn(), accept: vi.fn(), execute: vi.fn(), snapshot: vi.fn(), forAgent: vi.fn(), buildSession: vi.fn(), startLivePhoneCall: vi.fn(), finishLiveCall: vi.fn(), attach: vi.fn(), isNumberTrialEnded: vi.fn(), markNumberTrialMinutesExhausted: vi.fn(), recordAcceptedLivePhoneModel: vi.fn(), recordEvent: vi.fn(), getCallOrigin: vi.fn(), providerPhoneRows: vi.fn() }));
 
-vi.mock("@lobbystack/agent-core/live/session", () => ({ buildPhoneSessionConfig: mocks.buildSession }));
+vi.mock("@callcenter/agent-core/live/session", () => ({ buildPhoneSessionConfig: mocks.buildSession }));
 // The real refusal error and its check, so the test meets the error startCall throws.
-vi.mock("@lobbystack/domain", async () => ({ isConcurrentCallLimitError: (await vi.importActual<typeof import("../../../../../../../packages/domain/src/server/concurrentCalls")>("../../../../../../../packages/domain/src/server/concurrentCalls")).isConcurrentCallLimitError, finishLiveCall: mocks.finishLiveCall, getBusinessSnapshotForAgent: mocks.forAgent, getCachedBusinessSnapshot: mocks.snapshot, startLivePhoneCall: mocks.startLivePhoneCall, isNumberTrialEnded: mocks.isNumberTrialEnded, markNumberTrialMinutesExhausted: mocks.markNumberTrialMinutesExhausted, recordAcceptedLivePhoneModel: mocks.recordAcceptedLivePhoneModel, recordProductEventBestEffort: mocks.recordEvent }));
+vi.mock("@callcenter/domain", async () => ({ isConcurrentCallLimitError: (await vi.importActual<typeof import("../../../../../../../packages/domain/src/server/concurrentCalls")>("../../../../../../../packages/domain/src/server/concurrentCalls")).isConcurrentCallLimitError, finishLiveCall: mocks.finishLiveCall, getBusinessSnapshotForAgent: mocks.forAgent, getCachedBusinessSnapshot: mocks.snapshot, startLivePhoneCall: mocks.startLivePhoneCall, isNumberTrialEnded: mocks.isNumberTrialEnded, markNumberTrialMinutesExhausted: mocks.markNumberTrialMinutesExhausted, recordAcceptedLivePhoneModel: mocks.recordAcceptedLivePhoneModel, recordProductEventBestEffort: mocks.recordEvent }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: { execute: mocks.execute } }) }));
 // The routed number's Twilio SID, read in the business's transaction for the carrier check.
-vi.mock("@lobbystack/db", async (original) => ({
-  ...await original<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (original) => ({
+  ...await original<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, _scope: unknown, callback: (tx: unknown) => unknown) => callback({ select: () => ({ from: () => ({ where: () => ({ limit: mocks.providerPhoneRows }) }) }) }),
 }));
-vi.mock("@lobbystack/providers/twilio/twilioProvider", () => ({ TwilioProvider: class { getCallOrigin = mocks.getCallOrigin; } }));
+vi.mock("@callcenter/providers/twilio/twilioProvider", () => ({ TwilioProvider: class { getCallOrigin = mocks.getCallOrigin; } }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({}) }));
 vi.mock("@/lib/live-prototype", () => ({
   attachWorkerToLiveSession: mocks.attach,
@@ -52,7 +52,7 @@ describe("POST /api/webhooks/openai/live", () => {
       },
     });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(mocks.reject).not.toHaveBeenCalled();
@@ -66,7 +66,7 @@ describe("POST /api/webhooks/openai/live", () => {
   describe("with two agents on one business", () => {
     const ring = (dialled: string) => {
       mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: `<sip:${dialled}@example.com>` }, { name: "From", value: "<sip:+14165550134@example.com>" }] } });
-      return POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+      return POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
     };
     const stored = { businessId: "biz_1", greeting: "Default" };
 
@@ -141,7 +141,7 @@ describe("POST /api/webhooks/openai/live", () => {
       data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }, { name: "From", value: "<sip:+14165550134@example.com>" }] },
     });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     // It keeps the limit the first delivery reserved, and the worker continues the saved transcript.
@@ -158,7 +158,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.attach.mockResolvedValue(undefined);
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(mocks.accept).toHaveBeenCalledWith("live_1", expect.anything());
@@ -191,7 +191,7 @@ describe("POST /api/webhooks/openai/live", () => {
       },
     });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     // One lookup, with every Diversion entry in order, then To, then P-Called-Party-ID.
@@ -222,14 +222,14 @@ describe("POST /api/webhooks/openai/live", () => {
       },
     });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(new PgDialect().sqlToQuery(mocks.execute.mock.calls[0]![0] as SQL).params).toEqual(["+15815550100"]);
     expect(mocks.startLivePhoneCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ businessId: "biz_1", to: "+15815550100" }));
   });
 
-  it("routes a voice webhook's <Sip> call by X-LobbyStack-Called", async () => {
+  it("routes a voice webhook's <Sip> call by X-CallCenter-Called", async () => {
     mocks.execute.mockResolvedValue({ rows: [{ business_id: "biz_1", position: 1 }] });
     mocks.snapshot.mockResolvedValue({ businessId: "biz_1", greeting: "Hi" });
     mocks.startLivePhoneCall.mockResolvedValue({ callId: "call_1", conversationId: "conv_1", duplicate: false, blocked: false, maxDurationMs: 1_800_000 });
@@ -242,13 +242,13 @@ describe("POST /api/webhooks/openai/live", () => {
         session_id: "live_1",
         sip_headers: [
           { name: "To", value: "<sip:proj_1@sip.api.openai.com;transport=tls>;tag=abc" },
-          { name: "X-LobbyStack-Called", value: "tel:+15815550100" },
+          { name: "X-CallCenter-Called", value: "tel:+15815550100" },
           { name: "From", value: "<sip:+14165550134@sip.twilio.com>" },
         ],
       },
     });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(new PgDialect().sqlToQuery(mocks.execute.mock.calls[0]![0] as SQL).params).toEqual(["+15815550100"]);
@@ -275,7 +275,7 @@ describe("POST /api/webhooks/openai/live", () => {
       },
     });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(new PgDialect().sqlToQuery(mocks.execute.mock.calls[0]![0] as SQL).params).toEqual(["3081653174382102176"]);
@@ -293,7 +293,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.attach.mockResolvedValue(undefined);
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }, { name: "From", value: "\"Anonymous\" <sip:anonymous@anonymous.invalid>" }] } });
 
-    await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(mocks.startLivePhoneCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ from: undefined }));
     const attached = mocks.attach.mock.calls[0]![0] as Record<string, unknown>;
@@ -309,7 +309,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.startLivePhoneCall.mockResolvedValue({ callId: "call_1", conversationId: "conv_1", duplicate: false, blocked: false });
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(mocks.reject).toHaveBeenCalledWith("live_1", { status_code: 503 });
@@ -323,7 +323,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.isNumberTrialEnded.mockResolvedValue(true);
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(mocks.reject).toHaveBeenCalledWith("live_1", { status_code: 486 });
@@ -339,7 +339,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.startLivePhoneCall.mockRejectedValue(Object.assign(new Error("Out of minutes."), { code: "voice_limit_reached" }));
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     // Twilio fails over on 503 but never on 486, which would leave the caller a busy signal.
@@ -356,7 +356,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.startLivePhoneCall.mockRejectedValue(concurrentCallLimitError({ limit: 5, plan: "free_cloud" }));
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     // 503, as when minutes run out, so Twilio fails over and Telnyx forwards.
@@ -378,7 +378,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.startLivePhoneCall.mockRejectedValue(Object.assign(new Error("Out of minutes."), { code: "voice_limit_reached" }));
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(200);
     expect(mocks.markNumberTrialMinutesExhausted).toHaveBeenCalledWith(expect.anything(), { businessId: "biz_1" });
@@ -393,7 +393,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.startLivePhoneCall.mockResolvedValue({ callId: "call_1", conversationId: "conv_1", duplicate: true, blocked: false });
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
 
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(response.status).toBe(503);
     expect(mocks.reject).not.toHaveBeenCalled();
@@ -404,7 +404,7 @@ describe("POST /api/webhooks/openai/live", () => {
     mocks.execute.mockRejectedValue(new Error("connection terminated"));
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", data: { session_id: "live_1", sip_headers: [{ name: "Diversion", value: "<sip:+15815550100@example.com>" }] } });
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
     expect(response.status).toBe(503);
     expect(mocks.reject).not.toHaveBeenCalled();
   });
@@ -412,7 +412,7 @@ describe("POST /api/webhooks/openai/live", () => {
   it("rejects a call with no dialled number", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", data: { session_id: "live_1", sip_headers: [{ name: "To", value: "<sip:proj_1@sip.api.openai.com>" }] } });
-    const response = await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    const response = await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
     expect(response.status).toBe(200);
     expect(mocks.reject).toHaveBeenCalledWith("live_1", { status_code: 404 });
     expect(mocks.execute).not.toHaveBeenCalled();
@@ -422,7 +422,7 @@ describe("POST /api/webhooks/openai/live", () => {
 describe("SIP routing evidence", () => {
   const post = (sipHeaders: Array<{ name: string; value: string }>) => {
     mocks.unwrap.mockResolvedValue({ type: "live.transport.incoming", created_at: Math.floor(Date.now() / 1000), data: { session_id: "live_1", sip_headers: sipHeaders } });
-    return POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    return POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
   };
   const params = (query: unknown) => new PgDialect().sqlToQuery(query as SQL).params;
   /** Answers the connection lookup with `connection` and the business lookup with `businesses`, by position. */
@@ -472,7 +472,7 @@ describe("SIP routing evidence", () => {
       toNumbers: 0,
       pCalledPartyIdNumbers: 0,
       historyInfoNumbers: 0,
-      lobbystackCalledNumbers: 0,
+      callcenterCalledNumbers: 0,
       twilioCallSid: true,
       telnyxConnection: false,
       telnyxConnectionMatches: null,
@@ -495,18 +495,18 @@ describe("SIP routing evidence", () => {
     expect(evidence()).toMatchObject({ carrier: "unknown", routedBy: "diversion", diversionNumbers: 1, toNumbers: 1, routedOutsideTo: true, twilioCallSid: false });
   });
 
-  it("routes by a forged X-LobbyStack-Called when no other header names a number, as before, and records it came without Twilio's headers", async () => {
+  it("routes by a forged X-CallCenter-Called when no other header names a number, as before, and records it came without Twilio's headers", async () => {
     database(["biz_1"]);
     await post([
       { name: "To", value: "<sip:proj_1@sip.api.openai.com>" },
-      { name: "X-LobbyStack-Called", value: "tel:+15815550100" },
+      { name: "X-CallCenter-Called", value: "tel:+15815550100" },
       { name: "From", value: "<sip:+14165550134@example.com>" },
     ]);
 
     expect(params(mocks.execute.mock.calls[0]![0])).toEqual(["+15815550100"]);
     expect(mocks.startLivePhoneCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ businessId: "biz_1", to: "+15815550100" }));
     const recorded = evidence();
-    expect(recorded).toMatchObject({ carrier: "unknown", routedBy: "x-lobbystack-called", lobbystackCalledNumbers: 1, toNumbers: 0, twilioCallSid: false, routedOutsideTo: true });
+    expect(recorded).toMatchObject({ carrier: "unknown", routedBy: "x-callcenter-called", callcenterCalledNumbers: 1, toNumbers: 0, twilioCallSid: false, routedOutsideTo: true });
     expectNoValues(recorded);
   });
 
@@ -567,7 +567,7 @@ describe("live.sip_auth, the carrier check that only logs", () => {
       { name: "From", value: "\"Sam Lee\" <sip:+14165550134@example.com>" },
       ...extra,
     ] } });
-    return POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    return POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
   };
   let info: { mock: { calls: unknown[][] } };
   const sipAuthLine = async () => {
@@ -686,7 +686,7 @@ describe("live.sip_auth, the carrier check that only logs", () => {
       { name: "From", value: "<sip:+14165550134@sip.telnyx.com>" },
       { name: "X-Telnyx-Connection-id", value: "3081653174382102176" },
     ] } });
-    await POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    await POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
 
     expect(mocks.accept).toHaveBeenCalledOnce();
     const line = await sipAuthLine();
@@ -704,7 +704,7 @@ describe("the trunk call's CallSid", () => {
       { name: "From", value: "<sip:+14165550134@example.com>" },
       ...extra,
     ] } });
-    return POST(new Request("https://admin.lobbystack.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
+    return POST(new Request("https://admin.callcenter.test/api/webhooks/openai/live", { method: "POST", body: "{}" }));
   };
 
   beforeEach(() => {

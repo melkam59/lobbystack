@@ -13,14 +13,14 @@ const EN_FAQS: FaqItem[] = [
       "Agencies, consultants, IT providers and phone companies that set up software for small businesses and want to sell a receptionist under their own name. You keep the client relationship, the billing and the front-line support.",
   },
   {
-    question: "Will my clients see the LobbyStack name?",
+    question: "Will my clients see the Digital Construct name?",
     answer:
-      "Sign-in, the dashboard, emails and the website widget's script all carry your brand. A few places still name LobbyStack: the Google Calendar consent screen, and texts, which come from our verified toll-free number. Carriers require the first text and the HELP and STOP replies to name LobbyStack next to the business. Every other text names only the business.",
+      "Sign-in, the dashboard, emails and the website widget's script all carry your brand. A few places still name Digital Construct: the Google Calendar consent screen, and texts, which come from our verified toll-free number. Carriers require the first text and the HELP and STOP replies to name Digital Construct next to the business. Every other text names only the business.",
   },
   {
     question: "How do I charge my clients?",
     answer:
-      "Connect your Stripe account from the console. Clients subscribe to your packages at a checkout in your name, Stripe sends the invoices and retries failed cards, and refunds and disputes stay in your Stripe dashboard. LobbyStack never holds your clients' money. For a client you bill another way, mark the business billed outside LobbyStack.",
+      "Connect your Stripe account from the console. Clients subscribe to your packages at a checkout in your name, Stripe sends the invoices and retries failed cards, and refunds and disputes stay in your Stripe dashboard. Digital Construct never holds your clients' money. For a client you bill another way, mark the business billed outside Digital Construct.",
   },
   {
     question: "What happens when a client runs out of minutes?",
@@ -30,17 +30,17 @@ const EN_FAQS: FaqItem[] = [
   {
     question: "Can a client leave and keep their receptionist?",
     answer:
-      "Only you can release a business. Its owner then pays LobbyStack directly and keeps the setup. A business that already pays LobbyStack directly can't be moved under a partner.",
+      "Only you can release a business. Its owner then pays Digital Construct directly and keeps the setup. A business that already pays Digital Construct directly can't be moved under a partner.",
   },
   {
     question: "What if I stop paying for my tier?",
     answer:
-      "Your businesses keep answering for 30 days, and you can release them to their owners during that time. After that they pause, and LobbyStack deletes them 90 days after the tier ended.",
+      "Your businesses keep answering for 30 days, and you can release them to their owners during that time. After that they pause, and Digital Construct deletes them 90 days after the tier ended.",
   },
   {
     question: "Can I run the partner program on my own server?",
     answer:
-      "Yes. LobbyStack is MIT licensed, and every partner feature works on a self-hosted deployment. Each part turns on when you configure it: Stripe Connect for packages, Polar for tiers, a base domain for partner subdomains, and on-demand TLS for custom domains.",
+      "Yes. Digital Construct is MIT licensed, and every partner feature works on a self-hosted deployment. Each part turns on when you configure it: Stripe Connect for packages, Polar for tiers, a base domain for partner subdomains, and on-demand TLS for custom domains.",
   },
   {
     question: "What does self-hosted support cost an agency?",
@@ -71,14 +71,14 @@ const FR_FAQS: FaqItem[] = [
       "Aux agences, consultants, fournisseurs informatiques et compagnies de téléphone qui installent des logiciels pour les petites entreprises et veulent vendre une réceptionniste sous leur propre nom. Vous gardez la relation client, la facturation et le soutien de premier niveau.",
   },
   {
-    question: "Mes clients verront-ils le nom LobbyStack ?",
+    question: "Mes clients verront-ils le nom Digital Construct ?",
     answer:
-      "La connexion, le tableau de bord, les courriels et le script du widget du site portent votre marque. Quelques endroits nomment encore LobbyStack : l'écran d'autorisation de Google Agenda, et les textos, envoyés depuis notre numéro sans frais vérifié. Les opérateurs exigent que le premier texto et les réponses à HELP et STOP nomment LobbyStack à côté de l'entreprise. Tous les autres textos ne nomment que l'entreprise.",
+      "La connexion, le tableau de bord, les courriels et le script du widget du site portent votre marque. Quelques endroits nomment encore Digital Construct : l'écran d'autorisation de Google Agenda, et les textos, envoyés depuis notre numéro sans frais vérifié. Les opérateurs exigent que le premier texto et les réponses à HELP et STOP nomment Digital Construct à côté de l'entreprise. Tous les autres textos ne nomment que l'entreprise.",
   },
   {
     question: "Comment est-ce que je facture mes clients ?",
     answer:
-      "Connectez votre compte Stripe depuis la console. Vos clients s'abonnent à vos formules sur une page de paiement à votre nom, Stripe envoie les factures et relance les cartes refusées, et les remboursements et litiges restent dans votre tableau de bord Stripe. LobbyStack ne détient jamais l'argent de vos clients. Pour un client que vous facturez autrement, indiquez que l'entreprise est facturée hors de LobbyStack.",
+      "Connectez votre compte Stripe depuis la console. Vos clients s'abonnent à vos formules sur une page de paiement à votre nom, Stripe envoie les factures et relance les cartes refusées, et les remboursements et litiges restent dans votre tableau de bord Stripe. Digital Construct ne détient jamais l'argent de vos clients. Pour un client que vous facturez autrement, indiquez que l'entreprise est facturée hors de Digital Construct.",
   },
   {
     question: "Que se passe-t-il quand un client n'a plus de minutes ?",
@@ -88,17 +88,17 @@ const FR_FAQS: FaqItem[] = [
   {
     question: "Un client peut-il partir et garder sa réceptionniste ?",
     answer:
-      "Vous seul pouvez céder une entreprise. Son propriétaire paie alors LobbyStack directement et garde sa configuration. Une entreprise qui paie déjà LobbyStack directement ne peut pas passer sous un partenaire.",
+      "Vous seul pouvez céder une entreprise. Son propriétaire paie alors Digital Construct directement et garde sa configuration. Une entreprise qui paie déjà Digital Construct directement ne peut pas passer sous un partenaire.",
   },
   {
     question: "Et si j'arrête de payer mon palier ?",
     answer:
-      "Vos entreprises continuent de répondre pendant 30 jours, et vous pouvez les céder à leurs propriétaires pendant ce temps. Ensuite, elles sont mises en pause, et LobbyStack les supprime 90 jours après la fin du palier.",
+      "Vos entreprises continuent de répondre pendant 30 jours, et vous pouvez les céder à leurs propriétaires pendant ce temps. Ensuite, elles sont mises en pause, et Digital Construct les supprime 90 jours après la fin du palier.",
   },
   {
     question: "Puis-je faire tourner le programme partenaire sur mon propre serveur ?",
     answer:
-      "Oui. LobbyStack est sous licence MIT, et chaque fonction partenaire marche sur un déploiement auto-hébergé. Chaque partie s'active quand vous la configurez : Stripe Connect pour les formules, Polar pour les paliers, un domaine de base pour les sous-domaines des partenaires et le TLS à la demande pour les domaines personnalisés.",
+      "Oui. Digital Construct est sous licence MIT, et chaque fonction partenaire marche sur un déploiement auto-hébergé. Chaque partie s'active quand vous la configurez : Stripe Connect pour les formules, Polar pour les paliers, un domaine de base pour les sous-domaines des partenaires et le TLS à la demande pour les domaines personnalisés.",
   },
   {
     question: "Combien coûte le support auto-hébergé pour une agence ?",
@@ -129,14 +129,14 @@ const ES_FAQS: FaqItem[] = [
       "Para agencias, consultores, proveedores de TI y compañías telefónicas que configuran software para pequeños negocios y quieren vender una recepcionista con su propio nombre. Usted conserva la relación con el cliente, la facturación y el soporte de primera línea.",
   },
   {
-    question: "¿Verán mis clientes el nombre de LobbyStack?",
+    question: "¿Verán mis clientes el nombre de Digital Construct?",
     answer:
-      "El inicio de sesión, el panel, los correos y el script del widget del sitio llevan su marca. Algunos lugares siguen nombrando a LobbyStack: la pantalla de permiso de Google Calendar, y los SMS, que salen de nuestro número gratuito verificado. Las operadoras exigen que el primer SMS y las respuestas a HELP y STOP nombren a LobbyStack junto al negocio. Los demás SMS solo nombran al negocio.",
+      "El inicio de sesión, el panel, los correos y el script del widget del sitio llevan su marca. Algunos lugares siguen nombrando a Digital Construct: la pantalla de permiso de Google Calendar, y los SMS, que salen de nuestro número gratuito verificado. Las operadoras exigen que el primer SMS y las respuestas a HELP y STOP nombren a Digital Construct junto al negocio. Los demás SMS solo nombran al negocio.",
   },
   {
     question: "¿Cómo cobro a mis clientes?",
     answer:
-      "Conecte su cuenta de Stripe desde la consola. Sus clientes se suscriben a sus paquetes en un checkout a su nombre, Stripe envía las facturas y reintenta las tarjetas rechazadas, y los reembolsos y disputas se quedan en su panel de Stripe. LobbyStack nunca retiene el dinero de sus clientes. Para un cliente al que cobra de otra forma, marque el negocio como facturado fuera de LobbyStack.",
+      "Conecte su cuenta de Stripe desde la consola. Sus clientes se suscriben a sus paquetes en un checkout a su nombre, Stripe envía las facturas y reintenta las tarjetas rechazadas, y los reembolsos y disputas se quedan en su panel de Stripe. Digital Construct nunca retiene el dinero de sus clientes. Para un cliente al que cobra de otra forma, marque el negocio como facturado fuera de Digital Construct.",
   },
   {
     question: "¿Qué pasa cuando un cliente se queda sin minutos?",
@@ -146,17 +146,17 @@ const ES_FAQS: FaqItem[] = [
   {
     question: "¿Puede un cliente irse y conservar su recepcionista?",
     answer:
-      "Solo usted puede ceder un negocio. Su propietario paga entonces a LobbyStack directamente y conserva la configuración. Un negocio que ya paga a LobbyStack directamente no puede pasar a un socio.",
+      "Solo usted puede ceder un negocio. Su propietario paga entonces a Digital Construct directamente y conserva la configuración. Un negocio que ya paga a Digital Construct directamente no puede pasar a un socio.",
   },
   {
     question: "¿Qué pasa si dejo de pagar mi nivel?",
     answer:
-      "Sus negocios siguen atendiendo durante 30 días, y en ese tiempo puede cederlos a sus propietarios. Después se pausan, y LobbyStack los elimina 90 días después de que terminó el nivel.",
+      "Sus negocios siguen atendiendo durante 30 días, y en ese tiempo puede cederlos a sus propietarios. Después se pausan, y Digital Construct los elimina 90 días después de que terminó el nivel.",
   },
   {
     question: "¿Puedo usar el programa de socios en mi propio servidor?",
     answer:
-      "Sí. LobbyStack tiene licencia MIT, y cada función de socio funciona en una instalación autoalojada. Cada parte se activa cuando la configura: Stripe Connect para los paquetes, Polar para los niveles, un dominio base para los subdominios de socios y TLS bajo demanda para los dominios propios.",
+      "Sí. Digital Construct tiene licencia MIT, y cada función de socio funciona en una instalación autoalojada. Cada parte se activa cuando la configura: Stripe Connect para los paquetes, Polar para los niveles, un dominio base para los subdominios de socios y TLS bajo demanda para los dominios propios.",
   },
   {
     question: "¿Cuánto cuesta el soporte autoalojado para una agencia?",
@@ -187,14 +187,14 @@ const SR_FAQS: FaqItem[] = [
       "Agencijama, konsultantima, IT firmama i telefonskim kompanijama koje podešavaju softver za male firme i žele da prodaju recepcionera pod svojim imenom. Vi zadržavate odnos sa klijentom, naplatu i prvu liniju podrške.",
   },
   {
-    question: "Da li će moji klijenti videti ime LobbyStack?",
+    question: "Da li će moji klijenti videti ime Digital Construct?",
     answer:
-      "Prijava, kontrolna tabla, imejlovi i skripta vidžeta na sajtu nose vaš brend. Na nekoliko mesta i dalje piše LobbyStack: na ekranu za odobrenje Google Calendar-a, i u SMS porukama, koje stižu sa našeg verifikovanog besplatnog broja. Operateri zahtevaju da prva poruka i odgovori na HELP i STOP navedu LobbyStack pored firme. Sve ostale poruke navode samo firmu.",
+      "Prijava, kontrolna tabla, imejlovi i skripta vidžeta na sajtu nose vaš brend. Na nekoliko mesta i dalje piše Digital Construct: na ekranu za odobrenje Google Calendar-a, i u SMS porukama, koje stižu sa našeg verifikovanog besplatnog broja. Operateri zahtevaju da prva poruka i odgovori na HELP i STOP navedu Digital Construct pored firme. Sve ostale poruke navode samo firmu.",
   },
   {
     question: "Kako naplaćujem klijentima?",
     answer:
-      "Povežite svoj Stripe nalog iz konzole. Klijenti se pretplaćuju na vaše ponude na stranici za plaćanje pod vašim imenom, Stripe šalje račune i ponovo pokušava odbijene kartice, a povraćaji i sporovi ostaju u vašem Stripe nalogu. LobbyStack nikada ne drži novac vaših klijenata. Za klijenta kog naplaćujete na drugi način, označite da se firma naplaćuje van LobbyStack-a.",
+      "Povežite svoj Stripe nalog iz konzole. Klijenti se pretplaćuju na vaše ponude na stranici za plaćanje pod vašim imenom, Stripe šalje račune i ponovo pokušava odbijene kartice, a povraćaji i sporovi ostaju u vašem Stripe nalogu. Digital Construct nikada ne drži novac vaših klijenata. Za klijenta kog naplaćujete na drugi način, označite da se firma naplaćuje van CallCenter-a.",
   },
   {
     question: "Šta se dešava kada klijent potroši minute?",
@@ -204,17 +204,17 @@ const SR_FAQS: FaqItem[] = [
   {
     question: "Može li klijent da ode i zadrži recepcionera?",
     answer:
-      "Samo vi možete da predate firmu. Njen vlasnik tada plaća LobbyStack direktno i zadržava podešavanja. Firma koja već plaća LobbyStack direktno ne može da pređe kod partnera.",
+      "Samo vi možete da predate firmu. Njen vlasnik tada plaća Digital Construct direktno i zadržava podešavanja. Firma koja već plaća Digital Construct direktno ne može da pređe kod partnera.",
   },
   {
     question: "Šta ako prestanem da plaćam nivo?",
     answer:
-      "Vaše firme nastavljaju da odgovaraju 30 dana, a u tom periodu možete da ih predate vlasnicima. Posle toga se pauziraju, a LobbyStack ih briše 90 dana nakon što je nivo istekao.",
+      "Vaše firme nastavljaju da odgovaraju 30 dana, a u tom periodu možete da ih predate vlasnicima. Posle toga se pauziraju, a Digital Construct ih briše 90 dana nakon što je nivo istekao.",
   },
   {
     question: "Mogu li da pokrenem partnerski program na svom serveru?",
     answer:
-      "Da. LobbyStack je pod MIT licencom i svaka partnerska funkcija radi i kada ga sami hostujete. Svaki deo se uključuje kada ga podesite: Stripe Connect za ponude, Polar za nivoe, osnovni domen za partnerske poddomene i TLS na zahtev za sopstvene domene.",
+      "Da. Digital Construct je pod MIT licencom i svaka partnerska funkcija radi i kada ga sami hostujete. Svaki deo se uključuje kada ga podesite: Stripe Connect za ponude, Polar za nivoe, osnovni domen za partnerske poddomene i TLS na zahtev za sopstvene domene.",
   },
   {
     question: "Koliko košta podrška za samostalno hostovanje za agenciju?",

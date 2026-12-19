@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ update: vi.fn(), remove: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
-vi.mock("@lobbystack/domain", () => ({ updateKnowledgeSnippet: fixture.update, deleteKnowledgeSnippet: fixture.remove }));
+vi.mock("@callcenter/domain", () => ({ updateKnowledgeSnippet: fixture.update, deleteKnowledgeSnippet: fixture.remove }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { DELETE, PATCH } from "./route";

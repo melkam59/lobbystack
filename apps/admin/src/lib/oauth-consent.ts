@@ -1,5 +1,5 @@
-import { listGrantableBusinesses, listGrantablePartners, partnerOAuthReference, recordOAuthGrantApproved, recordPartnerOAuthGrantApproved } from "@lobbystack/domain";
-import { oauthGrantableScopes, oauthPartnerGrantableScopes, partnerOwnerScopes, type PartnerRole } from "@lobbystack/shared";
+import { listGrantableBusinesses, listGrantablePartners, partnerOAuthReference, recordOAuthGrantApproved, recordPartnerOAuthGrantApproved } from "@callcenter/domain";
+import { oauthGrantableScopes, oauthPartnerGrantableScopes, partnerOwnerScopes, type PartnerRole } from "@callcenter/shared";
 
 import { getAppDatabase } from "./api-helpers";
 import { getAuth } from "./auth";

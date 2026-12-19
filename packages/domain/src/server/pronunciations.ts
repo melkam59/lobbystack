@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, type DatabaseTransaction } from "@lobbystack/db";
-import { normalizePronunciations, storedPronunciations, type Pronunciation, type PronunciationError } from "@lobbystack/shared";
+import { businesses, enqueueOutbox, type DatabaseTransaction } from "@callcenter/db";
+import { normalizePronunciations, storedPronunciations, type Pronunciation, type PronunciationError } from "@callcenter/shared";
 
 const MESSAGES: Record<PronunciationError["problem"], string> = {
   empty: "Each entry needs a word and how to say it.",

@@ -4,7 +4,7 @@ seoTitle: "Standard téléphonique externalisé : 6 tarifs comparés"
 description: "Standard téléphonique externalisé : tarifs de 6 prestataires français relevés en octobre 2026, coût pour 40 et 100 appels par mois et ce que change une IA."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Comparaisons"
 featured: false
 coverImage: "/illustrations/outsourced-phone-answering-france-hero.webp"
@@ -13,9 +13,9 @@ locale: "fr"
 canonicalSlug: "outsourced-phone-answering-france"
 ---
 
-Un **standard téléphonique externalisé** coûte de 50 € à 118,60 € HT par mois pour 40 appels, et de 100 € à 238 € HT pour 100 appels, chez les quatre prestataires dont les prix publiés permettent de calculer la facture (octobre 2026). Un réceptionniste IA comme LobbyStack prend 40 appels pour 30 $, et vous donne un numéro français une fois que l'opérateur a accepté les documents de votre entreprise.
+Un **standard téléphonique externalisé** coûte de 50 € à 118,60 € HT par mois pour 40 appels, et de 100 € à 238 € HT pour 100 appels, chez les quatre prestataires dont les prix publiés permettent de calculer la facture (octobre 2026). Un réceptionniste IA comme Digital Construct prend 40 appels pour 30 $, et vous donne un numéro français une fois que l'opérateur a accepté les documents de votre entreprise.
 
-**Prix relevés le 10 octobre 2026** sur le site de chaque prestataire, hors taxes sauf mention contraire. LobbyStack a rédigé ce guide et vend un réceptionniste IA : il apparaît dans une seule ligne, en dernier, avec ses limites pour une entreprise installée en France.
+**Prix relevés le 10 octobre 2026** sur le site de chaque prestataire, hors taxes sauf mention contraire. Digital Construct a rédigé ce guide et vend un réceptionniste IA : il apparaît dans une seule ligne, en dernier, avec ses limites pour une entreprise installée en France.
 
 ## Qu'est-ce qu'un standard téléphonique externalisé ?
 
@@ -41,13 +41,13 @@ Les prestataires français facturent de trois façons : un prix par appel avec 
 | [Optilib](https://www.optilib.com/offre-standard-telephonique-externalise) | Forfait d'appels | Télésecrétariat dès 59 € HT pour 50 appels ; standard externalisé dès 139 € HT pour 100 appels ; appels en plus facturés, prix non publié | Standard : lundi au samedi de 8 h à 20 h, appels pris en France | Télésecrétariat sans engagement ; non précisé pour le standard |
 | [Bureau24](https://www.bureau24.fr/service-t%C3%A9l%C3%A9phonique/prix) | Forfait | Dès 59,90 €, 99,90 € ou 189,90 € par mois ; HT ou TTC non précisé, appels inclus non publiés | 24 h/24 sur la formule Professionnel | Pas d'engagement long, pas de frais d'installation, essai gratuit |
 | [Kandbaz](https://www.kandbaz.com/services/telephonie/permanence-telephonique/) | Forfait | Dès 61 € HT par mois, appels inclus non publiés | Non précisés | Sans engagement ; offre pensée pour ses clients domiciliés |
-| [LobbyStack](/fr/pricing/) (le nôtre, IA) | Forfait de minutes | 30 $ par mois pour 150 minutes, puis 0,20 $ la minute | 24 h/24, sans personne au bout du fil | Résiliable à tout moment, sans frais de mise en service |
+| [Digital Construct](/fr/pricing/) (le nôtre, IA) | Forfait de minutes | 30 $ par mois pour 150 minutes, puis 0,20 $ la minute | 24 h/24, sans personne au bout du fil | Résiliable à tout moment, sans frais de mise en service |
 
 La grille de Thelem porte la mention « À jour 01.08.2025 » ; nous l'avons consultée le 10 octobre 2026. Le Secrétariat affiche son minimum de 50 € en TTC, alors que son exemple à 50 appels l'affiche en HT.
 
 ### Le coût pour 40 et 100 appels par mois
 
-Le tableau donne la facture mensuelle hors taxes pour 40 et 100 appels. Pour Thelem, il suppose des appels de 3 minutes au plus. Pour LobbyStack, qui facture à la minute, il suppose 3 minutes par appel : c'est notre hypothèse, sans source externe.
+Le tableau donne la facture mensuelle hors taxes pour 40 et 100 appels. Pour Thelem, il suppose des appels de 3 minutes au plus. Pour Digital Construct, qui facture à la minute, il suppose 3 minutes par appel : c'est notre hypothèse, sans source externe.
 
 | Prestataire | 40 appels par mois | 100 appels par mois |
 | --- | --- | --- |
@@ -56,11 +56,11 @@ Le tableau donne la facture mensuelle hors taxes pour 40 et 100 appels. Pour The
 | Op'tel Services | 65 € HT | 140 € HT |
 | Thelem | 118,60 € HT | 238 € HT |
 | Bureau24, Kandbaz | Non calculable : appels inclus non publiés | Non calculable |
-| LobbyStack (le nôtre, IA) | 30 $ (Starter), plus le coût du renvoi d'appel | 60 $ (Starter), plus le coût du renvoi d'appel |
+| Digital Construct (le nôtre, IA) | 30 $ (Starter), plus le coût du renvoi d'appel | 60 $ (Starter), plus le coût du renvoi d'appel |
 
 - Op'tel Services : 15 € + 40 × 1,25 € = 65 €. À 100 appels, 15 € + 125 € = 140 €, l'exemple que donne sa page.
 - Thelem : 39 € + 40 × 1,99 € = 118,60 €. À 100 appels, 39 € + 199 € = 238 €. Un appel de 5 minutes coûte 1,99 € + 2 × 0,89 € = 3,77 €.
-- LobbyStack : 120 minutes tiennent dans les 150 du forfait Starter. À 300 minutes, comptez 30 $ + 150 × 0,20 $ = 60 $, moins que le forfait Pro à 100 $.
+- Digital Construct : 120 minutes tiennent dans les 150 du forfait Starter. À 300 minutes, comptez 30 $ + 150 × 0,20 $ = 60 $, moins que le forfait Pro à 100 $.
 
 ## Abonnement plus appels ou forfait : lequel choisir ?
 
@@ -81,16 +81,16 @@ Le soir, le dimanche et les jours fériés sortent de ces plages horaires. Si vo
 
 ## Une IA peut-elle remplacer un standard externalisé ?
 
-Pour les appels courants, oui : une IA décroche à toute heure, donne vos horaires, prend un message ou un rendez-vous, et coûte moins cher à la minute. Elle ne remplace pas un opérateur face à un appelant en colère ou à une demande délicate. Pour une entreprise en France, LobbyStack ajoute aussi des contraintes de numéro et de facturation, détaillées ci-dessous.
+Pour les appels courants, oui : une IA décroche à toute heure, donne vos horaires, prend un message ou un rendez-vous, et coûte moins cher à la minute. Elle ne remplace pas un opérateur face à un appelant en colère ou à une demande délicate. Pour une entreprise en France, Digital Construct ajoute aussi des contraintes de numéro et de facturation, détaillées ci-dessous.
 
-Le forfait Starter de LobbyStack coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Le forfait Pro coûte 100 $ pour 500 minutes, puis 0,18 $ la minute. Aucun forfait n'a de frais de mise en service. LobbyStack parle plus de 70 langues avec GPT-Live d'OpenAI, dont le français. Il prend rendez-vous dans Google Agenda, Cal.com ou Calendly, transfère les appels urgents vers votre numéro et enregistre un résumé, la transcription et l'enregistrement de chaque appel.
+Le forfait Starter de Digital Construct coûte 30 $ par mois pour 150 minutes, puis 0,20 $ la minute. Le forfait Pro coûte 100 $ pour 500 minutes, puis 0,18 $ la minute. Aucun forfait n'a de frais de mise en service. Digital Construct parle plus de 70 langues avec GPT-Live d'OpenAI, dont le français. Il prend rendez-vous dans Google Agenda, Cal.com ou Calendly, transfère les appels urgents vers votre numéro et enregistre un résumé, la transcription et l'enregistrement de chaque appel.
 
 ### Ce qu'il faut savoir avant de l'utiliser depuis la France
 
-- **Un numéro français demande des documents.** À l'étape du numéro, vous envoyez l'immatriculation de votre entreprise et des documents comme un extrait Kbis, que l'opérateur examine en général en 3 jours ouvrés. Avec le forfait gratuit, le numéro est gratuit pendant 14 jours. Ensuite, il coûte ce que l'opérateur facture chaque mois, en plus de votre forfait. Les numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande se passent de documents. Dans tous les cas, vous gardez votre numéro actuel et le renvoyez vers votre numéro LobbyStack.
-- **Un renvoi vers l'étranger.** Avec un numéro LobbyStack hors de France, votre opérateur facture la partie renvoyée de chaque appel au prix d'un appel vers ce pays, sauf si votre forfait inclut cette destination. Le Forfait Free 5G+, par exemple, inclut les appels vers les mobiles des États-Unis et du Canada, mais sa page ne dit rien des renvois. Demandez le prix exact à votre opérateur avant d'activer le renvoi. Votre client, lui, paie un appel vers votre numéro français, comme avant.
-- **Une facture en dollars.** LobbyStack facture en dollars américains. Le montant en euros dépend du taux de change et des frais de votre banque.
-- **Pas de SMS vers les portables français.** Les SMS de confirmation et de rappel, 24 heures avant le rendez-vous, partent vers les numéros des États-Unis, du Canada et de Porto Rico, et vers les numéros britanniques ou australiens depuis un mobile LobbyStack de ce pays. Vos clients français ne les reçoivent pas. Les alertes par e-mail à votre équipe fonctionnent partout ; les alertes par SMS vont vers un portable des États-Unis, du Canada ou de Porto Rico.
+- **Un numéro français demande des documents.** À l'étape du numéro, vous envoyez l'immatriculation de votre entreprise et des documents comme un extrait Kbis, que l'opérateur examine en général en 3 jours ouvrés. Avec le forfait gratuit, le numéro est gratuit pendant 14 jours. Ensuite, il coûte ce que l'opérateur facture chaque mois, en plus de votre forfait. Les numéros aux États-Unis, au Canada, à Porto Rico, au Royaume-Uni, en Australie et en Nouvelle-Zélande se passent de documents. Dans tous les cas, vous gardez votre numéro actuel et le renvoyez vers votre numéro Digital Construct.
+- **Un renvoi vers l'étranger.** Avec un numéro Digital Construct hors de France, votre opérateur facture la partie renvoyée de chaque appel au prix d'un appel vers ce pays, sauf si votre forfait inclut cette destination. Le Forfait Free 5G+, par exemple, inclut les appels vers les mobiles des États-Unis et du Canada, mais sa page ne dit rien des renvois. Demandez le prix exact à votre opérateur avant d'activer le renvoi. Votre client, lui, paie un appel vers votre numéro français, comme avant.
+- **Une facture en dollars.** Digital Construct facture en dollars américains. Le montant en euros dépend du taux de change et des frais de votre banque.
+- **Pas de SMS vers les portables français.** Les SMS de confirmation et de rappel, 24 heures avant le rendez-vous, partent vers les numéros des États-Unis, du Canada et de Porto Rico, et vers les numéros britanniques ou australiens depuis un mobile Digital Construct de ce pays. Vos clients français ne les reçoivent pas. Les alertes par e-mail à votre équipe fonctionnent partout ; les alertes par SMS vont vers un portable des États-Unis, du Canada ou de Porto Rico.
 - **Pas d'opérateur humain.** Le transfert va vers le numéro de votre équipe, ou vers un employé que l'appelant demande par son nom, sans présenter l'appelant. Si le transfert échoue, le réceptionniste le dit à l'appelant et propose de prendre un message.
 
 Pour comparer des standards IA vendus en France, avec un numéro français et des prix en euros, lisez notre guide du [standard téléphonique IA pour TPE et PME](/fr/blog/ai-phone-system-small-business/).
@@ -112,7 +112,7 @@ En octobre 2026, les prestataires qui publient leurs prix facturent un secrétar
 
 ### Peut-on garder son numéro avec un standard externalisé ?
 
-Oui. Vous activez chez votre opérateur un renvoi d'appel vers le numéro que vous donne le prestataire : tous les appels, ou seulement ceux auxquels vous ne répondez pas. Vos clients composent le même numéro qu'avant. LobbyStack fonctionne de la même façon : vous renvoyez vers un numéro français une fois les documents de votre entreprise acceptés, ou vers un numéro des États-Unis, du Canada, de Porto Rico, du Royaume-Uni, d'Australie ou de Nouvelle-Zélande.
+Oui. Vous activez chez votre opérateur un renvoi d'appel vers le numéro que vous donne le prestataire : tous les appels, ou seulement ceux auxquels vous ne répondez pas. Vos clients composent le même numéro qu'avant. Digital Construct fonctionne de la même façon : vous renvoyez vers un numéro français une fois les documents de votre entreprise acceptés, ou vers un numéro des États-Unis, du Canada, de Porto Rico, du Royaume-Uni, d'Australie ou de Nouvelle-Zélande.
 
 ### Faut-il s'engager sur la durée ?
 
@@ -124,8 +124,8 @@ Les offres d'entrée publiées s'arrêtent le samedi midi, ou à 22 h chez Thel
 
 ### Un standard IA coûte-t-il moins cher qu'un standard externalisé ?
 
-Oui, à la minute. Pour 40 appels de 3 minutes, LobbyStack coûte 30 $, contre 50 € à 118,60 € HT chez les quatre prestataires que nous avons pu chiffrer. Les standards IA français démarrent entre 23,99 € et 89 € par mois. L'IA ne remplace pas une personne pour les appels délicats, et LobbyStack ajoute soit le prix mensuel du numéro français, soit un renvoi international.
+Oui, à la minute. Pour 40 appels de 3 minutes, Digital Construct coûte 30 $, contre 50 € à 118,60 € HT chez les quatre prestataires que nous avons pu chiffrer. Les standards IA français démarrent entre 23,99 € et 89 € par mois. L'IA ne remplace pas une personne pour les appels délicats, et Digital Construct ajoute soit le prix mensuel du numéro français, soit un renvoi international.
 
 ## Testez vos appels avant de choisir
 
-Reprenez le nombre d'appels de votre dernier mois et trouvez votre ligne dans le tableau des 40 et 100 appels. Si un réceptionniste IA vous tente, le forfait gratuit de LobbyStack donne 30 minutes vocales par mois, sans carte. Un numéro français demande d'abord les documents de votre entreprise, puis il est gratuit pendant 14 jours. Pendant que l'opérateur les examine, appelez le réceptionniste depuis votre ordinateur, en français, avec vos questions les plus difficiles. Il répondra à votre ligne quand vous aurez un numéro LobbyStack et activé le renvoi d'appel. [Créez un compte gratuit](https://app.lobbystack.com/fr/signup) ou [consultez les tarifs](/fr/pricing/).
+Reprenez le nombre d'appels de votre dernier mois et trouvez votre ligne dans le tableau des 40 et 100 appels. Si un réceptionniste IA vous tente, le forfait gratuit de Digital Construct donne 30 minutes vocales par mois, sans carte. Un numéro français demande d'abord les documents de votre entreprise, puis il est gratuit pendant 14 jours. Pendant que l'opérateur les examine, appelez le réceptionniste depuis votre ordinateur, en français, avec vos questions les plus difficiles. Il répondra à votre ligne quand vous aurez un numéro Digital Construct et activé le renvoi d'appel. [Créez un compte gratuit](https://app.callcenter.srv1912542.hstgr.cloud/fr/signup) ou [consultez les tarifs](/fr/pricing/).

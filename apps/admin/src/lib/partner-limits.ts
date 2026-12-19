@@ -1,4 +1,4 @@
-import { PublicApiError } from "@lobbystack/domain";
+import { PublicApiError } from "@callcenter/domain";
 
 import { enforceFixedWindow, fixedWindowLimit } from "./fixed-window-limit";
 

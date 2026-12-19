@@ -4,7 +4,7 @@ seoTitle: "Virtuelni asistent za agente za nekretnine: cene 2026"
 description: "Virtuelni asistent ili usluga uživo za agenta za nekretnine: uporedite cene, zakazivanje razgledanja, prebacivanje poziva agentu i večernje pozive. Decembar 2026."
 pubDate: 2026-12-03T09:00:00-05:00
 updatedDate: 2026-12-03T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/real-estate-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "real-estate-answering-service"
 
 Usluga javljanja na pozive za **agenta za nekretnine**, sa recepcionerom uživo ili kao AI **virtuelni asistent**, odgovara kada Vi ne možete: tokom razgledanja, na potpisivanju ugovora ili u 21 čas, kada neko pozove sa Vaše table „Prodaje se“. U decembru 2026, u SAD, usluge uživo kao što su PATLive, Posh i Smith.ai koštaju od 230,80 do 415 dolara za 40 poziva mesečno. Četiri AI recepcionera iz ovog poređenja, Upfirst, Rosie, Smith.ai-jev i naš, koštaju od 30 do 150 dolara za iste pozive.
 
-LobbyStack objavljuje ovo poređenje i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa navedenim ograničenjima. Ne povezuje se sa Follow Up Boss-om, kvCORE-om ni sa MLS-om, i iza njega ne stoji nijedna osoba.
+Digital Construct objavljuje ovo poređenje i prodaje AI recepcionera, pa ćete ga naći u odeljku o AI uslugama, sa navedenim ograničenjima. Ne povezuje se sa Follow Up Boss-om, kvCORE-om ni sa MLS-om, i iza njega ne stoji nijedna osoba.
 
 **Cene proverene 3. decembra 2026.** Tog dana smo pročitali svaku cenu na sajtu samog dobavljača, u američkim dolarima bez poreza. Ove usluge su namenjene agentima za nekretnine u SAD. U Srbiji tražite lokalne cene i uporedite ih sa načinima naplate opisanim ovde. Za cene van oblasti nekretnina, pogledajte [koliko košta usluga javljanja na pozive](/sr/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Prvo odlučite dve stvari: da li Vašim kupcima i prodavcima treba da odgovara o
 - **Upfirst, najbolji jeftini AI sa najavljenim prebacivanjem:** SMS poruke u oba smera, najavljeno prebacivanje i zakazivanje na svakom paketu, od 24,95 dolara mesečno za 30 poziva.
 - **Rosie, najbolji AI za mesece sa mnogo minuta:** 149 dolara mesečno za 1.000 minuta na paketu koji zakazuje i prebacuje.
 - **Smith.ai AI Receptionist, najbolji AI sa ljudskom podrškom:** 25 poziva mesečno besplatno, 150 dolara za 75 poziva i prebacivanje teških poziva na recepcionere Smith.ai-ja.
-- **LobbyStack (naš), najbolji za timove koji žele da svakog pozivaoca uputi njegovom agentu:** 30 dolara mesečno za 150 minuta bez naknade za podešavanje, ako Vam ne treba integracija sa CRM-om.
+- **Digital Construct (naš), najbolji za timove koji žele da svakog pozivaoca uputi njegovom agentu:** 30 dolara mesečno za 150 minuta bez naknade za podešavanje, ako Vam ne treba integracija sa CRM-om.
 
 ## Kako se porede usluge javljanja na pozive za nekretnine?
 
@@ -45,7 +45,7 @@ Tabela obuhvata tri usluge uživo i četiri AI usluge. Naplaćuju po minutu ili 
 | [Upfirst](https://upfirst.ai/pricing) | AI | 24,95 $/mes. za 30 poziva | Po pozivu | Da | Najavljeno prebacivanje | 39,95 $ | 69,95 $ |
 | [Rosie](https://heyrosie.com/pricing) | AI | 49 $/mes. za 250 min | Minuti | Od 149 $ | Od 149 $ | 149 $ | 149 $ |
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI | Besplatno za 25 poziva | Po pozivu | Nije na stranici sa cenama | Osoblju Smith.ai-ja | 150 $ | 212,50 $ |
-| [LobbyStack](/sr/pricing/) (naš) | AI | 30 $/mes. za 150 min | Po sekundi | Da, ili kao zahtev | Da, na broj svakog agenta | 30 $ | 60 $ |
+| [Digital Construct](/sr/pricing/) (naš) | AI | 30 $/mes. za 150 min | Po sekundi | Da, ili kao zahtev | Da, na broj svakog agenta | 30 $ | 60 $ |
 
 Odeljak o troškovima niže prikazuje paket i računicu iza svake ćelije.
 
@@ -87,13 +87,13 @@ Rosie-jeva [stranica sa cenama](https://heyrosie.com/pricing) počinje od 49 dol
 
 Smith.ai-jev [AI Receptionist](https://smith.ai/pricing/ai-receptionist) besplatno odgovara na 25 poziva mesečno. Pro košta 150 dolara za 75 poziva, sa dodatnim pozivima po 2,50 dolara, a veći paketi koštaju 270 dolara za 150 poziva i 500 dolara za 300. Svaki paket uključuje snimke, transkripte i sažetke poziva, proveru potencijalnih klijenata i usmeravanje poziva. Kada se poziv zakomplikuje, AI može da ga prebaci recepcioneru Smith.ai-ja iz Severne Amerike, danju ili noću.
 
-### LobbyStack (naš): najbolji za timove koji žele da svakog pozivaoca uputi njegovom agentu
+### Digital Construct (naš): najbolji za timove koji žele da svakog pozivaoca uputi njegovom agentu
 
-LobbyStack-ov paket Starter košta 30 dolara mesečno za 150 minuta, a zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, a zatim 0,18 dolara. Uz godišnje plaćanje koštaju 24 i 80 dolara mesečno, i nijedan paket nema naknadu za podešavanje. LobbyStack meri korišćenje u sekundama i ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
+CallCenter-ov paket Starter košta 30 dolara mesečno za 150 minuta, a zatim 0,20 dolara po minutu. Pro košta 100 dolara za 500 minuta, a zatim 0,18 dolara. Uz godišnje plaćanje koštaju 24 i 80 dolara mesečno, i nijedan paket nema naknadu za podešavanje. Digital Construct meri korišćenje u sekundama i ne naplaćuje neželjene pozive ni pozive kraće od 10 sekundi.
 
 Odgovara na sve pozive ili samo na one koje Vaš operater preusmeri, na primer kada ne stignete da se javite tokom razgledanja i uveče. Dodajte svakog agenta kao zaposlenog sa njegovim brojem: pozivalac koji traži Mariju po imenu stiže na Marijin telefon, a ostali pozivi idu na Vaš podrazumevani broj za prebacivanje. Otpremite listove oglasa kao PDF ili uvezite stranice sa svog sajta, i on odgovara na pitanja o ceni, sobama i danima otvorenih vrata na osnovu njih. Zakazuje razgledanja u Google Calendar, Cal.com ili Calendly, ili svako čuva kao zahtev koji Vaš tim potvrđuje kada proveri pristup sa agentom prodavca. Kada pozivalac pristane, šalje SMS potvrdu i podsetnik 24 sata ranije na brojeve iz SAD, Kanade i Portorika. Recepcioner govori 70+ jezika na OpenAI GPT-Live.
 
-Ograničenja su u nekretninama važna. LobbyStack nema integraciju sa Follow Up Boss-om, kvCORE-om, BoomTown-om ni MLS-om; pozive, termine i nove kontakte šalje u Vaše alate preko webhookova i REST API-ja. Njegovi odgovori su tačni koliko i listovi oglasa koje unesete, pa uklonite nekretninu čim se proda ili uđe u postupak kupoprodaje. Ne obaveštava agenta pre prebacivanja, ne odgovara na SMS poruke, i nijedan recepcioner uživo ne stoji iza njega. Starter prima 10 poziva istovremeno, što može da bude važno za vikend otvorenih vrata; Pro nema ograničenje. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice.
+Ograničenja su u nekretninama važna. Digital Construct nema integraciju sa Follow Up Boss-om, kvCORE-om, BoomTown-om ni MLS-om; pozive, termine i nove kontakte šalje u Vaše alate preko webhookova i REST API-ja. Njegovi odgovori su tačni koliko i listovi oglasa koje unesete, pa uklonite nekretninu čim se proda ili uđe u postupak kupoprodaje. Ne obaveštava agenta pre prebacivanja, ne odgovara na SMS poruke, i nijedan recepcioner uživo ne stoji iza njega. Starter prima 10 poziva istovremeno, što može da bude važno za vikend otvorenih vrata; Pro nema ograničenje. Paket Free Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice.
 
 ## Koliko košta usluga javljanja na pozive za agenta za nekretnine?
 
@@ -109,13 +109,13 @@ Svaki red prikazuje najjeftiniju opciju za 40 poziva (120 minuta), a zatim za 10
 - **Upfirst:** 24,95 $ + 10 x 1,50 $ = 39,95 $; 59,95 $ + 10 x 1 $ = 69,95 $
 - **Rosie:** 149 $ za oba obima, na paketu Scale, koji zakazuje i prebacuje
 - **Smith.ai AI Receptionist:** 150 $ na paketu Pro; 150 $ + 25 x 2,50 $ = 212,50 $. Njegov besplatni paket pokriva 25 poziva mesečno.
-- **LobbyStack (naš):** 30 $; 30 $ + 150 x 0,20 $ = 60 $
+- **Digital Construct (naš):** 30 $; 30 $ + 150 x 0,20 $ = 60 $
 
 ### Naknade koje menjaju račun
 
 Nov oglas može da udvostruči Vaše pozive za nedelju dana. Paketi po minutu naplaćuju duge razgovore sa prodavcima, a paketi po pozivu naplaćuju isto pitanje „da li je još dostupno?“ od 40 sekundi i razgovor sa prodavcem od 10 minuta. Na Smith.ai paketima uživo, 20 zakazanih razgledanja dodaje 30 dolara, a linija na španskom dodaje 1,00 dolar po pozivu. Rosie-jev paket od 49 dolara ne zakazuje i ne prebacuje, pa poređenje koristi Scale.
 
-LobbyStack nema naknadu za podešavanje ni na jednom paketu. Na paketima Starter i Pro vlasnici mogu da postave mesečno ograničenje troškova prekoračenja, a LobbyStack ga podrazumevano ne postavlja. Kada troškovi dostignu ograničenje, pozivi se preusmeravaju na Vaš podrazumevani broj za prebacivanje.
+Digital Construct nema naknadu za podešavanje ni na jednom paketu. Na paketima Starter i Pro vlasnici mogu da postave mesečno ograničenje troškova prekoračenja, a Digital Construct ga podrazumevano ne postavlja. Kada troškovi dostignu ograničenje, pozivi se preusmeravaju na Vaš podrazumevani broj za prebacivanje.
 
 ## Šta usluga treba da uradi na svakom pozivu?
 
@@ -134,7 +134,7 @@ Napišite uputstva pre probe, vrstu po vrstu poziva, rečima koje biste koristil
 
 Pravilo o kraju dolazi iz [Fair Housing Act](https://www.hud.gov/helping-americans/fair-housing-act-overview), američkog zakona koji zabranjuje drugačije postupanje prema kupcima zbog rase, boje kože, vere, pola, nacionalnog porekla, porodičnog statusa ili invaliditeta. Neka Vaš broker pregleda skriptu. Ovaj tekst nije pravni savet.
 
-U LobbyStack-u svaki red postaje pravilo na običnom jeziku za Vašeg AI agenta, bez dijagrama toka. Naše [skripte za javljanje na telefon](/sr/blog/phone-answering-script/) daju formulacije koje možete da prilagodite za pozdrav i primanje poruka.
+U CallCenter-u svaki red postaje pravilo na običnom jeziku za Vašeg AI agenta, bez dijagrama toka. Naše [skripte za javljanje na telefon](/sr/blog/phone-answering-script/) daju formulacije koje možete da prilagodite za pozdrav i primanje poruka.
 
 ## Kako podesiti uslugu javljanja na pozive za nekretnine?
 
@@ -144,7 +144,7 @@ Izvucite mesec dana evidencije poziva iz telefona ili od operatera i prebrojte p
 
 ### 2. Odlučite ko se javlja prvi
 
-Možete i dalje da se javljate sami i usluzi šaljete samo pozive bez odgovora, ili da joj šaljete sve. LobbyStack-ovo podešavanje „Staff answers first“ prvo zvoni na Vaš telefon pre nego što se recepcioner javi, a Vi pritisnete 1 da preuzmete poziv. Potreban je plaćeni paket.
+Možete i dalje da se javljate sami i usluzi šaljete samo pozive bez odgovora, ili da joj šaljete sve. CallCenter-ovo podešavanje „Staff answers first“ prvo zvoni na Vaš telefon pre nego što se recepcioner javi, a Vi pritisnete 1 da preuzmete poziv. Potreban je plaćeni paket.
 
 ### 3. Zadržite svoj broj
 
@@ -152,7 +152,7 @@ Preusmerite postojeći broj kod svog operatera, da bi kupci i dalje zvali broj s
 
 ### 4. Obavite tri probna poziva
 
-Pozovite svakog finalistu tri puta: kao kupac koji pita za oglas, kao prodavac koji pita koliko mu vredi kuća, i kao klijent u toku kupoprodaje koji u 20 časova traži svog agenta. Jedan poziv obavite na engleskom ako Vaši kupci govore engleski. Proverite sažetak, gde je razgledanje završilo i da li je zazvonio pravi telefon. Probe: PATLive 14 dana, Upfirst 14 dana ili 100 poziva, Rosie 7 dana, Smith.ai AI 25 besplatnih poziva mesečno, i LobbyStack Free, sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
+Pozovite svakog finalistu tri puta: kao kupac koji pita za oglas, kao prodavac koji pita koliko mu vredi kuća, i kao klijent u toku kupoprodaje koji u 20 časova traži svog agenta. Jedan poziv obavite na engleskom ako Vaši kupci govore engleski. Proverite sažetak, gde je razgledanje završilo i da li je zazvonio pravi telefon. Probe: PATLive 14 dana, Upfirst 14 dana ili 100 poziva, Rosie 7 dana, Smith.ai AI 25 besplatnih poziva mesečno, i Digital Construct Free, sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
 
 ## Pitanja o uslugama javljanja na pozive za nekretnine
 
@@ -162,7 +162,7 @@ Za 40 poziva od po tri minuta, usluge uživo sa ove liste koštaju od 230,80 do 
 
 ### Može li usluga javljanja na pozive da zakazuje razgledanja?
 
-Da. PATLive i Posh zakazuju u Vaš kalendar, a Smith.ai naplaćuje 1,50 dolara po terminu. Upfirst zakazuje na svakom paketu, a Rosie od paketa od 149 dolara. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly, ili čuva zahtev koji Vaš tim potvrđuje.
+Da. PATLive i Posh zakazuju u Vaš kalendar, a Smith.ai naplaćuje 1,50 dolara po terminu. Upfirst zakazuje na svakom paketu, a Rosie od paketa od 149 dolara. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly, ili čuva zahtev koji Vaš tim potvrđuje.
 
 ### Može li AI virtuelni asistent da odgovara na pitanja o mojim oglasima?
 
@@ -170,19 +170,19 @@ Da, na osnovu podataka koje mu date. Unesite cenu, status, sobe i termine otvore
 
 ### Da li usluga javljanja na pozive radi sa mojim CRM-om?
 
-Smith.ai besplatno šalje podatke o pozivu u jedan CRM, a u svaki sledeći za 0,50 dolara po pozivu. PATLive navodi izvorne integracije kao što je AppFolio, plus Zapier, a Upfirst šalje podatke pozivaoca u Vaš CRM preko Zapier-a. LobbyStack se povezuje preko webhookova i svog REST API-ja, bez integracije sa Follow Up Boss-om ili kvCORE-om.
+Smith.ai besplatno šalje podatke o pozivu u jedan CRM, a u svaki sledeći za 0,50 dolara po pozivu. PATLive navodi izvorne integracije kao što je AppFolio, plus Zapier, a Upfirst šalje podatke pozivaoca u Vaš CRM preko Zapier-a. Digital Construct se povezuje preko webhookova i svog REST API-ja, bez integracije sa Follow Up Boss-om ili kvCORE-om.
 
 ### Mogu li da koristim uslugu samo tokom razgledanja i uveče?
 
-Da. Podesite operatera da preusmerava neodgovorene pozive tokom dana i sve pozive uveče. PATLive i Upfirst opisuju pokrivanje viška poziva i van radnog vremena, a LobbyStack odgovara na sve što Vaš operater preusmeri, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
+Da. Podesite operatera da preusmerava neodgovorene pozive tokom dana i sve pozive uveče. PATLive i Upfirst opisuju pokrivanje viška poziva i van radnog vremena, a Digital Construct odgovara na sve što Vaš operater preusmeri, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
 
 ### Može li usluga javljanja na pozive za nekretnine da odgovara na španskom?
 
-Da. PATLive-ovi recepcioneri koji govore španski odgovaraju od 8 do 22 časa (istočno vreme) bez doplate, a Smith.ai nudi posebnu liniju na španskom za 1,00 dolar po pozivu. Upfirst navodi 35+ jezika, a LobbyStack 70+. Za radno vreme i naknade na španskom kod drugih usluga, pogledajte naš vodič za [dvojezične usluge javljanja na pozive](/sr/blog/bilingual-answering-service/).
+Da. PATLive-ovi recepcioneri koji govore španski odgovaraju od 8 do 22 časa (istočno vreme) bez doplate, a Smith.ai nudi posebnu liniju na španskom za 1,00 dolar po pozivu. Upfirst navodi 35+ jezika, a Digital Construct 70+. Za radno vreme i naknade na španskom kod drugih usluga, pogledajte naš vodič za [dvojezične usluge javljanja na pozive](/sr/blog/bilingual-answering-service/).
 
 ## Kako smo proverili ove usluge
 
-Svaku cenu i tvrdnju pročitali smo 3. decembra 2026, na sajtu samog dobavljača. Različite jedinice naplate poredimo samo kroz obrazac poziva naveden gore i nismo testirali kvalitet poziva. LobbyStack-ove brojke dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena planiramo u martu 2027.
+Svaku cenu i tvrdnju pročitali smo 3. decembra 2026, na sajtu samog dobavljača. Različite jedinice naplate poredimo samo kroz obrazac poziva naveden gore i nismo testirali kvalitet poziva. CallCenter-ove brojke dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena planiramo u martu 2027.
 
 Izvori:
 
@@ -199,6 +199,6 @@ Izvori:
 - **Podaci o pozivima koje osoblje uživo unosi u Vaš CRM:** Smith.ai.
 - **AI sa najavljenim prebacivanjem i SMS porukama u oba smera za manje od 70 dolara mesečno:** Upfirst.
 - **Prvo AI, a osoblje Smith.ai-ja za teške pozive:** Smith.ai AI Receptionist.
-- **Višak poziva i večernji pozivi upućeni svakom agentu po imenu, i razgledanja zakazana u Google Calendar, Cal.com ili Calendly za 30 do 100 dolara mesečno:** LobbyStack.
+- **Višak poziva i večernji pozivi upućeni svakom agentu po imenu, i razgledanja zakazana u Google Calendar, Cal.com ili Calendly za 30 do 100 dolara mesečno:** Digital Construct.
 
-Želite da čujete kako LobbyStack prima zahtev za razgledanje pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [LobbyStack stranici sa cenama](/sr/pricing/), ili pogledajte kako odgovara na poziv na stranici [AI javljanje na telefon](/sr/solutions/ai-phone-answering/).
+Želite da čujete kako Digital Construct prima zahtev za razgledanje pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte ga sa 30 minuta razgovora mesečno i besplatnim brojem 14 dana, bez kartice. Zatim uporedite pakete na [Digital Construct stranici sa cenama](/sr/pricing/), ili pogledajte kako odgovara na poziv na stranici [AI javljanje na telefon](/sr/solutions/ai-phone-answering/).

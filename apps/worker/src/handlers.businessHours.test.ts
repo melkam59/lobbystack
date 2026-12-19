@@ -2,12 +2,12 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { BusinessHoursExtractor, ExtractedBusinessHours } from "@lobbystack/agent-core";
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { loadBusinessHoursInput, markBusinessHoursChecked, recordAiGenerationEvent, saveGeneratedBusinessHours, type BusinessHoursInput } from "@lobbystack/domain";
+import type { BusinessHoursExtractor, ExtractedBusinessHours } from "@callcenter/agent-core";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { loadBusinessHoursInput, markBusinessHoursChecked, recordAiGenerationEvent, saveGeneratedBusinessHours, type BusinessHoursInput } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     ...actual,
     loadBusinessHoursInput: vi.fn(),

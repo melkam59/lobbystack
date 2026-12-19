@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({ execute: vi.fn(), fallback: vi.fn(), inbound: vi.fn(), shared: vi.fn(), smsStatus: vi.fn(), notificationStatus: vi.fn() }));
 vi.mock("server-only", () => ({}));
-vi.mock("@lobbystack/domain", () => ({ resolveRefusedCallForward: mocks.fallback, receiveInboundSms: mocks.inbound, receiveSharedSenderSms: mocks.shared, isSharedSmsSender: (phone: string) => phone === "+18885550100", updateSmsDeliveryStatus: mocks.smsStatus, updateNotificationDeliveryStatus: mocks.notificationStatus, updateOperatorNotificationDeliveryStatus: vi.fn() }));
+vi.mock("@callcenter/domain", () => ({ resolveRefusedCallForward: mocks.fallback, receiveInboundSms: mocks.inbound, receiveSharedSenderSms: mocks.shared, isSharedSmsSender: (phone: string) => phone === "+18885550100", updateSmsDeliveryStatus: mocks.smsStatus, updateNotificationDeliveryStatus: mocks.notificationStatus, updateOperatorNotificationDeliveryStatus: vi.fn() }));
 vi.mock("./api-helpers", () => ({ getAppDatabase: () => ({ db: { execute: mocks.execute } }) }));
 vi.mock("./domain-context", () => ({ createWorkerDomainContext: () => ({}) }));
 import { applyCarrierSmsStatus, fallbackForCall, receiveCarrierSms } from "./carrier-webhooks";

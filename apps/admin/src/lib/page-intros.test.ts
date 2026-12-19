@@ -1,10 +1,10 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 const listSeenPageIntros = vi.hoisted(() => vi.fn(async (): Promise<string[]> => ["inbox"]));
-vi.mock("@lobbystack/domain", () => ({ listSeenPageIntros }));
+vi.mock("@callcenter/domain", () => ({ listSeenPageIntros }));
 
-import type { DomainContext } from "@lobbystack/domain";
-import { PAGE_INTROS_E2E_COOKIE } from "@lobbystack/shared";
+import type { DomainContext } from "@callcenter/domain";
+import { PAGE_INTROS_E2E_COOKIE } from "@callcenter/shared";
 import { loadSeenPageIntros, showsFirstVisitHelp } from "./page-intros";
 
 const domain = {} as DomainContext;

@@ -4,7 +4,7 @@ seoTitle: "Virtuelni asistent za izvođače radova: cene 2026"
 description: "Usluga odgovaranja na pozive za izvođače radova i građevinske firme: uporedite usluge uživo i AI, cene iz decembra 2026, zakazivanje predračuna i pozive posle oluje."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/best-answering-services-for-contractors-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-answering-services-for-contractors"
 
 **Usluga odgovaranja na pozive za izvođače radova** javlja se na Vaše pozive, zakazuje izlaske za predračun i hitne poslove, kao što je krov koji prokišnjava, prosleđuje pravoj osobi. Na dan 7. decembra 2026, usluga uživo košta od $279 do $530 mesečno za 50 poziva od po četiri minuta, a AI virtuelni asistent od $40 do $125. PATLive i AnswerForce stavljaju agente uživo na Vaše pozive i navode Jobber, Housecall Pro i ServiceTitan. AnswerHero prodaje najjeftinije minute uživo na ovom spisku. Firme koje rade u Jobber-u ili Housecall Pro-u mogu da dodaju AI recepcionera iz svog softvera.
 
-LobbyStack je sastavio ovaj spisak i prodaje AI recepcionera, pa ga nalazite u AI delu, zajedno sa njegovim ograničenjima. Za mnoge izvođače najvažnije je ovo: ne sinhronizuje se sa Jobber, Housecall Pro, ServiceTitan ni JobNimbus.
+Digital Construct je sastavio ovaj spisak i prodaje AI recepcionera, pa ga nalazite u AI delu, zajedno sa njegovim ograničenjima. Za mnoge izvođače najvažnije je ovo: ne sinhronizuje se sa Jobber, Housecall Pro, ServiceTitan ni JobNimbus.
 
 **Cene smo proverili 7. decembra 2026.** Svaku cenu smo pročitali na sajtu dobavljača, u američkim dolarima bez poreza. Spisak obuhvata generalne izvođače, firme za renoviranje, krovopokrivače i električare. Grejanje i klimatizacija i vodoinstalateri imaju svoje spiskove: [usluge odgovaranja na pozive za grejanje i klimatizaciju](/sr/blog/best-hvac-answering-services/) i [usluge odgovaranja na pozive za vodoinstalatere](/sr/blog/best-plumbing-answering-services/).
 
@@ -30,7 +30,7 @@ Krenite od poziva koji Vas najviše košta kada završi u govornoj pošti. Za fi
 - **Jobber Receptionist, najbolji za firme u Jobber-u:** dodatak od $99 sa 100 razgovora mesečno.
 - **Sameday AI, najbolji za krovopokrivače u JobNimbus ili AccuLynx sa većim budžetom:** AI telefonski sistem od $449 mesečno za 500 minuta.
 - **OnCrew, najniži AI račun u našem mesecu oluje:** $49 mesečno za 250 minuta, ili $149 za 1,000.
-- **LobbyStack (naš), najbolji za firme koje zakazuju u Google Calendar, Cal.com ili Calendly i imaju mali budžet:** $30 mesečno za 150 minuta bez naknade za aktivaciju. Svakom pozivaocu odgovara na njegovom jeziku, na više od 70 jezika.
+- **Digital Construct (naš), najbolji za firme koje zakazuju u Google Calendar, Cal.com ili Calendly i imaju mali budžet:** $30 mesečno za 150 minuta bez naknade za aktivaciju. Svakom pozivaocu odgovara na njegovom jeziku, na više od 70 jezika.
 
 ## Kako se ove usluge za izvođače radova porede?
 
@@ -50,7 +50,7 @@ Ove usluge naplaćuju po minutu, po pozivu ili po razgovoru. Zato poslednje dve 
 | [Sameday AI](https://sameday.ai/pricing) | AI za kućne usluge | Od $449/mes. za 500 min | Nije navedena | Nije navedena | Od $449 | Od $789 |
 | [OnCrew](https://oncrew.ai/pricing) | AI za zanatlije | $49/mes. za 250 min | Po minutu | Nije navedena | $49 | $149 |
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | AI, uz prebacivanje na ljude | $50/mes. za 25 poziva | Po pozivu | Nije navedena | $125 | $385 |
-| [LobbyStack](/sr/pricing/) (naš) | AI | $30/mes. za 150 min | Po sekundi | Nema ni na jednom paketu | $40 | $154 |
+| [Digital Construct](/sr/pricing/) (naš) | AI | $30/mes. za 150 min | Po sekundi | Nema ni na jednom paketu | $40 | $154 |
 
 Deo o troškovima, niže u tekstu, pokazuje paket i račun iza svakog polja.
 
@@ -90,7 +90,7 @@ Posh naplaćuje po kalendarskom mesecu, a ne na svakih 28 dana, i kaže da svaki
 
 ## Koje AI usluge postoje za izvođače radova?
 
-Jobber i Housecall Pro prodaju AI recepcionere unutar svog softvera. Sameday AI među svojim vezama navodi ServiceTitan, JobNimbus i AccuLynx. OnCrew je napravljen za zanatlije i naplaćuje po minutu. Smith.ai iza svog AI-a drži recepcionere uživo. LobbyStack zakazuje u Google Calendar, Cal.com ili Calendly i preusmerava hitne pozive na Vaš broj za preusmeravanje. Izaberite AI uslugu koja zakazuje tamo gde Vaši poslovi već žive.
+Jobber i Housecall Pro prodaju AI recepcionere unutar svog softvera. Sameday AI među svojim vezama navodi ServiceTitan, JobNimbus i AccuLynx. OnCrew je napravljen za zanatlije i naplaćuje po minutu. Smith.ai iza svog AI-a drži recepcionere uživo. Digital Construct zakazuje u Google Calendar, Cal.com ili Calendly i preusmerava hitne pozive na Vaš broj za preusmeravanje. Izaberite AI uslugu koja zakazuje tamo gde Vaši poslovi već žive.
 
 ### Jobber Receptionist: najbolji za firme u Jobber-u
 
@@ -118,11 +118,11 @@ OnCrew se javlja za firme za grejanje i klimatizaciju, vodoinstalatere, elektri�
 
 Smith.ai [AI Receptionist](https://smith.ai/pricing/ai-receptionist) Basic paket košta $50 mesečno za 25 poziva, zatim $3.00 po pozivu, uz garanciju povraćaja novca od 30 dana. Pro naplaćuje $2.00 po pozivu za 75 poziva ($150), $1.80 za 150 i $1.67 za 300, a dodatni pozivi koštaju od $2.17 do $2.50. Pozivi mogu da pređu na recepcionera uživo u Severnoj Americi, a stranica sa cenama za to ne navodi naknadu. Paketi idu od meseca do meseca uz najavu otkaza 30 dana unapred, a do 10% poziva u svakom ciklusu možete da uklonite sa računa kao spam.
 
-### LobbyStack (naš): najbolji za firme koje zakazuju u Google Calendar, Cal.com ili Calendly i imaju mali budžet
+### Digital Construct (naš): najbolji za firme koje zakazuju u Google Calendar, Cal.com ili Calendly i imaju mali budžet
 
-LobbyStack Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Uz godišnju naplatu izlaze $24 i $80 mesečno, a nijedan paket nema naknadu za aktivaciju. LobbyStack računa potrošnju u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi. Starter odgovara na 10 poziva istovremeno, a Pro nema ograničenje.
+Digital Construct Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu. Pro košta $100 za 500 minuta, zatim $0.18. Uz godišnju naplatu izlaze $24 i $80 mesečno, a nijedan paket nema naknadu za aktivaciju. Digital Construct računa potrošnju u sekundama i ne naplaćuje spam ni pozive kraće od 10 sekundi. Starter odgovara na 10 poziva istovremeno, a Pro nema ograničenje.
 
-Dobijate broj u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji ili na Novom Zelandu i na njega možete da preusmerite svoj postojeći poslovni broj. Odgovara na sve pozive ili samo na pozive kada je linija zauzeta ili van radnog vremena. Izlaske za predračun zakazuje u Google Calendar, Cal.com ili Calendly i, kada pozivalac pristane, šalje SMS potvrdu i podsetnik 24 sata unapred na brojeve iz SAD, Kanade i Portorika. Rezime, transkript i snimak svakog poziva stižu u kontrolnu tablu, a imejl dobijate kada primi poruku, uz opcione SMS obaveštenja. LobbyStack govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Kod je otvoren pod MIT licencom i možete sami da ga hostujete.
+Dobijate broj u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji ili na Novom Zelandu i na njega možete da preusmerite svoj postojeći poslovni broj. Odgovara na sve pozive ili samo na pozive kada je linija zauzeta ili van radnog vremena. Izlaske za predračun zakazuje u Google Calendar, Cal.com ili Calendly i, kada pozivalac pristane, šalje SMS potvrdu i podsetnik 24 sata unapred na brojeve iz SAD, Kanade i Portorika. Rezime, transkript i snimak svakog poziva stižu u kontrolnu tablu, a imejl dobijate kada primi poruku, uz opcione SMS obaveštenja. Digital Construct govori više od 70 jezika na OpenAI GPT-Live modelu, uključujući španski i srpski. Kod je otvoren pod MIT licencom i možete sami da ga hostujete.
 
 Nema integraciju sa Jobber, Housecall Pro, ServiceTitan, JobNimbus ni sa bilo kojim CRM-om, a od kalendara radi samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Potpisani webhook-ovi za 6 događaja i REST API mogu da šalju podatke o pozivima drugim alatima, ali tu vezu pravite Vi. Preusmerenja su direktna, bez najave pozivaoca, i idu na Vaš broj za preusmeravanje ili na zaposlenog koga pozivalac traži po imenu. Ako preusmeravanje ne uspe, kaže to pozivaocu, nudi da primi poruku, a Vaš tim može da dobije obaveštenje o neuspelom preusmeravanju. Iza njega ne stoje ljudski agenti, a AI ne odgovara na SMS poruke. Besplatan paket Vam daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Tokom probnog perioda preusmeravanja idu samo na mobilni broj koji ste potvrdili. Kako radi sa pozivima posle oluje, pogledajte na stranici [usluga odgovaranja na pozive za krovopokrivače](/sr/solutions/roofing-answering-service/).
 
@@ -143,19 +143,19 @@ Svaki red pokazuje najjeftiniju opciju za 200 minuta, a zatim za 800 minuta:
 - **Jobber Receptionist:** $99; $99 + 100 x $0.79 = $178, plus Jobber paket
 - **OnCrew:** $49 za 250 minuta; $149 za 1,000 minuta na paketu Pro
 - **Sameday AI:** od $449; od $789 za 1,000 minuta, jer Sameday ne objavljuje cenu prekoračenja za paket od 500 minuta
-- **LobbyStack (naš):** $30 + 50 x $0.20 = $40; $100 + 300 x $0.18 = $154
+- **Digital Construct (naš):** $30 + 50 x $0.20 = $40; $100 + 300 x $0.18 = $154
 
-Naplata po pozivu ide u korist dugim pozivima, a naplata po minutu kratkim. OnCrew i LobbyStack naplaćuju po minutu: LobbyStack je jeftiniji u našem običnom mesecu ($40 naspram $49), a OnCrew je zbog 1,000 uključenih minuta na paketu Pro jeftiniji za $5 u našem mesecu oluje ($149 naspram $154).
+Naplata po pozivu ide u korist dugim pozivima, a naplata po minutu kratkim. OnCrew i Digital Construct naplaćuju po minutu: Digital Construct je jeftiniji u našem običnom mesecu ($40 naspram $49), a OnCrew je zbog 1,000 uključenih minuta na paketu Pro jeftiniji za $5 u našem mesecu oluje ($149 naspram $154).
 
 ### Naknade koje menjaju račun
 
 AnswerHero naplaćuje $0.06 po minutu za preusmeravanje uživo i zaokružuje pozive na četvrtinu minuta. Smith.ai paketi uživo naplaćuju $1.50 po pozivu za zakazivanje i $1.00 po pozivu za posebnu liniju na španskom. PATLive naplaćuje $50 jednom za uključivanje poslovnih SMS poruka. Jobber Receptionist traži Jobber paket, a Core počinje od $29 mesečno uz godišnju naplatu.
 
-LobbyStack nema naknadu za aktivaciju ni na jednom paketu. Ako postavite mesečni limit troška za prekoračenje i dostignete ga, novi pozivi dobijaju signal zauzeća, zato limit postavite imajući u vidu mesece sa olujama.
+Digital Construct nema naknadu za aktivaciju ni na jednom paketu. Ako postavite mesečni limit troška za prekoračenje i dostignete ga, novi pozivi dobijaju signal zauzeća, zato limit postavite imajući u vidu mesece sa olujama.
 
 ## Koje usluge zakazuju predračune u Jobber, Housecall Pro, ServiceTitan ili JobNimbus?
 
-PATLive navodi sva četiri na svojim stranicama za građevinu i za grejanje i klimatizaciju. AnswerForce navodi Jobber, Housecall Pro i ServiceTitan. Sameday AI navodi ServiceTitan, Housecall Pro i JobNimbus. Jobber i Housecall Pro imaju sopstvene recepcionere. LobbyStack se ne povezuje ni sa jednim od njih i zakazuje u Google Calendar, Cal.com ili Calendly.
+PATLive navodi sva četiri na svojim stranicama za građevinu i za grejanje i klimatizaciju. AnswerForce navodi Jobber, Housecall Pro i ServiceTitan. Sameday AI navodi ServiceTitan, Housecall Pro i JobNimbus. Jobber i Housecall Pro imaju sopstvene recepcionere. Digital Construct se ne povezuje ni sa jednim od njih i zakazuje u Google Calendar, Cal.com ili Calendly.
 
 | Usluga | Jobber | Housecall Pro | ServiceTitan | JobNimbus | Drugi navedeni alati za izvođače |
 |---|---|---|---|---|---|
@@ -168,11 +168,11 @@ PATLive navodi sva četiri na svojim stranicama za građevinu i za grejanje i kl
 | Housecall Pro CSR AI | Ne | Ugrađen | Ne | Ne | Samo Housecall Pro |
 | Sameday AI | Nije naveden | Naveden | Sertifikovana aplikacija | Naveden | AccuLynx, FieldRoutes, Service Fusion |
 | OnCrew | Naveden | Naveden | Naveden | Nije naveden | Zakazivanje u Google Calendar; navodi FieldEdge i Service Fusion |
-| LobbyStack (naš) | Ne | Ne | Ne | Ne | Google Calendar, Cal.com, Calendly; potpisani webhook-ovi za 6 događaja; REST API |
+| Digital Construct (naš) | Ne | Ne | Ne | Ne | Google Calendar, Cal.com, Calendly; potpisani webhook-ovi za 6 događaja; REST API |
 
 "Naveden" znači da dobavljač pominje alat na svojoj stranici. To ne govori da li agent ručno unosi posao ili termin stiže u Vaš raspored tokom poziva. Tražite od svakog finaliste da zakaže probni predračun u Vašem softveru, pa proverite karticu klijenta, vrstu posla, adresu i beleške.
 
-Uz LobbyStack, neko iz Vaše kancelarije prepisuje svaki termin iz Google Calendar-a, Cal.com-a, Calendly-ja ili iz rezimea poziva u Vaš softver, ili taj korak automatizujete pomoću webhook-ova i API-ja.
+Uz Digital Construct, neko iz Vaše kancelarije prepisuje svaki termin iz Google Calendar-a, Cal.com-a, Calendly-ja ili iz rezimea poziva u Vaš softver, ili taj korak automatizujete pomoću webhook-ova i API-ja.
 
 ## Šta se dešava van radnog vremena i posle oluje?
 
@@ -188,13 +188,13 @@ Sve usluge na ovom spisku odgovaraju noću i vikendom, a nijedna od onih koje ob
 | Housecall Pro CSR AI | Na broj koji izaberete ili Housecall Pro Assist agentu | 24/7 |
 | Sameday AI | Red "Emergency line" zvoni svim članovima tima | Redovi za noć, vikend i van radnog vremena |
 | OnCrew | SMS i imejl dežurnom timu; preusmeravanje koje najavljuje pozivaoca | 24/7 |
-| LobbyStack (naš) | Vaša pravila određuju šta je hitno; direktno preusmeravanje na Vaš broj za preusmeravanje; poruka i obaveštenje ako ne uspe | Odgovara na sve što Vaš operater preusmeri |
+| Digital Construct (naš) | Vaša pravila određuju šta je hitno; direktno preusmeravanje na Vaš broj za preusmeravanje; poruka i obaveštenje ako ne uspe | Odgovara na sve što Vaš operater preusmeri |
 
 ### Šta oluja menja kod svake vrste usluge
 
 Oluja pogađa sve izvođače u kraju odjednom, a drugi klijenti neke usluge uživo iz Vašeg kraja mogu da zovu baš kada Vam je potrebna. Pitajte svaku kako pojačava tim u takvoj situaciji. PATLive stranica za građevinu pominje talase poziva zbog vremenskih prilika i preuzimanje poziva kada je linija zauzeta. Sameday početna stranica prikazuje tim koji traži od agenta da ponovo zakaže svaki posao otkazan tokom oluje.
 
-LobbyStack Starter odgovara na 10 poziva istovremeno, a Pro nema ograničenje. Ako postavite limit za prekoračenje i dostignete ga, novi pozivi dobijaju signal zauzeća. Izračunajte svoj mesec oluje pomoću tabele troškova pre nego što sezona počne.
+Digital Construct Starter odgovara na 10 poziva istovremeno, a Pro nema ograničenje. Ako postavite limit za prekoračenje i dostignete ga, novi pozivi dobijaju signal zauzeća. Izračunajte svoj mesec oluje pomoću tabele troškova pre nego što sezona počne.
 
 ## Da li se usluga odgovaranja na pozive isplati izvođaču?
 
@@ -202,7 +202,7 @@ Isplati se kada poslovi koje sačuvate pokriju račun. Prebrojte zahteve za pred
 
 Uzmimo primer sa izmišljenim brojevima: 6 propuštenih zahteva za predračun, 1 od 3 koji potpisuje i $1,500 marže po poslu daju $3,000. Običan mesec košta od $40 do $530 kod usluga sa potpunim cenama iznad. Isprobajte svoje brojeve u [kalkulatoru prihoda od propuštenih poziva](/sr/missed-call-revenue-calculator/).
 
-Izračunajte i mirnu sezonu. Niska osnovna cena drži miran mesec jeftinim: PATLive paket bez uključenih minuta počinje od $49, AnswerHero Economy od $39, a LobbyStack Starter od $30.
+Izračunajte i mirnu sezonu. Niska osnovna cena drži miran mesec jeftinim: PATLive paket bez uključenih minuta počinje od $49, AnswerHero Economy od $39, a Digital Construct Starter od $30.
 
 ## Kako izabrati uslugu za svoj zanat?
 
@@ -212,7 +212,7 @@ Iz telefonskog računa izvucite broj poziva i prosečno trajanje za najprometnij
 
 ### 2. Obavite tri probna poziva pre potpisivanja
 
-Pozovite svakog finalistu tri puta: zahtev za predračun za renoviranje kupatila, poziv u 21 h zbog krova koji prokišnjava i pozivalac koji govori španski. Proverite ko se javio, šta piše u rezimeu i da li je hitan poziv stigao na Vaš mobilni. Probe: PATLive 14 dana, OnCrew 14 dana, besplatna proba Housecall Pro-a, garancija povraćaja novca od 30 dana na Smith.ai AI Basic paketu i LobbyStack besplatan paket sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
+Pozovite svakog finalistu tri puta: zahtev za predračun za renoviranje kupatila, poziv u 21 h zbog krova koji prokišnjava i pozivalac koji govori španski. Proverite ko se javio, šta piše u rezimeu i da li je hitan poziv stigao na Vaš mobilni. Probe: PATLive 14 dana, OnCrew 14 dana, besplatna proba Housecall Pro-a, garancija povraćaja novca od 30 dana na Smith.ai AI Basic paketu i Digital Construct besplatan paket sa 30 minuta mesečno i brojem telefona besplatno 14 dana.
 
 ### 3. Gledajte kako termin stiže u Vaš softver
 
@@ -220,33 +220,33 @@ Tražite od svakog finaliste da zakaže probni predračun u Jobber, Housecall Pr
 
 ### 4. Zadržite broj uz preusmeravanje poziva
 
-Preusmerite postojeći broj kod svog operatera za zauzetu liniju, vreme posle zatvaranja ili sve pozive, da broj na Vašim kombijima i gradilišnim tablama ostane isti. Jobber Receptionist traži Jobber broj, na koji preusmeravate svoju poslovnu liniju. Uz LobbyStack, pravilo preusmeravanja kod Vašeg operatera određuje na koje pozive odgovara. Pozivi sa Vašeg Google profila prate isto pravilo, a naš vodič o [pozivima sa Google Business Profile naloga](/sr/blog/google-business-profile-calls/) objašnjava kako da ih pratite.
+Preusmerite postojeći broj kod svog operatera za zauzetu liniju, vreme posle zatvaranja ili sve pozive, da broj na Vašim kombijima i gradilišnim tablama ostane isti. Jobber Receptionist traži Jobber broj, na koji preusmeravate svoju poslovnu liniju. Uz Digital Construct, pravilo preusmeravanja kod Vašeg operatera određuje na koje pozive odgovara. Pozivi sa Vašeg Google profila prate isto pravilo, a naš vodič o [pozivima sa Google Business Profile naloga](/sr/blog/google-business-profile-calls/) objašnjava kako da ih pratite.
 
 ## Pitanja o virtuelnom asistentu za izvođače radova
 
 ### Postoji li besplatna usluga odgovaranja na pozive za izvođače?
 
-Nijedna usluga uživo na ovom spisku nije besplatna, ali nekoliko nudi probu. Smith.ai AI počinje od $50 mesečno za 25 poziva, zatim $3.00 po pozivu. LobbyStack besplatan paket daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice, pa dve nedelje može da odgovara na Vašu liniju ako je prosledite.
+Nijedna usluga uživo na ovom spisku nije besplatna, ali nekoliko nudi probu. Smith.ai AI počinje od $50 mesečno za 25 poziva, zatim $3.00 po pozivu. Digital Construct besplatan paket daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice, pa dve nedelje može da odgovara na Vašu liniju ako je prosledite.
 
 ### Može li usluga odgovaranja na pozive da zakazuje predračune?
 
-Može. PATLive, AnswerForce i Smith.ai kažu da njihovi recepcioneri zakazuju predračune, a Smith.ai navodi pitanja koja postavlja. Jobber Receptionist i Housecall Pro CSR AI zakazuju u svom softveru. OnCrew zakazuje poslove u Vaš Google Calendar. LobbyStack zakazuje izlaske za predračun u Google Calendar, Cal.com ili Calendly.
+Može. PATLive, AnswerForce i Smith.ai kažu da njihovi recepcioneri zakazuju predračune, a Smith.ai navodi pitanja koja postavlja. Jobber Receptionist i Housecall Pro CSR AI zakazuju u svom softveru. OnCrew zakazuje poslove u Vaš Google Calendar. Digital Construct zakazuje izlaske za predračun u Google Calendar, Cal.com ili Calendly.
 
 ### Mogu li da koristim uslugu samo van radnog vremena?
 
-Možete. Podesite operatera da preusmerava pozive kada zatvorite, i usluga odgovara samo na te pozive. PATLive naplaćuje cenu iz cenovnika u bilo koje doba, a AnswerHero ne navodi doplatu za vikend ni praznike. LobbyStack odgovara na sve što Vaš operater preusmeri, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
+Možete. Podesite operatera da preusmerava pozive kada zatvorite, i usluga odgovara samo na te pozive. PATLive naplaćuje cenu iz cenovnika u bilo koje doba, a AnswerHero ne navodi doplatu za vikend ni praznike. Digital Construct odgovara na sve što Vaš operater preusmeri, pa Vaše pravilo preusmeravanja određuje njegovo radno vreme.
 
-### Da li LobbyStack radi sa Jobber, ServiceTitan ili JobNimbus?
+### Da li Digital Construct radi sa Jobber, ServiceTitan ili JobNimbus?
 
-Ne radi. LobbyStack nema integraciju sa Jobber, Housecall Pro, ServiceTitan, JobNimbus ni sa bilo kojim CRM-om, a od kalendara radi samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Potpisani webhook-ovi za 6 događaja i REST API mogu da šalju podatke drugim alatima, ali neko mora da napravi tu vezu. Ako posao mora da stigne u Vaš softver tokom poziva, izaberite drugog dobavljača.
+Ne radi. Digital Construct nema integraciju sa Jobber, Housecall Pro, ServiceTitan, JobNimbus ni sa bilo kojim CRM-om, a od kalendara radi samo sa Google Calendar-om, Cal.com-om i Calendly-jem. Potpisani webhook-ovi za 6 događaja i REST API mogu da šalju podatke drugim alatima, ali neko mora da napravi tu vezu. Ako posao mora da stigne u Vaš softver tokom poziva, izaberite drugog dobavljača.
 
 ### Može li usluga za izvođače da odgovara na španskom?
 
-Može. PATLive, AnswerForce i OnCrew navode engleski i španski, AnswerHero navodi dvojezične agente na svakom paketu, a Smith.ai paketi uživo naplaćuju $1.00 po pozivu za posebnu liniju na španskom. LobbyStack govori više od 70 jezika, uključujući španski i srpski.
+Može. PATLive, AnswerForce i OnCrew navode engleski i španski, AnswerHero navodi dvojezične agente na svakom paketu, a Smith.ai paketi uživo naplaćuju $1.00 po pozivu za posebnu liniju na španskom. Digital Construct govori više od 70 jezika, uključujući španski i srpski.
 
 ## Kako smo proverili ove usluge
 
-Ažurirano 7. decembra 2026. Tog dana smo ponovo pročitali svaku cenu, jedinicu naplate i naknadu za aktivaciju na stranici sa cenama ili u centru za pomoć samog dobavljača. Podaci sa stranica za delatnosti potiču od 9. ili 10. oktobra 2026. Različite jedinice naplate poredimo samo uz obrazac poziva iznad. Tog dana nismo mogli da potvrdimo američke cene AnswerForce-a ni valutu Posh-a, pa su oba navedena sa cenom na upit. AnswerPro, koji se takođe pojavljuje za ovu pretragu, ne objavljuje cene. A Message Center, MAP Communications, Specialty Answering Service i Ruby su na našim spiskovima za grejanje i klimatizaciju i za vodoinstalatere. LobbyStack podaci dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena radimo u martu 2027.
+Ažurirano 7. decembra 2026. Tog dana smo ponovo pročitali svaku cenu, jedinicu naplate i naknadu za aktivaciju na stranici sa cenama ili u centru za pomoć samog dobavljača. Podaci sa stranica za delatnosti potiču od 9. ili 10. oktobra 2026. Različite jedinice naplate poredimo samo uz obrazac poziva iznad. Tog dana nismo mogli da potvrdimo američke cene AnswerForce-a ni valutu Posh-a, pa su oba navedena sa cenom na upit. AnswerPro, koji se takođe pojavljuje za ovu pretragu, ne objavljuje cene. A Message Center, MAP Communications, Specialty Answering Service i Ruby su na našim spiskovima za grejanje i klimatizaciju i za vodoinstalatere. Digital Construct podaci dolaze sa njegove [stranice sa cenama](/sr/pricing/). Sledeću proveru cena radimo u martu 2027.
 
 Izvori, stranice sa cenama pročitane 7. decembra 2026, a ostale 9. ili 10. oktobra 2026:
 
@@ -267,6 +267,6 @@ Izvori, stranice sa cenama pročitane 7. decembra 2026, a ostale 9. ili 10. okto
 - **Agenti uživo po najnižoj ceni po minutu:** AnswerHero.
 - **Već radite u Jobber-u ili Housecall Pro-u:** prvo probajte ugrađenog recepcionera.
 - **Krovopokrivač u JobNimbus ili AccuLynx koji želi AI:** Sameday AI.
-- **Termini u Google Calendar, Cal.com ili Calendly za $30 do $100 mesečno, sa pozivaocima koji govore različite jezike:** LobbyStack.
+- **Termini u Google Calendar, Cal.com ili Calendly za $30 do $100 mesečno, sa pozivaocima koji govore različite jezike:** Digital Construct.
 
-Želite da čujete kako LobbyStack prima zahtev za predračun pre nego što platite? [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) i isprobajte ga uz 30 minuta razgovora mesečno i besplatan broj na 14 dana, bez kartice. Plaćeni paketi nemaju naknadu za aktivaciju. Zatim pogledajte kako pokriva noći i vikende na stranici [odgovaranje na pozive van radnog vremena za izvođače](/sr/solutions/after-hours-answering-service-for-contractors/).
+Želite da čujete kako Digital Construct prima zahtev za predračun pre nego što platite? [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) i isprobajte ga uz 30 minuta razgovora mesečno i besplatan broj na 14 dana, bez kartice. Plaćeni paketi nemaju naknadu za aktivaciju. Zatim pogledajte kako pokriva noći i vikende na stranici [odgovaranje na pozive van radnog vremena za izvođače](/sr/solutions/after-hours-answering-service-for-contractors/).

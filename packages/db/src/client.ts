@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Pool, type PoolConfig } from "pg";
 
-import { getMeter, getTracer, recordException } from "@lobbystack/telemetry/node";
+import { getMeter, getTracer, recordException } from "@callcenter/telemetry/node";
 
 import { rlsContextStatement, type RlsContext } from "./rls/context";
 import { schema } from "./schema";
@@ -12,13 +12,13 @@ export type Database = NodePgDatabase<typeof schema>;
 export type DatabaseTransaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 
 export type DatabaseRole =
-  | "lobbystack_migrator"
-  | "lobbystack_auth"
-  | "lobbystack_app"
-  | "lobbystack_worker"
-  | "lobbystack_dispatcher"
-  | "lobbystack_readonly"
-  | "lobbystack_finance_export";
+  | "callcenter_migrator"
+  | "callcenter_auth"
+  | "callcenter_app"
+  | "callcenter_worker"
+  | "callcenter_dispatcher"
+  | "callcenter_readonly"
+  | "callcenter_finance_export";
 
 export type DatabaseClient = {
   pool: Pool;
@@ -26,15 +26,15 @@ export type DatabaseClient = {
   role: DatabaseRole;
 };
 
-const poolWaitHistogram = getMeter("lobbystack-db").createHistogram("db.pool.wait_ms", {
+const poolWaitHistogram = getMeter("callcenter-db").createHistogram("db.pool.wait_ms", {
   unit: "ms",
   description: "Time spent waiting for a PostgreSQL pool connection",
 });
-const queryDurationHistogram = getMeter("lobbystack-db").createHistogram("db.query.duration_ms", {
+const queryDurationHistogram = getMeter("callcenter-db").createHistogram("db.query.duration_ms", {
   unit: "ms",
   description: "PostgreSQL query duration without bind values",
 });
-const transactionDurationHistogram = getMeter("lobbystack-db").createHistogram("db.transaction.duration_ms", {
+const transactionDurationHistogram = getMeter("callcenter-db").createHistogram("db.transaction.duration_ms", {
   unit: "ms",
   description: "PostgreSQL transaction duration",
 });
@@ -55,7 +55,7 @@ export function roleDatabaseUrl(role: DatabaseRole, source: Record<string, strin
   const explicit = source[`${role.toUpperCase()}_DATABASE_URL`];
   if (explicit) return explicit;
   const base = databaseUrl(source);
-  const password = role === "lobbystack_migrator" ? undefined : source[`${role.toUpperCase()}_PASSWORD`];
+  const password = role === "callcenter_migrator" ? undefined : source[`${role.toUpperCase()}_PASSWORD`];
   if (!password) return base;
   const url = new URL(base);
   url.username = role;
@@ -66,8 +66,8 @@ export function roleDatabaseUrl(role: DatabaseRole, source: Record<string, strin
 function poolConfig(role: DatabaseRole, source: Record<string, string | undefined>): PoolConfig {
   return {
     connectionString: roleDatabaseUrl(role, source),
-    application_name: `lobbystack:${role}`,
-    max: Number(source[`${role.toUpperCase()}_POOL_MAX`] ?? (role === "lobbystack_dispatcher" ? 4 : 12)),
+    application_name: `callcenter:${role}`,
+    max: Number(source[`${role.toUpperCase()}_POOL_MAX`] ?? (role === "callcenter_dispatcher" ? 4 : 12)),
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
     keepAlive: true,
@@ -94,11 +94,11 @@ export async function withBusinessTransaction<T>(
   callback: (tx: DatabaseTransaction) => Promise<T>,
 ): Promise<T> {
   const startedAt = Date.now();
-  const span = getTracer("lobbystack-db").startSpan("db.transaction", {
+  const span = getTracer("callcenter-db").startSpan("db.transaction", {
     attributes: {
       "db.system": "postgresql",
       "db.operation.name": "transaction",
-      "lobbystack.actor_type": context.actorType,
+      "callcenter.actor_type": context.actorType,
     },
   });
 
@@ -140,7 +140,7 @@ export async function assertDatabaseRole(
   client: DatabaseClient,
   source: Record<string, string | undefined> = process.env,
 ): Promise<void> {
-  if (source.NODE_ENV !== "production" || client.role === "lobbystack_migrator") return;
+  if (source.NODE_ENV !== "production" || client.role === "callcenter_migrator") return;
   const result = await client.pool.query<{ role: string; privileged: boolean }>(`
     select current_user as role,
       (rolsuper or rolbypassrls or rolcreaterole or rolcreatedb) as privileged
@@ -158,7 +158,7 @@ export async function databaseHealthCheck(client: DatabaseClient): Promise<{
   role: DatabaseRole;
 }> {
   const startedAt = Date.now();
-  const span = getTracer("lobbystack-db").startSpan("db.health_check", {
+  const span = getTracer("callcenter-db").startSpan("db.health_check", {
     attributes: { "db.system": "postgresql", "db.operation.name": "health_check" },
   });
   try {

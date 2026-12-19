@@ -4,7 +4,7 @@ seoTitle: "Usluga odgovaranja na pozive: šta je i kako radi"
 description: "Usluga odgovaranja na pozive javlja se na pozive Vaše firme kada Vi ne možete, uz ljude, AI ili oboje. Kako radi, koje vrste postoje, kome služi i koliko košta."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/what-is-a-phone-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "what-is-a-phone-answering-service"
 
 **Usluga odgovaranja na pozive** je firma ili softver koji se javlja na pozive Vaše firme, u ime firme, kada Vi ne možete da se javite. Recepcioneri uživo, AI ili oboje pozdravljaju pozivaoce, odgovaraju na pitanja, primaju poruke, zakazuju termine i preusmeravaju hitne pozive Vama. Svoj broj prosleđujete usluzi i birate koje pozive dobija: sve, one koje propustite ili one posle radnog vremena. Male firme je koriste kada su na terenu, sa klijentom ili kada ne rade.
 
-*Cene smo proverili 7. decembra 2026. na stranici sa cenama svakog dobavljača, u američkim dolarima bez poreza. To su severnoamerički dobavljači, a LobbyStack brojevi su dostupni u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera, pa se naš paket pojavljuje kao jedan od primera i označen je kao naš.*
+*Cene smo proverili 7. decembra 2026. na stranici sa cenama svakog dobavljača, u američkim dolarima bez poreza. To su severnoamerički dobavljači, a Digital Construct brojevi su dostupni u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji i na Novom Zelandu. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera, pa se naš paket pojavljuje kao jedan od primera i označen je kao naš.*
 
 ## Šta radi usluga odgovaranja na pozive?
 
@@ -81,11 +81,11 @@ Obučeni recepcioneri u spoljnoj firmi javljaju se po scenariju koji odobrite. P
 
 Glasovni AI softver se javlja na poziv, razgovara sa pozivaocem prirodnim jezikom i može da zakaže termin u povezanom kalendaru. Primenjuje Vaša pravila isto na svakom pozivu i košta mali deo cene po minutu usluge uživo (pogledajte tabelu cena niže). Ne čita emocije kao obučena osoba. Dobavljači naplaćuju po minutu, po pozivu ili po jedinstvenom pozivaocu.
 
-[AI odgovaranje na pozive](/sr/solutions/ai-phone-answering/) u LobbyStack-u je naše. Zakazuje termine u Google Calendar, Cal.com ili Calendly, šalje SMS potvrdu i podsetnik 24 sata pre termina pozivaocima sa brojevima iz SAD, Kanade i Portorika koji pristanu, i čuva snimak, transkript i rezime svakog poziva. LobbyStack govori više od 70 jezika uz OpenAI GPT-Live, uključujući srpski. Ograničenja: Google Calendar, Cal.com i Calendly su jedini kalendari, preusmeravanja idu na Vaš broj za preusmeravanje ili na imenovanog zaposlenog, bez predstavljanja pozivaoca, a AI ne odgovara na SMS poruke.
+[AI odgovaranje na pozive](/sr/solutions/ai-phone-answering/) u CallCenter-u je naše. Zakazuje termine u Google Calendar, Cal.com ili Calendly, šalje SMS potvrdu i podsetnik 24 sata pre termina pozivaocima sa brojevima iz SAD, Kanade i Portorika koji pristanu, i čuva snimak, transkript i rezime svakog poziva. Digital Construct govori više od 70 jezika uz OpenAI GPT-Live, uključujući srpski. Ograničenja: Google Calendar, Cal.com i Calendly su jedini kalendari, preusmeravanja idu na Vaš broj za preusmeravanje ili na imenovanog zaposlenog, bez predstavljanja pozivaoca, a AI ne odgovara na SMS poruke.
 
 ### Hibridna usluga
 
-Prvo se javlja AI, a ljudi preuzimaju pozive koje AI ne treba da vodi. Ponekad ti ljudi rade za dobavljača. [AI paketi Moneypenny-ja](https://www.moneypenny.com/us/pricing/) prebacuju pozive na njegove recepcionere uživo, a [Abby Connect](https://www.abby.com/pricing/) spaja odgovaranje uživo i AI u jednom paketu, gde AI minut troši pola Abby Minute. U drugim rešenjima ti ljudi su Vaš tim, do kog poziv stiže preusmeravanjem. Tako radi LobbyStack.
+Prvo se javlja AI, a ljudi preuzimaju pozive koje AI ne treba da vodi. Ponekad ti ljudi rade za dobavljača. [AI paketi Moneypenny-ja](https://www.moneypenny.com/us/pricing/) prebacuju pozive na njegove recepcionere uživo, a [Abby Connect](https://www.abby.com/pricing/) spaja odgovaranje uživo i AI u jednom paketu, gde AI minut troši pola Abby Minute. U drugim rešenjima ti ljudi su Vaš tim, do kog poziv stiže preusmeravanjem. Tako radi Digital Construct.
 
 ### Odgovaranje van radnog vremena
 
@@ -99,7 +99,7 @@ Usluga preuzima pozive na koje se Vaš tim ne javi, posle određenog broja zvonj
 
 ## Koliko košta usluga odgovaranja na pozive?
 
-Usluga odgovaranja na pozive uživo košta oko $1 do $5 po minutu, ili $2 do $10 po pozivu na paketima sa naplatom po pozivu, prema cenama od 7. decembra 2026. AI je jeftiniji po pozivu: LobbyStack Starter (naš) izlazi na $0.20 po minutu, pa poziv od 3 minuta košta $0.60. Tabela računa mesec od 40 poziva od po 3 minuta, primer koji smo sami izabrali, na najjeftinijem paketu koji ga pokriva, bez naknada za aktivaciju i praznike.
+Usluga odgovaranja na pozive uživo košta oko $1 do $5 po minutu, ili $2 do $10 po pozivu na paketima sa naplatom po pozivu, prema cenama od 7. decembra 2026. AI je jeftiniji po pozivu: Digital Construct Starter (naš) izlazi na $0.20 po minutu, pa poziv od 3 minuta košta $0.60. Tabela računa mesec od 40 poziva od po 3 minuta, primer koji smo sami izabrali, na najjeftinijem paketu koji ga pokriva, bez naknada za aktivaciju i praznike.
 
 | Vrsta i naplata | Primer paketa | 40 poziva od po 3 minuta |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Usluga odgovaranja na pozive uživo košta oko $1 do $5 po minutu, ili $2 do $10
 | Uživo, po minutu | [Ruby](https://www.ruby.com/plans-and-pricing/): $405 za 100 minuta, zatim $4.60 po minutu ([centar za pomoć](https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan)) | $497 |
 | Uživo, po pozivu | [Smith.ai Virtual Front Desk](https://smith.ai/pricing/receptionists): $300 za 30 poziva, zatim $11.50 po pozivu | $415 |
 | Hibrid, po pozivu | [Moneypenny AI](https://www.moneypenny.com/us/pricing/): $99 za 50 poziva, uz prebacivanje na recepcionere uživo | $99 |
-| AI, po minutu | [LobbyStack](/sr/pricing/) Starter (naš): $30 za 150 minuta, zatim $0.20 po minutu | $30 |
+| AI, po minutu | [Digital Construct](/sr/pricing/) Starter (naš): $30 za 150 minuta, zatim $0.20 po minutu | $30 |
 
 Zaokruživanje, naknade za aktivaciju i praznici takođe menjaju račun. Cene i naknade svakog dobavljača pročitajte u tekstu **[koliko košta usluga odgovaranja na pozive](/sr/blog/how-much-does-an-answering-service-cost/)**.
 
@@ -133,7 +133,7 @@ Pitajte gde stižu poruke i za koliko vremena, šta pozivalac čuje kada se niko
 
 ### 5. Testirajte svojim pozivima
 
-Iskoristite probni period ili besplatan paket za pozive koji Vas najviše brinu: hitan slučaj, zakazivanje i pozivaoca koji govori drugi jezik. [PATLive](https://www.patlive.com/pricing/) i [Upfirst](https://upfirst.ai/pricing) nude besplatan probni period od 14 dana. Paket Free u LobbyStack-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Za konkretne usluge pogledajte [najbolju uslugu odgovaranja na pozive za male firme](/sr/blog/best-answering-service-for-small-business/).
+Iskoristite probni period ili besplatan paket za pozive koji Vas najviše brinu: hitan slučaj, zakazivanje i pozivaoca koji govori drugi jezik. [PATLive](https://www.patlive.com/pricing/) i [Upfirst](https://upfirst.ai/pricing) nude besplatan probni period od 14 dana. Paket Free u CallCenter-u daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Za konkretne usluge pogledajte [najbolju uslugu odgovaranja na pozive za male firme](/sr/blog/best-answering-service-for-small-business/).
 
 ## Pitanja o usluzi odgovaranja na pozive
 
@@ -143,11 +143,11 @@ Da. PATLive, Ruby, Smith.ai i druge firme koje se javljaju uživo imale su aktue
 
 ### Postoji li besplatna usluga odgovaranja na pozive?
 
-Retko. Paket Free u LobbyStack-u daje Vam 30 minuta razgovora mesečno i broj telefona koji 14 dana besplatno odgovara na prave pozive, bez kartice. Plaćeni AI paketi počinju nisko: [Smith.ai AI recepcioner](https://smith.ai/pricing/ai-receptionist) košta $50 mesečno za 25 poziva. Pogledajte [besplatne opcije AI recepcionera](/sr/blog/free-ai-receptionist/).
+Retko. Paket Free u CallCenter-u daje Vam 30 minuta razgovora mesečno i broj telefona koji 14 dana besplatno odgovara na prave pozive, bez kartice. Plaćeni AI paketi počinju nisko: [Smith.ai AI recepcioner](https://smith.ai/pricing/ai-receptionist) košta $50 mesečno za 25 poziva. Pogledajte [besplatne opcije AI recepcionera](/sr/blog/free-ai-receptionist/).
 
 ### Mogu li da zadržim poslovni broj?
 
-Da. Prosledite postojeći broj usluzi i izaberite pravilo prosleđivanja kod operatera: svi pozivi, prelivanje poziva ili pozivi van radnog vremena. Neke usluge preuzimaju broj i prenosom, a [PATLive](https://www.patlive.com/pricing/) prenosi brojeve besplatno, u oba smera. Uz LobbyStack prosleđujete broj na LobbyStack broj u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji ili na Novom Zelandu.
+Da. Prosledite postojeći broj usluzi i izaberite pravilo prosleđivanja kod operatera: svi pozivi, prelivanje poziva ili pozivi van radnog vremena. Neke usluge preuzimaju broj i prenosom, a [PATLive](https://www.patlive.com/pricing/) prenosi brojeve besplatno, u oba smera. Uz Digital Construct prosleđujete broj na Digital Construct broj u SAD, Kanadi, Portoriku, Ujedinjenom Kraljevstvu, Australiji ili na Novom Zelandu.
 
 ### Koja je razlika između usluge odgovaranja na pozive i call centra?
 
@@ -161,4 +161,4 @@ Skoro. Dobavljači zovu virtuelnim recepcionerom uslugu uživo koja radi više o
 
 Izaberite poziv za koji biste najmanje voleli da pođe naopako, na primer hitan slučaj ili novog klijenta koji ne zna tačno šta mu treba. Obavite ga sa svakom uslugom sa svog spiska pre nego što prosledite broj, pa pročitajte šta Vam svaka pošalje posle poziva.
 
-Ako Vam odgovara AI ili hibridno rešenje, isti test možete da uradite sa LobbyStack-om već danas. Paket Free daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kada pozivi zvuče kako treba, paket Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, i uz njega zadržavate broj, sa zakazivanjem u Google Calendar, Cal.com ili Calendly i preusmeravanjem na Vaš tim. Nijedan paket nema naknadu za aktivaciju. [Isprobajte LobbyStack besplatno](https://app.lobbystack.com/sr/signup) ili uporedite pakete na [stranici sa cenama](/sr/pricing/).
+Ako Vam odgovara AI ili hibridno rešenje, isti test možete da uradite sa CallCenter-om već danas. Paket Free daje Vam 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Kada pozivi zvuče kako treba, paket Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, i uz njega zadržavate broj, sa zakazivanjem u Google Calendar, Cal.com ili Calendly i preusmeravanjem na Vaš tim. Nijedan paket nema naknadu za aktivaciju. [Isprobajte Digital Construct besplatno](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) ili uporedite pakete na [stranici sa cenama](/sr/pricing/).

@@ -2,7 +2,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import OpenAI from "openai";
 
-import type { RuntimeLocale } from "@lobbystack/shared";
+import type { RuntimeLocale } from "@callcenter/shared";
 
 import { jsonError } from "./api-helpers";
 

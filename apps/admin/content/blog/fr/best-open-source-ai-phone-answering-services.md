@@ -4,7 +4,7 @@ seoTitle: "Réceptionniste téléphonique IA open source : les options"
 description: "Réceptionniste téléphonique IA open source : les options pour en créer un simple, des agents Asterisk à une plateforme complète, licences vérifiées en décembre 2026."
 pubDate: 2026-07-08T10:00:00-04:00
 updatedDate: 2026-12-09T09:00:00-05:00
-author: "Équipe LobbyStack"
+author: "Équipe Digital Construct"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/best-open-source-ai-phone-answering-services-hero.webp"
@@ -12,7 +12,7 @@ locale: "fr"
 canonicalSlug: "best-open-source-ai-phone-answering-services"
 ---
 
-Oui, vous pouvez créer un réceptionniste téléphonique IA simple avec du code open source. AIReceptionist (AGPL-3.0) relie une ligne téléphonique à la voix Realtime d'OpenAI via LiveKit, AVA (MIT) ajoute un agent vocal à Asterisk, et LobbyStack (MIT) ajoute réservations, transcriptions et tableaux de bord autour de l'appel. La plupart des entreprises qui cherchent un **service open source de réponse téléphonique IA** veulent moins d'appels manqués, des réservations mieux gérées et une pile qu'elles peuvent inspecter, héberger et modifier sans attendre la feuille de route d'un fournisseur.
+Oui, vous pouvez créer un réceptionniste téléphonique IA simple avec du code open source. AIReceptionist (AGPL-3.0) relie une ligne téléphonique à la voix Realtime d'OpenAI via LiveKit, AVA (MIT) ajoute un agent vocal à Asterisk, et Digital Construct (MIT) ajoute réservations, transcriptions et tableaux de bord autour de l'appel. La plupart des entreprises qui cherchent un **service open source de réponse téléphonique IA** veulent moins d'appels manqués, des réservations mieux gérées et une pile qu'elles peuvent inspecter, héberger et modifier sans attendre la feuille de route d'un fournisseur.
 
 Le côté open source de ce marché se divise en deux camps. Certains projets vous donnent un agent vocal à brancher sur Asterisk ou LiveKit. D'autres se rapprochent d'un réceptionniste virtuel open source : transcriptions, tableaux de bord, réservations, notifications et règles métier. Choisir le mauvais camp est l'erreur la plus fréquente. Vous téléchargez un dépôt vocal, obtenez une démo correcte, puis vous réalisez qu'il vous manque encore les calendriers, les journaux d'appels, la relecture par l'équipe et la logique d'escalade avant de confier une vraie ligne.
 
@@ -36,19 +36,19 @@ Faites un vrai test d'appel pour chaque finaliste : demande de réservation, que
 
 ## Les meilleures options open source, par cas d'usage
 
-### LobbyStack: meilleure plateforme complète de réceptionniste (cloud ou auto-hébergée)
+### Digital Construct: meilleure plateforme complète de réceptionniste (cloud ou auto-hébergée)
 
-**GitHub :** [lobbystack/lobbystack](https://github.com/lobbystack/lobbystack)
+**GitHub :** [callcenter/callcenter](https://github.com/melkam59/callcenter)
 
 **Licence :** MIT
 
 **Idéal pour :** Les entreprises de services et les agences qui veulent appels, réservations, transcriptions, tableaux de bord, facturation et auto-hébergement sans assembler dix dépôts
 
-[LobbyStack](https://lobbystack.com/) est l'option de cette liste la plus proche d'un produit complet de **réceptionniste IA**. Il couvre les appels entrants, les réservations et modifications, les transcriptions et résumés, le contexte métier et les FAQ, les SMS de réservation, les alertes e-mail et SMS, le transfert humain, les tableaux de bord, le suivi d'usage et les déploiements type client. Vous pouvez utiliser le cloud hébergé, l'employer comme [réceptionniste IA open source](/solutions/open-source-ai-receptionist/) ou [l'auto-héberger avec Docker](/solutions/self-hosted-ai-receptionist/).
+[Digital Construct](https://callcenter.srv1912542.hstgr.cloud/) est l'option de cette liste la plus proche d'un produit complet de **réceptionniste IA**. Il couvre les appels entrants, les réservations et modifications, les transcriptions et résumés, le contexte métier et les FAQ, les SMS de réservation, les alertes e-mail et SMS, le transfert humain, les tableaux de bord, le suivi d'usage et les déploiements type client. Vous pouvez utiliser le cloud hébergé, l'employer comme [réceptionniste IA open source](/solutions/open-source-ai-receptionist/) ou [l'auto-héberger avec Docker](/solutions/self-hosted-ai-receptionist/).
 
 Le compromis, c'est l'ampleur. Vous obtenez une vraie couche opérationnelle autour de l'appel, mais vous apportez encore les comptes fournisseurs (Twilio, OpenAI, calendrier, e-mail et services associés) et vous gérez le déploiement si vous auto-hébergez. C'est le coût honnête pour éviter le verrouillage SaaS tout en gardant la profondeur produit.
 
-Choisissez LobbyStack quand votre problème est « répondre aux appels et finir le travail », pas « prouver la voix IA en laboratoire ».
+Choisissez Digital Construct quand votre problème est « répondre aux appels et finir le travail », pas « prouver la voix IA en laboratoire ».
 
 ### AVA (Asterisk AI voice agent): idéal pour les environnements Asterisk / FreePBX existants
 
@@ -110,7 +110,7 @@ Choisissez Hearthline quand vos appels sont spécifiques à un métier et que vo
 
 | Projet | Point d'entrée téléphonique | Style vocal | Profondeur produit | Signal de maturité |
 | --- | --- | --- | --- | --- |
-| LobbyStack | Twilio / passerelle vocale | Pile vocale temps réel | Plateforme complète de réceptionniste | Monorepo orienté production |
+| Digital Construct | Twilio / passerelle vocale | Pile vocale temps réel | Plateforme complète de réceptionniste | Monorepo orienté production |
 | AVA | Asterisk / FreePBX | STT/LLM/TTS modulaire ou realtime | Agent vocal + interface admin | Grande communauté, releases fréquentes |
 | Helix | Asterisk ARI | STT/LLM/TTS local | Fonctions réceptionniste + tableau de bord | Licence payante depuis novembre 2026 |
 | AIReceptionist | LiveKit + trunk SIP | OpenAI Realtime speech-to-speech | Configuration d'agent vocal | Petit dépôt ciblé |
@@ -130,7 +130,7 @@ Si vous hésitez entre construire, acheter et auto-héberger, croisez cette list
 ## Prochaines étapes concrètes
 
 1. **Notez vos cinq types d'appels principaux** (réservation, devis, urgence, client existant, spam) et le résultat attendu pour chacun.
-2. **Partez de la téléphonie.** Environnement Asterisk → AVA, ou Helix avec une licence payante. Twilio/LiveKit → AIReceptionist ou LobbyStack. Services à domicile → shortlist Hearthline.
+2. **Partez de la téléphonie.** Environnement Asterisk → AVA, ou Helix avec une licence payante. Twilio/LiveKit → AIReceptionist ou Digital Construct. Services à domicile → shortlist Hearthline.
 3. **Passez le test des cinq appels** sur chaque finaliste avant de transférer un numéro de production.
 4. **Désignez qui gère l'exploitation.** L'auto-hébergement exige quelqu'un qui met à jour, surveille et rejoue les mauvais appels chaque semaine.
 
@@ -138,12 +138,12 @@ Si vous hésitez entre construire, acheter et auto-héberger, croisez cette list
 
 Le meilleur **service open source de réponse téléphonique IA** pour vous est celui qui correspond à votre téléphonie et termine l'appel comme le ferait votre équipe.
 
-- Besoin d'un produit réceptionniste complet, auto-hébergé ou dans le cloud → **LobbyStack**
+- Besoin d'un produit réceptionniste complet, auto-hébergé ou dans le cloud → **Digital Construct**
 - Besoin d'une flexibilité Asterisk maximale → **AVA**
 - Besoin de voix locale sur Asterisk sans dépendances IA cloud → **AVA** avec sa chaîne locale, ou **Helix** avec une licence payante
 - Besoin d'un agent vocal Realtime léger sur LiveKit → **AIReceptionist**
 - Besoin d'un accueil pour services à domicile → **Hearthline**
 
-Si vous voulez inspecter une pile complète avant de transférer votre ligne principale, commencez par le [dépôt GitHub LobbyStack](https://github.com/lobbystack/lobbystack) ou la [vue d'ensemble de la pile open source](/fr/blog/open-source-ai-receptionist-stack/).
+Si vous voulez inspecter une pile complète avant de transférer votre ligne principale, commencez par le [dépôt GitHub Digital Construct](https://github.com/melkam59/callcenter) ou la [vue d'ensemble de la pile open source](/fr/blog/open-source-ai-receptionist-stack/).
 
 Si vous envisagez aussi une plateforme hébergée pour développeurs, lisez notre [comparatif d'alternative à Vapi](/fr/blog/vapi-alternative/).

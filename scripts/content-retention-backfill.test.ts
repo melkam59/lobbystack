@@ -3,11 +3,11 @@ import { PgDialect } from "drizzle-orm/pg-core";
 import type { SQL } from "drizzle-orm";
 
 const mocks = vi.hoisted(() => ({ transaction: vi.fn() }));
-vi.mock("@lobbystack/db", async () => ({
+vi.mock("@callcenter/db", async () => ({
   ...(await import("../packages/db/src/schema/index")), ...(await import("../packages/db/src/in-order")), withBusinessTransaction: mocks.transaction,
   createDatabaseClient: vi.fn(),
 }));
-import { billingAccounts, messages, storageObjects, transcripts } from "@lobbystack/db";
+import { billingAccounts, messages, storageObjects, transcripts } from "@callcenter/db";
 import { backfillContentRetention, parseContentRetentionArgs } from "./content-retention-backfill";
 
 const businessId = "00000000-0000-4000-8000-000000000001";

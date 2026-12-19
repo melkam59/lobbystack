@@ -2,8 +2,8 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, businesses, businessInvitations, businessMemberships, createDatabaseClient, outboxMessages, partnerAuditLogs, partnerMembers, partnerPlatformKeys, partners, platformKeyBusinesses, users, webhookEndpoints, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { businessApiKeyScopes } from "@lobbystack/shared";
+import { auditLogs, businesses, businessInvitations, businessMemberships, createDatabaseClient, outboxMessages, partnerAuditLogs, partnerMembers, partnerPlatformKeys, partners, platformKeyBusinesses, users, webhookEndpoints, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { businessApiKeyScopes } from "@callcenter/shared";
 
 import { AuthorizationError } from "../authz";
 import { forgetCachedBrands } from "./brands";
@@ -15,14 +15,14 @@ import { createWebhookEndpoint, disableRemovedPlatformKeyWebhooks } from "./publ
 import { acceptInvitation } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner platform key integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -43,7 +43,7 @@ afterEach(() => {
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   const rollback = new Error("rollback test fixture");
   await expect(client!.db.transaction(async (tx) => {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     await run(tx);
     throw rollback;
   })).rejects.toBe(rollback);
@@ -74,7 +74,7 @@ async function restoring<T>(run: () => Promise<T>, restore: () => Promise<void>)
 /** Reads or writes as the migrator, then goes back to the app role. */
 async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
   await tx.execute(sql`reset role`);
-  return await restoring(run, async () => { await tx.execute(sql`set local role lobbystack_app`); });
+  return await restoring(run, async () => { await tx.execute(sql`set local role callcenter_app`); });
 }
 
 /**
@@ -83,10 +83,10 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
  * rather than the current role.
  */
 async function asWorker<T>(tx: DatabaseTransaction, run: () => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local session authorization lobbystack_worker`);
+  await tx.execute(sql`set local session authorization callcenter_worker`);
   return await restoring(run, async () => {
     await tx.execute(sql`reset session authorization`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   });
 }
 
@@ -146,9 +146,9 @@ describe.skipIf(!testUrl)("platform keys partners make, against PostgreSQL with 
       expect(resolved?.ownerEmail).toBeUndefined();
 
       // The host's keys come first, from PLATFORM_API_KEYS.
-      const host = generatePlatformKey({ name: "Host", group: "lobbystack", ownerEmail: "ops@lobbystack.example", access: "all" });
+      const host = generatePlatformKey({ name: "Host", group: "callcenter", ownerEmail: "ops@callcenter.example", access: "all" });
       const environment = { PLATFORM_API_KEYS: JSON.stringify([host.entry, { ...generatePlatformKey({ name: "Same prefix", group: "other", ownerEmail: "ops@other.example" }).entry, prefix: platformKey.prefix }]) };
-      expect(await asWorker(tx, async () => await resolvePlatformKey(acme.context, host.key, environment))).toMatchObject({ platformKeyId: host.entry.id, ownerEmail: "ops@lobbystack.example", access: "all" });
+      expect(await asWorker(tx, async () => await resolvePlatformKey(acme.context, host.key, environment))).toMatchObject({ platformKeyId: host.entry.id, ownerEmail: "ops@callcenter.example", access: "all" });
       // A host entry with the same prefix but another key doesn't hide the partner's key.
       expect(await asWorker(tx, async () => await resolvePlatformKey(acme.context, key, environment))).toEqual(resolved);
       // A malformed PLATFORM_API_KEYS refuses every platform key, the partner's included.
@@ -328,8 +328,8 @@ describe.skipIf(!testUrl)("platform keys partners make, against PostgreSQL with 
   it("leaves owner_email and access_level to a partner's keys", async () => {
     await rollbackTest(async (tx) => {
       const [owner] = await people(tx, 1);
-      const host = generatePlatformKey({ name: "Host", group: "lobbystack", ownerEmail: owner!.email });
-      const hostKey = { platformKeyId: host.entry.id, prefix: host.entry.prefix, name: host.entry.name, group: "lobbystack", ownerEmail: owner!.email, access: "group" as const, scopes: ["businesses:create" as const], createdAt: host.entry.created_at };
+      const host = generatePlatformKey({ name: "Host", group: "callcenter", ownerEmail: owner!.email });
+      const hostKey = { platformKeyId: host.entry.id, prefix: host.entry.prefix, name: host.entry.name, group: "callcenter", ownerEmail: owner!.email, access: "group" as const, scopes: ["businesses:create" as const], createdAt: host.entry.created_at };
       expect(await refusal(asWorker(tx, async () => await createBusinessForApi({ db: tx as unknown as Database }, { key: hostKey, actingUserId: owner!.userId, idempotencyKey: "host", requestHash: "h", body: { name: "Host Business", timezone: "UTC", owner_email: "client@example.invalid", access_level: "activity" } })))).toMatchObject({ status: 400, code: "invalid_request", details: [{ path: "owner_email" }, { path: "access_level" }] });
       expect(await asMigrator(tx, async () => await tx.select({ id: businesses.id }).from(businesses).where(eq(businesses.id, platformBusinessId(host.entry.id, "host"))))).toEqual([]);
     });
@@ -567,7 +567,7 @@ describe.skipIf(!testUrl)("platform keys partners make, against PostgreSQL with 
     const manager = { kind: "platform_key", platformKeyId, groupId: partnerId, partnerId } as const;
     const owner: PartnerMemberActor = { kind: "member", partnerId, userId, role: "owner" };
     const asWorkerSession = async <T>(run: (tx: DatabaseTransaction) => Promise<T>) => await db.transaction(async (tx) => {
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       return await run(tx);
     });
     let release!: () => void;
@@ -586,7 +586,7 @@ describe.skipIf(!testUrl)("platform keys partners make, against PostgreSQL with 
       await vi.waitFor(() => expect(writer).toBeDefined(), { timeout: 3000 });
       // The owner revokes the key meanwhile. The revoke waits for the request.
       revoking = db.transaction(async (tx) => {
-        await tx.execute(sql`set local role lobbystack_app`);
+        await tx.execute(sql`set local role callcenter_app`);
         return await revokePartnerPlatformKey({ db: tx as unknown as Database }, owner, { platformKeyId });
       });
       await vi.waitFor(async () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { AppointmentChangePolicy, BookingMode, AgentVoice, RuntimeLocale } from "@lobbystack/shared";
+import type { AppointmentChangePolicy, BookingMode, AgentVoice, RuntimeLocale } from "@callcenter/shared";
 
 import type { StaffFirstPatch, StaffFirstProfile } from "@/components/staff-first-section";
 import { useActiveBusiness } from "@/hooks/use-active-business";

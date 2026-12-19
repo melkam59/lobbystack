@@ -3,15 +3,15 @@ import type { FeaturePagesCopy } from "./types"
 export const featurePagesEn: FeaturePagesCopy = {
   "call-transfers": {
     seo: {
-      title: "AI Receptionist Call Transfers to Your Team | LobbyStack",
+      title: "AI Receptionist Call Transfers to Your Team | Digital Construct",
       description:
-        "LobbyStack answers every call, handles the routine ones and transfers urgent callers to your phone. Set transfer rules in plain language and stop screening calls.",
+        "Digital Construct answers every call, handles the routine ones and transfers urgent callers to your phone. Set transfer rules in plain language and stop screening calls.",
     },
     name: "Call transfers",
     hero: {
-      title: "The calls that need you reach you. LobbyStack handles the rest.",
+      title: "The calls that need you reach you. Digital Construct handles the rest.",
       intro:
-        "LobbyStack answers first, handles the routine calls and transfers the urgent ones to your phone.",
+        "Digital Construct answers first, handles the routine calls and transfers the urgent ones to your phone.",
     },
     facts: [
       "Transfer rules in plain language",
@@ -24,7 +24,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       items: [
         {
           title: "Urgent calls ring your phone",
-          body: "Write the rule once: a burst pipe, no heat, a caller asking for the owner. LobbyStack transfers those calls to the number you set.",
+          body: "Write the rule once: a burst pipe, no heat, a caller asking for the owner. Digital Construct transfers those calls to the number you set.",
         },
         {
           title: "Callers reach the right person",
@@ -38,7 +38,7 @@ export const featurePagesEn: FeaturePagesCopy = {
     },
     example: {
       eyebrow: "Staff answers first",
-      title: "Pick up when you can. LobbyStack catches the rest.",
+      title: "Pick up when you can. Digital Construct catches the rest.",
       body: "Your phone rings for the time you choose, and you press 1 to take the call. If nobody does, your receptionist answers, so no caller lands in voicemail.",
       mock: {
         kind: "rows",
@@ -62,7 +62,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "title": "Callers reach you even when minutes run out",
-        "body": "If your plan's minutes are used up, LobbyStack forwards calls to your transfer number, so nobody hits a dead line.",
+        "body": "If your plan's minutes are used up, Digital Construct forwards calls to your transfer number, so nobody hits a dead line.",
         "points": [
           "Calls forward to your team",
           "Forwarded calls use no minutes",
@@ -83,7 +83,7 @@ export const featurePagesEn: FeaturePagesCopy = {
         },
         {
           title: "Take the calls worth taking",
-          body: "LobbyStack answers and books the routine calls without you.",
+          body: "Digital Construct answers and books the routine calls without you.",
         },
       ],
     },
@@ -120,18 +120,18 @@ export const featurePagesEn: FeaturePagesCopy = {
     ],
     closing: {
       titleLines: ["Take the calls that pay.", "Hand off the rest."],
-      body: "Set your transfer number and let LobbyStack screen every call.",
+      body: "Set your transfer number and let Digital Construct screen every call.",
     },
   },
   knowledge: {
     "seo": {
-      "title": "AI Receptionist Knowledge Base From Your Website | LobbyStack",
-      "description": "Paste your website and upload your files. LobbyStack answers callers with your hours, prices and policies, and lists every question it couldn't answer."
+      "title": "AI Receptionist Knowledge Base From Your Website | Digital Construct",
+      "description": "Paste your website and upload your files. Digital Construct answers callers with your hours, prices and policies, and lists every question it couldn't answer."
     },
     "name": "Knowledge base",
     "hero": {
       "title": "Paste your website. Your receptionist knows your business.",
-      "intro": "LobbyStack reads your site, your documents and your notes, then answers callers with your hours, prices and policies."
+      "intro": "Digital Construct reads your site, your documents and your notes, then answers callers with your hours, prices and policies."
     },
     "facts": [
       "Imports your website",
@@ -144,7 +144,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       "items": [
         {
           "title": "Learns from your website",
-          "body": "Paste a URL and LobbyStack reads your public pages: services, hours, prices and FAQs. It reads them again every week."
+          "body": "Paste a URL and Digital Construct reads your public pages: services, hours, prices and FAQs. It reads them again every week."
         },
         {
           "title": "Reads your documents",
@@ -203,7 +203,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       "items": [
         {
           "title": "Import your website",
-          "body": "Paste your homepage and LobbyStack reads the pages callers care about."
+          "body": "Paste your homepage and Digital Construct reads the pages callers care about."
         },
         {
           "title": "Add what's missing",
@@ -252,15 +252,15 @@ export const featurePagesEn: FeaturePagesCopy = {
   },
   rules: {
     seo: {
-      title: "AI Receptionist Rules and Quotes in Plain English | LobbyStack",
+      title: "AI Receptionist Rules and Quotes in Plain English | Digital Construct",
       description:
-        "Train your AI receptionist in plain English. Tell LobbyStack what to ask, which prices to quote and when to transfer, and it follows your rules on every call.",
+        "Train your AI receptionist in plain English. Tell Digital Construct what to ask, which prices to quote and when to transfer, and it follows your rules on every call.",
     },
     name: "Rules and quotes",
     hero: {
       title: "Train your receptionist in plain English",
       intro:
-        "Tell LobbyStack what to ask, what to quote and when to hand off, the way you'd brief a new hire. It follows your rules on every call.",
+        "Tell Digital Construct what to ask, what to quote and when to hand off, the way you'd brief a new hire. It follows your rules on every call.",
     },
     facts: [
       "Rules written in your own words",
@@ -336,7 +336,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       {
         question: "Do I need to build a call flow?",
         answer:
-          "No. You write instructions in plain language and your receptionist follows them. LobbyStack has no flowchart builder.",
+          "No. You write instructions in plain language and your receptionist follows them. Digital Construct has no flowchart builder.",
       },
       {
         question: "What if a caller asks something my rules don't cover?",
@@ -369,7 +369,7 @@ export const featurePagesEn: FeaturePagesCopy = {
   },
   "voices-and-languages": {
     "seo": {
-      "title": "AI Receptionist Voices in 70+ Languages | LobbyStack",
+      "title": "AI Receptionist Voices in 70+ Languages | Digital Construct",
       "description": "Pick from 22 natural voices, write your own greeting and let your AI receptionist answer callers in 70+ languages, switching when the caller does."
     },
     "name": "Voices and languages",
@@ -412,7 +412,7 @@ export const featurePagesEn: FeaturePagesCopy = {
     "sections": [
       {
         "title": "One number for every language your customers speak",
-        "body": "LobbyStack speaks 70+ languages, Spanish and French included. Your rules and prices stay the same in each one.",
+        "body": "Digital Construct speaks 70+ languages, Spanish and French included. Your rules and prices stay the same in each one.",
         "points": [
           "Switches when the caller does",
           "Same rules in each language",
@@ -458,7 +458,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "question": "Do other languages cost more?",
-        "answer": "No. LobbyStack's pricing has no language add-on."
+        "answer": "No. Digital Construct's pricing has no language add-on."
       },
       {
         "question": "Will it sound robotic?",
@@ -482,9 +482,9 @@ export const featurePagesEn: FeaturePagesCopy = {
   },
   inbox: {
     seo: {
-      title: "AI Receptionist Call Transcripts and Recordings | LobbyStack",
+      title: "AI Receptionist Call Transcripts and Recordings | Digital Construct",
       description:
-        "Every call LobbyStack answers lands in your Inbox with its outcome, a full transcript and the recording. See who called and what happens next in seconds.",
+        "Every call Digital Construct answers lands in your Inbox with its outcome, a full transcript and the recording. See who called and what happens next in seconds.",
     },
     name: "Inbox",
     hero: {
@@ -541,7 +541,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "title": "Every caller has a history",
-        "body": "LobbyStack builds a contact for each caller, with their calls, texts and appointments in order.",
+        "body": "Digital Construct builds a contact for each caller, with their calls, texts and appointments in order.",
         "points": [
           "Activity timeline",
           "Appointments and status",
@@ -553,7 +553,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       title: "From ring to follow-up",
       items: [
         {
-          title: "LobbyStack takes the call",
+          title: "Digital Construct takes the call",
           body: "It answers, books or takes a message, by your rules.",
         },
         {
@@ -569,9 +569,9 @@ export const featurePagesEn: FeaturePagesCopy = {
     faqTitle: "Questions about the Inbox",
     faqs: [
       {
-        question: "Does LobbyStack record calls?",
+        question: "Does Digital Construct record calls?",
         answer:
-          "LobbyStack saves a transcript of each call and can store the recording. Play it from the call's Recording tab.",
+          "Digital Construct saves a transcript of each call and can store the recording. Play it from the call's Recording tab.",
       },
       {
         question: "Can I search old calls?",
@@ -580,7 +580,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       {
         question: "Do I have to open the Inbox to know someone called?",
         answer:
-          "No. LobbyStack emails you each answered call with the caller, the time, the length and the summary. Paid plans add SMS notifications.",
+          "No. Digital Construct emails you each answered call with the caller, the time, the length and the summary. Paid plans add SMS notifications.",
       },
       {
         question: "Does the AI answer texts?",
@@ -602,13 +602,13 @@ export const featurePagesEn: FeaturePagesCopy = {
   },
   notifications: {
     "seo": {
-      "title": "Call Summaries by Email and SMS Notifications | LobbyStack",
-      "description": "LobbyStack emails you a summary after each call, texts your team when a caller needs a callback, and texts customers a confirmation and a reminder."
+      "title": "Call Summaries by Email and SMS Notifications | Digital Construct",
+      "description": "Digital Construct emails you a summary after each call, texts your team when a caller needs a callback, and texts customers a confirmation and a reminder."
     },
     "name": "Notifications",
     "hero": {
       "title": "Every call, summarized in your inbox",
-      "intro": "LobbyStack emails you after each call and texts you when someone needs a callback. Your customers get their confirmation and a reminder by text."
+      "intro": "Digital Construct emails you after each call and texts you when someone needs a callback. Your customers get their confirmation and a reminder by text."
     },
     "facts": [
       "Email summary of every call",
@@ -657,7 +657,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "title": "Compliant from the first text",
-        "body": "LobbyStack asks each customer for consent on the call, honors STOP and HELP, and sends from a verified toll-free number.",
+        "body": "Digital Construct asks each customer for consent on the call, honors STOP and HELP, and sends from a verified toll-free number.",
         "points": [
           "Consent recorded per number",
           "STOP and HELP handled",
@@ -669,7 +669,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       "title": "How it reaches you",
       "items": [
         {
-          "title": "LobbyStack takes the call",
+          "title": "Digital Construct takes the call",
           "body": "It answers, books or takes a message, by your rules."
         },
         {
@@ -694,11 +694,11 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "question": "Do I need to register a number for texting?",
-        "answer": "No. On LobbyStack cloud, texts go out from a toll-free number that LobbyStack owns and has verified. A self-hosted deployment sends from its own Twilio number."
+        "answer": "No. On Digital Construct cloud, texts go out from a toll-free number that Digital Construct owns and has verified. A self-hosted deployment sends from its own Twilio number."
       },
       {
-        "question": "Which countries can LobbyStack text?",
-        "answer": "The United States, Canada and Puerto Rico on LobbyStack cloud."
+        "question": "Which countries can Digital Construct text?",
+        "answer": "The United States, Canada and Puerto Rico on Digital Construct cloud."
       },
       {
         "question": "Do customers have to accept texts to book?",
@@ -706,7 +706,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "question": "Does the AI reply to texts?",
-        "answer": "No. LobbyStack sends confirmations, reminders and alerts. Texts your customers send wait in the Inbox for your team."
+        "answer": "No. Digital Construct sends confirmations, reminders and alerts. Texts your customers send wait in the Inbox for your team."
       }
     ],
     "closing": {
@@ -719,13 +719,13 @@ export const featurePagesEn: FeaturePagesCopy = {
   },
   analytics: {
     "seo": {
-      "title": "AI Receptionist Analytics: Booked Value and Time Saved | LobbyStack",
+      "title": "AI Receptionist Analytics: Booked Value and Time Saved | Digital Construct",
       "description": "See what your AI receptionist earned you: the value of the jobs it booked, the hours it saved, how each call ended and how this week compares with last."
     },
     "name": "Analytics",
     "hero": {
       "title": "See what your receptionist earned you",
-      "intro": "LobbyStack shows the value of the jobs it booked, the hours it saved you and how many calls it handled without your team."
+      "intro": "Digital Construct shows the value of the jobs it booked, the hours it saved you and how many calls it handled without your team."
     },
     "facts": [
       "Booked value, last 30 days",
@@ -738,7 +738,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       "items": [
         {
           "title": "Booked value in dollars",
-          "body": "LobbyStack adds up the price of each appointment it booked, so you see what the phone brought in."
+          "body": "Digital Construct adds up the price of each appointment it booked, so you see what the phone brought in."
         },
         {
           "title": "Hours back in your week",
@@ -796,7 +796,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       "title": "Where to look",
       "items": [
         {
-          "title": "LobbyStack takes your calls",
+          "title": "Digital Construct takes your calls",
           "body": "Each call and booking is counted as it happens."
         },
         {
@@ -841,13 +841,13 @@ export const featurePagesEn: FeaturePagesCopy = {
   },
   integrations: {
     seo: {
-      title: "AI Receptionist Integrations: Calendars, Zapier, Webhooks | LobbyStack",
+      title: "AI Receptionist Integrations: Calendars, Zapier, Webhooks | Digital Construct",
       description:
-        "Connect LobbyStack to Google Calendar, Cal.com or Calendly, and send every call, booking and message to your CRM with Zapier, webhooks or the REST API.",
+        "Connect Digital Construct to Google Calendar, Cal.com or Calendly, and send every call, booking and message to your CRM with Zapier, webhooks or the REST API.",
     },
     name: "Integrations",
     hero: {
-      title: "Plug LobbyStack into the tools you already run",
+      title: "Plug Digital Construct into the tools you already run",
       intro:
         "Connect Google Calendar, Cal.com or Calendly and your receptionist books real openings. Zapier and webhooks push every call, booking and message into your CRM.",
     },
@@ -862,7 +862,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       items: [
         {
           title: "Booked on your real calendar",
-          body: "LobbyStack reads your busy time and offers only the slots you have. The appointment lands on the calendar you picked.",
+          body: "Digital Construct reads your busy time and offers only the slots you have. The appointment lands on the calendar you picked.",
         },
         {
           title: "Zapier without code",
@@ -877,7 +877,7 @@ export const featurePagesEn: FeaturePagesCopy = {
     example: {
       eyebrow: "Events",
       title: "Every call and booking, sent where you need it",
-      body: "Subscribe to the events you care about, and LobbyStack posts each one as it happens.",
+      body: "Subscribe to the events you care about, and Digital Construct posts each one as it happens.",
       mock: {
         kind: "rows",
         rows: [
@@ -930,14 +930,14 @@ export const featurePagesEn: FeaturePagesCopy = {
     faqTitle: "Questions about integrations",
     faqs: [
       {
-        question: "Which calendars does LobbyStack book into?",
+        question: "Which calendars does Digital Construct book into?",
         answer:
           "Google Calendar, Cal.com and Calendly. Calendly needs its Standard plan or above, because Calendly blocks bookings from other apps on its Free plan.",
       },
       {
         question: "Does it work with my CRM?",
         answer:
-          "Yes, through Zapier or webhooks. LobbyStack sends each call, booking, message and new contact, and your CRM takes it from there.",
+          "Yes, through Zapier or webhooks. Digital Construct sends each call, booking, message and new contact, and your CRM takes it from there.",
       },
       {
         question: "Is there an API?",
@@ -947,7 +947,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       {
         question: "What happens if my endpoint is down?",
         answer:
-          "LobbyStack retries for about 23 hours, then turns the endpoint off and alerts your team. Resend the events you missed from the delivery log.",
+          "Digital Construct retries for about 23 hours, then turns the endpoint off and alerts your team. Resend the events you missed from the delivery log.",
       },
       {
         "question": "Are integrations on every plan?",
@@ -955,7 +955,7 @@ export const featurePagesEn: FeaturePagesCopy = {
       },
       {
         "question": "Can it move or cancel an event on my calendar?",
-        "answer": "Yes. When you allow appointment changes, LobbyStack updates the event on your calendar."
+        "answer": "Yes. When you allow appointment changes, Digital Construct updates the event on your calendar."
       },
     ],
     closing: {

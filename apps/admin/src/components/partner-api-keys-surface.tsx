@@ -1,6 +1,6 @@
 "use client";
 
-import { offeredPartnerPlatformKeyScopes, partnerOwnerScopes } from "@lobbystack/shared";
+import { offeredPartnerPlatformKeyScopes, partnerOwnerScopes } from "@callcenter/shared";
 import { ApiKeysSurface, type ApiKeyRecord } from "@/components/live-api-keys-surface";
 import { useConsolePartner } from "@/components/partner-shell";
 import { requestJson } from "@/lib/request-json";

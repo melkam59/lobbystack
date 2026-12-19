@@ -4,7 +4,7 @@ import { InfoIcon } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { ApiKeyScope } from "@lobbystack/shared";
+import type { ApiKeyScope } from "@callcenter/shared";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";

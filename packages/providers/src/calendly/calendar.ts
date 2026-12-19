@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
-import { CALENDLY_PLAN_ERROR, assertCertificationCalendar } from "@lobbystack/shared";
+import { CALENDLY_PLAN_ERROR, assertCertificationCalendar } from "@callcenter/shared";
 
 import type { CalendarBookingChanges, CalendarBusyBlock, CalendarEventType, CalendarEventWrite, CalendarListEntry, CalendarProvider } from "../calendar";
 
@@ -10,10 +10,10 @@ export const CALENDLY_SCOPES = ["users:read", "organizations:read", "event_types
 /** Calendly sends both when a booking moves, so these two cover every change to busy time. */
 export const CALENDLY_WEBHOOK_EVENTS = ["invitee.created", "invitee.canceled"] as const;
 
-/** What LobbyStack writes on a cancellation, which tells its own from one someone made in Calendly. */
-const OWN_CANCELLATION_REASON = "Canceled in LobbyStack";
-// The utm_source of the tracking tag on a booking LobbyStack makes; its utm_content is the appointment id.
-const BOOKING_TAG_SOURCE = "lobbystack";
+/** What Digital Construct Call Center writes on a cancellation, which tells its own from one someone made in Calendly. */
+const OWN_CANCELLATION_REASON = "Canceled in Digital Construct Call Center";
+// The utm_source of the tracking tag on a booking Digital Construct Call Center makes; its utm_content is the appointment id.
+const BOOKING_TAG_SOURCE = "callcenter";
 
 const PAGE_LIMIT = 100;
 const MAX_PAGES = 100;
@@ -68,7 +68,7 @@ export type CalendlyCalendarConfig = {
 };
 
 export type CalendlyEventType = CalendarEventType & {
-  /** Required questions LobbyStack can't answer, which make Calendly refuse every booking. */
+  /** Required questions Digital Construct Call Center can't answer, which make Calendly refuse every booking. */
   blockingQuestions: string[];
   /** A text question can carry the caller's details, since a booking has no notes. */
   detailsQuestion: boolean;
@@ -190,13 +190,13 @@ export class CalendlyCalendarProvider implements CalendarProvider {
   }
 
   /**
-   * Event types stand in for calendars. On a Free plan none can be booked, and one with a question LobbyStack can't
+   * Event types stand in for calendars. On a Free plan none can be booked, and one with a question Digital Construct Call Center can't
    * answer can't either, so those read as read-only. Picking one would stop the business's bookings at the first sync.
    */
   async listCalendars(input: { accessToken: string }): Promise<CalendarListEntry[]> {
     const [eventTypes, paidPlan] = await Promise.all([this.listEventTypes(input), this.getAccount(input).then((account) => account.paidPlan, () => null)]);
     return eventTypes.map((eventType) => {
-      const reason = paidPlan === false ? CALENDLY_PLAN_ERROR : eventType.blockingQuestions.length ? `This event type requires an answer to ${eventType.blockingQuestions.join(", ")}, which LobbyStack can't give.` : null;
+      const reason = paidPlan === false ? CALENDLY_PLAN_ERROR : eventType.blockingQuestions.length ? `This event type requires an answer to ${eventType.blockingQuestions.join(", ")}, which Digital Construct Call Center can't give.` : null;
       return { id: eventType.id, summary: eventType.title, primary: false, accessRole: reason ? "reader" : "owner", ...(reason ? { unwritableReason: reason } : {}) };
     });
   }
@@ -251,7 +251,7 @@ export class CalendlyCalendarProvider implements CalendarProvider {
    * What people changed in Calendly itself. A move cancels the event and makes a
    * new one, possibly more than once: each canceled invitee names its successor.
    * A move whose new event was then canceled counts as a cancellation of the
-   * event the appointment still holds. Cancellations LobbyStack made, which move
+   * event the appointment still holds. Cancellations Digital Construct Call Center made, which move
    * an appointment too, are skipped.
    */
   async getBookingChanges(input: { accessToken: string; calendarId?: string; startsAt: string; endsAt: string }): Promise<CalendarBookingChanges> {
@@ -277,7 +277,7 @@ export class CalendlyCalendarProvider implements CalendarProvider {
     const key = input.appointmentId ?? input.clientEventId;
     if (!key) throw new Error("Calendly bookings need an appointment id.");
     // The caller's own address makes Calendly send them its confirmation and the meeting link. Without one, a
-    // stand-in address unique to the appointment books it, and LobbyStack confirms by text.
+    // stand-in address unique to the appointment books it, and Digital Construct Call Center confirms by text.
     const realEmail = input.attendee?.email?.trim() || null;
     const email = realEmail ?? calendlyPlaceholderEmail(key, this.config.placeholderEmailDomain);
     const eventType = await this.getEventType(input.accessToken, input.calendarId);
@@ -288,7 +288,7 @@ export class CalendlyCalendarProvider implements CalendarProvider {
     const stored = input.eventId ? await this.getEvent(input.accessToken, input.eventId) : null;
     if (usable(stored) && sameInstant(stored.start_time!, input.startsAt)) return { externalEventId: uuidOf(stored.uri!) };
     // A real address can hold the person's other bookings, and anyone can give one, so only a booking at this very
-    // time that LobbyStack tagged with this appointment counts as its own.
+    // time that Digital Construct Call Center tagged with this appointment counts as its own.
     const byInvitee = await this.findEventsByInvitee(input.accessToken, email, input.calendarId);
     const found = realEmail ? await this.taggedFor(input.accessToken, byInvitee.filter((item) => sameInstant(item.start_time!, input.startsAt)), realEmail, key) : byInvitee;
     const live = usable(stored) && !found.some((item) => item.uri === stored.uri) ? [stored, ...found] : found;
@@ -309,7 +309,7 @@ export class CalendlyCalendarProvider implements CalendarProvider {
 
   async deleteEvent(input: { accessToken: string; calendarId: string; eventId: string; appointmentId?: string; keepEventId?: string }): Promise<void> {
     assertCertificationCalendar(input.calendarId);
-    // The event id is LobbyStack's own placeholder when no booking was stored. A move that failed before saving its
+    // The event id is Digital Construct Call Center's own placeholder when no booking was stored. A move that failed before saving its
     // new event leaves that one holding a slot too, so the stand-in address finds whatever else the appointment holds.
     const stored = await this.getEvent(input.accessToken, input.eventId);
     const found = input.appointmentId ? await this.findEventsByInvitee(input.accessToken, calendlyPlaceholderEmail(input.appointmentId, this.config.placeholderEmailDomain), input.calendarId) : [];
@@ -341,9 +341,9 @@ export class CalendlyCalendarProvider implements CalendarProvider {
 
   private async book(input: CalendarEventWrite, eventType: RawEventType, email: string, key: string): Promise<string> {
     const attendee = input.attendee ?? {};
-    const name = attendee.name?.trim() || "LobbyStack caller";
+    const name = attendee.name?.trim() || "Digital Construct Call Center caller";
     const contact = [name, attendee.phone, attendee.email].filter((value): value is string => Boolean(value?.trim()));
-    const details = truncate(`Booked by LobbyStack. ${contact.join(", ")}${input.description ? `. ${input.description}` : ""}`, 500);
+    const details = truncate(`Booked by Digital Construct Call Center. ${contact.join(", ")}${input.description ? `. ${input.description}` : ""}`, 500);
     const location = bookingLocation(eventType, attendee.phone);
     const questions = questionAnswers(eventType, details, attendee.phone);
     try {
@@ -370,7 +370,7 @@ export class CalendlyCalendarProvider implements CalendarProvider {
   }
 
   // The active event a canceled one moved to; null when it never moved, or its last move was canceled too, so nothing is
-  // left of the booking. Undefined when that can't be told: LobbyStack canceled the last event while it moved the
+  // left of the booking. Undefined when that can't be told: Digital Construct Call Center canceled the last event while it moved the
   // appointment, which is the new booking's business, or the moves ran past the limit.
   private async lastSuccessor(accessToken: string, eventId: string): Promise<ScheduledEvent | null | undefined> {
     let last = eventId;
@@ -400,13 +400,13 @@ export class CalendlyCalendarProvider implements CalendarProvider {
       const event = await this.resource<ScheduledEvent>(accessToken, `/scheduled_events/${encodeURIComponent(id)}`, { what: "booking lookup" });
       return event.uri && event.status && event.start_time && event.end_time ? event : null;
     } catch (error) {
-      // LobbyStack's own placeholder id isn't a Calendly uuid, and may come back as a 400 rather than a 404.
+      // Digital Construct Call Center's own placeholder id isn't a Calendly uuid, and may come back as a 400 rather than a 404.
       if (error instanceof CalendlyApiError && (error.responseStatus === 400 || error.responseStatus === 404 || error.responseStatus === 410)) return null;
       throw error;
     }
   }
 
-  /** The events whose invitee with this address carries LobbyStack's tag for the appointment. */
+  /** The events whose invitee with this address carries Digital Construct Call Center's tag for the appointment. */
   private async taggedFor(accessToken: string, events: ScheduledEvent[], email: string, key: string): Promise<ScheduledEvent[]> {
     const tagged: ScheduledEvent[] = [];
     for (const event of events) {
@@ -494,7 +494,7 @@ function isTextQuestion(question: Question): boolean {
   return question.type === "string" || question.type === "text";
 }
 
-// A required text question takes the caller's details and a phone one their number, but a choice has no answer LobbyStack could pick.
+// A required text question takes the caller's details and a phone one their number, but a choice has no answer Digital Construct Call Center could pick.
 function blockingQuestions(eventType: RawEventType): string[] {
   return enabledQuestions(eventType).filter((question) => question.required && !isTextQuestion(question) && question.type !== "phone_number").map((question) => question.name ?? "");
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, Play, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { agentVoiceAccentOf, agentVoices, agentVoiceTraits, type AgentVoice, type RuntimeLocale } from "@lobbystack/shared";
+import { agentVoiceAccentOf, agentVoices, agentVoiceTraits, type AgentVoice, type RuntimeLocale } from "@callcenter/shared";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

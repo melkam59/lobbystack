@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, calls, createDatabaseClient, knowledgeDocuments, numberTrials, partners, phoneNumbers, users, websiteIngestionJobs, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { businesses, calls, createDatabaseClient, knowledgeDocuments, numberTrials, partners, phoneNumbers, users, websiteIngestionJobs, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 import { loadSetupGuideInTransaction } from "./activation";
 import { ONBOARDING_CRAWL_PAGE_LIMIT } from "./knowledge";
 
@@ -10,14 +10,14 @@ const FULL_CRAWL_PAGE_LIMIT = 320;
 import { createBusiness } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -36,7 +36,7 @@ async function workspace(tx: DatabaseTransaction) {
   const userId = randomUUID();
   const email = `${userId}@example.invalid`;
   await tx.insert(users).values({ id: userId, email, normalizedEmail: email, name: "Sam Owner" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   const { businessId } = await createBusiness({ db: tx as unknown as Database }, { userId, name: `Acme ${userId}`, timezone: "UTC", businessType: "test" });
   await tx.execute(sql`reset role`);
   await tx.update(businesses).set({ onboardingStage: "complete" }).where(eq(businesses.id, businessId));

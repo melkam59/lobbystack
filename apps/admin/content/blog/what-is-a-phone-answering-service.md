@@ -4,7 +4,7 @@ seoTitle: "Phone answering service: what it is and how it works"
 description: "A phone answering service answers your business calls when you can't, with live receptionists, AI or both. How it works, the types, who uses one and what it costs."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/what-is-a-phone-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "what-is-a-phone-answering-service"
 
 A **phone answering service** is a company or software that answers your business calls in your business name when you can't. Live receptionists, AI or both greet callers, answer questions, take messages, book appointments and transfer urgent calls to you. You forward your number to the service and choose which calls it gets: every call, overflow or after-hours. Small businesses use one when they're on a job, with a customer or closed for the night.
 
-*Prices checked December 7, 2026 on each vendor's own pricing page, in US dollars before tax. LobbyStack wrote this guide and sells an AI receptionist, so our plan appears as one example and is labeled as ours.*
+*Prices checked December 7, 2026 on each vendor's own pricing page, in US dollars before tax. Digital Construct wrote this guide and sells an AI receptionist, so our plan appears as one example and is labeled as ours.*
 
 ## What does a phone answering service do?
 
@@ -81,11 +81,11 @@ Trained people at an outside company answer from a script you approve. Examples 
 
 Voice AI software answers the call, talks with the caller in everyday speech and can book into a connected calendar. It applies your rules the same way on every call and costs a fraction of a live service's per-minute rate (see the cost table below). It doesn't read emotion the way a trained person does. Vendors bill per minute, per call or per unique caller.
 
-LobbyStack's [AI phone answering service](/solutions/ai-phone-answering/) is ours. It books into Google Calendar, Cal.com or Calendly, texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican callers who agree, and saves a recording, a transcript and a summary of every call. The receptionist speaks 70+ languages on OpenAI GPT-Live. Its limits: Google Calendar, Cal.com and Calendly are the only calendars, transfers go to your transfer number or a named employee without a briefing, and the AI doesn't reply to texts.
+Digital Construct's [AI phone answering service](/solutions/ai-phone-answering/) is ours. It books into Google Calendar, Cal.com or Calendly, texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican callers who agree, and saves a recording, a transcript and a summary of every call. The receptionist speaks 70+ languages on OpenAI GPT-Live. Its limits: Google Calendar, Cal.com and Calendly are the only calendars, transfers go to your transfer number or a named employee without a briefing, and the AI doesn't reply to texts.
 
 ### Hybrid answering
 
-AI answers first, and people take the calls it shouldn't handle. Sometimes those people work for the vendor. [Moneypenny's AI plans](https://www.moneypenny.com/us/pricing/) escalate calls to its human receptionists, and [Abby Connect](https://www.abby.com/pricing/) mixes human and AI answering on one plan, where an AI minute uses half an Abby Minute. In other setups the people are your own team, reached by a transfer. LobbyStack works that way.
+AI answers first, and people take the calls it shouldn't handle. Sometimes those people work for the vendor. [Moneypenny's AI plans](https://www.moneypenny.com/us/pricing/) escalate calls to its human receptionists, and [Abby Connect](https://www.abby.com/pricing/) mixes human and AI answering on one plan, where an AI minute uses half an Abby Minute. In other setups the people are your own team, reached by a transfer. Digital Construct works that way.
 
 ### After-hours answering
 
@@ -99,7 +99,7 @@ The service takes the calls your team doesn't pick up, after a set number of rin
 
 ## How much does a phone answering service cost?
 
-Live phone answering services cost about $1 to $5 a minute, or $2 to $10 a call on per-call plans, as of December 7, 2026. AI plans cost less per call: LobbyStack Starter (ours) works out to $0.20 a minute, so a 3-minute call costs $0.60. The table prices 40 calls of 3 minutes each, an example month we chose, on the cheapest plan that covers it before setup and holiday fees.
+Live phone answering services cost about $1 to $5 a minute, or $2 to $10 a call on per-call plans, as of December 7, 2026. AI plans cost less per call: Digital Construct Starter (ours) works out to $0.20 a minute, so a 3-minute call costs $0.60. The table prices 40 calls of 3 minutes each, an example month we chose, on the cheapest plan that covers it before setup and holiday fees.
 
 | Type and billing | Example plan | 40 calls of 3 minutes |
 | --- | --- | --- |
@@ -107,7 +107,7 @@ Live phone answering services cost about $1 to $5 a minute, or $2 to $10 a call 
 | Live, per minute | [Ruby](https://www.ruby.com/plans-and-pricing/): $405 for 100 minutes, then $4.60 a minute ([help center](https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan)) | $497 |
 | Live, per call | [Smith.ai Virtual Front Desk](https://smith.ai/pricing/receptionists): $300 for 30 calls, then $11.50 a call | $415 |
 | Hybrid, per call | [Moneypenny AI](https://www.moneypenny.com/us/pricing/): $99 for 50 calls, with human escalation | $99 |
-| AI, per minute | [LobbyStack](/pricing/) Starter (ours): $30 for 150 minutes, then $0.20 a minute | $30 |
+| AI, per minute | [Digital Construct](/pricing/) Starter (ours): $30 for 150 minutes, then $0.20 a minute | $30 |
 
 Rounding, setup fees and holiday fees change the bill too. For every provider's rates and fees, read **[how much an answering service costs](/blog/how-much-does-an-answering-service-cost/)**.
 
@@ -133,7 +133,7 @@ Ask where messages go and how fast they arrive, what the caller hears when a tra
 
 ### 5. Test with your own calls
 
-Use a trial or a free plan to place the calls that worry you most: an emergency, a booking and a caller who speaks another language. [PATLive](https://www.patlive.com/pricing/) and [Upfirst](https://upfirst.ai/pricing) offer 14-day free trials. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. For named picks, see the [best answering services for small business](/blog/best-answering-service-for-small-business/).
+Use a trial or a free plan to place the calls that worry you most: an emergency, a booking and a caller who speaks another language. [PATLive](https://www.patlive.com/pricing/) and [Upfirst](https://upfirst.ai/pricing) offer 14-day free trials. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. For named picks, see the [best answering services for small business](/blog/best-answering-service-for-small-business/).
 
 ## Questions about phone answering services
 
@@ -143,11 +143,11 @@ Yes. PATLive, Ruby, Smith.ai and other live answering companies all listed curre
 
 ### Is there a free phone answering service?
 
-Not many. LobbyStack's Free plan gives you 30 voice minutes a month and a phone number that answers real calls free for 14 days, with no card. Paid AI plans start low: [Smith.ai's AI receptionist](https://smith.ai/pricing/ai-receptionist) costs $50 a month for 25 calls. See [free AI receptionist options](/blog/free-ai-receptionist/).
+Not many. Digital Construct's Free plan gives you 30 voice minutes a month and a phone number that answers real calls free for 14 days, with no card. Paid AI plans start low: [Smith.ai's AI receptionist](https://smith.ai/pricing/ai-receptionist) costs $50 a month for 25 calls. See [free AI receptionist options](/blog/free-ai-receptionist/).
 
 ### Can I keep my business number?
 
-Yes. You forward your existing number to the service and pick a forwarding rule at your carrier: every call, overflow or after-hours calls. Some services also take your number over by porting, and [PATLive](https://www.patlive.com/pricing/) ports numbers in and out for free. With LobbyStack, you forward your number to a LobbyStack number in the US, Canada, Puerto Rico, the UK, Australia or New Zealand.
+Yes. You forward your existing number to the service and pick a forwarding rule at your carrier: every call, overflow or after-hours calls. Some services also take your number over by porting, and [PATLive](https://www.patlive.com/pricing/) ports numbers in and out for free. With Digital Construct, you forward your number to a Digital Construct number in the US, Canada, Puerto Rico, the UK, Australia or New Zealand.
 
 ### What is the difference between an answering service and a call center?
 
@@ -161,4 +161,4 @@ Close enough. Vendors use "virtual receptionist" for a live answering service th
 
 Pick the call you'd least want to go wrong, such as an emergency or a confused first-time customer. Place it with every service on your shortlist before you forward your number, and read what each one sends you afterward.
 
-If an AI or hybrid setup fits, you can run that test on LobbyStack today. The Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. When the calls sound right, Starter costs $30 a month for 150 minutes, then $0.20 a minute, and lets you keep the number, with booking into Google Calendar, Cal.com or Calendly and transfers to your team. No plan has a setup fee. [Try LobbyStack free](https://app.lobbystack.com/en/signup) or compare plans on the [pricing page](/pricing/).
+If an AI or hybrid setup fits, you can run that test on Digital Construct today. The Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. When the calls sound right, Starter costs $30 a month for 150 minutes, then $0.20 a minute, and lets you keep the number, with booking into Google Calendar, Cal.com or Calendly and transfers to your team. No plan has a setup fee. [Try Digital Construct free](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or compare plans on the [pricing page](/pricing/).

@@ -2,19 +2,19 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { businessMemberships, businesses, createDatabaseClient, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businessMemberships, businesses, createDatabaseClient, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { canSaveInitialBranding, deploymentAppName, getSavedBrandLogo, getSavedBranding, saveInitialBranding } from "./branding";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Branding integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 function isSerializationFailure(error: unknown): boolean {
@@ -69,32 +69,32 @@ async function seed(tx: DatabaseTransaction, { everyBusinessAs }: { everyBusines
     await addBusiness(otherId, "business_owner");
   }
   const db = tx as unknown as Database;
-  const as = async (role: "lobbystack_app" | "lobbystack_worker") => { await tx.execute(sql.raw(`set local role ${role}`)); };
+  const as = async (role: "callcenter_app" | "callcenter_worker") => { await tx.execute(sql.raw(`set local role ${role}`)); };
   return {
     userId,
     canSave: async () => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await canSaveInitialBranding({ db }, { userId });
     },
     save: async (input: { appName?: string | null; logo?: Uint8Array | null }) => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await saveInitialBranding({ db }, { userId, ...input });
     },
     saved: async () => {
-      await as("lobbystack_app");
+      await as("callcenter_app");
       return await getSavedBranding(db);
     },
     logo: async () => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await getSavedBrandLogo(db);
     },
     // The name text messages give, as the worker role reads it.
     textName: async (environment: Record<string, string | undefined> = {}) => {
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       return await deploymentAppName(db, environment);
     },
     // A statement that must fail, in a savepoint so the fixture carries on.
-    refuses: async (role: "lobbystack_app" | "lobbystack_worker", statement: ReturnType<typeof sql>) => {
+    refuses: async (role: "callcenter_app" | "callcenter_worker", statement: ReturnType<typeof sql>) => {
       await expect(tx.transaction(async (savepoint) => {
         await savepoint.execute(sql.raw(`set local role ${role}`));
         await savepoint.execute(statement);
@@ -108,7 +108,7 @@ describe.skipIf(!testUrl)("deployment branding", () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { everyBusinessAs: "business_owner" });
       expect(await fixture.canSave()).toBe(true);
-      expect(await fixture.textName()).toBe("LobbyStack");
+      expect(await fixture.textName()).toBe("Digital Construct Call Center");
       await fixture.save({ appName: "  Acme Desk ", logo: png });
       expect(await fixture.textName()).toBe("Acme Desk");
       expect(await fixture.textName({ BRAND_APP_NAME: "Front Desk" })).toBe("Front Desk");
@@ -163,10 +163,10 @@ describe.skipIf(!testUrl)("deployment branding", () => {
   it("lets runtime roles read the branding but write it only through the onboarding function", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { everyBusinessAs: "business_owner" });
-      await fixture.refuses("lobbystack_app", sql`insert into public.deployment_branding (id, app_name) values (1, 'Direct')`);
-      await fixture.refuses("lobbystack_worker", sql`select app.save_initial_branding('Worker', null, null)`);
+      await fixture.refuses("callcenter_app", sql`insert into public.deployment_branding (id, app_name) values (1, 'Direct')`);
+      await fixture.refuses("callcenter_worker", sql`select app.save_initial_branding('Worker', null, null)`);
       // A context naming another actor than an operator is refused too.
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       await tx.execute(sql`select set_config('app.user_id', ${fixture.userId}, true), set_config('app.actor_type', 'system', true)`);
       const outcome = await tx.execute<{ outcome: string }>(sql`select app.save_initial_branding('System', null, null) as outcome`);
       expect(outcome.rows[0]?.outcome).toBe("not_allowed");

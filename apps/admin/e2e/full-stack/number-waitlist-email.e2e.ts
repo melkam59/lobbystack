@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 
-import { businesses, enqueueOutbox, numberWaitlist } from "@lobbystack/db";
+import { businesses, enqueueOutbox, numberWaitlist } from "@callcenter/db";
 
 import { migrator, removeFixtures, signUpOwner, type Migrator } from "../fixtures/full-stack";
 

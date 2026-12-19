@@ -3,19 +3,19 @@ import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { DateTime } from "luxon";
 import { afterAll, describe, expect, it } from "vitest";
-import { businesses, businessMemberships, closures, createDatabaseClient, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, businessMemberships, closures, createDatabaseClient, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { saveTimeOff } from "./timeOff";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Time off integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -47,7 +47,7 @@ async function seed(tx: DatabaseTransaction) {
     // Time off already under way, as an earlier save would have left it.
     underWay: async (startsAt: DateTime, endsAt: DateTime) => (await tx.insert(closures).values({ businessId, startsAt: startsAt.toJSDate(), endsAt: endsAt.toJSDate(), reason: "Renovation" }).returning({ id: closures.id }))[0]!.id,
     save: async (input: { id?: string; startsAt: DateTime; endsAt: DateTime; name?: string }) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       try {
         return await saveTimeOff({ db }, { userId, businessId, staffId: null, name: input.name ?? "Staff training", startsAt: local(input.startsAt), endsAt: local(input.endsAt), ...(input.id ? { id: input.id } : {}) });
       } finally {

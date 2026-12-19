@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { offeredApiKeyScopes, type ApiKeyScope } from "@lobbystack/shared";
+import { offeredApiKeyScopes, type ApiKeyScope } from "@callcenter/shared";
 
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { ApiKeyPermissionPicker, type PermissionMode } from "@/components/api-key-permission-picker";

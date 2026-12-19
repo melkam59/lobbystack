@@ -66,9 +66,9 @@ AS $$
           AND (s.embedding IS NULL OR s.embedding_fingerprint IS DISTINCT FROM p_fingerprint)
       )
     )
-    AND session_user = 'lobbystack_dispatcher'
+    AND session_user = 'callcenter_dispatcher'
     AND NULLIF(current_setting('app.actor_type', true), '') = 'dispatcher'
 $$;
 
 REVOKE ALL ON FUNCTION app.list_reembed_businesses(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.list_reembed_businesses(text) TO lobbystack_dispatcher;
+GRANT EXECUTE ON FUNCTION app.list_reembed_businesses(text) TO callcenter_dispatcher;

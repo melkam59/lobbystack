@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PageIntroKey } from "@lobbystack/shared";
+import type { PageIntroKey } from "@callcenter/shared";
 
 import { dismissalForReason, shouldShowPageIntro, type PageIntroState } from "./page-intro-rules";
 

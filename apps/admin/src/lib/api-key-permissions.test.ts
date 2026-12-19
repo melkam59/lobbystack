@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { allScopes, holdsAll, levelOf, offeredResources, permissionResources, scopesForLevel, withLevel } from "./api-key-permissions";
-import { apiKeyScopes, offeredApiKeyScopes, offeredPartnerPlatformKeyScopes, type ApiKeyScope } from "@lobbystack/shared";
+import { apiKeyScopes, offeredApiKeyScopes, offeredPartnerPlatformKeyScopes, type ApiKeyScope } from "@callcenter/shared";
 
 const resource = (id: string) => permissionResources.find((candidate) => candidate.id === id)!;
 

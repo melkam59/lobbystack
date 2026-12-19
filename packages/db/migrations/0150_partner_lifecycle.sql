@@ -48,10 +48,10 @@ CREATE POLICY partner_lifecycles_worker_update ON public.partner_lifecycles FOR 
   USING (app.current_actor_type() = 'worker')
   WITH CHECK (app.current_actor_type() = 'worker');
 
-GRANT SELECT ON public.partner_lifecycles TO lobbystack_app, lobbystack_readonly;
-GRANT SELECT, INSERT ON public.partner_lifecycles TO lobbystack_worker;
+GRANT SELECT ON public.partner_lifecycles TO callcenter_app, callcenter_readonly;
+GRANT SELECT, INSERT ON public.partner_lifecycles TO callcenter_worker;
 -- A step moves the state and its times, never the partner.
-GRANT UPDATE (state, since, tier_ended_at, updated_at) ON public.partner_lifecycles TO lobbystack_worker;
+GRANT UPDATE (state, since, tier_ended_at, updated_at) ON public.partner_lifecycles TO callcenter_worker;
 
 -- Every step a partner took, and every business the host deleted at the end,
 -- by partner. A business's own audit log records the steps too, but it goes
@@ -80,8 +80,8 @@ DROP POLICY IF EXISTS partner_lifecycle_events_worker_insert ON public.partner_l
 CREATE POLICY partner_lifecycle_events_worker_insert ON public.partner_lifecycle_events FOR INSERT
   WITH CHECK (app.current_actor_type() = 'worker');
 
-GRANT SELECT ON public.partner_lifecycle_events TO lobbystack_app, lobbystack_readonly;
-GRANT SELECT, INSERT ON public.partner_lifecycle_events TO lobbystack_worker;
+GRANT SELECT ON public.partner_lifecycle_events TO callcenter_app, callcenter_readonly;
+GRANT SELECT, INSERT ON public.partner_lifecycle_events TO callcenter_worker;
 
 -- Whether a business of the partner answers, from where the partner stands:
 -- in every state but paused and deleted. Once the partner reached deletion,
@@ -126,7 +126,7 @@ AS $$
     )
 $$;
 REVOKE ALL ON FUNCTION app.partner_business_answers(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.partner_business_answers(uuid) TO lobbystack_app, lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.partner_business_answers(uuid) TO callcenter_app, callcenter_worker;
 
 -- Writes a step the worker just stored to the audit log of each of the
 -- partner's businesses. The worker applies a step with no business in its
@@ -156,9 +156,9 @@ BEGIN
   RETURN audited;
 END $$;
 REVOKE ALL ON FUNCTION app.audit_partner_lifecycle_step(uuid, varchar, varchar, timestamptz, varchar) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.audit_partner_lifecycle_step(uuid, varchar, varchar, timestamptz, varchar) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.audit_partner_lifecycle_step(uuid, varchar, varchar, timestamptz, varchar) TO callcenter_worker;
 
--- A partner's business is live while it's billed outside LobbyStack, or while
+-- A partner's business is live while it's billed outside Digital Construct Call Center, or while
 -- its package's Stripe subscription is paying, and only while it answers by
 -- its partner's lifecycle, as loadEntitlement says in packages/domain.
 -- Everything else is as 0142 defined it.

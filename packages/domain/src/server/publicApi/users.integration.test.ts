@@ -3,13 +3,13 @@ import { randomUUID } from "node:crypto";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 
-import { createDatabaseClient, outboxMessages, users } from "@lobbystack/db";
+import { createDatabaseClient, outboxMessages, users } from "@callcenter/db";
 
 import { generatePlatformKey, resolveConfiguredPlatformKey, resolvePlatformKeyOwner } from "./platformKeys";
 import { inviteUserForApi } from "./users";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -17,17 +17,17 @@ if (testUrl) {
   }
 }
 
-// The admin reads accounts with the lobbystack_auth role and queues email with lobbystack_app; run the same roles here.
+// The admin reads accounts with the callcenter_auth role and queues email with callcenter_app; run the same roles here.
 function roleUrl(role: string): string {
   const url = new URL(testUrl!);
   url.searchParams.set("options", `-c role=${role}`);
   return url.toString();
 }
 
-const admin = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
-const auth = testUrl ? createDatabaseClient("lobbystack_auth", { DATABASE_URL: roleUrl("lobbystack_auth") }) : undefined;
-const app = testUrl ? createDatabaseClient("lobbystack_app", { DATABASE_URL: roleUrl("lobbystack_app") }) : undefined;
-const worker = testUrl ? createDatabaseClient("lobbystack_worker", { DATABASE_URL: roleUrl("lobbystack_worker") }) : undefined;
+const admin = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
+const auth = testUrl ? createDatabaseClient("callcenter_auth", { DATABASE_URL: roleUrl("callcenter_auth") }) : undefined;
+const app = testUrl ? createDatabaseClient("callcenter_app", { DATABASE_URL: roleUrl("callcenter_app") }) : undefined;
+const worker = testUrl ? createDatabaseClient("callcenter_worker", { DATABASE_URL: roleUrl("callcenter_worker") }) : undefined;
 const emails: string[] = [];
 const accounts: string[] = [];
 

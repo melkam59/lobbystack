@@ -1,12 +1,12 @@
-import { redisSnapshotCache, type SnapshotCacheClient } from "@lobbystack/domain";
+import { redisSnapshotCache, type SnapshotCacheClient } from "@callcenter/domain";
 
-import { createRedisConnection } from "@lobbystack/jobs";
+import { createRedisConnection } from "@callcenter/jobs";
 
 let store: ReturnType<typeof createRedisConnection> | undefined;
 
 export function getWorkerSnapshotCache(): SnapshotCacheClient {
   if (!store) {
-    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "lobbystack" });
+    store = createRedisConnection({ prefix: process.env.REDIS_PREFIX ?? "callcenter" });
     store.on("error", () => undefined);
   }
   const connection = store;

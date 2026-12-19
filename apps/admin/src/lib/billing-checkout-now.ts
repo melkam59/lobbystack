@@ -1,5 +1,5 @@
-import { openBillingCheckoutNow, type DomainContext } from "@lobbystack/domain";
-import { PolarBillingProvider } from "@lobbystack/providers";
+import { openBillingCheckoutNow, type DomainContext } from "@callcenter/domain";
+import { PolarBillingProvider } from "@callcenter/providers";
 
 /**
  * How long the checkout request waits on Polar before the page waits on the

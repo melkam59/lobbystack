@@ -25,7 +25,7 @@ Replace example tenant IDs, paths, and cookie environment-variable names with sy
 
 The browser runner accepts `storageState`, a readiness selector, and optional click selectors per scenario. It runs five cold/warm pairs on desktop and five on a mobile viewport with 4× CPU throttling, 150 ms RTT, and 200 KB/s download throughput. Its longest interaction is a lab proxy, not field INP; its long-task blocking sum is not Lighthouse TBT. Missing paint or interaction observations are `null`, not a passing zero. Resource transfer excludes unavailable cross-origin sizes and document bytes. Validate field p75 LCP ≤2.5 s, INP ≤200 ms, and CLS ≤0.1 separately.
 
-For analytics, use a disposable PostgreSQL 16/pgvector database initialized with repository roles and migrations. Explicit localhost `LOBBYSTACK_APP_DATABASE_URL`, `LOBBYSTACK_AUTH_DATABASE_URL`, `LOBBYSTACK_WORKER_DATABASE_URL`, and `LOBBYSTACK_MIGRATOR_DATABASE_URL` are required. Never point fixture preparation at a shared application database.
+For analytics, use a disposable PostgreSQL 16/pgvector database initialized with repository roles and migrations. Explicit localhost `CALLCENTER_APP_DATABASE_URL`, `CALLCENTER_AUTH_DATABASE_URL`, `CALLCENTER_WORKER_DATABASE_URL`, and `CALLCENTER_MIGRATOR_DATABASE_URL` are required. Never point fixture preparation at a shared application database.
 
 ```sh
 TSX_TSCONFIG_PATH=tsconfig.base.json node --env-file=/tmp/performance-test.env --import tsx scripts/performance/analytics.ts
@@ -34,14 +34,14 @@ TSX_TSCONFIG_PATH=tsconfig.base.json node --env-file=/tmp/performance-test.env -
 Set `PERFORMANCE_BASELINE_MODULE` to an importable copy of the pre-change analytics module to enable comparison; set `PERFORMANCE_OUTPUT` to select the result file. The baseline module must resolve the same dependencies and authorization helpers as the candidate. The harness creates 1,000/10,000/100,000 calls and messages across 45 days and multiple conversations, collects planner statistics after bulk insertion, and deletes only its generated tenant/user IDs. Fixture preparation uses the owner role; timed reads and `EXPLAIN (ANALYZE, BUFFERS)` use the app role and operator RLS context. A 60-second statement timeout bounds failed experiments. Each size has three interleaved before/after repetitions of ten measured requests after warmup. Every response must exactly match the baseline and remain unchanged throughout measurement.
 
 ```sh
-pnpm exec tsx scripts/performance/compare.ts /tmp/lobbystack-performance/analytics.json
+pnpm exec tsx scripts/performance/compare.ts /tmp/callcenter-performance/analytics.json
 ```
 
 The comparison requires at least one selected scenario to improve p95 by 15% in all three repetitions and rejects missing/error samples or a repeatable regression above 5% in any included scenario. This is a local analytics gate, not a substitute for protected end-to-end scenarios.
 
 ## Evidence and limitations
 
-Raw reports now live in LobbyStack internal under `Reports/Performance/2026-09-08/`. The code repository retains the scripts and this summary.
+Raw reports now live in Digital Construct Call Center internal under `Reports/Performance/2026-09-08/`. The code repository retains the scripts and this summary.
 
 The local analytics report, `analytics-local.json`, contains all samples and app-role query plans. Median p95 across three repetitions:
 

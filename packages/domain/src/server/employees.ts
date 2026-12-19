@@ -1,8 +1,8 @@
 import { and, asc, count, desc, eq, gt, ilike, inArray, isNull, ne, or, type SQL } from "drizzle-orm";
 import { DateTime } from "luxon";
 
-import { businesses, businessHours, closures, enqueueOutbox, inOrder, services, staff, staffServiceAssignments, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { HoursWindow } from "@lobbystack/shared";
+import { businesses, businessHours, closures, enqueueOutbox, inOrder, services, staff, staffServiceAssignments, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { HoursWindow } from "@callcenter/shared";
 
 import { requireBusinessAdmin, requireBusinessMembership } from "../authz";
 import { MAX_CLOSURE_REASON_LENGTH, MAX_CLOSURES, normalizeClosures, normalizeHoursWindows } from "../hours";

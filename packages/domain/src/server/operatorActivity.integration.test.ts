@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { agents, appointments, businessMemberships, phoneNumbers, businesses, calls, contacts, conversations, createDatabaseClient, messages, services, staff, transcripts, users, widgetVisitors, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { DASHBOARD_TEST_CALL_WIDGET_ID, WIDGET_VOICE_ID } from "@lobbystack/shared";
+import { agents, appointments, businessMemberships, phoneNumbers, businesses, calls, contacts, conversations, createDatabaseClient, messages, services, staff, transcripts, users, widgetVisitors, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { DASHBOARD_TEST_CALL_WIDGET_ID, WIDGET_VOICE_ID } from "@callcenter/shared";
 
 import { getAnalytics, readAnalyticsResults } from "./analytics";
 import { deleteContact, getContactDetail, listContacts } from "./contacts";
@@ -12,14 +12,14 @@ import { hasPhoneCall, listCurrentAppointments, listPhoneLines, listRecentCalls,
 import { listCalls } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Operator activity integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -80,7 +80,7 @@ async function seed(tx: DatabaseTransaction) {
   const [service] = await tx.insert(services).values({ businessId, name: "Consultation", slug: "consultation", durationMinutes: 30 }).returning();
   const startsAt = new Date(Date.now() + 86_400_000);
   await tx.insert(appointments).values({ businessId, contactId: ids.webCaller, staffId: employee!.id, serviceId: service!.id, startsAt, endsAt: new Date(startsAt.getTime() + 30 * 60_000), timezone: "UTC", sourceChannel: "web_voice" });
-  await tx.execute(sql`set local role lobbystack_app`);
+  await tx.execute(sql`set local role callcenter_app`);
   return { db: tx as unknown as Database, businessId, userId, ids };
 }
 
@@ -147,7 +147,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
       await tx.update(calls).set({ agentId: weekend!.id }).where(and(eq(calls.businessId, businessId), eq(calls.contactId, ids.phoneOnly)));
       await tx.update(conversations).set({ agentId: evening!.id }).where(and(eq(conversations.businessId, businessId), eq(conversations.channel, "sms")));
       await tx.update(agents).set({ archivedAt: new Date() }).where(eq(agents.id, weekend!.id));
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const to = new Date(Date.now() + 60_000);
       const from = new Date(to.getTime() - 86_400_000);
       const result = await getAnalytics({ db }, { userId, businessId, from, to, previousFrom: new Date(from.getTime() - 86_400_000), granularity: "day" });
@@ -168,7 +168,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
       await tx.execute(sql`reset role`);
       const open = (transport: string, minutesAgo: number) => ({ businessId, provider: "openai_live", providerCallId: `rtc_${randomUUID()}`, transport, startedAt: new Date(Date.now() - minutesAgo * 60_000), ...(transport === "web_voice" ? { webCallMaxDurationMs: 300_000 } : {}) });
       await tx.insert(calls).values([open("voice", 2), open("web_voice", 1), open("web_voice", 60), open("voice", 3 * 60)]);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const to = new Date(Date.now() + 60_000);
       const from = new Date(to.getTime() - 86_400_000);
       const result = await getAnalytics({ db }, { userId, businessId, from, to, previousFrom: new Date(from.getTime() - 86_400_000), granularity: "day" });
@@ -186,7 +186,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
         // A session that closed before OpenAI answered the REFER keeps "preparing".
         ended("completed", "referred"), ended("transferred", "completed"), ended("transferred", "preparing"),
       ]);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const to = new Date(Date.now() + 60_000);
       const from = new Date(to.getTime() - 86_400_000);
       const result = await getAnalytics({ db }, { userId, businessId, from, to, previousFrom: new Date(from.getTime() - 86_400_000), granularity: "day" });
@@ -222,7 +222,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
         ended(120), ended(null), ended(60, { status: "transferred" }),
         ended(8), ended(300, { disposition: "spam_ended" }), ended(200, { billingExcluded: true }),
       ]);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const to = new Date(Date.now() + 60_000);
       const from = new Date(to.getTime() - 86_400_000);
       const result = await getAnalytics({ db: tx as unknown as Database }, { userId, businessId, from, to, previousFrom: new Date(from.getTime() - 86_400_000), granularity: "day" });
@@ -251,7 +251,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
         // The period before: 60 s, and a billing-excluded call Analytics leaves out.
         call(30, 60), call(31, 600, { billingExcluded: true }),
       ]);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const to = new Date(Date.now() + 60_000);
       const from = new Date(to.getTime() - 86_400_000);
       const result = await getAnalytics({ db }, { userId, businessId, from, to, previousFrom: new Date(from.getTime() - 86_400_000), granularity: "day" });
@@ -266,7 +266,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
       await tx.execute(sql`reset role`);
       const [webCall] = await tx.select({ id: calls.id }).from(calls).where(and(eq(calls.businessId, businessId), eq(calls.transport, "web_voice")));
       await tx.insert(transcripts).values({ businessId, callId: webCall!.id, sequence: 1, speaker: "caller", text: "Do you fix leaky faucets?" });
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const found = await listCalls({ db }, { userId, businessId, search: "faucet" });
       expect(found.calls.map((call) => call.id)).toEqual([webCall!.id]);
       expect(found.pagination.total).toBe(1);
@@ -311,7 +311,7 @@ describe.skipIf(!client)("operator contact and channel data under operator RLS",
       const booking = (id: string, startsAt: Date) => ({ id, businessId, contactId: ids.named, staffId: upcoming!.staffId, serviceId: upcoming!.serviceId, startsAt, endsAt: new Date(startsAt.getTime() + 30 * 60_000), timezone: "UTC", sourceChannel: "voice" });
       const [recent, old] = [randomUUID(), randomUUID()];
       await tx.insert(appointments).values([booking(recent, daysAgo(2)), booking(old, daysAgo(40))]);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       await withBusinessTransaction(db, { businessId, userId, actorType: "operator" }, async (appTx) => {
         expect((await listCurrentAppointments(appTx, businessId, new Date())).map((row) => row.id)).toEqual([recent, upcoming!.id]);
       });
@@ -327,24 +327,24 @@ async function seedWidgetBusiness(tx: DatabaseTransaction) {
   await tx.insert(users).values({ id: userId, email: `${userId}@example.invalid`, normalizedEmail: `${userId}@example.invalid` });
   await tx.insert(businessMemberships).values({ businessId, userId, role: "business_owner" });
   const db = tx as unknown as Database;
-  const as = async (role: "lobbystack_worker" | "lobbystack_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
+  const as = async (role: "callcenter_worker" | "callcenter_app") => { await tx.execute(sql.raw(`set local role ${role}`)); };
   const chat = async (visitorId: string, ...bodies: string[]) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     await registerWidgetVisitor({ db }, { businessId, visitorId });
     const { conversationId } = await getOrCreateWidgetConversation({ db }, { businessId, widgetVisitorId: visitorId });
     for (const body of bodies) await appendMessage({ db }, { businessId, conversationId, body, direction: "inbound", channel: "web_chat" });
     return conversationId;
   };
   const lead = async (visitorId: string, email: string) => {
-    await as("lobbystack_worker");
+    await as("callcenter_worker");
     return (await registerWidgetVisitor({ db }, { businessId, visitorId, name: email, email })).contactId;
   };
   const detail = async (contactId: string) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     return await getContactDetail({ db }, { userId, businessId, contactId });
   };
   const listedMessageCount = async (contactId: string) => {
-    await as("lobbystack_app");
+    await as("callcenter_app");
     const listed = await listContacts({ db }, { userId, businessId });
     return Number(listed.contacts.find((contact) => contact.id === contactId)?.messageCount);
   };
@@ -396,13 +396,13 @@ describe.skipIf(!client)("website chat attribution under RLS", () => {
       const visitorId = randomUUID();
       await chat(visitorId, "I'm Ana");
       const ana = (await lead(visitorId, "ana@example.com"))!;
-      await as("lobbystack_app");
+      await as("callcenter_app");
       await expect(deleteContact({ db }, { userId, businessId, contactId: ana })).rejects.toMatchObject({ status: 409 });
 
       // A chat that never got its contact still blocks the deletion.
       await tx.execute(sql`reset role`);
       await tx.update(conversations).set({ contactId: null }).where(eq(conversations.widgetVisitorId, visitorId));
-      await as("lobbystack_app");
+      await as("callcenter_app");
       await expect(deleteContact({ db }, { userId, businessId, contactId: ana })).rejects.toMatchObject({ status: 409 });
     });
   });
@@ -412,10 +412,10 @@ describe.skipIf(!client)("website chat attribution under RLS", () => {
       const { db, businessId, userId, as, chat, lead, detail, listedMessageCount, conversationContact } = await seedWidgetBusiness(tx);
       const visitorId = randomUUID();
       // Ana gives her details before chatting, so the dashboard can delete her.
-      await as("lobbystack_worker");
+      await as("callcenter_worker");
       await registerWidgetVisitor({ db }, { businessId, visitorId });
       const ana = (await lead(visitorId, "ana@example.com"))!;
-      await as("lobbystack_app");
+      await as("callcenter_app");
       expect(await deleteContact({ db }, { userId, businessId, contactId: ana })).toBe(true);
 
       // Ana's chat from before this change was never attributed and outlived her

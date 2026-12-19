@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { checkOperatorPhoneVerificationCode } from "@lobbystack/domain";
+import { checkOperatorPhoneVerificationCode } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

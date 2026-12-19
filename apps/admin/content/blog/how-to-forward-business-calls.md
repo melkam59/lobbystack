@@ -4,7 +4,7 @@ seoTitle: "How to forward calls: codes and settings by carrier"
 description: "How to forward calls from a business line: all-calls, busy and no-answer codes for AT&T, Verizon, T-Mobile, Comcast, Bell, Rogers and TELUS, plus VoIP settings."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Guides"
 featured: false
 coverImage: "/illustrations/how-to-forward-business-calls-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "how-to-forward-business-calls"
 
 **How to forward calls from a business line:** dial your carrier's forwarding code, or turn on forwarding in your phone system's settings. On many US lines, `*72` plus a number forwards every call and `*73` turns it off. To send only the calls you miss, use the busy and no-answer codes, such as Verizon's `*71` or T-Mobile's `**61*`.
 
-We took every code, menu path and fee below from the carrier's own support page on October 10, 2026, and linked each one. Carriers change codes and plans, so open the page for your line before you dial. LobbyStack wrote this guide and sells an AI receptionist you can forward calls to.
+We took every code, menu path and fee below from the carrier's own support page on October 10, 2026, and linked each one. Carriers change codes and plans, so open the page for your line before you dial. Digital Construct wrote this guide and sells an AI receptionist you can forward calls to.
 
 ## What are the types of call forwarding?
 
@@ -125,7 +125,7 @@ In the [Grasshopper admin portal](https://support.grasshopper.com/help/forward-i
 
 Turn on busy and no-answer forwarding to the service's number, and leave all-calls forwarding off. Your phone rings first, and the service gets the calls your team can't take. Add unreachable forwarding if you also want coverage when a mobile is off or out of signal.
 
-1. **Get the service's number.** With LobbyStack, that's your LobbyStack number, available in the US, Canada, Puerto Rico, the UK, Australia and New Zealand. Pick one in your line's country: AT&T, Verizon, T-Mobile and Spectrum Mobile don't forward to international numbers, and TELUS forwards only within North America.
+1. **Get the service's number.** With Digital Construct, that's your Digital Construct number, available in the US, Canada, Puerto Rico, the UK, Australia and New Zealand. Pick one in your line's country: AT&T, Verizon, T-Mobile and Spectrum Mobile don't forward to international numbers, and TELUS forwards only within North America.
 2. **Turn on busy and no-answer forwarding.** Use the codes above, or the Busy Line & Missed Calls or Missed calls setting in your portal. Skip `*72` for overflow, because it forwards every call before your phone rings.
 3. **Set the ring time.** T-Mobile lets you pick 5 to 30 seconds and TELUS 10, 20 or 30. Grasshopper defaults to 25 seconds and Ooma Office to 12. Verizon's `*71` forwards after 3 to 6 rings and Bell Business Phone's `*92` after 4. A short delay sends calls your team could have answered; a long one keeps callers waiting.
 4. **Check your voicemail.** AT&T says forwarding replaces voicemail, and Spectrum Mobile says unanswered calls skip it. Rogers says conditional forwarding won't work while voicemail is on, so ask Rogers to turn voicemail off on that line if your codes don't take.
@@ -135,11 +135,11 @@ Turn on busy and no-answer forwarding to the service's number, and leave all-cal
 
 For after-hours coverage, turn on all-calls forwarding when you close and turn it off when you open: on Verizon, `*72` and the number at 6 p.m., then `*73` at 8 a.m. Some systems let you set a schedule instead, such as RingCentral's After hours call handling and Grasshopper's forwarding schedules. For full-time answering, leave all-calls forwarding on. Our [after-hours answering service](/solutions/after-hours-answering-service/) page covers emergency rules for nights and weekends.
 
-### Where LobbyStack fits
+### Where Digital Construct fits
 
-LobbyStack answers the calls your carrier forwards to its number. It has no built-in overflow schedule, so your forwarding rule decides which calls it gets. A caller you miss can still get answers from your business information and book a time in your Google Calendar, Cal.com or Calendly. The receptionist also takes messages, emails your team an alert, and transfers urgent calls to your transfer number. Each call gets a summary, a transcript and a recording in the dashboard. The receptionist speaks 70+ languages on OpenAI GPT-Live.
+Digital Construct answers the calls your carrier forwards to its number. It has no built-in overflow schedule, so your forwarding rule decides which calls it gets. A caller you miss can still get answers from your business information and book a time in your Google Calendar, Cal.com or Calendly. The receptionist also takes messages, emails your team an alert, and transfers urgent calls to your transfer number. Each call gets a summary, a transcript and a recording in the dashboard. The receptionist speaks 70+ languages on OpenAI GPT-Live.
 
-Set the transfer number to a phone that doesn't forward its missed calls back to LobbyStack. Otherwise a transfer nobody answers can land on the receptionist again. To decide what it should say on each call, start from these [phone answering scripts](/blog/phone-answering-script/). If you're still weighing a person against software, read [what a phone answering service is](/blog/what-is-a-phone-answering-service/) and [where voicemail still works](/blog/ai-receptionist-vs-voicemail/).
+Set the transfer number to a phone that doesn't forward its missed calls back to Digital Construct. Otherwise a transfer nobody answers can land on the receptionist again. To decide what it should say on each call, start from these [phone answering scripts](/blog/phone-answering-script/). If you're still weighing a person against software, read [what a phone answering service is](/blog/what-is-a-phone-answering-service/) and [where voicemail still works](/blog/ai-receptionist-vs-voicemail/).
 
 ## Does call forwarding cost extra?
 
@@ -153,7 +153,7 @@ It can. Some carriers bill forwarded calls as minutes on your plan, add long-dis
 | [TELUS mobility](https://www.telus.com/en/support/article/call-forward-mobile) | Call Forwarding North America features include 3,000 minutes a month to Canadian or US numbers, then 75¢ a minute. Without the feature on your plan, TELUS bills forwarded minutes pay-per-use |
 | AT&T Phone for Business, T-Mobile, Comcast Business, Spectrum Mobile, Bell Business Phone, Rogers | The pages we checked list no forwarding fee. Ask your carrier |
 
-Bell and TELUS quote Canadian dollars. At Bell's pay-per-use rate, 40 missed calls of 3 minutes each (120 minutes) would add C$30 to the mobile bill. On LobbyStack Starter, the same 120 minutes fit inside the 150 minutes included for $30 a month. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds.
+Bell and TELUS quote Canadian dollars. At Bell's pay-per-use rate, 40 missed calls of 3 minutes each (120 minutes) would add C$30 to the mobile bill. On Digital Construct Starter, the same 120 minutes fit inside the 150 minutes included for $30 a month. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds.
 
 ## Questions about forwarding business calls
 
@@ -175,8 +175,8 @@ It depends on the carrier. Verizon says you manage forwarding from the mobile ph
 
 ### Can I forward business calls to an AI receptionist?
 
-Yes. You forward to the AI receptionist's phone number like any other number. Ooma Office needs a shared external line, a Pro Plus feature, to reach an outside number. Google Voice is the exception: Google says forwarding to an automated system is unsupported. With LobbyStack, forward to your LobbyStack number. Free includes a phone number for 14 days, and Starter or Pro keeps it.
+Yes. You forward to the AI receptionist's phone number like any other number. Ooma Office needs a shared external line, a Pro Plus feature, to reach an outside number. Google Voice is the exception: Google says forwarding to an automated system is unsupported. With Digital Construct, forward to your Digital Construct number. Free includes a phone number for 14 days, and Starter or Pro keeps it.
 
 ## Hear the receptionist before you forward a line
 
-LobbyStack's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Dial your no-answer code to send it only the calls you miss, and see how it handles them. To keep the number, Starter costs $30 a month ($24 a month billed annually) for 150 minutes, with no setup fee, and you can cancel without a fee. [Start free](https://app.lobbystack.com/en/signup) or [compare plans](/pricing/).
+Digital Construct's Free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Dial your no-answer code to send it only the calls you miss, and see how it handles them. To keep the number, Starter costs $30 a month ($24 a month billed annually) for 150 minutes, with no setup fee, and you can cancel without a fee. [Start free](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or [compare plans](/pricing/).

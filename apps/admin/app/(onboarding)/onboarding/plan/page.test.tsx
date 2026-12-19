@@ -4,13 +4,13 @@ const fixture = vi.hoisted(() => ({
   state: { businessId: "business-1" as string | null, stage: "attribution", steps: ["create_business", "website", "attribution"] },
 }));
 
-vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-lobbystack-brand": "host" }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-callcenter-brand": "host" }) }));
 // Next's redirect throws, so nothing after it runs.
 vi.mock("next/navigation", () => ({ redirect: (path: string) => { throw new Error(`redirect:${path}`); } }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => ({ user: { id: "owner" } }) }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: {} }) }));
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     canVisitOnboardingStage: actual.canVisitOnboardingStage,
     resolveOnboardingRoute: actual.resolveOnboardingRoute,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getNotificationPreferences, normalizeOperatorNotificationEventPreferences, setNotificationPreferences } from "@lobbystack/domain";
+import { getNotificationPreferences, normalizeOperatorNotificationEventPreferences, setNotificationPreferences } from "@callcenter/domain";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 import { hasVerifiedPhone } from "@/lib/verified-phone";

@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, GripVertical, MoreHorizontal, Pause, Pencil, Play, 
 import { toast } from "sonner";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ruleChannels, type RuleChannel } from "@lobbystack/shared";
+import { ruleChannels, type RuleChannel } from "@callcenter/shared";
 
 import { useActiveBusiness } from "@/hooks/use-active-business";
 import { useSetupAction } from "@/lib/use-setup-action";

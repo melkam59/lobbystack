@@ -7,7 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import { paidPartnerTierSlugs, partnerTierCatalog, type BillingInterval, type PaidPartnerTierSlug, type PartnerTierSlug } from "@lobbystack/shared";
+import { paidPartnerTierSlugs, partnerTierCatalog, type BillingInterval, type PaidPartnerTierSlug, type PartnerTierSlug } from "@callcenter/shared";
 import { formatMoney } from "@/components/billing-spending-cap";
 import { PageHeader } from "@/components/page-header";
 import { PoolOverageSection, PoolUsageSection, type PoolOverage, type PoolUsage } from "@/components/partner-pool-surface";

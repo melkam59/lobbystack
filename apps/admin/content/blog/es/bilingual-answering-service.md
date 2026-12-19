@@ -4,7 +4,7 @@ seoTitle: "Recepcionista bilingüe: precios 2026 y horario en español"
 description: "Recepcionista bilingüe por teléfono: compare servicios con personas y con IA en noviembre de 2026 por horario en español, cargos, idiomas y precio a 40 y 100 llamadas."
 pubDate: 2026-11-26T09:00:00-05:00
 updatedDate: 2026-11-26T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/bilingual-answering-service-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "bilingual-answering-service"
 
 Un servicio de **recepcionista bilingüe** contesta las llamadas de su negocio en inglés y en un segundo idioma, casi siempre español. En noviembre de 2026, en EE. UU., servicios con personas como PATLive, Specialty Answering Service y Ruby cuestan de $188 a $485 por 40 llamadas al mes, y varios limitan el español al horario de día. Las recepcionistas con IA contestan en español a cualquier hora y cuestan de $30 a $149 por las mismas llamadas.
 
-LobbyStack publica esta comparativa y vende una recepcionista con IA, así que la encontrará en la sección de IA con sus límites explicados. No tiene agentes humanos: si alguien que habla español pide hablar con una persona, la llamada llega a su propio equipo.
+Digital Construct publica esta comparativa y vende una recepcionista con IA, así que la encontrará en la sección de IA con sus límites explicados. No tiene agentes humanos: si alguien que habla español pide hablar con una persona, la llamada llega a su propio equipo.
 
 **Precios revisados el 26 de noviembre de 2026.** Ese día leímos cada precio en el sitio del proveedor, en dólares estadounidenses antes de impuestos, junto con su página bilingüe o de idiomas. Para ver todo el mercado, consulte [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
@@ -29,7 +29,7 @@ Elija con dos preguntas: ¿a qué hora llaman sus clientes que hablan español? 
 - **Posh, la mejor para español entre semana:** recepcionistas bilingües de lunes a viernes, de 8 a. m. a 6 p. m., hora del Este, desde $130 al mes por 50 minutos.
 - **Smith.ai (recepcionistas), la mejor para llamadas de admisión largas:** agentes humanos 24/7 en inglés o español, con cobro por llamada, más $1.00 por llamada por una línea en español.
 - **Upfirst, la mejor IA económica para muchos idiomas:** más de 35 idiomas y transcripciones traducidas al suyo, desde $24.95 al mes por 30 llamadas.
-- **LobbyStack (la nuestra), la mejor para quienes llaman en idiomas además del español:** más de 70 idiomas, citas y transferencias por $30 al mes con 150 minutos.
+- **Digital Construct (la nuestra), la mejor para quienes llaman en idiomas además del español:** más de 70 idiomas, citas y transferencias por $30 al mes con 150 minutos.
 
 ## ¿Cómo se comparan los servicios de recepcionista bilingüe?
 
@@ -48,7 +48,7 @@ La tabla incluye cinco servicios con personas y cinco con IA. Cobran por minuto,
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA | Inglés, español | 24/7 | Ninguno | $45 | $212.50 |
 | [Rosie](https://heyrosie.com/pricing) | IA | Inglés, español | 24/7 | Ninguno | $49, o $149 para agendar | $149 |
 | [My AI Front Desk](https://www.myaifrontdesk.com/pricing) | IA | Más de 20 | 24/7 | Ninguno | $99 | Hasta $124 |
-| [LobbyStack](/es/pricing/) (la nuestra) | IA | Más de 70 | 24/7 | Ninguno | $30 | $60 |
+| [Digital Construct](/es/pricing/) (la nuestra) | IA | Más de 70 | 24/7 | Ninguno | $30 | $60 |
 
 La sección de costos más abajo muestra el plan y el cálculo detrás de cada celda. Abby Connect no aparece en la tabla porque su página de precios no indica una tarifa por excedente.
 
@@ -100,9 +100,9 @@ Rosie cuesta $49 al mes por 250 minutos, $149 por 1,000 y $299 por 2,000, con un
 
 My AI Front Desk cuesta $99 al mes, o $79 con pago anual, por 200 minutos de voz, chat en el sitio web, mensajes de texto en ambos sentidos y un CRM integrado ([página de precios](https://www.myaifrontdesk.com/pricing)). La página indica más de 20 idiomas y una prueba de 7 días. Después de 200 minutos, un minuto de voz cuesta 25 créditos, o $0.25. El plan incluye además una cantidad mensual de créditos que puede bajar ese monto, por eso la tabla dice "hasta $124" a 100 llamadas.
 
-### LobbyStack (la nuestra): la mejor para quienes llaman en idiomas además del español
+### Digital Construct (la nuestra): la mejor para quienes llaman en idiomas además del español
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos y luego $0.18. Con pago anual cuestan $24 y $80 al mes, y ningún plan cobra instalación. LobbyStack cuenta el uso por segundo y no cobra el spam ni las llamadas de menos de 10 segundos.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos y luego $0.20 por minuto. Pro cuesta $100 por 500 minutos y luego $0.18. Con pago anual cuestan $24 y $80 al mes, y ningún plan cobra instalación. Digital Construct cuenta el uso por segundo y no cobra el spam ni las llamadas de menos de 10 segundos.
 
 Cada llamada empieza en el idioma predeterminado de su negocio, que puede ser español o inglés, y la recepcionista cambia cuando la persona habla otro, entre más de 70 idiomas con OpenAI GPT-Live. Un ajuste aparte, el idioma del equipo, define en qué idioma escribe los mensajes, notas y solicitudes para usted, así que una llamada en vietnamita o en inglés le llega en español. Agenda en Google Calendar, Cal.com o Calendly, envía confirmaciones por texto a números de EE. UU., Canadá y Puerto Rico cuando la persona acepta y transfiere las llamadas urgentes a su equipo.
 
@@ -125,13 +125,13 @@ Cada línea muestra la opción más barata para 40 llamadas (120 minutos) y lueg
 - **Smith.ai AI Receptionist:** 25 gratis + 15 x $3.00 = $45; $150 + 25 x $2.50 = $212.50
 - **Rosie:** $49 para mensajes y enlaces de reserva, o $149 para agendar y transferir; $149, porque 300 minutos superan los 250 del plan de $49
 - **My AI Front Desk:** $99; $99 + 100 x $0.25 = $124 antes de su cantidad mensual de créditos
-- **LobbyStack (la nuestra):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (la nuestra):** $30; $30 + 150 x $0.20 = $60
 
 ### Cargos que cambian la factura
 
 Smith.ai cobra $1.50 por llamada por agendar y $1.00 por llamada por la línea en español, así que una llamada en español con cita cuesta $2.50 más que la llamada misma. SAS cobra $0.10 por minuto por transferirle una llamada. Upfirst cobra $9.95 al mes por cada agente adicional. Ruby y Posh cobran por minuto, así que una llamada larga en español en la que hay que repetir o deletrear cuesta más ahí que en Smith.ai.
 
-LobbyStack no cobra instalación en ningún plan. En Starter y Pro, el dueño puede fijar un límite mensual de gasto por excedente, y LobbyStack no fija ninguno de forma predeterminada. Cuando el gasto llega al límite, las nuevas llamadas reciben tono de ocupado.
+Digital Construct no cobra instalación en ningún plan. En Starter y Pro, el dueño puede fijar un límite mensual de gasto por excedente, y Digital Construct no fija ninguno de forma predeterminada. Cuando el gasto llega al límite, las nuevas llamadas reciben tono de ocupado.
 
 ## ¿Qué pasa con una llamada en español fuera del horario en español?
 
@@ -150,10 +150,10 @@ Una persona atiende mejor las llamadas difíciles: alguien con un acento regiona
 | Lo que necesita la llamada | Servicio con personas | Recepcionista con IA |
 |---|---|---|
 | Español a las 2 a. m. | Ruby, Smith.ai, quizá SAS | Todas |
-| Un idioma distinto del español | Ninguno de los cinco servicios con personas de esta lista | Upfirst (más de 35), My AI Front Desk (más de 20), LobbyStack (más de 70) |
+| Un idioma distinto del español | Ninguno de los cinco servicios con personas de esta lista | Upfirst (más de 35), My AI Front Desk (más de 20), Digital Construct (más de 70) |
 | Una persona con criterio propio | Sí | Transfiere a su equipo |
-| Citas en español | Sí; Smith.ai cobra $1.50 por llamada | Rosie desde $149, Upfirst, Smith.ai AI, LobbyStack |
-| Un mensaje escrito en su idioma | Ruby transmite los mensajes en inglés | Upfirst traduce la transcripción; LobbyStack escribe en el idioma de su equipo |
+| Citas en español | Sí; Smith.ai cobra $1.50 por llamada | Rosie desde $149, Upfirst, Smith.ai AI, Digital Construct |
+| Un mensaje escrito en su idioma | Ruby transmite los mensajes en inglés | Upfirst traduce la transcripción; Digital Construct escribe en el idioma de su equipo |
 | Costo predecible con 100 llamadas | De $384 a $1,160 | De $60 a $212.50 |
 
 Si su negocio está en Quebec o en otra parte de Canadá, su segundo idioma probablemente sea el francés y no el español. Los cinco servicios con personas de esta lista solo nombran inglés y español en las páginas que revisamos, y el centro de ayuda de Ruby dice que [no ofrece otros idiomas](https://rubyhelpcenter.helpjuice.com/do-you-offer-receptionist-service-in-languages-other-than-english-or-spanish). Nuestra guía de [servicios de atención telefónica en Quebec](/es/blog/phone-answering-service-quebec/) reúne servicios que contestan en francés e inglés.
@@ -174,7 +174,7 @@ Llame como cliente nuevo que pide un presupuesto, como cliente actual que cambia
 
 ### 4. Conserve el número de su negocio
 
-Pregunte a cada finalista si contesta mediante desvío de llamadas desde su número actual. LobbyStack lo hace, así que sus clientes siguen marcando el número de su camioneta, su sitio web y su perfil de Google.
+Pregunte a cada finalista si contesta mediante desvío de llamadas desde su número actual. Digital Construct lo hace, así que sus clientes siguen marcando el número de su camioneta, su sitio web y su perfil de Google.
 
 ## Preguntas sobre servicios de recepcionista bilingüe
 
@@ -192,15 +192,15 @@ Ruby y las recepcionistas humanas de Smith.ai dicen contestar en español 24/7, 
 
 ### ¿Un servicio de atención telefónica puede contestar en idiomas además del español?
 
-Los cinco servicios con personas de esta lista solo nombran inglés y español en las páginas que revisamos. Las recepcionistas con IA van más lejos: My AI Front Desk indica más de 20 idiomas, Upfirst más de 35 y LobbyStack más de 70.
+Los cinco servicios con personas de esta lista solo nombran inglés y español en las páginas que revisamos. Las recepcionistas con IA van más lejos: My AI Front Desk indica más de 20 idiomas, Upfirst más de 35 y Digital Construct más de 70.
 
 ### ¿Una recepcionista con IA puede cambiar de idioma durante la llamada?
 
-Sí. Upfirst dice que su recepcionista cambia de idioma automáticamente, y Smith.ai que su IA detecta inglés o español y sigue en ese idioma. LobbyStack cambia cuando la persona lo pide o habla claramente otro idioma. Pruébelo empezando una llamada en inglés y pasando al español.
+Sí. Upfirst dice que su recepcionista cambia de idioma automáticamente, y Smith.ai que su IA detecta inglés o español y sigue en ese idioma. Digital Construct cambia cuando la persona lo pide o habla claramente otro idioma. Pruébelo empezando una llamada en inglés y pasando al español.
 
 ## Cómo revisamos estos servicios
 
-Leímos cada precio y cada afirmación el 26 de noviembre de 2026, en el sitio del proveedor. Comparamos formas de cobro distintas solo con el volumen de llamadas de arriba y dejamos fuera a los proveedores cuya tarifa por excedente no encontramos. Un idioma o un horario en la tabla significa que el sitio del proveedor lo afirma; no probamos el español de cada servicio. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en febrero de 2027.
+Leímos cada precio y cada afirmación el 26 de noviembre de 2026, en el sitio del proveedor. Comparamos formas de cobro distintas solo con el volumen de llamadas de arriba y dejamos fuera a los proveedores cuya tarifa por excedente no encontramos. Un idioma o un horario en la tabla significa que el sitio del proveedor lo afirma; no probamos el español de cada servicio. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). Nuestra próxima revisión de precios será en febrero de 2027.
 
 Fuentes:
 
@@ -218,7 +218,7 @@ Fuentes:
 
 - **Una persona en cada llamada en español, de día y de noche:** Ruby, o Smith.ai si sus llamadas son de admisión largas.
 - **Una persona en las llamadas en español de día, con poco presupuesto:** PATLive o Specialty Answering Service.
-- **Español a cualquier hora con la factura más baja:** Upfirst o LobbyStack.
-- **Clientes que hablan vietnamita, portugués, polaco u otro idioma además del español, con citas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes:** LobbyStack.
+- **Español a cualquier hora con la factura más baja:** Upfirst o Digital Construct.
+- **Clientes que hablan vietnamita, portugués, polaco u otro idioma además del español, con citas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes:** Digital Construct.
 
-¿Quiere oír a LobbyStack cambiar al español antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare los planes en la [página de precios de LobbyStack](/es/pricing/) o vea todo el mercado en [los mejores servicios de atención telefónica para pequeñas empresas](/es/blog/best-answering-service-for-small-business/).
+¿Quiere oír a Digital Construct cambiar al español antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Luego compare los planes en la [página de precios de Digital Construct](/es/pricing/) o vea todo el mercado en [los mejores servicios de atención telefónica para pequeñas empresas](/es/blog/best-answering-service-for-small-business/).

@@ -1,9 +1,9 @@
 ---
 name: seo-blog-post
-description: Research and write a LobbyStack blog post for search using live OpenSEO keyword and Search Console data, then ship it in English, French, Spanish, and Serbian on the marketing site in apps/admin. Use whenever someone wants a new blog post, article, guide, comparison, or "X alternative" post for lobbystack.com, asks what the blog should cover next, wants keyword research for a post, or wants to refresh an existing post so it ranks, even if they don't mention OpenSEO, SEO, or translations.
+description: Research and write a Digital Construct Call Center blog post for search using live OpenSEO keyword and Search Console data, then ship it in English, French, Spanish, and Serbian on the marketing site in apps/admin. Use whenever someone wants a new blog post, article, guide, comparison, or "X alternative" post for callcenter.srv1912542.hstgr.cloud, asks what the blog should cover next, wants keyword research for a post, or wants to refresh an existing post so it ranks, even if they don't mention OpenSEO, SEO, or translations.
 ---
 
-# SEO blog post for LobbyStack
+# SEO blog post for Digital Construct Call Center
 
 This skill runs the whole path from keyword to merged-ready post:
 
@@ -22,7 +22,7 @@ Other skills supply the craft at each step; load each one when you reach its ste
 
 - **The user named a topic or keyword:** go to step 2.
 - **The user asked what to write:** load `content-strategy` and feed it OpenSEO data in place of the Ahrefs or Semrush exports it expects: Search Console queries we already get impressions for, our ranked keywords, keyword gaps against two or three competitors, and keyword ideas from seed terms. Return a shortlist of 5 to 10 topics (keyword, US volume, difficulty, intent, why we can win, which existing page it supports) and let the user pick.
-- **Check for cannibalization before going further.** Grep the titles, `seoTitle`s, and descriptions in `apps/admin/content/blog/*.md` and the solution pages (`apps/admin/src/marketing/lib/seo-landing-pages.ts`, its `fr-`, `es-`, and `sr-` copies, and `apps/admin/src/marketing/lib/solution-details.ts`) for the keyword. Also check Search Console (`get_search_console_performance` with dimensions `['query','page']`) and `get_ranked_keywords` for a LobbyStack URL Google already shows for it. If a page already targets the query, propose refreshing that page (the `copy-editing` skill has a content-refresh mode) instead of writing a new one. Two LobbyStack pages chasing one query split the rankings between them.
+- **Check for cannibalization before going further.** Grep the titles, `seoTitle`s, and descriptions in `apps/admin/content/blog/*.md` and the solution pages (`apps/admin/src/marketing/lib/seo-landing-pages.ts`, its `fr-`, `es-`, and `sr-` copies, and `apps/admin/src/marketing/lib/solution-details.ts`) for the keyword. Also check Search Console (`get_search_console_performance` with dimensions `['query','page']`) and `get_ranked_keywords` for a Digital Construct Call Center URL Google already shows for it. If a page already targets the query, propose refreshing that page (the `copy-editing` skill has a content-refresh mode) instead of writing a new one. Two Digital Construct Call Center pages chasing one query split the rankings between them.
 
 ## 2. Keyword research
 
@@ -32,7 +32,7 @@ Run `get_keyword_metrics` for the candidate, then `research_keywords` with it as
 - 3 to 8 secondary keywords with the same intent, ones a single page could rank for together
 - the questions people ask, from question-form keywords in the `research_keywords` rows and from Search Console queries
 
-How to judge a keyword for lobbystack.com today:
+How to judge a keyword for callcenter.srv1912542.hstgr.cloud today:
 
 - **The domain is young.** In October 2026 it ranked for about a dozen US keywords, all between positions 29 and 95. Re-check with `get_ranked_keywords` each session. Until that changes, favor keyword difficulty of 20 or less, and SERPs where the top 10 has forums, YouTube, thin listicles, or small sites. A 90-a-month keyword we can reach page one for is worth more than a 49,000-a-month keyword we can't.
 - **Watch for spikes.** Compare `search_volume` with the `monthly_searches` history. "ai receptionist" jumped from about 5,400 to 450,000 in August 2026. Plan on the baseline, not the spike.
@@ -90,10 +90,10 @@ Follow [references/repo-rules.md](references/repo-rules.md): frontmatter limits,
 From the repo root:
 
 ```bash
-pnpm --filter @lobbystack/admin exec vitest run src/marketing
-pnpm --filter @lobbystack/admin typecheck
-pnpm --filter @lobbystack/admin build
-pnpm --filter @lobbystack/admin marketing:validate
+pnpm --filter @callcenter/admin exec vitest run src/marketing
+pnpm --filter @callcenter/admin typecheck
+pnpm --filter @callcenter/admin build
+pnpm --filter @callcenter/admin marketing:validate
 ```
 
 Add the post to the research log with `update_project_context` (`appendResearchLog`): "Blog post: <slug>, primary keyword <keyword> (<US volume>, KD <difficulty>)", plus the PR number once there is one.

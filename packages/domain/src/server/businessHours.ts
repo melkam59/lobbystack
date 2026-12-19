@@ -3,9 +3,9 @@ import { createHash } from "node:crypto";
 import { and, asc, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 
 import { countKnowledgeTokens } from "../knowledgeRanking";
-import { businesses, businessHours, enqueueOutbox, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, businessHours, enqueueOutbox, knowledgeChunks, knowledgeDocuments, knowledgeSnippets, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
 import { BUSINESS_KNOWLEDGE_SCOPE, documentInScope, snippetInScope } from "./knowledgeScope";
-import type { HoursWindow } from "@lobbystack/shared";
+import type { HoursWindow } from "@callcenter/shared";
 
 import { normalizeHoursWindows, sameHoursWindows } from "../hours";
 import { enqueueBusinessProfileRefresh } from "./businessProfile";

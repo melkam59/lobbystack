@@ -78,10 +78,10 @@ REVOKE ALL ON FUNCTION app.resolve_business_by_gateway_session(text) FROM PUBLIC
 REVOKE ALL ON FUNCTION app.resolve_business_by_message(text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.resolve_business_by_slug(text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION app.resolve_business_by_invitation(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_phone(text) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_call(text) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_call_id(uuid) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_gateway_session(text) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_message(text) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_slug(text) TO lobbystack_app, lobbystack_worker;
-GRANT EXECUTE ON FUNCTION app.resolve_business_by_invitation(text) TO lobbystack_app;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_phone(text) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_call(text) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_call_id(uuid) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_gateway_session(text) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_message(text) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_slug(text) TO callcenter_app, callcenter_worker;
+GRANT EXECUTE ON FUNCTION app.resolve_business_by_invitation(text) TO callcenter_app;

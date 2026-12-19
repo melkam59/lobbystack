@@ -2,14 +2,14 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq } from "drizzle-orm";
 
-import { billingAccounts, businessMemberships, businesses, createDatabaseClient, onboardingNumberClaimEvents, phoneNumbers, users, withBusinessTransaction } from "@lobbystack/db";
-import { checkOnboardingPhoneVerificationCode, claimNumberProvisioning, completeNumberProvisioning, reserveOnboardingNumberClaim, reserveReplacementNumberClaim, searchBusinessNumberInventory, skipOnboardingNumber, startOnboardingPhoneVerification, type NumberSelection, type OnboardingPhoneVerifyProvider } from "@lobbystack/domain";
+import { billingAccounts, businessMemberships, businesses, createDatabaseClient, onboardingNumberClaimEvents, phoneNumbers, users, withBusinessTransaction } from "@callcenter/db";
+import { checkOnboardingPhoneVerificationCode, claimNumberProvisioning, completeNumberProvisioning, reserveOnboardingNumberClaim, reserveReplacementNumberClaim, searchBusinessNumberInventory, skipOnboardingNumber, startOnboardingPhoneVerification, type NumberSelection, type OnboardingPhoneVerifyProvider } from "@callcenter/domain";
 import { handleJob } from "../apps/worker/src/handlers";
 
 function assert(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
 
 async function main(): Promise<void> {
-  const auth = createDatabaseClient("lobbystack_auth"); const app = createDatabaseClient("lobbystack_app"); const worker = createDatabaseClient("lobbystack_worker");
+  const auth = createDatabaseClient("callcenter_auth"); const app = createDatabaseClient("callcenter_app"); const worker = createDatabaseClient("callcenter_worker");
   const userId = randomUUID(); const businessId = randomUUID(); const foreignBusinessId = randomUUID();
   // Two owners on Free, each in a workspace of their own, for the free trial's mobile.
   const trialOwners = [{ userId: randomUUID(), businessId: randomUUID() }, { userId: randomUUID(), businessId: randomUUID() }] as const;

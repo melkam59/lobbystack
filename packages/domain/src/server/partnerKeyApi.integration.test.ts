@@ -2,9 +2,9 @@ import { createHash, randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, businesses, businessInvitations, createDatabaseClient, outboxMessages, partnerApiIdempotencyKeys, partnerInvitations, partnerMembers, prospectDemos, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
-import { FakeStripeConnect } from "@lobbystack/providers/stripe/fakeStripeConnect";
-import type { ApiKeyScope } from "@lobbystack/shared";
+import { auditLogs, businesses, businessInvitations, createDatabaseClient, outboxMessages, partnerApiIdempotencyKeys, partnerInvitations, partnerMembers, prospectDemos, users, type Database, type DatabaseTransaction } from "@callcenter/db";
+import { FakeStripeConnect } from "@callcenter/providers/stripe/fakeStripeConnect";
+import type { ApiKeyScope } from "@callcenter/shared";
 
 import { forgetCachedBrands } from "./brands";
 import type { TemplateStorage } from "./businessTemplates";
@@ -60,14 +60,14 @@ import { acceptInvitation } from "./tenancy";
 // missing scopes are in apps/admin's http.test.ts.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Partner key API integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const TIER_PRODUCTS = Object.fromEntries(["STARTER", "GROWTH", "SCALE"].flatMap((tier) => ["MONTHLY", "ANNUAL"].map((interval) => [`POLAR_PARTNER_${tier}_${interval}_PRODUCT_ID`, `prod_${tier.toLowerCase()}_${interval.toLowerCase()}`])));
@@ -93,7 +93,7 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
   await expect(client!.db.transaction(async (tx) => {
     // Tests that write the deployment's one tier billing row take this first, as partnerBilling's do.
     await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('test:partner_tier_billing', 0))`);
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     await run(tx);
     throw rollback;
   })).rejects.toBe(rollback);
@@ -104,20 +104,20 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
-/** The worker's context, as the v1 routes apply a template with it: each transaction runs as lobbystack_worker. */
+/** The worker's context, as the v1 routes apply a template with it: each transaction runs as callcenter_worker. */
 function workerContext(tx: DatabaseTransaction): DomainContext {
   const db = {
     async transaction<T>(callback: (inner: DatabaseTransaction) => Promise<T>): Promise<T> {
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       try {
         return await tx.transaction(callback);
       } finally {
         await tx.execute(sql`reset session authorization`);
-        await tx.execute(sql`set local role lobbystack_app`);
+        await tx.execute(sql`set local role callcenter_app`);
       }
     },
   };
@@ -350,7 +350,7 @@ describe.skipIf(!testUrl)("the v1 Partner endpoints with a partner's own keys, a
       expect(await refusal(archivePartnerPackageForApi(bright.context, brightKey, made.id))).toMatchObject({ status: 404 });
       expect(await listPartnerPackagesForApi(bright.context, brightKey)).toEqual([]);
 
-      // Selling it to a business, then billing it outside LobbyStack again.
+      // Selling it to a business, then billing it outside Digital Construct Call Center again.
       const businessId = await acme.business("Harbor Dental");
       const businessKey = await acme.key(["partner:read", "partner.businesses:write"]);
       expect(await getPartnerBusinessBillingForApi(acme.context, businessKey, businessId)).toMatchObject({ kind: "outside", package_id: null });
@@ -643,7 +643,7 @@ describe.skipIf(!testUrl)("the v1 Partner endpoints with a partner's own keys, a
 
       expect(await refusal(updatePartnerBusinessBillingForApi(acme.context, key, business.id, { package_id: made.id }))).toMatchObject({ status: 409, message: expect.stringContaining("no owner") });
       expect(await getPartnerBusinessBillingForApi(acme.context, key, business.id)).toMatchObject({ kind: "outside" });
-      // Billing it outside LobbyStack needs nobody to pay.
+      // Billing it outside Digital Construct Call Center needs nobody to pay.
       expect(await updatePartnerBusinessBillingForApi(acme.context, key, business.id, { package_id: null })).toMatchObject({ kind: "outside" });
 
       // Someone an invitation still reaches can pay, until it runs out.

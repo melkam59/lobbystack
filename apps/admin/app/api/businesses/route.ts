@@ -1,8 +1,8 @@
-import { isRuntimeLocale } from "@lobbystack/shared";
+import { isRuntimeLocale } from "@callcenter/shared";
 import { NextResponse } from "next/server";
 
-import { attributeBusiness, createBusiness, deleteBusiness, ianaTimeZone, listUserBusinesses, updateBusiness } from "@lobbystack/domain";
-import { PolarBillingProvider } from "@lobbystack/providers";
+import { attributeBusiness, createBusiness, deleteBusiness, ianaTimeZone, listUserBusinesses, updateBusiness } from "@callcenter/domain";
+import { PolarBillingProvider } from "@callcenter/providers";
 import { jsonError } from "@/lib/api-helpers";
 import { requestBrowserTimezone } from "@/lib/browser-timezone";
 import { requestTrialDeviceHash } from "@/lib/trial-device";

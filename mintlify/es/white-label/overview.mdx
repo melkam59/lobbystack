@@ -1,20 +1,20 @@
 ---
 title: "Revenda un agente con IA de marca blanca"
-description: "Venda el agente con IA de LobbyStack a sus clientes con su propia marca, gestione a cada cliente desde la consola de socios y cóbreles a través de su propia cuenta de pagos."
+description: "Venda el agente con IA de Digital Construct Call Center a sus clientes con su propia marca, gestione a cada cliente desde la consola de socios y cóbreles a través de su propia cuenta de pagos."
 sidebarTitle: "Resumen de la marca blanca"
 contentType: "Conceptual"
 ---
 
 import PartnerPrompt from "/snippets/es/setup-prompts/partner.mdx";
 
-La marca blanca le permite vender el agente con IA de LobbyStack a los negocios que atiende, con el nombre de su empresa. Sus clientes inician sesión en su dirección, ven su logotipo, reciben correos de usted y le pagan directamente. Usted configura y da soporte a cada cliente desde la consola de socios, y le paga a LobbyStack un nivel mensual por los minutos y chats que comparten sus clientes.
+La marca blanca le permite vender el agente con IA de Digital Construct Call Center a los negocios que atiende, con el nombre de su empresa. Sus clientes inician sesión en su dirección, ven su logotipo, reciben correos de usted y le pagan directamente. Usted configura y da soporte a cada cliente desde la consola de socios, y le paga a Digital Construct Call Center un nivel mensual por los minutos y chats que comparten sus clientes.
 
 Estas páginas usan cuatro términos para las partes implicadas:
 
 - **Socio**: su empresa, la que revende
 - **Negocio**: cada cliente que usted configura, con su propio agente, su número de teléfono y su equipo
 - **Propietario**: la persona del negocio que inicia sesión y gestiona su agente
-- **Anfitrión**: la empresa que opera el despliegue, que es LobbyStack en `app.lobbystack.com`
+- **Anfitrión**: la empresa que opera el despliegue, que es Digital Construct Call Center en `app.callcenter.srv1912542.hstgr.cloud`
 
 <Note>
   En un despliegue autoalojado, el anfitrión es la empresa que lo opera. Su dominio, sus precios y su configuración deciden cuáles de las funciones siguientes obtiene usted.
@@ -35,7 +35,7 @@ El agente atiende a quienes llaman y a los visitantes del sitio web en nombre de
 
 ## Lo que gestiona desde la consola de socios
 
-En la consola de socios, usted y su equipo gestionan todos sus negocios. Ábrala en `https://app.lobbystack.com/partner`, o en `/partner` en su propia dirección. Cada página cubre una tarea, y su [rol](/es/white-label/team) decide lo que puede hacer en ella:
+En la consola de socios, usted y su equipo gestionan todos sus negocios. Ábrala en `https://app.callcenter.srv1912542.hstgr.cloud/partner`, o en `/partner` en su propia dirección. Cada página cubre una tarea, y su [rol](/es/white-label/team) decide lo que puede hacer en ella:
 
 | Página | Para qué sirve | Quién puede usarla |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ En la consola de socios, usted y su equipo gestionan todos sus negocios. Ábrala
 | **Paquetes** | Definir lo que le paga cada negocio | Propietarios y administradores |
 | **Marca y dominio** | Definir su nombre, logotipo, color y enlaces, y conectar su propio dominio | Todos la ven. Los propietarios y administradores la cambian. |
 | **Equipo** | Invitar a personas y elegir sus roles | Todos la ven. Los propietarios y administradores invitan y quitan personas. |
-| **Claves de API** | Crear claves de plataforma para la API y el comando `lobbystack` | Propietarios y administradores |
+| **Claves de API** | Crear claves de plataforma para la API y el comando `callcenter` | Propietarios y administradores |
 | **Pagos** | Conectar la cuenta en la que le pagan sus negocios | Propietarios |
 | **Facturación** | Elegir su nivel, seguir su bolsa y configurar su excedente | Propietarios |
 | **Configuración** | Activar o desactivar la telemetría de la consola | Todos la ven. Los propietarios y administradores la cambian. |
@@ -56,32 +56,32 @@ La página **Facturación** aparece cuando el anfitrión vende niveles o fija su
 
 _La página Negocios muestra cada negocio con su propietario, su acceso, su facturación y su uso de este mes._
 
-## Cómo funciona la facturación entre sus clientes, usted y LobbyStack
+## Cómo funciona la facturación entre sus clientes, usted y Digital Construct Call Center
 
-Sus negocios le pagan a usted, y usted le paga a LobbyStack, en dos facturas separadas:
+Sus negocios le pagan a usted, y usted le paga a Digital Construct Call Center, en dos facturas separadas:
 
 ```mermaid
 flowchart TD
   business["Cada negocio"] -- "Paquete, cuota de alta y excedente, en su cuenta de pagos" --> partner["Usted, el socio"]
-  partner -- "Nivel, excedente de la bolsa y números adicionales, con Polar" --> host["LobbyStack"]
+  partner -- "Nivel, excedente de la bolsa y números adicionales, con Polar" --> host["Digital Construct Call Center"]
 ```
 
-Usted fija sus propios precios. Un [paquete](/es/white-label/packages) es un precio mensual, una cuota de alta opcional y los minutos y chats que incluye cada mes. Cada negocio paga su paquete en una página de pago a nombre de su empresa, y el dinero llega a su cuenta de pagos. LobbyStack no se queda con ninguna parte de esos pagos. También puede facturar usted mismo a un negocio, fuera de LobbyStack.
+Usted fija sus propios precios. Un [paquete](/es/white-label/packages) es un precio mensual, una cuota de alta opcional y los minutos y chats que incluye cada mes. Cada negocio paga su paquete en una página de pago a nombre de su empresa, y el dinero llega a su cuenta de pagos. Digital Construct Call Center no se queda con ninguna parte de esos pagos. También puede facturar usted mismo a un negocio, fuera de Digital Construct Call Center.
 
-Usted le paga a LobbyStack un [nivel](/es/white-label/tiers). Cada nivel tiene un precio mensual y una bolsa de minutos y chats que comparten todos sus negocios. Pasada la bolsa, sus negocios siguen respondiendo y usted paga las tarifas de excedente de su nivel, hasta un límite mensual que usted elige. Gratis no cuesta nada y no necesita tarjeta.
+Usted le paga a Digital Construct Call Center un [nivel](/es/white-label/tiers). Cada nivel tiene un precio mensual y una bolsa de minutos y chats que comparten todos sus negocios. Pasada la bolsa, sus negocios siguen respondiendo y usted paga las tarifas de excedente de su nivel, hasta un límite mensual que usted elige. Gratis no cuesta nada y no necesita tarjeta.
 
 Una llamada o un chat se descuenta del paquete del negocio, si tiene uno, y de su bolsa. En cuanto un negocio llega a cualquiera de los dos límites, sus llamadas se desvían a su número de transferencia o al teléfono de su propietario.
 
-## Dónde sigue apareciendo el nombre de LobbyStack
+## Dónde sigue apareciendo el nombre de Digital Construct Call Center
 
-Algunos lugares nombran a LobbyStack, porque funcionan con las cuentas de LobbyStack:
+Algunos lugares nombran a Digital Construct Call Center, porque funcionan con las cuentas de Digital Construct Call Center:
 
-- **Inicio de sesión**: sus direcciones ofrecen correo y contraseña, sin **Continuar con Google**, porque la pantalla de Google nombraría la aplicación de LobbyStack.
-- **Google Calendar e Instagram**: sus pantallas de consentimiento nombran a LobbyStack cuando un negocio los conecta, y luego devuelven a la persona a su dirección.
-- **Mensajes de texto**: los SMS salen del número verificado de LobbyStack. El primer SMS de cita que recibe un cliente y la respuesta a HELP nombran a LobbyStack y al negocio. El SMS con el código que verifica el teléfono de una persona nombra a LobbyStack. Los demás SMS nombran solo al negocio.
-- **La consola en el dominio de LobbyStack**: `app.lobbystack.com/partner` muestra la marca de LobbyStack. En su dirección, la consola muestra la suya.
+- **Inicio de sesión**: sus direcciones ofrecen correo y contraseña, sin **Continuar con Google**, porque la pantalla de Google nombraría la aplicación de Digital Construct Call Center.
+- **Google Calendar e Instagram**: sus pantallas de consentimiento nombran a Digital Construct Call Center cuando un negocio los conecta, y luego devuelven a la persona a su dirección.
+- **Mensajes de texto**: los SMS salen del número verificado de Digital Construct Call Center. El primer SMS de cita que recibe un cliente y la respuesta a HELP nombran a Digital Construct Call Center y al negocio. El SMS con el código que verifica el teléfono de una persona nombra a Digital Construct Call Center. Los demás SMS nombran solo al negocio.
+- **La consola en el dominio de Digital Construct Call Center**: `app.callcenter.srv1912542.hstgr.cloud/partner` muestra la marca de Digital Construct Call Center. En su dirección, la consola muestra la suya.
 
-LobbyStack no contacta a sus negocios y nunca les envía sus correos de marketing, de configuración inicial ni del fundador.
+Digital Construct Call Center no contacta a sus negocios y nunca les envía sus correos de marketing, de configuración inicial ni del fundador.
 
 ## Empiece a revender
 
@@ -103,7 +103,7 @@ La configuración lleva cinco pasos, y puede facturar usted mismo a su primer ne
     Cree su primer negocio e invite a su propietario. Consulte [Cree y gestione los negocios de sus clientes](/es/white-label/businesses).
   </Step>
   <Step title="Elija un nivel">
-    Quédese en Gratis mientras lo prueba, y luego elija un nivel de pago para tener más minutos, más números de teléfono y su propio dominio. Consulte [Elija un nivel y gestione lo que paga a LobbyStack](/es/white-label/tiers).
+    Quédese en Gratis mientras lo prueba, y luego elija un nivel de pago para tener más minutos, más números de teléfono y su propio dominio. Consulte [Elija un nivel y gestione lo que paga a Digital Construct Call Center](/es/white-label/tiers).
   </Step>
 </Steps>
 

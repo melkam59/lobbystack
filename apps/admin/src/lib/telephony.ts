@@ -1,8 +1,8 @@
 import "server-only";
 
-import type { OnboardingPhoneVerifyProvider } from "@lobbystack/domain";
-import { numberCarriersConfigured } from "@lobbystack/providers/telephony/config";
-import { createTelephony, type Telephony } from "@lobbystack/providers/telephony/registry";
+import type { OnboardingPhoneVerifyProvider } from "@callcenter/domain";
+import { numberCarriersConfigured } from "@callcenter/providers/telephony/config";
+import { createTelephony, type Telephony } from "@callcenter/providers/telephony/registry";
 
 import { jsonError } from "./api-helpers";
 

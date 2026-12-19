@@ -4,8 +4,8 @@ import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { checkKnowledgeStorageLimit, chunkText, embeddingInputsForChunk, hashContent, indexDocumentText, markKnowledgeDocumentFailed, recordAiGenerationEvent } from "@lobbystack/domain";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { checkKnowledgeStorageLimit, chunkText, embeddingInputsForChunk, hashContent, indexDocumentText, markKnowledgeDocumentFailed, recordAiGenerationEvent } from "@callcenter/domain";
 import type { KnowledgeEmbeddingProvider } from "./knowledgeEmbeddings";
 
 const mocks = vi.hoisted(() => ({
@@ -45,8 +45,8 @@ function transaction(scope: { businessId: string; actorType: string }) {
   };
 }
 
-vi.mock("@lobbystack/db", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/db")>(),
+vi.mock("@callcenter/db", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/db")>(),
   withBusinessTransaction: async (_db: unknown, scope: Parameters<typeof transaction>[0], callback: (tx: ReturnType<typeof transaction>) => unknown) => {
     mocks.transactionActive = true;
     try {
@@ -56,8 +56,8 @@ vi.mock("@lobbystack/db", async (importOriginal) => ({
     }
   },
 }));
-vi.mock("@lobbystack/domain", async (importOriginal) => ({
-  ...await importOriginal<typeof import("@lobbystack/domain")>(),
+vi.mock("@callcenter/domain", async (importOriginal) => ({
+  ...await importOriginal<typeof import("@callcenter/domain")>(),
   markKnowledgeDocumentFailed: vi.fn(async () => true),
   checkKnowledgeStorageLimit: vi.fn(),
   indexDocumentText: vi.fn(),

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { billingAccounts, billingUsageEvents, billingUsageMonths, businesses, calls, contacts, createDatabaseClient, defaultAgentIdOf, enqueueOutbox, outboxMessages, phoneNumbers, transcripts, unitEconomicsEvents, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { billingAccounts, billingUsageEvents, billingUsageMonths, businesses, calls, contacts, createDatabaseClient, defaultAgentIdOf, enqueueOutbox, outboxMessages, phoneNumbers, transcripts, unitEconomicsEvents, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { blockLiveCaller, extendLiveCallReservation, finishLiveCall, lastLiveCallSequence, listBusinessesWithOpenLiveCalls, listOpenLiveCalls, liveCallHasRecording, loadTransferredCall, markLiveCallMediaStarted, recordLiveCallTransferResult, retryLiveCallRecording, saveLiveCallTurn, startLivePhoneCall, startLiveWebCall, TRANSFERRED_CALL_MAX_MS } from "./liveCalls";
 import { heldForCall } from "./notifications";
@@ -10,14 +10,14 @@ import { periodKeyFor } from "./usage";
 import { loadLiveCallForPricing } from "./voice";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Reliability integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -44,7 +44,7 @@ async function business(tx: DatabaseTransaction, input: { plan: "free_cloud" | "
 
 // Runs the call path as the worker runtime role, the way the admin webhook does.
 async function asWorker<T>(tx: DatabaseTransaction, run: (context: { db: Database }) => Promise<T>): Promise<T> {
-  await tx.execute(sql`set local role lobbystack_worker`);
+  await tx.execute(sql`set local role callcenter_worker`);
   const result = await run({ db: tx as unknown as Database });
   await tx.execute(sql`reset role`);
   return result;
@@ -328,12 +328,12 @@ describe.skipIf(!testUrl)("GPT-Live phone calls against PostgreSQL", () => {
       const ours = new Set<string>([orphaned, orphanedPhone, tooRecent, ended, tooOld, notLive]);
 
       // The function trusts only the worker's login identity.
-      await tx.execute(sql`set local session authorization lobbystack_worker`);
+      await tx.execute(sql`set local session authorization callcenter_worker`);
       const listed = await listBusinessesWithOpenLiveCalls({ db: tx as unknown as Database }, { startedBefore: minutesAgo(1) });
       expect(listed.filter((id) => ours.has(id)).sort()).toEqual([orphaned, orphanedPhone].sort());
       await tx.execute(sql`reset session authorization`);
       // The app role can't call it. A savepoint keeps the fixture transaction usable.
-      await tx.execute(sql`set local session authorization lobbystack_app`);
+      await tx.execute(sql`set local session authorization callcenter_app`);
       await expect(tx.transaction((inner) => inner.execute(sql`select app.list_open_live_call_businesses(now() - interval '2 hours', now())`))).rejects.toMatchObject({ cause: { message: expect.stringMatching(/permission denied/) } });
       await tx.execute(sql`reset session authorization`);
     });

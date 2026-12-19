@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ArrowUp, ChevronDown, LoaderCircle, MessageCircle } from "lucide-react";
-import { WIDGET_CHAT_MESSAGE_MAX_LENGTH } from "@lobbystack/shared";
+import { WIDGET_CHAT_MESSAGE_MAX_LENGTH } from "@callcenter/shared";
 
 import { cn } from "@/lib/utils";
 

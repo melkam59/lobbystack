@@ -129,7 +129,7 @@ const pageCopy = {
     ],
     nextHeading: "What to do next",
     nextParagraphs: [
-      "Stop letting new leads go to voicemail, because they rarely leave one. LobbyStack's AI receptionist works 24/7 to plug your revenue leak.",
+      "Stop letting new leads go to voicemail, because they rarely leave one. Digital Construct's AI receptionist works 24/7 to plug your revenue leak.",
       "If the calculator shows meaningful revenue at risk, the next step is to answer more calls without pulling technicians off the work they are already doing.",
     ],
     nextItems: [
@@ -216,7 +216,7 @@ const pageCopy = {
     ],
     nextHeading: "Que faire ensuite",
     nextParagraphs: [
-      "Arrêtez de laisser les nouveaux prospects tomber en messagerie vocale, car ils laissent rarement un message. Le réceptionniste IA LobbyStack travaille 24/7 pour colmater cette fuite.",
+      "Arrêtez de laisser les nouveaux prospects tomber en messagerie vocale, car ils laissent rarement un message. Le réceptionniste IA Digital Construct travaille 24/7 pour colmater cette fuite.",
       "Si le calculateur montre un revenu significatif à risque, l’étape suivante est de répondre à plus d’appels sans retirer vos techniciens du travail en cours.",
     ],
     nextItems: [
@@ -303,7 +303,7 @@ const pageCopy = {
     ],
     nextHeading: "Qué hacer ahora",
     nextParagraphs: [
-      "No deje que los nuevos clientes potenciales vayan al buzón de voz, porque casi nunca dejan un mensaje. La recepcionista con IA de LobbyStack trabaja 24/7 para frenar esa fuga de ingresos.",
+      "No deje que los nuevos clientes potenciales vayan al buzón de voz, porque casi nunca dejan un mensaje. La recepcionista con IA de Digital Construct trabaja 24/7 para frenar esa fuga de ingresos.",
       "Si la calculadora muestra ingresos importantes en riesgo, el siguiente paso es contestar más llamadas sin sacar a los técnicos del trabajo que ya están haciendo.",
     ],
     nextItems: [
@@ -390,7 +390,7 @@ const pageCopy = {
     ],
     nextHeading: "Šta dalje",
     nextParagraphs: [
-      "Ne dozvolite da novi potencijalni klijenti završe na govornoj pošti, jer retko ostave poruku. LobbyStack AI recepcioner radi 24/7 i zatvara tu rupu u prihodu.",
+      "Ne dozvolite da novi potencijalni klijenti završe na govornoj pošti, jer retko ostave poruku. Digital Construct AI recepcioner radi 24/7 i zatvara tu rupu u prihodu.",
       "Ako kalkulator pokaže značajan prihod u riziku, sledeći korak je da odgovarate na više poziva bez povlačenja majstora sa posla koji već rade.",
     ],
     nextItems: [

@@ -137,7 +137,7 @@ describe("CalcomCalendarProvider", () => {
     expect(sent).toMatchObject({
       eventTypeId: 42, start: "2026-11-02T15:00:00Z", lengthInMinutes: 45,
       attendee: { name: "Jo Tremblay", email: "booking+6f1c3a52-9b3d-4f6e-8a51-2c0e7d9b1a44@noreply.app.example", timeZone: "America/Toronto", phoneNumber: "+14165550123" },
-      metadata: { lobbystackAppointmentId: write.appointmentId, callerName: "Jo Tremblay", callerPhone: "+14165550123" },
+      metadata: { callcenterAppointmentId: write.appointmentId, callerName: "Jo Tremblay", callerPhone: "+14165550123" },
     });
     expect((sent.bookingFieldsResponses as { notes: string }).notes).toContain("+14165550123");
     // A retry looks for the booking a failed attempt made before booking again.
@@ -153,15 +153,15 @@ describe("CalcomCalendarProvider", () => {
     );
     await expect(new CalcomCalendarProvider(config).upsertEvent(withEmail)).resolves.toEqual({ externalEventId: "booking-uid", videoUrl: "https://cal.com/video/abc" });
     const sent = body(calls.find((call) => call.init.method === "POST")!.init);
-    expect(sent).toMatchObject({ attendee: { name: "Jo Tremblay", email: "jo@example.com" }, metadata: { lobbystackAppointmentId: write.appointmentId, callerEmail: "jo@example.com" } });
+    expect(sent).toMatchObject({ attendee: { name: "Jo Tremblay", email: "jo@example.com" }, metadata: { callcenterAppointmentId: write.appointmentId, callerEmail: "jo@example.com" } });
     expect(JSON.stringify(sent)).not.toContain("noreply.app.example");
     const lookup = calls.find((call) => call.init.method === undefined && call.url.pathname === "/v2/bookings")!;
     expect(lookup.url.searchParams.get("attendeeEmail")).toBe("jo@example.com");
   });
 
   it("with a real email, reuses only the booking that names this appointment, never the person's other bookings", async () => {
-    const other = { ...booking("other", write.startsAt, write.endsAt), eventTypeId: 42, metadata: { lobbystackAppointmentId: "another-appointment" } };
-    const mine = { ...booking("mine", write.startsAt, write.endsAt), eventTypeId: 42, metadata: { lobbystackAppointmentId: write.appointmentId } };
+    const other = { ...booking("other", write.startsAt, write.endsAt), eventTypeId: 42, metadata: { callcenterAppointmentId: "another-appointment" } };
+    const mine = { ...booking("mine", write.startsAt, write.endsAt), eventTypeId: 42, metadata: { callcenterAppointmentId: write.appointmentId } };
     const reused = routes(on("GET", "/v2/bookings", (url) => ok(url.searchParams.get("status") === "upcoming" ? [other, mine] : [], { pagination: { hasMore: false, nextCursor: null } })));
     await expect(new CalcomCalendarProvider(config).upsertEvent(withEmail)).resolves.toEqual({ externalEventId: "mine", videoUrl: null });
     expect(reused.some((call) => call.init.method === "POST")).toBe(false);

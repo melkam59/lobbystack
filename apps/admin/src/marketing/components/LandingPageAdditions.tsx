@@ -7,27 +7,27 @@ export const homeSectionsCopy = {
   en: {
     extension: {
       heading: "Every missed call is a job your competitor books",
-      body: "LobbyStack picks up the calls you can't, so the caller books with you instead of the next company.",
+      body: "Digital Construct picks up the calls you can't, so the caller books with you instead of the next company.",
     },
     extensionCards: [
       {
         title: "Book the job while the caller is on the line",
         description:
-          "LobbyStack asks what the caller needs, then books the appointment or takes a callback request.",
+          "Digital Construct asks what the caller needs, then books the appointment or takes a callback request.",
         cta: "See how it works",
         href: "#how-it-works",
       },
       {
         title: "Send the right calls to your team",
         description:
-          "LobbyStack handles the routine calls, transfers the urgent ones and takes a message for the rest.",
+          "Digital Construct handles the routine calls, transfers the urgent ones and takes a message for the rest.",
         cta: "See what your team controls",
         href: "#control",
       },
     ],
     connected: {
       heading: "It knows your business from day one",
-      body: "Import your website, upload your files and add your services, hours and policies. LobbyStack answers callers with the details your team uses. It reads your pricing pages first and rereads your site every week.",
+      body: "Import your website, upload your files and add your services, hours and policies. Digital Construct answers callers with the details your team uses. It reads your pricing pages first and rereads your site every week.",
     },
     quality: {
       heading: "Handle calls the way your best receptionist would",
@@ -38,12 +38,12 @@ export const homeSectionsCopy = {
         {
           title: "Picks up when you need it to",
           description:
-            "Answer every call, or only when your team is busy or closed. LobbyStack takes several calls at once.",
+            "Answer every call, or only when your team is busy or closed. Digital Construct takes several calls at once.",
         },
         {
           title: "Appointments booked without phone tag",
           description:
-            "LobbyStack offers open times, confirms the appointment and texts the caller the details.",
+            "Digital Construct offers open times, confirms the appointment and texts the caller the details.",
         },
         {
           title: "A person when the call needs one",
@@ -71,20 +71,20 @@ export const homeSectionsCopy = {
         {
           title: "Set the rules",
           description:
-            "Decide when LobbyStack answers, books, takes a message or transfers.",
+            "Decide when Digital Construct answers, books, takes a message or transfers.",
         },
         {
           title: "Go live",
           description:
-            "LobbyStack answers calls, texts confirmations and saves a summary of each one.",
+            "Digital Construct answers calls, texts confirmations and saves a summary of each one.",
         },
       ],
     },
     control: {
       heading: "You stay in control of every call",
-      body: "LobbyStack handles the routine calls. You decide what it knows, what it can do and when a person takes over.",
+      body: "Digital Construct handles the routine calls. You decide what it knows, what it can do and when a person takes over.",
       imageAlt:
-        "LobbyStack dashboard with call metrics, action required, upcoming appointments, and recent calls",
+        "Digital Construct dashboard with call metrics, action required, upcoming appointments, and recent calls",
       cards: [
         {
           title: "Change what it says any time",
@@ -102,7 +102,7 @@ export const homeSectionsCopy = {
     },
     pricing: {
       heading: "Start free. Upgrade when calls grow.",
-      body: "Try LobbyStack free, then pick Starter or Pro for a dedicated number and more minutes.",
+      body: "Try Digital Construct free, then pick Starter or Pro for a dedicated number and more minutes.",
       badge: "Most popular",
       viewDetails: "View pricing details",
       note: "No credit card required to start.",
@@ -135,7 +135,7 @@ export const homeSectionsCopy = {
     },
     openSource: {
       heading: "Open source. Run it yourself or let us host it.",
-      body: "Run LobbyStack on your own servers and keep recordings and customer data in your infrastructure.",
+      body: "Run Digital Construct on your own servers and keep recordings and customer data in your infrastructure.",
       cta: "View on GitHub",
       selfHostedCta: "Self-hosting overview",
     },
@@ -143,27 +143,27 @@ export const homeSectionsCopy = {
   fr: {
     extension: {
       heading: "Chaque appel manqué est un contrat que votre concurrent décroche",
-      body: "LobbyStack décroche quand vous ne pouvez pas, et l’appelant réserve chez vous plutôt que chez le suivant.",
+      body: "Digital Construct décroche quand vous ne pouvez pas, et l’appelant réserve chez vous plutôt que chez le suivant.",
     },
     extensionCards: [
       {
         title: "Fixez le rendez‑vous pendant que l’appelant est en ligne",
         description:
-          "LobbyStack demande ce dont l’appelant a besoin, puis fixe le rendez‑vous ou note une demande de rappel.",
+          "Digital Construct demande ce dont l’appelant a besoin, puis fixe le rendez‑vous ou note une demande de rappel.",
         cta: "Voir le fonctionnement",
         href: "#how-it-works",
       },
       {
         title: "Envoyez les bons appels à votre équipe",
         description:
-          "LobbyStack traite les appels courants, transfère les urgences et prend un message pour le reste.",
+          "Digital Construct traite les appels courants, transfère les urgences et prend un message pour le reste.",
         cta: "Voir ce que votre équipe contrôle",
         href: "#control",
       },
     ],
     connected: {
       heading: "Il connaît votre entreprise dès le premier jour",
-      body: "Importez votre site, ajoutez vos fichiers, vos services, vos horaires et vos politiques. LobbyStack répond aux appelants avec les informations de votre équipe. Il lit d'abord vos pages de prix et relit votre site chaque semaine.",
+      body: "Importez votre site, ajoutez vos fichiers, vos services, vos horaires et vos politiques. Digital Construct répond aux appelants avec les informations de votre équipe. Il lit d'abord vos pages de prix et relit votre site chaque semaine.",
     },
     quality: {
       heading: "Traitez les appels comme le ferait votre meilleure réceptionniste",
@@ -174,17 +174,17 @@ export const homeSectionsCopy = {
         {
           title: "Décroche quand vous en avez besoin",
           description:
-            "Répondez à chaque appel, ou seulement quand votre équipe est occupée ou fermée. LobbyStack prend plusieurs appels à la fois.",
+            "Répondez à chaque appel, ou seulement quand votre équipe est occupée ou fermée. Digital Construct prend plusieurs appels à la fois.",
         },
         {
           title: "Des rendez‑vous pris sans rappels à répétition",
           description:
-            "LobbyStack propose les créneaux libres, confirme le rendez‑vous et envoie les détails par SMS à l’appelant.",
+            "Digital Construct propose les créneaux libres, confirme le rendez‑vous et envoie les détails par SMS à l’appelant.",
         },
         {
           title: "Une personne quand l’appel l’exige",
           description:
-            "LobbyStack transfère les appels urgents ou inhabituels au numéro que vous choisissez, avec le motif dans la transcription.",
+            "Digital Construct transfère les appels urgents ou inhabituels au numéro que vous choisissez, avec le motif dans la transcription.",
         },
       ],
     },
@@ -207,20 +207,20 @@ export const homeSectionsCopy = {
         {
           title: "Définissez les règles",
           description:
-            "Décidez quand LobbyStack répond, réserve, prend un message ou transfère.",
+            "Décidez quand Digital Construct répond, réserve, prend un message ou transfère.",
         },
         {
           title: "Passez en production",
           description:
-            "LobbyStack répond aux appels, envoie les confirmations par SMS et enregistre un résumé de chacun.",
+            "Digital Construct répond aux appels, envoie les confirmations par SMS et enregistre un résumé de chacun.",
         },
       ],
     },
     control: {
       heading: "Vous gardez le contrôle de chaque appel",
-      body: "LobbyStack gère les appels courants. Vous décidez ce qu’il sait, ce qu’il peut faire et quand une personne prend le relais.",
+      body: "Digital Construct gère les appels courants. Vous décidez ce qu’il sait, ce qu’il peut faire et quand une personne prend le relais.",
       imageAlt:
-        "Tableau de bord LobbyStack avec indicateurs d’appels, actions requises, rendez‑vous à venir et appels récents",
+        "Tableau de bord Digital Construct avec indicateurs d’appels, actions requises, rendez‑vous à venir et appels récents",
       cards: [
         {
           title: "Changez ce qu’il dit à tout moment",
@@ -239,7 +239,7 @@ export const homeSectionsCopy = {
     pricing: {
       heading:
         "Commencez gratuitement. Passez au forfait supérieur quand les appels augmentent.",
-      body: "Essayez LobbyStack gratuitement, puis choisissez Starter ou Pro pour un numéro dédié et plus de minutes.",
+      body: "Essayez Digital Construct gratuitement, puis choisissez Starter ou Pro pour un numéro dédié et plus de minutes.",
       badge: "Le plus populaire",
       viewDetails: "Voir le détail des tarifs",
       note: "Aucune carte bancaire requise pour commencer.",
@@ -272,7 +272,7 @@ export const homeSectionsCopy = {
     },
     openSource: {
       heading: "Open source. Hébergez-le vous-même ou laissez-nous l’héberger.",
-      body: "Installez LobbyStack sur vos serveurs et gardez les enregistrements et les données client dans votre infrastructure.",
+      body: "Installez Digital Construct sur vos serveurs et gardez les enregistrements et les données client dans votre infrastructure.",
       cta: "Voir sur GitHub",
       selfHostedCta: "Aperçu de l'auto-hébergement",
     },
@@ -280,27 +280,27 @@ export const homeSectionsCopy = {
   es: {
     extension: {
       heading: "Cada llamada perdida es un trabajo que reserva su competencia",
-      body: "LobbyStack atiende las llamadas que usted no puede, y quien llama reserva con usted en vez de con la siguiente empresa.",
+      body: "Digital Construct atiende las llamadas que usted no puede, y quien llama reserva con usted en vez de con la siguiente empresa.",
     },
     extensionCards: [
       {
         title: "Reserve el trabajo mientras la persona sigue en la línea",
         description:
-          "LobbyStack pregunta qué necesita quien llama y luego reserva la cita o anota que hay que devolver la llamada.",
+          "Digital Construct pregunta qué necesita quien llama y luego reserva la cita o anota que hay que devolver la llamada.",
         cta: "Ver cómo funciona",
         href: "#how-it-works",
       },
       {
         title: "Envíe las llamadas adecuadas a su equipo",
         description:
-          "LobbyStack atiende las llamadas rutinarias, transfiere las urgentes y toma un mensaje para el resto.",
+          "Digital Construct atiende las llamadas rutinarias, transfiere las urgentes y toma un mensaje para el resto.",
         cta: "Vea lo que controla su equipo",
         href: "#control",
       },
     ],
     connected: {
       heading: "Conoce su negocio desde el primer día",
-      body: "Importe su sitio web, suba sus archivos y agregue sus servicios, horarios y políticas. LobbyStack responde con los datos que usa su equipo. Lee primero sus páginas de precios y vuelve a leer su sitio cada semana.",
+      body: "Importe su sitio web, suba sus archivos y agregue sus servicios, horarios y políticas. Digital Construct responde con los datos que usa su equipo. Lee primero sus páginas de precios y vuelve a leer su sitio cada semana.",
     },
     quality: {
       heading: "Atienda las llamadas como lo haría su mejor recepcionista",
@@ -311,12 +311,12 @@ export const homeSectionsCopy = {
         {
           title: "Contesta cuando usted lo necesita",
           description:
-            "Conteste todas las llamadas, o solo cuando su equipo esté ocupado o fuera de horario. LobbyStack atiende varias a la vez.",
+            "Conteste todas las llamadas, o solo cuando su equipo esté ocupado o fuera de horario. Digital Construct atiende varias a la vez.",
         },
         {
           title: "Citas reservadas sin llamadas de ida y vuelta",
           description:
-            "LobbyStack ofrece horarios libres, confirma la cita y envía los detalles por SMS a quien llama.",
+            "Digital Construct ofrece horarios libres, confirma la cita y envía los detalles por SMS a quien llama.",
         },
         {
           title: "Una persona cuando la llamada lo requiere",
@@ -344,20 +344,20 @@ export const homeSectionsCopy = {
         {
           title: "Defina las reglas",
           description:
-            "Decida cuándo LobbyStack responde, reserva, toma un mensaje o transfiere.",
+            "Decida cuándo Digital Construct responde, reserva, toma un mensaje o transfiere.",
         },
         {
           title: "Active el servicio",
           description:
-            "LobbyStack contesta las llamadas, envía las confirmaciones por SMS y guarda un resumen de cada una.",
+            "Digital Construct contesta las llamadas, envía las confirmaciones por SMS y guarda un resumen de cada una.",
         },
       ],
     },
     control: {
       heading: "Usted mantiene el control de cada llamada",
-      body: "LobbyStack atiende las llamadas rutinarias. Usted decide qué sabe, qué puede hacer y cuándo interviene una persona.",
+      body: "Digital Construct atiende las llamadas rutinarias. Usted decide qué sabe, qué puede hacer y cuándo interviene una persona.",
       imageAlt:
-        "Panel de LobbyStack con métricas de llamadas, acciones pendientes, próximas citas y llamadas recientes",
+        "Panel de Digital Construct con métricas de llamadas, acciones pendientes, próximas citas y llamadas recientes",
       cards: [
         {
           title: "Cambie lo que dice cuando quiera",
@@ -375,7 +375,7 @@ export const homeSectionsCopy = {
     },
     pricing: {
       heading: "Empiece gratis. Mejore su plan cuando crezcan las llamadas.",
-      body: "Pruebe LobbyStack gratis y luego elija Starter o Pro para tener un número dedicado y más minutos.",
+      body: "Pruebe Digital Construct gratis y luego elija Starter o Pro para tener un número dedicado y más minutos.",
       badge: "Más popular",
       viewDetails: "Ver detalles de precios",
       note: "No necesita tarjeta de crédito para empezar.",
@@ -408,7 +408,7 @@ export const homeSectionsCopy = {
     },
     openSource: {
       heading: "Código abierto. Alójelo usted mismo o déjenos alojarlo.",
-      body: "Ejecute LobbyStack en sus propios servidores y guarde las grabaciones y los datos de sus clientes en su infraestructura.",
+      body: "Ejecute Digital Construct en sus propios servidores y guarde las grabaciones y los datos de sus clientes en su infraestructura.",
       cta: "Ver en GitHub",
       selfHostedCta: "Sobre el autoalojamiento",
     },
@@ -416,27 +416,27 @@ export const homeSectionsCopy = {
   sr: {
     extension: {
       heading: "Svaki propušten poziv je posao koji zakaže Vaša konkurencija",
-      body: "LobbyStack se javlja na pozive na koje Vi ne stižete, pa pozivalac zakaže kod Vas umesto kod sledeće firme.",
+      body: "Digital Construct se javlja na pozive na koje Vi ne stižete, pa pozivalac zakaže kod Vas umesto kod sledeće firme.",
     },
     extensionCards: [
       {
         title: "Zakažite posao dok je pozivalac još na vezi",
         description:
-          "LobbyStack pita šta pozivaocu treba, pa zakazuje termin ili beleži zahtev za povratni poziv.",
+          "Digital Construct pita šta pozivaocu treba, pa zakazuje termin ili beleži zahtev za povratni poziv.",
         cta: "Pogledajte kako radi",
         href: "#how-it-works",
       },
       {
         title: "Pošaljite prave pozive svom timu",
         description:
-          "LobbyStack obavlja rutinske pozive, hitne preusmerava, a za ostale prima poruku.",
+          "Digital Construct obavlja rutinske pozive, hitne preusmerava, a za ostale prima poruku.",
         cta: "Pogledajte šta Vaš tim kontroliše",
         href: "#control",
       },
     ],
     connected: {
       heading: "Poznaje Vašu firmu od prvog dana",
-      body: "Uvezite sajt, otpremite fajlove i dodajte usluge, radno vreme i pravila poslovanja. LobbyStack pozivaocima odgovara podacima koje koristi Vaš tim. Prvo čita stranice sa cenama, a sajt ponovo čita svake nedelje.",
+      body: "Uvezite sajt, otpremite fajlove i dodajte usluge, radno vreme i pravila poslovanja. Digital Construct pozivaocima odgovara podacima koje koristi Vaš tim. Prvo čita stranice sa cenama, a sajt ponovo čita svake nedelje.",
     },
     quality: {
       heading: "Odgovarajte na pozive kao Vaš najbolji recepcioner",
@@ -447,12 +447,12 @@ export const homeSectionsCopy = {
         {
           title: "Javlja se kada Vam zatreba",
           description:
-            "Javljajte se na svaki poziv ili samo kada je Vaš tim zauzet ili ne radi. LobbyStack prima više poziva odjednom.",
+            "Javljajte se na svaki poziv ili samo kada je Vaš tim zauzet ili ne radi. Digital Construct prima više poziva odjednom.",
         },
         {
           title: "Termini zakazani bez jurenja telefonom",
           description:
-            "LobbyStack nudi slobodne termine, potvrđuje zakazivanje i pozivaocu šalje detalje SMS porukom.",
+            "Digital Construct nudi slobodne termine, potvrđuje zakazivanje i pozivaocu šalje detalje SMS porukom.",
         },
         {
           title: "Čovek kada ga poziv traži",
@@ -480,20 +480,20 @@ export const homeSectionsCopy = {
         {
           title: "Podesite pravila",
           description:
-            "Odredite kada LobbyStack odgovara, zakazuje, prima poruku ili preusmerava.",
+            "Odredite kada Digital Construct odgovara, zakazuje, prima poruku ili preusmerava.",
         },
         {
           title: "Pokrenite",
           description:
-            "LobbyStack odgovara na pozive, šalje SMS potvrde i čuva rezime svakog poziva.",
+            "Digital Construct odgovara na pozive, šalje SMS potvrde i čuva rezime svakog poziva.",
         },
       ],
     },
     control: {
       heading: "Vi kontrolišete svaki poziv",
-      body: "LobbyStack obavlja rutinske pozive. Vi odlučujete šta zna, šta sme da radi i kada preuzima čovek.",
+      body: "Digital Construct obavlja rutinske pozive. Vi odlučujete šta zna, šta sme da radi i kada preuzima čovek.",
       imageAlt:
-        "LobbyStack kontrolna tabla sa metrikama poziva, potrebnim radnjama, predstojećim terminima i nedavnim pozivima",
+        "Digital Construct kontrolna tabla sa metrikama poziva, potrebnim radnjama, predstojećim terminima i nedavnim pozivima",
       cards: [
         {
           title: "Menjajte šta govori kad god želite",
@@ -511,7 +511,7 @@ export const homeSectionsCopy = {
     },
     pricing: {
       heading: "Počnite besplatno. Pređite na veći paket kada pozivi porastu.",
-      body: "Isprobajte LobbyStack besplatno, pa izaberite Starter ili Pro za namenski broj i više minuta.",
+      body: "Isprobajte Digital Construct besplatno, pa izaberite Starter ili Pro za namenski broj i više minuta.",
       badge: "Najpopularniji",
       viewDetails: "Detalji o cenama",
       note: "Za početak nije potrebna kreditna kartica.",
@@ -544,7 +544,7 @@ export const homeSectionsCopy = {
     },
     openSource: {
       heading: "Otvoreni kod. Hostujte ga sami ili ga prepustite nama.",
-      body: "Pokrenite LobbyStack na sopstvenim serverima i čuvajte snimke i podatke klijenata u svojoj infrastrukturi.",
+      body: "Pokrenite Digital Construct na sopstvenim serverima i čuvajte snimke i podatke klijenata u svojoj infrastrukturi.",
       cta: "Pogledajte na GitHubu",
       selfHostedCta: "O samostalnom hostovanju",
     },

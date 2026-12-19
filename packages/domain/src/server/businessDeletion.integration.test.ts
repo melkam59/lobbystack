@@ -2,20 +2,20 @@ import { randomUUID } from "node:crypto";
 
 import { eq, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import { billingAccounts, businessMemberships, businesses, createDatabaseClient, feedbackSubmissions, numberRegistrations, onboardingNumberClaimEvents, outboxMessages, partners, phoneNumbers, productEvents, providerEvents, services, storageObjects, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@lobbystack/db";
+import { billingAccounts, businessMemberships, businesses, createDatabaseClient, feedbackSubmissions, numberRegistrations, onboardingNumberClaimEvents, outboxMessages, partners, phoneNumbers, productEvents, providerEvents, services, storageObjects, users, withBusinessTransaction, type Database, type DatabaseTransaction, defaultAgentIdOf } from "@callcenter/db";
 
 import { deleteBusiness } from "./businessDeletion";
 import { readActiveBusinessIdInTransaction } from "./tenancy";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Business deletion integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -56,7 +56,7 @@ async function seed(tx: DatabaseTransaction, options: { partnerId?: string } = {
   const db = tx as unknown as Database;
   // As the application does: through the app role, so RLS and its grants apply.
   const run = async (userId: string, confirmName = "Studio", revokeSubscription: (id: string) => Promise<void> = async () => undefined) => {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     try {
       return await deleteBusiness({ db }, { userId, businessId, confirmName, revokeSubscription });
     } finally {
@@ -145,7 +145,7 @@ describe.skipIf(!client)("deleting a business as its owner", () => {
       await tx.update(users).set({ activeBusinessId: businessId }).where(eq(users.id, adminId));
       await run(ownerId);
       const remembered = async (userId: string) => {
-        await tx.execute(sql`set local role lobbystack_app`);
+        await tx.execute(sql`set local role callcenter_app`);
         try {
           return await withBusinessTransaction(tx as unknown as Database, { userId, actorType: "operator" }, async (inner) => await readActiveBusinessIdInTransaction(inner, { userId, brand: { kind: "host" } }));
         } finally {

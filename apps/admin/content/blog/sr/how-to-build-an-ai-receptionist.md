@@ -3,7 +3,7 @@ title: "Kako napraviti AI recepcionera sa glasom ChatGPT-a"
 description: "Kako napraviti AI recepcionera, virtuelnog asistenta za pozive, na GPT-Live modelu iz ChatGPT Voice: glasovi API-ja, telefonija, platforme, otvoreni kod i cene."
 pubDate: 2026-10-16T09:00:00-04:00
 updatedDate: 2026-10-16T09:00:00-04:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Vodiči"
 featured: false
 coverImage: "/illustrations/how-to-build-an-ai-receptionist-hero.webp"
@@ -59,13 +59,13 @@ Za telefonske pozive pišete:
 
 [Stranica modela GPT-Live-1](https://developers.openai.com/api/docs/models/gpt-live-1) naplaćuje glasovne sesije $0.05 po minutu, obračunato po sekundi. Model na serveru i njegovi alati plaćaju se posebno, po redovnim cenama. Besplatni nivo API-ja nema pristup GPT-Live modelu, a nivo Build dozvoljava 50 istovremenih poziva.
 
-Ovaj put Vam daje punu kontrolu, i nijedna platforma ne uzima deo cene po minutu. Ostavlja Vam i svaki granični slučaj. Primer iz naših logova: GPT-Live čeka da pozivalac progovori prvi, pa svaki poziv počinjemo komandom za pozdrav. Od 3. do 8. oktobra 2026. pozdravio je na osnovu te komande u 24 od 40 poziva u kojima je zvuk bio povezan. Naše [beleške o glasovnom sistemu](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md) opisuju ponovne pokušaje koje smo dodali za ostale pozive.
+Ovaj put Vam daje punu kontrolu, i nijedna platforma ne uzima deo cene po minutu. Ostavlja Vam i svaki granični slučaj. Primer iz naših logova: GPT-Live čeka da pozivalac progovori prvi, pa svaki poziv počinjemo komandom za pozdrav. Od 3. do 8. oktobra 2026. pozdravio je na osnovu te komande u 24 od 40 poziva u kojima je zvuk bio povezan. Naše [beleške o glasovnom sistemu](https://github.com/melkam59/callcenter/blob/main/docs/voice/runtime.md) opisuju ponovne pokušaje koje smo dodali za ostale pozive.
 
 ## Opcija 2: povežite GPT-Live sa brojem telefona
 
 OpenAI ne daje brojeve telefona, pa Vam treba operater. [OpenAI vodič za telefoniju](https://developers.openai.com/api/docs/guides/voice-sip) opisuje dva načina povezivanja:
 
-- **Direktan SIP.** Operater šalje zvuk poziva pravo u OpenAI preko SIP trunka, sa TLS signalizacijom i SRTP zvukom. Vaš server obrađuje samo webhookove, podešavanja sesije i alate. LobbyStack koristi ovaj put sa Twilio Elastic SIP trunkom. [Bandwidth](https://dev.bandwidth.com/docs/voice/integrations/openai/live/sip/) objavljuje vodič za dolazne pozive preko SIP-a.
+- **Direktan SIP.** Operater šalje zvuk poziva pravo u OpenAI preko SIP trunka, sa TLS signalizacijom i SRTP zvukom. Vaš server obrađuje samo webhookove, podešavanja sesije i alate. Digital Construct koristi ovaj put sa Twilio Elastic SIP trunkom. [Bandwidth](https://dev.bandwidth.com/docs/voice/integrations/openai/live/sip/) objavljuje vodič za dolazne pozive preko SIP-a.
 - **Audio most na Vašem serveru.** Vaš server prenosi zvuk između operatera i GPT-Live modela preko WebRTC-a ili WebSocket-a. [Twilio Agent Connect](https://www.twilio.com/en-us/blog/developers/twilio-openai-gpt-live-1-api-resources) ima `GPTLiveProvider` koji povezuje Twilio Media Streams sa GPT-Live-1 modelom. [Telnyx](https://developers.telnyx.com/docs/voice/sip-trunking/gpt-live-configuration-guide) dokumentuje odlazne pozive preko svog Voice API-ja.
 
 Direktan SIP traži manje koda, jer OpenAI hostuje zvuk. Most Vam daje audio tok ako želite sami da ga obrađujete; Vaš server tada vodi obe veze i ceo tok poziva.
@@ -93,7 +93,7 @@ Kod je Vaš i nema naknada platforme. I dalje pišete recepcionera povrh toga: a
 
 ## Opcija 5: krenite od AI recepcionera otvorenog koda
 
-AI recepcioner otvorenog koda donosi delove koje Vam opcije od 1 do 4 ostavljaju. [LobbyStack](/sr/solutions/self-hosted-ai-receptionist/) vodi svaki poziv, telefonom ili u pregledaču, na `gpt-live-1` modelu, a njegov agent već ima alate za:
+AI recepcioner otvorenog koda donosi delove koje Vam opcije od 1 do 4 ostavljaju. [Digital Construct](/sr/solutions/self-hosted-ai-receptionist/) vodi svaki poziv, telefonom ili u pregledaču, na `gpt-live-1` modelu, a njegov agent već ima alate za:
 
 - radno vreme, usluge i odgovore iz Vašeg sajta, PDF fajlova i čestih pitanja
 - pronalaženje slobodnih termina i zakazivanje u Google kalendaru, Cal.com-u ili Calendly-ju, ili prijem zahteva za termin koji Vaš tim potvrđuje
@@ -110,8 +110,8 @@ Svaki poziv dolazi sa transkriptom, snimkom i rezimeom u panelu. Prelazak smo op
 | Operater i GPT-Live | `gpt-live-1` | Alate, čuvanje, panel | Cene operatera plus OpenAI |
 | Vapi | `gpt-live-1` (beta) | Logiku recepcionera u njihovom editoru | Vapi cenovnik |
 | LiveKit ili Pipecat | `gpt-live-1` preko dodatka | Alate, čuvanje, panel, hosting | Hosting, OpenAI i operater |
-| LobbyStack na Vašem serveru | `gpt-live-1`, `marin` | Naloge kod dobavljača i podešavanje | Hosting, OpenAI i Twilio |
-| LobbyStack Cloud | `gpt-live-1`, `marin` | Podatke o Vašoj firmi | Paket Free sa 30 minuta razgovora mesečno; $30 mesečno za 150 minuta |
+| Digital Construct na Vašem serveru | `gpt-live-1`, `marin` | Naloge kod dobavljača i podešavanje | Hosting, OpenAI i Twilio |
+| Digital Construct Cloud | `gpt-live-1`, `marin` | Podatke o Vašoj firmi | Paket Free sa 30 minuta razgovora mesečno; $30 mesečno za 150 minuta |
 
 Cene proverene 16. oktobra 2026.
 
@@ -119,24 +119,24 @@ Cene proverene 16. oktobra 2026.
 
 Na putu preko API-ja saberite tri stavke. OpenAI naplaćuje $0.05 po minutu glasa, pa poziv od 3 minuta košta $0.15 pre svega ostalog. Model na serveru koji odgovara na delegirane zahteve plaća se posebno i zavisi od izabranog modela i od toga koliko radi po pozivu. Operater naplaćuje broj i minute. [OpenAI vodič za troškove](https://developers.openai.com/api/docs/guides/voice-latency-cost) daje formulu: sekunde glasa podeljene sa 60, puta cena glasa, plus troškovi servera.
 
-Taj račun ne uključuje inženjersko vreme: neko mora da napiše alate, testira pozive i ispravi one koji krenu loše. Hostovani recepcioner taj posao sabira u jednu cenu. LobbyStack Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, a pozivi kraći od 10 sekundi i spam pozivi se ne računaju. Naš [vodič o ceni AI recepcionera](/sr/blog/ai-receptionist-savings/) poredi 17 dobavljača.
+Taj račun ne uključuje inženjersko vreme: neko mora da napiše alate, testira pozive i ispravi one koji krenu loše. Hostovani recepcioner taj posao sabira u jednu cenu. Digital Construct Starter košta $30 mesečno za 150 minuta, zatim $0.20 po minutu, a pozivi kraći od 10 sekundi i spam pozivi se ne računaju. Naš [vodič o ceni AI recepcionera](/sr/blog/ai-receptionist-savings/) poredi 17 dobavljača.
 
 ## Možete li besplatno da napravite AI recepcionera?
 
-Ne preko API-ja: besplatni OpenAI nivo ne uključuje GPT-Live, a operateri naplaćuju brojeve i minute. Slobodan softver pomaže: LobbyStack je pod MIT licencom, pa hostovanje na sopstvenom serveru ne košta ništa osim servera i računa dobavljača.
+Ne preko API-ja: besplatni OpenAI nivo ne uključuje GPT-Live, a operateri naplaćuju brojeve i minute. Slobodan softver pomaže: Digital Construct je pod MIT licencom, pa hostovanje na sopstvenom serveru ne košta ništa osim servera i računa dobavljača.
 
-Da probate bez plaćanja, LobbyStack paket Free Vam daje 30 minuta razgovora mesečno bez kartice, i broj telefona besplatno 14 dana. Posle 14 dana broj prestaje da se javlja ako ne pređete na plaćeni paket, a Vi nastavljate da testirate u pregledaču. Sam paket ne ističe.
+Da probate bez plaćanja, Digital Construct paket Free Vam daje 30 minuta razgovora mesečno bez kartice, i broj telefona besplatno 14 dana. Posle 14 dana broj prestaje da se javlja ako ne pređete na plaćeni paket, a Vi nastavljate da testirate u pregledaču. Sam paket ne ističe.
 
-## Zašto preporučujemo LobbyStack
+## Zašto preporučujemo Digital Construct
 
-Mi pravimo LobbyStack, pa ovaj deo čitajte imajući to u vidu. Za recepcionera sa zvukom ChatGPT-a, to je opcija koja Vam štedi najviše posla:
+Mi pravimo Digital Construct, pa ovaj deo čitajte imajući to u vidu. Za recepcionera sa zvukom ChatGPT-a, to je opcija koja Vam štedi najviše posla:
 
 - **Radi na modelu koji pokreće ChatGPT Voice.** Svaki poziv koristi `gpt-live-1` sa podrazumevanim OpenAI glasom, `marin`. Ne koristi nijedan od devet glasova iz ChatGPT aplikacije, jer ih API ne nudi.
-- **Glas je jedan red koda.** Na sopstvenoj instalaciji promenite `DEFAULT_VOICE` u [`packages/agent-core/src/live/session.ts`](https://github.com/lobbystack/lobbystack/blob/main/packages/agent-core/src/live/session.ts) u bilo koji GPT-Live glas. Hostovani nalozi koriste `marin`; panel za sada nema izbor glasa.
-- **Otvorenog je koda, pod MIT licencom.** Pročitajte [licencu](https://github.com/lobbystack/lobbystack/blob/main/LICENSE), forkujte kod, promenite uputstva ili ga preprodajte.
-- **Postavlja se jednim dugmetom na Railway-ju.** [LobbyStack šablon za Railway](https://railway.com/deploy/lobbystack) postavlja admin, worker, servis za migracije, PostgreSQL, Redis i bucket za skladištenje. Railway generiše sve tajne ključeve i lozinke baza. Vi unosite OpenAI API ključ i Twilio pristupne podatke.
+- **Glas je jedan red koda.** Na sopstvenoj instalaciji promenite `DEFAULT_VOICE` u [`packages/agent-core/src/live/session.ts`](https://github.com/melkam59/callcenter/blob/main/packages/agent-core/src/live/session.ts) u bilo koji GPT-Live glas. Hostovani nalozi koriste `marin`; panel za sada nema izbor glasa.
+- **Otvorenog je koda, pod MIT licencom.** Pročitajte [licencu](https://github.com/melkam59/callcenter/blob/main/LICENSE), forkujte kod, promenite uputstva ili ga preprodajte.
+- **Postavlja se jednim dugmetom na Railway-ju.** [Digital Construct šablon za Railway](https://railway.com/deploy/callcenter) postavlja admin, worker, servis za migracije, PostgreSQL, Redis i bucket za skladištenje. Railway generiše sve tajne ključeve i lozinke baza. Vi unosite OpenAI API ključ i Twilio pristupne podatke.
 
-Probni pozivi u pregledaču rade čim se postavljanje završi. Email, telefonski pozivi, uvoz sajta i Google kalendar traže dodatna podešavanja. Za telefon Vam trebaju OpenAI webhook, sa njegovom tajnom na adminu, i Twilio Elastic SIP trunk, sa njegovim ID-jem na workeru. [Vodič za hostovanje na sopstvenom serveru](https://docs.lobbystack.com/self-hosting/overview) opisuje oba koraka, a [Docker Compose vodič](https://docs.lobbystack.com/self-hosting/docker-compose) pokriva Vaše servere. Oba vodiča su na engleskom.
+Probni pozivi u pregledaču rade čim se postavljanje završi. Email, telefonski pozivi, uvoz sajta i Google kalendar traže dodatna podešavanja. Za telefon Vam trebaju OpenAI webhook, sa njegovom tajnom na adminu, i Twilio Elastic SIP trunk, sa njegovim ID-jem na workeru. [Vodič za hostovanje na sopstvenom serveru](https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/overview) opisuje oba koraka, a [Docker Compose vodič](https://docs.callcenter.srv1912542.hstgr.cloud/self-hosting/docker-compose) pokriva Vaše servere. Oba vodiča su na engleskom.
 
 ## Pitanja o pravljenju AI recepcionera
 
@@ -144,18 +144,18 @@ Probni pozivi u pregledaču rade čim se postavljanje završi. Email, telefonski
 
 GPT-Live-1 je podrazumevani glasovni model za korisnike plaćenog ChatGPT-a, a API ga nudi kao `gpt-live-1`. Besplatni korisnici ChatGPT-a dobijaju GPT-Live-1 mini.
 
-### Mogu li da izaberem drugi glas u LobbyStack-u?
+### Mogu li da izaberem drugi glas u CallCenter-u?
 
 Da, ako ga hostujete sami. Promenite `DEFAULT_VOICE` u `packages/agent-core/src/live/session.ts` u drugi GPT-Live glas, na primer `cedar` ili neki od regionalnih glasova. OpenAI zaključava glas za celu sesiju, pa promena važi za nove pozive.
 
 ### Da li mi treba Twilio?
 
-Za telefonske pozive na LobbyStack-u, da: pozivi stižu do GPT-Live modela preko Twilio Elastic SIP trunka. Pozivima u pregledaču ne treba operater. Ako gradite sopstveni sistem, rade i Telnyx, Bandwidth i drugi SIP operateri.
+Za telefonske pozive na CallCenter-u, da: pozivi stižu do GPT-Live modela preko Twilio Elastic SIP trunka. Pozivima u pregledaču ne treba operater. Ako gradite sopstveni sistem, rade i Telnyx, Bandwidth i drugi SIP operateri.
 
 ### Može li ovako napravljen recepcioner da zakazuje termine?
 
-Samo ako mu date alat za zakazivanje. GPT-Live razgovara; Vaš server proverava kalendar i upisuje termin. LobbyStack zakazuje u Google kalendaru, Cal.com-u ili Calendly-ju, ili prima zahteve koje Vaš tim potvrđuje.
+Samo ako mu date alat za zakazivanje. GPT-Live razgovara; Vaš server proverava kalendar i upisuje termin. Digital Construct zakazuje u Google kalendaru, Cal.com-u ili Calendly-ju, ili prima zahteve koje Vaš tim potvrđuje.
 
 ## Čujte glas pre nego što počnete
 
-Najbrži test je poziv. Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i pitajte recepcionera o LobbyStack-u. Da ga probate sa svojom firmom, [napravite besplatan nalog](https://app.lobbystack.com/sr/signup), ili postavite [šablon za Railway](https://railway.com/deploy/lobbystack) i hostujte ga sami. Pogledajte [cene](/sr/pricing/) kad Vam zatreba broj telefona.
+Najbrži test je poziv. Pritisnite dugme za poziv na [našoj početnoj stranici](/sr/) i pitajte recepcionera o CallCenter-u. Da ga probate sa svojom firmom, [napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup), ili postavite [šablon za Railway](https://railway.com/deploy/callcenter) i hostujte ga sami. Pogledajte [cene](/sr/pricing/) kad Vam zatreba broj telefona.

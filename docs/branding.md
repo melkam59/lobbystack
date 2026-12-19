@@ -1,20 +1,20 @@
 # Brand a deployment
 
-A self-hosted deployment can show its own app name and logo instead of LobbyStack, and send its outside links to its own website. This page covers how to set them, how the admin picks which to show, and where the LobbyStack brand still appears, with the variable proposed for each of those places. Partners on a deployment set brands of their own, which show on their domains instead, as [Partner brands](#partner-brands) describes.
+A self-hosted deployment can show its own app name and logo instead of Digital Construct Call Center, and send its outside links to its own website. This page covers how to set them, how the admin picks which to show, and where the Digital Construct Call Center brand still appears, with the variable proposed for each of those places. Partners on a deployment set brands of their own, which show on their domains instead, as [Partner brands](#partner-brands) describes.
 
-## LobbyStack by default
+## Digital Construct Call Center by default
 
-Every branding variable is empty in `.env.example`, `Dockerfile.admin`, and `docker-compose.yml`. A build that sets none of them looks like LobbyStack:
+Every branding variable is empty in `.env.example`, `Dockerfile.admin`, and `docker-compose.yml`. A build that sets none of them looks like Digital Construct Call Center:
 
-- The name LobbyStack and LobbyStack's mark in the tab, above sign-in and onboarding, and in dashboard text.
-- Links to `https://lobbystack.com`, its `/terms` and `/privacy` pages, and `https://docs.lobbystack.com`.
-- LobbyStack's contact addresses in the feedback panel, the Enterprise contact button, and the SMS HELP replies.
+- The name Digital Construct Call Center and Digital Construct Call Center's mark in the tab, above sign-in and onboarding, and in dashboard text.
+- Links to `https://callcenter.srv1912542.hstgr.cloud`, its `/terms` and `/privacy` pages, and `https://docs.callcenter.srv1912542.hstgr.cloud`.
+- Digital Construct Call Center's contact addresses in the feedback panel, the Enterprise contact button, and the SMS HELP replies.
 
 A self-hosted deployment's first owner can still pick a name and logo in onboarding, as described in [The onboarding step](#the-onboarding-step).
 
-### LobbyStack's cloud
+### Digital Construct Call Center's cloud
 
-With `DEPLOYMENT_MODE=cloud`, onboarding never shows the brand step, and `POST /api/branding/initial` answers 403 with the code `branding_not_allowed`. Cloud customers sign up on LobbyStack's own deployment, so none of them may rename it. The environment variables still apply on the cloud, and LobbyStack's cloud leaves them unset.
+With `DEPLOYMENT_MODE=cloud`, onboarding never shows the brand step, and `POST /api/branding/initial` answers 403 with the code `branding_not_allowed`. Cloud customers sign up on Digital Construct Call Center's own deployment, so none of them may rename it. The environment variables still apply on the cloud, and Digital Construct Call Center's cloud leaves them unset.
 
 ## Set the name and logo
 
@@ -22,7 +22,7 @@ The admin reads two settings. For each one it uses the first of these that has a
 
 1. The admin's environment: `BRAND_APP_NAME` and `BRAND_LOGO_URL`.
 2. The choice the deployment's first owner saved during onboarding. It's stored as one row in `public.deployment_branding`.
-3. LobbyStack's own name and mark.
+3. Digital Construct Call Center's own name and mark.
 
 Each setting is resolved on its own, so an operator can fix the name in the environment and still let the first owner upload a logo. The environment comes first so that whoever runs a deployment keeps control of it: the first person to sign up can't replace a name the operator already set, and an operator can fix the branding without database access. Prerendered pages can only read the environment the admin was built with, so it has to be available at build time as well (see [Prerendered pages](#prerendered-pages)).
 
@@ -37,7 +37,7 @@ Set the variables on the admin service. Give them to the admin's Docker build to
 
 ### The onboarding step
 
-The first owner sees a **Make this app your own** step right after sign-up, before naming their business. The rest of onboarding follows in its usual order: the website, knowledge, greeting, test call, phone verification, and number steps. The brand step shares step 2 of the progress dots with the business step. It asks only for the fields the environment leaves unset, and it doesn't appear at all when both are set. The owner can type a name, upload a logo, or skip. Skipping saves an empty row, which keeps LobbyStack and ends the choice.
+The first owner sees a **Make this app your own** step right after sign-up, before naming their business. The rest of onboarding follows in its usual order: the website, knowledge, greeting, test call, phone verification, and number steps. The brand step shares step 2 of the progress dots with the business step. It asks only for the fields the environment leaves unset, and it doesn't appear at all when both are set. The owner can type a name, upload a logo, or skip. Skipping saves an empty row, which keeps Digital Construct Call Center and ends the choice.
 
 The admin shows the step only when all of these hold. `app.can_save_initial_branding()` checks the last two in the database, and `app.save_initial_branding()` checks them again when the owner saves:
 
@@ -69,10 +69,10 @@ The admin caches the branding for 30 seconds. Saving it in onboarding also tells
 - The logo and name above the sign-in, sign-up, password reset, invitation, email change, verification, OAuth consent, and onboarding pages.
 - The header of the public demo page.
 - The instructions of a prospect demo's receptionist, which name the brand that made the demo.
-- Every dashboard string in all four languages that used to say LobbyStack: 22 strings, which now use the `{{appName}}` i18n variable.
+- Every dashboard string in all four languages that used to say Digital Construct Call Center: 22 strings, which now use the `{{appName}}` i18n variable.
 - The opening of the SMS HELP replies, such as `Acme Desk: For help, contact …`. Text messages read the name the same way the admin does, from `BRAND_APP_NAME` and then the saved choice (`deploymentAppName()` in `packages/domain/src/server/branding.ts`).
 
-A deployment still named LobbyStack with no logo of its own shows LobbyStack's mark. A renamed deployment with no logo shows its name on its own, so LobbyStack's mark never appears beside another name.
+A deployment still named Digital Construct Call Center with no logo of its own shows Digital Construct Call Center's mark. A renamed deployment with no logo shows its name on its own, so Digital Construct Call Center's mark never appears beside another name.
 
 ## Send the outside links to your own site
 
@@ -80,19 +80,19 @@ The admin also links to pages outside itself: the website, the terms of service 
 
 | Link | Environment variable | Accepted values | When unset |
 | --- | --- | --- | --- |
-| Website | `NEXT_PUBLIC_LANDING_SITE_URL` | An `http://` or `https://` URL without credentials, a query, or a fragment. | `https://lobbystack.com` |
+| Website | `NEXT_PUBLIC_LANDING_SITE_URL` | An `http://` or `https://` URL without credentials, a query, or a fragment. | `https://callcenter.srv1912542.hstgr.cloud` |
 | Terms of service | `NEXT_PUBLIC_TERMS_URL` | An `http://` or `https://` URL without credentials. | `/terms` on the website |
 | Privacy policy | `NEXT_PUBLIC_PRIVACY_URL` | An `http://` or `https://` URL without credentials. | `/privacy` on the website |
-| Docs | `NEXT_PUBLIC_DOCS_SITE_URL` | Like the website. | `https://docs.lobbystack.com` |
-| Contact address | `NEXT_PUBLIC_CONTACT_EMAIL` | A plain address, such as `support@example.com`. | LobbyStack's address for each place: `support@lobbystack.com` in the feedback panel, `hello@lobbystack.ai` for Enterprise plans, and `hello@lobbystack.com` in text messages. |
+| Docs | `NEXT_PUBLIC_DOCS_SITE_URL` | Like the website. | `https://docs.callcenter.srv1912542.hstgr.cloud` |
+| Contact address | `NEXT_PUBLIC_CONTACT_EMAIL` | A plain address, such as `support@example.com`. | Digital Construct Call Center's address for each place: `support@callcenter.srv1912542.hstgr.cloud` in the feedback panel, `hello@callcenter.srv1912542.hstgr.cloud` for Enterprise plans, and `hello@callcenter.srv1912542.hstgr.cloud` in text messages. |
 
-An empty variable counts as unset. When a variable holds a value it can't use, the admin logs a warning at startup and uses LobbyStack's link in its place.
+An empty variable counts as unset. When a variable holds a value it can't use, the admin logs a warning at startup and uses Digital Construct Call Center's link in its place.
 
 Where each one appears:
 
-- **Website**: the logo on the public demo page, the "visit" link in the SMS HELP reply, and the terms and privacy links when their own variables are unset. On lobbystack.com the links open the page in the reader's language, under `/fr/`, `/es/`, or `/sr/`. Any other site gets the same path in every language, such as `/terms`.
-- **Terms and privacy**: the links under the sign-up form and at the foot of onboarding, and the affiliate program's terms link. With `NEXT_PUBLIC_TERMS_URL` set, the affiliate link opens the top of that page, since only LobbyStack's terms have an `#affiliate-program` section.
-- **Docs**: the "see docs" and Help Center links in the dashboard's feedback panel, the call forwarding guide linked after checkout, and `resource_documentation` in the MCP server's OAuth metadata, which adds `/ai/mcp`. On docs.lobbystack.com the forwarding guide opens in French or Spanish for those readers. Any other docs site gets the same path in every language.
+- **Website**: the logo on the public demo page, the "visit" link in the SMS HELP reply, and the terms and privacy links when their own variables are unset. On callcenter.srv1912542.hstgr.cloud the links open the page in the reader's language, under `/fr/`, `/es/`, or `/sr/`. Any other site gets the same path in every language, such as `/terms`.
+- **Terms and privacy**: the links under the sign-up form and at the foot of onboarding, and the affiliate program's terms link. With `NEXT_PUBLIC_TERMS_URL` set, the affiliate link opens the top of that page, since only Digital Construct Call Center's terms have an `#affiliate-program` section.
+- **Docs**: the "see docs" and Help Center links in the dashboard's feedback panel, the call forwarding guide linked after checkout, and `resource_documentation` in the MCP server's OAuth metadata, which adds `/ai/mcp`. On docs.callcenter.srv1912542.hstgr.cloud the forwarding guide opens in French or Spanish for those readers. Any other docs site gets the same path in every language.
 - **Contact address**: the feedback panel's "Contact us" link, the Enterprise plan's contact button in onboarding and billing, and both SMS HELP replies. The HELP reply is part of the registered A2P 10DLC campaign, so update the campaign when the address or the website changes.
 
 ### Set them for the build
@@ -101,7 +101,7 @@ Next.js writes `NEXT_PUBLIC_` variables into the admin's build, both the browser
 
 `Dockerfile.admin` and `docker-compose.yml` pass build arguments with the same names. On Railway, the admin's service variables reach its Docker build automatically.
 
-`packages/shared/src/brandLinks.ts` holds the variable names, the checks, and LobbyStack's defaults. `apps/admin/src/lib/marketing-site-url.ts` builds the website, terms, and privacy links.
+`packages/shared/src/brandLinks.ts` holds the variable names, the checks, and Digital Construct Call Center's defaults. `apps/admin/src/lib/marketing-site-url.ts` builds the website, terms, and privacy links.
 
 ## Partner brands
 
@@ -134,10 +134,10 @@ If you reach a self-hosted deployment on a hostname outside that list, such as t
 
 #### The brand header
 
-The proxy deletes any `x-lobbystack-brand` and `x-lobbystack-brand-origin` header a client sends, on every request, the marketing site's included. Then it sets its own:
+The proxy deletes any `x-callcenter-brand` and `x-callcenter-brand-origin` header a client sends, on every request, the marketing site's included. Then it sets its own:
 
-- `x-lobbystack-brand: host` on the host's own domain.
-- `x-lobbystack-brand: partner:<partner id>` on a partner's host, with `x-lobbystack-brand-origin` holding the origin the visitor used, such as `https://acme.receptionistportal.com`.
+- `x-callcenter-brand: host` on the host's own domain.
+- `x-callcenter-brand: partner:<partner id>` on a partner's host, with `x-callcenter-brand-origin` holding the origin the visitor used, such as `https://acme.receptionistportal.com`.
 
 Pages and routes read the brand from these headers through `loadRequestBrand`, `requireRequestBrand`, and `loadRequestEmailBrand` in `apps/admin/src/lib/branding.ts`, and never from the `Host` header. A request with neither header, such as a health check on `127.0.0.1`, has no brand.
 
@@ -270,14 +270,14 @@ The worker reads the brand when it sends, so a brand change reaches emails still
 `packages/providers/src/email/smtp.ts` writes three things under the email's brand:
 
 - **Subject**: the template writes it when the payload names none. Sign-up, verification, password reset, email change, invitation, and platform-key sign-up emails name none.
-- **Name and logo**: the host's emails keep LobbyStack and its mark whatever the deployment's branding, as [Still branded](#still-branded) lists.
+- **Name and logo**: the host's emails keep Digital Construct Call Center and its mark whatever the deployment's branding, as [Still branded](#still-branded) lists.
 - **Dashboard links**: producers queue whole links, and the worker keeps each link's path and query on the brand's origin.
 
 `emailSender` in `packages/shared/src/brand.ts` picks the sender and Reply-To. The host sends from `EMAIL_FROM` exactly as written, with `EMAIL_REPLY_TO` as the Reply-To. A `replyTo` of `null` means the brand's own.
 
 Two kinds of email carry no `brand`:
 
-- **Number trial and release emails**: they hold the host's prices and are signed LobbyStack. A partner's businesses never get them, so the worker sends them under the host brand.
+- **Number trial and release emails**: they hold the host's prices and are signed Digital Construct Call Center. A partner's businesses never get them, so the worker sends them under the host brand.
 - **Operator alerts**: they come from delivery rows, which hold the business. The worker sends each one under its business's brand. A call summary alert also stores its caller, time, length and outcome in the row's `details`, and goes out with the `call_summary` template in the recipient's dashboard language. The privacy sweep clears `details` with the rest of the content.
 
 ### Prerendered pages
@@ -288,40 +288,40 @@ A build can't know a partner's brand, so on a partner's host the proxy rewrites 
 
 When a partner saves its brand, the admin process that saved it renders that partner's copies again on their next visit: the route passes each copy's path, such as `/partner-site/<partner id>/fr/login`, to `revalidatePath`, since Next.js tags a cached page with its own path. Other replicas keep their copies until those 60 seconds pass. The proxy lets shared caches keep a partner's page for the same window (`public, s-maxage=60, stale-while-revalidate=60`), so a saved brand shows on the partner's public pages within about two minutes.
 
-## Text that keeps LobbyStack on purpose
+## Text that keeps Digital Construct Call Center on purpose
 
-- The consent text for operator alert texts (`OPERATOR_SMS_DISCLOSURE_TEXT` in `packages/shared/src/operatorSmsConsent.ts`, and `settings:notifications.phoneVerification.*.consent`). It's versioned, and each opt-in records it word for word, so a new name needs a new disclosure version. A test in `apps/admin/src/lib/locale-parity.test.ts` fails if any other dashboard string names LobbyStack.
+- The consent text for operator alert texts (`OPERATOR_SMS_DISCLOSURE_TEXT` in `packages/shared/src/operatorSmsConsent.ts`, and `settings:notifications.phoneVerification.*.consent`). It's versioned, and each opt-in records it word for word, so a new name needs a new disclosure version. A test in `apps/admin/src/lib/locale-parity.test.ts` fails if any other dashboard string names Digital Construct Call Center.
 - Identifiers that stored data or the public API depend on. They don't appear in the interface, and renaming them would break existing deployments:
   - Pepper labels in `packages/domain/src/server/oauth/tokens.ts` and `publicApi/apiKeys.ts`.
   - UUID namespaces in `publicApi/operations.ts` and `publicApi/users.ts`.
-  - The `lobbystack-scrypt-v1` password hash format.
-  - The `__lobbystack_migrations` journal and its advisory lock.
-  - The `LobbyStack-Business` API header (keep it, or add an alias).
-  - Cookie and storage keys, `x-lobbystack-*` headers, the Redis prefix, and telemetry names.
+  - The `callcenter-scrypt-v1` password hash format.
+  - The `__callcenter_migrations` journal and its advisory lock.
+  - The `CallCenter-Business` API header (keep it, or add an alias).
+  - Cookie and storage keys, `x-callcenter-*` headers, the Redis prefix, and telemetry names.
 
 ## Still branded
 
-These places still say LobbyStack or link to lobbystack.com. Variables marked "proposed" don't exist yet. When someone adds them, resolve them like the name and logo: the environment first, then a saved value, then the default.
+These places still say Digital Construct Call Center or link to callcenter.srv1912542.hstgr.cloud. Variables marked "proposed" don't exist yet. When someone adds them, resolve them like the name and logo: the environment first, then a saved value, then the default.
 
 | Area | Where | Proposed setting |
 | --- | --- | --- |
-| Email subjects and bodies | `packages/providers/src/email/smtp.ts`: `shownBrand` keeps LobbyStack's name and the inline 48×48 mark for the host brand, and the welcome, feedback, and trial and release emails say LobbyStack; `packages/domain/src/server/onboarding.ts` and `feedback.ts` write the welcome and feedback subjects; the default subject "LobbyStack notification", which invitations use | Let `shownBrand` pass the host brand through, as it does a partner's, and give the worker `BRAND_APP_NAME` and `BRAND_LOGO_URL`. The worker already reads the saved choice, and the email header then uses the logo at `APP_BASE_URL` + `/api/branding/logo`. |
-| Email sender | `EMAIL_FROM` (an existing variable; defaults to `LobbyStack <no-reply@…>`) | Already configurable. Default the display name to the app name. |
+| Email subjects and bodies | `packages/providers/src/email/smtp.ts`: `shownBrand` keeps Digital Construct Call Center's name and the inline 48×48 mark for the host brand, and the welcome, feedback, and trial and release emails say Digital Construct Call Center; `packages/domain/src/server/onboarding.ts` and `feedback.ts` write the welcome and feedback subjects; the default subject "Digital Construct Call Center notification", which invitations use | Let `shownBrand` pass the host brand through, as it does a partner's, and give the worker `BRAND_APP_NAME` and `BRAND_LOGO_URL`. The worker already reads the saved choice, and the email header then uses the logo at `APP_BASE_URL` + `/api/branding/logo`. |
+| Email sender | `EMAIL_FROM` (an existing variable; defaults to `Digital Construct Call Center <no-reply@…>`) | Already configurable. Default the display name to the app name. |
 | Operator alert emails | `packages/domain/src/server/calendar.ts`, `publicApi/webhooks.ts` | The app name. |
-| SMS | The "LobbyStack:" opening of the START replies in `packages/domain/src/server/sms.ts`; the verification code text in `verificationCode.ts`, which is also sent to callers who change an appointment, in English only | The app name, as the HELP replies already use. The replies are part of the registered A2P 10DLC campaign, so update the campaign when they change. |
-| Referral links | `apps/admin/app/api/affiliate/route.ts` falls back to `https://app.lobbystack.com` | `SITE_URL` already overrides it. |
-| AI and voice text | The placeholder summary "… uses LobbyStack to answer calls." (`tenancy.ts`, `businessProfile.ts`), which `agent-core/src/businessFacts.ts` and migration 0074 detect by its wording; the MCP server's title and instructions (`apps/admin/src/lib/mcp/server.ts`) | The app name. The placeholder detection has to keep matching the old wording. |
-| API and OAuth | The OpenAPI title "LobbyStack API" and descriptions such as "LobbyStack Cloud" (`packages/shared/src/publicApi/`); API error messages; the webhook test event; the `LobbyStack-Webhooks` and `LobbyStack-OAuth` user agents; the OAuth resource name and realm (`apps/admin/src/lib/mcp/oauth-config.ts`, `oauth-provider.ts`) | The app name, except the user agents. |
-| Website widget | The `window.LobbyStack` global, the `lobby-widget-*` classes, and the default color `#0f766e` (`packages/embed`, built into `apps/admin/public/embed/embed.js`) | Keep `window.LobbyStack` as an alias, because customers' sites may call it. `BRAND_ACCENT_COLOR` (proposed) for the default color. |
-| Twilio | Numbers get the friendly name `LobbyStack <business id>` (`apps/worker/src/handlers.ts`) | The app name. Only the Twilio console shows it. |
-| CLI and Zapier | The `lobbystack` command, its config path, and its help text, which links to `docs.lobbystack.com` (`packages/cli`); the Zapier app's labels, errors, and docs link, plus its name and logo in Zapier's dashboard (`integrations/zapier`) | Separate distributions, so they're renamed by publishing a renamed copy rather than with a variable. |
-| Marketing site and docs | The admin's marketing pages in `apps/admin/src/marketing` and `apps/admin/content` (about 6,700 mentions) and `mintlify` (about 1,200), including logos, favicons, Open Graph images, structured data, and the legal entity "Lobbystack Inc." | Separate sites, so they're rebranded as content rather than with a variable. |
-| Observability | `lobbystack-admin` and `lobbystack-worker` service names, and `lobbystack.*` metric names | Operators see these, end users don't. `OTEL_SERVICE_NAME` already overrides the service name. |
+| SMS | The "Digital Construct Call Center:" opening of the START replies in `packages/domain/src/server/sms.ts`; the verification code text in `verificationCode.ts`, which is also sent to callers who change an appointment, in English only | The app name, as the HELP replies already use. The replies are part of the registered A2P 10DLC campaign, so update the campaign when they change. |
+| Referral links | `apps/admin/app/api/affiliate/route.ts` falls back to `https://app.callcenter.srv1912542.hstgr.cloud` | `SITE_URL` already overrides it. |
+| AI and voice text | The placeholder summary "… uses Digital Construct Call Center to answer calls." (`tenancy.ts`, `businessProfile.ts`), which `agent-core/src/businessFacts.ts` and migration 0074 detect by its wording; the MCP server's title and instructions (`apps/admin/src/lib/mcp/server.ts`) | The app name. The placeholder detection has to keep matching the old wording. |
+| API and OAuth | The OpenAPI title "Digital Construct Call Center API" and descriptions such as "Digital Construct Call Center Cloud" (`packages/shared/src/publicApi/`); API error messages; the webhook test event; the `CallCenter-Webhooks` and `CallCenter-OAuth` user agents; the OAuth resource name and realm (`apps/admin/src/lib/mcp/oauth-config.ts`, `oauth-provider.ts`) | The app name, except the user agents. |
+| Website widget | The `window.CallCenter` global, the `callcenter-widget-*` classes, and the default color `#0f766e` (`packages/embed`, built into `apps/admin/public/embed/embed.js`) | Keep `window.CallCenter` as an alias, because customers' sites may call it. `BRAND_ACCENT_COLOR` (proposed) for the default color. |
+| Twilio | Numbers get the friendly name `Digital Construct Call Center <business id>` (`apps/worker/src/handlers.ts`) | The app name. Only the Twilio console shows it. |
+| CLI and Zapier | The `callcenter` command, its config path, and its help text, which links to `docs.callcenter.srv1912542.hstgr.cloud` (`packages/cli`); the Zapier app's labels, errors, and docs link, plus its name and logo in Zapier's dashboard (`integrations/zapier`) | Separate distributions, so they're renamed by publishing a renamed copy rather than with a variable. |
+| Marketing site and docs | The admin's marketing pages in `apps/admin/src/marketing` and `apps/admin/content` (about 6,700 mentions) and `mintlify` (about 1,200), including logos, favicons, Open Graph images, structured data, and the legal entity "Digital Construct Inc." | Separate sites, so they're rebranded as content rather than with a variable. |
+| Observability | `callcenter-admin` and `callcenter-worker` service names, and `callcenter.*` metric names | Operators see these, end users don't. `OTEL_SERVICE_NAME` already overrides the service name. |
 
 ### Writing translations that use the name
 
 A configurable name can't change its form, so translated strings have to use it as it is:
 
-- In Serbian, put the name in apposition ("sa servisom {{appName}}") or use it as a modifier ("{{appName}} nalog"). Never inflect it, as in "LobbyStack-om".
+- In Serbian, put the name in apposition ("sa servisom {{appName}}") or use it as a modifier ("{{appName}} nalog"). Never inflect it, as in "CallCenter-om".
 - In French, avoid "de" and "le" directly before the name, because a name that starts with a vowel needs "d'" and "l'".
 - In Spanish, avoid an article before the name.

@@ -1,4 +1,4 @@
-import type { PageIntroId, PageIntroKey } from "@lobbystack/shared";
+import type { PageIntroId, PageIntroKey } from "@callcenter/shared";
 
 export type PageIntroState = {
   /** The cards the person has closed, or null when no card may show, as when the list didn't load. */

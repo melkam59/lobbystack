@@ -4,7 +4,7 @@ seoTitle: "Usluga odgovaranja na pozive u Kvebeku: cene i opcije"
 description: "Usluge odgovaranja na pozive u Kvebeku: 7 call centara i AI recepcionera upoređenih u novembru 2026, sa objavljenim cenama i onim što zakon 96 menja za Vašu liniju."
 pubDate: 2026-11-03T09:00:00-05:00
 updatedDate: 2026-11-03T09:00:00-05:00
-author: "LobbyStack tim"
+author: "Digital Construct tim"
 category: "Poređenja"
 featured: false
 coverImage: "/illustrations/phone-answering-service-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-service-quebec"
 
 **Usluga odgovaranja na pozive** prima pozive Vaše firme kada Vi ne možete da se javite: to radi tim operatera u call centru ili AI recepcioner. U Kvebeku malo call centara objavljuje cene. RTL nudi pakete od CAD 85 mesečno za radno vreme, a ostali rade po ponudi. AI recepcioneri objavljuju cene, od US$30 mesečno.
 
-*Cene smo proverili 3. novembra 2026. na sajtu svakog dobavljača, u kanadskim dolarima (CAD), osim gde piše US$. LobbyStack je napisao ovaj vodič i prodaje AI recepcionera, pa se pojavljuje u tabeli, poslednji, sa svojim ograničenjima.*
+*Cene smo proverili 3. novembra 2026. na sajtu svakog dobavljača, u kanadskim dolarima (CAD), osim gde piše US$. Digital Construct je napisao ovaj vodič i prodaje AI recepcionera, pa se pojavljuje u tabeli, poslednji, sa svojim ograničenjima.*
 
 ## Šta je usluga odgovaranja na pozive?
 
@@ -39,7 +39,7 @@ Tražili smo usluge koje odgovaraju na francuskom za firme iz Kvebeka i pročita
 | [Centre d'appel STP](https://www.centredappelstp.com/) | Dvojezični operateri | Grad Kvebek | Po ponudi, bez ugovora i bez troška instalacije | Hitna linija 24/7 |
 | [Callora](https://callora.ca/tarifs) | AI recepcioner | Sept-Îles | CAD 0.49 po minutu, plus CAD 5 mesečno za broj, porezi posebno | 24/7 |
 | [Dialbox](https://dialbox.ca/pricing) | AI recepcioner | Kanada | CAD 129 mesečno za 100 poziva, CAD 299 za 300 | 24/7 |
-| [LobbyStack](/sr/pricing/) | AI recepcioner | Kanada | US$30 mesečno za 150 minuta, zatim US$0.20 po minutu | 24/7 |
+| [Digital Construct](/sr/pricing/) | AI recepcioner | Kanada | US$30 mesečno za 150 minuta, zatim US$0.20 po minutu | 24/7 |
 
 Communication LGP i [Telmatik](https://telmatik.com/LandingPage/), sa južne obale Montreala, pripadaju istoj firmi, Tootelo Innovation. Ako od oba tražite ponudu, razgovarate sa jednim dobavljačem.
 
@@ -53,7 +53,7 @@ Uzmimo vodoinstalatera ili kliniku koja propusti 40 poziva mesečno, svaki od 3 
 |---|---|---|
 | Callora | 120 minuta po CAD 0.49, plus CAD 5 za broj | CAD 63.80, porezi posebno |
 | Dialbox | Paket Core, 100 poziva uključeno | CAD 129 |
-| LobbyStack | Starter, 150 minuta uključeno | US$30 |
+| Digital Construct | Starter, 150 minuta uključeno | US$30 |
 | RTL | Početni paket, radno vreme | Od CAD 85, zavisno od broja poziva |
 
 Od Kewixa, LGP-a i STP-a tražite ponudu za isti broj poziva. Neka Vam pismeno navedu cenu po minutu ili po pozivu, najkraće naplaćeno trajanje, pokriveno radno vreme i otkazni rok.
@@ -78,7 +78,7 @@ Izaberite operatere uživo kada Vaši pozivi traže procenu: ljut klijent, spisa
 
 Izaberite AI recepcionera kada je većina Vaših poziva slična: pitanja o radnom vremenu i cenama, termini za zakazivanje, hitni slučajevi koje treba proslediti. Javlja se noću i vikendom po istoj ceni, prima više poziva odjednom i zakazuje tokom poziva.
 
-LobbyStack, na primer, govori više od 70 jezika: odgovara na francuskom i prelazi na engleski ili drugi jezik kada ga pozivalac govori. Zakazuje u Google Calendar, Cal.com ili Calendly, šalje SMS potvrdu klijentima koji pristanu i prebacuje na Vaš mobilni pozive koje Vaša pravila označe kao hitne. Njegova ograničenja: naplaćuje u američkim dolarima, povezuje se samo sa Google Calendar-om, Cal.com-om i Calendly-jem i ne zamenjuje osobu u osetljivom razgovoru. Naša stranica o [AI recepcioneru za firme u Kvebeku](/sr/solutions/ai-receptionist-quebec/) opisuje ova podešavanja.
+Digital Construct, na primer, govori više od 70 jezika: odgovara na francuskom i prelazi na engleski ili drugi jezik kada ga pozivalac govori. Zakazuje u Google Calendar, Cal.com ili Calendly, šalje SMS potvrdu klijentima koji pristanu i prebacuje na Vaš mobilni pozive koje Vaša pravila označe kao hitne. Njegova ograničenja: naplaćuje u američkim dolarima, povezuje se samo sa Google Calendar-om, Cal.com-om i Calendly-jem i ne zamenjuje osobu u osetljivom razgovoru. Naša stranica o [AI recepcioneru za firme u Kvebeku](/sr/solutions/ai-receptionist-quebec/) opisuje ova podešavanja.
 
 ## Kako da izaberete uslugu odgovaranja na pozive u Kvebeku?
 
@@ -92,7 +92,7 @@ LobbyStack, na primer, govori više od 70 jezika: odgovara na francuskom i prela
 
 ### Koliko košta usluga odgovaranja na pozive u Kvebeku?
 
-RTL je 3. novembra 2026. nudio pakete od CAD 85 mesečno za radno vreme, a ostali kvebečki call centri koje smo proverili radili su po ponudi. AI recepcioneri objavljuju cene: CAD 0.49 po minutu kod Callore, CAD 129 mesečno za 100 poziva kod Dialboxa i US$30 mesečno za 150 minuta kod LobbyStacka.
+RTL je 3. novembra 2026. nudio pakete od CAD 85 mesečno za radno vreme, a ostali kvebečki call centri koje smo proverili radili su po ponudi. AI recepcioneri objavljuju cene: CAD 0.49 po minutu kod Callore, CAD 129 mesečno za 100 poziva kod Dialboxa i US$30 mesečno za 150 minuta kod CallCentera.
 
 ### Da li usluga odgovaranja na pozive mora da odgovara na francuskom?
 
@@ -104,7 +104,7 @@ Da. Kod svog telefonskog operatera uključite preusmeravanje na broj koji Vam us
 
 ### Može li AI recepcioner da zakazuje termine?
 
-Da, ako se poveže sa Vašim kalendarom. LobbyStack nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje tokom poziva. I call centar može da zakazuje, ali pitajte da li to košta dodatno.
+Da, ako se poveže sa Vašim kalendarom. Digital Construct nudi slobodne termine iz Vašeg Google Calendar-a, Cal.com-a ili Calendly-ja i zakazuje tokom poziva. I call centar može da zakazuje, ali pitajte da li to košta dodatno.
 
 ### Da li se usluga odgovaranja javlja noću i vikendom?
 
@@ -112,4 +112,4 @@ Call centri iz tabele nude uslugu 24/7, često u skupljem paketu od paketa za ra
 
 ## Isprobajte pre nego što izaberete
 
-Uzmite broj poziva iz prošlog meseca i nađite svoj red u tabeli za 40 poziva. Ako Vas zanima AI recepcioner, besplatni paket LobbyStacka daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Pozovite ga na francuskom sa svojim pravim pitanjima. [Napravite besplatan nalog](https://app.lobbystack.com/sr/signup) ili [pogledajte cene](/sr/pricing/).
+Uzmite broj poziva iz prošlog meseca i nađite svoj red u tabeli za 40 poziva. Ako Vas zanima AI recepcioner, besplatni paket CallCentera daje 30 minuta razgovora mesečno i broj telefona besplatno 14 dana, bez kartice. Pozovite ga na francuskom sa svojim pravim pitanjima. [Napravite besplatan nalog](https://app.callcenter.srv1912542.hstgr.cloud/sr/signup) ili [pogledajte cene](/sr/pricing/).

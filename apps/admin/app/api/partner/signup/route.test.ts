@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 const fixture = vi.hoisted(() => ({ signUp: vi.fn(), limit: vi.fn() }));
 vi.mock("@/lib/operator-request", () => import("@/lib/operator-request.fake"));
 vi.mock("@/lib/fixed-window-limit", () => ({ enforceFixedWindow: fixture.limit, fixedWindowLimit: () => ({}) }));
-vi.mock("@lobbystack/domain", () => ({ signUpPartner: fixture.signUp, hashPartnerToken: (token: string) => createHash("sha256").update(token).digest("hex") }));
+vi.mock("@callcenter/domain", () => ({ signUpPartner: fixture.signUp, hashPartnerToken: (token: string) => createHash("sha256").update(token).digest("hex") }));
 
 import { fakeOperator, resetFakeOperator } from "@/lib/operator-request.fake";
 import { POST } from "./route";

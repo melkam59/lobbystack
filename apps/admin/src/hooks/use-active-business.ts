@@ -1,8 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { Capability } from "@lobbystack/domain";
-import type { PartnerAccessLevel } from "@lobbystack/shared";
+import type { Capability } from "@callcenter/domain";
+import type { PartnerAccessLevel } from "@callcenter/shared";
 import { selectActiveBusiness } from "@/lib/active-business";
 import { requestJson } from "@/lib/request-json";
 

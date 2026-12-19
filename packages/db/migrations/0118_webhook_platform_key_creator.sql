@@ -8,7 +8,7 @@ ALTER TABLE public.webhook_endpoints ADD COLUMN IF NOT EXISTS created_by_platfor
 -- PLATFORM_API_KEYS, to turn off the endpoints a removed key set up. The
 -- webhook dispatcher doesn't read PLATFORM_API_KEYS, so it can't tell which
 -- keys are gone. The request has no business context, so this reads every
--- business's endpoints. Only lobbystack_worker, which the admin's API uses, may
+-- business's endpoints. Only callcenter_worker, which the admin's API uses, may
 -- call it.
 CREATE OR REPLACE FUNCTION app.disable_removed_platform_key_webhooks(p_configured_key_ids uuid[])
 RETURNS integer
@@ -39,4 +39,4 @@ BEGIN
   RETURN disabled_count;
 END $$;
 REVOKE ALL ON FUNCTION app.disable_removed_platform_key_webhooks(uuid[]) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION app.disable_removed_platform_key_webhooks(uuid[]) TO lobbystack_worker;
+GRANT EXECUTE ON FUNCTION app.disable_removed_platform_key_webhooks(uuid[]) TO callcenter_worker;

@@ -90,7 +90,7 @@ describe("the workspace menu", () => {
   });
 
   it("badges Appointments with bookings made since the owner last looked", () => {
-    window.localStorage.setItem("lobbystack:appointments-seen:business", String(Date.parse("2026-10-16T10:00:00Z")));
+    window.localStorage.setItem("callcenter:appointments-seen:business", String(Date.parse("2026-10-16T10:00:00Z")));
     setup({ appointments: [
       { id: "old", createdAt: "2026-10-16T09:00:00Z" },
       { id: "new", createdAt: "2026-10-16T11:00:00Z" },

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { calendlyCodeChallenge } from "@lobbystack/providers";
+import { calendlyCodeChallenge } from "@callcenter/providers";
 import { jsonError } from "@/lib/api-helpers";
 import { calendlyCalendarProvider } from "@/lib/calendar-providers";
 import { calendarPkceVerifier, createCalendarOAuthState } from "@/lib/google-calendar-oauth";

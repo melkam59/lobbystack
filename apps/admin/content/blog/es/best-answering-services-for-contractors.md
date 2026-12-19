@@ -4,7 +4,7 @@ seoTitle: "Recepcionista virtual para contratistas: precios 2026"
 description: "Recepcionista virtual para contratistas y empresas de construcción: compare servicios con personas y con IA, precios de diciembre de 2026, presupuestos y tormentas."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/best-answering-services-for-contractors-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-answering-services-for-contractors"
 
 Una **recepcionista virtual para contratistas** contesta sus llamadas, agenda visitas de presupuesto y hace llegar los trabajos urgentes, como una gotera activa en un techo, a la persona correcta. Al 7 de diciembre de 2026, los servicios con personas cuestan de $279 a $530 al mes por 50 llamadas de cuatro minutos, y las recepcionistas con IA de $40 a $125. PATLive y AnswerForce ponen agentes en vivo en sus llamadas y nombran Jobber, Housecall Pro y ServiceTitan. AnswerHero vende los minutos en vivo más baratos de esta lista. Si su empresa trabaja con Jobber o Housecall Pro, puede añadir la recepcionista con IA de su propio software.
 
-LobbyStack publica esta lista y vende una recepcionista con IA. La encontrará en la sección de IA, con sus límites a la vista, incluido el que más pesa para muchos contratistas: no se sincroniza con Jobber, Housecall Pro, ServiceTitan ni JobNimbus.
+Digital Construct publica esta lista y vende una recepcionista con IA. La encontrará en la sección de IA, con sus límites a la vista, incluido el que más pesa para muchos contratistas: no se sincroniza con Jobber, Housecall Pro, ServiceTitan ni JobNimbus.
 
 **Precios revisados el 7 de diciembre de 2026.** Leímos cada precio en el sitio del propio proveedor, en dólares estadounidenses y sin impuestos. Esta lista cubre a contratistas generales, empresas de remodelación, techadores y electricistas. Climatización y plomería tienen sus propias listas: los [servicios de atención telefónica para climatización](/es/blog/best-hvac-answering-services/) y los [servicios de atención telefónica para plomeros](/es/blog/best-plumbing-answering-services/).
 
@@ -30,7 +30,7 @@ Empiece por la llamada que más le cuesta cuando cae en el buzón de voz. Para u
 - **Jobber Receptionist, la mejor para empresas en Jobber:** un complemento de $99 con 100 conversaciones al mes.
 - **Sameday AI, la mejor para techadores en JobNimbus o AccuLynx con presupuesto amplio:** un sistema telefónico con IA desde $449 al mes por 500 minutos.
 - **OnCrew, la factura de IA más baja en nuestro mes de tormenta:** $49 al mes por 250 minutos, o $149 por 1,000.
-- **LobbyStack (la nuestra), la mejor para empresas que usan Google Calendar, Cal.com o Calendly con poco presupuesto:** $30 al mes por 150 minutos, sin cargo de alta. Responde a cada persona en su idioma, entre más de 70.
+- **Digital Construct (la nuestra), la mejor para empresas que usan Google Calendar, Cal.com o Calendly con poco presupuesto:** $30 al mes por 150 minutos, sin cargo de alta. Responde a cada persona en su idioma, entre más de 70.
 
 ## ¿Cómo se comparan estos servicios para contratistas?
 
@@ -50,7 +50,7 @@ Estos servicios cobran por minuto, por llamada o por conversación. Por eso las 
 | [Sameday AI](https://sameday.ai/pricing) | IA para servicios del hogar | Desde $449/mes por 500 min | No indicada | No indicado | Desde $449 | Desde $789 |
 | [OnCrew](https://oncrew.ai/pricing) | IA para oficios | $49/mes por 250 min | Por minuto | Ninguno indicado | $49 | $149 |
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA, con paso a personas | $50/mes por 25 llamadas | Por llamada | Ninguno indicado | $125 | $385 |
-| [LobbyStack](/es/pricing/) (la nuestra) | IA | $30/mes por 150 min | Por segundo | Ninguno en ningún plan | $40 | $154 |
+| [Digital Construct](/es/pricing/) (la nuestra) | IA | $30/mes por 150 min | Por segundo | Ninguno en ningún plan | $40 | $154 |
 
 La sección de costos, más abajo, muestra el plan y la cuenta detrás de cada celda.
 
@@ -90,7 +90,7 @@ Posh factura por mes calendario y no cada 28 días, y dice que cada plan incluye
 
 ## ¿Qué servicios de IA existen para contratistas?
 
-Jobber y Housecall Pro venden recepcionistas con IA dentro de su propio software. Sameday AI nombra ServiceTitan, JobNimbus y AccuLynx entre sus conexiones. OnCrew está hecho para oficios y cobra por minuto. Smith.ai pone recepcionistas en vivo detrás de su IA. LobbyStack agenda en Google Calendar, Cal.com o Calendly y transfiere las llamadas urgentes a su número de transferencia. Elija el servicio de IA que agenda donde ya viven sus trabajos.
+Jobber y Housecall Pro venden recepcionistas con IA dentro de su propio software. Sameday AI nombra ServiceTitan, JobNimbus y AccuLynx entre sus conexiones. OnCrew está hecho para oficios y cobra por minuto. Smith.ai pone recepcionistas en vivo detrás de su IA. Digital Construct agenda en Google Calendar, Cal.com o Calendly y transfiere las llamadas urgentes a su número de transferencia. Elija el servicio de IA que agenda donde ya viven sus trabajos.
 
 ### Jobber Receptionist: la mejor para empresas en Jobber
 
@@ -118,9 +118,9 @@ El español se activa gratis, y la página de precios dice que inglés y españo
 
 La [AI Receptionist](https://smith.ai/pricing/ai-receptionist) de Smith.ai cuesta $50 al mes por 25 llamadas en el plan Basic, luego $3.00 por llamada, con garantía de devolución de 30 días. Pro cobra $2.00 por llamada por 75 llamadas ($150), $1.80 por 150 y $1.67 por 300, con llamadas extra de $2.17 a $2.50. Las llamadas pueden pasar a una recepcionista en vivo en Norteamérica, y la página de precios no indica cargo por ello. Los planes son mes a mes con 30 días de aviso para cancelar, y puede quitar de la factura hasta 10% de las llamadas de cada ciclo como spam.
 
-### LobbyStack (la nuestra): la mejor para empresas que usan Google Calendar, Cal.com o Calendly con poco presupuesto
+### Digital Construct (la nuestra): la mejor para empresas que usan Google Calendar, Cal.com o Calendly con poco presupuesto
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, luego $0.18. Con facturación anual quedan en $24 y $80 al mes, y ningún plan tiene cargo de alta. LobbyStack cuenta el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos. Starter atiende 10 llamadas a la vez, y Pro no tiene límite.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, luego $0.18. Con facturación anual quedan en $24 y $80 al mes, y ningún plan tiene cargo de alta. Digital Construct cuenta el uso por segundos y no cobra el spam ni las llamadas de menos de 10 segundos. Starter atiende 10 llamadas a la vez, y Pro no tiene límite.
 
 Usted obtiene un número en Estados Unidos, Canadá, Puerto Rico, el Reino Unido, Australia o Nueva Zelanda y puede desviar a él su número actual. Contesta todas las llamadas o solo las de desborde o fuera de horario. Agenda visitas de presupuesto en Google Calendar, Cal.com o Calendly y, si quien llama lo acepta, envía por SMS una confirmación y un recordatorio 24 horas antes a números de Estados Unidos, Canadá y Puerto Rico. El resumen, la transcripción y la grabación de cada llamada quedan en el panel, y usted recibe un correo cuando toma un mensaje, con alertas por SMS opcionales. La recepcionista habla más de 70 idiomas con GPT-Live de OpenAI, incluido el español. El código es abierto con licencia MIT, y puede alojarlo usted mismo.
 
@@ -143,19 +143,19 @@ Cada línea muestra la opción más barata para 200 minutos y luego para 800 min
 - **Jobber Receptionist:** $99; $99 + 100 x $0.79 = $178, más un plan de Jobber
 - **OnCrew:** $49 por 250 minutos; $149 por 1,000 minutos en Pro
 - **Sameday AI:** desde $449; desde $789 por 1,000 minutos, porque Sameday no publica tarifa de excedente para el plan de 500 minutos
-- **LobbyStack (la nuestra):** $30 + 50 x $0.20 = $40; $100 + 300 x $0.18 = $154
+- **Digital Construct (la nuestra):** $30 + 50 x $0.20 = $40; $100 + 300 x $0.18 = $154
 
-El cobro por llamada favorece las llamadas largas, y el cobro por minuto las cortas. OnCrew y LobbyStack cobran por minuto: LobbyStack cuesta menos en nuestro mes normal ($40 frente a $49), y los 1,000 minutos incluidos en Pro hacen a OnCrew $5 más barato en nuestro mes de tormenta ($149 frente a $154).
+El cobro por llamada favorece las llamadas largas, y el cobro por minuto las cortas. OnCrew y Digital Construct cobran por minuto: Digital Construct cuesta menos en nuestro mes normal ($40 frente a $49), y los 1,000 minutos incluidos en Pro hacen a OnCrew $5 más barato en nuestro mes de tormenta ($149 frente a $154).
 
 ### Cargos que cambian la factura
 
 AnswerHero cobra $0.06 por minuto en transferencias en vivo y redondea las llamadas al cuarto de minuto. Los planes en vivo de Smith.ai cobran $1.50 por llamada por agendar y $1.00 por llamada por una línea dedicada en español. PATLive cobra $50 una vez por activar los SMS de empresa. Jobber Receptionist requiere un plan de Jobber, y el plan Core empieza en $29 al mes con facturación anual.
 
-LobbyStack no tiene cargo de alta en ningún plan. Si fija un tope mensual de gasto por excedente y lo alcanza, las llamadas nuevas reciben tono de ocupado, así que fije ese tope pensando en sus meses de tormenta.
+Digital Construct no tiene cargo de alta en ningún plan. Si fija un tope mensual de gasto por excedente y lo alcanza, las llamadas nuevas reciben tono de ocupado, así que fije ese tope pensando en sus meses de tormenta.
 
 ## ¿Qué servicios agendan presupuestos en Jobber, Housecall Pro, ServiceTitan o JobNimbus?
 
-PATLive nombra los cuatro entre sus páginas de construcción y de climatización. AnswerForce nombra Jobber, Housecall Pro y ServiceTitan. Sameday AI nombra ServiceTitan, Housecall Pro y JobNimbus. Jobber y Housecall Pro tienen su propia recepcionista. LobbyStack no se conecta con ninguno y agenda en Google Calendar, Cal.com o Calendly.
+PATLive nombra los cuatro entre sus páginas de construcción y de climatización. AnswerForce nombra Jobber, Housecall Pro y ServiceTitan. Sameday AI nombra ServiceTitan, Housecall Pro y JobNimbus. Jobber y Housecall Pro tienen su propia recepcionista. Digital Construct no se conecta con ninguno y agenda en Google Calendar, Cal.com o Calendly.
 
 | Servicio | Jobber | Housecall Pro | ServiceTitan | JobNimbus | Otras herramientas para contratistas |
 |---|---|---|---|---|---|
@@ -168,11 +168,11 @@ PATLive nombra los cuatro entre sus páginas de construcción y de climatizació
 | Housecall Pro CSR AI | No | Integrada | No | No | Solo Housecall Pro |
 | Sameday AI | No nombrado | Nombrado | App certificada | Nombrado | AccuLynx, FieldRoutes, Service Fusion |
 | OnCrew | Nombrado | Nombrado | Nombrado | No nombrado | Agenda en Google Calendar; nombra FieldEdge y Service Fusion |
-| LobbyStack (la nuestra) | No | No | No | No | Google Calendar, Cal.com, Calendly; webhooks firmados para 6 eventos; API REST |
+| Digital Construct (la nuestra) | No | No | No | No | Google Calendar, Cal.com, Calendly; webhooks firmados para 6 eventos; API REST |
 
 "Nombrado" significa que el proveedor menciona la herramienta en su propia página. No dice si un agente captura el trabajo a mano o si la cita llega a su calendario durante la llamada. Pida a cada finalista que agende un presupuesto de prueba en su software y revise la ficha del cliente, el tipo de trabajo, la dirección y las notas.
 
-Con LobbyStack, alguien de su oficina copia cada cita de Google Calendar, Cal.com, Calendly o del resumen de la llamada a su software, o usted automatiza ese paso con los webhooks y la API.
+Con Digital Construct, alguien de su oficina copia cada cita de Google Calendar, Cal.com, Calendly o del resumen de la llamada a su software, o usted automatiza ese paso con los webhooks y la API.
 
 ## ¿Qué pasa fuera de horario y durante un pico por tormenta?
 
@@ -188,13 +188,13 @@ Todos los servicios de esta lista contestan en noches y fines de semana, y ningu
 | Housecall Pro CSR AI | Un número que usted elija o un agente de Housecall Pro Assist | 24/7 |
 | Sameday AI | La cola "Emergency line" hace sonar a todo el equipo | Colas de noche, fin de semana y fuera de horario |
 | OnCrew | SMS y correo al equipo de guardia; transferencias que anuncian a quien llama | 24/7 |
-| LobbyStack (la nuestra) | Sus reglas deciden qué es urgente; transferencia directa a su número de transferencia; mensaje y alerta si falla | Contesta lo que su operador desvíe |
+| Digital Construct (la nuestra) | Sus reglas deciden qué es urgente; transferencia directa a su número de transferencia; mensaje y alerta si falla | Contesta lo que su operador desvíe |
 
 ### Qué cambia una tormenta en cada tipo de servicio
 
 Una tormenta golpea a todos los contratistas de una zona a la vez, y los otros clientes de un servicio en vivo en su zona pueden llamar justo cuando usted lo necesita. Pregunte a cada uno cómo refuerza su equipo en ese caso. La página de construcción de PATLive menciona los picos de llamadas por el clima y la atención de desborde. La página principal de Sameday muestra a un equipo que pide a su agente reagendar cada trabajo cancelado durante una tormenta.
 
-LobbyStack Starter atiende 10 llamadas a la vez, y Pro no tiene límite. Si usted fija un tope de excedente y lo alcanza, las llamadas nuevas reciben tono de ocupado. Calcule su mes de tormenta con la tabla de costos antes de que empiece la temporada.
+Digital Construct Starter atiende 10 llamadas a la vez, y Pro no tiene límite. Si usted fija un tope de excedente y lo alcanza, las llamadas nuevas reciben tono de ocupado. Calcule su mes de tormenta con la tabla de costos antes de que empiece la temporada.
 
 ## ¿Vale la pena un servicio de atención telefónica para un contratista?
 
@@ -202,7 +202,7 @@ Vale la pena cuando los trabajos que recupera cubren la factura. Cuente las soli
 
 Tome un ejemplo con cifras inventadas: 6 solicitudes de presupuesto perdidas, 1 de cada 3 que firma y $1,500 de margen por trabajo dan $3,000. Un mes normal cuesta de $40 a $530 en los servicios con precios completos de arriba. Pruebe sus propias cifras en la [calculadora de ingresos por llamadas perdidas](/es/missed-call-revenue-calculator/).
 
-Haga también la cuenta para su temporada baja. Una cuota base baja mantiene barato un mes tranquilo: el plan de pago por uso de PATLive empieza en $49, el plan Economy de AnswerHero en $39 y el plan Starter de LobbyStack en $30.
+Haga también la cuenta para su temporada baja. Una cuota base baja mantiene barato un mes tranquilo: el plan de pago por uso de PATLive empieza en $49, el plan Economy de AnswerHero en $39 y el plan Starter de Digital Construct en $30.
 
 ## ¿Cómo elegir un servicio para su oficio?
 
@@ -212,7 +212,7 @@ Saque de su factura telefónica el número de llamadas y la duración media de s
 
 ### 2. Haga tres llamadas de prueba antes de firmar
 
-Llame a cada finalista tres veces: una solicitud de presupuesto para remodelar un baño, una llamada a las 9 p. m. por una gotera activa y una persona que habla español. Revise quién contestó, qué dice el resumen y si la llamada urgente llegó a su celular. Pruebas: PATLive 14 días, OnCrew 14 días, la prueba gratuita de Housecall Pro, la garantía de devolución de 30 días del plan Basic de la IA de Smith.ai y el plan gratuito de LobbyStack, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
+Llame a cada finalista tres veces: una solicitud de presupuesto para remodelar un baño, una llamada a las 9 p. m. por una gotera activa y una persona que habla español. Revise quién contestó, qué dice el resumen y si la llamada urgente llegó a su celular. Pruebas: PATLive 14 días, OnCrew 14 días, la prueba gratuita de Housecall Pro, la garantía de devolución de 30 días del plan Basic de la IA de Smith.ai y el plan gratuito de Digital Construct, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
 
 ### 3. Vea cómo llega una cita a su software
 
@@ -220,33 +220,33 @@ Pida a cada finalista que agende un presupuesto de prueba en Jobber, Housecall P
 
 ### 4. Conserve su número con el desvío de llamadas
 
-Desvíe su número actual desde su operador para el desborde, el horario sin atención o todas las llamadas, y así el número de sus camionetas y letreros de obra no cambia. Jobber Receptionist requiere un número de Jobber, al que usted desvía su línea de negocio. Con LobbyStack, la regla de desvío de su operador decide qué llamadas atiende. Las llamadas que llegan desde su ficha de Google siguen la misma regla, y nuestra guía de [llamadas del Perfil de Negocio de Google](/es/blog/google-business-profile-calls/) explica cómo medirlas.
+Desvíe su número actual desde su operador para el desborde, el horario sin atención o todas las llamadas, y así el número de sus camionetas y letreros de obra no cambia. Jobber Receptionist requiere un número de Jobber, al que usted desvía su línea de negocio. Con Digital Construct, la regla de desvío de su operador decide qué llamadas atiende. Las llamadas que llegan desde su ficha de Google siguen la misma regla, y nuestra guía de [llamadas del Perfil de Negocio de Google](/es/blog/google-business-profile-calls/) explica cómo medirlas.
 
 ## Preguntas sobre la recepcionista virtual para contratistas
 
 ### ¿Existe un servicio de atención telefónica gratis para contratistas?
 
-Ningún servicio en vivo de esta lista es gratis, pero varios ofrecen prueba. La IA de Smith.ai empieza en $50 al mes por 25 llamadas, luego $3.00 por llamada. El plan gratuito de LobbyStack le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, así que puede contestar su línea durante dos semanas si la desvía.
+Ningún servicio en vivo de esta lista es gratis, pero varios ofrecen prueba. La IA de Smith.ai empieza en $50 al mes por 25 llamadas, luego $3.00 por llamada. El plan gratuito de Digital Construct le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta, así que puede contestar su línea durante dos semanas si la desvía.
 
 ### ¿Un servicio de atención telefónica puede agendar presupuestos?
 
-Sí. PATLive, AnswerForce y Smith.ai dicen que sus recepcionistas agendan presupuestos, y Smith.ai lista las preguntas que hace. Jobber Receptionist y Housecall Pro CSR AI agendan dentro de su propio software. OnCrew agenda trabajos en su Google Calendar. LobbyStack agenda visitas de presupuesto en Google Calendar, Cal.com o Calendly.
+Sí. PATLive, AnswerForce y Smith.ai dicen que sus recepcionistas agendan presupuestos, y Smith.ai lista las preguntas que hace. Jobber Receptionist y Housecall Pro CSR AI agendan dentro de su propio software. OnCrew agenda trabajos en su Google Calendar. Digital Construct agenda visitas de presupuesto en Google Calendar, Cal.com o Calendly.
 
 ### ¿Puedo usar el servicio solo fuera de horario?
 
-Sí. Configure su operador para desviar las llamadas cuando cierre, y el servicio contesta solo esas. PATLive aplica su precio de lista a cualquier hora, y AnswerHero no indica recargos en fines de semana ni festivos. LobbyStack contesta lo que su operador desvíe, así que su regla de desvío fija su horario.
+Sí. Configure su operador para desviar las llamadas cuando cierre, y el servicio contesta solo esas. PATLive aplica su precio de lista a cualquier hora, y AnswerHero no indica recargos en fines de semana ni festivos. Digital Construct contesta lo que su operador desvíe, así que su regla de desvío fija su horario.
 
-### ¿LobbyStack funciona con Jobber, ServiceTitan o JobNimbus?
+### ¿Digital Construct funciona con Jobber, ServiceTitan o JobNimbus?
 
-No. LobbyStack no tiene integración con Jobber, Housecall Pro, ServiceTitan, JobNimbus ni ningún CRM, y solo agenda en Google Calendar, Cal.com o Calendly. Los webhooks firmados para 6 eventos y una API REST pueden enviar los datos a otras herramientas, pero alguien debe construir esa conexión. Si el trabajo debe llegar a su software durante la llamada, elija otro proveedor.
+No. Digital Construct no tiene integración con Jobber, Housecall Pro, ServiceTitan, JobNimbus ni ningún CRM, y solo agenda en Google Calendar, Cal.com o Calendly. Los webhooks firmados para 6 eventos y una API REST pueden enviar los datos a otras herramientas, pero alguien debe construir esa conexión. Si el trabajo debe llegar a su software durante la llamada, elija otro proveedor.
 
 ### ¿Un servicio para contratistas puede contestar en español?
 
-Sí. PATLive, AnswerForce y OnCrew indican inglés y español, AnswerHero indica agentes bilingües en todos los planes, y los planes en vivo de Smith.ai cobran $1.00 por llamada por una línea dedicada en español. LobbyStack habla más de 70 idiomas, español incluido.
+Sí. PATLive, AnswerForce y OnCrew indican inglés y español, AnswerHero indica agentes bilingües en todos los planes, y los planes en vivo de Smith.ai cobran $1.00 por llamada por una línea dedicada en español. Digital Construct habla más de 70 idiomas, español incluido.
 
 ## Cómo revisamos estos servicios
 
-Actualizado el 7 de diciembre de 2026. Ese día volvimos a leer cada precio, unidad de cobro y cargo de alta en la página de precios o el centro de ayuda del proveedor. Los datos de las páginas sectoriales vienen del 9 o el 10 de octubre de 2026. Solo comparamos unidades de cobro distintas con el patrón de llamadas de arriba. Ese día no pudimos confirmar los precios en dólares estadounidenses de AnswerForce ni la moneda de Posh, así que ambos aparecen como precio a consultar. AnswerPro, que también aparece en esta búsqueda, no publica precios. A Message Center, MAP Communications, Specialty Answering Service y Ruby aparecen en nuestras listas de climatización y plomería. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). La próxima revisión de precios será en marzo de 2027.
+Actualizado el 7 de diciembre de 2026. Ese día volvimos a leer cada precio, unidad de cobro y cargo de alta en la página de precios o el centro de ayuda del proveedor. Los datos de las páginas sectoriales vienen del 9 o el 10 de octubre de 2026. Solo comparamos unidades de cobro distintas con el patrón de llamadas de arriba. Ese día no pudimos confirmar los precios en dólares estadounidenses de AnswerForce ni la moneda de Posh, así que ambos aparecen como precio a consultar. AnswerPro, que también aparece en esta búsqueda, no publica precios. A Message Center, MAP Communications, Specialty Answering Service y Ruby aparecen en nuestras listas de climatización y plomería. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). La próxima revisión de precios será en marzo de 2027.
 
 Fuentes, con las páginas de precios consultadas el 7 de diciembre de 2026 y las demás el 9 o el 10 de octubre de 2026:
 
@@ -267,6 +267,6 @@ Fuentes, con las páginas de precios consultadas el 7 de diciembre de 2026 y las
 - **Agentes en vivo al precio por minuto más bajo:** AnswerHero.
 - **Ya trabaja con Jobber o Housecall Pro:** pruebe primero la recepcionista integrada.
 - **Un techador en JobNimbus o AccuLynx que quiere IA:** Sameday AI.
-- **Citas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes, con clientes que hablan varios idiomas:** LobbyStack.
+- **Citas en Google Calendar, Cal.com o Calendly por $30 a $100 al mes, con clientes que hablan varios idiomas:** Digital Construct.
 
-¿Quiere oír a LobbyStack atender una solicitud de presupuesto antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Los planes de pago no tienen cargo de alta. Después vea cómo cubre noches y fines de semana en la página de [atención fuera de horario para contratistas](/es/solutions/after-hours-answering-service-for-contractors/).
+¿Quiere oír a Digital Construct atender una solicitud de presupuesto antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup) y pruébela con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Los planes de pago no tienen cargo de alta. Después vea cómo cubre noches y fines de semana en la página de [atención fuera de horario para contratistas](/es/solutions/after-hours-answering-service-for-contractors/).

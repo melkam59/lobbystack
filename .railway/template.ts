@@ -1,4 +1,4 @@
-// Declares the published LobbyStack template (railway.com/deploy/lobbystack). Railway's CLI and
+// Declares the published Digital Construct Call Center template (railway.com/deploy/callcenter). Railway's CLI and
 // API can't apply to a template, so make each change in the dashboard template editor and keep
 // this file in step with it. In the template, generated secrets use ${{secret(64)}}; preserve()
 // marks them here. `randomString()` in the SDK is a public hash, so it must never produce a secret.
@@ -14,9 +14,9 @@ export default defineRailway((ctx) => {
   // The generic images .github/workflows/public-images.yml pushes to GHCR after each main commit
   // that passes CI. Each service redeploys when `latest` moves, inside a nightly 02:00-06:00 UTC window.
   const images = {
-    migrate: "ghcr.io/lobbystack/lobbystack-migrator:latest",
-    admin: "ghcr.io/lobbystack/lobbystack-admin:latest",
-    worker: "ghcr.io/lobbystack/lobbystack-worker:latest",
+    migrate: "localhost/callcenter-migrator:latest",
+    admin: "localhost/callcenter-admin:latest",
+    worker: "localhost/callcenter-worker:latest",
   };
   const autoUpdates = {
     type: "patch" as const,
@@ -25,7 +25,7 @@ export default defineRailway((ctx) => {
   const region = "us-east4-eqdc4a";
   const postgresVolume = volume("postgres-data", { region, sizeMB: 5000 });
   const redisVolume = volume("redis-volume", { region, sizeMB: 1000 });
-  const storage = bucket("lobbystack-template", { region: "iad" });
+  const storage = bucket("callcenter-template", { region: "iad" });
 
   // Stock image: the migrate service creates the roles (0000_roles.sql) and sets their logins
   // (`bootstrap`). The role passwords live here so every service references one copy.
@@ -37,19 +37,19 @@ export default defineRailway((ctx) => {
     env: {
       // initdb refuses a mount point that contains lost+found, so use a subdirectory.
       PGDATA: "/var/lib/postgresql/data/pgdata",
-      POSTGRES_DB: "lobbystack",
+      POSTGRES_DB: "callcenter",
       POSTGRES_USER: "postgres",
       POSTGRES_PASSWORD: preserve(),
-      LOBBYSTACK_MIGRATOR_PASSWORD: preserve(),
-      LOBBYSTACK_AUTH_PASSWORD: preserve(),
-      LOBBYSTACK_APP_PASSWORD: preserve(),
-      LOBBYSTACK_WORKER_PASSWORD: preserve(),
-      LOBBYSTACK_DISPATCHER_PASSWORD: preserve(),
-      LOBBYSTACK_READONLY_PASSWORD: preserve(),
+      CALLCENTER_MIGRATOR_PASSWORD: preserve(),
+      CALLCENTER_AUTH_PASSWORD: preserve(),
+      CALLCENTER_APP_PASSWORD: preserve(),
+      CALLCENTER_WORKER_PASSWORD: preserve(),
+      CALLCENTER_DISPATCHER_PASSWORD: preserve(),
+      CALLCENTER_READONLY_PASSWORD: preserve(),
     },
   });
   const roleUrl = (role: string, passwordVariable: string) =>
-    `postgresql://${role}:\${{Postgres.${passwordVariable}}}@\${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/lobbystack`;
+    `postgresql://${role}:\${{Postgres.${passwordVariable}}}@\${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/callcenter`;
 
   const Redis = service("Redis", {
     source: { image: "redis:7-alpine" },
@@ -66,18 +66,18 @@ export default defineRailway((ctx) => {
   const adminOrigin = "https://${{admin.RAILWAY_PUBLIC_DOMAIN}}";
   const s3 = {
     STORAGE_PROVIDER: "s3",
-    S3_BUCKET: "${{lobbystack-template.BUCKET}}",
-    S3_ENDPOINT: "${{lobbystack-template.ENDPOINT}}",
-    S3_REGION: "${{lobbystack-template.REGION}}",
-    S3_ACCESS_KEY_ID: "${{lobbystack-template.ACCESS_KEY_ID}}",
-    S3_SECRET_ACCESS_KEY: "${{lobbystack-template.SECRET_ACCESS_KEY}}",
+    S3_BUCKET: "${{callcenter-template.BUCKET}}",
+    S3_ENDPOINT: "${{callcenter-template.ENDPOINT}}",
+    S3_REGION: "${{callcenter-template.REGION}}",
+    S3_ACCESS_KEY_ID: "${{callcenter-template.ACCESS_KEY_ID}}",
+    S3_SECRET_ACCESS_KEY: "${{callcenter-template.SECRET_ACCESS_KEY}}",
     S3_FORCE_PATH_STYLE: "false",
   };
   const runtime = {
     NODE_ENV: "production",
     DEPLOYMENT_MODE: "self_hosted_standard",
     REDIS_URL: redisUrl,
-    REDIS_PREFIX: "lobbystack",
+    REDIS_PREFIX: "callcenter",
   };
   // User-supplied at deploy time. The published template marks these as required inputs.
   const providers = {
@@ -95,13 +95,13 @@ export default defineRailway((ctx) => {
       NODE_ENV: "production",
       // Same as Docker Compose: migrations run as the superuser, which needs to create
       // extensions (vector) and objects in the public schema. Runtime services use the scoped roles.
-      DATABASE_URL: "postgresql://postgres:${{Postgres.POSTGRES_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/lobbystack",
-      LOBBYSTACK_MIGRATOR_PASSWORD: "${{Postgres.LOBBYSTACK_MIGRATOR_PASSWORD}}",
-      LOBBYSTACK_AUTH_PASSWORD: "${{Postgres.LOBBYSTACK_AUTH_PASSWORD}}",
-      LOBBYSTACK_APP_PASSWORD: "${{Postgres.LOBBYSTACK_APP_PASSWORD}}",
-      LOBBYSTACK_WORKER_PASSWORD: "${{Postgres.LOBBYSTACK_WORKER_PASSWORD}}",
-      LOBBYSTACK_DISPATCHER_PASSWORD: "${{Postgres.LOBBYSTACK_DISPATCHER_PASSWORD}}",
-      LOBBYSTACK_READONLY_PASSWORD: "${{Postgres.LOBBYSTACK_READONLY_PASSWORD}}",
+      DATABASE_URL: "postgresql://postgres:${{Postgres.POSTGRES_PASSWORD}}@${{Postgres.RAILWAY_PRIVATE_DOMAIN}}:5432/callcenter",
+      CALLCENTER_MIGRATOR_PASSWORD: "${{Postgres.CALLCENTER_MIGRATOR_PASSWORD}}",
+      CALLCENTER_AUTH_PASSWORD: "${{Postgres.CALLCENTER_AUTH_PASSWORD}}",
+      CALLCENTER_APP_PASSWORD: "${{Postgres.CALLCENTER_APP_PASSWORD}}",
+      CALLCENTER_WORKER_PASSWORD: "${{Postgres.CALLCENTER_WORKER_PASSWORD}}",
+      CALLCENTER_DISPATCHER_PASSWORD: "${{Postgres.CALLCENTER_DISPATCHER_PASSWORD}}",
+      CALLCENTER_READONLY_PASSWORD: "${{Postgres.CALLCENTER_READONLY_PASSWORD}}",
     },
   });
 
@@ -158,10 +158,10 @@ export default defineRailway((ctx) => {
       INSTAGRAM_REDIRECT_URI: "${{APP_BASE_URL}}/api/integrations/instagram/callback",
       INSTAGRAM_WEBHOOK_VERIFY_TOKEN: preserve(),
       // Other role URLs are built from DATABASE_URL and the role passwords (packages/db roleDatabaseUrl).
-      DATABASE_URL: roleUrl("lobbystack_app", "LOBBYSTACK_APP_PASSWORD"),
-      LOBBYSTACK_AUTH_PASSWORD: "${{Postgres.LOBBYSTACK_AUTH_PASSWORD}}",
-      LOBBYSTACK_WORKER_PASSWORD: "${{Postgres.LOBBYSTACK_WORKER_PASSWORD}}",
-      LOBBYSTACK_DISPATCHER_PASSWORD: "${{Postgres.LOBBYSTACK_DISPATCHER_PASSWORD}}",
+      DATABASE_URL: roleUrl("callcenter_app", "CALLCENTER_APP_PASSWORD"),
+      CALLCENTER_AUTH_PASSWORD: "${{Postgres.CALLCENTER_AUTH_PASSWORD}}",
+      CALLCENTER_WORKER_PASSWORD: "${{Postgres.CALLCENTER_WORKER_PASSWORD}}",
+      CALLCENTER_DISPATCHER_PASSWORD: "${{Postgres.CALLCENTER_DISPATCHER_PASSWORD}}",
       BETTER_AUTH_SECRET: preserve(),
       ENCRYPTION_KEY: preserve(),
       INTERNAL_SERVICE_SECRET: preserve(),
@@ -224,8 +224,8 @@ export default defineRailway((ctx) => {
       // Instagram replies and token refresh use the same Meta app as admin.
       INSTAGRAM_APP_ID: "${{admin.INSTAGRAM_APP_ID}}",
       INSTAGRAM_APP_SECRET: "${{admin.INSTAGRAM_APP_SECRET}}",
-      DATABASE_URL: roleUrl("lobbystack_worker", "LOBBYSTACK_WORKER_PASSWORD"),
-      LOBBYSTACK_DISPATCHER_PASSWORD: "${{Postgres.LOBBYSTACK_DISPATCHER_PASSWORD}}",
+      DATABASE_URL: roleUrl("callcenter_worker", "CALLCENTER_WORKER_PASSWORD"),
+      CALLCENTER_DISPATCHER_PASSWORD: "${{Postgres.CALLCENTER_DISPATCHER_PASSWORD}}",
       ENCRYPTION_KEY: "${{admin.ENCRYPTION_KEY}}",
       OTP_HASH_SECRET: "${{admin.OTP_HASH_SECRET}}",
       INTERNAL_SERVICE_SECRET: "${{admin.INTERNAL_SERVICE_SECRET}}",
@@ -233,7 +233,7 @@ export default defineRailway((ctx) => {
     },
   });
 
-  return project("lobbystack-template", {
+  return project("callcenter-template", {
     resources: [Postgres, Redis, migrate, admin, worker, postgresVolume, redisVolume, storage],
   });
 });

@@ -1,6 +1,6 @@
 ---
 title: "Deploy with Docker Compose"
-description: "Run LobbyStack on one server with Docker Compose. You'll configure PostgreSQL, Redis, file storage, and HTTPS, then verify the deployment before going live."
+description: "Run Digital Construct Call Center on one server with Docker Compose. You'll configure PostgreSQL, Redis, file storage, and HTTPS, then verify the deployment before going live."
 sidebarTitle: "Docker Compose"
 contentType: "Tutorial"
 ---
@@ -16,8 +16,8 @@ contentType: "Tutorial"
 ## Configure the environment
 
 ```bash
-git clone https://github.com/lobbystack/lobbystack.git
-cd lobbystack
+git clone https://github.com/melkam59/callcenter.git
+cd callcenter
 node scripts/generate-env.mjs
 ```
 
@@ -25,13 +25,13 @@ The script copies `.env.example` to `.env` and fills every PostgreSQL role passw
 
 Then open `.env` and set `APP_BASE_URL`, `OPENAI_API_KEY`, and your Twilio credentials. Services build their database connection strings from the role passwords, so you don't need to write any database URLs.
 
-Compose sets `STORAGE_PROVIDER=local` by default. The admin and worker mount the same persistent `storage_data` volume at `/var/lib/lobbystack/storage`.
+Compose sets `STORAGE_PROVIDER=local` by default. The admin and worker mount the same persistent `storage_data` volume at `/var/lib/callcenter/storage`.
 
 <Warning>
   Do not expose a stack that still uses the example passwords or `change-me` secrets.
 </Warning>
 
-## Start LobbyStack
+## Start Digital Construct Call Center
 
 ```bash
 docker compose --env-file .env up -d --build
@@ -42,7 +42,7 @@ The migrator applies PostgreSQL migrations before the admin and worker services 
 
 The admin readiness response includes PostgreSQL, Redis, and storage checks. The worker readiness response includes PostgreSQL, Redis, and storage status.
 
-LobbyStack does not run monitoring containers. Application logs remain available through `docker compose logs`, and the health endpoints continue to work.
+Digital Construct Call Center does not run monitoring containers. Application logs remain available through `docker compose logs`, and the health endpoints continue to work.
 
 ## Serve HTTPS from Caddy
 
@@ -84,7 +84,7 @@ Use S3 when the admin and worker run on different hosts. Set these values in `.e
 
 ```dotenv
 STORAGE_PROVIDER=s3
-S3_BUCKET=lobbystack
+S3_BUCKET=callcenter
 S3_REGION=us-east-1
 S3_ENDPOINT=
 S3_ACCESS_KEY_ID=replace-with-access-key
@@ -99,7 +99,7 @@ MinIO remains available through a Compose profile. Configure the S3 variables fo
 ```dotenv
 STORAGE_PROVIDER=s3
 S3_ENDPOINT=http://minio:9000
-S3_BUCKET=lobbystack
+S3_BUCKET=callcenter
 S3_ACCESS_KEY_ID=minioadmin
 S3_SECRET_ACCESS_KEY=replace-with-a-long-minio-password
 S3_FORCE_PATH_STYLE=true
@@ -124,7 +124,7 @@ OTEL_EXPORTER_OTLP_ENDPOINT=https://us.i.posthog.com/i
 OTEL_EXPORTER_OTLP_HEADERS=Authorization=Bearer your_posthog_project_token_here
 ```
 
-Use your regional PostHog host and project token. LobbyStack appends `/v1/traces`, `/v1/metrics`, and `/v1/logs` to the base URL. You can use the same variables with another OTLP-compatible backend.
+Use your regional PostHog host and project token. Digital Construct Call Center appends `/v1/traces`, `/v1/metrics`, and `/v1/logs` to the base URL. You can use the same variables with another OTLP-compatible backend.
 
 Restart the application containers after changing the values:
 

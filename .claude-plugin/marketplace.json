@@ -1,15 +1,15 @@
 {
-  "name": "lobbystack",
-  "description": "Agent plugins for LobbyStack, the open-source AI receptionist",
+  "name": "callcenter",
+  "description": "Agent plugins for Digital Construct Call Center, the open-source AI receptionist",
   "owner": {
-    "name": "LobbyStack",
-    "url": "https://lobbystack.com"
+    "name": "Digital Construct Call Center",
+    "url": "https://callcenter.srv1912542.hstgr.cloud"
   },
   "plugins": [
     {
-      "name": "lobbystack",
-      "source": "./plugins/lobbystack",
-      "description": "Install, run and troubleshoot a self-hosted LobbyStack with Docker and an OpenAI API key, then add a phone number"
+      "name": "callcenter",
+      "source": "./plugins/callcenter",
+      "description": "Install, run and troubleshoot a self-hosted Digital Construct Call Center with Docker and an OpenAI API key, then add a phone number"
     }
   ]
 }

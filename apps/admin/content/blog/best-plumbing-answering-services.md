@@ -4,7 +4,7 @@ seoTitle: "Answering service for plumbers: 2026 prices compared"
 description: "Compare each answering service for plumbers and plumbing companies, live and AI, with prices checked in December 2026, burst pipe triage and on-call routing."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-12-07T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/best-plumbing-answering-services-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-plumbing-answering-services"
 
 An answering service for plumbers picks up your calls, sorts burst pipes and sewer backups from routine jobs, and gets emergencies to the plumber on call. As of December 7, 2026, live services cost $127 to $497 a month for 40 three-minute calls, and AI receptionists cost $30 to $149. A Message Center, MAP Communications and Specialty Answering Service put live agents on the line and follow your on-call schedule. If jobs must land in ServiceTitan, Housecall Pro or Jobber, look at AnswerForce, PATLive, Smith.ai or your software's AI receptionist.
 
-LobbyStack publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It doesn't connect to any field service software.
+Digital Construct publishes this list and sells an AI receptionist, so you'll find it in the AI section with its limits spelled out. It doesn't connect to any field service software.
 
 **Prices checked December 7, 2026.** We read every price on the vendor's own pricing page that day, in US dollars before tax, and read each vendor's plumbing page on October 10, 2026. For other trades, see the [best answering services for contractors](/blog/best-answering-services-for-contractors/) or the [best HVAC answering services](/blog/best-hvac-answering-services/).
 
@@ -31,7 +31,7 @@ Pick by who should answer when water is coming through a ceiling and where your 
 - **Smith.ai, best AI with live receptionists behind it:** $50 a month for 25 AI calls, with burst pipes and flooding escalated to human receptionists.
 - **Jobber Receptionist and Housecall Pro CSR AI, best for shops already on that software:** Jobber charges $99 a month for 100 conversations, and Housecall Pro doesn't publish its price.
 - **Goodcall, best for repeat callers:** $79 a month for 100 unique callers, and routing on keywords such as "burst pipe" and "sewer backup".
-- **LobbyStack (ours), best for shops on Google Calendar, Cal.com or Calendly with callers in many languages:** $30 a month for 150 minutes with no setup fee, and answers in the caller's language across 70+ languages.
+- **Digital Construct (ours), best for shops on Google Calendar, Cal.com or Calendly with callers in many languages:** $30 a month for 150 minutes with no setup fee, and answers in the caller's language across 70+ languages.
 
 ## How do answering services for plumbers compare?
 
@@ -55,7 +55,7 @@ The table covers seven live services and eight AI or hybrid ones. They bill per 
 | [Avoca](https://www.avoca.ai/industries/plumbing) | AI, with a human CSR team | Price on request | Not published | Not published | Price on request | Price on request |
 | [Goodcall](https://www.goodcall.com/pricing) | AI | $79/mo for 100 unique callers | Per unique caller | Not stated | $79 | $79 |
 | [Rosie](https://heyrosie.com/pricing) | AI | $49/mo for 250 min | 60 seconds, rounded up | Not listed | $49, or $149 with booking and transfers | $149 |
-| [LobbyStack](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $30 | $60 |
+| [Digital Construct](/pricing/) (ours) | AI | $30/mo for 150 min | Per second | None on any plan | $30 | $60 |
 
 The cost section below shows the plan and the math behind each cell.
 
@@ -99,7 +99,7 @@ Ruby's plans differ only in minutes, from $255 for 50 to $1,770 for 500 ([pricin
 
 ## Is there an AI answering service for plumbers?
 
-Yes. Jobber and Housecall Pro sell AI receptionists inside their own software. Sameday AI and Avoca build AI for home services that connects to ServiceTitan. Smith.ai escalates emergencies from its AI to live receptionists. Goodcall, Rosie and LobbyStack book into a calendar and send urgent calls to people you name, Rosie only from its $149 plan.
+Yes. Jobber and Housecall Pro sell AI receptionists inside their own software. Sameday AI and Avoca build AI for home services that connects to ServiceTitan. Smith.ai escalates emergencies from its AI to live receptionists. Goodcall, Rosie and Digital Construct book into a calendar and send urgent calls to people you name, Rosie only from its $149 plan.
 
 ### Smith.ai: best AI with live receptionists behind it
 
@@ -133,9 +133,9 @@ The plumbing page lists "ServiceTitan-compatible workflows". The FAQ lists nativ
 
 Rosie's $49 plan books only by texted link and has no transfers. The $149 plan adds calendar booking and live transfers, and the $299 plan adds waterfall transfers that try several numbers ([pricing page](https://heyrosie.com/pricing)). Going over your minutes moves you up a plan. Rosie speaks English and Spanish. Its [plumbing page](https://heyrosie.com/industries/plumbing) says Rosie "can't dispatch plumbers directly", but she can tell callers whether emergency service is available, give after-hours instructions and notify you.
 
-### LobbyStack (ours): best for shops on Google Calendar, Cal.com or Calendly with callers in many languages
+### Digital Construct (ours): best for shops on Google Calendar, Cal.com or Calendly with callers in many languages
 
-LobbyStack's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. LobbyStack counts usage in seconds and doesn't bill spam or calls under 10 seconds. Starter answers up to 10 calls at once, Pro has no limit, and simultaneous calls share the same minutes.
+Digital Construct's Starter plan costs $30 a month for 150 minutes, then $0.20 a minute. Pro costs $100 for 500 minutes, then $0.18. Billed annually, they cost $24 and $80 a month, and no plan has a setup fee. Digital Construct counts usage in seconds and doesn't bill spam or calls under 10 seconds. Starter answers up to 10 calls at once, Pro has no limit, and simultaneous calls share the same minutes.
 
 The receptionist speaks 70+ languages on OpenAI GPT-Live, including Spanish and Serbian. You tell it which calls count as urgent, such as water that won't stop or sewage coming up a drain, and it transfers them to your transfer number. If the transfer doesn't go through, it tells the caller, offers to take a message, and your team can get a "Live call transfer failed" alert. It books into Google Calendar, Cal.com or Calendly and, when the caller agrees, texts a confirmation and a 24-hour reminder to US, Canadian and Puerto Rican numbers. Every call leaves a summary, transcript and recording in the dashboard, and you get an email when it takes a message.
 
@@ -162,17 +162,17 @@ Each line shows the cheapest option for 40 calls (120 minutes), then for 100 cal
 - **Rosie:** $49, or $149 with booking and transfers; $149, because 300 minutes passes the $49 plan's 250
 - **Goodcall:** $79 at both volumes
 - **Sameday AI:** from $449 at both volumes
-- **LobbyStack (ours):** $30; $30 + 150 x $0.20 = $60
+- **Digital Construct (ours):** $30; $30 + 150 x $0.20 = $60
 
 ### Fees that change the bill
 
 A Message Center may charge for holidays, outcalls and patching. MAP adds telecom and holiday fees, SAS charges $0.10 a minute to patch calls to you, and Smith.ai's live booking costs $1.50 a call. Jobber Receptionist also needs a Jobber plan, and Rosie moves you up a plan when you pass your minutes.
 
-LobbyStack has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and LobbyStack sets none by default. Once spending reaches the cap, new calls get a busy signal.
+Digital Construct has no setup fee on any plan. On Starter and Pro, owners can set a monthly overage spending cap, and Digital Construct sets none by default. Once spending reaches the cap, new calls get a busy signal.
 
 ## Who handles a burst pipe or sewer backup at 2 a.m.?
 
-A service that follows your on-call schedule can reach whoever is on duty that night. A Message Center, MAP and SAS describe doing that. Most AI services send urgent calls to one escalation number, try a short list of contacts in turn, or ring a team queue. LobbyStack sends them to your transfer number.
+A service that follows your on-call schedule can reach whoever is on duty that night. A Message Center, MAP and SAS describe doing that. Most AI services send urgent calls to one escalation number, try a short list of contacts in turn, or ring a team queue. Digital Construct sends them to your transfer number.
 
 | Service | What its pages say about emergencies | On-call schedule | Languages |
 |---|---|---|---|
@@ -189,7 +189,7 @@ A service that follows your on-call schedule can reach whoever is on duty that n
 | Avoca | Sample log shows burst pipe and sewer backup calls "Routed to Tech" | Not described | Not stated |
 | Goodcall | Routes on "burst pipe, flooding, and sewer backup"; tries up to three contacts | Not described | Not published |
 | Rosie | Can't dispatch plumbers; gives after-hours instructions and notifies you | Waterfall transfers on $299 | English, Spanish |
-| LobbyStack (ours) | You set which calls are urgent; transfer to your transfer number; message and alert if the transfer fails | No schedule; you change the transfer number in settings | Speaks 70+ languages |
+| Digital Construct (ours) | You set which calls are urgent; transfer to your transfer number; message and alert if the transfer fails | No schedule; you change the transfer number in settings | Speaks 70+ languages |
 
 ### Services that follow an on-call schedule
 
@@ -197,11 +197,11 @@ A Message Center, MAP and SAS say they work from your on-call schedule. During a
 
 ### Services that send urgent calls to one number
 
-Jobber Receptionist, Housecall Pro CSR AI and LobbyStack send urgent calls to a contact or number you choose. That works when one phone always reaches the plumber on call. With LobbyStack, you change that number in settings when the on-call plumber changes. The plumber gets no briefing during the transfer and can read the call summary in the dashboard afterward.
+Jobber Receptionist, Housecall Pro CSR AI and Digital Construct send urgent calls to a contact or number you choose. That works when one phone always reaches the plumber on call. With Digital Construct, you change that number in settings when the on-call plumber changes. The plumber gets no briefing during the transfer and can read the call summary in the dashboard afterward.
 
 ## Which plumbing answering services work with ServiceTitan, Housecall Pro and Jobber?
 
-A Message Center, AnswerForce and PATLive name all three on their plumbing pages, and Smith.ai has setup guides for all three. Sameday AI and Avoca are certified ServiceTitan apps that also connect to Housecall Pro. Jobber and Housecall Pro build their own AI receptionists. LobbyStack connects to none of the three.
+A Message Center, AnswerForce and PATLive name all three on their plumbing pages, and Smith.ai has setup guides for all three. Sameday AI and Avoca are certified ServiceTitan apps that also connect to Housecall Pro. Jobber and Housecall Pro build their own AI receptionists. Digital Construct connects to none of the three.
 
 | Service | ServiceTitan | Housecall Pro | Jobber | How |
 |---|---|---|---|---|
@@ -217,9 +217,9 @@ A Message Center, AnswerForce and PATLive name all three on their plumbing pages
 | Ruby | Not named | Not named | Not named | "Your existing scheduling software" |
 | MAP Communications, SAS | Not named | Not named | Not named | None named |
 | Rosie | Not named | Not named | Not named | Zapier on every plan |
-| LobbyStack (ours) | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks for 6 events; REST API |
+| Digital Construct (ours) | No | No | No | Google Calendar, Cal.com, Calendly; signed webhooks for 6 events; REST API |
 
-If your dispatchers live in ServiceTitan and need the job written there during the call, pick Sameday AI, Avoca, Smith.ai or a live service that names ServiceTitan. Ask each one to create a test job there before you sign. LobbyStack fits shops that book in Google Calendar, Cal.com or Calendly, or that copy bookings into their software by hand or push them there with its webhooks and API.
+If your dispatchers live in ServiceTitan and need the job written there during the call, pick Sameday AI, Avoca, Smith.ai or a live service that names ServiceTitan. Ask each one to create a test job there before you sign. Digital Construct fits shops that book in Google Calendar, Cal.com or Calendly, or that copy bookings into their software by hand or push them there with its webhooks and API.
 
 ## How do you choose an answering service for a plumbing company?
 
@@ -229,41 +229,41 @@ Pull call counts and average call length for your busiest and quietest months fr
 
 ### 2. Place three test calls before you sign
 
-Call each finalist three times: a 2 a.m. burst pipe with water still running, a sewer backup in a basement, and a water heater quote. Make one of them in Spanish if your customers speak it. Check who answered, what the summary said, and whether the on-call plumber got the call. Trials: PATLive 14 days, SAS 14 days or 200 minutes, Rosie 7 days, free trials at MAP and Housecall Pro, a 30-day money-back guarantee on Smith.ai's AI Basic plan, and LobbyStack Free, with 30 minutes a month and a phone number free for 14 days.
+Call each finalist three times: a 2 a.m. burst pipe with water still running, a sewer backup in a basement, and a water heater quote. Make one of them in Spanish if your customers speak it. Check who answered, what the summary said, and whether the on-call plumber got the call. Trials: PATLive 14 days, SAS 14 days or 200 minutes, Rosie 7 days, free trials at MAP and Housecall Pro, a 30-day money-back guarantee on Smith.ai's AI Basic plan, and Digital Construct Free, with 30 minutes a month and a phone number free for 14 days.
 
 ### 3. Read the terms for billing and fees
 
-A 20-second wrong number bills as a full minute at MAP, PATLive, Ruby and Rosie. SAS bills it by the second, and LobbyStack counts 20 seconds. Then check holiday, telecom and setup fees and the notice period. MAP wants written notice a month before your next invoice.
+A 20-second wrong number bills as a full minute at MAP, PATLive, Ruby and Rosie. SAS bills it by the second, and Digital Construct counts 20 seconds. Then check holiday, telecom and setup fees and the notice period. MAP wants written notice a month before your next invoice.
 
 ### 4. Keep your number with call forwarding
 
-Forward your existing number from your carrier for overflow, after-hours or every call, so the number on your vans stays the same. Jobber Receptionist needs calls forwarded to a Jobber phone number. With LobbyStack, your carrier's forwarding rule decides which calls it answers. Our guide on [how to forward business calls](/blog/how-to-forward-business-calls/) covers the common carriers.
+Forward your existing number from your carrier for overflow, after-hours or every call, so the number on your vans stays the same. Jobber Receptionist needs calls forwarded to a Jobber phone number. With Digital Construct, your carrier's forwarding rule decides which calls it answers. Our guide on [how to forward business calls](/blog/how-to-forward-business-calls/) covers the common carriers.
 
 ## Questions about answering services for plumbers
 
 ### Is there a free answering service for plumbers?
 
-No live service in this list is free; trials come closest. Smith.ai's AI plans start at $50 a month for 25 calls, then $3.00 a call. LobbyStack Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer your business line for two weeks if you forward it.
+No live service in this list is free; trials come closest. Smith.ai's AI plans start at $50 a month for 25 calls, then $3.00 a call. Digital Construct Free gives you 30 voice minutes a month and a phone number free for 14 days, so it can answer your business line for two weeks if you forward it.
 
 ### Can I use an answering service only after hours?
 
-Yes. Set your carrier to forward calls when you close, or when nobody picks up. PATLive, Ruby and Smith.ai say they charge the same rate at night. LobbyStack answers whatever your carrier forwards, so your forwarding rule sets its hours, and it can take every call, overflow only or after-hours only.
+Yes. Set your carrier to forward calls when you close, or when nobody picks up. PATLive, Ruby and Smith.ai say they charge the same rate at night. Digital Construct answers whatever your carrier forwards, so your forwarding rule sets its hours, and it can take every call, overflow only or after-hours only.
 
 ### What should an answering service ask a plumbing caller?
 
-Get the address and a callback number first. Then ask whether water is still running, whether it's clean water or sewage, where the leak is, and whether the caller has shut off the main valve. Your rules then decide what's urgent. SAS, Smith.ai, Jobber Receptionist and LobbyStack let you set those rules yourself.
+Get the address and a callback number first. Then ask whether water is still running, whether it's clean water or sewage, where the leak is, and whether the caller has shut off the main valve. Your rules then decide what's urgent. SAS, Smith.ai, Jobber Receptionist and Digital Construct let you set those rules yourself.
 
 ### What happens if the on-call plumber doesn't pick up?
 
-Goodcall tries up to three contacts, Rosie's $299 plan tries several numbers, and MAP's agents work from your roster. LobbyStack's transfer is blind, so an unanswered call goes to that phone's voicemail, if it has one. If the transfer fails to connect, LobbyStack offers to take a message and can alert your team. Ask other vendors during the trial.
+Goodcall tries up to three contacts, Rosie's $299 plan tries several numbers, and MAP's agents work from your roster. Digital Construct's transfer is blind, so an unanswered call goes to that phone's voicemail, if it has one. If the transfer fails to connect, Digital Construct offers to take a message and can alert your team. Ask other vendors during the trial.
 
 ### Can a plumbing answering service answer in Spanish?
 
-Yes. AnswerForce, PATLive, MAP, SAS, Ruby, Rosie, A Message Center and Smith.ai's AI plans list English and Spanish, and Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. LobbyStack speaks 70+ languages, Spanish included.
+Yes. AnswerForce, PATLive, MAP, SAS, Ruby, Rosie, A Message Center and Smith.ai's AI plans list English and Spanish, and Smith.ai's live plans charge $1.00 a call for a dedicated Spanish line. Digital Construct speaks 70+ languages, Spanish included.
 
 ## How we checked these services
 
-We re-read every price on December 7, 2026. Plumbing-page details come from October 10, 2026, each on the vendor's own site. We mark quote-only services as price on request, and we compare different billing units only at the call pattern above. We checked Ruby's overage rates in its help center on December 7, 2026. LobbyStack's figures come from its [pricing page](/pricing/). Some older lists quote prices that have since changed: Ruby's 50-minute plan costs $255 today. Our next price check is March 2027.
+We re-read every price on December 7, 2026. Plumbing-page details come from October 10, 2026, each on the vendor's own site. We mark quote-only services as price on request, and we compare different billing units only at the call pattern above. We checked Ruby's overage rates in its help center on December 7, 2026. Digital Construct's figures come from its [pricing page](/pricing/). Some older lists quote prices that have since changed: Ruby's 50-minute plan costs $255 today. Our next price check is March 2027.
 
 Sources:
 
@@ -286,6 +286,6 @@ Sources:
 - **People on every call and an on-call roster:** A Message Center, MAP Communications or Specialty Answering Service.
 - **ServiceTitan, with the job written there:** AnswerForce or PATLive for live agents, Sameday AI or Smith.ai for AI.
 - **Jobber or Housecall Pro:** try the built-in receptionist first.
-- **Booking into Google Calendar, Cal.com or Calendly, overflow and after-hours calls for $30 to $100 a month, and callers in other languages:** LobbyStack.
+- **Booking into Google Calendar, Cal.com or Calendly, overflow and after-hours calls for $30 to $100 a month, and callers in other languages:** Digital Construct.
 
-Want to hear LobbyStack take a burst-pipe call before you pay? [Create a free account](https://app.lobbystack.com/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Paid plans have no setup fee. Then see how urgent calls, bookings and transfers work on the [AI receptionist for plumbers](/solutions/ai-receptionist-for-plumbers/) page.
+Want to hear Digital Construct take a burst-pipe call before you pay? [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) and test it with 30 voice minutes a month and a free number for 14 days, no card needed. Paid plans have no setup fee. Then see how urgent calls, bookings and transfers work on the [AI receptionist for plumbers](/solutions/ai-receptionist-for-plumbers/) page.

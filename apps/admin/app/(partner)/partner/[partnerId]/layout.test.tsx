@@ -14,13 +14,13 @@ const fixture = vi.hoisted(() => ({
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: (name: string) => (name in fixture.cookies ? { value: fixture.cookies[name] } : undefined) }), headers: async () => fixture.headers }));
 // Next's redirect throws, so nothing after it runs.
 vi.mock("next/navigation", () => ({ redirect: vi.fn((to: string) => { throw Object.assign(new Error("NEXT_REDIRECT"), { to }); }) }));
-vi.mock("@lobbystack/domain", () => ({ getPartnerSetupGuide: fixture.guide, listSeenPageIntros: async () => fixture.seen, listUserBusinesses: async () => fixture.businesses, listUserPartners: async () => fixture.partners, partnerHasBillingPage: fixture.billingPage }));
+vi.mock("@callcenter/domain", () => ({ getPartnerSetupGuide: fixture.guide, listSeenPageIntros: async () => fixture.seen, listUserBusinesses: async () => fixture.businesses, listUserPartners: async () => fixture.partners, partnerHasBillingPage: fixture.billingPage }));
 vi.mock("@/lib/auth", () => ({ getSession: async () => fixture.session }));
 vi.mock("@/lib/api-helpers", () => ({ getAppDatabase: () => ({ db: {} }) }));
 vi.mock("@/lib/stripe-connect", () => ({ withStripeConnect: (context: object) => ({ ...context, stripeConnect: "stripe" }) }));
 vi.mock("@/components/partner-shell", () => ({ PartnerShell: () => null }));
 
-import { PAGE_INTROS_E2E_COOKIE } from "@lobbystack/shared";
+import { PAGE_INTROS_E2E_COOKIE } from "@callcenter/shared";
 import { PATHNAME_HEADER } from "@/lib/locale-request";
 import PartnerConsoleLayout from "./layout";
 
@@ -33,7 +33,7 @@ beforeEach(() => {
   fixture.guide.mockClear();
   fixture.cookies = {};
   fixture.seen = ["dashboard"];
-  fixture.headers = new Headers({ "x-lobbystack-brand": "host", "x-lobbystack-pathname": `/partner/${PARTNER}/team` });
+  fixture.headers = new Headers({ "x-callcenter-brand": "host", "x-callcenter-pathname": `/partner/${PARTNER}/team` });
   fixture.session = { user: { id: "user", email: "owner@example.test" } };
   fixture.businesses = [];
   fixture.partners = [
@@ -77,18 +77,18 @@ it("sends anyone off the partner's team back to /partner, whether the id is some
 
 it("sends a signed-out visitor to White Label sign-in, then back to the page they asked for", async () => {
   fixture.session = null;
-  expect(PATHNAME_HEADER).toBe("x-lobbystack-pathname");
+  expect(PATHNAME_HEADER).toBe("x-callcenter-pathname");
   await expect(open(PARTNER)).rejects.toMatchObject({ to: `/partner/login?returnTo=${encodeURIComponent(`/partner/${PARTNER}/team`)}` });
 });
 
 it("sends a signed-out visitor on a partner's host to that partner's sign-in", async () => {
   fixture.session = null;
-  fixture.headers = new Headers({ "x-lobbystack-brand": `partner:${PARTNER}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test", "x-lobbystack-pathname": `/partner/${PARTNER}/team` });
+  fixture.headers = new Headers({ "x-callcenter-brand": `partner:${PARTNER}`, "x-callcenter-brand-origin": "https://bright.portal.example.test", "x-callcenter-pathname": `/partner/${PARTNER}/team` });
   await expect(open(PARTNER)).rejects.toMatchObject({ to: `/en/login?returnTo=${encodeURIComponent(`/partner/${PARTNER}/team`)}` });
 });
 
 it("opens only the host's partner on a partner's host, with no other partner in the switcher", async () => {
-  fixture.headers = new Headers({ "x-lobbystack-brand": `partner:${PARTNER}`, "x-lobbystack-brand-origin": "https://bright.portal.example.test", "x-lobbystack-pathname": `/partner/${PARTNER}/team` });
+  fixture.headers = new Headers({ "x-callcenter-brand": `partner:${PARTNER}`, "x-callcenter-brand-origin": "https://bright.portal.example.test", "x-callcenter-pathname": `/partner/${PARTNER}/team` });
   const shell = await open(PARTNER) as ReactElement<{ partner: unknown; partners: unknown[] }>;
   expect(shell.props.partner).toEqual({ partnerId: PARTNER, name: "Bright Desk", role: "admin" });
   expect(shell.props.partners).toEqual([{ partnerId: PARTNER, name: "Bright Desk", role: "admin" }]);

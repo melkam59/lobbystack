@@ -2,8 +2,8 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-import { archiveAgent, getAgent, readAgentSettingsChange, requireActiveAgentInTransaction, saveAgentSettingsInTransaction } from "@lobbystack/domain";
-import { businesses } from "@lobbystack/db";
+import { archiveAgent, getAgent, readAgentSettingsChange, requireActiveAgentInTransaction, saveAgentSettingsInTransaction } from "@callcenter/domain";
+import { businesses } from "@callcenter/db";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

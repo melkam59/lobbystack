@@ -1,7 +1,7 @@
 import type { Locale } from "@/marketing/i18n"
 
 // The partner program's page in each language. Tier prices, pools and rates
-// come from partnerTierCatalog in @lobbystack/shared, so only words live here.
+// come from partnerTierCatalog in @callcenter/shared, so only words live here.
 
 export type WhiteLabelCard = {
   eyebrow: string
@@ -122,7 +122,7 @@ const en: WhiteLabelCopy = {
     eyebrow: "Self-hosted",
     title: "Run the whole program on your own servers",
     body:
-      "LobbyStack is open source under the MIT license, and every partner feature works when you host it yourself: your brand and domains, the console, packages on your Stripe and the shared pool. Your calls run on your own Twilio and OpenAI accounts, and their records stay in your database. LobbyStack charges no license fee.",
+      "Digital Construct is open source under the MIT license, and every partner feature works when you host it yourself: your brand and domains, the console, packages on your Stripe and the shared pool. Your calls run on your own Twilio and OpenAI accounts, and their records stay in your database. Digital Construct charges no license fee.",
     cta: "See how self-hosting works",
   },
   pool: {
@@ -134,7 +134,7 @@ const en: WhiteLabelCopy = {
     eyebrow: "For your clients",
     title: "What your clients' receptionist does",
     body:
-      "Each business you add gets the same receptionist as LobbyStack's direct customers. It answers calls and website chats, books appointments in Google Calendar, Cal.com or Calendly, texts confirmations and transfers urgent calls to the owner or staff.",
+      "Each business you add gets the same receptionist as Digital Construct's direct customers. It answers calls and website chats, books appointments in Google Calendar, Cal.com or Calendly, texts confirmations and transfers urgent calls to the owner or staff.",
     cta: "See the receptionist's features",
   },
   related: {
@@ -145,10 +145,10 @@ const en: WhiteLabelCopy = {
     mitPost: "MIT license for resellers",
   },
   seo: {
-    serviceName: "LobbyStack white-label partner program",
+    serviceName: "Digital Construct white-label partner program",
     serviceType: "White-label AI receptionist",
     serviceDescription:
-      "Agencies, consultants and IT providers resell LobbyStack's AI receptionist under their own brand and domain, bill clients on their own Stripe account and share one pool of minutes and chats across their businesses.",
+      "Agencies, consultants and IT providers resell Digital Construct's AI receptionist under their own brand and domain, bill clients on their own Stripe account and share one pool of minutes and chats across their businesses.",
     audience: "Agencies, consultants, IT providers and phone companies",
   },
   shots: {
@@ -275,7 +275,7 @@ const fr: WhiteLabelCopy = {
     eyebrow: "Auto-hébergé",
     title: "Faites tourner tout le programme sur vos serveurs",
     body:
-      "LobbyStack est open source sous licence MIT, et chaque fonction partenaire marche quand vous l'hébergez vous-même : votre marque et vos domaines, la console, les formules sur votre Stripe et la réserve commune. Vos appels passent par vos propres comptes Twilio et OpenAI, et leurs données restent dans votre base. LobbyStack ne facture aucune licence.",
+      "Digital Construct est open source sous licence MIT, et chaque fonction partenaire marche quand vous l'hébergez vous-même : votre marque et vos domaines, la console, les formules sur votre Stripe et la réserve commune. Vos appels passent par vos propres comptes Twilio et OpenAI, et leurs données restent dans votre base. Digital Construct ne facture aucune licence.",
     cta: "Voir comment marche l'auto-hébergement",
   },
   pool: {
@@ -287,7 +287,7 @@ const fr: WhiteLabelCopy = {
     eyebrow: "Pour vos clients",
     title: "Ce que fait la réceptionniste de vos clients",
     body:
-      "Chaque entreprise que vous ajoutez reçoit la même réceptionniste que les clients directs de LobbyStack. Elle répond aux appels et aux clavardages du site, prend les rendez-vous dans Google Agenda, Cal.com ou Calendly, envoie les confirmations par texto et transfère les appels urgents au propriétaire ou à l'équipe.",
+      "Chaque entreprise que vous ajoutez reçoit la même réceptionniste que les clients directs de Digital Construct. Elle répond aux appels et aux clavardages du site, prend les rendez-vous dans Google Agenda, Cal.com ou Calendly, envoie les confirmations par texto et transfère les appels urgents au propriétaire ou à l'équipe.",
     cta: "Voir les fonctionnalités de la réceptionniste",
   },
   related: {
@@ -298,10 +298,10 @@ const fr: WhiteLabelCopy = {
     mitPost: "La licence MIT pour les revendeurs",
   },
   seo: {
-    serviceName: "Programme partenaire LobbyStack en marque blanche",
+    serviceName: "Programme partenaire Digital Construct en marque blanche",
     serviceType: "Réceptionniste IA en marque blanche",
     serviceDescription:
-      "Les agences, consultants et fournisseurs informatiques revendent la réceptionniste IA de LobbyStack sous leur marque et leur domaine, facturent leurs clients sur leur propre compte Stripe et partagent une réserve de minutes et de clavardages entre leurs entreprises.",
+      "Les agences, consultants et fournisseurs informatiques revendent la réceptionniste IA de Digital Construct sous leur marque et leur domaine, facturent leurs clients sur leur propre compte Stripe et partagent une réserve de minutes et de clavardages entre leurs entreprises.",
     audience: "Agences, consultants, fournisseurs informatiques et compagnies de téléphone",
   },
   shots: {
@@ -428,7 +428,7 @@ const es: WhiteLabelCopy = {
     eyebrow: "Autoalojado",
     title: "Ejecute todo el programa en sus propios servidores",
     body:
-      "LobbyStack es de código abierto con licencia MIT, y cada función de socio funciona cuando lo aloja usted mismo: su marca y sus dominios, la consola, los paquetes en su Stripe y la bolsa compartida. Sus llamadas usan sus propias cuentas de Twilio y OpenAI, y sus registros se quedan en su base de datos. LobbyStack no cobra ninguna licencia.",
+      "Digital Construct es de código abierto con licencia MIT, y cada función de socio funciona cuando lo aloja usted mismo: su marca y sus dominios, la consola, los paquetes en su Stripe y la bolsa compartida. Sus llamadas usan sus propias cuentas de Twilio y OpenAI, y sus registros se quedan en su base de datos. Digital Construct no cobra ninguna licencia.",
     cta: "Ver cómo funciona el autoalojamiento",
   },
   pool: {
@@ -440,7 +440,7 @@ const es: WhiteLabelCopy = {
     eyebrow: "Para sus clientes",
     title: "Qué hace la recepcionista de sus clientes",
     body:
-      "Cada negocio que añade recibe la misma recepcionista que los clientes directos de LobbyStack. Atiende llamadas y chats del sitio web, reserva citas en Google Calendar, Cal.com o Calendly, envía confirmaciones por SMS y transfiere las llamadas urgentes al propietario o al personal.",
+      "Cada negocio que añade recibe la misma recepcionista que los clientes directos de Digital Construct. Atiende llamadas y chats del sitio web, reserva citas en Google Calendar, Cal.com o Calendly, envía confirmaciones por SMS y transfiere las llamadas urgentes al propietario o al personal.",
     cta: "Ver las funciones de la recepcionista",
   },
   related: {
@@ -451,10 +451,10 @@ const es: WhiteLabelCopy = {
     mitPost: "La licencia MIT para revendedores",
   },
   seo: {
-    serviceName: "Programa de socios de marca blanca de LobbyStack",
+    serviceName: "Programa de socios de marca blanca de Digital Construct",
     serviceType: "Recepcionista con IA de marca blanca",
     serviceDescription:
-      "Agencias, consultores y proveedores de TI revenden la recepcionista con IA de LobbyStack con su propia marca y dominio, cobran a sus clientes en su propia cuenta de Stripe y comparten una bolsa de minutos y chats entre sus negocios.",
+      "Agencias, consultores y proveedores de TI revenden la recepcionista con IA de Digital Construct con su propia marca y dominio, cobran a sus clientes en su propia cuenta de Stripe y comparten una bolsa de minutos y chats entre sus negocios.",
     audience: "Agencias, consultores, proveedores de TI y compañías telefónicas",
   },
   shots: {
@@ -581,7 +581,7 @@ const sr: WhiteLabelCopy = {
     eyebrow: "Samostalno hostovanje",
     title: "Pokrenite ceo program na svojim serverima",
     body:
-      "LobbyStack je otvorenog koda pod MIT licencom, i svaka partnerska funkcija radi kada ga sami hostujete: vaš brend i domeni, konzola, ponude preko vašeg Stripe-a i zajednički fond. Pozivi idu preko vaših Twilio i OpenAI naloga, a podaci o njima ostaju u vašoj bazi. LobbyStack ne naplaćuje licencu.",
+      "Digital Construct je otvorenog koda pod MIT licencom, i svaka partnerska funkcija radi kada ga sami hostujete: vaš brend i domeni, konzola, ponude preko vašeg Stripe-a i zajednički fond. Pozivi idu preko vaših Twilio i OpenAI naloga, a podaci o njima ostaju u vašoj bazi. Digital Construct ne naplaćuje licencu.",
     cta: "Pogledajte kako radi samostalno hostovanje",
   },
   pool: {
@@ -593,7 +593,7 @@ const sr: WhiteLabelCopy = {
     eyebrow: "Za vaše klijente",
     title: "Šta radi recepcioner vaših klijenata",
     body:
-      "Svaka firma koju dodate dobija istog recepcionera kao direktni korisnici LobbyStack-a. Odgovara na pozive i četove sa sajta, zakazuje termine u Google Calendar-u, Cal.com-u ili Calendly-ju, šalje potvrde SMS-om i prebacuje hitne pozive vlasniku ili zaposlenima.",
+      "Svaka firma koju dodate dobija istog recepcionera kao direktni korisnici CallCenter-a. Odgovara na pozive i četove sa sajta, zakazuje termine u Google Calendar-u, Cal.com-u ili Calendly-ju, šalje potvrde SMS-om i prebacuje hitne pozive vlasniku ili zaposlenima.",
     cta: "Pogledajte funkcije recepcionera",
   },
   related: {
@@ -604,10 +604,10 @@ const sr: WhiteLabelCopy = {
     mitPost: "MIT licenca za preprodavce",
   },
   seo: {
-    serviceName: "LobbyStack white-label partnerski program",
+    serviceName: "Digital Construct white-label partnerski program",
     serviceType: "White-label AI recepcioner",
     serviceDescription:
-      "Agencije, konsultanti i IT firme prodaju LobbyStack AI recepcionera pod svojim brendom i domenom, naplaćuju klijentima preko svog Stripe naloga i dele jedan fond minuta i četova između svojih firmi.",
+      "Agencije, konsultanti i IT firme prodaju Digital Construct AI recepcionera pod svojim brendom i domenom, naplaćuju klijentima preko svog Stripe naloga i dele jedan fond minuta i četova između svojih firmi.",
     audience: "Agencije, konsultanti, IT firme i telefonske kompanije",
   },
   shots: {

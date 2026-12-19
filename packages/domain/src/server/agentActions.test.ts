@@ -8,8 +8,8 @@ const mocks = vi.hoisted(() => ({
   rows: { services: [] as unknown[], appointments: [] as unknown[], sessions: [] as unknown[] },
 }));
 
-vi.mock("@lobbystack/db", async (original) => {
-  const db = await original<typeof import("@lobbystack/db")>();
+vi.mock("@callcenter/db", async (original) => {
+  const db = await original<typeof import("@callcenter/db")>();
   const rowsFor = (table: unknown) => table === db.services ? mocks.rows.services : table === db.appointments ? mocks.rows.appointments : table === db.conversationSessions ? mocks.rows.sessions : [];
   const node = (resolve: () => unknown[]): Record<string, unknown> => {
     const self: Record<string, unknown> = {};

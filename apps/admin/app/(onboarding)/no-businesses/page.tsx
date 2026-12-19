@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { getActiveOnboardingState, listUserPartners, partnerReleasedBusinessTo } from "@lobbystack/domain";
+import { getActiveOnboardingState, listUserPartners, partnerReleasedBusinessTo } from "@callcenter/domain";
 import { NoBusinessesSurface } from "@/components/no-businesses-surface";
 import { getAppDatabase } from "@/lib/api-helpers";
 import { getSession } from "@/lib/auth";

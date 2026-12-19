@@ -11,7 +11,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 // role, and the console's listing and disconnecting.
 
 const setup = vi.hoisted(() => {
-  const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+  const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
   if (testUrl) {
     const url = new URL(testUrl);
     if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
@@ -23,9 +23,9 @@ const setup = vi.hoisted(() => {
       return withRole.toString();
     };
     process.env.DATABASE_URL = testUrl;
-    process.env.LOBBYSTACK_AUTH_DATABASE_URL = roleUrl("lobbystack_auth");
-    process.env.LOBBYSTACK_APP_DATABASE_URL = roleUrl("lobbystack_app");
-    process.env.LOBBYSTACK_WORKER_DATABASE_URL = roleUrl("lobbystack_worker");
+    process.env.CALLCENTER_AUTH_DATABASE_URL = roleUrl("callcenter_auth");
+    process.env.CALLCENTER_APP_DATABASE_URL = roleUrl("callcenter_app");
+    process.env.CALLCENTER_WORKER_DATABASE_URL = roleUrl("callcenter_worker");
     process.env.APP_BASE_URL = "http://localhost:3000";
     process.env.DEPLOYMENT_MODE = "cloud";
     process.env.PARTNER_SIGNUP = "open";
@@ -41,25 +41,25 @@ vi.mock("../error-reporting", () => ({ reportServerError: vi.fn(async () => unde
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("../domain-context", async () => {
   const { getDatabase } = await import("../databases");
-  return { createDomainContext: () => ({ db: getDatabase("lobbystack_app").db }), createWorkerDomainContext: () => ({ db: getDatabase("lobbystack_worker").db }) };
+  return { createDomainContext: () => ({ db: getDatabase("callcenter_app").db }), createWorkerDomainContext: () => ({ db: getDatabase("callcenter_worker").db }) };
 });
 
-import { accounts, auditLogs, businesses, createDatabaseClient, oauthAccessTokens, oauthConsents, oauthRefreshTokens, outboxMessages, partnerAuditLogs, partnerMembers, partners, users } from "@lobbystack/db";
-import { acceptPartnerInvitation, changePartnerMemberRole, createPartnerBusiness, createPartnerPlatformKey, hashPartnerToken, invitePartnerMember, listGrantablePartners, listPartnerOAuthGrants, openPartnerBusiness, removePartnerMember, revokePartnerOAuthGrant, signUpPartner, type DomainContext, type PartnerMemberActor } from "@lobbystack/domain";
-import type { ApiKeyScope } from "@lobbystack/shared";
+import { accounts, auditLogs, businesses, createDatabaseClient, oauthAccessTokens, oauthConsents, oauthRefreshTokens, outboxMessages, partnerAuditLogs, partnerMembers, partners, users } from "@callcenter/db";
+import { acceptPartnerInvitation, changePartnerMemberRole, createPartnerBusiness, createPartnerPlatformKey, hashPartnerToken, invitePartnerMember, listGrantablePartners, listPartnerOAuthGrants, openPartnerBusiness, removePartnerMember, revokePartnerOAuthGrant, signUpPartner, type DomainContext, type PartnerMemberActor } from "@callcenter/domain";
+import type { ApiKeyScope } from "@callcenter/shared";
 
 import { getAuth } from "../auth";
 import { getDatabase } from "../databases";
 import { decideConsent } from "../oauth-consent";
 import { hashReplacementPassword } from "../password";
-import { createLobbyStackMcpHttpHandler } from "./handler";
+import { createCallCenterMcpHttpHandler } from "./handler";
 
 const base = "http://localhost:3000";
 const resource = `${base}/api/mcp`;
 const redirectUri = "http://127.0.0.1:6276/oauth/callback";
-const admin = setup.testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
+const admin = setup.testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: setup.testUrl }) : undefined;
 const b64url = (buffer: Buffer) => buffer.toString("base64url");
-const app = (): DomainContext => ({ db: getDatabase("lobbystack_app").db });
+const app = (): DomainContext => ({ db: getDatabase("callcenter_app").db });
 
 type Person = { userId: string; email: string; cookie: string };
 type Team = { partnerId: string; owner: Person; admin: Person; member: Person; actor: (person: Person) => PartnerMemberActor };
@@ -81,7 +81,7 @@ async function signedInPerson(): Promise<Person> {
   const email = `agency-it-${userId.slice(0, 8)}@example.com`;
   const password = `Pw-${randomBytes(12).toString("base64url")}9!`;
   const hash = await hashReplacementPassword(password);
-  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Agency Person", passwordHash: hash, passwordAlgorithm: "lobbystack-scrypt-v1" });
+  await admin!.db.insert(users).values({ id: userId, email, normalizedEmail: email, emailVerified: true, name: "Agency Person", passwordHash: hash, passwordAlgorithm: "callcenter-scrypt-v1" });
   await admin!.db.insert(accounts).values({ userId, providerId: "credential", accountId: userId, password: hash });
   cleanup.users.push(userId);
   const response = await auth("/sign-in/email", { method: "POST", headers: { "content-type": "application/json", origin: base, "x-forwarded-for": `198.51.100.${1 + (signIns++ % 250)}` }, body: JSON.stringify({ email, password }) });
@@ -135,7 +135,7 @@ async function agencyGrant(person: Person, partnerId: string, scopes: string[]):
   return String(((await response.json()) as { access_token: string }).access_token);
 }
 
-const mcpHandler = setup.testUrl ? createLobbyStackMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), partnerLimit: async () => undefined, log: () => undefined }) : undefined;
+const mcpHandler = setup.testUrl ? createCallCenterMcpHttpHandler({ rateLimit: async () => ({ allowed: true, limit: 120, remaining: 119, resetAt: 0 }), partnerLimit: async () => undefined, log: () => undefined }) : undefined;
 
 async function mcp(token: string): Promise<Client> {
   const client = new Client({ name: "agency-integration", version: "1.0.0" });
@@ -191,7 +191,7 @@ describe.skipIf(!setup.testUrl)("agency connections to the MCP server against Po
       }
       if (cleanup.users.length) await admin.db.delete(users).where(inArray(users.id, cleanup.users));
     }
-    await Promise.all([admin?.pool.end(), getDatabase("lobbystack_auth").pool.end(), getDatabase("lobbystack_app").pool.end(), getDatabase("lobbystack_worker").pool.end()]);
+    await Promise.all([admin?.pool.end(), getDatabase("callcenter_auth").pool.end(), getDatabase("callcenter_app").pool.end(), getDatabase("callcenter_worker").pool.end()]);
   });
 
   it("offers on the consent page only the agencies the person is on, and refuses another", async () => {

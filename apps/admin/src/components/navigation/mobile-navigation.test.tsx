@@ -43,11 +43,11 @@ describe("the phone menu sheet", () => {
     const account = within(sheet).getByRole("group", { name: "accountMenu" });
     expect(within(account).getByText("operator@example.invalid")).toBeTruthy();
     expect(within(account).getByRole("link", { name: "sidebar.accountSettings" }).getAttribute("href")).toBe("/account");
-    expect(within(account).getByRole("link", { name: "items.affiliate" }).getAttribute("href")).toBe("/affiliate");
+    expect(within(account).queryByRole("link", { name: "items.affiliate" })).toBeNull();
     for (const name of ["feedback.trigger", "sidebar.toggleTheme", "sidebar.signOut"]) expect(within(account).getByRole("button", { name })).toBeTruthy();
     // One list from Search to Sign out, with a single line between the sections and the account menu.
     const outline = [...sheet.querySelectorAll("[data-sidebar=menu-button], [data-account-email], [data-slot=separator]")].map((element) => element.getAttribute("data-slot") === "separator" ? "—" : element.textContent);
-    expect(outline).toEqual(["items.analytics", "items.agents", "items.business", "items.settings", "—", "Ooperator@example.invalid", "sidebar.accountSettings", "feedback.trigger", "feedback.helpCenter", "items.affiliate", "sidebar.toggleTheme", "sidebar.signOut"]);
+    expect(outline).toEqual(["items.analytics", "items.agents", "items.business", "items.settings", "—", "Ooperator@example.invalid", "sidebar.accountSettings", "feedback.trigger", "feedback.helpCenter", "sidebar.toggleTheme", "sidebar.signOut"]);
     expect(sheet.querySelector("[data-menu-level]")!.querySelectorAll("[data-sidebar=menu]")).toHaveLength(1);
     expect(account.querySelectorAll("[data-sidebar=menu]")).toHaveLength(1);
   });
@@ -125,7 +125,7 @@ describe("the phone menu sheet", () => {
     await userEvent.click(within(sheet).getByRole("link", { name: /agentPages\.rules/ }));
     await waitFor(() => expect(route.router.push).toHaveBeenCalledWith("/agents/agent-1/rules"));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    expect(window.history.state?.lobbystackMenu).toBeUndefined();
+    expect(window.history.state?.callcenterMenu).toBeUndefined();
   });
 
   it("closes on the back button and on Escape, and gives focus back to the Menu tab", async () => {

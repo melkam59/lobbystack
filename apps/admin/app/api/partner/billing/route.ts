@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getPartnerBilling } from "@lobbystack/domain";
+import { getPartnerBilling } from "@callcenter/domain";
 import { partnerRoute } from "@/lib/partner-request";
 
 export const dynamic = "force-dynamic";

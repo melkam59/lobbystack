@@ -1,4 +1,4 @@
-import { createStorageProvider, type RuntimeStorageProvider } from "@lobbystack/providers/storage/provider";
+import { createStorageProvider, type RuntimeStorageProvider } from "@callcenter/providers/storage/provider";
 
 import { configuredAppOrigins } from "./app-origins";
 

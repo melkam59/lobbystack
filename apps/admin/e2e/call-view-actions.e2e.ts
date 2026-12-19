@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { test, expect } from "@playwright/test";
 import { and, eq } from "drizzle-orm";
-import { businessHours, businesses, businessMemberships, calls, contacts, conversations, createDatabaseClient, notifications, services, staff, users, withBusinessTransaction } from "@lobbystack/db";
-import { bookAppointment, createVoiceFollowUpTask, recordUnansweredQuestion, setTransferState } from "@lobbystack/domain";
+import { businessHours, businesses, businessMemberships, calls, contacts, conversations, createDatabaseClient, notifications, services, staff, users, withBusinessTransaction } from "@callcenter/db";
+import { bookAppointment, createVoiceFollowUpTask, recordUnansweredQuestion, setTransferState } from "@callcenter/domain";
 import translations from "../public/locales/en/calls.json" with { type: "json" };
 
 import { migrator, removeFixtures, signUp } from "./fixtures/full-stack";
@@ -11,7 +11,7 @@ const phone = "+15145550191";
 
 test("the call page lists what the agent did on the call, and an empty state for a call where it did nothing", async ({ browser, baseURL }, testInfo) => {
   test.setTimeout(120_000);
-  const fixtures = migrator(); const worker = createDatabaseClient("lobbystack_worker"); const auth = createDatabaseClient("lobbystack_auth"); const businessId = randomUUID();
+  const fixtures = migrator(); const worker = createDatabaseClient("callcenter_worker"); const auth = createDatabaseClient("callcenter_auth"); const businessId = randomUUID();
   const context = await browser.newContext({ locale: "en" });
   const page = await context.newPage();
   let email: string | undefined;

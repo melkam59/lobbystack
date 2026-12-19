@@ -1,8 +1,8 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 
-import { getPartnerBrandSettings, savePartnerBrand } from "@lobbystack/domain";
-import { MAX_BRAND_LOGO_BYTES } from "@lobbystack/shared";
+import { getPartnerBrandSettings, savePartnerBrand } from "@callcenter/domain";
+import { MAX_BRAND_LOGO_BYTES } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { partnerRoute } from "@/lib/partner-request";
 import { partnerSitePages } from "@/lib/partner-site";

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ save: vi.fn(), forget: vi.fn(), load: vi.fn() }));
-vi.mock("@lobbystack/domain", () => ({ saveInitialBranding: fixture.save }));
+vi.mock("@callcenter/domain", () => ({ saveInitialBranding: fixture.save }));
 vi.mock("@/lib/api-helpers", () => ({
   getAppDatabase: () => ({ db: {} }),
   requireApiSession: async () => ({ user: { id: "owner" } }),
@@ -58,7 +58,7 @@ describe("initial branding route", () => {
     expect(fixture.save).not.toHaveBeenCalled();
   });
 
-  it("refuses on the cloud, which keeps LobbyStack's brand", async () => {
+  it("refuses on the cloud, which keeps Digital Construct Call Center's brand", async () => {
     vi.stubEnv("DEPLOYMENT_MODE", "cloud");
     const response = await post(JSON.stringify({ appName: "Acme Desk" }));
     expect(response.status).toBe(403);

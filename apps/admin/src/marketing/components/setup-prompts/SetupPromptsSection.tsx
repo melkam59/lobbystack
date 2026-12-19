@@ -1,4 +1,4 @@
-import { setupPromptCopy, setupPrompts, type SetupPromptId } from "@lobbystack/shared"
+import { setupPromptCopy, setupPrompts, type SetupPromptId } from "@callcenter/shared"
 
 import { CopyPromptButton } from "@/marketing/components/setup-prompts/CopyPromptButton"
 import { SectionTitle } from "@/marketing/components/system/SectionTitle"

@@ -2,19 +2,19 @@ import { randomUUID } from "node:crypto";
 
 import { sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
-import { createDatabaseClient, users, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { createDatabaseClient, users, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { listSeenPageIntros, markPageIntroSeen } from "./pageIntros";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Page intro integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
@@ -34,7 +34,7 @@ async function insertUser(tx: DatabaseTransaction): Promise<string> {
 /** Runs one statement as the app role, in a savepoint so a refusal leaves the test's transaction usable. */
 async function asApp(tx: DatabaseTransaction, context: { userId: string; actorType: string }, statement: ReturnType<typeof sql>) {
   return await tx.transaction(async (inner) => {
-    await inner.execute(sql`set local role lobbystack_app`);
+    await inner.execute(sql`set local role callcenter_app`);
     await inner.execute(sql`select set_config('app.user_id', ${context.userId}, true), set_config('app.actor_type', ${context.actorType}, true), set_config('app.business_id', '', true)`);
     return await inner.execute(statement);
   });
@@ -56,7 +56,7 @@ describe.skipIf(!testUrl)("page intros a person has closed", () => {
     await rollbackTest(async (tx) => {
       const sam = await insertUser(tx);
       const alex = await insertUser(tx);
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const context = { db: tx as unknown as Database };
       await markPageIntroSeen(context, { userId: sam, intro: "inbox" });
       await markPageIntroSeen(context, { userId: sam, intro: "inbox" });

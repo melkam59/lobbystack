@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { jobEnvelopeSchema, jobQueues, jobTypes } from "@lobbystack/contracts";
+import { jobEnvelopeSchema, jobQueues, jobTypes } from "@callcenter/contracts";
 
 import { enqueueJob, createRedisConnection, createWorkerOptions, isKnownJobType, jobEnvelopeSchema as reexportedEnvelopeSchema, jobQueues as reexportedQueues, jobTypes as reexportedTypes, queueForJobType } from "./index";
 

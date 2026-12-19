@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 
-import { enqueueOutbox, type DatabaseTransaction } from "@lobbystack/db";
-import { HOST_EMAIL_BRAND, intlLocale, normalizeInterfaceLocale, partnerTierCatalog } from "@lobbystack/shared";
+import { enqueueOutbox, type DatabaseTransaction } from "@callcenter/db";
+import { HOST_EMAIL_BRAND, intlLocale, normalizeInterfaceLocale, partnerTierCatalog } from "@callcenter/shared";
 
 import { appBaseUrl } from "./appBaseUrl";
 import type { PoolChange, PoolMonth, PoolState } from "./partnerPool";

@@ -3,20 +3,20 @@ import { EventEmitter } from "node:events";
 
 import { sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { businesses, createDatabaseClient, partnerDomains, partners, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { businesses, createDatabaseClient, partnerDomains, partners, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { deploymentAppName } from "./branding";
 import { brandChangesChannel, brandForBusiness, brandForEmail, brandForHostReference, brandLogo, forgetCachedBrands, listenForBrandChanges, resolveHostBrand, type BrandChangeSubscriber } from "./brands";
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Brand integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 5, 6, 7, 8]);
@@ -67,12 +67,12 @@ async function seed(tx: DatabaseTransaction, saved: { appName: string | null; lo
     { id: partnerBusinessId, slug: partnerBusinessId, name: "Partner shop", timezone: "UTC", businessType: "test", telemetryEnabled: false, partnerId },
   ]);
   const context = { db: tx as unknown as Database };
-  const as = async (role: "lobbystack_app" | "lobbystack_worker") => {
+  const as = async (role: "callcenter_app" | "callcenter_worker") => {
     forgetCachedBrands();
     await tx.execute(sql.raw(`set local role ${role}`));
   };
   /** Runs a write as the migrator, as another process would, without telling this one's cache. */
-  const elsewhere = async (write: () => Promise<unknown>, role: "lobbystack_app" | "lobbystack_worker" = "lobbystack_app") => {
+  const elsewhere = async (write: () => Promise<unknown>, role: "callcenter_app" | "callcenter_worker" = "callcenter_app") => {
     await tx.execute(sql`reset role`);
     await write();
     await tx.execute(sql.raw(`set local role ${role}`));
@@ -132,7 +132,7 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
   it("answers the host's hostnames with the host brand from deployment branding, as either runtime role", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: png });
-      for (const role of ["lobbystack_app", "lobbystack_worker"] as const) {
+      for (const role of ["callcenter_app", "callcenter_worker"] as const) {
         await fixture.as(role);
         // Each lookup starts with nothing cached, so it reads deployment_branding as this role.
         for (const host of ["desk.example.test", "DESK.example.test.:443", "www.example.test", "alias.example.test", "localhost:3000", "127.0.0.1:13000", "[::1]:3000"]) {
@@ -150,7 +150,7 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
   it("counts loopback hostnames as the host's only outside production, and development tunnels only in development", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       vi.stubEnv("ALLOWED_DEV_ORIGINS", "*.ngrok-free.app");
       expect(await resolveHostBrand(fixture.context, "abc.ngrok-free.app")).toMatchObject({ kind: "host" });
       vi.stubEnv("NODE_ENV", "production");
@@ -163,25 +163,25 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
   it("serves the saved logo the host brand points at", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: null, logo: png });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       const brand = await resolveHostBrand(fixture.context, "desk.example.test");
-      expect(brand).toMatchObject({ name: "LobbyStack", logoUrl: `/api/branding/logo?v=${logoVersion}` });
+      expect(brand).toMatchObject({ name: "Digital Construct Call Center", logoUrl: `/api/branding/logo?v=${logoVersion}` });
       const logo = await brandLogo(fixture.context, brand!);
       expect(logo && new Uint8Array(logo.bytes)).toEqual(png);
       expect(logo).toMatchObject({ contentType: "image/png", version: logoVersion });
     });
   });
 
-  it("keeps LobbyStack until something is saved, and lets the environment win field by field", async () => {
+  it("keeps Digital Construct Call Center until something is saved, and lets the environment win field by field", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, null);
-      await fixture.as("lobbystack_app");
-      expect(await resolveHostBrand(fixture.context, "desk.example.test")).toMatchObject({ name: "LobbyStack", logoUrl: null });
+      await fixture.as("callcenter_app");
+      expect(await resolveHostBrand(fixture.context, "desk.example.test")).toMatchObject({ name: "Digital Construct Call Center", logoUrl: null });
 
       await tx.execute(sql`reset role`);
       await tx.execute(sql`insert into public.deployment_branding (id, app_name, logo, logo_content_type) values (1, 'Acme Desk', ${Buffer.from(png)}::bytea, 'image/png')`);
       vi.stubEnv("BRAND_APP_NAME", "Front Desk");
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       expect(await resolveHostBrand(fixture.context, "desk.example.test")).toMatchObject({ name: "Front Desk", logoUrl: `/api/branding/logo?v=${logoVersion}` });
     });
   });
@@ -190,19 +190,19 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: png });
       vi.stubEnv("DEPLOYMENT_MODE", "cloud");
-      await fixture.as("lobbystack_worker");
-      expect(await brandForBusiness(fixture.context, fixture.directId)).toMatchObject({ name: "LobbyStack", logoUrl: null });
+      await fixture.as("callcenter_worker");
+      expect(await brandForBusiness(fixture.context, fixture.directId)).toMatchObject({ name: "Digital Construct Call Center", logoUrl: null });
     });
   });
 
   it("shows a newly saved choice once the cache is cleared", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, null);
-      await fixture.as("lobbystack_app");
-      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("LobbyStack");
+      await fixture.as("callcenter_app");
+      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("Digital Construct Call Center");
       await fixture.elsewhere(() => tx.execute(sql`insert into public.deployment_branding (id, app_name) values (1, 'Acme Desk')`));
       // Within the cache's life a process keeps its answer; clearing it shows the save.
-      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("LobbyStack");
+      expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("Digital Construct Call Center");
       forgetCachedBrands();
       expect((await resolveHostBrand(fixture.context, "desk.example.test"))?.name).toBe("Acme Desk");
     });
@@ -211,7 +211,7 @@ describe.skipIf(!testUrl)("brands on the host's own domain", () => {
   it("never lets a partner's brand replace the name texts use", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      for (const role of ["lobbystack_app", "lobbystack_worker"] as const) {
+      for (const role of ["callcenter_app", "callcenter_worker"] as const) {
         await fixture.as(role);
         expect((await brandForBusiness(fixture.context, fixture.partnerBusinessId)).name).toBe("Bright Desk");
         expect(await deploymentAppName(tx)).toBe("Acme Desk");
@@ -224,7 +224,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
   it("answers the partner's subdomain with the partner's brand, whatever the case, trailing dot or port", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: png });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       const brand = await resolveHostBrand(fixture.context, fixture.subdomain);
       expect(brand).toEqual({
         kind: "partner",
@@ -247,7 +247,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
   it("gives pages and routes the brand the proxy resolved, by reference alone", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: png });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       expect(await brandForHostReference(fixture.context, { kind: "partner", partnerId: fixture.partnerId })).toEqual(await resolveHostBrand(fixture.context, fixture.subdomain));
       expect(await brandForHostReference(fixture.context, { kind: "host" })).toEqual(await resolveHostBrand(fixture.context, "desk.example.test"));
       // A partner that no longer exists has no brand, rather than the host's.
@@ -258,7 +258,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
   it("answers any other hostname with no brand, never the host's", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       const hosts = ["unknown.portal.example.test", "portal.example.test", `x.${fixture.subdomain}`, "preview-123.up.railway.app", "desk.example.test.evil.test", "x.wild.example.test", "unknown.localhost:3000", "", "desk example", "desk.example.test:abc", "[::1"];
       for (const host of hosts) expect(await resolveHostBrand(fixture.context, host), host).toBeNull();
     });
@@ -269,7 +269,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
       customDomainsOn();
       await fixture.elsewhere(() => tx.insert(partnerDomains).values({ partnerId: fixture.partnerId, hostname: "app.bright.example.test", kind: "custom" }));
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       expect(await resolveHostBrand(fixture.context, "app.bright.example.test")).toBeNull();
       vi.stubEnv("PARTNER_BASE_DOMAIN", "partners.example.test");
       expect(await resolveHostBrand(fixture.context, fixture.subdomain)).toBeNull();
@@ -296,7 +296,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
       // Without a subdomain, the verified domain is where the partner's links go.
       vi.stubEnv("PARTNER_BASE_DOMAIN", "");
       forgetCachedBrands();
-      await fixture.as("lobbystack_worker");
+      await fixture.as("callcenter_worker");
       expect(await brandForBusiness(fixture.context, fixture.partnerBusinessId)).toMatchObject({ origin: "https://app.bright.example.test" });
     });
   });
@@ -304,10 +304,10 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
   it("caches answers, misses included, until another process announces a change", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       const redis = fakeSubscriber();
       await listenForBrandChanges(redis.subscriber);
-      expect(redis.subscribed).toEqual(["lobbystack:brand-changes"]);
+      expect(redis.subscribed).toEqual(["callcenter:brand-changes"]);
 
       // A hostname nobody has yet stays a miss after a partner takes it, until the change is announced.
       const later = `later-${fixture.partnerId.slice(0, 6)}.portal.example.test`;
@@ -341,7 +341,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
   it("gives a partner's business its partner's brand and a direct business the host's", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      for (const role of ["lobbystack_app", "lobbystack_worker"] as const) {
+      for (const role of ["callcenter_app", "callcenter_worker"] as const) {
         await fixture.as(role);
         expect(await brandForBusiness(fixture.context, fixture.partnerBusinessId)).toMatchObject({ kind: "partner", partnerId: fixture.partnerId, name: "Bright Desk", origin: `https://${fixture.subdomain}` });
         expect(await brandForEmail(fixture.context, { kind: "business", businessId: fixture.directId })).toMatchObject({ kind: "host", name: "Acme Desk" });
@@ -353,7 +353,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
     await rollbackTest(async (tx) => {
       vi.stubEnv("APP_BASE_URL", "http://localhost:13000");
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      await fixture.as("lobbystack_worker");
+      await fixture.as("callcenter_worker");
       const host = await brandForEmail(fixture.context, { kind: "host" });
       const partner = await brandForEmail(fixture.context, { kind: "partner", partnerId: fixture.partnerId });
       expect(host).toMatchObject({ kind: "host", name: "Acme Desk", origin: "http://localhost:13000", email: { fromName: "Acme Desk", fromAddress: "no-reply@desk.example.test", replyTo: "help@desk.example.test" } });
@@ -366,7 +366,7 @@ describe.skipIf(!testUrl)("brands on a partner's domain", () => {
   it("serves a partner's logo and favicon, and nothing for an image it never saved", async () => {
     await rollbackTest(async (tx) => {
       const fixture = await seed(tx, { appName: "Acme Desk", logo: null });
-      await fixture.as("lobbystack_app");
+      await fixture.as("callcenter_app");
       const brand = { kind: "partner" as const, partnerId: fixture.partnerId };
       const logo = await brandLogo(fixture.context, brand);
       expect(logo && new Uint8Array(logo.bytes)).toEqual(png);

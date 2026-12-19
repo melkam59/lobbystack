@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { buildBusinessContextSnapshot, snapshotForAgent } from "@lobbystack/domain";
+import { buildBusinessContextSnapshot, snapshotForAgent } from "@callcenter/domain";
 
 import { buildAgentInstructions, buildLiveInstructions } from "./instructions";
 import { buildPhoneSessionConfig } from "./live/session";

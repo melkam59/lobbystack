@@ -1,6 +1,6 @@
 ---
 title: "Héberger la marque blanche sur vos propres serveurs"
-description: "Activez la marque blanche sur un LobbyStack auto-hébergé : sous-domaines des partenaires et DNS générique, domaines propres des partenaires avec Caddy, Traefik ou Cloudflare for SaaS, Stripe Connect, paliers Polar, inscription des partenaires et Turnstile."
+description: "Activez la marque blanche sur un Digital Construct Call Center auto-hébergé : sous-domaines des partenaires et DNS générique, domaines propres des partenaires avec Caddy, Traefik ou Cloudflare for SaaS, Stripe Connect, paliers Polar, inscription des partenaires et Turnstile."
 sidebarTitle: "Marque blanche"
 contentType: "How-to"
 ---
@@ -77,7 +77,7 @@ Les partenaires font pointer leur CNAME vers l'origine de repli. Si Cloudflare f
 
 ### Traefik
 
-Traefik n'achemine que les noms d'hôte pour lesquels il a un routeur : les noms d'hôte des partenaires ont donc besoin d'un routeur de plus, qui attrape tous les autres noms d'hôte. Traefik n'émet pas de certificats pour les noms d'hôte qu'il n'a pas vus : associez-le donc à Cloudflare for SaaS, qui sert les certificats des partenaires devant lui. C'est ainsi que la version hébergée de LobbyStack fonctionne sur Dokploy. Ajoutez un fichier de configuration dynamique, comme `partner-hosts.yml`, dans le dossier que Traefik surveille :
+Traefik n'achemine que les noms d'hôte pour lesquels il a un routeur : les noms d'hôte des partenaires ont donc besoin d'un routeur de plus, qui attrape tous les autres noms d'hôte. Traefik n'émet pas de certificats pour les noms d'hôte qu'il n'a pas vus : associez-le donc à Cloudflare for SaaS, qui sert les certificats des partenaires devant lui. C'est ainsi que la version hébergée de Digital Construct Call Center fonctionne sur Dokploy. Ajoutez un fichier de configuration dynamique, comme `partner-hosts.yml`, dans le dossier que Traefik surveille :
 
 ```yaml partner-hosts.yml
 http:
@@ -141,14 +141,14 @@ La page **Facturation** affiche ces prix à partir du code : donnez donc les m�
 
 1. Définissez les six ID de produit : `POLAR_PARTNER_STARTER_MONTHLY_PRODUCT_ID`, `POLAR_PARTNER_STARTER_ANNUAL_PRODUCT_ID`, et la même paire pour `GROWTH` et `SCALE`. Chacun doit être un produit distinct.
 2. Gardez `POLAR_ACCESS_TOKEN`, `POLAR_ORGANIZATION_ID` et `POLAR_WEBHOOK_SECRET` définis, car vos propres forfaits les utilisent.
-3. Ajoutez les compteurs et les prix à l'usage qui facturent le dépassement de la réserve et les numéros de téléphone supplémentaires, comme l'explique le [guide de facturation Polar](https://github.com/lobbystack/lobbystack/blob/main/docs/providers/polar.md#create-the-partner-tier-products).
+3. Ajoutez les compteurs et les prix à l'usage qui facturent le dépassement de la réserve et les numéros de téléphone supplémentaires, comme l'explique le [guide de facturation Polar](https://github.com/melkam59/callcenter/blob/main/docs/providers/polar.md#create-the-partner-tier-products).
 4. Redémarrez l'admin et le worker. Au démarrage, le worker enregistre si vous vendez des paliers.
 
 La facturation des paliers ne s'active que lorsque les six produits sont définis. Les partenaires ont alors besoin d'un palier payant pour connecter leur propre domaine, et le palier de chaque partenaire fixe sa réserve et ses numéros de téléphone.
 
 ### Exploiter des partenaires sans paliers
 
-Laissez les produits `POLAR_PARTNER_*` vides, et les partenaires ne vous paient rien par LobbyStack. Leurs consoles n'affichent pas de page **Facturation**, et rien ne limite les minutes, les clavardages ni les numéros de téléphone de leurs entreprises.
+Laissez les produits `POLAR_PARTNER_*` vides, et les partenaires ne vous paient rien par Digital Construct Call Center. Leurs consoles n'affichent pas de page **Facturation**, et rien ne limite les minutes, les clavardages ni les numéros de téléphone de leurs entreprises.
 
 Pour limiter ce que les entreprises d'un partenaire partagent chaque mois, fixez sa réserve depuis une copie du dépôt, avec `DATABASE_URL` qui pointe vers votre base de données :
 

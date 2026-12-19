@@ -25,7 +25,7 @@ function fakeTelnyx(routes: Record<string, (call: Call) => unknown>) {
 const connectionRoutes = (id = "nc_1") => ({
   "POST /fqdn_connections": () => ({ data: { id } }),
   "POST /fqdns": () => ({ data: { id: "fq_1" } }),
-  [`GET /fqdn_connections/${id}`]: () => ({ data: { id, tags: ["lobbystack-number"] } }),
+  [`GET /fqdn_connections/${id}`]: () => ({ data: { id, tags: ["callcenter-number"] } }),
   [`DELETE /fqdn_connections/${id}`]: () => ({ data: { id } }),
 });
 
@@ -127,10 +127,10 @@ describe("Telnyx numbers", () => {
       "GET /phone_numbers": () => ({ data: [{ id: "pn_other", phone_number: "+122125550100" }, { id: "pn_1", phone_number: "+12125550100", connection_id: "nc_1" }] }),
     });
     const carrier = createTelnyxCarrier({ ...env, TELNYX_GB_REQUIREMENT_GROUP_ID: "rg_gb" }, { client, sleep: async () => undefined, orderPoll: { intervalMs: 0, attempts: 5 } })!;
-    expect(await carrier.inventory!.purchasePhoneNumber({ e164: "+12125550100", countryCode: "US", kind: "local", label: "LobbyStack b1" })).toEqual({ providerPhoneId: "pn_1", e164: "+12125550100", carrierConnectionId: "nc_1" });
-    expect(calls[0]!.body).toEqual({ connection_name: "LobbyStack +12125550100", transport_protocol: "TLS", encrypted_media: "SRTP", inbound: { codecs: ["OPUS", "G711U", "G711A"], sip_compact_headers_enabled: false }, tags: ["lobbystack-number"] });
+    expect(await carrier.inventory!.purchasePhoneNumber({ e164: "+12125550100", countryCode: "US", kind: "local", label: "Digital Construct Call Center b1" })).toEqual({ providerPhoneId: "pn_1", e164: "+12125550100", carrierConnectionId: "nc_1" });
+    expect(calls[0]!.body).toEqual({ connection_name: "Digital Construct Call Center +12125550100", transport_protocol: "TLS", encrypted_media: "SRTP", inbound: { codecs: ["OPUS", "G711U", "G711A"], sip_compact_headers_enabled: false }, tags: ["callcenter-number"] });
     expect(calls[1]!.body).toEqual({ connection_id: "nc_1", fqdn: "sip.api.openai.com", port: 5061, dns_record_type: "a" });
-    expect(calls[2]!.body).toEqual({ phone_numbers: [{ phone_number: "+12125550100" }], connection_id: "nc_1", messaging_profile_id: "mp_1", customer_reference: "LobbyStack b1" });
+    expect(calls[2]!.body).toEqual({ phone_numbers: [{ phone_number: "+12125550100" }], connection_id: "nc_1", messaging_profile_id: "mp_1", customer_reference: "Digital Construct Call Center b1" });
     expect(calls.at(-1)!.url.searchParams.get("filter[phone_number]")).toBe("12125550100");
     await carrier.inventory!.purchasePhoneNumber({ e164: "+447700900123", countryCode: "GB", kind: "mobile", label: "x" }).catch(() => undefined);
     expect(calls.find((call) => call.method === "POST" && (call.body as { phone_numbers?: Array<{ requirement_group_id?: string }> }).phone_numbers?.[0]!.requirement_group_id === "rg_gb")).toBeDefined();

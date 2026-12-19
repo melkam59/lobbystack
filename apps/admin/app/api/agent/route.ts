@@ -1,9 +1,9 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
-import { readAgentSettingsChange, requireActiveAgentInTransaction, saveAgentSettingsInTransaction, staffFirstBlockInTransaction, updateBusinessInTransaction, withBusinessProfile } from "@lobbystack/domain";
-import { agents, businesses, defaultAgentOf, inOrder } from "@lobbystack/db";
-import { isUuid, normalizeRuntimeLocale } from "@lobbystack/shared";
+import { readAgentSettingsChange, requireActiveAgentInTransaction, saveAgentSettingsInTransaction, staffFirstBlockInTransaction, updateBusinessInTransaction, withBusinessProfile } from "@callcenter/domain";
+import { agents, businesses, defaultAgentOf, inOrder } from "@callcenter/db";
+import { isUuid, normalizeRuntimeLocale } from "@callcenter/shared";
 import { jsonError } from "@/lib/api-helpers";
 import { operatorRoute } from "@/lib/operator-request";
 

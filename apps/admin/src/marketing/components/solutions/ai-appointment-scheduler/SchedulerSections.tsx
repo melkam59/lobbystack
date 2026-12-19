@@ -26,27 +26,27 @@ const bookingCall: TranscriptLine[] = [
   { at: "0:04", speaker: "caller", text: "Hi, my kitchen drain is backing up. Can someone come out this week?" },
   {
     at: "0:11",
-    speaker: "lobbystack",
+    speaker: "callcenter",
     text: "I can help with that. I have Tuesday at 3:00 PM or Wednesday at 9:00 AM. Which works better?",
     note: "Offered two open times",
   },
   { at: "0:19", speaker: "caller", text: "Tuesday at three, please." },
   {
     at: "0:24",
-    speaker: "lobbystack",
+    speaker: "callcenter",
     text: "You're booked for drain cleaning on Tuesday at 3:00 PM. Can we text this number with your confirmation and a reminder?",
     note: "Booked Tuesday at 3:00 PM",
   },
   { at: "0:31", speaker: "caller", text: "Yes, go ahead." },
   {
     at: "0:33",
-    speaker: "lobbystack",
+    speaker: "callcenter",
     text: "Done. You'll get a text now and a reminder the day before.",
     note: "Confirmation texted",
   },
 ]
 
-// The scene shows the caller's ask and the two steps LobbyStack took.
+// The scene shows the caller's ask and the two steps Digital Construct took.
 const sceneLines: TranscriptLine[] = [
   bookingCall[0]!,
   { ...bookingCall[1]!, note: "Offered Tuesday or Wednesday" },
@@ -59,7 +59,7 @@ export function SchedulerSections() {
       <SolutionHero
         eyebrow="AI appointment setter"
         title="An AI appointment setter that books callers before they hang up"
-        intro="When a caller gets voicemail, the next business they try can book them before you call back. LobbyStack answers, offers open times from your Google Calendar, Cal.com or Calendly, books the one the caller picks and texts a confirmation."
+        intro="When a caller gets voicemail, the next business they try can book them before you call back. Digital Construct answers, offers open times from your Google Calendar, Cal.com or Calendly, books the one the caller picks and texts a confirmation."
         primary={signupLink("Try for free", signup, "scheduler_hero")}
         secondary={{ label: "View pricing", href: "/pricing/" }}
         footnote="Free plan with 30 voice minutes a month. No credit card required."
@@ -93,7 +93,7 @@ export function SchedulerSections() {
           {
             eyebrow: "After the call",
             title: "A text now, a reminder the day before",
-            body: "If the caller agrees, LobbyStack texts a confirmation right away and a reminder 24 hours before the visit. On LobbyStack Cloud, texts go to US and Canadian numbers.",
+            body: "If the caller agrees, Digital Construct texts a confirmation right away and a reminder 24 hours before the visit. On Digital Construct Cloud, texts go to US and Canadian numbers.",
             media: <SceneArt scene={{ solution: "reminder" }} locale={locale} fit="card" />,
           },
         ]}
@@ -104,7 +104,7 @@ export function SchedulerSections() {
           <TranscriptText
             summary="Read the whole booking call"
             lines={bookingCall}
-            speakerLabels={{ caller: "Caller", lobbystack: "LobbyStack" }}
+            speakerLabels={{ caller: "Caller", callcenter: "Digital Construct" }}
             outcome="Drain cleaning booked for Tuesday at 3:00 PM, with a confirmation text sent."
             footnote="Harbor Plumbing is a made-up business."
           />
@@ -163,8 +163,8 @@ export function SchedulerSections() {
 
       <IconGrid
         id="fit"
-        title="Where LobbyStack fits as an AI appointment setter"
-        intro="LobbyStack handles AI appointment booking for the calls that come to you."
+        title="Where Digital Construct fits as an AI appointment setter"
+        intro="Digital Construct handles AI appointment booking for the calls that come to you."
         cards={[
           {
             icon: CalendarRange,
@@ -179,7 +179,7 @@ export function SchedulerSections() {
           {
             icon: Globe,
             title: "Callers in other languages",
-            body: "LobbyStack speaks 70+ languages and switches when the caller speaks another one or asks to.",
+            body: "Digital Construct speaks 70+ languages and switches when the caller speaks another one or asks to.",
           },
           {
             icon: PhoneOutgoing,

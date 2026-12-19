@@ -1,4 +1,4 @@
-# Run the LobbyStack platform
+# Run the Digital Construct Call Center platform
 
 The canonical stack provides a Next.js admin/backend, a worker that also runs GPT-Live calls, PostgreSQL with RLS, Redis/BullMQ, and shared local storage. You can enable the MinIO profile when you need S3-compatible storage.
 
@@ -11,9 +11,9 @@ The canonical stack provides a Next.js admin/backend, a worker that also runs GP
 5. Use `docker compose --env-file .env -f docker-compose.yml --profile development up mailpit` for local email inspection.
 6. Set `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` when you want direct export to an OTLP-compatible backend.
 
-To run the admin and worker from source with breakpoints, set up on Windows, or take real calls on a local stack, see [Run and debug LobbyStack on your desktop](voice/local-debugging.md).
+To run the admin and worker from source with breakpoints, set up on Windows, or take real calls on a local stack, see [Run and debug Digital Construct Call Center on your desktop](voice/local-debugging.md).
 
-Keep each `LOBBYSTACK_*_DATABASE_URL` password synchronized with its matching `LOBBYSTACK_*_PASSWORD` value. The Postgres init script creates the least-privilege runtime roles from those variables.
+Keep each `CALLCENTER_*_DATABASE_URL` password synchronized with its matching `CALLCENTER_*_PASSWORD` value. The Postgres init script creates the least-privilege runtime roles from those variables.
 
 Shell variables take precedence over values from `--env-file`. Unset stale replacement variables or run Compose from a clean environment when switching between local stacks.
 
@@ -61,18 +61,18 @@ The certification scripts remove their temporary database rows and storage objec
 
 `pnpm replacement:backup` stops the admin and worker while it creates a PostgreSQL custom dump and copies the active storage backend under `.replacement-backups/`. It snapshots the shared volume for local storage and mirrors the MinIO bucket for S3 storage. Pass a destination after `--` to store the artifact elsewhere. Every artifact includes database and file checksums.
 
-Restore is destructive. Verify that the destination stack and `REPLACEMENT_ENV_FILE` are correct, set `REPLACEMENT_COMPOSE_PROJECT` explicitly, then run `CONFIRM_REPLACEMENT_RESTORE=1 pnpm replacement:restore -- <backup-directory>`. The restore recreates the `lobbystack` database, replaces the configured file storage contents, and flushes Redis so queued work from the newer state cannot replay against restored durable data. After a successful restore, the script restarts the admin and worker services that were running before it. If the restore fails after it drops the database, the script leaves them stopped so they cannot write to a partial database. Fix the error and run the restore again.
+Restore is destructive. Verify that the destination stack and `REPLACEMENT_ENV_FILE` are correct, set `REPLACEMENT_COMPOSE_PROJECT` explicitly, then run `CONFIRM_REPLACEMENT_RESTORE=1 pnpm replacement:restore -- <backup-directory>`. The restore recreates the `callcenter` database, replaces the configured file storage contents, and flushes Redis so queued work from the newer state cannot replay against restored durable data. After a successful restore, the script restarts the admin and worker services that were running before it. If the restore fails after it drops the database, the script leaves them stopped so they cannot write to a partial database. Fix the error and run the restore again.
 
-Run `REPLACEMENT_COMPOSE_PROJECT=lobbystack_restore_drill CONFIRM_REPLACEMENT_RESTORE_DRILL=1 pnpm replacement:restore-drill` against a disposable local stack to prove database-row and object integrity through deletion and full restore. The drill is intentionally destructive to changes made after its snapshot and retains its backup under `.tmp/` for inspection.
+Run `REPLACEMENT_COMPOSE_PROJECT=callcenter_restore_drill CONFIRM_REPLACEMENT_RESTORE_DRILL=1 pnpm replacement:restore-drill` against a disposable local stack to prove database-row and object integrity through deletion and full restore. The drill is intentionally destructive to changes made after its snapshot and retains its backup under `.tmp/` for inspection.
 
 ## Deploy the cloud services
 
-Production and staging run on Dokploy, on one server behind Cloudflare, with separate `admin`, `worker`, `migrator`, Postgres and Redis services in each environment and files in Cloudflare R2. Set `WORKER_INTERNAL_URL` on admin to the worker's Dokploy app name so it can hand calls to the worker. [The voice runtime](voice/runtime.md) lists the GPT-Live variables and the SIP trunk setup. Keep `INTERNAL_SERVICE_SECRET`, database URLs, Better Auth secrets, provider credentials, and S3 credentials in Dokploy's environment settings, never in the repository. [Deploy LobbyStack on Dokploy](deployment/dokploy.md) covers the services, their settings and backups.
+Production and staging run on Dokploy, on one server behind Cloudflare, with separate `admin`, `worker`, `migrator`, Postgres and Redis services in each environment and files in Cloudflare R2. Set `WORKER_INTERNAL_URL` on admin to the worker's Dokploy app name so it can hand calls to the worker. [The voice runtime](voice/runtime.md) lists the GPT-Live variables and the SIP trunk setup. Keep `INTERNAL_SERVICE_SECRET`, database URLs, Better Auth secrets, provider credentials, and S3 credentials in Dokploy's environment settings, never in the repository. [Deploy Digital Construct Call Center on Dokploy](deployment/dokploy.md) covers the services, their settings and backups.
 
 Build runtime images with `SERVICE_VERSION` set to the deployed Git SHA. Configure telemetry retention and sampling in the OTLP backend.
 
 The replacement stack implements non-AI usage metering for voice seconds, alert/reminder SMS segments, and outbound transfer attempts, including shared overage caps for Starter and Pro. Dashboard feedback delivery and appointment-change audit events are persisted through PostgreSQL and the transactional outbox.
 
-The worker reports usage to Polar as events and puts the amount in `metadata.quantity`. In Polar, create one meter per event name that sums `quantity`: `billing.voice_minutes`, `billing.alert_sms_segments`, and `billing.outbound_call_attempts`. LobbyStack reads no meter ID variables.
+The worker reports usage to Polar as events and puts the amount in `metadata.quantity`. In Polar, create one meter per event name that sums `quantity`: `billing.voice_minutes`, `billing.alert_sms_segments`, and `billing.outbound_call_attempts`. Digital Construct Call Center reads no meter ID variables.
 
 Use `docs/deployment/dokploy.md` for the Dokploy services, `docs/deployment/railway.md` for the Railway self-hosting setup, `docs/operations/backup-restore.md` for recovery, `docs/operations/alerts.md` for critical alert response, `docs/validation/certification-runbook.md` for the staging exit gate, `docs/validation/readiness-implementation-2026-09-12.md` for current implementation scope, and `docs/validation/production-readiness.md` for the blocked production plan.

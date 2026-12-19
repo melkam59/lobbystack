@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { signPayload } from "@lobbystack/providers/crypto/signedPayload";
+import { signPayload } from "@callcenter/providers/crypto/signedPayload";
 
 import { marketingUnsubscribeLinks, marketingUnsubscribeToken, readMarketingUnsubscribeToken } from "./marketingEmails";
 

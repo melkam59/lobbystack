@@ -16,8 +16,8 @@ const MINTLIFY_PAGE = [
   "## Install the CLI",
   "",
   "```bash",
-  "npm install -g lobbystack",
-  "const key = process.env.LOBBYSTACK_KEY; if (!key) { throw new Error(\"Set a key\"); }",
+  "npm install -g callcenter",
+  "const key = process.env.CALLCENTER_KEY; if (!key) { throw new Error(\"Set a key\"); }",
   "```",
   "",
   "{\"props\":{\"pageProps\":{\"mdxSource\":{\"compiledSource\":\"x\"},\"pageMetadata\":{\"title\":\"Quickstart\",\"href\":\"/quickstart\"},\"navigation\":[]}}}",
@@ -26,7 +26,7 @@ const MINTLIFY_PAGE = [
   "",
   `${"eyJ0aXRsZSI6IlF1aWNrc3RhcnQiLCJjb250ZW50IjoiQ29ubmVjdCJ9".repeat(6)}`,
   "",
-  "Then sign in with `lobbystack login`.",
+  "Then sign in with `callcenter login`.",
 ].join("\n");
 
 describe("cleanPageMarkdown", () => {
@@ -39,17 +39,17 @@ describe("cleanPageMarkdown", () => {
       "## Install the CLI",
       "",
       "```bash",
-      "npm install -g lobbystack",
-      "const key = process.env.LOBBYSTACK_KEY; if (!key) { throw new Error(\"Set a key\"); }",
+      "npm install -g callcenter",
+      "const key = process.env.CALLCENTER_KEY; if (!key) { throw new Error(\"Set a key\"); }",
       "```",
       "",
-      "Then sign in with `lobbystack login`.",
+      "Then sign in with `callcenter login`.",
     ].join("\n"));
   });
 
   it("keeps prose that mentions code, a table, and a long sentence", () => {
     const page = [
-      "Call `lobbystack.init({ key })` once; then every request is signed.",
+      "Call `callcenter.init({ key })` once; then every request is signed.",
       "",
       "| Plan | Monthly | Annual |",
       "| --- | --- | --- |",

@@ -1,4 +1,4 @@
-export const COOKIE_CONSENT_STORAGE_KEY = "lobbystack.cookieConsent.v1"
+export const COOKIE_CONSENT_STORAGE_KEY = "callcenter.cookieConsent.v1"
 export const COOKIE_CONSENT_VERSION = 1
 export const COOKIE_PREFERENCES_TRIGGER_SELECTOR =
   "[data-cookie-preferences-trigger]"

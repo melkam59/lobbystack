@@ -2,12 +2,12 @@ import { randomUUID } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { BusinessProfileWriter } from "@lobbystack/agent-core";
-import type { JobEnvelope } from "@lobbystack/contracts";
-import { finishBusinessProfileRegenerate, loadBusinessProfileInput, recordAiGenerationEvent, recordBusinessProfileGenerated, resetGeneratedBusinessProfile, saveGeneratedBusinessProfile, type BusinessProfileInput } from "@lobbystack/domain";
+import type { BusinessProfileWriter } from "@callcenter/agent-core";
+import type { JobEnvelope } from "@callcenter/contracts";
+import { finishBusinessProfileRegenerate, loadBusinessProfileInput, recordAiGenerationEvent, recordBusinessProfileGenerated, resetGeneratedBusinessProfile, saveGeneratedBusinessProfile, type BusinessProfileInput } from "@callcenter/domain";
 
-vi.mock("@lobbystack/domain", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@lobbystack/domain")>();
+vi.mock("@callcenter/domain", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@callcenter/domain")>();
   return {
     ...actual,
     finishBusinessProfileRegenerate: vi.fn(async () => undefined),

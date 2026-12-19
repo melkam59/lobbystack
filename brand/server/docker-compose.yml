@@ -1,0 +1,214 @@
+# Digital Construct Call Center. Settings and passwords are in .env next to this file.
+name: callcenter
+
+x-images:
+  admin: &admin-image ${CALLCENTER_IMAGE_PREFIX:-localhost/callcenter}-admin:${CALLCENTER_VERSION:-latest}
+  worker: &worker-image ${CALLCENTER_IMAGE_PREFIX:-localhost/callcenter}-worker:${CALLCENTER_VERSION:-latest}
+  migrator: &migrator-image ${CALLCENTER_IMAGE_PREFIX:-localhost/callcenter}-migrator:${CALLCENTER_VERSION:-latest}
+
+# Settings the admin and the worker both read.
+x-runtime-env: &runtime-env
+  # Digital Construct branding (admin and worker)
+  BRAND_APP_NAME: ${BRAND_APP_NAME:-}
+  BRAND_LOGO_URL: ${BRAND_LOGO_URL:-}
+  # Where emails and text messages send people. The dashboard's own links are written in at build time (brand/links.env).
+  NEXT_PUBLIC_LANDING_SITE_URL: ${NEXT_PUBLIC_LANDING_SITE_URL:-}
+  NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+  NEXT_PUBLIC_TERMS_URL: ${NEXT_PUBLIC_TERMS_URL:-}
+  NEXT_PUBLIC_PRIVACY_URL: ${NEXT_PUBLIC_PRIVACY_URL:-}
+  NODE_ENV: production
+  DEPLOYMENT_MODE: self_hosted_standard
+  APP_BASE_URL: ${APP_BASE_URL:-http://localhost:${CALLCENTER_PORT:-3000}}
+  REDIS_URL: redis://redis:6379
+  REDIS_PREFIX: callcenter
+  STORAGE_PROVIDER: local
+  LOCAL_STORAGE_PATH: /var/lib/callcenter/storage
+  LOCAL_STORAGE_SIGNING_SECRET: ${LOCAL_STORAGE_SIGNING_SECRET:?missing from .env}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?missing from .env}
+  OTP_HASH_SECRET: ${OTP_HASH_SECRET:?missing from .env}
+  INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?missing from .env}
+  CALLCENTER_DISPATCHER_PASSWORD: ${CALLCENTER_DISPATCHER_PASSWORD:?missing from .env}
+  # GPT-Live answers browser test calls with this key; text replies and
+  # knowledge embeddings use it too.
+  OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+  LIVE_PROTOTYPE_ENABLED: "true"
+  AI_CHAT_MODEL: ${AI_CHAT_MODEL:-}
+  AI_CHAT_REASONING_EFFORT: ${AI_CHAT_REASONING_EFFORT:-}
+  # Phone calls, all optional. Twilio sends calls to OpenAI over an Elastic SIP
+  # trunk; Telnyx over an FQDN connection. docs/voice/runtime.md lists the steps.
+  OPENAI_PROJECT_ID: ${OPENAI_PROJECT_ID:-}
+  TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+  TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+  TWILIO_SIP_TRUNK_SID: ${TWILIO_SIP_TRUNK_SID:-}
+  TWILIO_VERIFY_SERVICE_SID: ${TWILIO_VERIFY_SERVICE_SID:-}
+  TWILIO_ALERT_SMS_FROM: ${TWILIO_ALERT_SMS_FROM:-}
+  TWILIO_STATUS_CALLBACK_URL: ${TWILIO_STATUS_CALLBACK_URL:-${APP_BASE_URL:-http://localhost:${CALLCENTER_PORT:-3000}}/api/webhooks/twilio/status}
+  TELEPHONY_NUMBERS: ${TELEPHONY_NUMBERS:-}
+  TELEPHONY_VERIFY: ${TELEPHONY_VERIFY:-}
+  TELEPHONY_LOOKUP: ${TELEPHONY_LOOKUP:-}
+  TELEPHONY_ALERT_SMS: ${TELEPHONY_ALERT_SMS:-}
+  TELEPHONY_ALERT_SMS_FROM: ${TELEPHONY_ALERT_SMS_FROM:-}
+  TELNYX_API_KEY: ${TELNYX_API_KEY:-}
+  TELNYX_PUBLIC_KEY: ${TELNYX_PUBLIC_KEY:-}
+  TELNYX_OUTBOUND_VOICE_PROFILE_ID: ${TELNYX_OUTBOUND_VOICE_PROFILE_ID:-}
+  TELNYX_TEXML_APPLICATION_ID: ${TELNYX_TEXML_APPLICATION_ID:-}
+  TELNYX_TEXML_WEBHOOK_SECRET: ${TELNYX_TEXML_WEBHOOK_SECRET:-}
+  TELNYX_MESSAGING_PROFILE_ID: ${TELNYX_MESSAGING_PROFILE_ID:-}
+  TELNYX_VERIFY_PROFILE_ID: ${TELNYX_VERIFY_PROFILE_ID:-}
+  # Optional integrations. Each stays off while its variables are empty.
+  FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}
+  WEBSITE_REFRESH_DAILY_PAGE_CAP: ${WEBSITE_REFRESH_DAILY_PAGE_CAP:-}
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+  GOOGLE_REDIRECT_URI: ${GOOGLE_REDIRECT_URI:-${APP_BASE_URL:-http://localhost:${CALLCENTER_PORT:-3000}}/api/calendar/google/callback}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
+
+services:
+  postgres:
+    mem_limit: 256m
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: callcenter
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing from .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d callcenter"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    mem_limit: 64m
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Catches every email the stack sends, such as the sign-up verification code.
+  # Set SMTP_HOST and the other SMTP_* variables to send real email instead.
+  mailpit:
+    mem_limit: 64m
+    image: axllent/mailpit:v1
+    restart: unless-stopped
+    # No SMTP authentication: the worker then sends without logging in.
+    ports:
+      - "127.0.0.1:${CALLCENTER_MAIL_PORT:-8025}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Creates the schema, then gives each runtime role its login password. Runs on
+  # every start and exits; both steps are safe to repeat.
+  migrator:
+    mem_limit: 384m
+    image: *migrator-image
+    entrypoint: ["sh", "-c", "node_modules/.bin/tsx dist/cli.js migrate && node_modules/.bin/tsx dist/cli.js bootstrap"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/callcenter
+      CALLCENTER_MIGRATOR_PASSWORD: ${CALLCENTER_MIGRATOR_PASSWORD:?missing from .env}
+      CALLCENTER_AUTH_PASSWORD: ${CALLCENTER_AUTH_PASSWORD:?missing from .env}
+      CALLCENTER_APP_PASSWORD: ${CALLCENTER_APP_PASSWORD:?missing from .env}
+      CALLCENTER_WORKER_PASSWORD: ${CALLCENTER_WORKER_PASSWORD:?missing from .env}
+      CALLCENTER_DISPATCHER_PASSWORD: ${CALLCENTER_DISPATCHER_PASSWORD}
+      CALLCENTER_READONLY_PASSWORD: ${CALLCENTER_READONLY_PASSWORD:?missing from .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  admin:
+    mem_limit: 640m
+    image: *admin-image
+    restart: unless-stopped
+    environment:
+      <<: *runtime-env
+      PORT: 3000
+      # Other role URLs are built from DATABASE_URL and each role password (packages/db roleDatabaseUrl).
+      DATABASE_URL: postgres://callcenter_app:${CALLCENTER_APP_PASSWORD}@postgres:5432/callcenter
+      CALLCENTER_AUTH_PASSWORD: ${CALLCENTER_AUTH_PASSWORD}
+      CALLCENTER_WORKER_PASSWORD: ${CALLCENTER_WORKER_PASSWORD}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?missing from .env}
+      # Plain HTTP on localhost. Set true once APP_BASE_URL is an https:// address.
+      BETTER_AUTH_USE_SECURE_COOKIES: ${BETTER_AUTH_USE_SECURE_COOKIES:-false}
+      # The dashboard answers only on APP_BASE_URL's hostname and these origins,
+      # such as http://localhost:3000 once APP_BASE_URL is public.
+      AUTH_TRUSTED_ORIGINS: ${AUTH_TRUSTED_ORIGINS:-}
+      # The one header your reverse proxy sets to the client's IP, such as x-real-ip.
+      TRUSTED_CLIENT_IP_HEADER: ${TRUSTED_CLIENT_IP_HEADER:-}
+      REQUIRE_EMAIL_VERIFICATION: "true"
+      INTERNAL_SERVICE_SECRET: ${INTERNAL_SERVICE_SECRET:?missing from .env}
+      WIDGET_SESSION_SECRET: ${WIDGET_SESSION_SECRET:?missing from .env}
+      NUMBER_CLAIM_TOKEN_SECRET: ${NUMBER_CLAIM_TOKEN_SECRET:?missing from .env}
+      NUMBER_TRIAL_MARK_SECRET: ${NUMBER_TRIAL_MARK_SECRET:-}
+      WORKER_INTERNAL_URL: http://worker:3002
+      # Phone calls only: the signing secret of the OpenAI webhook that points at
+      # APP_BASE_URL/api/webhooks/openai/live.
+      OPENAI_WEBHOOK_SECRET: ${OPENAI_WEBHOOK_SECRET:-}
+      TWILIO_SMS_WEBHOOK_URL: ${TWILIO_SMS_WEBHOOK_URL:-${APP_BASE_URL:-http://localhost:${CALLCENTER_PORT:-3000}}/api/webhooks/twilio/sms}
+      OTEL_SERVICE_NAME: callcenter-admin
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    volumes:
+      - storage_data:/var/lib/callcenter/storage
+    ports:
+      - "127.0.0.1:${CALLCENTER_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+
+  worker:
+    mem_limit: 512m
+    image: *worker-image
+    restart: unless-stopped
+    environment:
+      <<: *runtime-env
+      PORT: 3002
+      DATABASE_URL: postgres://callcenter_worker:${CALLCENTER_WORKER_PASSWORD}@postgres:5432/callcenter
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      EMAIL_FROM: ${EMAIL_FROM:-Digital Construct Call Center <no-reply@localhost>}
+      EMAIL_REPLY_TO: ${EMAIL_REPLY_TO:-}
+      AI_DELEGATION_MODEL: ${AI_DELEGATION_MODEL:-}
+      AI_DELEGATION_REASONING_EFFORT: ${AI_DELEGATION_REASONING_EFFORT:-}
+      OTEL_SERVICE_NAME: callcenter-worker
+    depends_on:
+      migrator:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    volumes:
+      - storage_data:/var/lib/callcenter/storage
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 12
+
+volumes:
+  postgres_data:
+  redis_data:
+  storage_data:

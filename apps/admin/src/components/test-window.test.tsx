@@ -104,7 +104,7 @@ describe("TestWindow", () => {
     act(() => { openTestWindow(); });
     await screen.findByRole("heading", { name: "Front desk" });
     expect(voice.props!.getStartPayload).toBeUndefined();
-    expect(voice.props).toMatchObject({ businessSlug: "acme-dental", endpoint: "/api/voice/live/session?businessId=business-1", widgetId: "lobbystack-dashboard-test-call" });
+    expect(voice.props).toMatchObject({ businessSlug: "acme-dental", endpoint: "/api/voice/live/session?businessId=business-1", widgetId: "callcenter-dashboard-test-call" });
   });
 
   it("can't open once the window is gone", () => {
@@ -150,7 +150,7 @@ describe("TestWindow", () => {
     render(testWindow);
     act(() => { openTestWindow(); });
     await screen.findByRole("dialog");
-    act(() => voice.onEvent?.("web.voice.test_call_started", { widgetId: "lobbystack-dashboard-test-call" }));
+    act(() => voice.onEvent?.("web.voice.test_call_started", { widgetId: "callcenter-dashboard-test-call" }));
     telemetryRef.current!.expectEvent("web.voice.test_call_started", { businessId: "business-1" });
   });
 });

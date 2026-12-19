@@ -1,6 +1,6 @@
 # OpenSEO calls for the blog
 
-OpenSEO is an MCP server that wraps DataForSEO keyword and SERP data and adds the lobbystack.com Search Console property. Every tool takes `projectId`; the lobbystack.com project is `ec1da894-23b8-4d12-824a-a25a47ffeadc` (`list_projects` confirms it). Tools that take `locationCode` and `languageCode` default to the project's market, United States and English.
+OpenSEO is an MCP server that wraps DataForSEO keyword and SERP data and adds the callcenter.srv1912542.hstgr.cloud Search Console property. Every tool takes `projectId`; the callcenter.srv1912542.hstgr.cloud project is `ec1da894-23b8-4d12-824a-a25a47ffeadc` (`list_projects` confirms it). Tools that take `locationCode` and `languageCode` default to the project's market, United States and English.
 
 Paid tools charge credits. A post usually takes 10 to 15 paid calls. Keep a run under 2,000 credits, and ask the user before a planned batch above that.
 
@@ -30,19 +30,19 @@ Volumes seen in October 2026, as a sense of scale:
 
 - `whoami`: connection check.
 - `get_project_context`: the project's research log. Read it before buying research an earlier session already did. Add to it with `update_project_context` and `appendResearchLog`.
-- `get_search_console_performance`: clicks, impressions, CTR and average position from lobbystack.com's Search Console, over up to 16 months. `dimensions: ['query','page']` maps each query to the LobbyStack pages Google shows for it, which is the best cannibalization check. To see one page's queries, filter on `{dimension: 'page', operator: 'equals', expression: '<full URL>'}`.
+- `get_search_console_performance`: clicks, impressions, CTR and average position from callcenter.srv1912542.hstgr.cloud's Search Console, over up to 16 months. `dimensions: ['query','page']` maps each query to the Digital Construct Call Center pages Google shows for it, which is the best cannibalization check. To see one page's queries, filter on `{dimension: 'page', operator: 'equals', expression: '<full URL>'}`.
 - `get_search_opportunities`: pages ranking 4 to 20, scored by demand and how reachable they are.
 
 ## Paid tools
 
 | Job | Tool | Notes |
 |---|---|---|
-| What lobbystack.com ranks for | `get_ranked_keywords` | `target: "lobbystack.com"`. Rows carry keyword, URL, rank, volume, intent. |
+| What callcenter.srv1912542.hstgr.cloud ranks for | `get_ranked_keywords` | `target: "callcenter.srv1912542.hstgr.cloud"`. Rows carry keyword, URL, rank, volume, intent. |
 | Metrics for keywords you have | `get_keyword_metrics` | Up to 700 keywords. Returns `search_volume`, `keyword_difficulty`, `main_intent`, `cpc`, `competition`, and monthly trends unless `includeMonthlyTrends: false`. |
 | Expand seeds into more keywords | `research_keywords` | 1 to 5 `seeds`, each with its own market. Set `resultLimit` (default 150). |
 | Live Google results | `get_serp_results` | 1 to 10 `queries` per call. |
-| Who competes for a keyword set | `find_serp_competitors` | Pass `excludeDomains: ["lobbystack.com"]`. |
-| A competitor's keywords | `get_domain_keyword_suggestions` | Compare with `get_ranked_keywords` for lobbystack.com to find gaps. Keep to keywords on the receptionist and answering-service topic; competitors rank for plenty that has nothing to do with it. |
+| Who competes for a keyword set | `find_serp_competitors` | Pass `excludeDomains: ["callcenter.srv1912542.hstgr.cloud"]`. |
+| A competitor's keywords | `get_domain_keyword_suggestions` | Compare with `get_ranked_keywords` for callcenter.srv1912542.hstgr.cloud to find gaps. Keep to keywords on the receptionist and answering-service topic; competitors rank for plenty that has nothing to do with it. |
 
 ## Quirks
 

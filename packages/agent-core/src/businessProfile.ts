@@ -1,5 +1,5 @@
-import { countKnowledgeTokens } from "@lobbystack/domain";
-import { normalizeRuntimeLocale, runtimeLocaleName, type AiUsage } from "@lobbystack/shared";
+import { countKnowledgeTokens } from "@callcenter/domain";
+import { normalizeRuntimeLocale, runtimeLocaleName, type AiUsage } from "@callcenter/shared";
 import type { LanguageModel } from "ai";
 import { z } from "zod";
 

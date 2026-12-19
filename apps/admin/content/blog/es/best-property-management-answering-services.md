@@ -4,7 +4,7 @@ seoTitle: "Mejor call center inmobiliario 2026: precios comparados"
 description: "Compare el mejor call center inmobiliario para administrar propiedades: opciones con personas y con IA, precios de octubre de 2026, fugas, AppFolio y Buildium."
 pubDate: 2026-10-10T09:00:00-04:00
 updatedDate: 2026-10-10T09:00:00-04:00
-author: "Equipo de LobbyStack"
+author: "Equipo de Digital Construct"
 category: "Comparativas"
 featured: false
 coverImage: "/illustrations/best-property-management-answering-services-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "best-property-management-answering-services"
 
 En octubre de 2026, el mejor **call center inmobiliario** para un administrador de propiedades depende del sistema donde viven sus órdenes de trabajo. PATLive y Continental Message Solution ponen agentes en vivo y nombran AppFolio, Yardi, Buildium o Rent Manager. Buildium, AppFolio y Rent Manager ofrecen su propia línea de mantenimiento. Specialty Answering Service, MAP y Ambs cobran el minuto más barato entre los servicios con personas.
 
-LobbyStack publica esta lista y vende una recepcionista con IA. Por eso la encontrará en la sección de IA, con sus límites a la vista. No se conecta con AppFolio, Buildium, Yardi ni Rent Manager.
+Digital Construct publica esta lista y vende una recepcionista con IA. Por eso la encontrará en la sección de IA, con sus límites a la vista. No se conecta con AppFolio, Buildium, Yardi ni Rent Manager.
 
 **Precios revisados el 9 y el 10 de octubre de 2026.** Leímos cada precio en el sitio del propio proveedor, en dólares estadounidenses y sin impuestos. Para otros sectores, vea [cuánto cuesta un servicio de atención telefónica](/es/blog/how-much-does-an-answering-service-cost/).
 
@@ -30,7 +30,7 @@ Elija según tres cosas: quién debe contestar una fuga a las 2 a. m., en qué s
 - **Continental Message Solution, el mejor para usuarios de Rent Manager que quieren personas:** Rent Manager lo lista como socio de integración. Los planes se cobran cada 28 días, desde $50.
 - **Buildium Maintenance Contact Center, el mejor para usuarios de Buildium:** $0.70 o $1.10 por unidad al mes, con un mínimo de $140 al mes y $300 de configuración.
 - **Smith.ai, la mejor IA con recepcionistas en vivo detrás:** 25 llamadas de IA gratis al mes, y su página para administración de propiedades nombra AppFolio, Buildium y Yardi.
-- **LobbyStack (nuestro), la mejor IA de bajo costo para visitas en Google Calendar, Cal.com o Calendly e inquilinos que hablan muchos idiomas:** $30 al mes por 150 minutos, sin tarifa de configuración y sin sincronización con software de administración de propiedades.
+- **Digital Construct (nuestro), la mejor IA de bajo costo para visitas en Google Calendar, Cal.com o Calendly e inquilinos que hablan muchos idiomas:** $30 al mes por 150 minutos, sin tarifa de configuración y sin sincronización con software de administración de propiedades.
 
 ## ¿Cómo se comparan estos servicios para administradores de propiedades?
 
@@ -52,7 +52,7 @@ La tabla cubre seis servicios con personas, las líneas de mantenimiento que ofr
 | [Smith.ai AI Receptionist](https://smith.ai/pricing/ai-receptionist) | IA, con paso a una persona | $0 por 25 llamadas | Por llamada | Ninguna | $105 | $270 |
 | [Goodcall](https://www.goodcall.com/pricing) | IA | $79/mes por 100 personas distintas | Por persona distinta que llama | No indicada | $79 | $118.50 |
 | [Rosie](https://heyrosie.com/pricing) | IA | $49/mes por 250 min | No indicada | No publicada | $49, o $149 con transferencias | $149 |
-| [LobbyStack](/es/pricing/) (nuestro) | IA | $30/mes por 150 min | Por segundo | Ninguna en ningún plan | $36 | $90 |
+| [Digital Construct](/es/pricing/) (nuestro) | IA | $30/mes por 150 min | Por segundo | Ninguna en ningún plan | $36 | $90 |
 
 La sección de costos, más abajo, muestra el plan y el cálculo detrás de cada celda.
 
@@ -116,7 +116,7 @@ El [Call Center](https://www.rentmanager.com/247-call-support-made-easy-with-ren
 
 ## ¿Existe un servicio de atención telefónica con IA para administración de propiedades?
 
-Sí. La línea de AppFolio descrita arriba funciona con IA. Smith.ai, Goodcall, Rosie y LobbyStack contestan a los inquilinos, agendan visitas o envían enlaces para agendar, y pasan las llamadas urgentes o alertas a su equipo. Con los volúmenes de arriba, cuestan menos que los servicios con personas. Antes de firmar, compruebe quién recibe la llamada por una fuga a las 2 a. m. y qué pasa si esa persona no contesta.
+Sí. La línea de AppFolio descrita arriba funciona con IA. Smith.ai, Goodcall, Rosie y Digital Construct contestan a los inquilinos, agendan visitas o envían enlaces para agendar, y pasan las llamadas urgentes o alertas a su equipo. Con los volúmenes de arriba, cuestan menos que los servicios con personas. Antes de firmar, compruebe quién recibe la llamada por una fuga a las 2 a. m. y qué pasa si esa persona no contesta.
 
 ### Smith.ai AI Receptionist: la mejor IA con recepcionistas en vivo detrás
 
@@ -130,13 +130,13 @@ Goodcall cobra por persona distinta que llama y no mide minutos: $79 al mes cubr
 
 El plan de $49 de Rosie cubre 250 minutos, sin transferencias, y solo agenda con un enlace enviado por SMS. El plan de $149 agrega reservas en el calendario y transferencias en vivo, y el de $299 agrega transferencias en cascada que prueban varios números ([página de precios](https://heyrosie.com/pricing)). Si se pasa de minutos, Rosie lo sube de plan. Su [página para administración de propiedades](https://heyrosie.com/industries/property-management) dice que Rosie le avisa de inmediato sobre emergencias fuera de horario y ofrece horarios para visitas. Habla inglés y español y no nombra ningún software de administración de propiedades.
 
-### LobbyStack (nuestro): la mejor IA de bajo costo para visitas en Google Calendar, Cal.com o Calendly e inquilinos que hablan muchos idiomas
+### Digital Construct (nuestro): la mejor IA de bajo costo para visitas en Google Calendar, Cal.com o Calendly e inquilinos que hablan muchos idiomas
 
-El plan Starter de LobbyStack cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, luego $0.18. Con facturación anual cuestan $24 y $80 al mes, y ningún plan tiene tarifa de configuración. LobbyStack mide el uso en segundos, y no cobra el spam ni las llamadas de menos de 10 segundos. Starter contesta 10 llamadas a la vez y Pro no tiene límite, algo útil cuando una falla en todo un edificio hace que muchos inquilinos llamen al mismo tiempo.
+El plan Starter de Digital Construct cuesta $30 al mes por 150 minutos, luego $0.20 por minuto. Pro cuesta $100 por 500 minutos, luego $0.18. Con facturación anual cuestan $24 y $80 al mes, y ningún plan tiene tarifa de configuración. Digital Construct mide el uso en segundos, y no cobra el spam ni las llamadas de menos de 10 segundos. Starter contesta 10 llamadas a la vez y Pro no tiene límite, algo útil cuando una falla en todo un edificio hace que muchos inquilinos llamen al mismo tiempo.
 
 La recepcionista habla más de 70 idiomas con OpenAI GPT-Live, entre ellos español y serbio. Usted escribe su lista de emergencias en lenguaje sencillo, y ella transfiere las llamadas que coinciden a su número de transferencia. Si la transferencia no se completa, se lo dice a quien llama, ofrece tomar un mensaje, y su equipo puede recibir una alerta "Live call transfer failed". Agenda visitas en Google Calendar, Cal.com o Calendly y, si la persona acepta, envía por SMS una confirmación y un recordatorio 24 horas antes a números de Estados Unidos, Canadá y Puerto Rico. Cada llamada deja un resumen, una transcripción y una grabación en el panel, y cada mensaje genera una alerta por correo electrónico.
 
-LobbyStack no se sincroniza con AppFolio, Buildium, Yardi ni Rent Manager, así que no crea órdenes de trabajo ahí. Los webhooks firmados para 6 eventos y una API REST pueden enviar los datos de la llamada a otras herramientas si alguien de su equipo lo configura. Las llamadas urgentes van a su número de transferencia sin aviso previo a quien recibe, así que no hay rotación de guardias. Un propietario llega en vivo a otra persona solo si pide a ese empleado por su nombre. No hay agentes humanos detrás, y la IA no responde mensajes de texto. El plan gratuito incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Vea cómo clasifica las llamadas de inquilinos en la [página para administración de propiedades](/es/solutions/property-management-answering-service/).
+Digital Construct no se sincroniza con AppFolio, Buildium, Yardi ni Rent Manager, así que no crea órdenes de trabajo ahí. Los webhooks firmados para 6 eventos y una API REST pueden enviar los datos de la llamada a otras herramientas si alguien de su equipo lo configura. Las llamadas urgentes van a su número de transferencia sin aviso previo a quien recibe, así que no hay rotación de guardias. Un propietario llega en vivo a otra persona solo si pide a ese empleado por su nombre. No hay agentes humanos detrás, y la IA no responde mensajes de texto. El plan gratuito incluye 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, sin tarjeta. Vea cómo clasifica las llamadas de inquilinos en la [página para administración de propiedades](/es/solutions/property-management-answering-service/).
 
 ## ¿Cuánto cuesta un call center para administración de propiedades?
 
@@ -158,13 +158,13 @@ Cada línea muestra la opción más barata para 60 llamadas y luego para 150:
 - **Smith.ai AI Receptionist:** plan Free, 35 llamadas extra x $3.00 = $105; 150 llamadas x $1.80 = $270 en el nivel Pro de 150 llamadas
 - **Goodcall:** $79; $79 + 50 x $0.79 = $118.50
 - **Rosie:** $49, o $149 con transferencias; $149, porque 450 minutos superan los 250 del plan de $49
-- **LobbyStack (nuestro):** $30 + 30 x $0.20 = $36; $30 + 300 x $0.20 = $90
+- **Digital Construct (nuestro):** $30 + 30 x $0.20 = $36; $30 + 300 x $0.20 = $90
 
 ### Cargos que cambian la factura
 
 Ambs cobra $85 de configuración y Buildium $300. CMS fija la configuración según la cuenta, y AppFolio, Rent Manager y Yardi cotizan bajo pedido. MAP suma un cargo de telecomunicaciones por llamada y un recargo por días festivos, y SAS cobra $0.10 por minuto por conectarle una llamada. La conexión en Ambs cuesta 6 centavos por minuto. Agendar con una persona en Smith.ai cuesta $1.50 por llamada, y Rosie lo sube de plan cuando se pasa de minutos.
 
-LobbyStack no cobra configuración en ningún plan. Los dueños y administradores de la cuenta pueden fijar un tope mensual de gasto por excedente, y al alcanzarlo, las llamadas nuevas reciben tono de ocupado.
+Digital Construct no cobra configuración en ningún plan. Los dueños y administradores de la cuenta pueden fijar un tope mensual de gasto por excedente, y al alcanzarlo, las llamadas nuevas reciben tono de ocupado.
 
 ## ¿Cómo debe atender un call center las fugas, la falta de calefacción y los inquilinos que se quedan afuera?
 
@@ -194,13 +194,13 @@ Los olores a gas, los incendios y las alarmas de monóxido de carbono van primer
 | Rent Manager Call Center | Los agentes atienden emergencias y despacho | No descrito | No indicados |
 | Goodcall | Transfiere a un contacto de escalamiento, con uno de respaldo | No descrito | No publicados |
 | Rosie | Avisos; transferencias desde $149, en cascada con $299 | La cascada prueba varios números | Inglés, español |
-| LobbyStack (nuestro) | Su lista en lenguaje sencillo; transferencia a su número de transferencia; mensaje y alerta si falla | Sin calendario; usted cambia el número de transferencia en la configuración | Habla más de 70 idiomas |
+| Digital Construct (nuestro) | Su lista en lenguaje sencillo; transferencia a su número de transferencia; mensaje y alerta si falla | Sin calendario; usted cambia el número de transferencia en la configuración | Habla más de 70 idiomas |
 
 ## ¿Deben ir a lugares distintos las llamadas de inquilinos, propietarios y prospectos?
 
 Sí, porque necesitan personas distintas y tiempos distintos. Un inquilino con agua cayendo del techo necesita al técnico de guardia ya. Un propietario que pregunta por su estado de cuenta puede esperar al administrador hasta la mañana. Un prospecto que pregunta si aceptan mascotas quiere una cita de visita antes de llamar al siguiente anuncio.
 
-PATLive dice que dirige las llamadas por tipo de persona, así que los propietarios le llegan a usted y los inquilinos a la línea de mantenimiento. Smith.ai registra a los inquilinos actuales en su ficha y crea un registro para los prospectos nuevos. MAP, Ambs y SAS describen llamadas de inquilinos y prospectos, pero no explican cómo atienden a los propietarios, así que pregunte. Con LobbyStack, usted escribe una regla para cada tipo de persona, como tomar un mensaje de los propietarios y agendar visitas para los prospectos. Las transferencias en vivo van a su número de transferencia, salvo que quien llama pida a un empleado por su nombre.
+PATLive dice que dirige las llamadas por tipo de persona, así que los propietarios le llegan a usted y los inquilinos a la línea de mantenimiento. Smith.ai registra a los inquilinos actuales en su ficha y crea un registro para los prospectos nuevos. MAP, Ambs y SAS describen llamadas de inquilinos y prospectos, pero no explican cómo atienden a los propietarios, así que pregunte. Con Digital Construct, usted escribe una regla para cada tipo de persona, como tomar un mensaje de los propietarios y agendar visitas para los prospectos. Las transferencias en vivo van a su número de transferencia, salvo que quien llama pida a un empleado por su nombre.
 
 ## ¿Qué servicios se sincronizan con AppFolio, Buildium, Yardi y Rent Manager?
 
@@ -218,7 +218,7 @@ Las líneas de los propios proveedores de software sí: la de Buildium se conect
 | Goodcall | No nombrado | No nombrado | No nombrado | Página sobre API | Preguntas frecuentes: conexiones nativas con Google Calendar, Google Sheets y HighLevel |
 | Ambs Call Center | No nombrado | No nombrado | No nombrado | No nombrado | LeadSimple, PropertyBase, Salesforce, Zapier |
 | MAP, SAS, Rosie | No nombrado | No nombrado | No nombrado | No nombrado | Calendarios; Rosie usa Zapier |
-| LobbyStack (nuestro) | No | No | No | No | Google Calendar, Cal.com, Calendly; webhooks firmados; API REST |
+| Digital Construct (nuestro) | No | No | No | No | Google Calendar, Cal.com, Calendly; webhooks firmados; API REST |
 
 Antes de firmar, pida al proveedor que atienda una llamada de prueba y le muestre el resultado en su software: una orden de trabajo o solicitud de servicio, la unidad correcta y las notas de la llamada. Un logotipo en una página no le dice si el agente puede leer su lista de inquilinos o solo le manda un correo.
 
@@ -234,41 +234,41 @@ Use la tabla de arriba como punto de partida. Agregue su política para inquilin
 
 ### 3. Haga tres llamadas de prueba antes de firmar
 
-Llame tres veces a cada finalista: una fuga a las 2 a. m. que pasa a la unidad de abajo, un propietario que pregunta por el estado de cuenta del mes pasado y un prospecto que pregunta en español si aceptan mascotas. Revise quién contestó, qué dice el resumen y si el técnico de guardia recibió la fuga. Pruebas: PATLive 14 días, SAS 14 días o 200 minutos, prueba gratis en MAP, Rosie 7 días, el plan Free de la IA de Smith.ai y LobbyStack Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
+Llame tres veces a cada finalista: una fuga a las 2 a. m. que pasa a la unidad de abajo, un propietario que pregunta por el estado de cuenta del mes pasado y un prospecto que pregunta en español si aceptan mascotas. Revise quién contestó, qué dice el resumen y si el técnico de guardia recibió la fuga. Pruebas: PATLive 14 días, SAS 14 días o 200 minutos, prueba gratis en MAP, Rosie 7 días, el plan Free de la IA de Smith.ai y Digital Construct Free, con 30 minutos al mes y un número de teléfono gratis durante 14 días.
 
 ### 4. Lea los términos de facturación
 
-Un número equivocado de 20 segundos se cobra como un minuto completo en MAP y PATLive, y como 30 segundos en Ambs. SAS lo cobra por segundo y LobbyStack cuenta 20 segundos. Smith.ai cobra por llamada y excluye el spam, y Goodcall no cuenta los números equivocados. Después revise las tarifas de configuración, días festivos y telecomunicaciones, y los avisos de cancelación. CMS cobra cada 28 días, así que recibe 13 facturas al año.
+Un número equivocado de 20 segundos se cobra como un minuto completo en MAP y PATLive, y como 30 segundos en Ambs. SAS lo cobra por segundo y Digital Construct cuenta 20 segundos. Smith.ai cobra por llamada y excluye el spam, y Goodcall no cuenta los números equivocados. Después revise las tarifas de configuración, días festivos y telecomunicaciones, y los avisos de cancelación. CMS cobra cada 28 días, así que recibe 13 facturas al año.
 
 ### 5. Conserve su número con el desvío de llamadas
 
-Desvíe el número de su oficina desde su operador fuera de horario, cuando no contesta o para todas las llamadas, y sus inquilinos seguirán marcando el número que ya conocen. Nuestra guía para [desviar llamadas de negocio](/es/blog/how-to-forward-business-calls/) explica la configuración del operador. Con LobbyStack, su regla de desvío decide qué llamadas contesta.
+Desvíe el número de su oficina desde su operador fuera de horario, cuando no contesta o para todas las llamadas, y sus inquilinos seguirán marcando el número que ya conocen. Nuestra guía para [desviar llamadas de negocio](/es/blog/how-to-forward-business-calls/) explica la configuración del operador. Con Digital Construct, su regla de desvío decide qué llamadas contesta.
 
 ## Preguntas sobre call centers para administración de propiedades
 
 ### ¿Existe un call center inmobiliario gratis?
 
-Ningún servicio con personas de esta lista es gratis, aunque PATLive, SAS y MAP ofrecen pruebas. El plan Free de la IA de Smith.ai cubre 25 llamadas reales al mes. LobbyStack Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, así que puede contestar a sus inquilinos durante dos semanas si desvía su línea.
+Ningún servicio con personas de esta lista es gratis, aunque PATLive, SAS y MAP ofrecen pruebas. El plan Free de la IA de Smith.ai cubre 25 llamadas reales al mes. Digital Construct Free le da 30 minutos de voz al mes y un número de teléfono gratis durante 14 días, así que puede contestar a sus inquilinos durante dos semanas si desvía su línea.
 
 ### ¿Puedo usar el servicio solo fuera de horario?
 
-Sí. Configure su operador para desviar las llamadas cuando cierra la oficina. El plan de $0.70 de Buildium funciona así: contesta las llamadas perdidas en horario de oficina y todas las llamadas fuera de horario. PATLive y Smith.ai cobran la misma tarifa de noche. LobbyStack puede contestar todas las llamadas, solo el excedente o solo las llamadas fuera de horario.
+Sí. Configure su operador para desviar las llamadas cuando cierra la oficina. El plan de $0.70 de Buildium funciona así: contesta las llamadas perdidas en horario de oficina y todas las llamadas fuera de horario. PATLive y Smith.ai cobran la misma tarifa de noche. Digital Construct puede contestar todas las llamadas, solo el excedente o solo las llamadas fuera de horario.
 
 ### ¿Puede el servicio crear órdenes de trabajo en mi software?
 
-Algunos sí. La línea de Buildium se conecta con su cuenta, y el Call Center de Rent Manager crea ahí solicitudes de servicio. PATLive dice que despacha desde su software, y Rent Manager indica que CMS crea tickets en tiempo real. LobbyStack no crea órdenes de trabajo; sus webhooks y su API REST pueden enviar los datos de la llamada a otro lugar.
+Algunos sí. La línea de Buildium se conecta con su cuenta, y el Call Center de Rent Manager crea ahí solicitudes de servicio. PATLive dice que despacha desde su software, y Rent Manager indica que CMS crea tickets en tiempo real. Digital Construct no crea órdenes de trabajo; sus webhooks y su API REST pueden enviar los datos de la llamada a otro lugar.
 
 ### ¿Puede el servicio contestar a los inquilinos en español?
 
-Sí. MAP, Ambs, Smith.ai y Rosie ofrecen inglés y español, y PATLive ofrece español de 8 a. m. a 10 p. m., hora del Este, sin costo extra. La línea dedicada en español de Smith.ai cuesta $1.00 por llamada. LobbyStack habla más de 70 idiomas, español incluido.
+Sí. MAP, Ambs, Smith.ai y Rosie ofrecen inglés y español, y PATLive ofrece español de 8 a. m. a 10 p. m., hora del Este, sin costo extra. La línea dedicada en español de Smith.ai cuesta $1.00 por llamada. Digital Construct habla más de 70 idiomas, español incluido.
 
 ### ¿Qué pasa si el técnico de guardia no contesta?
 
-MAP sigue escalando hasta recibir confirmación. Goodcall puede probar un contacto de respaldo, y el plan de $299 de Rosie prueba varios números. LobbyStack transfiere las urgencias a su número de transferencia; si la transferencia falla, se lo dice a quien llama, ofrece tomar un mensaje y puede enviar una alerta "Live call transfer failed". Pregunte a los demás durante la prueba.
+MAP sigue escalando hasta recibir confirmación. Goodcall puede probar un contacto de respaldo, y el plan de $299 de Rosie prueba varios números. Digital Construct transfiere las urgencias a su número de transferencia; si la transferencia falla, se lo dice a quien llama, ofrece tomar un mensaje y puede enviar una alerta "Live call transfer failed". Pregunte a los demás durante la prueba.
 
 ## Cómo revisamos estos servicios
 
-Actualizado el 10 de octubre de 2026. Leímos cada precio, unidad de facturación y tarifa de configuración en la página de precios, el centro de ayuda, los términos o la página para administración de propiedades de cada proveedor, el 9 o el 10 de octubre de 2026. Marcamos los servicios que solo cotizan, comparamos unidades de facturación distintas solo con las carteras de arriba y describimos las integraciones con las palabras del propio proveedor. Las cifras de LobbyStack vienen de su [página de precios](/es/pricing/). La próxima revisión de precios será en enero de 2027.
+Actualizado el 10 de octubre de 2026. Leímos cada precio, unidad de facturación y tarifa de configuración en la página de precios, el centro de ayuda, los términos o la página para administración de propiedades de cada proveedor, el 9 o el 10 de octubre de 2026. Marcamos los servicios que solo cotizan, comparamos unidades de facturación distintas solo con las carteras de arriba y describimos las integraciones con las palabras del propio proveedor. Las cifras de Digital Construct vienen de su [página de precios](/es/pricing/). La próxima revisión de precios será en enero de 2027.
 
 Fuentes:
 
@@ -290,8 +290,8 @@ Fuentes:
 - **Personas en cada emergencia y confirmación de entrega:** MAP Communications, Specialty Answering Service o Ambs Call Center.
 - **Órdenes de trabajo registradas en su software por agentes en vivo:** PATLive o Continental Message Solution, o la línea de su proveedor de software si usa Buildium, AppFolio o Rent Manager.
 - **IA con recepcionistas en vivo como respaldo:** Smith.ai.
-- **Visitas en Google Calendar, Cal.com o Calendly, clasificación de emergencias fuera de horario hacia un número de guardia por $30 a $100 al mes, e inquilinos que hablan muchos idiomas:** LobbyStack.
+- **Visitas en Google Calendar, Cal.com o Calendly, clasificación de emergencias fuera de horario hacia un número de guardia por $30 a $100 al mes, e inquilinos que hablan muchos idiomas:** Digital Construct.
 
-¿Quiere escuchar cómo LobbyStack distingue una fuga a las 2 a. m. de una llave que gotea antes de pagar? [Cree una cuenta gratis](https://app.lobbystack.com/es/signup), escriba su lista de emergencias y pruébelo con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Para conservar el número, los planes de pago empiezan en $30 al mes, sin tarifa de configuración. Vea cómo funcionan la clasificación y las visitas en la [página para administración de propiedades](/es/solutions/property-management-answering-service/).
+¿Quiere escuchar cómo Digital Construct distingue una fuga a las 2 a. m. de una llave que gotea antes de pagar? [Cree una cuenta gratis](https://app.callcenter.srv1912542.hstgr.cloud/es/signup), escriba su lista de emergencias y pruébelo con 30 minutos de voz al mes y un número gratis durante 14 días, sin tarjeta. Para conservar el número, los planes de pago empiezan en $30 al mes, sin tarifa de configuración. Vea cómo funcionan la clasificación y las visitas en la [página para administración de propiedades](/es/solutions/property-management-answering-service/).
 
 Si su equipo también vende propiedades, nuestra guía de [atención telefónica para inmobiliarias](/es/blog/real-estate-answering-service/) compara las opciones para llamadas de compradores y vendedores.

@@ -1,4 +1,4 @@
-import { apiKeyScopes, type ApiKeyScope } from "@lobbystack/shared";
+import { apiKeyScopes, type ApiKeyScope } from "@callcenter/shared";
 
 /** How much of a resource a key may use. Write includes read. */
 export type PermissionLevel = "none" | "read" | "write" | "manage";

@@ -20,7 +20,7 @@ afterAll(() => {
 
 // A made-up key in the lsk_ format. It is never valid against a real server.
 const TEST_API_KEY = 'lsk_0000test_zapierunittestkeyzapierunittest00';
-const BASE = 'https://app.lobbystack.com';
+const BASE = 'https://app.callcenter.srv1912542.hstgr.cloud';
 
 const appTester = zapier.createAppTester(App);
 

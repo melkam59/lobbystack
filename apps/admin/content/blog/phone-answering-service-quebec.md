@@ -4,7 +4,7 @@ seoTitle: "Phone answering service in Quebec: prices and options"
 description: "Phone answering services in Quebec: 7 call centres and AI receptionists compared in November 2026, with their published prices and what Bill 96 means for your line."
 pubDate: 2026-11-03T09:00:00-05:00
 updatedDate: 2026-11-03T09:00:00-05:00
-author: "LobbyStack Team"
+author: "Digital Construct Team"
 category: "Comparisons"
 featured: false
 coverImage: "/illustrations/phone-answering-service-quebec-hero.webp"
@@ -15,7 +15,7 @@ canonicalSlug: "phone-answering-service-quebec"
 
 A **phone answering service** picks up your business calls when you can't: a team of agents in a call centre, or an AI receptionist. In Quebec, few call centres publish their prices. RTL advertises plans from $85 a month for business-hours coverage, and the others work by quote. AI receptionists post their rates, starting at US$30 a month.
 
-*Prices checked on November 3, 2026 on each provider's own website, in Canadian dollars unless noted. LobbyStack wrote this guide and sells an AI receptionist, so it appears in the table, listed last, with its limits.*
+*Prices checked on November 3, 2026 on each provider's own website, in Canadian dollars unless noted. Digital Construct wrote this guide and sells an AI receptionist, so it appears in the table, listed last, with its limits.*
 
 ## What is a phone answering service?
 
@@ -39,7 +39,7 @@ We looked for services that answer in French for Quebec businesses and read thei
 | [Centre d'appel STP](https://www.centredappelstp.com/) | Bilingual agents | Quebec City | By quote, with no contract or setup fee | 24/7 emergency line |
 | [Callora](https://callora.ca/tarifs) | AI receptionist | Sept-Îles | $0.49 a minute, plus $5 a month for the number, taxes extra | 24/7 |
 | [Dialbox](https://dialbox.ca/pricing) | AI receptionist | Canada | $129 a month for 100 calls, $299 for 300 | 24/7 |
-| [LobbyStack](/pricing/) | AI receptionist | Canada | US$30 a month for 150 minutes, then US$0.20 a minute | 24/7 |
+| [Digital Construct](/pricing/) | AI receptionist | Canada | US$30 a month for 150 minutes, then US$0.20 a minute | 24/7 |
 
 Communication LGP and [Telmatik](https://telmatik.com/LandingPage/), on Montreal's South Shore, belong to the same company, Tootelo Innovation. If you ask both for a quote, you're talking to one provider.
 
@@ -53,7 +53,7 @@ Take a plumber or a clinic that misses 40 calls a month, three minutes each, for
 |---|---|---|
 | Callora | 120 minutes at $0.49, plus $5 for the number | $63.80, taxes extra |
 | Dialbox | Core plan, 100 calls included | $129 |
-| LobbyStack | Starter, 150 minutes included | US$30 |
+| Digital Construct | Starter, 150 minutes included | US$30 |
 | RTL | Starting plan, business hours | From $85, depending on volume |
 
 For Kewix, LGP and STP, ask for a quote at the same volume. Get the price per minute or per call, the minimum billed length, the hours covered and the cancellation notice in writing.
@@ -78,7 +78,7 @@ Choose live agents when your calls need judgment: an angry customer, an on-call 
 
 Choose an AI receptionist when most of your calls look alike: questions about hours and prices, appointments to book, emergencies to pass on. It answers nights and weekends at the same price, takes several calls at once and books during the call.
 
-LobbyStack, for example, speaks 70+ languages, French and English included. It books into Google Calendar, Cal.com or Calendly, texts a confirmation to customers who agree, and transfers the calls your rules mark as urgent to your cell. Its limits: it bills in US dollars, it connects only to Google Calendar, Cal.com and Calendly, and it doesn't replace a person on a sensitive call. Our page on the [AI receptionist for Quebec businesses](/solutions/ai-receptionist-quebec/) covers these settings.
+Digital Construct, for example, speaks 70+ languages, French and English included. It books into Google Calendar, Cal.com or Calendly, texts a confirmation to customers who agree, and transfers the calls your rules mark as urgent to your cell. Its limits: it bills in US dollars, it connects only to Google Calendar, Cal.com and Calendly, and it doesn't replace a person on a sensitive call. Our page on the [AI receptionist for Quebec businesses](/solutions/ai-receptionist-quebec/) covers these settings.
 
 ## How do you choose a phone answering service in Quebec?
 
@@ -92,7 +92,7 @@ LobbyStack, for example, speaks 70+ languages, French and English included. It b
 
 ### How much does a phone answering service cost in Quebec?
 
-On November 3, 2026, RTL advertised plans from $85 a month for business hours, and the other Quebec call centres we checked worked by quote. AI receptionists publish their prices: $0.49 a minute at Callora, $129 a month for 100 calls at Dialbox, and US$30 a month for 150 minutes at LobbyStack.
+On November 3, 2026, RTL advertised plans from $85 a month for business hours, and the other Quebec call centres we checked worked by quote. AI receptionists publish their prices: $0.49 a minute at Callora, $129 a month for 100 calls at Dialbox, and US$30 a month for 150 minutes at Digital Construct.
 
 ### Does a phone answering service have to answer in French?
 
@@ -104,7 +104,7 @@ Yes. You turn on call forwarding with your phone provider to the number the serv
 
 ### Can an AI receptionist book appointments?
 
-Yes, if it connects to your calendar. LobbyStack offers the open times in your Google Calendar, Cal.com or Calendly and books during the call. A call centre can book too, but ask whether that costs extra.
+Yes, if it connects to your calendar. Digital Construct offers the open times in your Google Calendar, Cal.com or Calendly and books during the call. A call centre can book too, but ask whether that costs extra.
 
 ### Does an answering service pick up at night and on weekends?
 
@@ -112,4 +112,4 @@ The call centres in the table offer 24/7 service, often on a pricier plan than b
 
 ## Test before you choose
 
-Take your call count from last month and find your line in the 40-call table. If an AI receptionist appeals to you, LobbyStack's free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Call it in French with your real questions. [Create a free account](https://app.lobbystack.com/en/signup) or [see pricing](/pricing/).
+Take your call count from last month and find your line in the 40-call table. If an AI receptionist appeals to you, Digital Construct's free plan gives you 30 voice minutes a month and a phone number free for 14 days, with no card. Call it in French with your real questions. [Create a free account](https://app.callcenter.srv1912542.hstgr.cloud/en/signup) or [see pricing](/pricing/).

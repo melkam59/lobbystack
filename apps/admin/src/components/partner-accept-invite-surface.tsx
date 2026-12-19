@@ -6,7 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-import type { PartnerRole } from "@lobbystack/shared";
+import type { PartnerRole } from "@callcenter/shared";
 import { SwitchAccountButton } from "@/components/partner-signup-surface";
 import { ReplacementOnboardingShell } from "@/components/replacement-onboarding-shell";
 import { Button } from "@/components/ui/button";

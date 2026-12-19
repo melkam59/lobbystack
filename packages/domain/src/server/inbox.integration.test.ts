@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { and, eq, sql } from "drizzle-orm";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { agents, calls, contacts, conversations, createDatabaseClient, messages, outboxMessages, users, widgetVisitors, withBusinessTransaction, type Database, type DatabaseTransaction } from "@lobbystack/db";
+import { agents, calls, contacts, conversations, createDatabaseClient, messages, outboxMessages, users, widgetVisitors, withBusinessTransaction, type Database, type DatabaseTransaction } from "@callcenter/db";
 
 import { forgetCachedBrands } from "./brands";
 import { requireBusinessAccess } from "./businessAccess";
@@ -13,14 +13,14 @@ import { acceptInvitation, createBusiness } from "./tenancy";
 // that always rolls back.
 
 // Explicit opt-in only; never fall back to DATABASE_URL or load an env file.
-const testUrl = process.env.LOBBYSTACK_RELIABILITY_TEST_DATABASE_URL;
+const testUrl = process.env.CALLCENTER_RELIABILITY_TEST_DATABASE_URL;
 if (testUrl) {
   const url = new URL(testUrl);
   if (process.env.NODE_ENV === "production" || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname) || !/test/i.test(url.pathname)) {
     throw new Error("Inbox integration tests require a dedicated local test database.");
   }
 }
-const client = testUrl ? createDatabaseClient("lobbystack_migrator", { DATABASE_URL: testUrl }) : undefined;
+const client = testUrl ? createDatabaseClient("callcenter_migrator", { DATABASE_URL: testUrl }) : undefined;
 afterAll(async () => { await client?.pool.end(); });
 
 beforeEach(() => {
@@ -49,7 +49,7 @@ async function asMigrator<T>(tx: DatabaseTransaction, run: () => Promise<T>): Pr
   try {
     return await run();
   } finally {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
   }
 }
 
@@ -65,7 +65,7 @@ type World = { tx: DatabaseTransaction; context: { db: Database }; userId: strin
 /** A direct business with its default agent and a second one, "Evening". */
 async function withBusiness(run: (world: World) => Promise<void>) {
   await rollbackTest(async (tx) => {
-    await tx.execute(sql`set local role lobbystack_app`);
+    await tx.execute(sql`set local role callcenter_app`);
     const { userId } = await person(tx);
     const context = { db: tx as unknown as Database };
     const { businessId } = await createBusiness(context, { userId, name: "Inbox Clinic", timezone: "America/Toronto", businessType: "clinic" });
@@ -172,7 +172,7 @@ describe.skipIf(!client)("the Inbox against PostgreSQL", () => {
 
   it("lets the owner of an activity-only partner business read it", async () => {
     await rollbackTest(async (tx) => {
-      await tx.execute(sql`set local role lobbystack_app`);
+      await tx.execute(sql`set local role callcenter_app`);
       const context = { db: tx as unknown as Database };
       const partnerOwner = await person(tx);
       const businessOwner = await person(tx);

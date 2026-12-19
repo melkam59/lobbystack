@@ -1,12 +1,12 @@
 import { createHash, randomUUID } from "node:crypto";
 
-import { MAX_PHONE_CALL_MS, OPERATOR_SMS_ACCEPTED_DISCLOSURE_VERSIONS, OPERATOR_SMS_DISCLOSURE_VERSION, canTextNumber, intlLocale, normalizeInterfaceLocale, type InterfaceLocale } from "@lobbystack/shared";
+import { MAX_PHONE_CALL_MS, OPERATOR_SMS_ACCEPTED_DISCLOSURE_VERSIONS, OPERATOR_SMS_DISCLOSURE_VERSION, canTextNumber, intlLocale, normalizeInterfaceLocale, smsAppName, type InterfaceLocale } from "@callcenter/shared";
 import { and, eq, gte, inArray, isNull, like, lte, lt, ne, or, sql } from "drizzle-orm";
 import { DateTime } from "luxon";
-import { isTerminalTwilioMessageStatus, mapTwilioStatusToNotificationStatus, shouldApplyNotificationStatusTransition } from "@lobbystack/shared";
+import { isTerminalTwilioMessageStatus, mapTwilioStatusToNotificationStatus, shouldApplyNotificationStatusTransition } from "@callcenter/shared";
 
-import { appointments, businesses, businessMemberships, calendarConnections, contacts, enqueueOutbox, notifications, operatorNotificationDeliveries, outboxMessages, operatorNotificationPreferences, prospectDemos, services, smsConsentEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@lobbystack/db";
-import type { CarrierId } from "@lobbystack/providers/telephony/types";
+import { appointments, businesses, businessMemberships, calendarConnections, contacts, enqueueOutbox, notifications, operatorNotificationDeliveries, outboxMessages, operatorNotificationPreferences, prospectDemos, services, smsConsentEvents, users, withBusinessTransaction, type DatabaseTransaction } from "@callcenter/db";
+import type { CarrierId } from "@callcenter/providers/telephony/types";
 
 import { requireBusinessMembership } from "../authz";
 import { pickCalendarWriter } from "../calendarWriter";
@@ -199,7 +199,7 @@ const SMS_OPT_IN_INTRO: Record<InterfaceLocale, (hostName: string, businessName:
 
 /** The opt-in confirmation, in the customer's language. */
 export function smsOptInConfirmationBody(input: { locale: InterfaceLocale; hostName: string; businessName: string }): string {
-  return `${SMS_OPT_IN_INTRO[input.locale](input.hostName, input.businessName)} ${SMS_OPT_OUT_FOOTER[input.locale]}`;
+  return `${SMS_OPT_IN_INTRO[input.locale](smsAppName(input.hostName), input.businessName)} ${SMS_OPT_OUT_FOOTER[input.locale]}`;
 }
 
 /**
@@ -342,7 +342,7 @@ export function customerEmailAddress(email: string | null, env: Record<string, s
   return standInDomains.some((domain) => address.endsWith(`@${domain}`)) ? null : email!.trim();
 }
 
-/** Tells the team which link to pass on, once per appointment and link, when LobbyStack can't reach the customer. */
+/** Tells the team which link to pass on, once per appointment and link, when Digital Construct Call Center can't reach the customer. */
 async function queueVideoLinkAlertInTransaction(tx: DatabaseTransaction, input: { businessId: string; appointmentId: string; videoUrl: string; contactName: string | null; contactPhone: string | null; serviceName: string; startsAt: Date; timezone: string }): Promise<void> {
   const when = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: input.timezone }).format(input.startsAt);
   const customer = [input.contactName, input.contactPhone].filter(Boolean).join(", ") || "A customer";

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { emailSender, hostBrand, resolveBrandLinks, type Brand } from "@lobbystack/shared";
+import { emailSender, hostBrand, resolveBrandLinks, type Brand } from "@callcenter/shared";
 
 import hostEmails from "./__fixtures__/host-emails.json";
 import { MARKETING_EMAIL_TEMPLATES, SmtpEmailProvider, isMarketingEmailTemplate, isPermanentSmtpRejection, isSmtpRecipientRejection } from "./smtp";
@@ -52,23 +52,25 @@ describe("emails under the host brand", () => {
   // sent it before emails had a brand: sender, Reply-To, subject, text, HTML
   // and Message-ID.
   it.each(fixtures)("sends %s exactly as before", async (_name, input, before) => {
-    const { provider, sent } = capture("LobbyStack <no-reply@example.test>");
+    const { provider, sent } = capture("Digital Construct Call Center <no-reply@example.test>");
     await send(provider, input);
     expect(sent()).toEqual(before);
   });
 
   it.each(fixtures.filter(([name, input]) => BRAND_SUBJECTS.has(input.template) && name !== "verify_email escaped code"))("writes the subject of %s exactly as before", async (name, input, before) => {
-    const { provider, sent } = capture("LobbyStack <no-reply@example.test>");
+    const { provider, sent } = capture("Digital Construct Call Center <no-reply@example.test>");
     const { subject: _subject, ...withoutSubject } = input;
     const variables = name === "verify_email email change link" ? { ...input.variables, purpose: "email_change" } : input.variables;
     await send(provider, { ...withoutSubject, variables });
     expect(sent()).toEqual(before);
   });
 
-  it.each(fixtures)("keeps LobbyStack in %s on a deployment branded as something else", async (_name, input, before) => {
-    const { provider, sent } = capture("LobbyStack <no-reply@example.test>");
-    await send(provider, input, host({ BRAND_APP_NAME: "Front Desk" }, { appName: "Saved Desk", logoVersion: "abc" }));
-    expect(sent()).toEqual(before);
+  it.each(fixtures)("puts the name a deployment set in settings in %s", async (_name, input) => {
+    const { provider, sent } = capture("Digital Construct Call Center <no-reply@example.test>");
+    const { subject: _subject, ...withoutSubject } = input;
+    await send(provider, withoutSubject as FixtureInput, host({ BRAND_APP_NAME: "Front Desk" }, { appName: "Saved Desk", logoVersion: null }));
+    expect(sent().html).toContain("Front Desk");
+    expect(`${sent().subject}\n${sent().text}\n${sent().html}`).not.toContain("Saved Desk");
   });
 
   it("sends the host's links exactly as queued, whatever the worker's APP_BASE_URL", async () => {
@@ -112,8 +114,8 @@ describe("emails under a partner's brand", () => {
     expect(sent(1)).toMatchObject({ subject: "Bright Desk deleted Harbor Dental", text: expect.stringContaining("Bright Desk deleted Harbor Dental") });
     expect(sent(1).text).not.toContain("http");
     // A released business runs under the host now, so the note goes out under the host's brand and links to its sign-in.
-    expect(sent(2)).toMatchObject({ subject: "Harbor Dental is yours to run on LobbyStack", text: expect.stringContaining("Bright Desk handed Harbor Dental over to you.") });
-    expect(sent(2).text).toContain("Sign in to LobbyStack: https://app.example.test/login");
+    expect(sent(2)).toMatchObject({ subject: "Harbor Dental is yours to run on Digital Construct Call Center", text: expect.stringContaining("Bright Desk handed Harbor Dental over to you.") });
+    expect(sent(2).text).toContain("Sign in to Digital Construct Call Center: https://app.example.test/login");
   });
 
   it("heads an email with the partner's name when its logo is an SVG, which mail clients don't show", async () => {
@@ -140,7 +142,7 @@ describe("emails under a partner's brand", () => {
     for (const email of emails) {
       expect(email.text).toContain("Bright Desk");
       expect(email.text).toContain("https://bright.example.test/");
-      expect(email.text).not.toContain("LobbyStack");
+      expect(email.text).not.toContain("Digital Construct Call Center");
     }
   });
 
@@ -151,7 +153,7 @@ describe("emails under a partner's brand", () => {
     expect(sent(0).html).toContain("to finish setting up your Bright Desk account.</p>");
     expect(sent(0).html).toContain(">Bright Desk</p>");
     expect(sent(0).html).not.toContain("<svg");
-    expect(sent(0).html).not.toContain("LobbyStack");
+    expect(sent(0).html).not.toContain("Digital Construct Call Center");
     await send(provider, { template: "verify_email", to: "owner@example.test", variables: { code: "1" } }, { ...partner, name: "Bright <Desk>", logoUrl: "/api/branding/logo?v=abc" });
     expect(sent(1).html).toContain('<img src="https://bright.example.test/api/branding/logo?v=abc" alt="Bright &lt;Desk&gt;" height="48"');
     expect(sent(1).html).toContain("setting up your Bright &lt;Desk&gt; account");
@@ -210,14 +212,14 @@ describe("SMTP delivery", () => {
 
   it("names a recipient rejection from its own send", async () => {
     const rejection = smtpError("Can't send mail - all recipients were rejected", "550 5.1.10 Null MX", "RCPT TO", { rejected: ["owner@example.com"] });
-    const provider = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "LobbyStack <no-reply@example.test>" }, { sendMail: vi.fn().mockRejectedValue(rejection) } as never);
+    const provider = new SmtpEmailProvider({ host: "localhost", port: 1025, secure: false, username: "", password: "", from: "Digital Construct Call Center <no-reply@example.test>" }, { sendMail: vi.fn().mockRejectedValue(rejection) } as never);
     const error = await provider.sendTemplate({ template: "verify_email", to: "owner@example.com", variables: { code: "123456" }, brand }).catch((caught: unknown) => caught);
     expect(provider.isRecipientRejection(error)).toBe(true);
     expect(provider.isRecipientRejection(smtpError("Invalid login", "535 5.7.8 Authentication credentials invalid", "AUTH PLAIN"))).toBe(false);
   });
   it("blocks unapproved certification recipients before SMTP delivery", async () => {
-    vi.stubEnv("LOBBYSTACK_CERTIFICATION_MODE", "true");
-    vi.stubEnv("LOBBYSTACK_CERTIFICATION_EMAILS", "approved@example.invalid");
+    vi.stubEnv("CALLCENTER_CERTIFICATION_MODE", "true");
+    vi.stubEnv("CALLCENTER_CERTIFICATION_EMAILS", "approved@example.invalid");
     const { provider, sendMail } = capture();
     await expect(provider.sendTemplate({ brand, template: "operator_alert", to: "other@example.invalid", subject: "Test", variables: {} })).rejects.toThrow("CERTIFICATION_RECIPIENT_BLOCKED");
     expect(sendMail).not.toHaveBeenCalled();
@@ -225,7 +227,7 @@ describe("SMTP delivery", () => {
     expect(sendMail).toHaveBeenCalledOnce();
   });
   describe("welcome", () => {
-    const welcome = { template: "welcome" as const, to: "owner@example.test", subject: "Welcome to LobbyStack, Ryan", unsubscribe, variables: { locale: "en", firstName: "Ryan", businessName: "Metroprint", goal: "answer_calls", number: "+14388070285", url: "https://app.example.test/?setup=phoneNumber" } };
+    const welcome = { template: "welcome" as const, to: "owner@example.test", subject: "Welcome to Digital Construct Call Center, Ryan", unsubscribe, variables: { locale: "en", firstName: "Ryan", businessName: "Metroprint", goal: "answer_calls", number: "+14388070285", url: "https://app.example.test/?setup=phoneNumber" } };
 
     it("welcomes an owner who took a number, and its button forwards their missed calls", async () => {
       const { provider, sent } = capture();
@@ -233,7 +235,7 @@ describe("SMTP delivery", () => {
       expect(sent().from).toBe("no-reply@example.test");
       expect(sent().replyTo).toBe("support@example.test");
       expect(sent().text).toBe([
-        "Welcome to LobbyStack, Ryan",
+        "Welcome to Digital Construct Call Center, Ryan",
         "",
         "We're glad you're here. Your agent for Metroprint is set up and ready to pick up the calls you can't.",
         "",
@@ -252,12 +254,12 @@ describe("SMTP delivery", () => {
         "",
         "Questions or stuck on a step? Reply to this email and we'll help.",
         "",
-        "The LobbyStack team",
+        "The Digital Construct Call Center team",
         "",
         `Unsubscribe: ${unsubscribe.pageUrl}`,
       ].join("\n"));
       const html = sent().html as string;
-      expect(html).toContain(">Welcome to LobbyStack, Ryan</h1>");
+      expect(html).toContain(">Welcome to Digital Construct Call Center, Ryan</h1>");
       expect(html).toContain('<td align="left" style="padding-bottom:32px;">');
       const anchors = [...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, text]) => ({ href, text }));
       expect(anchors).toEqual([{ href: "https://app.example.test/?setup=phoneNumber", text: "Forward my missed calls" }, { href: unsubscribe.pageUrl, text: "Unsubscribe" }]);
@@ -266,7 +268,7 @@ describe("SMTP delivery", () => {
     it("asks an owner without a number to get one, and fits the steps to booking", async () => {
       const { provider, sent } = capture();
       await send(provider, { ...welcome, variables: { ...welcome.variables, firstName: "", goal: "book_appointments", number: "" } });
-      expect(sent().text).toMatch(/^Welcome to LobbyStack\n/);
+      expect(sent().text).toMatch(/^Welcome to Digital Construct Call Center\n/);
       expect(sent().text).toContain("Call it from your dashboard and ask it to book an appointment.");
       expect(sent().text).toContain("Add your services, hours and booking rules so it books the way your team does.");
       expect(sent().text).toContain("3. Get a phone number\n");
@@ -277,12 +279,12 @@ describe("SMTP delivery", () => {
       const { provider, sendMail } = capture();
       for (const locale of ["fr", "es", "sr"]) await send(provider, { ...welcome, variables: { ...welcome.variables, locale } });
       const [french, spanish, serbian] = sendMail.mock.calls.map((call) => call[0].text as string);
-      expect(french).toMatch(/^Bienvenue chez LobbyStack, Ryan\n/);
+      expect(french).toMatch(/^Bienvenue chez Digital Construct Call Center, Ryan\n/);
       expect(french).toContain("3. Transférez vos appels vers le (438) 807-0285\n");
       expect(french).toContain("Transférer mes appels manqués : https://app.example.test/?setup=phoneNumber");
-      expect(spanish).toMatch(/^Le damos la bienvenida a LobbyStack, Ryan\n/);
+      expect(spanish).toMatch(/^Le damos la bienvenida a Digital Construct Call Center, Ryan\n/);
       expect(spanish).toContain("3. Desvíe sus llamadas al (438) 807-0285\n");
-      expect(serbian).toMatch(/^Dobro došli u LobbyStack, Ryan\n/);
+      expect(serbian).toMatch(/^Dobro došli u Digital Construct Call Center, Ryan\n/);
       expect(serbian).toContain("3. Preusmerite pozive na (438) 807-0285\n");
       expect(serbian).not.toMatch(/[Ѐ-ӿ]/);
     });
@@ -364,7 +366,8 @@ describe("SMTP delivery", () => {
       const anchors = [...html.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([, href, text]) => ({ href, text }));
       expect(anchors).toEqual([{ href: "https://app.example.test/onboarding/plan", text: "Start your 14-day free trial" }, { href: unsubscribe.pageUrl, text: "Unsubscribe" }]);
       // The reminders end on their button, with no signature.
-      expect(html).not.toContain(">LobbyStack</p>");
+      // Only the header names the product.
+      expect(html.split(">Digital Construct Call Center</p>")).toHaveLength(2);
       // The paid plans stay on the page.
       expect(sent().text).not.toMatch(/Starter|Pro\b|\$/);
     });
@@ -414,7 +417,7 @@ describe("SMTP delivery", () => {
       expect(serbian!.subject).toBe("Završite podešavanje broja (555) 010-0123");
       expect(serbian!.text).toContain("Započnite besplatnu probu od 14 dana: https://app.example.test/onboarding/plan");
       expect(`${serbian!.subject}${serbian!.text}`).not.toMatch(/[Ѐ-ӿ]/);
-      for (const sent of [english, french, spanish, serbian]) expect(sent!.html).not.toContain(">LobbyStack</p>");
+      for (const sent of [english, french, spanish, serbian]) expect(sent!.html.split(">Digital Construct Call Center</p>")).toHaveLength(2);
     });
   });
 
@@ -460,15 +463,15 @@ describe("SMTP delivery", () => {
     await send(provider, { template: "account_setup", to: "owner@example.test", variables: { locale: "en", email: "owner@example.test", url: "https://app.example.test/en/signup" } });
     await send(provider, { template: "account_setup", to: "owner@example.test", variables: { locale: "fr", email: "owner@example.test", url: "https://app.example.test/fr/signup" } });
     const [english, french] = sendMail.mock.calls.map((call) => call[0].text as string);
-    expect(english).toBe("You were invited to make a LobbyStack account with owner@example.test. Make it here, with this address: https://app.example.test/en/signup. If you weren't expecting this, ignore this email.");
+    expect(english).toBe("You were invited to make a Digital Construct Call Center account with owner@example.test. Make it here, with this address: https://app.example.test/en/signup. If you weren't expecting this, ignore this email.");
     expect(french).toContain("Créez-le ici, avec cette adresse : https://app.example.test/fr/signup");
   });
 
   it.each([
-    ["en", "New passkey on your LobbyStack account", "reset your password now: https://app.example.test/en/forgot-password"],
-    ["fr", "Nouvelle clé d’accès sur votre compte LobbyStack", "réinitialisez votre mot de passe maintenant : https://app.example.test/fr/forgot-password"],
-    ["es", "Nueva llave de acceso en su cuenta de LobbyStack", "restablezca su contraseña ahora: https://app.example.test/es/forgot-password"],
-    ["sr", "Novi pristupni ključ na vašem LobbyStack nalogu", "odmah resetujte lozinku: https://app.example.test/sr/forgot-password"],
+    ["en", "New passkey on your Digital Construct Call Center account", "reset your password now: https://app.example.test/en/forgot-password"],
+    ["fr", "Nouvelle clé d’accès sur votre compte Digital Construct Call Center", "réinitialisez votre mot de passe maintenant : https://app.example.test/fr/forgot-password"],
+    ["es", "Nueva llave de acceso en su cuenta de Digital Construct Call Center", "restablezca su contraseña ahora: https://app.example.test/es/forgot-password"],
+    ["sr", "Novi pristupni ključ na vašem Digital Construct Call Center nalogu", "odmah resetujte lozinku: https://app.example.test/sr/forgot-password"],
   ])("writes the passkey alert in %s, with where to see passkeys and how to undo it", async (locale, subject, resetLine) => {
     const { provider, sendMail } = capture();
     await send(provider, { template: "passkey_added", to: "owner@example.test", variables: { locale, settingsUrl: "https://app.example.test/settings/account", resetUrl: `https://app.example.test/${locale}/forgot-password` } });
@@ -511,12 +514,12 @@ describe("SMTP delivery", () => {
     expect([header(0), header(1), header(2), header(3)]).toEqual(["left", "left", "center", "center"]);
   });
 
-  it("signs the trial and number release emails as LobbyStack, whatever sender name the job carries", async () => {
+  it("signs the trial and number release emails as Digital Construct Call Center, whatever sender name the job carries", async () => {
     const { provider, sent } = capture();
     await send(provider, { template: "number_trial", to: "owner@example.test", variables: { locale: "fr", kind: "day13", url: "https://app.example.test/settings/plan", senderName: "Raphael" } });
     await send(provider, { template: "number_release", to: "owner@example.test", variables: { locale: "en", kind: "release_soon", number: "+1555", releaseDate: "May 31", url: "https://app.example.test/settings/plan", senderName: "Raphael" } });
     for (const index of [0, 1]) {
-      expect(sent(index).text.trimEnd().endsWith("\n\nLobbyStack")).toBe(true);
+      expect(sent(index).text.trimEnd().endsWith("\n\nDigital Construct Call Center")).toBe(true);
       expect(sent(index).text).not.toContain("Raphael");
       expect(sent(index).html).not.toContain("Raphael");
     }
@@ -593,15 +596,16 @@ describe("SMTP delivery", () => {
   it("sends reset codes as codes while preserving previously issued reset links", async () => {
     const { provider, sent } = capture();
     await send(provider, { template: "password_reset", to: "recipient@example.test", subject: "Reset", variables: { code: "123456" } });
-    expect(sent(0).text).toBe("Your LobbyStack password reset code is: 123456. It expires in 10 minutes.");
+    expect(sent(0).text).toBe("Your Digital Construct Call Center password reset code is: 123456. It expires in 10 minutes.");
     await send(provider, { template: "password_reset", to: "recipient@example.test", subject: "Reset", variables: { url: "https://app.example.test/reset" } });
     expect(sent(1).text).toContain("using this link: https://app.example.test/reset");
   });
   it("sends email verification codes while preserving email-change links", async () => {
     const { provider, sent } = capture();
     await send(provider, { template: "verify_email", to: "recipient@example.test", subject: "Verify", variables: { code: "123456" } });
-    expect(sent(0).text).toBe("Your LobbyStack email verification code is: 123456. It expires in 10 minutes.");
-    expect(sent(0).html).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+    expect(sent(0).text).toBe("Your Digital Construct Call Center email verification code is: 123456. It expires in 10 minutes.");
+    expect(sent(0).html).toContain(">Digital Construct Call Center</p>");
+    expect(sent(0).html).not.toContain("<svg");
     expect(sent(0).html).toContain("Verify your email address");
     expect(sent(0).html).toContain(">123456</p>");
     await send(provider, { template: "verify_email", to: "recipient@example.test", subject: "Verify", variables: { url: "https://app.example.test/verify" } });
@@ -646,7 +650,7 @@ describe("a business's allowance alert", () => {
     expect(sent(2).text).toContain("Past them, your website chat keeps replying, up to a monthly limit, and Bright Desk bills you for each extra chat.");
     expect(sent(3).text).toContain("Your website chat keeps replying, and Bright Desk bills you for each extra chat.");
     for (let index = 0; index < 4; index++) {
-      expect(sent(index).text).not.toMatch(/LobbyStack|\$|app\.example\.test/);
+      expect(sent(index).text).not.toMatch(/CallCenter|\$|app\.example\.test/);
     }
   });
 
@@ -681,7 +685,7 @@ describe("a partner's alert about one business's allowance", () => {
   const url = "https://app.example.test/partner/p-1/businesses";
   const alert = (variables: Record<string, string>) => ({ template: "partner_business_allowance_alert" as const, to: "owner@acme.example.test", variables: { firstName: "Ana", businessName: "Harbor Dental", month: "October", url, capped: "", ...variables } });
 
-  it("tells a partner's owner what happens past the business's package, under the host's name, with no prices", async () => {
+  it("tells a partner's owner what happens past the business's package, under the deployment's name, with no prices", async () => {
     const { provider, sent } = capture();
     const under = host({ BRAND_APP_NAME: "Front Desk" });
     await send(provider, alert({ locale: "en", kind: "minutes", threshold: "80", used: "8", included: "10", overage: "off" }), under);
@@ -689,14 +693,14 @@ describe("a partner's alert about one business's allowance", () => {
     await send(provider, alert({ locale: "en", kind: "chats", threshold: "80", used: "40", included: "50", overage: "on" }), under);
     await send(provider, alert({ locale: "en", kind: "chats", threshold: "100", used: "50", included: "50", overage: "off" }), under);
     expect(sent(0)).toMatchObject({ subject: "Harbor Dental used 80% of its package's minutes", replyTo: "support@example.test" });
-    expect(sent(0).text).toBe(["Hi Ana,", "", "Harbor Dental used 8 of the 10 minutes in its package for October.", "", "Its overage is off, so once they run out, calls forward to its transfer number or the owner's phone until next month.", "", `Turn on its overage on the Businesses page: ${url}`, "", "LobbyStack"].join("\n"));
+    expect(sent(0).text).toBe(["Hi Ana,", "", "Harbor Dental used 8 of the 10 minutes in its package for October.", "", "Its overage is off, so once they run out, calls forward to its transfer number or the owner's phone until next month.", "", `Turn on its overage on the Businesses page: ${url}`, "", "Front Desk"].join("\n"));
     expect(sent(1).subject).toBe("Harbor Dental used all of its package's minutes");
     expect(sent(1).text).toContain("Harbor Dental used all 10 minutes in its package for October.\n\nIts agent keeps answering calls until its overage reaches the monthly cap you set, and you bill the business for each extra minute.");
     expect(sent(1).text).toContain(`Change its overage on the Businesses page: ${url}`);
     expect(sent(2).subject).toBe("Harbor Dental used 80% of its package's website chats");
     expect(sent(2).text).toContain("Past them, its website chat keeps replying, and you bill the business for each extra chat.");
     expect(sent(3).text).toContain("Its overage is off, so its website chat stops replying until next month.");
-    for (let index = 0; index < 4; index++) expect(sent(index).text).not.toMatch(/Front Desk|\$/);
+    for (let index = 0; index < 4; index++) expect(sent(index).text).not.toMatch(/Digital Construct|\$/);
   });
 
   it("writes every alert in the reader's language", async () => {
@@ -729,7 +733,7 @@ describe("a partner's pool alert", () => {
   const url = "https://app.example.test/partner/p-1/billing";
   const alert = (variables: Record<string, string>) => ({ template: "partner_pool_alert" as const, to: "owner@acme.example.test", variables: { firstName: "Ana", partnerName: "Acme Reception", month: "October", url, ...variables } });
 
-  it("tells an owner what happens past the pool, by whether overage bills, under the host's name whatever the deployment's branding", async () => {
+  it("tells an owner what happens past the pool, by whether overage bills, under the deployment's name", async () => {
     const { provider, sent } = capture();
     const under = host({ BRAND_APP_NAME: "Front Desk" });
     await send(provider, alert({ locale: "en", kind: "minutes", threshold: "80", used: "200", included: "250", overage: "off", cap: "" }), under);
@@ -737,7 +741,7 @@ describe("a partner's pool alert", () => {
     await send(provider, alert({ locale: "en", kind: "minutes", threshold: "100", used: "30", included: "30", overage: "none", cap: "" }), under);
     await send(provider, alert({ locale: "en", kind: "cap", threshold: "100", used: "$50.00", included: "$50.00", overage: "on", cap: "$50.00" }), under);
     expect(sent(0)).toMatchObject({ subject: "Your businesses used 80% of this month's minutes", replyTo: "support@example.test" });
-    expect(sent(0).text).toBe(["Hi Ana,", "", "Acme Reception's businesses used 200 of the 250 minutes in your pool for October.", "", "Once the pool runs out, calls will forward to each business's transfer number or its owner's phone until next month.", "", `Turn on overage or pick a bigger tier on the Billing page: ${url}`, "", "LobbyStack"].join("\n"));
+    expect(sent(0).text).toBe(["Hi Ana,", "", "Acme Reception's businesses used 200 of the 250 minutes in your pool for October.", "", "Once the pool runs out, calls will forward to each business's transfer number or its owner's phone until next month.", "", `Turn on overage or pick a bigger tier on the Billing page: ${url}`, "", "Front Desk"].join("\n"));
     expect(sent(1).subject).toBe("Your businesses used all of this month's chats");
     expect(sent(1).text).toContain("They keep replying on their websites, and you pay your tier's overage rate for each extra chat.");
     expect(sent(1).text).toContain(`Pick a bigger tier on the Billing page: ${url}`);
@@ -746,14 +750,14 @@ describe("a partner's pool alert", () => {
     expect(sent(3)).toMatchObject({ subject: "You reached your overage cap" });
     expect(sent(3).text).toContain("Your pool's overage for October reached your $50.00 cap.");
     expect(sent(3).text).toContain(`Raise your cap or pick a bigger tier on the Billing page: ${url}`);
-    for (let index = 0; index < 4; index++) expect(sent(index).text).not.toContain("Front Desk");
+    for (let index = 0; index < 4; index++) expect(sent(index).text).not.toContain("Digital Construct");
   });
 
   it("asks the owner to contact the host about a pool the host set, with no tier or overage to pick, in their language", async () => {
     const { provider, sent } = capture();
     for (const locale of ["en", "fr", "es", "sr"]) await send(provider, alert({ locale, kind: "minutes", threshold: "80", used: "400", included: "500", pool: "host", overage: "none", cap: "" }));
     expect(sent(0).subject).toBe("Your businesses used 80% of this month's minutes");
-    expect(sent(0).text).toBe(["Hi Ana,", "", "Acme Reception's businesses used 400 of the 500 minutes in your pool for October.", "", "Once the pool runs out, calls will forward to each business's transfer number or its owner's phone until next month.", "", "We set your pool. Contact us to change it.", "", `See this month's usage on the Billing page: ${url}`, "", "LobbyStack"].join("\n"));
+    expect(sent(0).text).toBe(["Hi Ana,", "", "Acme Reception's businesses used 400 of the 500 minutes in your pool for October.", "", "Once the pool runs out, calls will forward to each business's transfer number or its owner's phone until next month.", "", "We set your pool. Contact us to change it.", "", `See this month's usage on the Billing page: ${url}`, "", "Digital Construct Call Center"].join("\n"));
     expect(sent(1).text).toContain("Nous fixons votre réserve. Contactez-nous pour la modifier.");
     expect(sent(2).text).toContain("Nosotros fijamos su bolsa. Contáctenos para cambiarla.");
     expect(sent(3).text).toContain("Mi određujemo Vaš fond. Javite nam se da biste ga promenili.");

@@ -1,10 +1,10 @@
-import type { ComparisonValue } from "@lobbystack/shared/plan-comparison"
+import type { ComparisonValue } from "@callcenter/shared/plan-comparison"
 
 import type { Locale } from "@/marketing/i18n"
 
 // The self-hosted plans in each language: the view of /pricing/self-hosted/
 // for businesses and the self-hosted view of the white-label tiers. Prices
-// and checkout links come from selfHostedSupportCatalog in @lobbystack/shared.
+// and checkout links come from selfHostedSupportCatalog in @callcenter/shared.
 
 export const supportPlanSlugs = ["complete", "premium", "enterprise"] as const
 export type SupportPlanSlug = (typeof supportPlanSlugs)[number]
@@ -85,10 +85,10 @@ const en: SelfHostedSupportCopy = {
     breadcrumb: "Self-hosted",
     heading: "Every feature, on your own servers",
     intro:
-      "Deploy LobbyStack on your own infrastructure. Keep your calls and customer data under your control, with every feature free and support when you need it.",
+      "Deploy Digital Construct on your own infrastructure. Keep your calls and customer data under your control, with every feature free and support when you need it.",
     cloudPrompt: "Looking for cloud plans?",
     cloudLink: "See cloud pricing",
-    clientsPrompt: "Running LobbyStack for clients?",
+    clientsPrompt: "Running Digital Construct for clients?",
     clientsLink: "See white-label support plans",
     questionsPrompt: "Not sure which plan fits?",
     questionsLink: "Email us",
@@ -158,7 +158,7 @@ const en: SelfHostedSupportCopy = {
         rows: [
           { feature: "Install help", values: ["Docs", "By email", "Guided install call"] },
           { feature: "Upgrades", values: ["Release notes", "Answers by email", "Done with you on a call"] },
-          { feature: "Move from LobbyStack Cloud", values: [false, false, true] },
+          { feature: "Move from Digital Construct Cloud", values: [false, false, true] },
           { feature: "Monthly check-in call", values: [false, false, true] },
         ],
       },
@@ -224,7 +224,7 @@ const en: SelfHostedSupportCopy = {
         rows: [
           { feature: "Console, branding and custom domains", values: ["Docs", "By email", "On a call"] },
           { feature: "Client billing with Stripe Connect", values: ["Docs", "By email", "On a call"] },
-          { feature: "Client templates with lobbystack onboard", values: ["Docs", "By email", "On a call"] },
+          { feature: "Client templates with callcenter onboard", values: ["Docs", "By email", "On a call"] },
           { feature: "Client moves from the hosted program", values: [false, false, true] },
         ],
       },
@@ -267,10 +267,10 @@ const fr: SelfHostedSupportCopy = {
     breadcrumb: "Auto-hébergé",
     heading: "Toutes les fonctionnalités, sur vos propres serveurs",
     intro:
-      "Déployez LobbyStack sur votre propre infrastructure. Gardez le contrôle de vos appels et des données de vos clients, avec toutes les fonctionnalités gratuites et de l'aide quand vous en avez besoin.",
-    cloudPrompt: "Vous cherchez les forfaits LobbyStack Cloud ?",
+      "Déployez Digital Construct sur votre propre infrastructure. Gardez le contrôle de vos appels et des données de vos clients, avec toutes les fonctionnalités gratuites et de l'aide quand vous en avez besoin.",
+    cloudPrompt: "Vous cherchez les forfaits Digital Construct Cloud ?",
     cloudLink: "Voir les tarifs Cloud",
-    clientsPrompt: "Vous faites tourner LobbyStack pour des clients ?",
+    clientsPrompt: "Vous faites tourner Digital Construct pour des clients ?",
     clientsLink: "Voir le support en marque blanche",
     questionsPrompt: "Vous hésitez entre deux forfaits ?",
     questionsLink: "Écrivez-nous",
@@ -340,7 +340,7 @@ const fr: SelfHostedSupportCopy = {
         rows: [
           { feature: "Aide à l'installation", values: ["Documentation", "Par courriel", "Appel d'installation guidée"] },
           { feature: "Mises à jour", values: ["Notes de version", "Réponses par courriel", "Faites avec vous en appel"] },
-          { feature: "Passage depuis LobbyStack Cloud", values: [false, false, true] },
+          { feature: "Passage depuis Digital Construct Cloud", values: [false, false, true] },
           { feature: "Appel de suivi mensuel", values: [false, false, true] },
         ],
       },
@@ -406,7 +406,7 @@ const fr: SelfHostedSupportCopy = {
         rows: [
           { feature: "Console, marque et domaines personnalisés", values: ["Documentation", "Par courriel", "En appel"] },
           { feature: "Facturation des clients avec Stripe Connect", values: ["Documentation", "Par courriel", "En appel"] },
-          { feature: "Modèles de clients avec lobbystack onboard", values: ["Documentation", "Par courriel", "En appel"] },
+          { feature: "Modèles de clients avec callcenter onboard", values: ["Documentation", "Par courriel", "En appel"] },
           { feature: "Transfert de clients depuis le programme hébergé", values: [false, false, true] },
         ],
       },
@@ -449,10 +449,10 @@ const es: SelfHostedSupportCopy = {
     breadcrumb: "Autoalojado",
     heading: "Todas las funciones, en sus propios servidores",
     intro:
-      "Implemente LobbyStack en su propia infraestructura. Mantenga el control de sus llamadas y de los datos de sus clientes, con todas las funciones gratis y ayuda cuando la necesite.",
+      "Implemente Digital Construct en su propia infraestructura. Mantenga el control de sus llamadas y de los datos de sus clientes, con todas las funciones gratis y ayuda cuando la necesite.",
     cloudPrompt: "¿Busca planes en la nube?",
     cloudLink: "Ver precios en la nube",
-    clientsPrompt: "¿Ejecuta LobbyStack para sus clientes?",
+    clientsPrompt: "¿Ejecuta Digital Construct para sus clientes?",
     clientsLink: "Ver el soporte de marca blanca",
     questionsPrompt: "¿No sabe qué plan elegir?",
     questionsLink: "Escríbanos",
@@ -522,7 +522,7 @@ const es: SelfHostedSupportCopy = {
         rows: [
           { feature: "Ayuda con la instalación", values: ["Documentación", "Por correo", "Llamada de instalación guiada"] },
           { feature: "Actualizaciones", values: ["Notas de la versión", "Respuestas por correo", "Hechas con usted en una llamada"] },
-          { feature: "Paso desde LobbyStack Cloud", values: [false, false, true] },
+          { feature: "Paso desde Digital Construct Cloud", values: [false, false, true] },
           { feature: "Llamada mensual de seguimiento", values: [false, false, true] },
         ],
       },
@@ -588,7 +588,7 @@ const es: SelfHostedSupportCopy = {
         rows: [
           { feature: "Consola, marca y dominios propios", values: ["Documentación", "Por correo", "En una llamada"] },
           { feature: "Cobro a clientes con Stripe Connect", values: ["Documentación", "Por correo", "En una llamada"] },
-          { feature: "Plantillas de clientes con lobbystack onboard", values: ["Documentación", "Por correo", "En una llamada"] },
+          { feature: "Plantillas de clientes con callcenter onboard", values: ["Documentación", "Por correo", "En una llamada"] },
           { feature: "Traslado de clientes desde el programa alojado", values: [false, false, true] },
         ],
       },
@@ -631,10 +631,10 @@ const sr: SelfHostedSupportCopy = {
     breadcrumb: "Samostalno hostovanje",
     heading: "Sve funkcije, na Vašim serverima",
     intro:
-      "Postavite LobbyStack na sopstvenu infrastrukturu. Zadržite kontrolu nad pozivima i podacima svojih klijenata, uz sve funkcije besplatno i podršku kada Vam zatreba.",
+      "Postavite Digital Construct na sopstvenu infrastrukturu. Zadržite kontrolu nad pozivima i podacima svojih klijenata, uz sve funkcije besplatno i podršku kada Vam zatreba.",
     cloudPrompt: "Tražite cloud pakete?",
     cloudLink: "Pogledajte cloud cene",
-    clientsPrompt: "Pokrećete LobbyStack za klijente?",
+    clientsPrompt: "Pokrećete Digital Construct za klijente?",
     clientsLink: "Pogledajte podršku za belu etiketu",
     questionsPrompt: "Niste sigurni koji paket Vam odgovara?",
     questionsLink: "Pišite nam",
@@ -704,7 +704,7 @@ const sr: SelfHostedSupportCopy = {
         rows: [
           { feature: "Pomoć pri instalaciji", values: ["Dokumentacija", "Putem e-pošte", "Poziv za vođenu instalaciju"] },
           { feature: "Ažuriranja", values: ["Beleške o izdanju", "Odgovori putem e-pošte", "Zajedno u pozivu"] },
-          { feature: "Prelazak sa LobbyStack Cloud-a", values: [false, false, true] },
+          { feature: "Prelazak sa Digital Construct Cloud-a", values: [false, false, true] },
           { feature: "Mesečni poziv za proveru", values: [false, false, true] },
         ],
       },
@@ -770,7 +770,7 @@ const sr: SelfHostedSupportCopy = {
         rows: [
           { feature: "Konzola, brend i sopstveni domeni", values: ["Dokumentacija", "Putem e-pošte", "U pozivu"] },
           { feature: "Naplata klijentima preko Stripe Connect-a", values: ["Dokumentacija", "Putem e-pošte", "U pozivu"] },
-          { feature: "Šabloni klijenata uz lobbystack onboard", values: ["Dokumentacija", "Putem e-pošte", "U pozivu"] },
+          { feature: "Šabloni klijenata uz callcenter onboard", values: ["Dokumentacija", "Putem e-pošte", "U pozivu"] },
           { feature: "Prelazak klijenata iz hostovanog programa", values: [false, false, true] },
         ],
       },

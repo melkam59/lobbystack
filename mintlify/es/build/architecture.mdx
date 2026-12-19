@@ -1,11 +1,11 @@
 ---
-title: "Entienda cómo está construido LobbyStack"
-description: "Vea qué entorno de ejecución y qué paquete hacen cada cosa en el repositorio de LobbyStack, cómo pasan por ellos una llamada y un chat del sitio web, y dónde cambiar el código cuando construye sobre él."
+title: "Entienda cómo está construido Digital Construct Call Center"
+description: "Vea qué entorno de ejecución y qué paquete hacen cada cosa en el repositorio de Digital Construct Call Center, cómo pasan por ellos una llamada y un chat del sitio web, y dónde cambiar el código cuando construye sobre él."
 sidebarTitle: "Arquitectura"
 contentType: "Conceptual"
 ---
 
-LobbyStack es un monorrepositorio de TypeScript con licencia MIT que usted puede bifurcar, autoalojar y revender. Esta página explica qué hace cada entorno de ejecución, cómo pasan por el código una llamada y un chat, y qué paquete cambiar para cada tipo de trabajo. Para ejecutar LobbyStack primero, siga el [inicio rápido del autoalojamiento](/es/self-hosting/quickstart).
+Digital Construct Call Center es un monorrepositorio de TypeScript con licencia MIT que usted puede bifurcar, autoalojar y revender. Esta página explica qué hace cada entorno de ejecución, cómo pasan por el código una llamada y un chat, y qué paquete cambiar para cada tipo de trabajo. Para ejecutar Digital Construct Call Center primero, siga el [inicio rápido del autoalojamiento](/es/self-hosting/quickstart).
 
 ## Entornos de ejecución y paquetes
 
@@ -20,14 +20,14 @@ Dos aplicaciones se ejecutan en producción. Los paquetes guardan el código que
 | `packages/db` | El esquema de Drizzle, las migraciones SQL escritas a mano, los roles de la base de datos y la seguridad a nivel de fila |
 | `packages/providers` | Los adaptadores para Twilio, Telnyx, calendarios, correo, almacenamiento y embeddings |
 | `packages/shared` | Los tipos, los idiomas, los catálogos de facturación y la instantánea del negocio |
-| `packages/cli` | El comando `lobbystack`, que solo habla con LobbyStack a través de la API v1 |
+| `packages/cli` | El comando `callcenter`, que solo habla con Digital Construct Call Center a través de la API v1 |
 | `packages/embed` | El script de carga que agrega el widget a un sitio web |
 
-El archivo [`AGENTS.md` del repositorio](https://github.com/lobbystack/lobbystack/blob/main/AGENTS.md) enumera los comandos y las reglas que sigue cada paquete.
+El archivo [`AGENTS.md` del repositorio](https://github.com/melkam59/callcenter/blob/main/AGENTS.md) enumera los comandos y las reglas que sigue cada paquete.
 
 ## Dónde viven los datos
 
-PostgreSQL guarda cada dato duradero. Cada entorno de ejecución se conecta con uno de cuatro roles de base de datos: `lobbystack_app`, `lobbystack_auth`, `lobbystack_worker` o `lobbystack_dispatcher`. Las consultas de un negocio se ejecutan dentro de `withBusinessTransaction`, que fija el negocio para la seguridad a nivel de fila antes de su consulta. Así, las políticas limitan la consulta a las filas de ese negocio.
+PostgreSQL guarda cada dato duradero. Cada entorno de ejecución se conecta con uno de cuatro roles de base de datos: `callcenter_app`, `callcenter_auth`, `callcenter_worker` o `callcenter_dispatcher`. Las consultas de un negocio se ejecutan dentro de `withBusinessTransaction`, que fija el negocio para la seguridad a nivel de fila antes de su consulta. Así, las políticas limitan la consulta a las filas de ese negocio.
 
 Redis maneja las colas de BullMQ, los límites de frecuencia y las actualizaciones en tiempo real. Un almacenamiento compatible con S3 guarda las grabaciones y los documentos subidos, y un directorio local lo reemplaza en desarrollo. Los efectos que deben sobrevivir a una caída van a una bandeja de salida de PostgreSQL, en la misma transacción que el cambio, y el worker los despacha.
 
@@ -44,11 +44,11 @@ Redis maneja las colas de BullMQ, los límites de frecuencia y las actualizacion
 
 `agentCapabilities` en `packages/agent-core/src/capabilities.ts` decide qué herramientas recibe una conversación, según la configuración del negocio y el canal. Una llamada en el navegador no tiene un número de quien llama confiable, por ejemplo, así que no recibe ninguna herramienta que cancele una cita. Las instrucciones del agente y las de GPT-Live leen esa misma decisión, así que GPT-Live solo ofrece a quien llama lo que el agente puede hacer.
 
-El agente parte de una instantánea del negocio: su horario, sus cierres, sus servicios, sus empleados, sus reglas y sus respuestas frecuentes, compilados de antemano y guardados en caché. Una llamada la lee una vez al empezar, en lugar de consultar la base de datos en cada turno. El [ADR 0004](https://github.com/lobbystack/lobbystack/blob/main/docs/adr/0004-snapshot-based-voice-personalization.md) registra esa decisión.
+El agente parte de una instantánea del negocio: su horario, sus cierres, sus servicios, sus empleados, sus reglas y sus respuestas frecuentes, compilados de antemano y guardados en caché. Una llamada la lee una vez al empezar, en lugar de consultar la base de datos en cada turno. El [ADR 0004](https://github.com/melkam59/callcenter/blob/main/docs/adr/0004-snapshot-based-voice-personalization.md) registra esa decisión.
 
 ## Cómo transcurre una llamada telefónica
 
-OpenAI aloja el audio de la llamada, así que LobbyStack nunca lo retransmite. El admin inicia la llamada y el worker la gestiona:
+OpenAI aloja el audio de la llamada, así que Digital Construct Call Center nunca lo retransmite. El admin inicia la llamada y el worker la gestiona:
 
 ```mermaid
 sequenceDiagram
@@ -85,11 +85,11 @@ sequenceDiagram
   </Step>
 </Steps>
 
-Una llamada en el navegador envía su oferta WebRTC a `/api/voice/live/session`. El admin crea la sesión de GPT-Live, devuelve la respuesta de OpenAI al navegador y le pide al worker que se una, como en una llamada telefónica. Las [notas sobre la ejecución de voz](https://github.com/lobbystack/lobbystack/blob/main/docs/voice/runtime.md) cubren las transferencias, los PIN por teclado, los saludos y las llamadas que el agente no puede tomar.
+Una llamada en el navegador envía su oferta WebRTC a `/api/voice/live/session`. El admin crea la sesión de GPT-Live, devuelve la respuesta de OpenAI al navegador y le pide al worker que se una, como en una llamada telefónica. Las [notas sobre la ejecución de voz](https://github.com/melkam59/callcenter/blob/main/docs/voice/runtime.md) cubren las transferencias, los PIN por teclado, los saludos y las llamadas que el agente no puede tomar.
 
 ## Los modelos del agente
 
-La voz funciona con OpenAI GPT-Live, que termina las conexiones SIP y WebRTC. LobbyStack todavía no admite otros modelos de voz. El [ADR 0008](https://github.com/lobbystack/lobbystack/blob/main/docs/adr/0008-gpt-live-voice.md) explica la elección.
+La voz funciona con OpenAI GPT-Live, que termina las conexiones SIP y WebRTC. Digital Construct Call Center todavía no admite otros modelos de voz. El [ADR 0008](https://github.com/melkam59/callcenter/blob/main/docs/adr/0008-gpt-live-voice.md) explica la elección.
 
 El núcleo del agente funciona con cualquier endpoint compatible con OpenAI. Tres grupos de variables eligen sus modelos:
 
@@ -103,7 +103,7 @@ Los endpoints distintos de los de OpenAI usan chat completions. La [referencia d
 
 ## Dónde encajan los socios
 
-Un socio revende LobbyStack con su propia marca, y cada negocio pertenece al anfitrión o a un socio. El admin elige la marca del socio según el nombre de host de cada solicitud. Los socios venden paquetes a sus negocios a través de su propia cuenta de Stripe con Stripe Connect, y el anfitrión puede venderles niveles a los socios a través de Polar. Las [notas sobre la arquitectura de socios](https://github.com/lobbystack/lobbystack/blob/main/docs/architecture/partners.md) definen los módulos, y [Aloje la marca blanca en sus propios servidores](/es/self-hosting/white-label) activa cada parte.
+Un socio revende Digital Construct Call Center con su propia marca, y cada negocio pertenece al anfitrión o a un socio. El admin elige la marca del socio según el nombre de host de cada solicitud. Los socios venden paquetes a sus negocios a través de su propia cuenta de Stripe con Stripe Connect, y el anfitrión puede venderles niveles a los socios a través de Polar. Las [notas sobre la arquitectura de socios](https://github.com/melkam59/callcenter/blob/main/docs/architecture/partners.md) definen los módulos, y [Aloje la marca blanca en sus propios servidores](/es/self-hosting/white-label) activa cada parte.
 
 ## Dónde cambiar cada cosa
 
