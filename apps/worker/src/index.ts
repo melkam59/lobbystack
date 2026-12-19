@@ -35,6 +35,7 @@ import { handleJob, type WorkerDependencies } from "./handlers";
 import { applySchemaStatus, startHealthServer, type ExtraRouteHandler, type WorkerHealthState } from "./health";
 import { startingRoutes, waitForSchema } from "./schemaWait";
 import { createLiveCallHandler, liveDrainTimeoutMs } from "./liveCalls";
+import { createPhoneLines } from "./phoneLines";
 import { OutboxDispatcher } from "./outboxDispatcher";
 import { configureSchedulers, type Schedule } from "./scheduler";
 import { getWorkerSnapshotCache } from "./snapshot-cache";
@@ -174,7 +175,10 @@ async function main(): Promise<void> {
   const reranker = createKnowledgeReranker();
   const domain = createWorkerDomainContext({ db: database.db, snapshotCache: getWorkerSnapshotCache(), brandChanges: brandChangePublisher, smsCodeCounter: workerSmsCodeCounter, ...(embeddings ? { embeddings } : {}), ...(reranker ? { reranker } : {}) });
   const liveCalls = createLiveCallHandler({ domain, attachLock: realtime });
-  routes = liveCalls.handle;
+  // The phone lines the dashboard connects, and the SIP gateway settings written from them.
+  const phoneLines = createPhoneLines();
+  await phoneLines.start().catch((error: unknown) => console.error("[phone-lines] settings not written", error instanceof Error ? error.message : error));
+  routes = async (request, response) => (await phoneLines.handle(request, response)) || await liveCalls.handle(request, response);
   health.on("upgrade", liveCalls.handleUpgrade);
   // The SIP gateway sends each phone call's audio here.
   const phoneLinePort = Number(process.env.SIP_AUDIO_PORT || 0);

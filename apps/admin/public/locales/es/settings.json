@@ -553,6 +553,28 @@
         "articles_of_incorporation": "Escritura de constitución"
       },
       "addOnRequired": "Los números de este país se facturan con el complemento Números adicionales."
+    },
+    "ownLine": {
+      "title": "Tu propia línea telefónica",
+      "empty": "No hay ninguna línea conectada.",
+      "connect": "Conectar una línea",
+      "edit": "Editar",
+      "save": "Guardar",
+      "remove": "Quitar",
+      "cancel": "Cancelar",
+      "dialogTitle": "Tu línea telefónica",
+      "number": "Número de teléfono",
+      "host": "Servidor SIP",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "connected": "Línea telefónica conectada.",
+      "removed": "Línea telefónica quitada.",
+      "removeFailed": "No pudimos quitar la línea.",
+      "saveFailed": "No pudimos conectar la línea.",
+      "invalidNumber": "Escribe el número con + y el código del país.",
+      "invalidLine": "Revisa los datos de la línea.",
+      "numberUnavailable": "Ese número no está disponible.",
+      "removeTitle": "¿Quitar {{number}}?"
     }
   },
   "appearance": {

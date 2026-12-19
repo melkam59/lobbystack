@@ -203,8 +203,14 @@ services:
       AI_DELEGATION_MODEL: ${AI_DELEGATION_MODEL:-}
       AI_DELEGATION_REASONING_EFFORT: ${AI_DELEGATION_REASONING_EFFORT:-}
       OTEL_SERVICE_NAME: callcenter-worker
-      # The phone line (phone-line.sh): the SIP gateway asks the worker to answer each call and sends its audio here.
+      # Phone lines: the SIP gateway asks the worker to answer each call and sends its audio here.
+      # The worker writes the gateway's settings from the lines the dashboard connects.
       SIP_AUDIO_PORT: 3003
+      SIP_CONFIG_DIR: /var/lib/callcenter/sip
+      SIP_PUBLIC_ADDRESS: ${SIP_PUBLIC_ADDRESS:-}
+      SIP_TEST_PASSWORD: ${SIP_TEST_PASSWORD:-}
+      SIP_WORKER_URL: http://127.0.0.1:${SIP_WORKER_PORT:-3302}
+      SIP_AUDIO_ADDRESS: 127.0.0.1:${SIP_AUDIO_HOST_PORT:-3303}
       SIP_GATEWAY_TOKEN: ${SIP_GATEWAY_TOKEN:-}
       SIP_NUMBER: ${SIP_NUMBER:-}
       SIP_COUNTRY_CODE: ${SIP_COUNTRY_CODE:-}
@@ -220,6 +226,7 @@ services:
         condition: service_healthy
     volumes:
       - storage_data:/var/lib/callcenter/storage
+      - sip_config:/var/lib/callcenter/sip:U
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -227,21 +234,34 @@ services:
       start_period: 20s
       retries: 12
 
-  # The SIP gateway for a phone company's trunk, such as Ethio Telecom's. It starts
-  # once phone-line.sh has written its settings into ./sip and COMPOSE_PROFILES=sip.
+  # The SIP gateway for a phone company's trunk, such as Ethio Telecom's. It waits for
+  # the worker's settings and reloads when the dashboard changes a line.
   sip:
-    profiles: ["sip"]
     mem_limit: 192m
     image: docker.io/andrius/asterisk:22
     restart: unless-stopped
     # SIP and its audio need the server's own address and ports.
     network_mode: host
     user: "0:0"
-    command: ["/usr/sbin/asterisk", "-f", "-U", "root", "-G", "root"]
+    command:
+      - /bin/sh
+      - -c
+      - |
+        until [ -f /etc/asterisk/pjsip.conf ]; do sleep 2; done
+        /usr/sbin/asterisk -f -U root -G root &
+        pid=$$!
+        trap 'kill $$pid' TERM INT
+        last=$$(cat /etc/asterisk/*.conf | cksum)
+        while kill -0 $$pid 2>/dev/null; do
+          sleep 3
+          now=$$(cat /etc/asterisk/*.conf | cksum)
+          if [ "$$now" != "$$last" ]; then last=$$now; /usr/sbin/asterisk -rx 'core reload' >/dev/null 2>&1; fi
+        done
     volumes:
-      - ./sip:/etc/asterisk:ro,z
+      - sip_config:/etc/asterisk:ro
 
 volumes:
   postgres_data:
   redis_data:
   storage_data:
+  sip_config:

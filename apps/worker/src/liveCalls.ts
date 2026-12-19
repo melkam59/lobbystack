@@ -735,7 +735,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       const form = new URLSearchParams(await readBody(request));
       if (request.method !== "POST" || !sameSecret(form.get("token"), process.env.SIP_GATEWAY_TOKEN)) return text(401, SIP_REFUSED);
       // A trunk with one number may send its own name for it, so that number is tried too.
-      const to = [...new Set([sipPhone(form.get("to")), sipPhone(process.env.SIP_NUMBER)].filter((phone): phone is string => phone !== undefined))];
+      const to = [...new Set([sipPhone(form.get("to")), sipPhone(form.get("line")), sipPhone(process.env.SIP_NUMBER)].filter((phone): phone is string => phone !== undefined))];
       const lineId = await answerPhoneCall({ to, from: sipPhone(form.get("from")), sipCallId: form.get("call")?.slice(0, 200) || undefined });
       text(200, lineId ?? SIP_REFUSED);
     } catch (error) {

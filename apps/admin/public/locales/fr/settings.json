@@ -553,6 +553,28 @@
         "articles_of_incorporation": "Statuts"
       },
       "addOnRequired": "Les numéros de ce pays sont facturés avec le module Numéros supplémentaires."
+    },
+    "ownLine": {
+      "title": "Votre propre ligne téléphonique",
+      "empty": "Aucune ligne connectée.",
+      "connect": "Connecter une ligne",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "remove": "Retirer",
+      "cancel": "Annuler",
+      "dialogTitle": "Votre ligne téléphonique",
+      "number": "Numéro de téléphone",
+      "host": "Serveur SIP",
+      "username": "Nom d'utilisateur",
+      "password": "Mot de passe",
+      "connected": "Ligne téléphonique connectée.",
+      "removed": "Ligne téléphonique retirée.",
+      "removeFailed": "Nous n'avons pas pu retirer la ligne.",
+      "saveFailed": "Nous n'avons pas pu connecter la ligne.",
+      "invalidNumber": "Écrivez le numéro avec + et l'indicatif du pays.",
+      "invalidLine": "Vérifiez les informations de la ligne.",
+      "numberUnavailable": "Ce numéro n'est pas disponible.",
+      "removeTitle": "Retirer {{number}} ?"
     }
   },
   "appearance": {

@@ -553,6 +553,28 @@
         "articles_of_incorporation": "Osnivački akt"
       },
       "addOnRequired": "Brojevi u ovoj zemlji se naplaćuju kroz dodatak Dodatni brojevi."
+    },
+    "ownLine": {
+      "title": "Vaša telefonska linija",
+      "empty": "Nijedna linija nije povezana.",
+      "connect": "Poveži liniju",
+      "edit": "Izmeni",
+      "save": "Sačuvaj",
+      "remove": "Ukloni",
+      "cancel": "Otkaži",
+      "dialogTitle": "Vaša telefonska linija",
+      "number": "Broj telefona",
+      "host": "SIP server",
+      "username": "Korisničko ime",
+      "password": "Lozinka",
+      "connected": "Telefonska linija je povezana.",
+      "removed": "Telefonska linija je uklonjena.",
+      "removeFailed": "Nismo uspeli da uklonimo liniju.",
+      "saveFailed": "Nismo uspeli da povežemo liniju.",
+      "invalidNumber": "Upišite broj sa + i pozivnim brojem zemlje.",
+      "invalidLine": "Proverite podatke o liniji.",
+      "numberUnavailable": "Taj broj nije dostupan.",
+      "removeTitle": "Ukloniti {{number}}?"
     }
   },
   "appearance": {

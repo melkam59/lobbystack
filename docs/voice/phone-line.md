@@ -1,6 +1,6 @@
 # Phone calls over your own SIP trunk
 
-A phone company that isn't Twilio or Telnyx, such as Ethio Telecom, hands over a SIP trunk: a server address, and a username and password or an allowed IP address. `brand/server/phone-line.sh` connects one to the agent. Calls on it run on Gemini, so `GEMINI_API_KEY` must be set (see [gemini.md](gemini.md)).
+A phone company that isn't Twilio or Telnyx, such as Ethio Telecom, hands over a SIP trunk: a server address, and a username and password or an allowed IP address. An owner or admin connects one in the dashboard, on an agent's Phone page under "Your own phone line". Calls on it run on Gemini, so `GEMINI_API_KEY` must be set (see [gemini.md](gemini.md)).
 
 ## How a call works
 
@@ -12,7 +12,7 @@ From there the call is a Gemini call: `GeminiSideband` and `LiveCallController` 
 
 ## Setting it up
 
-Run `phone-line.sh` on the server. It asks for the number, the trunk's details and whether to turn on a test login for a softphone, gives the number to a business, writes Asterisk's settings into `sip/` and starts the gateway. Run it again to change anything. `phone-line.sh status` shows whether the trunk registered, and `phone-line.sh test` places a silent call from the gateway to the agent.
+The dashboard's form takes the number, the SIP server, and the username and password when the trunk has them. The admin gives the number to the agent and passes the details to the worker (`apps/worker/src/phoneLines.ts`), which keeps them in the `sip_config` volume and writes Asterisk's settings there. The gateway reads the same volume and reloads when a file changes. Passwords stay in that volume and never return to the dashboard. On the server, `phone-line.sh status` shows whether each trunk registered, `phone-line.sh tester` turns a softphone test login on or off, and `phone-line.sh test` places a silent call from the gateway to the agent.
 
 The number is a `phone_numbers` row with the carrier `sip_trunk`. No carrier adapter exists for it, so the dashboard can't buy, release or re-route it.
 

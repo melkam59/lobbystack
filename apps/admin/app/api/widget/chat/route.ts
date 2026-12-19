@@ -50,6 +50,7 @@ const CUT_OFF_REPLY: Record<RuntimeLocale, string> = {
   sv: "Förlåt, mitt svar blev avbrutet. Fråga gärna igen, eller lämna ditt namn och nummer så hör någon från teamet av sig.",
   ru: "Извините, мой ответ оборвался. Пожалуйста, спросите ещё раз или оставьте имя и номер, и кто-нибудь из команды с вами свяжется.",
   uk: "Вибачте, мою відповідь обірвано. Будь ласка, запитайте ще раз або залиште ім'я та номер, і хтось із команди з вами зв'яжеться.",
+  am: "ይቅርታ፣ መልሴ ተቋርጧል። እባክዎ እንደገና ይጠይቁ፣ ወይም ስምዎን እና ስልክ ቁጥርዎን ይተዉ፤ ከቡድኑ አንድ ሰው ያገኝዎታል።",
 };
 
 function logGenerationFailure(cause: unknown): void {
