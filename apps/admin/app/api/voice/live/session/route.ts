@@ -1,13 +1,16 @@
+import { randomBytes } from "node:crypto";
+
 import { NextResponse } from "next/server";
 
+import { geminiLiveModel, newGeminiSessionId, usesGeminiVoice } from "@callcenter/agent-core/live/geminiSession";
 import { buildBrowserSessionConfig } from "@callcenter/agent-core/live/session";
 import { withCallLanguage } from "@callcenter/agent-core/live/callLanguage";
 import { businessHasPhoneNumber, checkWebCallRoom, recordBrowserCallRefused, finishLiveCall, getBusinessSnapshotForAgent, getWebVoiceBillingAllowance, recordProspectDemoCallError, recordProspectDemoCallStarted, recordVoiceSnapshotLoaded, startLiveWebCall } from "@callcenter/domain";
 import { isUuid, runtimeLocales, type RuntimeLocale } from "@callcenter/shared";
-import { asApiResponse, readJson } from "@/lib/api-helpers";
+import { asApiResponse, jsonError, readJson } from "@/lib/api-helpers";
 import { browserCallAllowedForRequest, coveredBrowserCall } from "@/lib/browser-call-country";
 import { createWorkerDomainContext } from "@/lib/domain-context";
-import { attachWorkerToLiveSession, endLiveBrowserSession, getLiveClient, requireLivePrototype } from "@/lib/live-prototype";
+import { attachWorkerToLiveSession, endLiveBrowserSession, getLiveClient, LIVE_SOCKET_PATH, requireLivePrototype } from "@/lib/live-prototype";
 import { LIVE_WEB_CALL_WIDGET_IDS, liveSessionEndToken, publicCallCorsHeaders, resolveLiveWebCallAccess, type LiveWebCallRequest } from "@/lib/live-web-call";
 import { requestIpHash } from "@/lib/widget-keys";
 import { enforceWebVoiceRateLimits } from "@/lib/web-voice-policy";
@@ -76,7 +79,8 @@ export async function OPTIONS(request: Request) {
  * widget, prospect demos and the landing site demo. The browser sends its
  * WebRTC offer; we check access, limits and minutes, record the call, create
  * the session with client delegation, hand it to the worker, and return
- * OpenAI's answer.
+ * OpenAI's answer. With VOICE_PROVIDER=gemini the worker opens the session
+ * instead, and the browser gets the address of the socket that carries its audio.
  */
 export async function POST(request: Request) {
   const cors = publicCallCorsHeaders(request.headers.get("origin"));
@@ -135,15 +139,19 @@ export async function POST(request: Request) {
     // Telemetry only; the call doesn't wait for it.
     void Promise.resolve(recordVoiceSnapshotLoaded(domain, { businessId: access.businessId, channel: "web_voice", provider: "openai_live" })).catch(() => undefined);
 
-    const client = getLiveClient();
-    const live = await client.live.create({ session: buildBrowserSessionConfig(snapshot), transport: { type: "webrtc", sdp: body.sdp } });
-    timing.mark("openai");
-    const sessionId = live.session.id;
+    const gemini = usesGeminiVoice();
+    if (gemini && !process.env.GEMINI_API_KEY) throw jsonError("GEMINI_API_KEY is not set.", 503, "gemini_unconfigured");
+    const client = gemini ? undefined : getLiveClient();
+    const live = await client?.live.create({ session: buildBrowserSessionConfig(snapshot), transport: { type: "webrtc", sdp: body.sdp } });
+    if (live) timing.mark("openai");
+    const sessionId = live?.session.id ?? newGeminiSessionId();
+    const socketToken = gemini ? randomBytes(32).toString("base64url") : undefined;
     let callId: string | undefined;
     try {
       const call = await startLiveWebCall(domain, {
         businessId: access.businessId,
         sessionId,
+        ...(gemini ? { liveModel: geminiLiveModel() } : {}),
         widgetId: access.widgetId,
         billable: access.billable,
         limitCallsAtOnce,
@@ -169,19 +177,20 @@ export async function POST(request: Request) {
           ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}),
           ...(access.prospectDemoId ? { intakeOnly: true } : {}),
           ...(body.language ? { language: body.language } : {}),
+          ...(socketToken ? { socketToken } : {}),
         }),
       ]);
       timing.mark("attach");
-      return NextResponse.json({ sessionId, endToken: liveSessionEndToken(sessionId), sdp: live.transport.sdp, agentGreets: Boolean(snapshot.greeting?.trim()), ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}) }, { status: 201, headers: { ...cors, "server-timing": timing.header() } });
+      return NextResponse.json({ sessionId, endToken: liveSessionEndToken(sessionId), ...(live ? { sdp: live.transport.sdp } : { socketUrl: `${LIVE_SOCKET_PATH}?${new URLSearchParams({ session: sessionId, token: socketToken! })}` }), agentGreets: Boolean(snapshot.greeting?.trim()), ...(call.maxDurationMs ? { maxDurationMs: call.maxDurationMs } : {}) }, { status: 201, headers: { ...cors, "server-timing": timing.header() } });
     } catch (error) {
       // The session exists at OpenAI; end it so nothing talks or bills without us.
       // The worker may be the reason the start failed, so OpenAI's own hangup
       // is the fallback.
       await endLiveBrowserSession(sessionId)
-        .catch(() => client.live.sessions.hangup(sessionId))
+        .catch(() => client?.live.sessions.hangup(sessionId))
         .catch((endError: unknown) => console.error("[live] couldn't end a browser session after a failed start", endError instanceof Error ? endError.message : endError));
       // OpenAI bills 15 seconds for creating a WebRTC session, even one that never starts.
-      if (callId) await finishLiveCall(domain, { businessId: access.businessId, callId, seconds: WEBRTC_CREATION_SECONDS, measuredSeconds: 0, end: "setup_failed", channel: "web_voice" }).catch(() => undefined);
+      if (callId) await finishLiveCall(domain, { businessId: access.businessId, callId, seconds: gemini ? 0 : WEBRTC_CREATION_SECONDS, measuredSeconds: 0, end: "setup_failed", channel: "web_voice" }).catch(() => undefined);
       if (access.prospectDemoId) await recordProspectDemoCallError(domain, { businessId: access.businessId, prospectDemoId: access.prospectDemoId, ...(callId ? { callId } : {}), reason: "web_call_start_failed" }).catch(() => undefined);
       const code = typeof error === "object" && error !== null && "code" in error && typeof error.code === "string" ? error.code : undefined;
       if (code === "voice_limit_reached") return denied(402, code, cors);

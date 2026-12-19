@@ -7,6 +7,7 @@ import { defaultSettingsMiddleware, generateText, Output, wrapLanguageModel, typ
 import type { z } from "zod";
 
 const DEFAULT_BASE_URL = "https://api.openai.com/v1";
+const GEMINI_HOST = "generativelanguage.googleapis.com";
 const DEFAULT_MODEL = "gpt-6-luna";
 const DEFAULT_REASONING_EFFORT = "high";
 // The efforts gpt-6-luna accepts.
@@ -26,6 +27,10 @@ type AgentModelEnvironment = Record<string, string | undefined>;
 
 function usesOpenAI(environment: AgentModelEnvironment): boolean {
   return trimTrailingSlashes(environment.AI_CHAT_BASE_URL?.trim() || DEFAULT_BASE_URL) === DEFAULT_BASE_URL;
+}
+
+function usesGemini(environment: AgentModelEnvironment): boolean {
+  return URL.parse(environment.AI_CHAT_BASE_URL?.trim() ?? "")?.hostname === GEMINI_HOST;
 }
 
 // Website chat and calls share one text model, set with the AI_CHAT_* variables.
@@ -104,8 +109,17 @@ export const WEB_CHAT_MAX_OUTPUT_TOKENS = 4_000;
  */
 export const REASONING_WEB_CHAT_MAX_OUTPUT_TOKENS = 25_000;
 
-/** Whether the chat model reasons: OpenAI's Responses API with any effort above none. */
+// Gemini names its lowest effort "minimal" and its highest "xhigh". Written
+// replies think a little by default, since a visitor waits for them.
+function geminiReasoningEffort(environment: AgentModelEnvironment): string {
+  if (!environment.AI_CHAT_REASONING_EFFORT?.trim()) return DEFAULT_TASK_REASONING_EFFORT;
+  const effort = reasoningEffort(environment);
+  return effort === "none" ? "minimal" : effort === "max" ? "xhigh" : effort;
+}
+
+/** Whether the chat model reasons: OpenAI's Responses API with any effort above none, or Gemini, which counts its thinking too. */
 function chatModelReasons(environment: AgentModelEnvironment): boolean {
+  if (usesGemini(environment)) return true;
   return usesOpenAI(environment) && reasoningEffort(environment) !== "none";
 }
 
@@ -269,6 +283,15 @@ export function createAgentModel(environment: AgentModelEnvironment = process.en
     return wrapLanguageModel({
       model: createOpenAI(transport).responses(model),
       middleware: defaultSettingsMiddleware({ settings: { providerOptions: { openai } } }),
+    });
+  }
+  if (usesGemini(environment)) {
+    // Gemini's endpoint enforces a JSON schema, which summaries rely on, and
+    // its models are tuned for their own default temperature.
+    const gemini = createOpenAICompatible({ name: "gemini", baseURL, ...transport, supportsStructuredOutputs: true });
+    return wrapLanguageModel({
+      model: gemini.chatModel(model),
+      middleware: defaultSettingsMiddleware({ settings: { providerOptions: { gemini: { reasoningEffort: geminiReasoningEffort(environment) } } } }),
     });
   }
   const provider = createOpenAICompatible({ name, baseURL, ...transport });

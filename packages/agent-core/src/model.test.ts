@@ -20,6 +20,21 @@ describe("createAgentModel", () => {
     expect(createAgentModel({ OPENAI_API_KEY: "sk-test", AI_CHAT_BASE_URL: "https://api.openai.com/v1//" })).toMatchObject({ provider: "openai.responses" });
   });
 
+  it("reaches Gemini with a reasoning effort it knows", async () => {
+    const gemini = { AI_CHAT_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai", AI_CHAT_API_KEY: "key", AI_CHAT_MODEL: "gemini-helium" };
+    const fetched = vi.fn(async (_url: unknown, _init?: RequestInit) => Response.json({ id: "1", object: "chat.completion", created: 1, model: "gemini-helium", choices: [{ index: 0, message: { role: "assistant", content: "Hi" }, finish_reason: "stop" }] }));
+    vi.stubGlobal("fetch", fetched);
+    const efforts: unknown[] = [];
+    for (const effort of [undefined, "none", "max"]) {
+      await generateText({ model: createAgentModel({ ...gemini, ...(effort ? { AI_CHAT_REASONING_EFFORT: effort } : {}) })!, prompt: "Hello" });
+      efforts.push((JSON.parse(String(fetched.mock.lastCall![1]!.body)) as { reasoning_effort?: string }).reasoning_effort);
+    }
+    vi.unstubAllGlobals();
+    expect(String(fetched.mock.calls[0]![0])).toBe("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions");
+    expect(efforts).toEqual(["low", "minimal", "xhigh"]);
+    expect(writtenReplyMaxOutputTokens(gemini)).toBe(REASONING_WEB_CHAT_MAX_OUTPUT_TOKENS);
+  });
+
   it("needs a key to reach OpenAI", () => {
     expect(createAgentModel({})).toBeUndefined();
   });

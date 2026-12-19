@@ -43,6 +43,7 @@ const CHANNEL_RULE_TITLES: Record<RuntimeLocale, Record<RuleChannel, string>> = 
   sv: { voice: "I samtal", sms: "I sms", web_chat: "I webbchatten", instagram: "På Instagram" },
   ru: { voice: "Во время звонков", sms: "В SMS", web_chat: "В чате на сайте", instagram: "В Instagram" },
   uk: { voice: "Під час дзвінків", sms: "В SMS", web_chat: "У чаті на сайті", instagram: "В Instagram" },
+  am: { voice: "በስልክ ጥሪዎች", sms: "በጽሑፍ መልእክቶች", web_chat: "በድረ ገጽ ውይይት", instagram: "በኢንስታግራም" },
 };
 
 /** The title a rule kept to one channel gets when code adds it for the business, in the business's language. */

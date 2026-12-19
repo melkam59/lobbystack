@@ -9,7 +9,7 @@ import { apiRuleReorderSchema } from "./publicApi/schemas";
 import { RULES_MAX, RULES_REORDER_MAX } from "./agentSettings";
 import { channelRuleTitle, channelRuleTitles, ruleChannelOf, ruleChannels } from "./ruleChannels";
 
-const migration = readFileSync(fileURLToPath(new URL("../../db/migrations/0203_rule_channels.sql", import.meta.url)), "utf8");
+const migration = readFileSync(fileURLToPath(new URL("../../db/migrations/0261_amharic_caller_language.sql", import.meta.url)), "utf8");
 
 describe("channelRuleTitle", () => {
   it("names each channel in every caller language", () => {
@@ -20,7 +20,7 @@ describe("channelRuleTitle", () => {
     expect(channelRuleTitle("instagram", "en")).toBe("On Instagram");
   });
 
-  it("titles rules as migration 0203 does", () => {
+  it("titles rules as migration 0261 does", () => {
     for (const [locale, titles] of Object.entries(channelRuleTitles())) {
       const row = `('${locale}', ${ruleChannels.map((channel) => `'${titles[channel].replaceAll("'", "''")}'`).join(", ")})`;
       expect(migration).toContain(row);

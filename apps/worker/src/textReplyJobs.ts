@@ -44,6 +44,7 @@ const TEXT_REPLY_DISCLOSURE: Record<RuntimeLocale, (name: string) => string> = {
   sv: (name) => `Automatisk assistent för ${name}. Svara STOP för att avregistrera dig.`,
   ru: (name) => `Автоматический помощник компании ${name}. Ответьте STOP, чтобы отписаться.`,
   uk: (name) => `Автоматичний помічник компанії ${name}. Надішліть STOP, щоб відписатися.`,
+  am: (name) => `የ${name} አውቶማቲክ ረዳት። ለማቆም STOP ብለው ይመልሱ።`,
 };
 
 export async function replyToTextMessage(domain: DomainContext, job: JobEnvelope, options: { model?: LanguageModel } = {}, execution: { isFinalAttempt?: boolean } = {}): Promise<JobResult> {

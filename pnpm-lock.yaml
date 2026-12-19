@@ -609,6 +609,9 @@ importers:
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
+      '@types/ws':
+        specifier: ^8.18.2
+        version: 8.18.2
       posthog-node:
         specifier: 5.55.0
         version: 5.55.0(rxjs@7.8.2)

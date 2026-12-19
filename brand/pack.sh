@@ -18,5 +18,5 @@ mkdir -p "$out/admin/${helpers#"$PWD"/}" && cp -R "$helpers/." "$out/admin/${hel
 mkdir -p "$out/admin/apps/admin/public"
 tar -C apps/admin/public --exclude=./illustrations --exclude=./screenshots -cf - . | tar -C "$out/admin/apps/admin/public" -xf -
 find "$out" -type f \( -name '*.map' -o -name '*.nft.json' \) -delete
-cp brand/one-origin.cjs "$out/admin/"
+cp brand/one-origin.cjs brand/live-socket.cjs "$out/admin/"
 echo "$SERVICE_VERSION" > "$out/VERSION"; du -sh "$out"/*

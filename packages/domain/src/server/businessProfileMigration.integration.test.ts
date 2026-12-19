@@ -33,7 +33,8 @@ async function rollbackTest(run: (tx: DatabaseTransaction) => Promise<void>) {
 
 describe("migration 0220", () => {
   it("writes the same entry titles as the code", () => {
-    for (const title of Object.values(BUSINESS_SUMMARY_ENTRY_TITLES)) expect(migration).toContain(`'${title.replace(/'/g, "''")}'`);
+    // Amharic became a caller language after this migration.
+    for (const [locale, title] of Object.entries(BUSINESS_SUMMARY_ENTRY_TITLES)) if (locale !== "am") expect(migration).toContain(`'${title.replace(/'/g, "''")}'`);
   });
 });
 

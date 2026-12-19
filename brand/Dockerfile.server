@@ -25,4 +25,4 @@ ENV PORT=3000 HOSTNAME=0.0.0.0
 COPY --chown=callcenter:callcenter admin/ ./
 USER callcenter
 EXPOSE 3000
-CMD ["node", "--require", "/app/one-origin.cjs", "apps/admin/server.js"]
+CMD ["node", "--require", "/app/one-origin.cjs", "--require", "/app/live-socket.cjs", "apps/admin/server.js"]

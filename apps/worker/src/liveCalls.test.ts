@@ -1,7 +1,9 @@
 import { Readable } from "node:stream";
-import type { IncomingMessage, ServerResponse } from "node:http";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import type { AddressInfo } from "node:net";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { WebSocket } from "ws";
 
 const mocks = vi.hoisted(() => ({
   controllers: 0,
@@ -24,6 +26,8 @@ const mocks = vi.hoisted(() => ({
   lastLiveCallSequence: vi.fn(async (..._args: unknown[]) => 0),
   extendLiveCallReservation: vi.fn(async (..._args: unknown[]) => 300),
   checkNumberTrialMinutes: vi.fn(async (..._args: unknown[]) => false),
+  join: vi.fn((..._args: unknown[]) => true),
+  geminiOptions: [] as Array<{ config: Promise<unknown> }>,
 }));
 
 vi.mock("@callcenter/agent-core", async () => ({
@@ -46,6 +50,14 @@ vi.mock("@callcenter/agent-core", async () => ({
   SessionEventIds: (await import("../../../packages/agent-core/src/live/sidebandEvents")).SessionEventIds,
   SILENCE_CHECK_IN_MS: 8_000,
   SILENCE_TIMEOUT_MS: 8_000,
+  isGeminiSession: (sessionId: string) => sessionId.startsWith("gemini_"),
+  geminiLiveModel: () => "gemini-live-1",
+  buildGeminiSessionConfig: (snapshot: { greeting: string }) => ({ instructions: snapshot.greeting, voiceName: "Kore" }),
+  GeminiSideband: class {
+    join = mocks.join;
+    asSideband = () => this;
+    constructor(options: { config: Promise<unknown> }) { mocks.geminiOptions.push(options); }
+  },
   LiveCallController: class {
     endSession = vi.fn();
     end = vi.fn((_reason: string) => undefined);
@@ -201,6 +213,50 @@ describe("createLiveCallHandler", () => {
     await handler.handle(attachRequest({ sessionId: "live_lang", businessId: "biz_1", callId: "call_1", channel: "web_voice", language: "fr" }), response());
     const controller = mocks.controllers_.at(-1)!;
     await expect(controller.options.setup as Promise<unknown>).resolves.toMatchObject({ greeting: "fr: Hi" });
+  });
+
+  it("runs a Gemini call without OpenAI, and lets one browser in with the call's token", async () => {
+    vi.stubEnv("LIVE_PROTOTYPE_ENABLED", "true");
+    vi.stubEnv("INTERNAL_SERVICE_TOKEN", "token");
+    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "gemini-key");
+    mocks.snapshot.mockResolvedValue({ businessId: "biz_1", greeting: "Hi" });
+    const handler = createLiveCallHandler({ domain: { db: {} as never } });
+    const reply = response();
+    await handler.handle(attachRequest({ sessionId: "gemini_1", businessId: "biz_1", callId: "call_g", channel: "web_voice", language: "am", socketToken: "browser-token" }), reply);
+    expect(reply.writeHead).toHaveBeenCalledWith(202, expect.anything());
+    const { options } = mocks.controllers_.at(-1)!;
+    expect(options).not.toHaveProperty("client");
+    expect((options.connect as () => unknown)()).toBeDefined();
+    await expect(mocks.geminiOptions.at(-1)!.config).resolves.toEqual({ instructions: "am: Hi", voiceName: "Kore" });
+
+    const server = createServer();
+    server.on("upgrade", handler.handleUpgrade);
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const address = `ws://127.0.0.1:${(server.address() as AddressInfo).port}/internal/live/socket`;
+    const outcome = (query: string) => new Promise<string>((resolve) => {
+      const browser = new WebSocket(`${address}?${query}`);
+      browser.on("open", () => { browser.terminate(); resolve("open"); });
+      browser.on("error", (error) => resolve(error.message));
+    });
+    try {
+      expect(await outcome("session=gemini_1&token=wrong")).toContain("403");
+      expect(await outcome("session=gemini_2&token=browser-token")).toContain("403");
+      expect(await outcome("session=gemini_1&token=browser-token")).toBe("open");
+      expect(await outcome("session=gemini_1&token=browser-token")).toContain("403");
+      expect(mocks.join).toHaveBeenCalledOnce();
+    } finally {
+      server.close();
+    }
+
+    vi.spyOn(console, "info").mockImplementation(() => undefined);
+    (options.onClose as (summary: unknown) => void)({ sessionId: "gemini_1", durationMs: 4_000, delegations: [], billedSeconds: 4, usageConfirmed: true, closeReason: "remote_hangup", end: "caller_hung_up" });
+    await vi.waitFor(() => expect(mocks.finishLiveCall).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ callId: "call_g", seconds: 4 })));
+    // Gemini keeps no recording to fetch.
+    expect(mocks.finishLiveCall.mock.lastCall![1]).not.toHaveProperty("recording");
+    mocks.closeLiveSession.mockClear();
+    await handler.handle(attachRequest({ sessionId: "gemini_gone" }, "/internal/live/end"), response());
+    expect(mocks.closeLiveSession).not.toHaveBeenCalled();
   });
 
   it("blocks an abusive caller before the call ends, but not a spammer", async () => {
@@ -1111,6 +1167,7 @@ describe("providerSeconds", () => {
   it("assumes OpenAI's 15-second WebRTC minimum when no usage arrived", () => {
     expect(providerSeconds({ durationMs: 5_472, usageConfirmed: false }, "web_voice")).toBe(15);
     expect(providerSeconds({ durationMs: 90_000, usageConfirmed: false }, "web_voice")).toBe(90);
+    expect(providerSeconds({ durationMs: 5_000, usageConfirmed: false }, "web_voice", true)).toBe(5);
   });
 
   it("uses the measured length for a phone call without any usage", () => {

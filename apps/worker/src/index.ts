@@ -174,6 +174,7 @@ async function main(): Promise<void> {
   const domain = createWorkerDomainContext({ db: database.db, snapshotCache: getWorkerSnapshotCache(), brandChanges: brandChangePublisher, smsCodeCounter: workerSmsCodeCounter, ...(embeddings ? { embeddings } : {}), ...(reranker ? { reranker } : {}) });
   const liveCalls = createLiveCallHandler({ domain, attachLock: realtime });
   routes = liveCalls.handle;
+  health.on("upgrade", liveCalls.handleUpgrade);
   const email = createEmailProvider();
   // Every carrier with credentials, routed by TELEPHONY_* (docs/voice/runtime.md). Malformed routing fails the boot.
   const telephony = createTelephony(process.env);

@@ -28,10 +28,21 @@ x-runtime-env: &runtime-env
   OTP_HASH_SECRET: ${OTP_HASH_SECRET:?missing from .env}
   INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?missing from .env}
   CALLCENTER_DISPATCHER_PASSWORD: ${CALLCENTER_DISPATCHER_PASSWORD:?missing from .env}
-  # GPT-Live answers browser test calls with this key; text replies and
-  # knowledge embeddings use it too.
-  OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+  # Who answers browser calls: gemini (set-gemini-key.sh), or OpenAI's GPT-Live when it's empty (set-key.sh).
+  VOICE_PROVIDER: ${VOICE_PROVIDER:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_LIVE_MODEL: ${GEMINI_LIVE_MODEL:-}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
   LIVE_PROTOTYPE_ENABLED: "true"
+  # Text replies, and the answers behind a call. Empty means OpenAI with the key above.
+  AI_CHAT_API_KEY: ${AI_CHAT_API_KEY:-}
+  AI_CHAT_BASE_URL: ${AI_CHAT_BASE_URL:-}
+  AI_CHAT_PROVIDER_NAME: ${AI_CHAT_PROVIDER_NAME:-}
+  # Knowledge search.
+  AI_EMBEDDING_API_KEY: ${AI_EMBEDDING_API_KEY:-}
+  AI_EMBEDDING_BASE_URL: ${AI_EMBEDDING_BASE_URL:-}
+  AI_EMBEDDING_MODEL: ${AI_EMBEDDING_MODEL:-}
+  AI_EMBEDDING_PROVIDER_NAME: ${AI_EMBEDDING_PROVIDER_NAME:-}
   AI_CHAT_MODEL: ${AI_CHAT_MODEL:-}
   AI_CHAT_REASONING_EFFORT: ${AI_CHAT_REASONING_EFFORT:-}
   # Phone calls, all optional. Twilio sends calls to OpenAI over an Elastic SIP

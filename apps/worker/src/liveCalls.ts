@@ -1,7 +1,8 @@
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import type { Duplex } from "node:stream";
 
-import { callerIsDone, callerIsLeaving, closeLiveSession, createAgentModel, createConversationAgent, LIVE_MODEL_ATTEMPT_TIMEOUT_MS, LiveCallController, liveDelegationEnvironment, liveLanguage, SessionEventIds, SILENCE_CHECK_IN_MS, SILENCE_TIMEOUT_MS, supportsStructuredLiveAnswers, WRAP_UP_MAX_MS, type AgentChannel, type CallControl, type KeypadPasscodeCheck, type LiveCallSetup, type LiveCallSummary, withCallLanguage, withSafetyIdentifier } from "@callcenter/agent-core";
+import { buildGeminiSessionConfig, callerIsDone, callerIsLeaving, closeLiveSession, createAgentModel, createConversationAgent, geminiLiveModel, GeminiSideband, isGeminiSession, LIVE_MODEL_ATTEMPT_TIMEOUT_MS, LiveCallController, liveDelegationEnvironment, liveLanguage, SessionEventIds, SILENCE_CHECK_IN_MS, SILENCE_TIMEOUT_MS, supportsStructuredLiveAnswers, WRAP_UP_MAX_MS, type AgentChannel, type CallControl, type KeypadPasscodeCheck, type LiveCallSetup, type LiveCallSummary, withCallLanguage, withSafetyIdentifier } from "@callcenter/agent-core";
 import {
   blockLiveCaller,
   checkNumberTrialMinutes,
@@ -20,13 +21,18 @@ import {
 import { renewVoicePresenceGateway, updateVoicePresence } from "@callcenter/jobs";
 import { MAX_PHONE_CALL_MS, normalizeAppointmentChangePolicy, runtimeLocales, type RuntimeLocale } from "@callcenter/shared";
 import OpenAI from "openai";
+import { WebSocketServer } from "ws";
 
 import { recordLiveCallLatency, recordLiveDelegation, recordLiveDelegationGeneration } from "./liveCallTelemetry";
 
 export const LIVE_ATTACH_PATH = "/internal/live/attach";
 /** Ends a browser session with session.close, for the admin, which has no sideband. */
 export const LIVE_END_PATH = "/internal/live/end";
+/** Where the browser's side of a Gemini call connects, through the dashboard's own address. */
+export const LIVE_SOCKET_PATH = "/internal/live/socket";
 const MAX_BODY_BYTES = 16 * 1024;
+// A browser sends 40 milliseconds of audio at a time, and one kind of short text.
+const MAX_SOCKET_MESSAGE_BYTES = 32 * 1024;
 
 /** Where the call came from: a phone number (SIP) or a browser (WebRTC). */
 type LiveChannel = Extract<AgentChannel, "voice" | "web_voice">;
@@ -57,6 +63,8 @@ type AttachRequest = {
    * no greeting.
    */
   resume?: boolean;
+  /** Lets the caller's browser connect its audio to a Gemini call, once. */
+  socketToken?: string;
   /** Set when this worker took the call over after its owner died. Never parsed from HTTP. */
   recovery?: OpenLiveCall;
 };
@@ -100,10 +108,10 @@ const WEBRTC_MINIMUM_SECONDS = 15;
  * Without that, the latest usage update can lag the real end, so the larger of
  * it and our own measurement stands in.
  */
-export function providerSeconds(summary: Pick<LiveCallSummary, "billedSeconds" | "durationMs" | "usageConfirmed">, channel: LiveChannel): number {
+export function providerSeconds(summary: Pick<LiveCallSummary, "billedSeconds" | "durationMs" | "usageConfirmed">, channel: LiveChannel, gemini = false): number {
   if (summary.usageConfirmed && summary.billedSeconds !== undefined) return summary.billedSeconds;
   const measured = Math.max(summary.durationMs / 1000, summary.billedSeconds ?? 0);
-  return channel === "web_voice" ? Math.max(WEBRTC_MINIMUM_SECONDS, measured) : measured;
+  return channel === "web_voice" && !gemini ? Math.max(WEBRTC_MINIMUM_SECONDS, measured) : measured;
 }
 
 /** A shared lock, so duplicate attaches on different worker instances answer a session once. */
@@ -149,7 +157,10 @@ export function isLivePrototypeEnabled(): boolean {
 }
 
 function tokenMatches(presented: string | undefined): boolean {
-  const expected = process.env.INTERNAL_SERVICE_TOKEN;
+  return sameSecret(presented, process.env.INTERNAL_SERVICE_TOKEN);
+}
+
+function sameSecret(presented: string | null | undefined, expected: string | undefined): boolean {
   if (!expected || !presented) return false;
   const left = Buffer.from(presented);
   const right = Buffer.from(expected);
@@ -183,6 +194,7 @@ export function parseAttachRequest(raw: string): AttachRequest | undefined {
     ...(body.intakeOnly === true ? { intakeOnly: true } : {}),
     ...(typeof body.language === "string" && (runtimeLocales as readonly string[]).includes(body.language) ? { language: body.language as RuntimeLocale } : {}),
     ...(body.resume === true ? { resume: true } : {}),
+    ...(typeof body.socketToken === "string" && body.socketToken ? { socketToken: body.socketToken } : {}),
   };
 }
 
@@ -202,6 +214,9 @@ function logError(sessionId: string, what: string) {
  */
 export function createLiveCallHandler(input: { domain: DomainContext; attachLock?: AttachLock }) {
   const active = new Map<string, { request: AttachRequest; controller: LiveCallController }>();
+  // Gemini calls whose browser hasn't connected its audio yet.
+  const awaitingBrowser = new Map<string, { token: string; sideband: GeminiSideband }>();
+  const browserSockets = new WebSocketServer({ noServer: true, maxPayload: MAX_SOCKET_MESSAGE_BYTES, perMessageDeflate: false });
   // Sessions whose attach is still loading, so an overlapping duplicate attach
   // doesn't open a second sideband that would answer the same delegations.
   const starting = new Set<string>();
@@ -287,7 +302,10 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
   }
 
   async function attach(request: AttachRequest): Promise<void> {
-    if (!client || !model) throw new Error("OPENAI_API_KEY and a text model are required for live calls.");
+    if (!model) throw new Error("A text model is required for live calls.");
+    if (isGeminiSession(request.sessionId)) {
+      if (!process.env.GEMINI_API_KEY || !request.socketToken) throw new Error("GEMINI_API_KEY and a socket token are required for Gemini calls.");
+    } else if (!client) throw new Error("OPENAI_API_KEY is required for live calls.");
     if (active.has(request.sessionId) || starting.has(request.sessionId)) return;
     // Counted from here, so a drain that starts during the lock wait waits for this call.
     starting.add(request.sessionId);
@@ -316,7 +334,8 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
    * goes through; when it can't connect at all, the next run tries again.
    */
   async function recover(orphan: OpenLiveCall): Promise<LiveRecoveryOutcome> {
-    if (draining || !client || !model || !input.attachLock) return "skipped";
+    const gemini = isGeminiSession(orphan.sessionId);
+    if (draining || (!client && !gemini) || !model || !input.attachLock) return "skipped";
     if (active.has(orphan.sessionId) || starting.has(orphan.sessionId)) return "owned";
     if (Date.now() - orphan.lastActivityAt.getTime() < RECENT_ACTIVITY_MS) return "owned";
     starting.add(orphan.sessionId);
@@ -330,13 +349,19 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
         releaseAttachLock(orphan.sessionId);
         return "skipped";
       }
+      // The worker carried a Gemini call's audio, so the call ended with it.
+      if (gemini) {
+        await finishOrphan(orphan, "session_gone");
+        releaseAttachLock(orphan.sessionId);
+        return "finished";
+      }
       // Nobody tops the reservation up once its owner died, so a call that ran
       // past it asks for one more slice before it's hung up.
       const elapsedMs = Date.now() - orphan.startedAt.getTime();
       if (orphan.slicedReservation && orphan.reservedSeconds * 1_000 <= elapsedMs) orphan = { ...orphan, reservedSeconds: orphan.reservedSeconds + await extendLiveCallReservation(input.domain, { businessId: orphan.businessId, callId: orphan.callId }) };
       const remainingMs = orphan.reservedSeconds * 1_000 - elapsedMs;
       if (remainingMs <= 0) {
-        await hangUpOrphan(client, orphan);
+        await hangUpOrphan(client!, orphan);
         await finishOrphan(orphan, "past_reservation");
         releaseAttachLock(orphan.sessionId);
         return "finished";
@@ -386,18 +411,18 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
     const completed = await finishLiveCall(input.domain, {
       businessId: orphan.businessId,
       callId: orphan.callId,
-      seconds: providerSeconds({ durationMs: measuredSeconds * 1_000, usageConfirmed: false }, orphan.channel),
+      seconds: providerSeconds({ durationMs: measuredSeconds * 1_000, usageConfirmed: false }, orphan.channel, isGeminiSession(orphan.sessionId)),
       measuredSeconds,
       end: "connection_lost",
       endedAt: new Date(orphan.startedAt.getTime() + measuredSeconds * 1_000),
       channel: orphan.channel,
-      // OpenAI may still have the session stored, ended or not.
-      recording: { sessionId: orphan.sessionId },
+      // OpenAI may still have the session stored, ended or not. Gemini stores none.
+      ...(isGeminiSession(orphan.sessionId) ? {} : { recording: { sessionId: orphan.sessionId } }),
     });
     console.info(JSON.stringify({ event: "live.orphan_finished", sessionId: orphan.sessionId, callId: orphan.callId, channel: orphan.channel, reason, measuredSeconds, completed }));
   }
 
-  async function startCall(request: AttachRequest, client: OpenAI, model: NonNullable<ReturnType<typeof createAgentModel>>): Promise<void> {
+  async function startCall(request: AttachRequest, client: OpenAI | undefined, model: NonNullable<ReturnType<typeof createAgentModel>>): Promise<void> {
     // OpenAI replays only the last 3 seconds to a new sideband, so it connects
     // first and the business loads alongside.
     // Every attach is for a call that started, so an agent archived since then
@@ -405,6 +430,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
     // instructions, and they can't change during a session.
     const snapshotLoad = getBusinessSnapshotForAgent(input.domain, { businessId: request.businessId, agentId: request.agentId, underWay: true });
     const phone = request.channel === "voice";
+    const gemini = isGeminiSession(request.sessionId);
     const call = { businessId: request.businessId, callId: request.callId };
     const telemetryCall = { ...call, channel: request.channel, ...(request.conversationId ? { conversationId: request.conversationId } : {}) };
     const recovery = request.recovery;
@@ -491,14 +517,14 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
         // a hangup goes through. A connection that never opened, or a failed
         // hangup, leaves the call to the next recovery run. The reserved
         // length bounds those retries: past it, recover() hangs up and finishes.
-        if (summary.closeReason === "no_session_events" && (await hangUpOrphan(client, recovery))) return await finishOrphan(recovery, "session_gone");
+        if (summary.closeReason === "no_session_events" && (await hangUpOrphan(client!, recovery))) return await finishOrphan(recovery, "session_gone");
         console.warn(JSON.stringify({ event: "live.recovery_deferred", sessionId: request.sessionId, callId: request.callId, closeReason: summary.closeReason, note: "The next recovery run tries again." }));
         return;
       }
       // A recovered call ran from its original start. OpenAI's usage in
       // session.closed covers the whole session, so it still decides when present.
       const durationMs = recovery ? Date.now() - recovery.startedAt.getTime() : summary.durationMs;
-      const seconds = providerSeconds({ ...summary, durationMs }, request.channel);
+      const seconds = providerSeconds({ ...summary, durationMs }, request.channel, gemini);
       // Only the write that finishes the call queues the recording copy, so a
       // late retry that re-attaches to an ended call doesn't copy it twice.
       const completed = await finishLiveCall(input.domain, {
@@ -507,7 +533,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
         measuredSeconds: durationMs / 1000,
         end: summary.end,
         channel: request.channel,
-        recording: { sessionId: request.sessionId },
+        ...(gemini ? {} : { recording: { sessionId: request.sessionId } }),
         ...(phone && summary.sessionModel ? { confirmedModel: summary.sessionModel } : {}),
       });
       // A recovered call missed its start, so its latency would mislead.
@@ -516,8 +542,24 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       if (completed) void checkNumberTrialMinutes(input.domain, { businessId: call.businessId }).catch(logError(request.sessionId, "trial minutes check failed"));
     };
 
+    let connect: (() => ReturnType<GeminiSideband["asSideband"]>) | undefined;
+    if (gemini) {
+      const sideband = new GeminiSideband({
+        sessionId: request.sessionId,
+        apiKey: process.env.GEMINI_API_KEY!,
+        model: geminiLiveModel(),
+        config: snapshotLoad.then((loaded) => {
+          if (!loaded) throw new Error("The business has no published snapshot.");
+          return buildGeminiSessionConfig(withCallLanguage(loaded, request.language));
+        }),
+      });
+      awaitingBrowser.set(request.sessionId, { token: request.socketToken!, sideband });
+      connect = () => sideband.asSideband();
+    }
+
     controller = new LiveCallController({
-      client,
+      ...(client ? { client } : {}),
+      ...(connect ? { connect } : {}),
       sessionId: request.sessionId,
       phone,
       setup,
@@ -541,6 +583,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       },
       onClose: (summary) => {
         active.delete(request.sessionId);
+        awaitingBrowser.delete(request.sessionId);
         // A detached call belongs to the worker that took it over, with its
         // presence, attach lock and call record.
         if (summary.closeReason === "detached") {
@@ -583,7 +626,8 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       call.controller.endSession();
       return;
     }
-    if (client) await closeLiveSession(client, sessionId);
+    // A Gemini session lives in its worker, so there is nothing left to close.
+    if (client && !isGeminiSession(sessionId)) await closeLiveSession(client, sessionId);
   }
 
   async function handle(request: IncomingMessage, response: ServerResponse): Promise<boolean> {
@@ -634,8 +678,27 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
     return true;
   }
 
+  /**
+   * Connects a browser's audio to its Gemini call. The token came with the
+   * attach, and only the response that started the call carries it. It works once.
+   */
+  function handleUpgrade(request: IncomingMessage, socket: Duplex, head: Buffer): void {
+    const url = new URL(request.url ?? "/", "http://localhost");
+    const sessionId = url.searchParams.get("session") ?? "";
+    const waiting = url.pathname === LIVE_SOCKET_PATH ? awaitingBrowser.get(sessionId) : undefined;
+    if (!waiting || !sameSecret(url.searchParams.get("token"), waiting.token)) {
+      socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
+      return;
+    }
+    awaitingBrowser.delete(sessionId);
+    browserSockets.handleUpgrade(request, socket, head, (browser) => {
+      if (!waiting.sideband.join(browser)) browser.close(1000);
+    });
+  }
+
   return {
     handle,
+    handleUpgrade,
     recover,
     activeCalls: () => active.size,
     /**

@@ -36,6 +36,7 @@ vi.mock("@/lib/live-web-call", async (original) => ({ ...(await original<typeof 
 vi.mock("@/lib/web-voice-policy", () => ({ enforceWebVoiceRateLimits: mocks.rateLimit }));
 vi.mock("@/lib/domain-context", () => ({ createWorkerDomainContext: () => ({ db: {} }) }));
 vi.mock("@/lib/live-prototype", () => ({
+  LIVE_SOCKET_PATH: "/api/voice/live/socket",
   requireLivePrototype: vi.fn(),
   attachWorkerToLiveSession: mocks.attach,
   endLiveBrowserSession: mocks.hangup,
@@ -171,6 +172,34 @@ describe("POST /api/voice/live/session", () => {
     // OpenAI bills 15 seconds for creating the WebRTC session; the caller heard nothing.
     expect(mocks.finishLiveCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ callId: "call_1", seconds: 15, measuredSeconds: 0, end: "setup_failed", channel: "web_voice" }));
     expect(mocks.recordProspectDemoCallError).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ prospectDemoId: "demo_1", callId: "call_1", reason: "web_call_start_failed" }));
+  });
+
+  it("runs the call on Gemini when that's the voice provider, with a one-time socket address", async () => {
+    vi.stubEnv("VOICE_PROVIDER", "gemini");
+    vi.stubEnv("GEMINI_API_KEY", "key");
+    mocks.access.mockResolvedValue({ businessId: "biz_1", origin: "https://admin.callcenter.test", widgetId: "callcenter-dashboard-test-call", dashboardTestCall: true, billable: true });
+    const response = await start("callcenter-dashboard-test-call");
+    expect(response.status).toBe(201);
+    const body = (await response.json()) as { sessionId: string; socketUrl: string };
+    expect(body).not.toHaveProperty("sdp");
+    expect(mocks.create).not.toHaveBeenCalled();
+    expect(body.sessionId).toMatch(/^gemini_/);
+    const socket = new URL(body.socketUrl, "https://admin.callcenter.test");
+    expect(socket.pathname).toBe("/api/voice/live/socket");
+    expect(socket.searchParams.get("session")).toBe(body.sessionId);
+    expect(mocks.startLiveWebCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ sessionId: body.sessionId, liveModel: "gemini-live-1" }));
+    expect(mocks.attach).toHaveBeenCalledWith(expect.objectContaining({ sessionId: body.sessionId, socketToken: socket.searchParams.get("token") }));
+
+    // A call that never reached the worker costs nothing on Gemini.
+    mocks.attach.mockRejectedValue(new Error("Worker attach failed with status 500."));
+    mocks.hangup.mockRejectedValue(new Error("Worker end failed with status 500."));
+    expect((await start("callcenter-dashboard-test-call")).status).toBe(500);
+    expect(mocks.openaiHangup).not.toHaveBeenCalled();
+    expect(mocks.finishLiveCall).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ seconds: 0 }));
+
+    vi.stubEnv("GEMINI_API_KEY", "");
+    expect((await start("callcenter-dashboard-test-call")).status).toBe(503);
+    vi.unstubAllEnvs();
   });
 
   it("falls back to OpenAI's hangup when the worker can't close the session either", async () => {

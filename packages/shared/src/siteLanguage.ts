@@ -19,6 +19,7 @@ const COMMON_WORDS: Record<RuntimeLocale, ReadonlySet<string>> = {
   sv: new Set("och att det som en på är för med till av den vi har inte ni du".split(" ")),
   ru: new Set("и в на не что с по для это мы вы наш ваш как от к у то если или же вот так".split(" ")),
   uk: new Set("і в на не що з до для це ми ви наш ваш як від та у й є але або також".split(" ")),
+  am: new Set("እና ነው ናቸው ላይ ወደ እንደ ውስጥ ጋር ይህ ግን ወይም ስለ እኛ የእኛ ሁሉም እርስዎ ለእርስዎ በጣም".split(" ")),
 };
 
 const MIN_WORDS = 8;

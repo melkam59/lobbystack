@@ -428,6 +428,103 @@ describe("waiting for the agent's first words", () => {
     call.deliver(greeting);
     expect(call.call().status).toBe("connected");
   });
+
+  it("runs a call on the server's socket when the session has one", async () => {
+    const sockets: FakeWebSocket[] = [];
+    class FakeWebSocket {
+      static readonly OPEN = 1;
+      readyState = 0;
+      bufferedAmount = 0;
+      binaryType = "";
+      onopen: (() => void) | null = null;
+      onmessage: ((event: { data: unknown }) => void) | null = null;
+      onclose: (() => void) | null = null;
+      readonly send = vi.fn();
+      readonly close = vi.fn();
+      constructor(readonly url: URL) {
+        sockets.push(this);
+      }
+    }
+    const started: number[] = [];
+    const stopped = vi.fn();
+    let microphone: ((event: { data: Float32Array }) => void) | undefined;
+    const node = () => ({ connect: vi.fn(), disconnect: vi.fn() });
+    class FakeCallContext {
+      readonly sampleRate = 48_000;
+      readonly currentTime = 0;
+      readonly destination = {};
+      readonly audioWorklet = { addModule: vi.fn(async () => undefined) };
+      resume = async () => undefined;
+      close = async () => undefined;
+      createMediaStreamDestination = () => ({ stream: {} });
+      createMediaStreamSource = node;
+      createAnalyser = () => ({ ...node(), fftSize: 0, getFloatTimeDomainData: () => undefined });
+      createBuffer = (_channels: number, length: number, rate: number) => ({ duration: length / rate, copyToChannel: vi.fn() });
+      createBufferSource = () => ({ connect: vi.fn(), start: (at: number) => started.push(at), stop: stopped });
+    }
+    vi.stubGlobal("WebSocket", FakeWebSocket);
+    vi.stubGlobal("AudioContext", FakeCallContext);
+    vi.stubGlobal("AudioWorkletNode", class {
+      connect = vi.fn();
+      port = { set onmessage(listener: typeof microphone) { microphone = listener; } };
+    });
+
+    const call = await startCall({ sdp: undefined, socketUrl: "/api/voice/live/socket?session=gemini_1&token=t" });
+    const [socket] = sockets;
+    expect(String(socket!.url)).toBe("wss://app.example.com/api/voice/live/socket?session=gemini_1&token=t");
+    expect(call.peer.close).toHaveBeenCalledOnce();
+    expect(call.peer.setRemoteDescription).not.toHaveBeenCalled();
+    const receive = (data: unknown) => act(() => socket!.onmessage!({ data }));
+
+    await act(async () => {
+      socket!.readyState = 1;
+      socket!.onopen!();
+    });
+    receive(JSON.stringify({ type: "session.started" }));
+    expect(call.call().canHangUp).toBe(true);
+    receive(JSON.stringify(greeting));
+    expect(call.call().status).toBe("connected");
+
+    // 40 ms at 48 kHz leaves as one 40 ms frame at 16 kHz.
+    microphone!({ data: new Float32Array(1_920).fill(0.5) });
+    const frame = socket!.send.mock.calls[0]![0] as Int16Array;
+    expect(frame).toHaveLength(640);
+    expect(frame[100]).toBe(16_383);
+
+    // Pieces of the agent's voice play back to back, until the caller speaks over them.
+    receive(new Int16Array(2_400).buffer);
+    receive(new Int16Array(2_400).buffer);
+    expect(started[1]! - started[0]!).toBeCloseTo(0.1, 2);
+    receive(JSON.stringify({ type: "audio.clear" }));
+    expect(stopped).toHaveBeenCalledTimes(2);
+
+    receive(JSON.stringify({ type: "session.closed", reason: "close_requested" }));
+    expect(call.call().status).toBe("ended");
+    expect(socket!.close).toHaveBeenCalledOnce();
+  });
+
+  it("drops the call when the socket closes without a word from the server", async () => {
+    const sockets: Array<{ onclose: (() => void) | null }> = [];
+    vi.stubGlobal("WebSocket", class {
+      static readonly OPEN = 1;
+      onclose: (() => void) | null = null;
+      close = vi.fn();
+      constructor() {
+        sockets.push(this);
+      }
+    });
+    vi.stubGlobal("AudioContext", class {
+      sampleRate = 48_000;
+      resume = async () => undefined;
+      close = async () => undefined;
+      createMediaStreamDestination = () => ({ stream: {} });
+      createMediaStreamSource = () => ({ connect: vi.fn(), disconnect: vi.fn() });
+    });
+    const call = await startCall({ sdp: undefined, socketUrl: "/api/voice/live/socket?session=gemini_1&token=t" });
+    act(() => sockets[0]!.onclose!());
+    expect(call.call().status).toBe("error");
+    expect(call.call().errorKey).toBe("connectionDropped");
+  });
 });
 
 describe("readSessionClosedReason", () => {

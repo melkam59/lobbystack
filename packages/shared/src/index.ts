@@ -260,6 +260,7 @@ const greetings: Record<RuntimeLocale, (name: string) => string> = {
   sv: (name) => `Tack för att du ringer ${name}. Hur kan jag hjälpa dig i dag?`,
   ru: (name) => `Спасибо за звонок, это ${name}. Чем я могу вам помочь сегодня?`,
   uk: (name) => `Дякуємо за дзвінок, це ${name}. Чим я можу вам допомогти сьогодні?`,
+  am: (name) => `ወደ ${name} ስለደወሉ እናመሰግናለን። ዛሬ ምን ልርዳዎት?`,
 };
 
 /**
@@ -283,7 +284,7 @@ export function isDefaultGreeting(greeting: string, businessName: string, locale
     || (locale === "pt" && greeting === `Obrigado por ligar para ${name}. Como posso ajudar você hoje?`);
 }
 
-// Migration 0202's app.default_agent_name is the same list.
+// Migration 0261's app.default_agent_name is the same list.
 const agentNames: Record<RuntimeLocale, string> = {
   en: "Default agent",
   fr: "Agent par défaut",
@@ -300,6 +301,7 @@ const agentNames: Record<RuntimeLocale, string> = {
   sv: "Standardagent",
   ru: "Агент по умолчанию",
   uk: "Агент за замовчуванням",
+  am: "ነባሪ ረዳት",
 };
 
 /** A business's default agent's name, in its caller language. Operators see it, and callers never hear it. */

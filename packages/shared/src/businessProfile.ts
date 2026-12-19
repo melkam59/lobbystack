@@ -21,6 +21,8 @@ export const BUSINESS_SUMMARY_ENTRY_TITLES: Record<RuntimeLocale, string> = {
   sv: "Företagsöversikt",
   ru: "Описание компании",
   uk: "Опис компанії",
+  // Added after the migration ran, so no entry of its has this one.
+  am: "የድርጅቱ ማጠቃለያ",
 };
 
 export function businessSummaryEntryTitle(locale: string | null | undefined): string {

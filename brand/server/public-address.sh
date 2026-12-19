@@ -68,6 +68,10 @@ if re.search(r"^context\s+/\s*\{", src, re.M) is None:
   handler                 callcenter
   addDefaultCharset       off
 }""")
+if "websocket /api/voice/live/socket" not in src:
+    add("call audio", f"""websocket /api/voice/live/socket {{
+  address                 127.0.0.1:{port}
+}}""")
 rule = ("  rules                   <<<END_rules\nRewriteCond %{HTTPS} !on\n"
         f"RewriteRule ^(.*)$ https://{domain}%{{REQUEST_URI}} [R=301,L]\n  END_rules\n")
 if "RewriteCond %{HTTPS}" not in src:

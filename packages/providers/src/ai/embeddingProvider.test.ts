@@ -25,6 +25,14 @@ describe("embedding requests", () => {
     expect(JSON.parse(String(request.body))).toEqual({ model: "text-embedding-3-large", input: ["hours"], encoding_format: "float", dimensions: 1536 });
   });
 
+  it("asks Gemini for 1,536 dimensions too, since its own default is larger than the column", async () => {
+    const environment = { AI_EMBEDDING_API_KEY: "test", AI_EMBEDDING_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai", AI_EMBEDDING_MODEL: "gemini-embedding-001", AI_EMBEDDING_PROVIDER_NAME: "gemini" };
+    await createEmbeddingProvider(environment)!.embed(["hours", "prices"]);
+    const [url, request] = fetchEmbeddings.mock.calls[0]!;
+    expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/openai/embeddings");
+    expect(JSON.parse(String(request.body))).toMatchObject({ model: "gemini-embedding-001", input: ["hours", "prices"], dimensions: 1536 });
+  });
+
   it("serializes a nonblank model override without dimensions", async () => {
     await createEmbeddingProvider({ OPENAI_API_KEY: "test", AI_EMBEDDING_MODEL: " text-embedding-3-small " })!.embed(["hours"]);
     expect(JSON.parse(String(fetchEmbeddings.mock.calls[0]![1].body))).toEqual({ model: "text-embedding-3-small", input: ["hours"], encoding_format: "float" });

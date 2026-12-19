@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { SocketVoiceConnection } from "./socketVoiceConnection";
+
 export type WebVoiceWidgetStatus =
   | "idle"
   | "requesting_microphone"
@@ -111,6 +113,11 @@ function getVisitorId(): string | undefined {
 }
 
 type StartedSession = { sessionId: string; endToken: string };
+
+// A call on GPT-Live is a WebRTC peer with a data channel. One on Gemini is a
+// WebSocket that does both jobs.
+type CallConnection = { close: () => void };
+type CallEvents = { readonly readyState: string; send: (data: string) => void };
 
 /** Who ended a call that ended normally. */
 export type WebVoiceEndedBy = "caller" | "agent";
@@ -274,9 +281,9 @@ async function fetchWithTimeout(
 }
 
 /**
- * A browser voice call on GPT-Live. The server records the call, answers
- * the agent's requests and keeps the recording; the browser only carries
- * audio, asks OpenAI to close the session when the caller hangs up, and
+ * A browser voice call on GPT-Live or Gemini. The server records the call,
+ * answers the agent's requests and keeps the recording; the browser only
+ * carries audio, asks OpenAI to close the session when the caller hangs up, and
  * watches for the session closing when the agent hangs up.
  */
 export type WebVoiceCall = ReturnType<typeof useWebVoiceCall>;
@@ -297,8 +304,8 @@ export function useWebVoiceCall({
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   // Captions for the current or last call; a new call starts them over.
   const [transcript, setTranscript] = useState<WebVoiceTranscriptTurn[]>([]);
-  const peerConnectionRef = useRef<RTCPeerConnection | null>(null);
-  const eventsChannelRef = useRef<RTCDataChannel | null>(null);
+  const peerConnectionRef = useRef<CallConnection | null>(null);
+  const eventsChannelRef = useRef<CallEvents | null>(null);
   const localStreamRef = useRef<MediaStream | null>(null);
   const remoteAudioRef = useRef<HTMLAudioElement | null>(null);
   const sessionRef = useRef<StartedSession | null>(null);
@@ -455,7 +462,7 @@ export function useWebVoiceCall({
 
     const attemptId = ++startCallAttemptRef.current;
     let localStream: MediaStream | null = null;
-    let peerConnection: RTCPeerConnection | null = null;
+    let peerConnection: CallConnection | null = null;
 
     const stopAttemptResources = () => {
       if (localStream) {
@@ -516,7 +523,7 @@ export function useWebVoiceCall({
       const eventsChannel = connection.createDataChannel("oai-events");
       eventsChannelRef.current = eventsChannel;
       // Ignore events from a call this hook has already torn down.
-      const isCurrentCall = () => peerConnectionRef.current === connection;
+      const isCurrentCall = () => peerConnection !== null && peerConnectionRef.current === peerConnection;
 
       // The peer connects about 2 seconds before GPT-Live says anything, so the
       // call shows as connecting until it does. emit("connected") still marks
@@ -558,11 +565,11 @@ export function useWebVoiceCall({
       // endpoint that finds a call by session across workspaces, and would
       // race the worker saving the call. Without session.closed, a lost
       // connection still shows as an error.
-      eventsChannel.onmessage = (event: MessageEvent) => {
+      const handleEvent = (data: unknown) => {
         if (!isCurrentCall()) return;
         // The same channel carries both sides' words as they are spoken,
         // which the widget shows as live captions.
-        const caption = readTranscriptDelta(event.data);
+        const caption = readTranscriptDelta(data);
         if (caption) {
           setTranscript((turns) => appendTranscriptDelta(turns, caption));
           // Each delta covers audio that already started, so this follows the
@@ -571,7 +578,7 @@ export function useWebVoiceCall({
           if (caption.delta.trim()) markAgentSpeaking();
           return;
         }
-        const reason = readSessionClosedReason(event.data);
+        const reason = readSessionClosedReason(data);
         if (reason === undefined) return;
         // The session is already closed at OpenAI, so there is nothing to end.
         sessionRef.current = null;
@@ -580,7 +587,7 @@ export function useWebVoiceCall({
           closingRef.current();
           return;
         }
-        if (reason === "connection_lost") {
+        if (reason === "connection_lost" || reason === "setup_failed") {
           dropCall({ closeReason: reason });
           return;
         }
@@ -588,6 +595,7 @@ export function useWebVoiceCall({
         setStatus("ended");
         emit("ended", { endedBy: "agent" satisfies WebVoiceEndedBy });
       };
+      eventsChannel.onmessage = (event: MessageEvent) => handleEvent(event.data);
 
       // A browser can refuse to play audio that didn't start from a tap or a
       // click, and the caller then hears nothing while the call goes on. The
@@ -618,9 +626,7 @@ export function useWebVoiceCall({
         });
       };
 
-      connection.ontrack = (event) => {
-        const [stream] = event.streams;
-        const remote = stream ?? new MediaStream([event.track]);
+      const handleVoice = (remote: MediaStream) => {
         if (remoteAudioRef.current) {
           setRemoteStream(remote);
           remoteAudioRef.current.srcObject = remote;
@@ -630,13 +636,13 @@ export function useWebVoiceCall({
           agentWaitRef.current.push(watchForVoice(remote, markAgentSpeaking));
         }
       };
+      connection.ontrack = (event) => handleVoice(event.streams[0] ?? new MediaStream([event.track]));
 
       // "disconnected" often recovers on its own after a network blip, so it
       // only starts a grace period. "failed", or no recovery in time, is a
       // dropped call. A session.closed that arrives meanwhile ends it normally.
-      connection.onconnectionstatechange = () => {
+      const handleState = (state: RTCPeerConnectionState) => {
         if (!isCurrentCall()) return;
-        const state = connection.connectionState;
         if (state === "connected") {
           if (disconnectTimerRef.current !== undefined) {
             window.clearTimeout(disconnectTimerRef.current);
@@ -664,6 +670,7 @@ export function useWebVoiceCall({
         }
         if (state === "failed") dropCall({ connectionState: state });
       };
+      connection.onconnectionstatechange = () => handleState(connection.connectionState);
 
       const offer = await connection.createOffer({
         offerToReceiveAudio: true,
@@ -710,7 +717,7 @@ export function useWebVoiceCall({
         );
       }
 
-      const payload = (await response.json()) as StartedSession & { sdp: string; agentGreets?: boolean };
+      const payload = (await response.json()) as StartedSession & { agentGreets?: boolean } & ({ socketUrl: string } | { socketUrl?: undefined; sdp: string });
       const session = { sessionId: payload.sessionId, endToken: payload.endToken };
       if (attemptId !== startCallAttemptRef.current) {
         stopAttemptResources();
@@ -722,10 +729,22 @@ export function useWebVoiceCall({
       sessionRef.current = session;
       // An agent with no greeting waits for the caller, so nothing is coming to wait for.
       if (payload.agentGreets === false) agentSpeaking = true;
-      await connection.setRemoteDescription({
-        type: "answer",
-        sdp: payload.sdp,
-      });
+      if (payload.socketUrl) {
+        // The server runs this call on Gemini, so the offer goes unused.
+        connection.onconnectionstatechange = null;
+        connection.close();
+        const url = new URL(payload.socketUrl, new URL(endpoint, window.location.href));
+        url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
+        const socketConnection = new SocketVoiceConnection(url, stream, { onVoice: handleVoice, onEvent: handleEvent, onState: handleState });
+        peerConnection = socketConnection;
+        peerConnectionRef.current = socketConnection;
+        eventsChannelRef.current = socketConnection;
+      } else {
+        await connection.setRemoteDescription({
+          type: "answer",
+          sdp: payload.sdp,
+        });
+      }
       emit("session_created", { sessionId: payload.sessionId });
     } catch (error) {
       if (attemptId !== startCallAttemptRef.current) {

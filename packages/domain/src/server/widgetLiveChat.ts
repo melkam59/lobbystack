@@ -53,6 +53,7 @@ const NOBODY_JOINED: Record<RuntimeLocale, string> = {
   sv: "Tyvärr har ingen i teamet möjlighet att ansluta till chatten just nu. Om du vill kan du lämna ditt namn och det nummer du lättast nås på, så hör någon av sig.",
   ru: "Извините, сейчас никто из команды не может подключиться к чату. Если хотите, оставьте своё имя и номер, по которому с вами удобнее связаться, и мы вам перезвоним.",
   uk: "Вибачте, зараз ніхто з команди не може приєднатися до чату. Якщо бажаєте, залиште своє ім'я та номер, за яким із вами зручно зв'язатися, і ми вам передзвонимо.",
+  am: "ይቅርታ፣ በአሁኑ ጊዜ ከቡድናችን ውይይቱን መቀላቀል የሚችል ሰው የለም። ከፈለጉ ስምዎን እና በቀላሉ የምናገኝዎትን ስልክ ቁጥር ይተዉልን፣ መልሰን እናገኝዎታለን።",
 };
 
 export type TeamRequestOutcome =

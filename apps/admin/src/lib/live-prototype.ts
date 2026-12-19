@@ -6,14 +6,20 @@ import type { RuntimeLocale } from "@callcenter/shared";
 
 import { jsonError } from "./api-helpers";
 
-/** `resume` marks a retried webhook delivery's attach to a call that may be under way. */
-type WorkerAttachInput = { sessionId: string; businessId: string; callId: string; channel: "voice" | "web_voice"; agentId?: string; conversationId?: string; callerPhone?: string; maxDurationMs?: number; intakeOnly?: boolean; language?: RuntimeLocale; resume?: boolean };
+/**
+ * `resume` marks a retried webhook delivery's attach to a call that may be under way.
+ * `socketToken` lets the browser connect its audio to a Gemini call.
+ */
+type WorkerAttachInput = { sessionId: string; businessId: string; callId: string; channel: "voice" | "web_voice"; agentId?: string; conversationId?: string; callerPhone?: string; maxDurationMs?: number; intakeOnly?: boolean; language?: RuntimeLocale; resume?: boolean; socketToken?: string };
 
 // A draining worker answers a new attach with 503. The waits before each retry
 // give the deploy's new instance time to become ready.
 const ATTACH_RETRY_DELAYS_MS = [250, 750];
 
 let client: OpenAI | undefined;
+
+/** The browser's side of a Gemini call. The server passes it on to the worker before Next.js sees it (brand/live-socket.cjs). */
+export const LIVE_SOCKET_PATH = "/api/voice/live/socket";
 
 export function requireLivePrototype(): void {
   if (process.env.LIVE_PROTOTYPE_ENABLED !== "true") throw jsonError("The GPT-Live prototype is off.", 404, "live_prototype_disabled");

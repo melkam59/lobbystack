@@ -67,6 +67,7 @@ describe("normalizeRuntimeLocale", () => {
     expect(normalizeRuntimeLocale(" NL ")).toBe("nl");
     expect(normalizeRuntimeLocale("sr-Latn-RS")).toBe("sr");
     expect(normalizeRuntimeLocale("uk-UA")).toBe("uk");
+    expect(normalizeRuntimeLocale("am-ET")).toBe("am");
     expect(normalizeRuntimeLocale("fil-PH")).toBe("tl");
     expect(normalizeRuntimeLocale("ja-JP")).toBe("en");
     expect(normalizeRuntimeLocale(null)).toBe("en");

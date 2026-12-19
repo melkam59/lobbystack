@@ -21,6 +21,8 @@ const LEGACY_LIVE_MODEL = "gpt-live-1";
 // Keep the rate in effect for each session's model, billed per second.
 const LIVE_PRICING = new Map([
   [LEGACY_LIVE_MODEL, { usdPerMinute: 0.05, version: "gpt-live-1-2026-07", effectiveDate: "2026-07-08" }],
+  // Gemini bills $0.005 a minute for the caller's audio and $0.018 for the agent's. Both run for the whole call here, so this is the most it costs.
+  ["gemini-live-1", { usdPerMinute: 0.023, version: "gemini-live-1-2026-12", effectiveDate: "2026-12-01" }],
   ["gpt-live-1.1", { usdPerMinute: 0.05, version: "gpt-live-1.1-2026-11", effectiveDate: "2026-11-22" }],
 ]);
 
@@ -116,7 +118,7 @@ export async function extendLiveCallReservation(context: DomainContext, input: {
  */
 export async function startLiveWebCall(
   context: DomainContext,
-  input: { businessId: string; sessionId: string; widgetId: string; billable: boolean; limitCallsAtOnce?: boolean; notifyCallsAtLimit?: boolean; maxDurationMs?: number; sessionPurpose?: string; prospectDemoId?: string; originUrl?: string; userAgent?: string; agentId?: string },
+  input: { businessId: string; sessionId: string; widgetId: string; billable: boolean; limitCallsAtOnce?: boolean; notifyCallsAtLimit?: boolean; maxDurationMs?: number; sessionPurpose?: string; prospectDemoId?: string; originUrl?: string; userAgent?: string; agentId?: string; liveModel?: string },
 ) {
   const call = await startCall(context, {
     businessId: input.businessId,
@@ -126,7 +128,7 @@ export async function startLiveWebCall(
     to: "web",
     transport: "web_voice",
     gatewaySessionId: input.sessionId,
-    liveModel: LIVE_MODEL,
+    liveModel: input.liveModel ?? LIVE_MODEL,
     widgetId: input.widgetId,
     billable: input.billable,
     ...(input.limitCallsAtOnce !== undefined ? { limitCallsAtOnce: input.limitCallsAtOnce } : {}),
@@ -316,13 +318,13 @@ export async function finishLiveCall(context: DomainContext, input: { businessId
           channel,
           quantity: seconds,
           quantityUnit: "second",
-          provider: "openai",
+          provider: model.startsWith("gemini") ? "google" : "openai",
           model,
           operation: "live_session",
           ...(pricing ? {
             costUsd: (seconds / 60) * pricing.usdPerMinute,
             pricingVersion: pricing.version,
-            pricingSource: `https://developers.openai.com/api/docs/models/${model}`,
+            pricingSource: model.startsWith("gemini") ? "https://ai.google.dev/gemini-api/docs/pricing" : `https://developers.openai.com/api/docs/models/${model}`,
             pricingEffectiveDate: pricing.effectiveDate,
             pricingRates: { usdPerMinute: pricing.usdPerMinute },
           } : {}),

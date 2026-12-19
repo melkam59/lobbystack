@@ -39,12 +39,12 @@ export function normalizeInterfaceLocale(value: string | null | undefined): Inte
  * Serbian is written in Latin script.
  * Interface languages (dashboard, widget UI, email) are {@link InterfaceLocale}.
  */
-export const runtimeLocales = ["en", "fr", "es", "sr", "de", "pt", "it", "nl", "pl", "tr", "vi", "tl", "sv", "ru", "uk"] as const;
+export const runtimeLocales = ["en", "fr", "es", "sr", "de", "pt", "it", "nl", "pl", "tr", "vi", "tl", "sv", "ru", "uk", "am"] as const;
 
 export type RuntimeLocale = (typeof runtimeLocales)[number];
 
 // Language names for model prompts. Serbian is written in Latin script, never Cyrillic.
-const RUNTIME_LOCALE_NAMES: Record<RuntimeLocale, string> = { en: "English", fr: "French", es: "Spanish", sr: "Serbian (Latin script)", de: "German", pt: "Brazilian Portuguese", it: "Italian", nl: "Dutch", pl: "Polish", tr: "Turkish", vi: "Vietnamese", tl: "Tagalog (Filipino)", sv: "Swedish", ru: "Russian", uk: "Ukrainian" };
+const RUNTIME_LOCALE_NAMES: Record<RuntimeLocale, string> = { en: "English", fr: "French", es: "Spanish", sr: "Serbian (Latin script)", de: "German", pt: "Brazilian Portuguese", it: "Italian", nl: "Dutch", pl: "Polish", tr: "Turkish", vi: "Vietnamese", tl: "Tagalog (Filipino)", sv: "Swedish", ru: "Russian", uk: "Ukrainian", am: "Amharic" };
 
 // Browsers and websites tag Filipino, the standard form of Tagalog, as `fil`.
 const RUNTIME_LOCALE_ALIASES: Readonly<Record<string, RuntimeLocale>> = { fil: "tl" };

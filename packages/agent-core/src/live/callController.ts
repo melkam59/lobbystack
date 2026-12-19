@@ -175,7 +175,8 @@ export type LiveCallSetup = {
 };
 
 export type LiveCallControllerOptions = {
-  client: OpenAI;
+  /** OpenAI's client. Only a call with its own `connect` can go without one. */
+  client?: OpenAI;
   sessionId: string;
   /** A phone call ends through OpenAI's SIP hangup; a browser call by closing the session. */
   phone: boolean;
@@ -225,7 +226,8 @@ export type LiveCallControllerOptions = {
   /**
    * Opens the socket the controller listens and answers on, a sideband
    * attached to the session by default. scripts/voice/live-call-eval.ts passes
-   * the WebSocket session it opened, since a sideband can't attach to one.
+   * the WebSocket session it opened, since a sideband can't attach to one,
+   * and the worker a GeminiSideband. Closing this socket ends the session.
    */
   connect?: () => SidebandWS;
 };
@@ -619,7 +621,7 @@ export class LiveCallController {
   }
 
   start(): void {
-    const socket = this.options.connect?.() ?? new SidebandWS(this.options.client, { session_id: this.options.sessionId, graceful_close: true }, { reconnect: { ...ATTACH_RETRY, onReconnecting: (event) => this.retryAttach(event) } });
+    const socket = this.options.connect?.() ?? new SidebandWS(this.client, { session_id: this.options.sessionId, graceful_close: true }, { reconnect: { ...ATTACH_RETRY, onReconnecting: (event) => this.retryAttach(event) } });
     this.socket = socket;
     // Events OpenAI sends to sidebands that the SDK's sideband types leave out.
     const untyped = socket as unknown as { on<T>(type: string, listener: (event: T) => void): void };
@@ -823,6 +825,11 @@ export class LiveCallController {
     if (this.sessionEventSeen) return { abort: true };
     console.warn(`[live] ${this.options.sessionId} sideband attach failed with close code ${event.closeCode}, retry ${event.attempt} of ${event.maxAttempts}`);
     return undefined;
+  }
+
+  private get client(): OpenAI {
+    if (!this.options.client) throw new Error("This call has no OpenAI client.");
+    return this.options.client;
   }
 
   private send(event: Parameters<SidebandWS["send"]>[0], pending?: PendingAppend): void {
@@ -1317,7 +1324,7 @@ export class LiveCallController {
       this.transfer = "referring";
       this.transferred = true;
       this.options.onTransfer?.("referring");
-      this.options.client.live.sessions.refer(this.options.sessionId, { target_uri: targetUri }).then(() => {
+      this.client.live.sessions.refer(this.options.sessionId, { target_uri: targetUri }).then(() => {
         // transport.answered can beat the REFER's own response.
         if (this.transfer !== "referring") return;
         this.transfer = "referred";
@@ -1368,7 +1375,7 @@ export class LiveCallController {
     this.beginEnding();
     this.finalizeTimer = setTimeout(() => this.finish("finalize_timeout"), FINALIZE_TIMEOUT_MS);
     if (this.options.phone) {
-      void this.options.client.live.sessions.hangup(this.options.sessionId).catch(() => this.send({ type: "session.close" }));
+      void this.client.live.sessions.hangup(this.options.sessionId).catch(() => this.send({ type: "session.close" }));
     } else {
       this.send({ type: "session.close" });
     }
@@ -1479,13 +1486,15 @@ export class LiveCallController {
     return this.turns.map((turn) => `${turn.role === "caller" ? "Caller" : "Receptionist"}: ${turn.text.trim()}`).join("\n");
   }
 
-  private delegationPrompt(callLanguage: string | undefined): string {
+  private delegationPrompt(callLanguage: string | undefined, request: string | undefined): string {
     // The spoken transcript can lag or omit earlier answers, so list them
     // explicitly; otherwise the agent re-answers requests it already handled.
     const earlier = this.delegations.filter((item) => !item.failed && !item.superseded && !item.endedCall).map((item) => `- ${item.answer}`);
     const language = callerLanguage(this.turns.filter((turn) => turn.role === "caller").map((turn) => turn.text), callLanguage ?? "the language of the conversation");
     return [
       `Conversation so far:\n${this.conversationText()}`,
+      // Gemini says what it was asked. The transcript can miss words it heard.
+      request ? `The caller's most recent request, as the voice model heard it:\n${request}` : "",
       // The delegation event carries no request text, so a late attach leaves
       // the agent without the caller's first words.
       this.lateAttach ? "The conversation above is missing its start, because the backend joined the call late. If the request needs details that aren't shown, say which ones to ask the caller for instead of guessing them." : "",
@@ -1612,7 +1621,7 @@ export class LiveCallController {
         // endWhenCallerDone() reads this when the agent ends the call.
         this.answering = { offsetMs: event.offset_ms, revision };
         const result = await Promise.race([timedOut, agent.generate({
-          prompt: this.delegationPrompt(language),
+          prompt: this.delegationPrompt(language, (event.delegation as { request?: string }).request),
           abortSignal: delegationAbort.signal,
           onStepEnd: (step) => {
             const now = performance.now();
@@ -1771,10 +1780,12 @@ export class LiveCallController {
   // browser call is closed over a fresh sideband connection.
   private endWithoutSideband(): void {
     if (this.options.phone) {
-      void this.options.client.live.sessions.hangup(this.options.sessionId).catch(() => undefined);
+      void this.client.live.sessions.hangup(this.options.sessionId).catch(() => undefined);
       return;
     }
-    void closeLiveSession(this.options.client, this.options.sessionId);
+    // finish() closes the socket, which ends a session with its own connection.
+    if (this.options.connect) return;
+    void closeLiveSession(this.client, this.options.sessionId);
   }
 }
 

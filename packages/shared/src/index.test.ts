@@ -20,6 +20,7 @@ describe("defaultAgentName", () => {
       ["sv", "Standardagent"],
       ["ru", "Агент по умолчанию"],
       ["uk", "Агент за замовчуванням"],
+      ["am", "ነባሪ ረዳት"],
     ]);
   });
 
@@ -59,6 +60,7 @@ describe("defaultGreeting", () => {
       "Tack för att du ringer Maple Clinic. Hur kan jag hjälpa dig i dag?",
       "Спасибо за звонок, это Maple Clinic. Чем я могу вам помочь сегодня?",
       "Дякуємо за дзвінок, це Maple Clinic. Чим я можу вам допомогти сьогодні?",
+      "ወደ Maple Clinic ስለደወሉ እናመሰግናለን። ዛሬ ምን ልርዳዎት?",
     ]);
     expect(defaultGreeting("Maple Clinic")).toBe("Thanks for calling Maple Clinic. How can I help you today?");
   });

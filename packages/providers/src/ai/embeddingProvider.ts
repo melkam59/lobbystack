@@ -99,7 +99,7 @@ export class OpenAiCompatibleEmbeddingProvider {
     const result = await embedMany({
       model: this.api,
       values,
-      ...(this.model === OPENAI_LARGE_EMBEDDING_MODEL ? { dimensions: EMBEDDING_DIMENSIONS } : {}),
+      ...(this.model === OPENAI_LARGE_EMBEDDING_MODEL || this.model.startsWith("gemini-embedding") ? { dimensions: EMBEDDING_DIMENSIONS } : {}),
       ...(options?.abortSignal ? { abortSignal: options.abortSignal } : {}),
       maxParallelCalls: this.maxParallelCalls,
       telemetry: {

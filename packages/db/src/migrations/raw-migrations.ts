@@ -257,6 +257,7 @@ export const SCHEMA_MIGRATIONS = [
   "0258_business_notifications_href_index.sql",
   "0259_appointment_change_verifications_call_index.sql",
   "0260_number_trial_network_count.sql",
+  "0261_amharic_caller_language.sql",
 ] as const;
 
 const CONCURRENT_INDEX_DIRECTIVE = /^-- callcenter:concurrent-index ([a-z][a-z0-9_]*)$/m;

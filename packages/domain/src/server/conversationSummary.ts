@@ -75,6 +75,7 @@ const FALLBACK_SUMMARY: Record<CallSummaryLocale, { excerpt: string; empty: stri
   sv: { excerpt: "Samtalssammanfattning: ", empty: "Röstsamtalet är avslutat." },
   ru: { excerpt: "Краткое содержание звонка: ", empty: "Голосовой разговор завершён." },
   uk: { excerpt: "Підсумок дзвінка: ", empty: "Голосову розмову завершено." },
+  am: { excerpt: "የጥሪው ማጠቃለያ፦ ", empty: "የድምፅ ጥሪው ተጠናቋል።" },
 };
 
 /** A model-written summary and caller name, before the domain validates them. */

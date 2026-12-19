@@ -14,6 +14,7 @@ const SCRIPTS: Array<[RegExp, string]> = [
   [/[฀-๿]/gu, "Thai"],
   [/[ऀ-ॿ]/gu, "Hindi"],
   [/[Ͱ-Ͽ]/gu, "Greek"],
+  [/[ሀ-፿]/gu, "Amharic"],
   [/[Ѐ-ӿ]/gu, "Cyrillic"],
 ];
 
