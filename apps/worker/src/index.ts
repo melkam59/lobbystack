@@ -1,4 +1,5 @@
 import type { Server } from "node:http";
+import { createServer } from "node:net";
 
 import { assertDatabaseRole, businesses, createDatabaseClient, createSchemaReadiness, databaseHealthCheck, enqueueOutbox, listSchedulerBusinesses, listSummaryBackfillBusinesses, withBusinessTransaction, withDispatcherTransaction } from "@callcenter/db";
 import { createBusinessHoursExtractor, createBusinessProfileWriter, createCallSummarizer } from "@callcenter/agent-core";
@@ -175,6 +176,9 @@ async function main(): Promise<void> {
   const liveCalls = createLiveCallHandler({ domain, attachLock: realtime });
   routes = liveCalls.handle;
   health.on("upgrade", liveCalls.handleUpgrade);
+  // The SIP gateway sends each phone call's audio here.
+  const phoneLinePort = Number(process.env.SIP_AUDIO_PORT || 0);
+  if (phoneLinePort) createServer(liveCalls.handlePhoneLine).listen(phoneLinePort);
   const email = createEmailProvider();
   // Every carrier with credentials, routed by TELEPHONY_* (docs/voice/runtime.md). Malformed routing fails the boot.
   const telephony = createTelephony(process.env);

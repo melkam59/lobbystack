@@ -126,7 +126,7 @@ export class GeminiSideband extends EventEmitter {
     return this as unknown as SidebandWS;
   }
 
-  /** Connects the caller's browser. False when one is already connected or the call is over. */
+  /** Connects the caller's browser, or a phone line that behaves like one. False when one is already connected or the call is over. */
   join(browser: WebSocket): boolean {
     if (this.closed || this.browser) return false;
     this.browser = browser;

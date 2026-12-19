@@ -92,7 +92,7 @@ vi.mock("@callcenter/domain", async (importOriginal) => ({
 vi.mock("@callcenter/jobs", () => ({ renewVoicePresenceGateway: vi.fn(async () => undefined), updateVoicePresence: vi.fn(async () => undefined) }));
 vi.mock("openai", () => ({ default: class { live = { sessions: { hangup: mocks.hangup } }; } }));
 
-import { createLiveCallHandler, liveDrainTimeoutMs, parseAttachRequest, providerSeconds, RELEASE_ATTACH_LOCK, RENEW_ATTACH_LOCK } from "./liveCalls";
+import { createLiveCallHandler, liveDrainTimeoutMs, parseAttachRequest, providerSeconds, RELEASE_ATTACH_LOCK, RENEW_ATTACH_LOCK, sipPhone } from "./liveCalls";
 
 function attachRequest(body: Record<string, unknown>, url = "/internal/live/attach"): IncomingMessage {
   return Object.assign(Readable.from([Buffer.from(JSON.stringify(body))]), { url, method: "POST", headers: { "x-internal-service-token": "token" } }) as unknown as IncomingMessage;
@@ -1197,5 +1197,17 @@ describe("parseAttachRequest", () => {
 
   it("marks a retried delivery's attach as a resume", () => {
     expect(parseAttachRequest(JSON.stringify({ sessionId: "live_1", businessId: "biz_1", callId: "call_1", channel: "voice", resume: true }))).toMatchObject({ resume: true });
+  });
+});
+
+describe("numbers from the SIP gateway", () => {
+  it("reads national and international forms as E.164", () => {
+    expect(sipPhone("0911234567")).toBe("+251911234567");
+    expect(sipPhone("251911234567")).toBe("+251911234567");
+    expect(sipPhone("+251 91 123 4567")).toBe("+251911234567");
+    expect(sipPhone("00441632960000")).toBe("+441632960000");
+    expect(sipPhone("911234567")).toBe("+251911234567");
+    expect(sipPhone("anonymous")).toBeUndefined();
+    expect(sipPhone("")).toBeUndefined();
   });
 });

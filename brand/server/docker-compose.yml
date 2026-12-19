@@ -203,6 +203,14 @@ services:
       AI_DELEGATION_MODEL: ${AI_DELEGATION_MODEL:-}
       AI_DELEGATION_REASONING_EFFORT: ${AI_DELEGATION_REASONING_EFFORT:-}
       OTEL_SERVICE_NAME: callcenter-worker
+      # The phone line (phone-line.sh): the SIP gateway asks the worker to answer each call and sends its audio here.
+      SIP_AUDIO_PORT: 3003
+      SIP_GATEWAY_TOKEN: ${SIP_GATEWAY_TOKEN:-}
+      SIP_NUMBER: ${SIP_NUMBER:-}
+      SIP_COUNTRY_CODE: ${SIP_COUNTRY_CODE:-}
+    ports:
+      - "127.0.0.1:${SIP_WORKER_PORT:-3302}:3002"
+      - "127.0.0.1:${SIP_AUDIO_HOST_PORT:-3303}:3003"
     depends_on:
       migrator:
         condition: service_completed_successfully
@@ -218,6 +226,20 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 12
+
+  # The SIP gateway for a phone company's trunk, such as Ethio Telecom's. It starts
+  # once phone-line.sh has written its settings into ./sip and COMPOSE_PROFILES=sip.
+  sip:
+    profiles: ["sip"]
+    mem_limit: 192m
+    image: docker.io/andrius/asterisk:22
+    restart: unless-stopped
+    # SIP and its audio need the server's own address and ports.
+    network_mode: host
+    user: "0:0"
+    command: ["/usr/sbin/asterisk", "-f", "-U", "root", "-G", "root"]
+    volumes:
+      - ./sip:/etc/asterisk:ro,z
 
 volumes:
   postgres_data:

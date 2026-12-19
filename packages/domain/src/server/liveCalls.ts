@@ -70,7 +70,7 @@ const DISPOSITIONS: Record<LiveCallEnd, string> = {
  * delivery, from the call's first delivery. Omit `from` when the caller
  * withheld their number.
  */
-export async function startLivePhoneCall(context: DomainContext, input: { businessId: string; sessionId: string; from?: string | undefined; to: string; carrierCallId?: string | undefined; sipCallId?: string | undefined }) {
+export async function startLivePhoneCall(context: DomainContext, input: { businessId: string; sessionId: string; from?: string | undefined; to: string; carrierCallId?: string | undefined; sipCallId?: string | undefined; liveModel?: string }) {
   const call = await startCall(context, {
     ...(input.carrierCallId ? { carrierCallId: input.carrierCallId } : {}),
     ...(input.sipCallId ? { sipCallId: input.sipCallId } : {}),
@@ -81,10 +81,15 @@ export async function startLivePhoneCall(context: DomainContext, input: { busine
     to: input.to,
     transport: "voice",
     gatewaySessionId: input.sessionId,
-    liveModel: LIVE_MODEL,
+    liveModel: input.liveModel ?? LIVE_MODEL,
   });
   const maxDurationMs = call.reservedSeconds === undefined ? undefined : Math.min(MAX_PHONE_CALL_MS, Math.floor(call.reservedSeconds * 1_000));
   return { callId: call.callId, conversationId: call.conversationId, agentId: call.agentId, blocked: call.blocked, duplicate: call.duplicate, maxDurationMs };
+}
+
+/** The business that owns a dialled number, for a call that arrives before any business is known. */
+export async function resolveBusinessByPhone(context: DomainContext, phoneE164: string): Promise<string | null> {
+  return (await context.db.execute<{ business_id: string | null }>(sql`select app.resolve_business_by_phone(${phoneE164}) as business_id`)).rows[0]?.business_id ?? null;
 }
 
 /** Saves the model when OpenAI first accepts a previously reserved SIP call. */

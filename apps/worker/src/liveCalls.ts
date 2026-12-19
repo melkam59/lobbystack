@@ -1,19 +1,23 @@
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
+import type { Socket } from "node:net";
 import type { Duplex } from "node:stream";
 
-import { buildGeminiSessionConfig, callerIsDone, callerIsLeaving, closeLiveSession, createAgentModel, createConversationAgent, geminiLiveModel, GeminiSideband, isGeminiSession, LIVE_MODEL_ATTEMPT_TIMEOUT_MS, LiveCallController, liveDelegationEnvironment, liveLanguage, SessionEventIds, SILENCE_CHECK_IN_MS, SILENCE_TIMEOUT_MS, supportsStructuredLiveAnswers, WRAP_UP_MAX_MS, type AgentChannel, type CallControl, type KeypadPasscodeCheck, type LiveCallSetup, type LiveCallSummary, withCallLanguage, withSafetyIdentifier } from "@callcenter/agent-core";
+import { buildGeminiSessionConfig, callerIsDone, callerIsLeaving, closeLiveSession, createAgentModel, createConversationAgent, geminiLiveModel, GeminiSideband, isGeminiSession, PhoneLine, LIVE_MODEL_ATTEMPT_TIMEOUT_MS, LiveCallController, liveDelegationEnvironment, liveLanguage, SessionEventIds, SILENCE_CHECK_IN_MS, SILENCE_TIMEOUT_MS, supportsStructuredLiveAnswers, WRAP_UP_MAX_MS, type AgentChannel, type CallControl, type KeypadPasscodeCheck, type LiveCallSetup, type LiveCallSummary, withCallLanguage, withSafetyIdentifier } from "@callcenter/agent-core";
 import {
   blockLiveCaller,
   checkNumberTrialMinutes,
   extendLiveCallReservation,
   finishLiveCall,
   getBusinessSnapshotForAgent,
+  isConcurrentCallLimitError,
   lastLiveCallSequence,
   markLiveCallMediaStarted,
   orphanedLiveCallSeconds,
   prepareLiveCallTransfer,
   recordLiveCallTransferResult,
+  resolveBusinessByPhone,
+  startLivePhoneCall,
   saveLiveCallTurn,
   type DomainContext,
   type OpenLiveCall,
@@ -21,7 +25,7 @@ import {
 import { renewVoicePresenceGateway, updateVoicePresence } from "@callcenter/jobs";
 import { MAX_PHONE_CALL_MS, normalizeAppointmentChangePolicy, runtimeLocales, type RuntimeLocale } from "@callcenter/shared";
 import OpenAI from "openai";
-import { WebSocketServer } from "ws";
+import { WebSocketServer, type WebSocket } from "ws";
 
 import { recordLiveCallLatency, recordLiveDelegation, recordLiveDelegationGeneration } from "./liveCallTelemetry";
 
@@ -30,6 +34,12 @@ export const LIVE_ATTACH_PATH = "/internal/live/attach";
 export const LIVE_END_PATH = "/internal/live/end";
 /** Where the browser's side of a Gemini call connects, through the dashboard's own address. */
 export const LIVE_SOCKET_PATH = "/internal/live/socket";
+/** Where the SIP gateway asks for a phone call to be answered. Its answer is the id the call's audio connects with. */
+export const SIP_INCOMING_PATH = "/internal/sip/incoming";
+// The gateway's answer when no agent takes the call.
+const SIP_REFUSED = "refused";
+// A gateway that connects says which call it carries within this long.
+const PHONE_LINE_ID_MS = 5_000;
 const MAX_BODY_BYTES = 16 * 1024;
 // A browser sends 40 milliseconds of audio at a time, and one kind of short text.
 const MAX_SOCKET_MESSAGE_BYTES = 32 * 1024;
@@ -198,6 +208,21 @@ export function parseAttachRequest(raw: string): AttachRequest | undefined {
   };
 }
 
+/**
+ * A number from the SIP gateway in E.164. Local carriers send national
+ * numbers, such as 0911234567, or the country code with no plus.
+ */
+export function sipPhone(raw: string | null | undefined, countryCode = process.env.SIP_COUNTRY_CODE?.trim() || "251"): string | undefined {
+  const value = (raw ?? "").trim();
+  const digits = value.replace(/\D/gu, "");
+  if (digits.length < 3 || digits.length > 15) return undefined;
+  if (value.startsWith("+")) return `+${digits}`;
+  if (digits.startsWith("00")) return `+${digits.slice(2)}`;
+  if (digits.startsWith("0")) return `+${countryCode}${digits.slice(1)}`;
+  if (digits.startsWith(countryCode) && digits.length > countryCode.length + 7) return `+${digits}`;
+  return `+${countryCode}${digits}`;
+}
+
 function reply(response: ServerResponse, status: number, body: Record<string, unknown>, headers: Record<string, string> = {}): void {
   response.writeHead(status, { "content-type": "application/json", ...headers });
   response.end(JSON.stringify(body));
@@ -216,6 +241,8 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
   const active = new Map<string, { request: AttachRequest; controller: LiveCallController }>();
   // Gemini calls whose browser hasn't connected its audio yet.
   const awaitingBrowser = new Map<string, { token: string; sideband: GeminiSideband }>();
+  // Phone calls the gateway was told to connect, by the id it connects with.
+  const awaitingLines = new Map<string, string>();
   const browserSockets = new WebSocketServer({ noServer: true, maxPayload: MAX_SOCKET_MESSAGE_BYTES, perMessageDeflate: false });
   // Sessions whose attach is still loading, so an overlapping duplicate attach
   // doesn't open a second sideband that would answer the same delegations.
@@ -460,6 +487,8 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       // goes out once the announcement has played, and onTransfer records how it went.
       ...(phone ? {
         transfer: async (destination: string) => {
+          // A Gemini phone call has no carrier to move it yet.
+          if (gemini) return false;
           // Checked before reserving, so a skipped transfer neither uses an attempt
           // nor overwrites the state of the transfer already under way.
           if (!controller?.canTransfer() || !(await prepareLiveCallTransfer(input.domain, { ...call, destination }))) return false;
@@ -561,7 +590,8 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       ...(client ? { client } : {}),
       ...(connect ? { connect } : {}),
       sessionId: request.sessionId,
-      phone,
+      // A Gemini phone call ends as a browser call does: closing its session hangs up the line.
+      phone: phone && !gemini,
       setup,
       handledEventIds: sessionEventIds.for(request.sessionId),
       silenceCheckInMs: SILENCE_CHECK_IN_MS,
@@ -584,6 +614,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
       onClose: (summary) => {
         active.delete(request.sessionId);
         awaitingBrowser.delete(request.sessionId);
+        if (request.socketToken) awaitingLines.delete(request.socketToken);
         // A detached call belongs to the worker that took it over, with its
         // presence, attach lock and call record.
         if (summary.closeReason === "detached") {
@@ -630,8 +661,95 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
     if (client && !isGeminiSession(sessionId)) await closeLiveSession(client, sessionId);
   }
 
+  /**
+   * Answers a phone call the SIP gateway holds: finds the business by the
+   * dialled number, records the call and starts its Gemini session. Returns
+   * the id the gateway connects the audio with, or undefined to refuse it.
+   */
+  async function answerPhoneCall(call: { to: string[]; from?: string | undefined; sipCallId?: string | undefined }): Promise<string | undefined> {
+    if (draining || !process.env.GEMINI_API_KEY) return undefined;
+    let dialled: string | undefined;
+    let businessId: string | null = null;
+    for (const candidate of call.to) {
+      businessId = await resolveBusinessByPhone(input.domain, candidate);
+      if (businessId) {
+        dialled = candidate;
+        break;
+      }
+    }
+    if (!businessId || !dialled) {
+      console.info("[live] phone call for a number no business has", JSON.stringify({ dialled: call.to }));
+      return undefined;
+    }
+    const sessionId = `gemini_${randomUUID()}`;
+    const lineId = randomUUID();
+    let started: Awaited<ReturnType<typeof startLivePhoneCall>>;
+    try {
+      started = await startLivePhoneCall(input.domain, { businessId, sessionId, from: call.from, to: dialled, sipCallId: call.sipCallId, liveModel: geminiLiveModel() });
+    } catch (error) {
+      const outOfMinutes = error !== null && typeof error === "object" && "code" in error && error.code === "voice_limit_reached";
+      if (!outOfMinutes && !isConcurrentCallLimitError(error)) throw error;
+      return undefined;
+    }
+    const record = { businessId, callId: started.callId };
+    if (started.blocked) {
+      await finishLiveCall(input.domain, { ...record, seconds: 0, end: "blocked_contact" });
+      return undefined;
+    }
+    try {
+      await attach({ sessionId, ...record, conversationId: started.conversationId, channel: "voice", socketToken: lineId, ...(started.agentId ? { agentId: started.agentId } : {}), ...(call.from ? { callerPhone: call.from } : {}), ...(started.maxDurationMs !== undefined ? { maxDurationMs: started.maxDurationMs } : {}) });
+    } catch (error) {
+      await finishLiveCall(input.domain, { ...record, seconds: 0, end: "setup_failed" }).catch(logError(sessionId, "finish failed"));
+      throw error;
+    }
+    awaitingLines.set(lineId, sessionId);
+    return lineId;
+  }
+
+  /** The gateway's audio connection for a phone call. Its first frame names the call. */
+  function handlePhoneLine(socket: Socket): void {
+    const line = new PhoneLine(socket);
+    const giveUp = setTimeout(() => socket.destroy(), PHONE_LINE_ID_MS);
+    line.once("close", () => clearTimeout(giveUp));
+    line.once("id", (lineId: string) => {
+      clearTimeout(giveUp);
+      const sessionId = awaitingLines.get(lineId);
+      const waiting = sessionId ? awaitingBrowser.get(sessionId) : undefined;
+      awaitingLines.delete(lineId);
+      if (!sessionId || !waiting) {
+        socket.destroy();
+        return;
+      }
+      awaitingBrowser.delete(sessionId);
+      // The line has the parts of a browser's socket that the session uses.
+      if (!waiting.sideband.join(line as unknown as WebSocket)) line.close();
+    });
+  }
+
+  async function handleSipIncoming(request: IncomingMessage, response: ServerResponse): Promise<void> {
+    const text = (status: number, body: string) => {
+      response.writeHead(status, { "content-type": "text/plain" });
+      response.end(body);
+    };
+    try {
+      const form = new URLSearchParams(await readBody(request));
+      if (request.method !== "POST" || !sameSecret(form.get("token"), process.env.SIP_GATEWAY_TOKEN)) return text(401, SIP_REFUSED);
+      // A trunk with one number may send its own name for it, so that number is tried too.
+      const to = [...new Set([sipPhone(form.get("to")), sipPhone(process.env.SIP_NUMBER)].filter((phone): phone is string => phone !== undefined))];
+      const lineId = await answerPhoneCall({ to, from: sipPhone(form.get("from")), sipCallId: form.get("call")?.slice(0, 200) || undefined });
+      text(200, lineId ?? SIP_REFUSED);
+    } catch (error) {
+      logError("-", "phone call not answered")(error);
+      text(200, SIP_REFUSED);
+    }
+  }
+
   async function handle(request: IncomingMessage, response: ServerResponse): Promise<boolean> {
     const path = new URL(request.url ?? "/", "http://localhost").pathname;
+    if (path === SIP_INCOMING_PATH && isLivePrototypeEnabled()) {
+      await handleSipIncoming(request, response);
+      return true;
+    }
     if ((path !== LIVE_ATTACH_PATH && path !== LIVE_END_PATH) || !isLivePrototypeEnabled()) return false;
     if (request.method !== "POST") {
       reply(response, 405, { error: "Method not allowed." });
@@ -699,6 +817,7 @@ export function createLiveCallHandler(input: { domain: DomainContext; attachLock
   return {
     handle,
     handleUpgrade,
+    handlePhoneLine,
     recover,
     activeCalls: () => active.size,
     /**
