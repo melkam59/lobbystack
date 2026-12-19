@@ -566,7 +566,9 @@
       "invalidNumber": "Write the number with + and the country code.",
       "invalidLine": "Check the line's details.",
       "numberUnavailable": "That number isn't available.",
-      "removeTitle": "Remove {{number}}?"
+      "removeTitle": "Remove {{number}}?",
+      "proxy": "Outbound proxy",
+      "authUsername": "Login name"
     }
   },
   "appearance": {

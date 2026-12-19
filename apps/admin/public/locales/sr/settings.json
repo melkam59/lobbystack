@@ -574,7 +574,9 @@
       "invalidNumber": "Upišite broj sa + i pozivnim brojem zemlje.",
       "invalidLine": "Proverite podatke o liniji.",
       "numberUnavailable": "Taj broj nije dostupan.",
-      "removeTitle": "Ukloniti {{number}}?"
+      "removeTitle": "Ukloniti {{number}}?",
+      "proxy": "Odlazni proksi",
+      "authUsername": "Ime za prijavu"
     }
   },
   "appearance": {

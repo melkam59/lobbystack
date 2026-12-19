@@ -5,25 +5,32 @@ import { join } from "node:path";
 
 export const PHONE_LINES_PATH = "/internal/sip/lines";
 
-/** A phone company's SIP trunk for one number. `id` is the number's row. */
-export type PhoneLineSettings = { id: string; businessId: string; number: string; host: string; username: string; password: string };
+/**
+ * A phone company's SIP trunk for one number. `id` is the number's row. `host` is the trunk's domain. Some companies,
+ * Ethio Telecom among them, send everything through a separate `proxy` and log in with an `authUsername` that differs
+ * from the username, such as the number followed by @ and the domain.
+ */
+export type PhoneLineSettings = { id: string; businessId: string; number: string; host: string; proxy: string; username: string; authUsername: string; password: string };
 
 type GatewaySettings = { lines: PhoneLineSettings[]; token: string; publicAddress?: string; testPassword?: string; workerUrl: string; audioAddress: string };
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const ADDRESS = /^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?$/;
 const MAX_BODY_BYTES = 16_384;
 
 /** Checks a line before it goes into the gateway's settings, where a stray character would change them. */
 export function parsePhoneLine(input: unknown): PhoneLineSettings | undefined {
   if (typeof input !== "object" || input === null) return undefined;
-  const { id, businessId, number, host, username = "", password = "" } = input as Record<string, unknown>;
+  const { id, businessId, number, host, proxy = "", username = "", authUsername = "", password = "" } = input as Record<string, unknown>;
   if (typeof id !== "string" || !UUID.test(id) || typeof businessId !== "string" || !UUID.test(businessId)) return undefined;
   if (typeof number !== "string" || !/^\+[0-9]{7,15}$/.test(number)) return undefined;
-  if (typeof host !== "string" || host.length > 253 || !/^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?$/.test(host)) return undefined;
+  if (typeof host !== "string" || host.length > 253 || !ADDRESS.test(host)) return undefined;
+  if (typeof proxy !== "string" || proxy.length > 253 || (proxy !== "" && !ADDRESS.test(proxy))) return undefined;
+  if (typeof authUsername !== "string" || !/^[A-Za-z0-9+._@-]{0,128}$/.test(authUsername) || (authUsername !== "" && !username)) return undefined;
   if (typeof username !== "string" || !/^[A-Za-z0-9+._@-]{0,64}$/.test(username)) return undefined;
   if (typeof password !== "string" || password.length > 128 || /[\u0000-\u001f\u007f]/.test(password) || password !== password.trim()) return undefined;
   if (Boolean(username) !== Boolean(password)) return undefined;
-  return { id, businessId, number, host, username, password };
+  return { id, businessId, number, host, proxy, username, authUsername, password };
 }
 
 /** The gateway's settings files, by name. */
@@ -41,6 +48,8 @@ bind=0.0.0.0:5060${publicAddress ? `\nexternal_media_address=${publicAddress}\ne
   for (const line of lines) {
     const name = `line-${line.id.replaceAll("-", "")}`;
     const address = line.host.replace(/:[0-9]+$/, "");
+    // Asterisk reads ; as the start of a comment. Calls from the company come from its proxy when it has one.
+    const viaProxy = line.proxy ? `\noutbound_proxy=sip:${line.proxy}\\;lr` : "";
     pjsip.push(`[${name}]
 type=endpoint
 context=from-${name}
@@ -51,30 +60,29 @@ direct_media=no
 rtp_symmetric=yes
 force_rport=yes
 rewrite_contact=yes${line.username ? `\noutbound_auth=${name}-auth\nfrom_user=${line.username}` : ""}
-from_domain=${address}
+from_domain=${address}${viaProxy}
 
 [${name}-aor]
 type=aor
 contact=sip:${line.host}
-qualify_frequency=30
+qualify_frequency=30${viaProxy}
 
 [${name}-identify]
 type=identify
 endpoint=${name}
-match=${address}
+match=${(line.proxy || line.host).replace(/:[0-9]+$/, "")}
 `);
-    // Asterisk reads ; as the start of a comment.
     if (line.username) pjsip.push(`[${name}-auth]
 type=auth
 auth_type=userpass
-username=${line.username}
+username=${line.authUsername || line.username}
 password=${line.password.replaceAll(";", "\\;")}
 
 [${name}-registration]
 type=registration
 outbound_auth=${name}-auth
 server_uri=sip:${line.host}
-client_uri=sip:${line.username}@${line.host}
+client_uri=sip:${line.username}@${line.host}${viaProxy}
 contact_user=${line.number.slice(1)}
 retry_interval=60
 expiration=300
@@ -212,7 +220,7 @@ export function createPhoneLines(env: NodeJS.ProcessEnv = process.env) {
       const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as { action?: unknown; businessId?: unknown; id?: unknown; line?: unknown };
       if (!available) return reply(response, 200, { available: false, lines: [] }), true;
       if (body.action === "list") {
-        const lines = (await read()).filter((line) => line.businessId === body.businessId).map(({ id, number, host, username }) => ({ id, number, host, username }));
+        const lines = (await read()).filter((line) => line.businessId === body.businessId).map(({ id, number, host, proxy, username, authUsername }) => ({ id, number, host, proxy, username, authUsername }));
         return reply(response, 200, { available: true, lines }), true;
       }
       if (body.action === "save") {

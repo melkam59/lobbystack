@@ -16,7 +16,7 @@ export const GET = operatorRoute(async ({ businessId, transaction }) => {
   const saved = await askPhoneLines({ action: "list", businessId }).catch(() => ({ available: false, lines: [] }));
   const lines = numbers.flatMap((number) => {
     const line = saved.lines?.find((candidate) => candidate.id === number.id);
-    return [{ id: number.id, agentId: number.agentId, number: number.e164, host: line?.host ?? "", username: line?.username ?? "" }];
+    return [{ id: number.id, agentId: number.agentId, number: number.e164, host: line?.host ?? "", proxy: line?.proxy ?? "", username: line?.username ?? "", authUsername: line?.authUsername ?? "" }];
   });
   return NextResponse.json({ available: Boolean(saved.available), lines });
 });
@@ -26,6 +26,8 @@ export const POST = operatorRoute(async ({ businessId, body, transaction }) => {
   const number = text(body.number).replace(/[\s()-]/g, "");
   const host = text(body.host);
   const username = text(body.username);
+  const proxy = text(body.proxy);
+  const authUsername = text(body.authUsername);
   const password = typeof body.password === "string" ? body.password : "";
   const agentId = text(body.agentId);
   const phoneNumberId = text(body.phoneNumberId);
@@ -37,7 +39,7 @@ export const POST = operatorRoute(async ({ businessId, body, transaction }) => {
     const id = await transaction(async (tx) => {
       const existing = phoneNumberId ? (await phoneLineNumbersInTransaction(tx, businessId)).find((line) => line.id === phoneNumberId && line.e164 === number)?.id : await addPhoneLineNumberInTransaction(tx, { businessId, agentId, e164: number });
       if (!existing) throw jsonError("That number isn't available.", 409, "number_unavailable");
-      await askPhoneLines({ action: "save", line: { id: existing, businessId, number, host, username, password } });
+      await askPhoneLines({ action: "save", line: { id: existing, businessId, number, host, proxy, username, authUsername, password } });
       return existing;
     }, { minimumRole: "business_admin" });
     return NextResponse.json({ id });

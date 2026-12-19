@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 
 import { createPhoneLines, parsePhoneLine, PHONE_LINES_PATH, renderGatewaySettings } from "./phoneLines";
 
-const line = { id: "11111111-2222-3333-4444-555555555555", businessId: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", number: "+251111234567", host: "sip.example.et:5060", username: "user1", password: "pa;ss" };
+const line = { id: "11111111-2222-3333-4444-555555555555", businessId: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee", number: "+251111234567", host: "sip.example.et:5060", proxy: "", username: "user1", authUsername: "", password: "pa;ss" };
 
 async function post(lines: ReturnType<typeof createPhoneLines>, body: unknown, token = "internal") {
   const request = Object.assign(new PassThrough(), { url: PHONE_LINES_PATH, method: "POST", headers: { "x-internal-service-token": token } });
@@ -32,6 +32,7 @@ describe("parsePhoneLine", () => {
     expect(parsePhoneLine({ ...line, password: "a\nb" })).toBeUndefined();
     expect(parsePhoneLine({ ...line, number: "0911234567" })).toBeUndefined();
     expect(parsePhoneLine({ ...line, password: "" })).toBeUndefined();
+    expect(parsePhoneLine({ ...line, proxy: "10.0.0.1;lr" })).toBeUndefined();
   });
 });
 
@@ -47,6 +48,15 @@ describe("renderGatewaySettings", () => {
     expect(files["pjsip.conf"]).not.toContain("[tester]");
     expect(files["extensions.conf"]).toContain(`[from-${name}]\nexten => _X.,1,Gosub(agent,s,1(\${EXTEN},+251111234567))`);
     expect(files["extensions.conf"]).toContain("token=tok&to=${URIENCODE(${ARG1})}&line=${URIENCODE(${ARG2})}");
+  });
+
+  it("sends an IMS trunk through its proxy and logs in with its own name", () => {
+    const files = renderGatewaySettings({ lines: [{ ...line, host: "ims.example.et", proxy: "10.20.30.40:5060", username: "+251111234567", authUsername: "+251111234567@ims.example.et" }], token: "tok", workerUrl: "http://127.0.0.1:3302", audioAddress: "127.0.0.1:3303" });
+    expect(files["pjsip.conf"]).toContain("from_domain=ims.example.et\noutbound_proxy=sip:10.20.30.40:5060\\;lr");
+    expect(files["pjsip.conf"]).toContain("qualify_frequency=30\noutbound_proxy=sip:10.20.30.40:5060\\;lr");
+    expect(files["pjsip.conf"]).toContain("match=10.20.30.40\n");
+    expect(files["pjsip.conf"]).toContain("username=+251111234567@ims.example.et");
+    expect(files["pjsip.conf"]).toContain("client_uri=sip:+251111234567@ims.example.et\noutbound_proxy=sip:10.20.30.40:5060\\;lr");
   });
 
   it("leaves the login out for a trunk that trusts the server's address", () => {
@@ -69,7 +79,7 @@ describe("createPhoneLines", () => {
     expect((await post(lines, { action: "save", line })).status).toBe(200);
     expect(await readFile(join(dir, "pjsip.conf"), "utf8")).toContain("username=user1");
 
-    expect((await post(lines, { action: "list", businessId: line.businessId })).body).toEqual({ available: true, lines: [{ id: line.id, number: line.number, host: line.host, username: "user1" }] });
+    expect((await post(lines, { action: "list", businessId: line.businessId })).body).toEqual({ available: true, lines: [{ id: line.id, number: line.number, host: line.host, proxy: "", username: "user1", authUsername: "" }] });
     expect((await post(lines, { action: "list", businessId: "other" })).body).toEqual({ available: true, lines: [] });
 
     expect((await post(lines, { action: "remove", id: line.id, businessId: line.businessId })).status).toBe(200);

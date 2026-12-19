@@ -574,7 +574,9 @@
       "invalidNumber": "Escribe el número con + y el código del país.",
       "invalidLine": "Revisa los datos de la línea.",
       "numberUnavailable": "Ese número no está disponible.",
-      "removeTitle": "¿Quitar {{number}}?"
+      "removeTitle": "¿Quitar {{number}}?",
+      "proxy": "Proxy de salida",
+      "authUsername": "Nombre de acceso"
     }
   },
   "appearance": {

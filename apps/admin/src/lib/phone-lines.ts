@@ -1,5 +1,5 @@
 /** A phone line as the dashboard shows it. Its password never comes back. */
-export type PhoneLineSummary = { id: string; number: string; host: string; username: string };
+export type PhoneLineSummary = { id: string; number: string; host: string; proxy: string; username: string; authUsername: string };
 
 type WorkerAnswer = { available?: boolean; lines?: PhoneLineSummary[] };
 

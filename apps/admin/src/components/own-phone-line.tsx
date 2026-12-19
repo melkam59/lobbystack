@@ -17,10 +17,10 @@ import { invalidateBusinessNumbers } from "@/hooks/use-business-numbers";
 import { formatPhoneNumberDisplay } from "@/lib/phone";
 import { requestJson } from "@/lib/request-json";
 
-type PhoneLine = { id: string; agentId: string; number: string; host: string; username: string };
+type PhoneLine = { id: string; agentId: string; number: string; host: string; proxy: string; username: string; authUsername: string };
 type PhoneLinesResponse = { available: boolean; lines: PhoneLine[] };
 
-const EMPTY = { number: "", host: "", username: "", password: "" };
+const EMPTY = { number: "", host: "", proxy: "", username: "", authUsername: "", password: "" };
 
 /** The agent's number on the business's own phone line, from a phone company's SIP trunk. Shows nothing on a dashboard without a gateway for one. */
 export function OwnPhoneLine({ agentId }: { agentId: string }) {
@@ -96,7 +96,7 @@ export function OwnPhoneLine({ agentId }: { agentId: string }) {
         </ItemContent>
         {canManage ? (
           <ItemActions>
-            <Button onClick={() => { setForm(line ? { number: line.number, host: line.host, username: line.username, password: "" } : EMPTY); setError(null); setOpen(true); }} size="sm" type="button" variant="outline">{t(line ? "phoneNumber.ownLine.edit" : "phoneNumber.ownLine.connect")}</Button>
+            <Button onClick={() => { setForm(line ? { number: line.number, host: line.host, proxy: line.proxy, username: line.username, authUsername: line.authUsername, password: "" } : EMPTY); setError(null); setOpen(true); }} size="sm" type="button" variant="outline">{t(line ? "phoneNumber.ownLine.edit" : "phoneNumber.ownLine.connect")}</Button>
             {line ? <Button onClick={() => setRemoving(true)} size="sm" type="button" variant="ghost">{t("phoneNumber.ownLine.remove")}</Button> : null}
           </ItemActions>
         ) : null}
@@ -117,8 +117,16 @@ export function OwnPhoneLine({ agentId }: { agentId: string }) {
                 <Input autoCapitalize="none" autoComplete="off" id="own-line-host" onChange={set("host")} required spellCheck={false} value={form.host} />
               </Field>
               <Field>
+                <FieldLabel htmlFor="own-line-proxy">{t("phoneNumber.ownLine.proxy")}</FieldLabel>
+                <Input autoCapitalize="none" autoComplete="off" id="own-line-proxy" onChange={set("proxy")} spellCheck={false} value={form.proxy} />
+              </Field>
+              <Field>
                 <FieldLabel htmlFor="own-line-username">{t("phoneNumber.ownLine.username")}</FieldLabel>
                 <Input autoCapitalize="none" autoComplete="off" id="own-line-username" onChange={set("username")} spellCheck={false} value={form.username} />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="own-line-auth-username">{t("phoneNumber.ownLine.authUsername")}</FieldLabel>
+                <Input autoCapitalize="none" autoComplete="off" id="own-line-auth-username" onChange={set("authUsername")} spellCheck={false} value={form.authUsername} />
               </Field>
               <Field>
                 <FieldLabel htmlFor="own-line-password">{t("phoneNumber.ownLine.password")}</FieldLabel>
